@@ -3,9 +3,47 @@ from fractions import Fraction as Q
 from itertools import product
 from pathlib import Path
 import json
+import re
 import unittest
 
 FIXTURE = Path(__file__).with_name("a04_four_process_fixture.json")
+ROOT = Path(__file__).resolve().parents[2]
+ROOT_DOC = "\n/-!\n# PermanssonResearch\n"
+ROOT_DOC_END = "\n-/"
+
+
+def check_research_root(source, expected):
+    """Preflight for the repository's import-only root followed by module docs.
+
+    This is a structural check of the actual root layout, not a Lean parser
+    or a substitute for the compiler/import-coverage workflow.
+    """
+    parts = source.split(ROOT_DOC)
+    if len(parts) != 2:
+        raise ValueError("research root documentation boundary")
+    header, doc = parts
+    end = doc.split(ROOT_DOC_END)
+    if len(end) != 2:
+        raise ValueError("research root documentation terminator")
+    tail = end[1]
+    if any(re.match(r"^\s*import(?:\s|$)", line) for line in tail.splitlines()):
+        raise ValueError("import after module documentation")
+    if tail.strip():
+        raise ValueError("unexpected command after module documentation")
+    imports = []
+    for line in header.splitlines():
+        if not line.strip():
+            continue
+        match = re.fullmatch(r"import ([^\s]+)", line)
+        if match is None:
+            raise ValueError("non-import in research header")
+        imports.append(match.group(1))
+    if len(imports) != len(set(imports)):
+        raise ValueError("duplicate imports")
+    found = {name for name in imports if name.startswith("PermanssonResearch.")}
+    if found != set(expected):
+        raise ValueError("direct research import inventory mismatch")
+    return len(found)
 
 
 def reconstruct(f):
@@ -118,6 +156,30 @@ class A04Arithmetic(unittest.TestCase):
         f=dict(self.f); f["primitives"]=dict(self.f["primitives"],world_trigger="old_world")
         with self.assertRaises(ValueError):
             report(f)
+
+    def test_research_root_import_header(self):
+        source = (ROOT / "PermanssonResearch.lean").read_text(encoding="utf-8")
+        expected = {".".join(p.relative_to(ROOT).with_suffix("").parts)
+                    for p in (ROOT / "PermanssonResearch").rglob("*.lean")}
+        self.assertTrue(expected)
+        self.assertEqual(check_research_root(source, expected), len(expected))
+        first = "import PermanssonResearch.Perturbation.FourProcessFactorizationModel\n"
+        self.assertEqual(source.count(first), 1)
+        removed = source.replace(first, "", 1)
+        mutations = [
+            ("misplaced", removed + "\n" + first, "import after module documentation"),
+            ("missing", removed, "direct research import inventory mismatch"),
+            ("duplicate", source.replace(first, first + first, 1), "duplicate imports"),
+            ("foreign", source.replace(first, "import PermanssonResearch.NonexistentM04\n", 1),
+             "direct research import inventory mismatch"),
+            ("non_import", source.replace(first, "def unexpected := 0\n" + first, 1),
+             "non-import in research header"),
+            ("unterminated_doc", source.replace(ROOT_DOC_END, "", 1),
+             "research root documentation terminator"),
+        ]
+        for label, mutated, diagnostic in mutations:
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, diagnostic):
+                check_research_root(mutated, expected)
 
     def test_expected_values_are_not_inputs(self):
         f=dict(self.f); f["expected"]={"margins":[1,1]}

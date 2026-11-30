@@ -1,6 +1,6 @@
 {
   "format": "Permansson.M04.CandidateEvidence.v1",
-  "status": "SOURCE_CANDIDATE_COMPILER_PENDING",
+  "status": "IMPORT_HEADER_REPAIRED_COMPILER_PENDING",
   "baseline": "cb1bebe2463298f02aa14abe3228554f4675ca81",
   "baseline_tree": "d94f97be19a331de596a0ac6fb30d9f568016453",
   "protected_provider_blobs": {
@@ -93,7 +93,7 @@
   "authenticated_ci_receipt": false,
   "genuine_checkout_census": false,
   "local_lean_execution": false,
-  "postmerge_136": "PENDING",
+  "postmerge_136": "PASS_6_OF_6",
   "independent_arithmetic": {
     "status": "PASS_EXACT_FINITE_ENUMERATION",
     "scope": "all 16 rows, all ordered distinct state pairs, absorbing classes, both comparison starts, margins and bound; independent exact integer/dyadic arithmetic in connector runtime; not Lean or Python suite",
@@ -113,5 +113,91 @@
       2
     ],
     "bound": 4
+  },
+  "revision": 2,
+  "prior_failed_execution": {
+    "head": "688a485e845a16aef25932ae7b0cf111879afd66",
+    "synthetic_merge": "a5f7ad8a5a34ec7a1fc61f564410cf0b4530129e",
+    "executed_tree": "167971a1560ccb5ae54692e40532f35c8fac3526",
+    "run_id": 46484307232,
+    "job_id": 142079638296,
+    "attempt": 1,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "diagnostic": "PermanssonResearch.lean:793:0: invalid 'import' command, it must be used in the beginning of the file",
+    "new_modules_compiled": "NOT_REACHED",
+    "research_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "negative_controls": "NOT_REACHED",
+    "independent_accepted": false
+  },
+  "postmerge_136_observed": {
+    "head": "cb1bebe2463298f02aa14abe3228554f4675ca81",
+    "tree": "d94f97be19a331de596a0ac6fb30d9f568016453",
+    "run_id": 46478410634,
+    "job_id": 142058758773,
+    "conclusion": "SUCCESS",
+    "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+    "research_tests_passed": 2343,
+    "target_axiom_records": 51,
+    "negative_controls_expected_rejection": 5,
+    "research_import_coverage": 722,
+    "workflows_passed": 6,
+    "workflows_total": 6,
+    "independent_accepted": false
+  },
+  "repair": {
+    "scope": "Import header relocation, additive regression, evidence and work-order reconciliation; no Lean module proof edits",
+    "source_modules_unchanged": {
+      "PermanssonResearch/Perturbation/FourProcessFactorizationCountermodel.lean": "9f08e25e422d1195721d35686bee8280a9e4bca6",
+      "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean": "148a249632a6724250c06fabe5cb187d905ca9ba",
+      "PermanssonResearch/Perturbation/FourProcessFactorizationPremises.lean": "d7393ef95d26cc041c826f1590d93f4ccc43e955"
+    },
+    "root_preflight": {
+      "scope": "STRUCTURAL_HEADER_AND_TREE_INVENTORY_ONLY",
+      "status": "PASS",
+      "direct_research_imports": 725,
+      "missing": 0,
+      "duplicates": 0,
+      "existing_import_order_preserved": true,
+      "base_documentation_preserved": true,
+      "independent_mutation_replay": [
+        {
+          "id": "historical",
+          "reason": "import after module documentation"
+        },
+        {
+          "id": "missing",
+          "reason": "direct research import inventory mismatch"
+        },
+        {
+          "id": "duplicate",
+          "reason": "duplicate imports"
+        },
+        {
+          "id": "foreign",
+          "reason": "direct research import inventory mismatch"
+        },
+        {
+          "id": "body",
+          "reason": "non-import in research header"
+        },
+        {
+          "id": "unterminated",
+          "reason": "research root documentation terminator"
+        }
+      ],
+      "python_regression": "ADDED_NOT_EXECUTED_IN_CONNECTOR_RUNTIME",
+      "new_test_methods": 1,
+      "expected_integrated_tests": 2354
+    },
+    "forbidden_changes": [
+      "protected workflows",
+      "proof obligations",
+      "negative classifier",
+      "dependency pins",
+      "historical acceptance decisions"
+    ],
+    "fresh_ci_required": true
   }
 }
