@@ -1,0 +1,155 @@
+{
+  "format": "Permansson.M04.FourProcessFixture.v1",
+  "scope": "NEUTRAL_FINITE_DETERMINISTIC",
+  "phase": [
+    0,
+    2
+  ],
+  "world": [
+    0,
+    1
+  ],
+  "actions": [
+    "reset0",
+    "trigger"
+  ],
+  "metric": "product_max",
+  "primitives": {
+    "baseline": "reset0",
+    "intervention": "trigger",
+    "world_reset": 0,
+    "world_trigger": "old_phase/2",
+    "original_update_reset": 0,
+    "original_update_trigger": 2,
+    "perturbed_update_reset": 0,
+    "perturbed_update_trigger": "old_phase"
+  },
+  "order": [
+    "M",
+    "J(M)",
+    "Mt",
+    "Jt(Mt)"
+  ],
+  "comparison": [
+    [
+      0,
+      0
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "fallback": 0,
+  "expected": {
+    "rows": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    ],
+    "values": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "margins": [
+      1,
+      0
+    ],
+    "fixed_counts": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "contraction": [
+      "0",
+      "1/2",
+      "0",
+      "1"
+    ],
+    "defects": [
+      0,
+      2
+    ],
+    "bound": 4
+  }
+}
