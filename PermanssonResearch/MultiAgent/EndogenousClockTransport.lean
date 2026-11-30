@@ -55,7 +55,7 @@ theorem history_atom {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]
   rw [StrategicWorldModel.oneStepHistoryKernel, compProd_atom,
     StrategicWorldModel.actionWorldKernel, compProd_atom] <;> rfl
 
-private theorem clock_pair_atom (μ : Measure S2) [IsProbabilityMeasure μ]
+private theorem clock_pair_atom [DecidableEq T] (μ : Measure S2) [IsProbabilityMeasure μ]
     (s : S2) (t u : T) :
     (μ.prod (Measure.dirac t)) {(s,u)} = μ {s} * (if u = t then 1 else 0) := by
   classical
@@ -93,7 +93,7 @@ noncomputable def chronologicalHistory
 
 /-- Every actual lifted history atom has the original action/world/update
 mass multiplied by the declared clock indicator. -/
-theorem actual_history_atom
+theorem actual_history_atom [DecidableEq T]
     (G : TwoPlayerGenerator S0 S1 S2 X A1 A2)
     (P : Kernel (WorldInput (GameState S0 S1 S2) X (A1 × A2)) X) [IsMarkovKernel P]
     (a : T → PlayerTwoMechanism S0 S1 S2 X A1 A2)

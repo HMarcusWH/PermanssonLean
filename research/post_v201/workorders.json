@@ -188,7 +188,7 @@
       "id": "M-03",
       "case": "original_45/F-02",
       "criterion": "F1-P03",
-      "status": "CANDIDATE_IMPLEMENTED_LIVE_EXECUTION_PENDING",
+      "status": "CANDIDATE_REPAIRED_LIVE_EXECUTION_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -243,7 +243,19 @@
       "reconciliation": "research/paper_closures/post_v201/F02_RECONCILIATION.md",
       "evidence_manifest": "research/paper_closures/post_v201/f02_evidence_manifest.json",
       "historical_disposition": "PARTIAL_SCOPE",
-      "independent_accepted": false
+      "independent_accepted": false,
+      "last_observed_ci": {
+        "head": "15386f296c911cb899682c880c8af588f9ebd9e3",
+        "run_id": 46447174555,
+        "job_id": 141947588588,
+        "conclusion": "FAILURE",
+        "stage": "RESEARCH_BUILD",
+        "failed_declaration": "update_clock_mass",
+        "reason": "MISSING_STATEMENT_LEVEL_DECIDABLE_EQ",
+        "research_regressions": "SKIPPED",
+        "independent_accepted": false
+      },
+      "repair_scope": "Add statement-local DecidableEq T instances for three generic indicator declarations; no proof-body, mathematical scope, diagnostic or workflow changes."
     }
   ],
   "not_in_scope": [

@@ -33,8 +33,8 @@
     "lake-manifest.json": "e98358df88565d8a4eaf5bd9b3237b102aa7159d"
   },
   "candidate_source_blobs": {
-    "PermanssonResearch/MultiAgent/EndogenousClock.lean": "ef0f07003ce2c24dce3b4de766e51039508df481",
-    "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean": "71c1eadea2ea1b8f8bf4371701d5a17efcda377d",
+    "PermanssonResearch/MultiAgent/EndogenousClock.lean": "48c0c237df3d3d7169f918604e9ea0c91d1ea20c",
+    "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean": "e757ea6e4477b63748fad4815ef2206f394ade96",
     "PermanssonResearch/MultiAgent/ClockAutonomy.lean": "89ce5f741f0cf4af6709accaef6af70bc2ca0a04",
     "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean": "d6ee41b7775f8d11d51c52b99080d20b6a2dcca3",
     "verification/research/test_endogenous_clock.py": "6e7adeab09761dfed2274c4143108cf90afbf908",
@@ -125,5 +125,63 @@
   "status": "CANDIDATE_ONLY",
   "independent_accepted": false,
   "authenticated_ci_receipt": false,
-  "publication_authorized": false
+  "publication_authorized": false,
+  "candidate_revision": 2,
+  "historical_ci_observations": [
+    {
+      "pr_head": "15386f296c911cb899682c880c8af588f9ebd9e3",
+      "executed_synthetic_merge": "8cbd435e944f576afc866d616d96525f3a231111",
+      "tree": "5191f838e32a9fe137a356bedffb6c3ec5c6d12b",
+      "run_id": 46447174555,
+      "job_id": 141947588588,
+      "conclusion": "FAILURE",
+      "failed_step": "Build research library and audit its transitive axioms",
+      "failed_module": "PermanssonResearch.MultiAgent.EndogenousClock",
+      "failed_declaration": "update_clock_mass",
+      "location": "PermanssonResearch/MultiAgent/EndogenousClock.lean:101:49",
+      "diagnostic": "failed to synthesize instance of type class Decidable (u = next i)",
+      "followup_diagnostic": "unsolved goals: (if u = next i then 1 else 0) = sorry () (elaboration recovery)",
+      "other_pr_workflows_passed": 6,
+      "pr_workflows_total": 7,
+      "research_regressions": "SKIPPED",
+      "named_declaration_audit": "NOT_EXECUTED",
+      "semantic_negative_probes": "NOT_EXECUTED",
+      "source_snapshot": {
+        "PermanssonResearch/MultiAgent/EndogenousClock.lean": "ef0f07003ce2c24dce3b4de766e51039508df481",
+        "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean": "71c1eadea2ea1b8f8bf4371701d5a17efcda377d",
+        "PermanssonResearch/MultiAgent/ClockAutonomy.lean": "89ce5f741f0cf4af6709accaef6af70bc2ca0a04",
+        "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean": "d6ee41b7775f8d11d51c52b99080d20b6a2dcca3",
+        "verification/research/test_endogenous_clock.py": "6e7adeab09761dfed2274c4143108cf90afbf908",
+        "verification/research/test_endogenous_clock_lean.py": "4cede0b95ceb4364eb46f1e86a9c0513e8ae0c33"
+      },
+      "authenticated_ci_receipt": false,
+      "independent_accepted": false
+    }
+  ],
+  "repair_observations": {
+    "scope": "Explicit decidable equality instances at the three generic equality-indicator theorem statements; proof bodies and all other source content unchanged.",
+    "changes": [
+      {
+        "path": "PermanssonResearch/MultiAgent/EndogenousClock.lean",
+        "old": "ef0f07003ce2c24dce3b4de766e51039508df481",
+        "sha": "48c0c237df3d3d7169f918604e9ea0c91d1ea20c",
+        "anchors": [
+          "theorem update_clock_mass [DecidableEq T]"
+        ]
+      },
+      {
+        "path": "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean",
+        "old": "71c1eadea2ea1b8f8bf4371701d5a17efcda377d",
+        "sha": "e757ea6e4477b63748fad4815ef2206f394ade96",
+        "anchors": [
+          "private theorem clock_pair_atom [DecidableEq T] (",
+          "theorem actual_history_atom [DecidableEq T]"
+        ]
+      }
+    ],
+    "validation": "Exact anchored replacements and inverse text comparison to prior connector source; not compiler execution.",
+    "positive_and_negative_gate": "UNCHANGED",
+    "local_lean": "NOT_EXECUTED",
+    "new_head_ci": "PENDING"
+  }
 }

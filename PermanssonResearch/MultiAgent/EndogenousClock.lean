@@ -94,7 +94,7 @@ theorem inherited_exogeneity (G : TwoPlayerGenerator S0 S1 S2 X A1 A2)
 
 /-- The probability of each declared next clock value is exactly its
 deterministic indicator, measured on the genuine private update kernel. -/
-theorem update_clock_mass
+theorem update_clock_mass [DecidableEq T]
     (a : T → PlayerTwoMechanism S0 S1 S2 X A1 A2)
     (next : ClockInput S0 S1 S2 X A1 A2 T → T)
     (i : ClockInput S0 S1 S2 X A1 A2 T) (u : T) :
