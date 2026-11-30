@@ -4,6 +4,7 @@ from itertools import product
 from pathlib import Path
 import json
 import re
+import subprocess
 import unittest
 
 FIXTURE = Path(__file__).with_name("a04_four_process_fixture.json")
@@ -44,6 +45,38 @@ def check_research_root(source, expected):
     if found != set(expected):
         raise ValueError("direct research import inventory mismatch")
     return len(found)
+
+
+# Exact merged predecessor of M-04. This regression is deliberately scoped to
+# additive research-root changes; it does not change the historical A2 guard.
+ADDITIVE_ROOT_BASE = "cb1bebe2463298f02aa14abe3228554f4675ca81"
+ADDITIVE_ROOT_BASE_TREE = "d94f97be19a331de596a0ac6fb30d9f568016453"
+ADDITIVE_ROOT_BASE_BLOB = "f9a4983dbb9fc7cd47473f2bdce734cf21cb13b9"
+
+
+def check_exact_additive_root(source, predecessor, new_imports):
+    """Remove only complete, unique new import lines in the header.
+
+    No whitespace normalization: inherited bytes, including separators and
+    documentation, must survive exactly. The full historical identity audit
+    still runs independently in its own existing tests.
+    """
+    marker = ROOT_DOC.encode("utf-8")
+    if source.count(marker) != 1:
+        raise ValueError("root documentation boundary")
+    header, _ = source.split(marker)
+    lines = source.splitlines(keepends=True)
+    header_lines = (header + b"\n").splitlines(keepends=True)
+    new_imports = set(new_imports)
+    if not new_imports:
+        raise ValueError("empty additive import set")
+    for line in new_imports:
+        if lines.count(line) != 1 or header_lines.count(line) != 1:
+            raise ValueError("additive import multiplicity or placement")
+    residual = b"".join(line for line in lines if line not in new_imports)
+    if residual != predecessor:
+        raise ValueError("predecessor root differs")
+    return len(new_imports)
 
 
 def reconstruct(f):
@@ -180,6 +213,56 @@ class A04Arithmetic(unittest.TestCase):
         for label, mutated, diagnostic in mutations:
             with self.subTest(label=label), self.assertRaisesRegex(ValueError, diagnostic):
                 check_research_root(mutated, expected)
+
+    def test_exact_additive_root_preserves_predecessor_bytes(self):
+        def git(*args):
+            return subprocess.check_output(
+                ["git", "--no-replace-objects", "-C", str(ROOT), *args],
+                timeout=60)
+
+        def research_paths(rev):
+            raw = git("ls-tree", "-r", "-z", "--name-only", rev,
+                      "--", "PermanssonResearch/")
+            return {p.decode("utf-8", "strict") for p in raw.split(b"\0")
+                    if p.endswith(b".lean")}
+
+        self.assertEqual(git("rev-parse", ADDITIVE_ROOT_BASE + "^{tree}").strip(),
+                         ADDITIVE_ROOT_BASE_TREE.encode("ascii"))
+        git("merge-base", "--is-ancestor", ADDITIVE_ROOT_BASE, "HEAD")
+        self.assertEqual(git("rev-parse", ADDITIVE_ROOT_BASE + ":PermanssonResearch.lean").strip(),
+                         ADDITIVE_ROOT_BASE_BLOB.encode("ascii"))
+        predecessor = git("show", ADDITIVE_ROOT_BASE + ":PermanssonResearch.lean")
+        source = (ROOT / "PermanssonResearch.lean").read_bytes()
+        self.assertEqual(source, git("show", "HEAD:PermanssonResearch.lean"))
+        old, current = research_paths(ADDITIVE_ROOT_BASE), research_paths("HEAD")
+        self.assertTrue(old <= current)
+        new_imports = {("import " + p.removesuffix(".lean").replace("/", ".") + "\n").encode("utf-8")
+                       for p in current - old}
+        self.assertEqual(check_exact_additive_root(source, predecessor, new_imports), len(new_imports))
+
+        # Recreate the actual revision-3 failure, not a generic invalid import.
+        first = b"import PermanssonResearch.Perturbation.FourProcessFactorizationModel\n"
+        self.assertIn(first, new_imports)
+        self.assertEqual(source.count(first), 1)
+        removed = source.replace(first, b"", 1)
+        mutations = [
+            ("extra_separator", source.replace(first, b"\n" + first, 1),
+             "predecessor root differs"),
+            ("missing", removed, "additive import multiplicity or placement"),
+            ("duplicate", source.replace(first, first + first, 1),
+             "additive import multiplicity or placement"),
+            ("after_doc", removed + first, "additive import multiplicity or placement"),
+            ("inherited_edit", source.replace(
+                b"import PermanssonResearch.ApplicationBridge.EquilibriumReceipt\n",
+                b"import PermanssonResearch.ApplicationBridge.EquilibriumReceipt \n", 1),
+             "predecessor root differs"),
+            ("documentation_edit", source.replace(
+                b"# PermanssonResearch\n", b"# PermanssonResearch revised\n", 1),
+             "root documentation boundary"),
+        ]
+        for label, mutated, diagnostic in mutations:
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, diagnostic):
+                check_exact_additive_root(mutated, predecessor, new_imports)
 
     def test_expected_values_are_not_inputs(self):
         f=dict(self.f); f["expected"]={"margins":[1,1]}

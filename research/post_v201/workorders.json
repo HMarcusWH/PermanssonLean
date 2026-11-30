@@ -359,7 +359,7 @@
       "id": "M-04",
       "case": "original_45/A-04",
       "criterion": "A3-F01",
-      "status": "MODEL_ENUMERATION_AND_PROJECTIONS_REPAIRED_LIVE_EXECUTION_PENDING",
+      "status": "MATHEMATICAL_CANDIDATE_PASS_ROOT_COMPATIBILITY_REPAIRED_LIVE_EXECUTION_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -461,50 +461,97 @@
       "historical_disposition": "PARTIAL_SCOPE",
       "independent_accepted": false,
       "last_observed_ci": {
-        "head": "27538a96e2aa98ff8f68ab23caf607a694af1e02",
-        "synthetic_merge": "45f45264d0e3ab7ad68bf3c99f4c18194dcd31e4",
-        "executed_tree": "203b4e3ad4edb0295829371f1def0ce78a9758b9",
-        "run_id": 46495801652,
-        "job_id": 142120278140,
+        "head": "34c0df1d492b666eb8011d4dfd27ff4591da6288",
+        "synthetic_merge": "3c0eb25843ce48081952cd0870ccd232990d1b25",
+        "executed_tree": "ae3e4df27c8d4dcd7b7c3dbee4bb2ee90615cdea",
+        "run_id": 46501337629,
+        "job_id": 142139872023,
         "attempt": 1,
         "conclusion": "FAILURE",
-        "stage": "RESEARCH_BUILD",
-        "failed_module": "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean",
-        "diagnostics": [
+        "stage": "RESEARCH_REGRESSIONS",
+        "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+        "research_build": "PASS",
+        "research_build_jobs": 4536,
+        "new_modules_compiled": 3,
+        "research_tests_total": 2354,
+        "research_tests_passed": 2351,
+        "research_test_failures": 1,
+        "research_test_errors": 2,
+        "m04_tests_passed": 11,
+        "target_axiom_records": 56,
+        "negative_controls_expected_rejection": 6,
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "failed_tests": [
           {
-            "line": 17,
-            "declaration": "Phase",
-            "error": "Tactic rewrite failed in generated Fintype derivation"
+            "test": "test_localized_prefix_compiler.LocalizedCompilerIntegration.test_actual_final_source_and_semantic_mutations",
+            "outcome": "ERROR",
+            "diagnostic": "A2 historical/current compiler proof or semantic negative missing"
           },
           {
-            "line": 21,
-            "declaration": "Bit",
-            "error": "Tactic rewrite failed in generated Fintype derivation"
+            "test": "test_pr113_disposable_transition_rehearsal.RealDisposableRehearsalTests.test_exact_current_source_25_to_30_in_detached_git_worktree",
+            "outcome": "ERROR",
+            "diagnostic": "Research root differs from exact historical A2 import bridge"
           },
           {
-            "line": 94,
-            "declaration": "matched_action_replacement",
-            "error": "(kernel) deterministic timeout"
-          },
-          {
-            "line": 97,
-            "declaration": "update_held_fixed",
-            "error": "(kernel) deterministic timeout"
+            "test": "test_pr113_a2_successor_compiler.SuccessorA2CompilerExecution.test_real_current_source_positive_and_negative_lean",
+            "outcome": "FAIL",
+            "diagnostic": "Research root differs from exact historical A2 import bridge"
           }
         ],
-        "warnings": [
+        "workflows_passed": 5,
+        "workflows_total": 6,
+        "workflow_observation": [
           {
-            "line": 127,
-            "diagnostic": "Unnecessary tactic sequencing"
+            "name": "Executable verification",
+            "id": 46501337653,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+          },
+          {
+            "name": "Lean",
+            "id": 46501337532,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 46501337576,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+          },
+          {
+            "name": "Research integrity",
+            "id": 46501337776,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+          },
+          {
+            "name": "Application contract",
+            "id": 46501337847,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46501337629,
+            "status": "completed",
+            "conclusion": "failure",
+            "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
           }
         ],
-        "dependent_modules": "NOT_REACHED",
-        "research_regressions": "SKIPPED",
-        "target_axiom_audit": "NOT_REACHED",
-        "negative_controls": "NOT_REACHED",
+        "authenticated_ci_receipt": false,
         "independent_accepted": false
       },
-      "repair_scope": "Explicit finite enumerations; transparent constant target family; fixed-target replacement projection; existing hold-fixed update theorem; sequencing cleanup; additive audit inventory",
+      "repair_scope": "Remove exactly one extra import separator byte; additive predecessor compatibility regression; preserve successful mathematical evidence and failed infrastructure execution",
       "root_preflight": {
         "scope": "STRUCTURAL_HEADER_AND_TREE_INVENTORY_ONLY",
         "status": "PASS",
@@ -587,6 +634,234 @@
         "local_lean_execution": false,
         "local_python_execution": false,
         "expected_integrated_tests": 2354
+      },
+      "execution_history": [
+        {
+          "head": "688a485e845a16aef25932ae7b0cf111879afd66",
+          "synthetic_merge": "a5f7ad8a5a34ec7a1fc61f564410cf0b4530129e",
+          "executed_tree": "167971a1560ccb5ae54692e40532f35c8fac3526",
+          "run_id": 46484307232,
+          "job_id": 142079638296,
+          "attempt": 1,
+          "conclusion": "FAILURE",
+          "stage": "RESEARCH_BUILD",
+          "diagnostic": "PermanssonResearch.lean:793:0: invalid 'import' command, it must be used in the beginning of the file",
+          "new_modules_compiled": "NOT_REACHED",
+          "research_regressions": "SKIPPED",
+          "target_axiom_audit": "NOT_REACHED",
+          "negative_controls": "NOT_REACHED",
+          "independent_accepted": false
+        },
+        {
+          "head": "27538a96e2aa98ff8f68ab23caf607a694af1e02",
+          "synthetic_merge": "45f45264d0e3ab7ad68bf3c99f4c18194dcd31e4",
+          "executed_tree": "203b4e3ad4edb0295829371f1def0ce78a9758b9",
+          "run_id": 46495801652,
+          "job_id": 142120278140,
+          "attempt": 1,
+          "conclusion": "FAILURE",
+          "stage": "RESEARCH_BUILD",
+          "failed_module": "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean",
+          "diagnostics": [
+            {
+              "line": 17,
+              "declaration": "Phase",
+              "error": "Tactic rewrite failed in generated Fintype derivation"
+            },
+            {
+              "line": 21,
+              "declaration": "Bit",
+              "error": "Tactic rewrite failed in generated Fintype derivation"
+            },
+            {
+              "line": 94,
+              "declaration": "matched_action_replacement",
+              "error": "(kernel) deterministic timeout"
+            },
+            {
+              "line": 97,
+              "declaration": "update_held_fixed",
+              "error": "(kernel) deterministic timeout"
+            }
+          ],
+          "warnings": [
+            {
+              "line": 127,
+              "diagnostic": "Unnecessary tactic sequencing"
+            }
+          ],
+          "dependent_modules": "NOT_REACHED",
+          "research_regressions": "SKIPPED",
+          "target_axiom_audit": "NOT_REACHED",
+          "negative_controls": "NOT_REACHED",
+          "independent_accepted": false
+        },
+        {
+          "head": "34c0df1d492b666eb8011d4dfd27ff4591da6288",
+          "synthetic_merge": "3c0eb25843ce48081952cd0870ccd232990d1b25",
+          "executed_tree": "ae3e4df27c8d4dcd7b7c3dbee4bb2ee90615cdea",
+          "run_id": 46501337629,
+          "job_id": 142139872023,
+          "attempt": 1,
+          "conclusion": "FAILURE",
+          "stage": "RESEARCH_REGRESSIONS",
+          "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+          "research_build": "PASS",
+          "research_build_jobs": 4536,
+          "new_modules_compiled": 3,
+          "research_tests_total": 2354,
+          "research_tests_passed": 2351,
+          "research_test_failures": 1,
+          "research_test_errors": 2,
+          "m04_tests_passed": 11,
+          "target_axiom_records": 56,
+          "negative_controls_expected_rejection": 6,
+          "allowed_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "failed_tests": [
+            {
+              "test": "test_localized_prefix_compiler.LocalizedCompilerIntegration.test_actual_final_source_and_semantic_mutations",
+              "outcome": "ERROR",
+              "diagnostic": "A2 historical/current compiler proof or semantic negative missing"
+            },
+            {
+              "test": "test_pr113_disposable_transition_rehearsal.RealDisposableRehearsalTests.test_exact_current_source_25_to_30_in_detached_git_worktree",
+              "outcome": "ERROR",
+              "diagnostic": "Research root differs from exact historical A2 import bridge"
+            },
+            {
+              "test": "test_pr113_a2_successor_compiler.SuccessorA2CompilerExecution.test_real_current_source_positive_and_negative_lean",
+              "outcome": "FAIL",
+              "diagnostic": "Research root differs from exact historical A2 import bridge"
+            }
+          ],
+          "workflows_passed": 5,
+          "workflows_total": 6,
+          "workflow_observation": [
+            {
+              "name": "Executable verification",
+              "id": 46501337653,
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+            },
+            {
+              "name": "Lean",
+              "id": 46501337532,
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+            },
+            {
+              "name": "Integrity portability",
+              "id": 46501337576,
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+            },
+            {
+              "name": "Research integrity",
+              "id": 46501337776,
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+            },
+            {
+              "name": "Application contract",
+              "id": 46501337847,
+              "status": "completed",
+              "conclusion": "success",
+              "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+            },
+            {
+              "name": "Research Lean",
+              "id": 46501337629,
+              "status": "completed",
+              "conclusion": "failure",
+              "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+            }
+          ],
+          "authenticated_ci_receipt": false,
+          "independent_accepted": false
+        }
+      ],
+      "root_compatibility_preflight": {
+        "scope": "EXACT_ADDITIVE_ROOT_AND_HISTORICAL_ROOT_COMPARISON_REPLAY",
+        "status": "PASS",
+        "bytes_removed": 1,
+        "predecessor": "cb1bebe2463298f02aa14abe3228554f4675ca81",
+        "predecessor_tree": "d94f97be19a331de596a0ac6fb30d9f568016453",
+        "predecessor_root_blob": "f9a4983dbb9fc7cd47473f2bdce734cf21cb13b9",
+        "exact_predecessor_recovery": true,
+        "historical_base": "674c1b557d99ab080afb65a797a99cb5840eab62",
+        "historical_tree": "b391f32f503f07bcfd7b29d8c24c1f9ad61eb19f",
+        "historical_root_blob": "13dafb1d5fe1930a2f7ed875c333179eaea07250",
+        "historical_replay": {
+          "predecessor": {
+            "pass": true,
+            "removed": 90,
+            "residual_characters": 38880,
+            "expected_characters": 38880
+          },
+          "failing": {
+            "pass": false,
+            "removed": 93,
+            "residual_characters": 38883,
+            "expected_characters": 38880
+          },
+          "corrected": {
+            "pass": true,
+            "removed": 93,
+            "residual_characters": 38880,
+            "expected_characters": 38880
+          }
+        },
+        "research_modules": 725,
+        "new_imports": 3,
+        "mutations_rejected": [
+          {
+            "id": "previous_failure",
+            "reason": "predecessor root differs"
+          },
+          {
+            "id": "missing",
+            "reason": "additive import multiplicity or placement"
+          },
+          {
+            "id": "duplicate",
+            "reason": "additive import multiplicity or placement"
+          },
+          {
+            "id": "after_doc",
+            "reason": "additive import multiplicity or placement"
+          },
+          {
+            "id": "inherited_edit",
+            "reason": "predecessor root differs"
+          },
+          {
+            "id": "documentation_edit",
+            "reason": "root documentation boundary"
+          }
+        ],
+        "python_regression": "ADDED_NOT_EXECUTED_IN_CONNECTOR_RUNTIME",
+        "expected_integrated_tests": 2355
+      },
+      "math_ci_observed": {
+        "head": "34c0df1d492b666eb8011d4dfd27ff4591da6288",
+        "checked_sha": "3c0eb25843ce48081952cd0870ccd232990d1b25",
+        "tree": "ae3e4df27c8d4dcd7b7c3dbee4bb2ee90615cdea",
+        "run_id": 46501337629,
+        "job_id": 142139872023,
+        "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+        "new_modules_compiled": 3,
+        "m04_tests_passed": 11,
+        "target_axiom_records": 56,
+        "negative_controls_expected_rejection": 6,
+        "independent_accepted": false
       }
     }
   ],
