@@ -1,6 +1,6 @@
 {
   "format": "Permansson.M04.CandidateEvidence.v1",
-  "status": "IMPORT_HEADER_REPAIRED_COMPILER_PENDING",
+  "status": "MODEL_ENUMERATION_AND_PROJECTIONS_REPAIRED_COMPILER_PENDING",
   "baseline": "cb1bebe2463298f02aa14abe3228554f4675ca81",
   "baseline_tree": "d94f97be19a331de596a0ac6fb30d9f568016453",
   "protected_provider_blobs": {
@@ -77,7 +77,10 @@
     "PermanssonResearch.Perturbation.FourProcessFactorization.no_fourth_regenerative_data",
     "PermanssonResearch.Perturbation.FourProcessFactorization.weakened_premises_hold",
     "PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one",
-    "PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac"
+    "PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.bitFintype",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq"
   ],
   "negative_controls": [
     "false_fourth_low",
@@ -114,7 +117,7 @@
     ],
     "bound": 4
   },
-  "revision": 2,
+  "revision": 3,
   "prior_failed_execution": {
     "head": "688a485e845a16aef25932ae7b0cf111879afd66",
     "synthetic_merge": "a5f7ad8a5a34ec7a1fc61f564410cf0b4530129e",
@@ -147,11 +150,61 @@
     "independent_accepted": false
   },
   "repair": {
-    "scope": "Import header relocation, additive regression, evidence and work-order reconciliation; no Lean module proof edits",
-    "source_modules_unchanged": {
-      "PermanssonResearch/Perturbation/FourProcessFactorizationCountermodel.lean": "9f08e25e422d1195721d35686bee8280a9e4bca6",
-      "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean": "148a249632a6724250c06fabe5cb187d905ca9ba",
-      "PermanssonResearch/Perturbation/FourProcessFactorizationPremises.lean": "d7393ef95d26cc041c826f1590d93f4ccc43e955"
+    "scope": "Explicit finite enumerations; transparent constant target family; fixed-target replacement projection; existing hold-fixed update theorem; sequencing cleanup; additive audit inventory",
+    "source_model_before": "148a249632a6724250c06fabe5cb187d905ca9ba",
+    "previous_repair": {
+      "scope": "Import header relocation, additive regression, evidence and work-order reconciliation; no Lean module proof edits",
+      "source_modules_unchanged": {
+        "PermanssonResearch/Perturbation/FourProcessFactorizationCountermodel.lean": "9f08e25e422d1195721d35686bee8280a9e4bca6",
+        "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean": "148a249632a6724250c06fabe5cb187d905ca9ba",
+        "PermanssonResearch/Perturbation/FourProcessFactorizationPremises.lean": "d7393ef95d26cc041c826f1590d93f4ccc43e955"
+      },
+      "root_preflight": {
+        "scope": "STRUCTURAL_HEADER_AND_TREE_INVENTORY_ONLY",
+        "status": "PASS",
+        "direct_research_imports": 725,
+        "missing": 0,
+        "duplicates": 0,
+        "existing_import_order_preserved": true,
+        "base_documentation_preserved": true,
+        "independent_mutation_replay": [
+          {
+            "id": "historical",
+            "reason": "import after module documentation"
+          },
+          {
+            "id": "missing",
+            "reason": "direct research import inventory mismatch"
+          },
+          {
+            "id": "duplicate",
+            "reason": "duplicate imports"
+          },
+          {
+            "id": "foreign",
+            "reason": "direct research import inventory mismatch"
+          },
+          {
+            "id": "body",
+            "reason": "non-import in research header"
+          },
+          {
+            "id": "unterminated",
+            "reason": "research root documentation terminator"
+          }
+        ],
+        "python_regression": "ADDED_NOT_EXECUTED_IN_CONNECTOR_RUNTIME",
+        "new_test_methods": 1,
+        "expected_integrated_tests": 2354
+      },
+      "forbidden_changes": [
+        "protected workflows",
+        "proof obligations",
+        "negative classifier",
+        "dependency pins",
+        "historical acceptance decisions"
+      ],
+      "fresh_ci_required": true
     },
     "root_preflight": {
       "scope": "STRUCTURAL_HEADER_AND_TREE_INVENTORY_ONLY",
@@ -191,13 +244,79 @@
       "new_test_methods": 1,
       "expected_integrated_tests": 2354
     },
-    "forbidden_changes": [
-      "protected workflows",
-      "proof obligations",
-      "negative classifier",
-      "dependency pins",
-      "historical acceptance decisions"
-    ],
+    "source_preflight": {
+      "scope": "STATIC_SOURCE_COMPARISON_ONLY",
+      "status": "PASS",
+      "original_model_theorem_headers_preserved": 14,
+      "new_helper": "PermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq",
+      "manual_fintype_instances": [
+        "PermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype",
+        "PermanssonResearch.Perturbation.FourProcessFactorization.bitFintype"
+      ],
+      "unchanged_sources": {
+        "PermanssonResearch/Perturbation/FourProcessFactorizationCountermodel.lean": "9f08e25e422d1195721d35686bee8280a9e4bca6",
+        "PermanssonResearch/Perturbation/FourProcessFactorizationPremises.lean": "d7393ef95d26cc041c826f1590d93f4ccc43e955",
+        "PermanssonResearch.lean": "e00fc7ed7e879e24aabb130ebc8017a26ede29d3",
+        "verification/research/a04_four_process_fixture.json": "552e9476f5973ce02feb450a52ff97a1f4ecec23",
+        "verification/research/test_a04_actual_four_process.py": "9c44b2385007805cdfc26ad98add13099a5fd58e",
+        "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717",
+        "PermanssonLean/Intervention/Apply.lean": "fb110329ed713141c0fdc824ffcea7c0fb113d27",
+        "PermanssonLean/Intervention/Family.lean": "4212a459be07591d49d6bc8a5867d2b589c31f90",
+        "PermanssonLean/Intervention/Replacement.lean": "730839ed4fde1ed9f411c011f1f84d1e6b806c6b"
+      },
+      "old_audit_targets_preserved": 53,
+      "new_audit_targets": 56,
+      "negative_probe_generation_and_classifier": "UNCHANGED",
+      "global_proof_resource_limits": "UNCHANGED",
+      "downstream_modules": "STATIC_REVIEW_ONLY_NO_CONFIRMED_FAILURES",
+      "local_lean_execution": false,
+      "local_python_execution": false,
+      "expected_integrated_tests": 2354
+    },
     "fresh_ci_required": true
+  },
+  "latest_failed_execution": {
+    "head": "27538a96e2aa98ff8f68ab23caf607a694af1e02",
+    "synthetic_merge": "45f45264d0e3ab7ad68bf3c99f4c18194dcd31e4",
+    "executed_tree": "203b4e3ad4edb0295829371f1def0ce78a9758b9",
+    "run_id": 46495801652,
+    "job_id": 142120278140,
+    "attempt": 1,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "failed_module": "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean",
+    "diagnostics": [
+      {
+        "line": 17,
+        "declaration": "Phase",
+        "error": "Tactic rewrite failed in generated Fintype derivation"
+      },
+      {
+        "line": 21,
+        "declaration": "Bit",
+        "error": "Tactic rewrite failed in generated Fintype derivation"
+      },
+      {
+        "line": 94,
+        "declaration": "matched_action_replacement",
+        "error": "(kernel) deterministic timeout"
+      },
+      {
+        "line": 97,
+        "declaration": "update_held_fixed",
+        "error": "(kernel) deterministic timeout"
+      }
+    ],
+    "warnings": [
+      {
+        "line": 127,
+        "diagnostic": "Unnecessary tactic sequencing"
+      }
+    ],
+    "dependent_modules": "NOT_REACHED",
+    "research_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "negative_controls": "NOT_REACHED",
+    "independent_accepted": false
   }
 }

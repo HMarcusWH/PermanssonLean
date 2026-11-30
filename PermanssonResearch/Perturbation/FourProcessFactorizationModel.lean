@@ -14,11 +14,21 @@ noncomputable section
 
 inductive Phase
   | low | high
-  deriving DecidableEq, Fintype, Inhabited
+  deriving DecidableEq, Inhabited
 
 inductive Bit
   | zero | one
-  deriving DecidableEq, Fintype, Inhabited
+  deriving DecidableEq, Inhabited
+
+/-- Explicit enumerations avoid the pinned compiler's generated finite-type
+proof reduction failure; both original two-element domains are retained. -/
+instance phaseFintype : Fintype Phase where
+  elems := {.low, .high}
+  complete p := by cases p <;> simp
+
+instance bitFintype : Fintype Bit where
+  elems := {.zero, .one}
+  complete b := by cases b <;> simp
 
 instance : MetricSpace Phase where
   dist x y := if x = y then 0 else 2
@@ -76,7 +86,9 @@ def model (p a : Bool) : StrategicWorldModel Phase Bit Bool where
   world := world
   world_isMarkov := by unfold world; infer_instance
 
-def family (p : Bool) : InterventionFamily (model p false) Unit where
+/-- Keep the constant action-selection target transparent at dependent
+replacement projections; the family body and admissibility are unchanged. -/
+abbrev family (p : Bool) : InterventionFamily (model p false) Unit where
   targetOf _ := .actionSelection
   admissible _ _ := True
 
@@ -91,12 +103,22 @@ def J (p : Bool) : AdmissibleStrategicIntervention (family p) where
 theorem intervention_applied (p : Bool) :
     (J p).intervention.apply = model p true := rfl
 
+/-- Project the literal common replacement in its fixed target type before
+comparing interventions whose baseline model indices differ. -/
+theorem J_replacement_eq (p : Bool) :
+    (show InterventionReplacement Phase Bit Bool .actionSelection from
+      (J p).intervention.replacement) = replacement := by
+  rfl
+
 theorem matched_action_replacement :
-    (J false).intervention.replacement = (J true).intervention.replacement := rfl
+    (J false).intervention.replacement = (J true).intervention.replacement := by
+  exact (J_replacement_eq false).trans (J_replacement_eq true).symm
 
 theorem update_held_fixed (p : Bool) :
     (J p).intervention.apply.generator.update = (model p false).generator.update := by
-  rw [intervention_applied] <;> rfl
+  change (applyReplacement (model p false) .actionSelection replacement).generator.update =
+    (model p false).generator.update
+  exact applyReplacement_actionSelection_update (model p false) replacement
 
 theorem four_models_same_physical :
     (model false false).world = (model true false).world ∧
@@ -124,7 +146,7 @@ theorem baseline_kernel_eq :
     (model false false).inducedKernel = (model true false).inducedKernel := by
   apply Kernel.ext
   intro y
-  rw [actual_four_process_rows,actual_four_process_rows] <;> rfl
+  rw [actual_four_process_rows,actual_four_process_rows]; rfl
 
 theorem step_twice (p a : Bool) (y : Y) :
     step p a (step p a y) = terminal p a y := by
