@@ -1,0 +1,57 @@
+{
+  "format": "Permansson.PostV201.X01CandidateEvidence.v1",
+  "base": "41775ba41eca7f199a7c1dec491d3d346840e86b",
+  "base_tree": "b18b883eb2fcdaabd2adea9efb05c6f3359ac8c0",
+  "original_source_blobs": {
+    "PermanssonResearch/X1/ExactMatrixTables.lean": "00dc4b1aa4a60f913a86113fa098f40ec16f6f5e",
+    "research/paper_closures/spec/certificates/x1_exact_tables.json": "0fb1daab233777e1e1affe1be815c21fd72711c1",
+    "research/paper_closures/x1_matrix_receipt.json": "a872f3df3aa68f5fc088c4bee9de7e0edec00055"
+  },
+  "candidate_sources": {
+    "verification/research/x1_normalized_literal_data.py": {
+      "sha256": "dad27d19fc98a848febb7a1a4f41260e4ed3d2473d8039ccc8334930f56ce803",
+      "git_blob": "12fd55d0c953cb9c39c019dcafb4dbfaff850062"
+    },
+    "verification/research/test_x1_normalized_literal_mutation.py": {
+      "sha256": "d0904b35efac911a9d4f184ef8a11c3995bfcc22ccf9b467946b1a08eca3bfe8",
+      "git_blob": "ad97fb4d80d8b8c2c4a3df6cd64465d109116e68"
+    }
+  },
+  "remote_data_observation": {
+    "matrix_count": 8,
+    "rows": 144,
+    "entries": 2592,
+    "certificate_equals_literal": true,
+    "original_normalized": true,
+    "mutant_normalized": true,
+    "changes": [
+      {
+        "model": "E/baseline",
+        "row": 0,
+        "column": 0,
+        "old": "3/4",
+        "new": "1/2"
+      },
+      {
+        "model": "E/baseline",
+        "row": 0,
+        "column": 1,
+        "old": "1/4",
+        "new": "1/2"
+      }
+    ]
+  },
+  "local_observations": {
+    "source": "reconstructed full literal rows from connector; not a real checkout",
+    "python_checks_normal": 11,
+    "python_checks_optimized": 11,
+    "p0_synthetic_normal": 12,
+    "p0_synthetic_optimized": 12,
+    "genuine_census": "NOT_EXECUTED",
+    "lean": "NOT_EXECUTED",
+    "exact_head_ci": "NOT_OBSERVED_AT_CREATION"
+  },
+  "status": "CANDIDATE_ONLY",
+  "independent_accepted": false,
+  "publication_authorized": false
+}
