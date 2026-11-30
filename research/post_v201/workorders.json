@@ -380,7 +380,8 @@
         "PermanssonResearch.Perturbation.FourProcessFactorization.no_fourth_strict_contraction",
         "PermanssonResearch.Perturbation.FourProcessFactorization.no_fourth_regenerative_data",
         "PermanssonResearch.Perturbation.FourProcessFactorization.weakened_premises_hold",
-        "PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one"
+        "PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one",
+        "PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac"
       ],
       "negative_controls": [
         "false_fourth_low",

@@ -96,8 +96,7 @@ theorem matched_action_replacement :
 
 theorem update_held_fixed (p : Bool) :
     (J p).intervention.apply.generator.update = (model p false).generator.update := by
-  rw [intervention_applied]
-  rfl
+  rw [intervention_applied] <;> rfl
 
 theorem four_models_same_physical :
     (model false false).world = (model true false).world ∧
@@ -119,14 +118,13 @@ theorem actual_four_process_rows (p a : Bool) (y : Y) :
     (fun _ => by simp [model, Kernel.const_apply])
     (fun _ => by simp [model,world,Kernel.deterministic_apply])
     (fun _ => by simp [model,Kernel.deterministic_apply]) y
-  simpa [step,worldFn,updateFn,z0] using hh
+  cases a <;> simpa [step,worldFn,updateFn,z0] using hh
 
 theorem baseline_kernel_eq :
     (model false false).inducedKernel = (model true false).inducedKernel := by
   apply Kernel.ext
   intro y
-  rw [actual_four_process_rows,actual_four_process_rows]
-  rfl
+  rw [actual_four_process_rows,actual_four_process_rows] <;> rfl
 
 theorem step_twice (p a : Bool) (y : Y) :
     step p a (step p a y) = terminal p a y := by

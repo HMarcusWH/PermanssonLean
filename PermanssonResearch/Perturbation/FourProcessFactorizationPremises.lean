@@ -135,9 +135,8 @@ def DJ_model : ContractivePerturbation (model false true).inducedKernel
   finite := ⟨0,W1DualLE.refl _⟩
 
 def DJ : ContractivePerturbation (J false).intervention.apply.inducedKernel
-    (J true).intervention.apply.inducedKernel := by
-  rw [intervention_applied,intervention_applied]
-  exact DJ_model
+    (J true).intervention.apply.inducedKernel :=
+  DJ_model
 
 theorem DJ_targets :
     DJ.π = Measure.dirac z1 ∧ DJ.πt = Measure.dirac z1 := by
@@ -162,7 +161,7 @@ theorem no_fourth_regenerative_data :
     have hm := congrArg (fun μ : Measure Y => μ E) (D.mixture y)
     change (model true true).inducedKernel y E =
       (ENNReal.ofReal (1-D.r) • D.seed.toMeasure + ENNReal.ofReal D.r • D.residual y) E at hm
-    simp only [hz,Measure.add_apply,Measure.smul_apply,smul_eq_mul] at hm
+    simp only [hz,Measure.add_apply,Measure.smul_apply,smul_eq_mul,hE] at hm
     have hprod := (add_eq_zero.mp hm.symm).1
     exact (mul_eq_zero.mp hprod).resolve_left hpositive
   have h0 : D.seed.toMeasure {z0} = 0 := by

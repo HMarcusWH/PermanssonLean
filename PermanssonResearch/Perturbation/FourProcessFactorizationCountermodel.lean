@@ -91,8 +91,7 @@ theorem orbit_occupation (p a : Bool) (y : Y) :
   have havg := hpoint.cesaro.comp hidx
   refine havg.congr fun n => ?_
   rw [descriptorEmpirical_eq_spec,RegimeExit.integral_empiricalOccupation_eq_average
-    spec _ (n+1) _ f.continuous.measurable]
-  rfl
+    spec _ (n+1) _ f.continuous.measurable] <;> rfl
 
 theorem actual_occupation_limits (p a : Bool) (y : Y) :
     ∀ᵐ w ∂(model p a).pathLaw (Measure.dirac y),
@@ -115,30 +114,25 @@ theorem actual_property_value (p a : Bool) (y : Y) :
 
 theorem baseline_value (p : Bool) (y : Y) :
     baselinePropertyValue ψ (model p false) y = 0 := by
-  rw [actual_property_value]
-  rfl
+  rw [actual_property_value] <;> rfl
 
 theorem original_treated_value (y : Y) :
     intervenedPropertyValue ψ (J false).intervention y = 1 := by
   change baselinePropertyValue ψ (J false).intervention.apply y = 1
-  rw [intervention_applied,actual_property_value]
-  rfl
+  rw [intervention_applied,actual_property_value] <;> rfl
 
 theorem perturbed_treated_value (y : Y) :
     intervenedPropertyValue ψ (J true).intervention y = score (phaseBit y.1) := by
   change baselinePropertyValue ψ (J true).intervention.apply y = _
-  rw [intervention_applied,actual_property_value]
-  rfl
+  rw [intervention_applied,actual_property_value] <;> rfl
 
 theorem perturbed_treated_low :
     intervenedPropertyValue ψ (J true).intervention z0 = 0 := by
-  rw [perturbed_treated_value]
-  rfl
+  rw [perturbed_treated_value] <;> rfl
 
 theorem perturbed_treated_high :
     intervenedPropertyValue ψ (J true).intervention z1 = 1 := by
-  rw [perturbed_treated_value]
-  rfl
+  rw [perturbed_treated_value] <;> rfl
 
 theorem stationary_output (y : Y) :
     Φ ((Measure.dirac y).map descriptor) = score (descriptor y) := by

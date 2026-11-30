@@ -76,7 +76,8 @@
     "PermanssonResearch.Perturbation.FourProcessFactorization.no_fourth_strict_contraction",
     "PermanssonResearch.Perturbation.FourProcessFactorization.no_fourth_regenerative_data",
     "PermanssonResearch.Perturbation.FourProcessFactorization.weakened_premises_hold",
-    "PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one"
+    "PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac"
   ],
   "negative_controls": [
     "false_fourth_low",
@@ -92,5 +93,25 @@
   "authenticated_ci_receipt": false,
   "genuine_checkout_census": false,
   "local_lean_execution": false,
-  "postmerge_136": "PENDING"
+  "postmerge_136": "PENDING",
+  "independent_arithmetic": {
+    "status": "PASS_EXACT_FINITE_ENUMERATION",
+    "scope": "all 16 rows, all ordered distinct state pairs, absorbing classes, both comparison starts, margins and bound; independent exact integer/dyadic arithmetic in connector runtime; not Lean or Python suite",
+    "fixture_blob": "552e9476f5973ce02feb450a52ff97a1f4ecec23",
+    "margins": [
+      1,
+      0
+    ],
+    "contraction": [
+      "0",
+      "1/2",
+      "0",
+      "1"
+    ],
+    "defects": [
+      0,
+      2
+    ],
+    "bound": 4
+  }
 }
