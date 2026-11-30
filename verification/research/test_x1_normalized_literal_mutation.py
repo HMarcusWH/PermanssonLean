@@ -60,7 +60,7 @@ theorem rejected_actual_entry :
     mutantMatrix false false false ((0,0),false) ((0,0),false) =
       entry false false false ((0,0),false) ((0,0),false) := by
   rw [← matrix_eq_entry, mutant_corner, baseline_corner_literal]
-  decide +kernel
+  norm_num
 """
 NAMES = ["mutant_nonnegative", "mutant_normalized", "mutant_corner", "mutant_entry_differs"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -105,7 +105,10 @@ def probe(block, negative=False):
     # Keep all positive source bytes and append an isolated negative theorem.
     extra = f"\nnamespace {NS}\nopen PermanssonResearch.X1 PermanssonResearch.X1.InterventionNumerics\n" + NEGATIVE + f"\nend {NS}\n"
     first = len(positive.splitlines()) + 1
-    return positive + extra, targets, (first, first + len(extra.splitlines()))
+    lines = extra.splitlines()
+    start = lines.index("theorem rejected_actual_entry :")
+    stop = lines.index("  norm_num")
+    return positive + extra, targets, (first + start, first + stop)
 
 
 def check_axioms(output, names):
@@ -123,15 +126,34 @@ def check_axioms(output, names):
     return {k: sorted(v) for k, v in found.items()}
 
 
-def semantic_rejection(code, output, span):
-    if code == 0 or INVALID.search(output):
+def semantic_rejection(code, output, span, expected_path="WrongNormalizedLiteral.lean"):
+    # An ordinary Lean proof error exits 1. Signals, abnormal process exits,
+    # and nonconclusive tactic failures cannot certify a false proposition.
+    if code != 1 or INVALID.search(output):
         return False
-    errors = re.findall(r"(?m)^(.+?):(\d+):\d+: error:", output)
-    return (len(errors) == 1 and errors[0][0].endswith("WrongNormalizedLiteral.lean")
-            and span[0] <= int(errors[0][1]) <= span[1]
-            and bool(re.search(r"Tactic `decide` proved that the proposition[\s\S]*?is false|"
-                               r"unsolved goals[\s\S]*?⊢ False", output)))
-
+    if re.search(r"did not reduce to .isTrue. or .isFalse.|Reduction got stuck|"
+                 r"Tactic .decide. failed for proposition", output, re.I):
+        return False
+    headers = list(re.finditer(
+        r"(?m)^(?:(?P<path>[^\r\n]+?):(?P<line>\d+):\d+: )?"
+        r"(?P<kind>error|warning|info):[ \t]*", output))
+    errors = [i for i, h in enumerate(headers) if h.group("kind") == "error"]
+    if len(errors) != 1:
+        return False
+    i = errors[0]
+    error = headers[i]
+    path, line = error.group("path"), error.group("line")
+    if path is None or line is None:
+        return False
+    if os.path.normcase(os.path.normpath(path)) != os.path.normcase(os.path.normpath(str(expected_path))):
+        return False
+    if not span[0] <= int(line) <= span[1]:
+        return False
+    end = headers[i + 1].start() if i + 1 < len(headers) else len(output)
+    body = output[error.end():end].strip()
+    # The only accepted diagnostic is the closed false goal left by norm_num
+    # at the designated theorem. A message elsewhere cannot supply this goal.
+    return re.fullmatch(r"unsolved goals[ \t]*\r?\n[ \t]*⊢ False", body) is not None
 
 def run_audit(root, output_dir, timeout=600):
     """Execute in a real source checkout; retain raw probes/logs outside source."""
@@ -212,7 +234,7 @@ def run_audit(root, output_dir, timeout=600):
         require(code == 0 and not INVALID.search(log), "mutant stochasticity proof failed: " + log[-1500:])
         report["axioms"] = check_axioms(log, names)
         code, log = execute("negative", command + [str(neg)])
-        require(semantic_rejection(code, log, span), "not the intended negative: " + log[-1500:])
+        require(semantic_rejection(code, log, span, neg), "not the intended negative: " + log[-1500:])
         report["negative_diagnostic"] = log[-3000:]
         require(git("rev-parse", "HEAD").decode().strip() == report["head"], "source head changed")
         require(all(digest((root / p).read_bytes()) == h for p, h in report["sources"].items()), "source bytes changed")
@@ -268,7 +290,11 @@ class X1NormalizedLiteralMutation(unittest.TestCase):
         self.assertEqual(len(names), len(set(names)))
         self.assertNotIn("rejected_actual_entry", positive)
         self.assertIn("rejected_actual_entry", negative)
-        self.assertEqual(span[0], len(positive.splitlines()) + 1)
+        self.assertGreater(span[0], len(positive.splitlines()))
+        negative_lines = negative.splitlines()
+        self.assertEqual(negative_lines[span[0] - 1], "theorem rejected_actual_entry :")
+        self.assertEqual(negative_lines[span[1] - 1], "  norm_num")
+        self.assertNotIn("decide +kernel", negative_lines[span[0] - 1:span[1]])
         logs = "'a' depends on axioms: [propext]\n'b' does not depend on any axioms"
         self.assertEqual(check_axioms(logs, ["a", "b"]), {"a": ["propext"], "b": []})
         for invalid in (logs + "\n'a' does not depend on any axioms",
@@ -277,14 +303,50 @@ class X1NormalizedLiteralMutation(unittest.TestCase):
                 check_axioms(invalid, ["a", "b"])
 
     def test_diagnostic_classifier(self):
-        good = "WrongNormalizedLiteral.lean:10:2: error: Tactic `decide` proved that the proposition\n  1/2 = 3/4\nis false"
+        good = "WrongNormalizedLiteral.lean:10:2: error: unsolved goals\n⊢ False"
         self.assertTrue(semantic_rejection(1, good, (9, 12)))
-        for code, log, span in [(0, good, (9, 12)), (1, good, (20, 22)),
-                               (1, good + "\nunknown identifier", (9, 12)),
-                               (1, good + "\nWrongNormalizedLiteral.lean:2:2: error: other", (9, 12)),
-                               (1, good + "\nOther.lean:3:1: error: other", (9, 12)),
-                               (1, "out of memory", (9, 12))]:
-            self.assertFalse(semantic_rejection(code, log, span))
+        self.assertTrue(semantic_rejection(1, "info: earlier #check\n" + good +
+                                           "\nwarning: manifest out of date", (9, 12)))
+        self.assertTrue(semantic_rejection(1, good.replace("\n", "\r\n"), (9, 12)))
+        for code, log, span in [
+                (0, good, (9, 12)), (-9, good, (9, 12)), (2, good, (9, 12)),
+                (1, good, (20, 22)), (1, good + "\nunknown identifier", (9, 12)),
+                (1, good + "\nWrongNormalizedLiteral.lean:2:2: error: other", (9, 12)),
+                (1, good + "\nOther.lean:3:1: error: other", (9, 12)),
+                (1, "out of memory", (9, 12)), (1, good + "\nerror: other", (9, 12)),
+                (1, good.replace("WrongNormalizedLiteral.lean", "/foreign/WrongNormalizedLiteral.lean"), (9, 12)),
+                (1, good + "\n⊢ True", (9, 12)),
+                (1, good.replace("⊢ False", "⊢ Falsehood"), (9, 12))]:
+            with self.subTest(code=code, log=log, span=span):
+                self.assertFalse(semantic_rejection(code, log, span))
+        self.assertTrue(semantic_rejection(1, "/actual/" + good, (9, 12),
+                                           "/actual/WrongNormalizedLiteral.lean"))
+        self.assertFalse(semantic_rejection(1, "/foreign/" + good, (9, 12),
+                                            "/actual/WrongNormalizedLiteral.lean"))
+
+    def test_actual_ci_stuck_decision_is_not_rejection(self):
+        # Run 46340016890, job 141589209593, attempt 1: exact diagnostic
+        # header and principal message from the historical failed probe.
+        path = ("/home/runner/work/_temp/permansson-x1-normalized-pf7lot8u/"
+                "candidate/WrongNormalizedLiteral.lean")
+        failed = (f"{path}:212:2: error: Tactic `decide` failed for proposition\n"
+                  "  1 / 2 = 3 / 4\n"
+                  "because its `Decidable` instance\n"
+                  "  instDecidableEqRat (1 / 2) (3 / 4)\n"
+                  "did not reduce to `isTrue` or `isFalse`.\n\n"
+                  "Reduction got stuck at the `Decidable` instance\n")
+        self.assertFalse(semantic_rejection(1, failed, (203, 215), path))
+        self.assertFalse(semantic_rejection(1, failed + "⊢ False", (203, 215), path))
+
+    def test_diagnostic_cannot_borrow_false_goal(self):
+        prefix = "WrongNormalizedLiteral.lean:10:2: error: "
+        for body in ("unsolved goals\n⊢ True\nwarning: unrelated\n⊢ False",
+                     "unknown diagnostic\ninfo: unsolved goals\n⊢ False",
+                     "unsolved goals\n⊢ False\n⊢ 1 = 2",
+                     "Tactic `decide` proved that the proposition\n  1/2 = 3/4\nis false",
+                     "unsolved goals\n⊢ Falsehood"):
+            with self.subTest(body=body):
+                self.assertFalse(semantic_rejection(1, prefix + body, (9, 12)))
 
     def test_complete_stochastic_mutation_live_lean(self):
         timeout = int(os.environ.get("PERMANSSON_X1_CHECK_TIMEOUT", "600"))

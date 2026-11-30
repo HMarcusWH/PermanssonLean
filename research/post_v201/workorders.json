@@ -4,8 +4,60 @@
   "baseline": "41775ba41eca7f199a7c1dec491d3d346840e86b",
   "baseline_tree": "b18b883eb2fcdaabd2adea9efb05c6f3359ac8c0",
   "work_orders": [
-    {"id": "P0", "status": "REMOTE_BASELINE_OBSERVED_LOCAL_CHECKOUT_BLOCKED", "synthetic_tests_per_mode": 12, "genuine_checkout_census": "NOT_EXECUTED", "compiled_provider_census": "NOT_EXECUTED"},
-    {"id": "M-01", "case": "original_45/X-01", "criterion": "R2-A01", "status": "CANDIDATE_IMPLEMENTED_LIVE_EXECUTION_PENDING", "depends_on": ["P0"], "providers": ["PermanssonResearch/X1/ExactMatrixTables.lean", "PermanssonResearch/X1/InterventionNumericalBridge.lean"], "required_theorems": ["matrix_eq_entry", "matrix_atom_eq", "protocol_atom_eq"], "candidate_tests": ["verification/research/test_x1_normalized_literal_mutation.py"], "checker": "verification/research/x1_normalized_literal_data.py", "reconciliation": "research/paper_closures/post_v201/X01_RECONCILIATION.md", "evidence_manifest": "research/paper_closures/post_v201/x1_evidence_manifest.json", "historical_disposition": "PENDING", "independent_accepted": false}
+    {
+      "id": "P0",
+      "status": "REMOTE_BASELINE_OBSERVED_LOCAL_CHECKOUT_BLOCKED",
+      "synthetic_tests_per_mode": 12,
+      "genuine_checkout_census": "NOT_EXECUTED",
+      "compiled_provider_census": "NOT_EXECUTED"
+    },
+    {
+      "id": "M-01",
+      "case": "original_45/X-01",
+      "criterion": "R2-A01",
+      "status": "CANDIDATE_REPAIRED_LIVE_EXECUTION_PENDING",
+      "depends_on": [
+        "P0"
+      ],
+      "providers": [
+        "PermanssonResearch/X1/ExactMatrixTables.lean",
+        "PermanssonResearch/X1/InterventionNumericalBridge.lean"
+      ],
+      "required_theorems": [
+        "matrix_eq_entry",
+        "matrix_atom_eq",
+        "protocol_atom_eq"
+      ],
+      "candidate_tests": [
+        "verification/research/test_x1_normalized_literal_mutation.py"
+      ],
+      "checker": "verification/research/x1_normalized_literal_data.py",
+      "reconciliation": "research/paper_closures/post_v201/X01_RECONCILIATION.md",
+      "evidence_manifest": "research/paper_closures/post_v201/x1_evidence_manifest.json",
+      "historical_disposition": "PENDING",
+      "independent_accepted": false,
+      "last_observed_ci": {
+        "head": "4ba628bb5767e99bb7fb14c9aadd0b2de8096b03",
+        "run_id": 46340016890,
+        "job_id": 141589209593,
+        "conclusion": "FAILURE",
+        "positive_probe": "PASS",
+        "negative_probe": "NONCONCLUSIVE_REDUCTION",
+        "full_regressions": {
+          "tests": 2325,
+          "errors": 1
+        },
+        "independent_accepted": false
+      },
+      "repair_scope": "Negative proof normalization and strict diagnostic classifier; previous successful proofs and all original contracts preserved."
+    }
   ],
-  "not_in_scope": ["M-02 and later closure work", "new application profiles", "Rust", "independent acceptance", "publication", "merge authorization"]
+  "not_in_scope": [
+    "M-02 and later closure work",
+    "new application profiles",
+    "Rust",
+    "independent acceptance",
+    "publication",
+    "merge authorization"
+  ]
 }

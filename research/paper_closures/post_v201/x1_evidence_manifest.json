@@ -13,8 +13,8 @@
       "git_blob": "12fd55d0c953cb9c39c019dcafb4dbfaff850062"
     },
     "verification/research/test_x1_normalized_literal_mutation.py": {
-      "sha256": "d0904b35efac911a9d4f184ef8a11c3995bfcc22ccf9b467946b1a08eca3bfe8",
-      "git_blob": "ad97fb4d80d8b8c2c4a3df6cd64465d109116e68"
+      "sha256": "d2709a4e8db85bb509583a8852a26cbb7b5beac850abff2588bbd1daf17c2abb",
+      "git_blob": "0d441de6417c2f485f75f2cd0b105c02b1b0d717"
     }
   },
   "remote_data_observation": {
@@ -53,5 +53,67 @@
   },
   "status": "CANDIDATE_ONLY",
   "independent_accepted": false,
-  "publication_authorized": false
+  "publication_authorized": false,
+  "candidate_revision": 2,
+  "historical_ci_observations": [
+    {
+      "pr_head": "4ba628bb5767e99bb7fb14c9aadd0b2de8096b03",
+      "executed_synthetic_merge": "11014512b5082f6c127b753b9541e93a1a5c5387",
+      "tree": "b70ee5120b49d2a8584a0681ab412f1e898a955e",
+      "run_id": 46340016890,
+      "job_id": 141589209593,
+      "attempt": 1,
+      "url": "https://github.com/HMarcusWH/PermanssonLean/actions/runs/46340016890/job/141589209593",
+      "source_snapshot": {
+        "verification/research/x1_normalized_literal_data.py": {
+          "sha256": "dad27d19fc98a848febb7a1a4f41260e4ed3d2473d8039ccc8334930f56ce803",
+          "git_blob": "12fd55d0c953cb9c39c019dcafb4dbfaff850062"
+        },
+        "verification/research/test_x1_normalized_literal_mutation.py": {
+          "sha256": "d0904b35efac911a9d4f184ef8a11c3995bfcc22ccf9b467946b1a08eca3bfe8",
+          "git_blob": "ad97fb4d80d8b8c2c4a3df6cd64465d109116e68"
+        }
+      },
+      "conclusion": "FAILURE",
+      "research_library_build_and_transitive_axiom_audit": "PASS",
+      "tests": 2325,
+      "errors": 1,
+      "failures": 0,
+      "failed_test": "test_complete_stochastic_mutation_live_lean",
+      "executions": {
+        "compiler_version": 0,
+        "render_check": 0,
+        "original": 0,
+        "positive": 0,
+        "negative": 1
+      },
+      "positive_proofs": [
+        "mutant_nonnegative",
+        "mutant_normalized",
+        "mutant_corner",
+        "mutant_entry_differs"
+      ],
+      "target_axiom_records": 7,
+      "negative_classification": "NONCONCLUSIVE_DECIDABLE_REDUCTION_REJECTED",
+      "negative_log_sha256": "692fb2fb7100103f6ce4521ff9d9c6d38b028389c62bde56ed3d2a10625b5a37",
+      "negative_probe_sha256": "ea990d2325f606753a30dcefa2428fca30f0519a99cacdcad0b95eb3e33de97b",
+      "authenticated_ci_receipt": false,
+      "independent_accepted": false
+    }
+  ],
+  "repair_observations": {
+    "basis": "Local execution of exact extracted INVALID/classifier/three diagnostic test methods, SHA256 checked against the candidate Git blob; not a genuine repository checkout, not a full suite or Lean execution.",
+    "normal_python_methods": 3,
+    "optimized_python_methods": 3,
+    "failed": 0,
+    "extracted_section_sha256": {
+      "invalid": "e1b374fe6614024a008d2da8f768d13ffc59ac30cb177918f089b50ba722160c",
+      "classifier": "52fc62fa630115ad3d89998bce63c6849fe57db767471571d3e4d44fadcc83f3",
+      "tests": "91329ab7d8c7ccb47124492c89781c5a30435af90c52060dde6976bbe84a996d"
+    },
+    "positive_lean_proof_text_preserved": true,
+    "new_negative_tactic": "norm_num",
+    "diagnostic_contract": "Exactly one error at the precise probe path and theorem span, exit code 1, body consists solely of unsolved goals / False. Nonconclusive stuck reduction is rejected.",
+    "full_compiler_and_exact_head_ci": "PENDING"
+  }
 }
