@@ -107,7 +107,8 @@ theorem treatment_is_closedLoop :
 
 theorem treatment_same_world :
     ((generator (game false) schedule treatedNext).toModel (PrivateClock.physical world)).world =
-      ((generator (game true) schedule treatedNext).toModel (PrivateClock.physical world)).world := rfl
+      ((generator (game true) schedule treatedNext).toModel (PrivateClock.physical world)).world := by
+  simp only [TwoPlayerGenerator.toModel_world]
 
 /-- Mass of the actually sampled mark: (b,c), realized world c, next phase u.
 This is the actual frozen oneStepHistoryKernel, not a separately declared table. -/
@@ -122,8 +123,9 @@ theorem actual_mark_mass (b : Bool) (next : I → Bool) (c old u : Bool) :
   simp [state,input,game,player,schedule,world,PrivateClock.drop,PrivateClock.phase,
     TwoPlayerGenerator.toModel,TwoPlayerGenerator.toGenerator_action_apply,
     TwoPlayerGenerator.toGenerator_update_apply,TwoPlayerGenerator.openLoop,
-    Kernel.const_apply,Kernel.deterministic_apply,Measure.dirac_prod_dirac,Measure.dirac_apply',
-    Set.indicator_apply,Pi.one_apply]
+    Kernel.const_apply,Kernel.deterministic_apply,Measure.dirac_prod_dirac,Measure.dirac_apply']
+  all_goals
+    split_ifs <;> simp_all
 
 theorem baseline_mark_stalls : markMass false treatedNext false false false = 1 := by
   simp [actual_mark_mass,treatedNext,input,state,PrivateClock.phase]
@@ -157,7 +159,7 @@ theorem finite_stalled_not_advancing :
     (anchor schedule advancing).action (state true false) {true} = 1 ∧
       (anchor schedule stalled).action (state false false) {true} = 0 := by
   constructor <;> simp [anchor_action,schedule,state,PrivateClock.phase,
-    Kernel.const_apply,Measure.dirac_apply',Set.indicator_apply,Pi.one_apply]
+    Kernel.const_apply,Measure.dirac_apply']
 
 end
 end PermanssonResearch.MultiAgent.EndogenousClock.Fixture

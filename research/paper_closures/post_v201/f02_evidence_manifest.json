@@ -36,7 +36,7 @@
     "PermanssonResearch/MultiAgent/EndogenousClock.lean": "48c0c237df3d3d7169f918604e9ea0c91d1ea20c",
     "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean": "e757ea6e4477b63748fad4815ef2206f394ade96",
     "PermanssonResearch/MultiAgent/ClockAutonomy.lean": "89ce5f741f0cf4af6709accaef6af70bc2ca0a04",
-    "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean": "d6ee41b7775f8d11d51c52b99080d20b6a2dcca3",
+    "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean": "58a20e53b5364d2b11be11474676fe86aaa7e137",
     "verification/research/test_endogenous_clock.py": "6e7adeab09761dfed2274c4143108cf90afbf908",
     "verification/research/test_endogenous_clock_lean.py": "4cede0b95ceb4364eb46f1e86a9c0513e8ae0c33"
   },
@@ -52,13 +52,6 @@
     "postmerge": {
       "head": "61be544805dea00f9c674057604fa5834a340f64",
       "workflows": [
-        {
-          "name": "Research Lean",
-          "id": 46442007796,
-          "status": "in_progress",
-          "conclusion": null,
-          "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
-        },
         {
           "name": "Lean",
           "id": 46442007864,
@@ -93,9 +86,25 @@
           "status": "completed",
           "conclusion": "success",
           "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+        },
+        {
+          "name": "Research Lean",
+          "id": 46442007796,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
         }
       ],
-      "passed": 5
+      "passed": 6,
+      "research_run_id": 46442007796,
+      "research_job_id": 141929269925,
+      "research_tests_passed": 2334,
+      "imported_research_modules": 718,
+      "observed_e05_candidate_execution": "PASS_CANDIDATE_EXECUTION",
+      "e05_target_axiom_records": 36,
+      "e05_expected_negative_rejections": 4,
+      "authenticated_ci_receipt": false,
+      "independent_accepted": false
     }
   },
   "local_observations": {
@@ -126,7 +135,7 @@
   "independent_accepted": false,
   "authenticated_ci_receipt": false,
   "publication_authorized": false,
-  "candidate_revision": 2,
+  "candidate_revision": 3,
   "historical_ci_observations": [
     {
       "pr_head": "15386f296c911cb899682c880c8af588f9ebd9e3",
@@ -156,9 +165,93 @@
       },
       "authenticated_ci_receipt": false,
       "independent_accepted": false
+    },
+    {
+      "pr_head": "3e18be0ef1f7b1a2e9fd78f899e6683a3d2a0b50",
+      "executed_synthetic_merge": "ae97381c8b9cd00fd85f40e234dd2e4638b72cfa",
+      "tree": "e5e9c2510ba27e6c58e9966683d6c72a8543b55e",
+      "run_id": 46454863581,
+      "job_id": 141974959298,
+      "attempt": 1,
+      "conclusion": "FAILURE",
+      "failed_step": "Build research library and audit its transitive axioms",
+      "successful_module_builds": [
+        {
+          "path": "PermanssonResearch/MultiAgent/EndogenousClock.lean",
+          "blob": "48c0c237df3d3d7169f918604e9ea0c91d1ea20c",
+          "seconds": 2
+        },
+        {
+          "path": "PermanssonResearch/MultiAgent/ClockAutonomy.lean",
+          "blob": "89ce5f741f0cf4af6709accaef6af70bc2ca0a04",
+          "seconds": 2.6
+        },
+        {
+          "path": "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean",
+          "blob": "e757ea6e4477b63748fad4815ef2206f394ade96",
+          "seconds": 3.4
+        }
+      ],
+      "failed_module": "PermanssonResearch.MultiAgent.EndogenousClockFixture",
+      "errors": [
+        {
+          "declaration": "treatment_same_world",
+          "location": "EndogenousClockFixture.lean:108:8",
+          "diagnostic": "(kernel) deterministic timeout"
+        },
+        {
+          "declaration": "actual_mark_mass",
+          "location": "EndogenousClockFixture.lean:119:79",
+          "diagnostic": "unsolved goals: two printed identical conditional equalities",
+          "interpretation": "likely different elaborated decidability instances; not asserted as a compiler-confirmed cause"
+        }
+      ],
+      "unused_simp_args": [
+        "Set.indicator_apply",
+        "Pi.one_apply"
+      ],
+      "other_pr_workflows_passed": 6,
+      "pr_workflows_total": 7,
+      "research_regressions": "SKIPPED",
+      "named_declaration_audit": "NOT_EXECUTED",
+      "semantic_negative_probes": "NOT_EXECUTED",
+      "source_snapshot": {
+        "PermanssonResearch/MultiAgent/EndogenousClock.lean": "48c0c237df3d3d7169f918604e9ea0c91d1ea20c",
+        "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean": "e757ea6e4477b63748fad4815ef2206f394ade96",
+        "PermanssonResearch/MultiAgent/ClockAutonomy.lean": "89ce5f741f0cf4af6709accaef6af70bc2ca0a04",
+        "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean": "d6ee41b7775f8d11d51c52b99080d20b6a2dcca3",
+        "verification/research/test_endogenous_clock.py": "6e7adeab09761dfed2274c4143108cf90afbf908",
+        "verification/research/test_endogenous_clock_lean.py": "4cede0b95ceb4364eb46f1e86a9c0513e8ae0c33"
+      },
+      "authenticated_ci_receipt": false,
+      "independent_accepted": false
     }
   ],
   "repair_observations": {
+    "scope": "Fixture-only proof repairs and removal of unused simp arguments. No changes to theorem propositions, fixtures' definitions, three compiled generic modules, 51 named audits, five negative controls or shared rejection classifier.",
+    "path": "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean",
+    "old_blob": "d6ee41b7775f8d11d51c52b99080d20b6a2dcca3",
+    "new_blob": "58a20e53b5364d2b11be11474676fe86aaa7e137",
+    "repairs": [
+      {
+        "declaration": "treatment_same_world",
+        "change": "Use simp only [TwoPlayerGenerator.toModel_world] to avoid broad definitional reduction."
+      },
+      {
+        "declaration": "actual_mark_mass",
+        "change": "Keep actual history atom expansion; split residual conditional goals and simplify cases."
+      },
+      {
+        "declaration": "finite_stalled_not_advancing",
+        "change": "Remove two unused simp arguments; preserve proof strategy."
+      }
+    ],
+    "validation": "Anchored source edits reversed and compared with prior connector source exactly. New Lean execution not performed locally.",
+    "positive_and_negative_gate": "UNCHANGED",
+    "local_lean": "NOT_EXECUTED",
+    "new_head_ci": "PENDING"
+  },
+  "previous_repair_observations": {
     "scope": "Explicit decidable equality instances at the three generic equality-indicator theorem statements; proof bodies and all other source content unchanged.",
     "changes": [
       {
@@ -182,6 +275,6 @@
     "validation": "Exact anchored replacements and inverse text comparison to prior connector source; not compiler execution.",
     "positive_and_negative_gate": "UNCHANGED",
     "local_lean": "NOT_EXECUTED",
-    "new_head_ci": "PENDING"
+    "new_head_ci": "PARTIAL_SUCCESS: three generic modules compiled; fixture build failed"
   }
 }

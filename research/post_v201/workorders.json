@@ -96,7 +96,7 @@
       "id": "M-02",
       "case": "original_45/E-05",
       "criterion": "APP-E05",
-      "status": "MERGED_TECHNICAL_SCOPE_PR_CI_PASS_POSTMERGE_PENDING",
+      "status": "MERGED_TECHNICAL_SCOPE_PR_AND_POSTMERGE_CI_PASS",
       "depends_on": [
         "P0"
       ],
@@ -132,20 +132,13 @@
         "target_axiom_records": 36,
         "negative_controls_expected_rejection": 4,
         "independent_accepted": false,
-        "postmerge_status": "PENDING"
+        "postmerge_status": "PASS_6_OF_6"
       },
       "postmerge_workflow_observation": {
         "head": "61be544805dea00f9c674057604fa5834a340f64",
-        "passed": 5,
+        "passed": 6,
         "total": 6,
         "runs": [
-          {
-            "name": "Research Lean",
-            "id": 46442007796,
-            "status": "in_progress",
-            "conclusion": null,
-            "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
-          },
           {
             "name": "Lean",
             "id": 46442007864,
@@ -180,15 +173,34 @@
             "status": "completed",
             "conclusion": "success",
             "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46442007796,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
           }
         ]
+      },
+      "postmerge_ci_observed": {
+        "head": "61be544805dea00f9c674057604fa5834a340f64",
+        "run_id": 46442007796,
+        "job_id": 141929269925,
+        "conclusion": "SUCCESS",
+        "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+        "research_tests_passed": 2334,
+        "target_axiom_records": 36,
+        "negative_controls_expected_rejection": 4,
+        "workflows_passed": 6,
+        "workflows_total": 6
       }
     },
     {
       "id": "M-03",
       "case": "original_45/F-02",
       "criterion": "F1-P03",
-      "status": "CANDIDATE_REPAIRED_LIVE_EXECUTION_PENDING",
+      "status": "CANDIDATE_FIXTURE_REPAIRED_LIVE_EXECUTION_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -207,8 +219,8 @@
       },
       "stronger_extension": {
         "scope": "FINITE_DETERMINISTIC_INPUT_DEPENDENT_PRIVATE_CLOCK_CONDITIONAL_PRODUCT",
-        "status": "SOURCE_CANDIDATE_NOT_COMPILED_LOCALLY",
-        "marked_one_step": "PROPOSED_WHOLE_MEASURE_EQUALITY",
+        "status": "THREE_GENERIC_MODULES_COMPILED_FIXTURE_REPAIR_PENDING_VERIFICATION",
+        "marked_one_step": "WHOLE_MEASURE_THEOREM_COMPILED_PRIOR_CANDIDATE",
         "full_path": "AUGMENTED_STATE_INFINITE_LAW_ONLY",
         "general_measurable_endogenous": "DEFERRED",
         "stochastic_clock_kernel": "DEFERRED"
@@ -245,17 +257,25 @@
       "historical_disposition": "PARTIAL_SCOPE",
       "independent_accepted": false,
       "last_observed_ci": {
-        "head": "15386f296c911cb899682c880c8af588f9ebd9e3",
-        "run_id": 46447174555,
-        "job_id": 141947588588,
+        "head": "3e18be0ef1f7b1a2e9fd78f899e6683a3d2a0b50",
+        "run_id": 46454863581,
+        "job_id": 141974959298,
         "conclusion": "FAILURE",
         "stage": "RESEARCH_BUILD",
-        "failed_declaration": "update_clock_mass",
-        "reason": "MISSING_STATEMENT_LEVEL_DECIDABLE_EQ",
+        "successful_module_builds": [
+          "PermanssonResearch/MultiAgent/EndogenousClock.lean",
+          "PermanssonResearch/MultiAgent/ClockAutonomy.lean",
+          "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean"
+        ],
+        "failed_module": "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean",
+        "failed_declarations": [
+          "treatment_same_world",
+          "actual_mark_mass"
+        ],
         "research_regressions": "SKIPPED",
         "independent_accepted": false
       },
-      "repair_scope": "Add statement-local DecidableEq T instances for three generic indicator declarations; no proof-body, mathematical scope, diagnostic or workflow changes."
+      "repair_scope": "Fixture-only named world projection and explicit conditional proof cases; three successfully compiled modules and all tests unchanged."
     }
   ],
   "not_in_scope": [
