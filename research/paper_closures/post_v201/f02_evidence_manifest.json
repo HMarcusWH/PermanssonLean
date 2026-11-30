@@ -1,0 +1,280 @@
+{
+  "format": "Permansson.PostV201.F02CandidateEvidence.v1",
+  "base": "61be544805dea00f9c674057604fa5834a340f64",
+  "base_tree": "34249d1eb9feb1177937ef766be0a42079eae698",
+  "baseline_entries": 2413,
+  "baseline_research_modules": 718,
+  "baseline_active_workflows": 26,
+  "work_order": "M-03",
+  "case": "original_45/F-02",
+  "criterion": "F1-P03",
+  "historical_disposition": "PARTIAL_SCOPE",
+  "original_source_blobs": {
+    "PermanssonResearch/MultiAgent/PrivateClock.lean": "a4972707d735a5c2ed32da521d7f33cd5dba8ea2",
+    "PermanssonResearch/MultiAgent/PrivateClockTransport.lean": "58a0fd62e184642b010d03e0c0b0534c286a81db",
+    "PermanssonResearch/MultiAgent/MeasurableNatPrivateClock.lean": "709e8c490ae50f4075ee30f881bc61a135c39a53",
+    "PermanssonResearch/MultiAgent/MeasurableNatClockTransport.lean": "3e92196a9db3ba2ca0e6908ea84f6e0cedf6bdd8",
+    "PermanssonResearch/MultiAgent/MeasurableNatClockFixture.lean": "d9f5012a3bd81e44fdd6a7d2abadd70c0120ea65",
+    "PermanssonResearch/MultiAgent/Protocols.lean": "ea38c5498e85c03d24c6cc6a553a5f33cde406f2",
+    "PermanssonResearch/MultiAgent/ChronologicalPathLaw.lean": "f8cc631874da0a04efb96d1709c11f7dcb61fc46",
+    "PermanssonResearch/MultiAgent/AutonomousKey.lean": "0a60e1f9c3a2c0bd0b4d09a14a0b484739b4d0da",
+    "PermanssonLean/StrategicWorld/InducedKernel.lean": "9d8c1d37665e085c86e328477ba9b953d9b9fbba",
+    "verification/research/test_paper_measurable_clock_lean.py": "650d81d79ae79904839e88cf5122537fcdbda1c3",
+    "verification/research/test_final_closure_more_false_semantics_lean.py": "280bdc30032539b023753b75738f578d9960f5b5",
+    "verification/research/test_f1_multiagent_protocols.py": "a3fed94b4ac4da7d65c609eaf815814f8cbb1676",
+    "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717",
+    "PermanssonResearch/MultiAgent/NatPrivateClockTransport.lean": "39319594b412c66dd101bc2e9885a461ca584b82",
+    "PermanssonResearch/MultiAgent/StrictMA2Obstruction.lean": "6d3505b5df0fb6f72938356376feb662eb7ba93c",
+    "PermanssonResearch/MultiAgent/ProductGame.lean": "5b66e6b064a15cba9ad1f93e206951841d558716",
+    "research/paper_closures/MEASURABLE_NAT_CLOCK_SCOPE.md": "86b2b9303e41ecfe68aba61a5e129fc33b037a81",
+    "research/paper_closures/post_merge_112/acceptance_case_source_map.json": "50aad61d037a3ee9c5f4dc97ca73081f9b186f93",
+    "docs/paper2/RESIDUAL_STATUS.md": "023f80f121a970a5575e811aba3f38c8a65fa86a",
+    "lean-toolchain": "12359f928f18e4a89ebd1444a0310b025931b17d",
+    "lake-manifest.json": "e98358df88565d8a4eaf5bd9b3237b102aa7159d"
+  },
+  "candidate_source_blobs": {
+    "PermanssonResearch/MultiAgent/EndogenousClock.lean": "48c0c237df3d3d7169f918604e9ea0c91d1ea20c",
+    "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean": "e757ea6e4477b63748fad4815ef2206f394ade96",
+    "PermanssonResearch/MultiAgent/ClockAutonomy.lean": "89ce5f741f0cf4af6709accaef6af70bc2ca0a04",
+    "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean": "58a20e53b5364d2b11be11474676fe86aaa7e137",
+    "verification/research/test_endogenous_clock.py": "6e7adeab09761dfed2274c4143108cf90afbf908",
+    "verification/research/test_endogenous_clock_lean.py": "4cede0b95ceb4364eb46f1e86a9c0513e8ae0c33"
+  },
+  "prior_evidence": {
+    "pr_135": {
+      "head": "5394f1476f3dee858cc2fbfd302cbf51cb35fdad",
+      "synthetic": "ad07a88e8c9c56e70e66c8050418fea75cdbb53e",
+      "run_id": 46424015639,
+      "job_id": 141866223772,
+      "research_tests_passed": 2334,
+      "original_f02_regressions_passed": true
+    },
+    "postmerge": {
+      "head": "61be544805dea00f9c674057604fa5834a340f64",
+      "workflows": [
+        {
+          "name": "Lean",
+          "id": 46442007864,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+        },
+        {
+          "name": "Application contract",
+          "id": 46442007747,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+        },
+        {
+          "name": "Research integrity",
+          "id": 46442007767,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+        },
+        {
+          "name": "Executable verification",
+          "id": 46442007853,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+        },
+        {
+          "name": "Integrity portability",
+          "id": 46442007830,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+        },
+        {
+          "name": "Research Lean",
+          "id": 46442007796,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+        }
+      ],
+      "passed": 6,
+      "research_run_id": 46442007796,
+      "research_job_id": 141929269925,
+      "research_tests_passed": 2334,
+      "imported_research_modules": 718,
+      "observed_e05_candidate_execution": "PASS_CANDIDATE_EXECUTION",
+      "e05_target_axiom_records": 36,
+      "e05_expected_negative_rejections": 4,
+      "authenticated_ci_receipt": false,
+      "independent_accepted": false
+    }
+  },
+  "local_observations": {
+    "exact_arithmetic_methods_normal": 7,
+    "exact_arithmetic_methods_optimized": 7,
+    "stochastic_state_rule_combinations_per_mode": 24,
+    "isolated_probe_layout_methods_normal": 1,
+    "isolated_probe_layout_methods_optimized": 1,
+    "failed": 0,
+    "tests_sha256": {
+      "verification/research/test_endogenous_clock.py": "69376c742e15677511fcfba67f644b1cf939b6c7feb7038ff2aea959c12bd669",
+      "verification/research/test_endogenous_clock_lean.py": "77469041dfe3d9d7838f77b17aff4b85cc34cf4c087aebeda37d49a7b8eaa70a"
+    },
+    "genuine_full_census": "NOT_EXECUTED",
+    "lean": "NOT_EXECUTED",
+    "full_ci": "NOT_OBSERVED_AT_CREATION"
+  },
+  "stronger_scope": "FINITE_INPUT_DEPENDENT_DETERMINISTIC_CLOCK",
+  "targeted_audit_declarations": 51,
+  "negative_controls": [
+    "treated_clock_stall",
+    "wrong_world_chronology",
+    "equal_key_equal_clock_mass",
+    "advancing_clock_erased",
+    "stalled_clock_erased"
+  ],
+  "status": "CANDIDATE_ONLY",
+  "independent_accepted": false,
+  "authenticated_ci_receipt": false,
+  "publication_authorized": false,
+  "candidate_revision": 3,
+  "historical_ci_observations": [
+    {
+      "pr_head": "15386f296c911cb899682c880c8af588f9ebd9e3",
+      "executed_synthetic_merge": "8cbd435e944f576afc866d616d96525f3a231111",
+      "tree": "5191f838e32a9fe137a356bedffb6c3ec5c6d12b",
+      "run_id": 46447174555,
+      "job_id": 141947588588,
+      "conclusion": "FAILURE",
+      "failed_step": "Build research library and audit its transitive axioms",
+      "failed_module": "PermanssonResearch.MultiAgent.EndogenousClock",
+      "failed_declaration": "update_clock_mass",
+      "location": "PermanssonResearch/MultiAgent/EndogenousClock.lean:101:49",
+      "diagnostic": "failed to synthesize instance of type class Decidable (u = next i)",
+      "followup_diagnostic": "unsolved goals: (if u = next i then 1 else 0) = sorry () (elaboration recovery)",
+      "other_pr_workflows_passed": 6,
+      "pr_workflows_total": 7,
+      "research_regressions": "SKIPPED",
+      "named_declaration_audit": "NOT_EXECUTED",
+      "semantic_negative_probes": "NOT_EXECUTED",
+      "source_snapshot": {
+        "PermanssonResearch/MultiAgent/EndogenousClock.lean": "ef0f07003ce2c24dce3b4de766e51039508df481",
+        "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean": "71c1eadea2ea1b8f8bf4371701d5a17efcda377d",
+        "PermanssonResearch/MultiAgent/ClockAutonomy.lean": "89ce5f741f0cf4af6709accaef6af70bc2ca0a04",
+        "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean": "d6ee41b7775f8d11d51c52b99080d20b6a2dcca3",
+        "verification/research/test_endogenous_clock.py": "6e7adeab09761dfed2274c4143108cf90afbf908",
+        "verification/research/test_endogenous_clock_lean.py": "4cede0b95ceb4364eb46f1e86a9c0513e8ae0c33"
+      },
+      "authenticated_ci_receipt": false,
+      "independent_accepted": false
+    },
+    {
+      "pr_head": "3e18be0ef1f7b1a2e9fd78f899e6683a3d2a0b50",
+      "executed_synthetic_merge": "ae97381c8b9cd00fd85f40e234dd2e4638b72cfa",
+      "tree": "e5e9c2510ba27e6c58e9966683d6c72a8543b55e",
+      "run_id": 46454863581,
+      "job_id": 141974959298,
+      "attempt": 1,
+      "conclusion": "FAILURE",
+      "failed_step": "Build research library and audit its transitive axioms",
+      "successful_module_builds": [
+        {
+          "path": "PermanssonResearch/MultiAgent/EndogenousClock.lean",
+          "blob": "48c0c237df3d3d7169f918604e9ea0c91d1ea20c",
+          "seconds": 2
+        },
+        {
+          "path": "PermanssonResearch/MultiAgent/ClockAutonomy.lean",
+          "blob": "89ce5f741f0cf4af6709accaef6af70bc2ca0a04",
+          "seconds": 2.6
+        },
+        {
+          "path": "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean",
+          "blob": "e757ea6e4477b63748fad4815ef2206f394ade96",
+          "seconds": 3.4
+        }
+      ],
+      "failed_module": "PermanssonResearch.MultiAgent.EndogenousClockFixture",
+      "errors": [
+        {
+          "declaration": "treatment_same_world",
+          "location": "EndogenousClockFixture.lean:108:8",
+          "diagnostic": "(kernel) deterministic timeout"
+        },
+        {
+          "declaration": "actual_mark_mass",
+          "location": "EndogenousClockFixture.lean:119:79",
+          "diagnostic": "unsolved goals: two printed identical conditional equalities",
+          "interpretation": "likely different elaborated decidability instances; not asserted as a compiler-confirmed cause"
+        }
+      ],
+      "unused_simp_args": [
+        "Set.indicator_apply",
+        "Pi.one_apply"
+      ],
+      "other_pr_workflows_passed": 6,
+      "pr_workflows_total": 7,
+      "research_regressions": "SKIPPED",
+      "named_declaration_audit": "NOT_EXECUTED",
+      "semantic_negative_probes": "NOT_EXECUTED",
+      "source_snapshot": {
+        "PermanssonResearch/MultiAgent/EndogenousClock.lean": "48c0c237df3d3d7169f918604e9ea0c91d1ea20c",
+        "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean": "e757ea6e4477b63748fad4815ef2206f394ade96",
+        "PermanssonResearch/MultiAgent/ClockAutonomy.lean": "89ce5f741f0cf4af6709accaef6af70bc2ca0a04",
+        "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean": "d6ee41b7775f8d11d51c52b99080d20b6a2dcca3",
+        "verification/research/test_endogenous_clock.py": "6e7adeab09761dfed2274c4143108cf90afbf908",
+        "verification/research/test_endogenous_clock_lean.py": "4cede0b95ceb4364eb46f1e86a9c0513e8ae0c33"
+      },
+      "authenticated_ci_receipt": false,
+      "independent_accepted": false
+    }
+  ],
+  "repair_observations": {
+    "scope": "Fixture-only proof repairs and removal of unused simp arguments. No changes to theorem propositions, fixtures' definitions, three compiled generic modules, 51 named audits, five negative controls or shared rejection classifier.",
+    "path": "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean",
+    "old_blob": "d6ee41b7775f8d11d51c52b99080d20b6a2dcca3",
+    "new_blob": "58a20e53b5364d2b11be11474676fe86aaa7e137",
+    "repairs": [
+      {
+        "declaration": "treatment_same_world",
+        "change": "Use simp only [TwoPlayerGenerator.toModel_world] to avoid broad definitional reduction."
+      },
+      {
+        "declaration": "actual_mark_mass",
+        "change": "Keep actual history atom expansion; split residual conditional goals and simplify cases."
+      },
+      {
+        "declaration": "finite_stalled_not_advancing",
+        "change": "Remove two unused simp arguments; preserve proof strategy."
+      }
+    ],
+    "validation": "Anchored source edits reversed and compared with prior connector source exactly. New Lean execution not performed locally.",
+    "positive_and_negative_gate": "UNCHANGED",
+    "local_lean": "NOT_EXECUTED",
+    "new_head_ci": "PENDING"
+  },
+  "previous_repair_observations": {
+    "scope": "Explicit decidable equality instances at the three generic equality-indicator theorem statements; proof bodies and all other source content unchanged.",
+    "changes": [
+      {
+        "path": "PermanssonResearch/MultiAgent/EndogenousClock.lean",
+        "old": "ef0f07003ce2c24dce3b4de766e51039508df481",
+        "sha": "48c0c237df3d3d7169f918604e9ea0c91d1ea20c",
+        "anchors": [
+          "theorem update_clock_mass [DecidableEq T]"
+        ]
+      },
+      {
+        "path": "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean",
+        "old": "71c1eadea2ea1b8f8bf4371701d5a17efcda377d",
+        "sha": "e757ea6e4477b63748fad4815ef2206f394ade96",
+        "anchors": [
+          "private theorem clock_pair_atom [DecidableEq T] (",
+          "theorem actual_history_atom [DecidableEq T]"
+        ]
+      }
+    ],
+    "validation": "Exact anchored replacements and inverse text comparison to prior connector source; not compiler execution.",
+    "positive_and_negative_gate": "UNCHANGED",
+    "local_lean": "NOT_EXECUTED",
+    "new_head_ci": "PARTIAL_SUCCESS: three generic modules compiled; fixture build failed"
+  }
+}

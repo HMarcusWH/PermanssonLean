@@ -11,10 +11,10 @@
       "genuine_checkout_census": "NOT_EXECUTED",
       "compiled_provider_census": "TARGETED_CI_RECORDS_PRESENT_FULL_CENSUS_NOT_EXECUTED",
       "latest_remote_rebaseline": {
-        "commit": "5fe4529925cc5f28e4efd0022c0414befa96ed06",
-        "tree": "5f3e3ae6aa372a4dcb72fa59c2af4311ba9f8bd9",
-        "tracked_entries": 2407,
-        "research_modules": 717,
+        "commit": "61be544805dea00f9c674057604fa5834a340f64",
+        "tree": "34249d1eb9feb1177937ef766be0a42079eae698",
+        "tracked_entries": 2413,
+        "research_modules": 718,
         "active_workflows": 26,
         "recursive_tree_truncated": false
       }
@@ -23,7 +23,7 @@
       "id": "M-01",
       "case": "original_45/X-01",
       "criterion": "R2-A01",
-      "status": "MERGED_TECHNICAL_SCOPE_PR_CI_PASS_POSTMERGE_PENDING",
+      "status": "MERGED_TECHNICAL_SCOPE_PR_AND_POSTMERGE_CI_PASS",
       "depends_on": [
         "P0"
       ],
@@ -71,7 +71,7 @@
         "job_id": 141810098300,
         "negative_classification": "EXPECTED_MATHEMATICAL_REJECTION",
         "independent_accepted": false,
-        "postmerge_status": "PENDING_AT_M02_PLANNING"
+        "postmerge_status": "PASS_6_OF_6"
       },
       "pr_ci_observed": {
         "head": "b4d9ee63869af2b68e273546f8536da8e5e837bb",
@@ -80,13 +80,23 @@
         "conclusion": "SUCCESS",
         "candidate_observation": "PASS_CANDIDATE_EXECUTION",
         "negative_log_sha256": "bd2a0347a4c421600c2229925a8fdafb1bed13849ca4ef36f68d9fd1e3ccb4b0"
+      },
+      "postmerge_ci_observed": {
+        "head": "5fe4529925cc5f28e4efd0022c0414befa96ed06",
+        "run_id": 46421082306,
+        "job_id": 141856116130,
+        "conclusion": "SUCCESS",
+        "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+        "research_tests_passed": 2327,
+        "workflows_passed": 6,
+        "workflows_total": 6
       }
     },
     {
       "id": "M-02",
       "case": "original_45/E-05",
       "criterion": "APP-E05",
-      "status": "CANDIDATE_IMPLEMENTED_LIVE_EXECUTION_PENDING",
+      "status": "MERGED_TECHNICAL_SCOPE_PR_AND_POSTMERGE_CI_PASS",
       "depends_on": [
         "P0"
       ],
@@ -107,11 +117,169 @@
       "evidence_manifest": "research/paper_closures/post_v201/e05_evidence_manifest.json",
       "historical_disposition": "PARTIAL_SCOPE",
       "independent_accepted": false,
-      "analytic_empirical_identification": "NOT_IN_SCOPE"
+      "analytic_empirical_identification": "NOT_IN_SCOPE",
+      "merged": {
+        "pr": 135,
+        "head": "5394f1476f3dee858cc2fbfd302cbf51cb35fdad",
+        "synthetic_merge": "ad07a88e8c9c56e70e66c8050418fea75cdbb53e",
+        "merge_commit": "61be544805dea00f9c674057604fa5834a340f64",
+        "tree": "34249d1eb9feb1177937ef766be0a42079eae698",
+        "pr_workflows_passed": 6,
+        "pr_workflows_total": 6,
+        "research_tests_passed": 2334,
+        "run_id": 46424015639,
+        "job_id": 141866223772,
+        "target_axiom_records": 36,
+        "negative_controls_expected_rejection": 4,
+        "independent_accepted": false,
+        "postmerge_status": "PASS_6_OF_6"
+      },
+      "postmerge_workflow_observation": {
+        "head": "61be544805dea00f9c674057604fa5834a340f64",
+        "passed": 6,
+        "total": 6,
+        "runs": [
+          {
+            "name": "Lean",
+            "id": 46442007864,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+          },
+          {
+            "name": "Application contract",
+            "id": 46442007747,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+          },
+          {
+            "name": "Research integrity",
+            "id": 46442007767,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+          },
+          {
+            "name": "Executable verification",
+            "id": 46442007853,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 46442007830,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46442007796,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "61be544805dea00f9c674057604fa5834a340f64"
+          }
+        ]
+      },
+      "postmerge_ci_observed": {
+        "head": "61be544805dea00f9c674057604fa5834a340f64",
+        "run_id": 46442007796,
+        "job_id": 141929269925,
+        "conclusion": "SUCCESS",
+        "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+        "research_tests_passed": 2334,
+        "target_axiom_records": 36,
+        "negative_controls_expected_rejection": 4,
+        "workflows_passed": 6,
+        "workflows_total": 6
+      }
+    },
+    {
+      "id": "M-03",
+      "case": "original_45/F-02",
+      "criterion": "F1-P03",
+      "status": "CANDIDATE_FIXTURE_REPAIRED_LIVE_EXECUTION_PENDING",
+      "depends_on": [
+        "P0"
+      ],
+      "baseline": "61be544805dea00f9c674057604fa5834a340f64",
+      "baseline_tree": "34249d1eb9feb1177937ef766be0a42079eae698",
+      "original_reconciliation": {
+        "status": "EXISTING_SCOPE_RECONCILIATION_CANDIDATE",
+        "preserved_disposition": "PARTIAL_SCOPE",
+        "prior_pr_research_run": 46424015639,
+        "prior_pr_research_job": 141866223772,
+        "existing_tests_passed": [
+          "test_actual_measurable_clock_projection_and_axioms",
+          "test_F_02_false_stalled_original_natural_clock",
+          "test_nonstationary_anchor_needs_clock_in_baseline"
+        ]
+      },
+      "stronger_extension": {
+        "scope": "FINITE_DETERMINISTIC_INPUT_DEPENDENT_PRIVATE_CLOCK_CONDITIONAL_PRODUCT",
+        "status": "THREE_GENERIC_MODULES_COMPILED_FIXTURE_REPAIR_PENDING_VERIFICATION",
+        "marked_one_step": "WHOLE_MEASURE_THEOREM_COMPILED_PRIOR_CANDIDATE",
+        "full_path": "AUGMENTED_STATE_INFINITE_LAW_ONLY",
+        "general_measurable_endogenous": "DEFERRED",
+        "stochastic_clock_kernel": "DEFERRED"
+      },
+      "providers": [
+        "PermanssonResearch/MultiAgent/PrivateClock.lean",
+        "PermanssonResearch/MultiAgent/PrivateClockTransport.lean",
+        "PermanssonResearch/MultiAgent/MeasurableNatPrivateClock.lean",
+        "PermanssonResearch/MultiAgent/MeasurableNatClockTransport.lean",
+        "PermanssonResearch/MultiAgent/MeasurableNatClockFixture.lean",
+        "PermanssonResearch/MultiAgent/Protocols.lean",
+        "PermanssonResearch/MultiAgent/ChronologicalPathLaw.lean",
+        "PermanssonResearch/MultiAgent/AutonomousKey.lean",
+        "PermanssonLean/StrategicWorld/InducedKernel.lean"
+      ],
+      "new_modules": [
+        "PermanssonResearch/MultiAgent/EndogenousClock.lean",
+        "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean",
+        "PermanssonResearch/MultiAgent/ClockAutonomy.lean",
+        "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean"
+      ],
+      "candidate_tests": [
+        "verification/research/test_endogenous_clock_lean.py",
+        "verification/research/test_endogenous_clock.py"
+      ],
+      "required_theorems": [
+        "actual_endogenous_clock_row",
+        "endogenous_clock_full_path",
+        "clock_autonomy_of_key_factor",
+        "stalled_not_advancing"
+      ],
+      "reconciliation": "research/paper_closures/post_v201/F02_RECONCILIATION.md",
+      "evidence_manifest": "research/paper_closures/post_v201/f02_evidence_manifest.json",
+      "historical_disposition": "PARTIAL_SCOPE",
+      "independent_accepted": false,
+      "last_observed_ci": {
+        "head": "3e18be0ef1f7b1a2e9fd78f899e6683a3d2a0b50",
+        "run_id": 46454863581,
+        "job_id": 141974959298,
+        "conclusion": "FAILURE",
+        "stage": "RESEARCH_BUILD",
+        "successful_module_builds": [
+          "PermanssonResearch/MultiAgent/EndogenousClock.lean",
+          "PermanssonResearch/MultiAgent/ClockAutonomy.lean",
+          "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean"
+        ],
+        "failed_module": "PermanssonResearch/MultiAgent/EndogenousClockFixture.lean",
+        "failed_declarations": [
+          "treatment_same_world",
+          "actual_mark_mass"
+        ],
+        "research_regressions": "SKIPPED",
+        "independent_accepted": false
+      },
+      "repair_scope": "Fixture-only named world projection and explicit conditional proof cases; three successfully compiled modules and all tests unchanged."
     }
   ],
   "not_in_scope": [
-    "M-03 and later closure work",
+    "M-04 and later closure work",
     "new application profiles",
     "Rust",
     "independent acceptance",
