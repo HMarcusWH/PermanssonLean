@@ -543,6 +543,7 @@ import PermanssonResearch.ReverseSolver.StationaryMenuOptimization
 import PermanssonResearch.ReverseSolver.StationaryOccupationObjective
 import PermanssonResearch.Specialized.FiniteDetection
 import PermanssonResearch.Specialized.GramSeparation
+import PermanssonResearch.Specialized.GramDegeneracy
 import PermanssonResearch.Specialized.SeamReduction
 import PermanssonResearch.Specialized.ShellSchur
 import PermanssonResearch.Specialized.ShellResolvent
