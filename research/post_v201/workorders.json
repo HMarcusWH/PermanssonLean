@@ -9,13 +9,21 @@
       "status": "REMOTE_BASELINE_OBSERVED_LOCAL_CHECKOUT_BLOCKED",
       "synthetic_tests_per_mode": 12,
       "genuine_checkout_census": "NOT_EXECUTED",
-      "compiled_provider_census": "NOT_EXECUTED"
+      "compiled_provider_census": "TARGETED_CI_RECORDS_PRESENT_FULL_CENSUS_NOT_EXECUTED",
+      "latest_remote_rebaseline": {
+        "commit": "5fe4529925cc5f28e4efd0022c0414befa96ed06",
+        "tree": "5f3e3ae6aa372a4dcb72fa59c2af4311ba9f8bd9",
+        "tracked_entries": 2407,
+        "research_modules": 717,
+        "active_workflows": 26,
+        "recursive_tree_truncated": false
+      }
     },
     {
       "id": "M-01",
       "case": "original_45/X-01",
       "criterion": "R2-A01",
-      "status": "CANDIDATE_REPAIRED_LIVE_EXECUTION_PENDING",
+      "status": "MERGED_TECHNICAL_SCOPE_PR_CI_PASS_POSTMERGE_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -49,11 +57,61 @@
         },
         "independent_accepted": false
       },
-      "repair_scope": "Negative proof normalization and strict diagnostic classifier; previous successful proofs and all original contracts preserved."
+      "repair_scope": "Negative proof normalization and strict diagnostic classifier; previous successful proofs and all original contracts preserved.",
+      "merged": {
+        "pr": 134,
+        "head": "b4d9ee63869af2b68e273546f8536da8e5e837bb",
+        "synthetic_merge": "7f471e646374bf5667893abc574fd2752b6de782",
+        "merge_commit": "5fe4529925cc5f28e4efd0022c0414befa96ed06",
+        "tree": "5f3e3ae6aa372a4dcb72fa59c2af4311ba9f8bd9",
+        "pr_workflows_passed": 6,
+        "pr_workflows_total": 6,
+        "research_tests_passed": 2327,
+        "run_id": 46407667922,
+        "job_id": 141810098300,
+        "negative_classification": "EXPECTED_MATHEMATICAL_REJECTION",
+        "independent_accepted": false,
+        "postmerge_status": "PENDING_AT_M02_PLANNING"
+      },
+      "pr_ci_observed": {
+        "head": "b4d9ee63869af2b68e273546f8536da8e5e837bb",
+        "run_id": 46407667922,
+        "job_id": 141810098300,
+        "conclusion": "SUCCESS",
+        "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+        "negative_log_sha256": "bd2a0347a4c421600c2229925a8fdafb1bed13849ca4ef36f68d9fd1e3ccb4b0"
+      }
+    },
+    {
+      "id": "M-02",
+      "case": "original_45/E-05",
+      "criterion": "APP-E05",
+      "status": "CANDIDATE_IMPLEMENTED_LIVE_EXECUTION_PENDING",
+      "depends_on": [
+        "P0"
+      ],
+      "baseline": "5fe4529925cc5f28e4efd0022c0414befa96ed06",
+      "baseline_tree": "5f3e3ae6aa372a4dcb72fa59c2af4311ba9f8bd9",
+      "providers": [
+        "PermanssonResearch/Specialized/GramSeparation.lean",
+        "PermanssonResearch/Specialized/E05FullGramMaskingCountermodel.lean",
+        "PermanssonResearch/ApplicationBridge/RationalAlgebraReceipt.lean"
+      ],
+      "new_module": "PermanssonResearch/Specialized/GramDegeneracy.lean",
+      "candidate_tests": [
+        "verification/research/test_e05_zero_gap_lean.py",
+        "verification/research/test_e05_zero_gap.py"
+      ],
+      "fixture": "verification/research/e05_zero_gap_fixture.lean",
+      "reconciliation": "research/paper_closures/post_v201/E05_RECONCILIATION.md",
+      "evidence_manifest": "research/paper_closures/post_v201/e05_evidence_manifest.json",
+      "historical_disposition": "PARTIAL_SCOPE",
+      "independent_accepted": false,
+      "analytic_empirical_identification": "NOT_IN_SCOPE"
     }
   ],
   "not_in_scope": [
-    "M-02 and later closure work",
+    "M-03 and later closure work",
     "new application profiles",
     "Rust",
     "independent acceptance",

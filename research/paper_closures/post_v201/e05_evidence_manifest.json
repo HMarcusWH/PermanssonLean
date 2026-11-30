@@ -1,0 +1,109 @@
+{
+  "format": "Permansson.PostV201.E05CandidateEvidence.v1",
+  "base": "5fe4529925cc5f28e4efd0022c0414befa96ed06",
+  "base_tree": "5f3e3ae6aa372a4dcb72fa59c2af4311ba9f8bd9",
+  "baseline_entries": 2407,
+  "baseline_research_modules": 717,
+  "baseline_active_workflows": 26,
+  "work_order": "M-02",
+  "case": "original_45/E-05",
+  "criterion": "APP-E05",
+  "historical_disposition": "PARTIAL_SCOPE",
+  "original_source_blobs": {
+    "PermanssonResearch/Specialized/GramSeparation.lean": "996c2fe096da5ef496b2972ed03e5495a2747ff7",
+    "PermanssonResearch/Specialized/E05FullGramMaskingCountermodel.lean": "36dbaa0b08d79f5beaa4996df838182861859163",
+    "PermanssonResearch/ApplicationBridge/RationalAlgebraReceipt.lean": "e29d683e0072463e4fbc02ce034f090cb3343f58",
+    "verification/research/test_e05_full_gram_masking_lean.py": "0b29c6fe6c06d5969b95f32436a6dfed099746d5",
+    "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717",
+    "verification/research/test_paper_specialized_boundary_lean.py": "e5c5aff6151c9ad36e9b3976855b8014fd5b6268",
+    "verification/research/test_paper_closure_boundaries.py": "1c27e5be42eac0b2d6e648fea5894db6a6864be9",
+    "paper2/reproduction/v2.0.1/specialized_replay.py": "2e042c5cea18662a56348b6a70f1e1e352dcf799",
+    "paper2/reproduction/v2.0.1/REPLAY_RESULTS.json": "2897ac85871c29a3b16ce3cf644f80b11be59dbc",
+    "lean-toolchain": "12359f928f18e4a89ebd1444a0310b025931b17d",
+    "lake-manifest.json": "e98358df88565d8a4eaf5bd9b3237b102aa7159d",
+    "research/paper_closures/post_merge_112/acceptance_case_source_map.json": "50aad61d037a3ee9c5f4dc97ca73081f9b186f93"
+  },
+  "candidate_source_blobs": {
+    "PermanssonResearch/Specialized/GramDegeneracy.lean": "6690e22e3b114580547b6ebf0234d0db98ad8d86",
+    "verification/research/e05_zero_gap_fixture.lean": "0297f41a019f2a9cd62222ecdc0945e46c8465bb",
+    "verification/research/test_e05_zero_gap.py": "29415eabcdad3fc9e54b2ba4283e7eb50aac0acd",
+    "verification/research/test_e05_zero_gap_lean.py": "2448cfc386fe31ffd907b5ce58d41bc305a50631"
+  },
+  "local_observations": {
+    "exact_arithmetic_methods_normal": 5,
+    "exact_arithmetic_methods_optimized": 5,
+    "isolated_probe_layout_methods_normal": 1,
+    "isolated_probe_layout_methods_optimized": 1,
+    "failed": 0,
+    "tests_sha256": {
+      "verification/research/test_e05_zero_gap.py": "04a23f16f77a036cc4a63d974f5b42c465acc712ea90e950731e3713d0de5787",
+      "verification/research/test_e05_zero_gap_lean.py": "07ffdfb7f411ac9f9e9b8b89a03407c10ef658fb22066c0c165b300e19b54914"
+    },
+    "genuine_full_census": "NOT_EXECUTED",
+    "lean": "NOT_EXECUTED",
+    "full_ci": "NOT_OBSERVED_AT_CREATION"
+  },
+  "fixtures": {
+    "parallel": {
+      "x": [
+        1,
+        2
+      ],
+      "y": [
+        2,
+        4
+      ],
+      "gap": 0,
+      "witness": [
+        0,
+        0
+      ],
+      "totalized_norm": 0,
+      "signed": 0
+    },
+    "nonparallel": {
+      "x": [
+        1,
+        2
+      ],
+      "y": [
+        3,
+        -1
+      ],
+      "c": 2,
+      "gap": 49,
+      "witness": [
+        14,
+        -7
+      ],
+      "norm_squared": 245,
+      "signed": -4802,
+      "background_coefficients": [
+        1,
+        2,
+        4
+      ],
+      "background_values": [
+        2401,
+        4802,
+        9604
+      ],
+      "combined_values": [
+        -2401,
+        0,
+        4802
+      ]
+    }
+  },
+  "targeted_audit_declarations": 36,
+  "negative_controls": [
+    "zero_gap_strict_negative",
+    "zero_gap_unit_norm",
+    "threshold_strict_negative",
+    "masked_full_form_negative"
+  ],
+  "status": "CANDIDATE_ONLY",
+  "independent_accepted": false,
+  "authenticated_ci_receipt": false,
+  "publication_authorized": false
+}
