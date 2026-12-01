@@ -46,8 +46,7 @@ instance traceRow_isProbability (a : Bool) : IsProbabilityMeasure (traceRow a) :
 
 theorem traceKernel_row (a : Bool) (z : Trace) : traceKernel a z = traceRow a := by
   rw [traceKernel,Kernel.map_apply _ (measurable_of_finite recordHistory),
-    Kernel.comap_apply,reactive_history_row_actual]
-  rfl
+    Kernel.comap_apply,reactive_history_row_actual] <;> rfl
 
 theorem traceKernel_const (a : Bool) : traceKernel a = Kernel.const Trace (traceRow a) := by
   apply Kernel.ext
@@ -60,8 +59,7 @@ theorem traceKernel_state_row (a : Bool) (z : Trace) :
     (traceKernel a z).map Prod.fst = (model a).inducedKernel z.1 := by
   rw [traceKernel,Kernel.map_apply _ (measurable_of_finite recordHistory),
     Kernel.comap_apply,Measure.map_map measurable_fst (measurable_of_finite recordHistory),
-    StrategicWorldModel.inducedKernel,Kernel.map_apply _ (by fun_prop)]
-  rfl
+    StrategicWorldModel.inducedKernel,Kernel.map_apply _ (by fun_prop)] <;> rfl
 
 theorem traceRow_recorded (a : Bool) : traceRow a {z | recorded z} = 1 := by
   rw [traceRow,Measure.map_apply (measurable_of_finite _) MeasurableSet.of_discrete]

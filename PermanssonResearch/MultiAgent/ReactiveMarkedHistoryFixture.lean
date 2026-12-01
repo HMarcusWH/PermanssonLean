@@ -31,6 +31,7 @@ theorem reference_mark_atom (a : Bool) (m : Mark) :
     markRow a {m} = ENNReal.ofReal ((actualMarkedAtom a m.1 m.2.2 : ℚ) : ℝ) := by
   rcases m with ⟨b,u,k⟩
   cases u
+  change markRow a {mark b k} = ENNReal.ofReal ((actualMarkedAtom a b k : ℚ) : ℝ)
   rw [markRow_atom,fair_atom]
   cases a <;> cases b <;> cases k <;> norm_num [actualMarkedAtom,markedNextKey,mark]
 
@@ -88,8 +89,7 @@ theorem keyLaw_product (a old : Bool) :
   cases n with
   | zero =>
       change (Measure.dirac (traceStart old)).map traceKey = Measure.dirac old
-      rw [Measure.map_dirac' (measurable_of_finite traceKey)]
-      rfl
+      rw [Measure.map_dirac' (measurable_of_finite traceKey)] <;> rfl
   | succ n => exact traceRow_key a
 
 theorem full_key_path_laws_equal (old : Bool) : keyLaw false old = keyLaw true old := by
@@ -101,13 +101,11 @@ theorem keyLaw_original (a old : Bool) :
   rw [← trace_state_pathLaw_eq]
   rw [Measure.map_map
     (Measurable.of_eval (fun n => (measurable_of_finite stateKey).comp (measurable_pi_apply n)))
-    (Measurable.of_eval (fun n => measurable_fst.comp (measurable_pi_apply n)))]
-  rfl
+    (Measurable.of_eval (fun n => measurable_fst.comp (measurable_pi_apply n)))] <;> rfl
 
 theorem initial_key_preserved (a old : Bool) :
     (keyLaw a old).map (fun w => w 0) = Measure.dirac old := by
-  rw [keyLaw_product,Measure.infinitePi_map_eval]
-  rfl
+  rw [keyLaw_product,Measure.infinitePi_map_eval] <;> rfl
 
 def diagonalSet : Set Mark := {m | m.1 = m.2.2}
 def diagonalEvent : Set (ℕ → Mark) := (fun w => w 0) ⁻¹' diagonalSet

@@ -35,8 +35,7 @@ def model (a : Bool) : StrategicWorldModel S Unit (Bool × Bool) :=
 
 theorem same_opponent_mechanism (a : Bool) : (protocol a).player2 = opponent := by
   change (game.closedLoop (player a)).player2 = opponent
-  rw [TwoPlayerGenerator.closedLoop_player2]
-  rfl
+  rw [TwoPlayerGenerator.closedLoop_player2] <;> rfl
 
 theorem same_common_mechanism (a : Bool) : (protocol a).common = game.common :=
   TwoPlayerGenerator.closedLoop_common game (player a)
@@ -120,8 +119,7 @@ theorem reactive_history_row_actual (a : Bool) (y : Y) :
 
 theorem historyRow_mark (a : Bool) :
     (historyRow a).map opponentMark = markRow a := by
-  rw [historyRow,markRow,Measure.map_map (measurable_of_finite _) (measurable_of_finite _)]
-  rfl
+  rw [historyRow,markRow,Measure.map_map (measurable_of_finite _) (measurable_of_finite _)] <;> rfl
 
 theorem reactive_marked_row_actual (a : Bool) (y : Y) :
     ((model a).oneStepHistoryKernel y).map opponentMark = markRow a := by
