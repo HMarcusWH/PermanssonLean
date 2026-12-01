@@ -9,7 +9,6 @@ open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal ProbabilityTheory
 namespace PermanssonResearch.MultiAgent.ReactiveMarkedHistory
 open PermanssonLean PermanssonResearch.MultiAgent
-open MarkedStrategicPathCountermodel (opponent sourceInput actualMarkedAtom markedNextKey)
 set_option autoImplicit false
 noncomputable section
 
@@ -28,16 +27,16 @@ theorem reactive_marked_prefix_atom (a old : Bool) (n : ℕ) (m : ℕ → Mark) 
   rw [reactive_marked_pathLaw_eq,prefixEvent,Measure.infinitePi_pi _ (fun i _ => measurableSet_singleton (m i))]
 
 theorem reference_mark_atom (a : Bool) (m : Mark) :
-    markRow a {m} = ENNReal.ofReal ((actualMarkedAtom a m.1 m.2.2 : ℚ) : ℝ) := by
+    markRow a {m} = ENNReal.ofReal ((_root_.PermanssonResearch.MultiAgent.MarkedStrategicPathCountermodel.actualMarkedAtom a m.1 m.2.2 : ℚ) : ℝ) := by
   rcases m with ⟨b,u,k⟩
   cases u
-  change markRow a {mark b k} = ENNReal.ofReal ((actualMarkedAtom a b k : ℚ) : ℝ)
+  change markRow a {mark b k} = ENNReal.ofReal ((_root_.PermanssonResearch.MultiAgent.MarkedStrategicPathCountermodel.actualMarkedAtom a b k : ℚ) : ℝ)
   rw [markRow_atom,fair_atom]
-  cases a <;> cases b <;> cases k <;> norm_num [actualMarkedAtom,markedNextKey,mark]
+  cases a <;> cases b <;> cases k <;> norm_num [_root_.PermanssonResearch.MultiAgent.MarkedStrategicPathCountermodel.actualMarkedAtom,_root_.PermanssonResearch.MultiAgent.MarkedStrategicPathCountermodel.markedNextKey,mark]
 
 theorem reactive_marked_prefix_reference (a old : Bool) (n : ℕ) (m : ℕ → Mark) :
     markedLaw a old (prefixEvent n m) =
-      ∏ i ∈ Finset.range n, ENNReal.ofReal ((actualMarkedAtom a (m i).1 (m i).2.2 : ℚ) : ℝ) := by
+      ∏ i ∈ Finset.range n, ENNReal.ofReal ((_root_.PermanssonResearch.MultiAgent.MarkedStrategicPathCountermodel.actualMarkedAtom a (m i).1 (m i).2.2 : ℚ) : ℝ) := by
   rw [reactive_marked_prefix_atom]
   apply Finset.prod_congr rfl
   intro i _
@@ -99,9 +98,17 @@ theorem keyLaw_original (a old : Bool) :
     keyLaw a old =
       ((model a).pathLaw (Measure.dirac (state old))).map (fun w n => stateKey (w n)) := by
   rw [← trace_state_pathLaw_eq]
-  rw [Measure.map_map
-    (Measurable.of_eval (fun n => (measurable_of_finite stateKey).comp (measurable_pi_apply n)))
-    (Measurable.of_eval (fun n => measurable_fst.comp (measurable_pi_apply n)))] <;> rfl
+  have hstate : Measurable statePath := by
+    apply Measurable.of_eval
+    intro n
+    change Measurable (fun w : ℕ → Trace => (w n).1)
+    exact measurable_fst.comp (measurable_pi_apply n)
+  have hkey : Measurable (fun
+      (w : ℕ → _root_.PermanssonResearch.MultiAgent.MarkedStrategicPathCountermodel.Y) n => stateKey (w n)) := by
+    apply Measurable.of_eval
+    intro n
+    exact (measurable_of_finite stateKey).comp (measurable_pi_apply n)
+  rw [Measure.map_map hkey hstate] <;> rfl
 
 theorem initial_key_preserved (a old : Bool) :
     (keyLaw a old).map (fun w => w 0) = Measure.dirac old := by
@@ -117,14 +124,14 @@ theorem aligned_row_diagonal : markRow false diagonalSet = 1 := by
   rw [markRow,Measure.map_apply (measurable_of_finite _) MeasurableSet.of_discrete]
   have he : markFn false ⁻¹' diagonalSet = Set.univ := by
     ext b
-    cases b <;> simp [markFn,mark,diagonalSet,markedNextKey]
+    cases b <;> simp [markFn,mark,diagonalSet,_root_.PermanssonResearch.MultiAgent.MarkedStrategicPathCountermodel.markedNextKey]
   rw [he,measure_univ]
 
 theorem crossed_row_diagonal : markRow true diagonalSet = 0 := by
   rw [markRow,Measure.map_apply (measurable_of_finite _) MeasurableSet.of_discrete]
   have he : markFn true ⁻¹' diagonalSet = ∅ := by
     ext b
-    cases b <;> simp [markFn,mark,diagonalSet,markedNextKey]
+    cases b <;> simp [markFn,mark,diagonalSet,_root_.PermanssonResearch.MultiAgent.MarkedStrategicPathCountermodel.markedNextKey]
   rw [he,measure_empty]
 
 theorem marked_diagonal_event_mass (old : Bool) :
@@ -142,16 +149,16 @@ theorem marked_stream_ne (old : Bool) : markedLaw false old ≠ markedLaw true o
   exact one_ne_zero he
 
 theorem marked_stream_tv_one (old : Bool) :
-    eventTotalVariation (markedLaw false old) (markedLaw true old) = 1 := by
-  apply le_antisymm (eventTotalVariation_le_one _ _)
-  have h := abs_measureReal_sub_le_eventTotalVariation
+    _root_.PermanssonLean.ProbabilitySupport.eventTotalVariation (markedLaw false old) (markedLaw true old) = 1 := by
+  apply le_antisymm (_root_.PermanssonLean.ProbabilitySupport.eventTotalVariation_le_one _ _)
+  have h := _root_.PermanssonLean.ProbabilitySupport.abs_measureReal_sub_le_eventTotalVariation
     (markedLaw false old) (markedLaw true old) measurable_diagonalEvent
   simpa [Measure.real,(marked_diagonal_event_mass old).1,(marked_diagonal_event_mass old).2] using h
 
 theorem unmarked_stream_tv_zero (old : Bool) :
-    eventTotalVariation (postKeyLaw false old) (postKeyLaw true old) = 0 := by
+    _root_.PermanssonLean.ProbabilitySupport.eventTotalVariation (postKeyLaw false old) (postKeyLaw true old) = 0 := by
   rw [unmarked_stream_laws_equal]
-  exact eventTotalVariation_self _
+  exact _root_.PermanssonLean.ProbabilitySupport.eventTotalVariation_self _
 
 theorem no_unmarked_separating_event (old : Bool) :
     ¬ ∃ E : Set (ℕ → Bool), postKeyLaw false old E = 1 ∧ postKeyLaw true old E = 0 := by
@@ -164,7 +171,7 @@ theorem different_strict_mechanisms :
   intro h
   exact M02ActualMarkedHistoryFixture.update_mechanisms_differ
     (congrArg (fun p : PlayerTwoMechanism Unit Unit Bool Unit Bool Bool =>
-      p.update (sourceInput false false false)) h)
+      p.update (_root_.PermanssonResearch.MultiAgent.MarkedStrategicPathCountermodel.sourceInput false false false)) h)
 
 /-- Explicit chronology mutant: keep the actual sampled action but read the
 OLD key. The separating first-key event is measured on the real trace. -/
@@ -174,9 +181,15 @@ def oldKeyMarkStream (w : ℕ → Trace) : ℕ → Mark :=
 theorem measurable_oldKeyMarkStream : Measurable oldKeyMarkStream := by
   apply Measurable.of_eval
   intro n
-  exact (measurable_of_finite (fun p : Trace × Trace =>
-    mark (traceMark p.1).1 (traceKey p.2))).comp
-      ((measurable_pi_apply (n+1)).prodMk (measurable_pi_apply n))
+  let pairAt : (ℕ → Trace) → Trace × Trace := fun w => (w (n+1), w n)
+  let readMark : Trace × Trace → Mark := fun p =>
+    mark (traceMark p.1).1 (traceKey p.2)
+  have hpair : Measurable pairAt := by
+    change Measurable (fun w : ℕ → Trace => (w (n+1), w n))
+    exact (measurable_pi_apply (n+1)).prodMk (measurable_pi_apply n)
+  have hread : Measurable readMark := measurable_of_finite readMark
+  change Measurable (readMark ∘ pairAt)
+  exact hread.comp hpair
 
 def oldKeyMarkedLaw (a old : Bool) : Measure (ℕ → Mark) :=
   (traceLaw a old).map oldKeyMarkStream

@@ -1,6 +1,6 @@
 {
   "format": "Permansson.M05.CandidateEvidence.v1",
-  "status": "EXPLICIT_DEPENDENT_FAMILY_AND_INDEX_REDUCTION_COMPILER_PENDING",
+  "status": "FIXTURE_NAMESPACES_AND_TYPED_MAP_COMPOSITIONS_REPAIRED_COMPILER_PENDING",
   "baseline": "91325b2574f788f9c039596d4f7278acef4d1803",
   "baseline_tree": "67a52bf1455a14d28c14dd9715ede647c03c4c6a",
   "historical_case": "M-02",
@@ -209,7 +209,7 @@
   "genuine_checkout_census": false,
   "local_lean_execution": false,
   "local_python_execution": false,
-  "revision": 4,
+  "revision": 5,
   "prior_failed_execution": {
     "head": "e03a0e8565215f35f62e7f18e35d087922a74c5f",
     "synthetic_merge": "fe7a90d72e952f9cd19d36397440ae57f9e27bc4",
@@ -582,6 +582,240 @@
     "failed_source_blob": "2fda3bd8511931ad997f622074197eb8d8a9ebf5",
     "unchanged_rows_blob": "901ff4d820936d73be6d3413fc61259cc32208e8",
     "unchanged_fixture_blob": "177fba10965650e2ec9f5e7298425055d70e61de",
+    "fresh_ci_required": true
+  },
+  "fourth_failed_execution": {
+    "head": "425e00c06a77ee2f3d223aa639e49929b352e8ae",
+    "synthetic_merge": "0649858f4c911bec456ec35c0e1d0ad20ff8dc09",
+    "executed_tree": "6e7cf4821d369598cbb105fd89cd331d317652af",
+    "run_id": 46652271318,
+    "job_id": 142659302604,
+    "attempt": 1,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "successful_module_builds": [
+      "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryRows.lean",
+      "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryTransport.lean"
+    ],
+    "failed_module": "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryFixture.lean",
+    "diagnostic_count": 35,
+    "diagnostics": [
+      {
+        "line": 12,
+        "error": "ambiguous identifier `opponent`, possible interpretations: [MarkedStrategicPathCountermodel.opponent,",
+        "occurrences": 1
+      },
+      {
+        "line": 31,
+        "error": "Unknown identifier `actualMarkedAtom`",
+        "occurrences": 1
+      },
+      {
+        "line": 34,
+        "error": "Unknown identifier `actualMarkedAtom`",
+        "occurrences": 1
+      },
+      {
+        "line": 36,
+        "error": "Unknown identifier `actualMarkedAtom`",
+        "occurrences": 8
+      },
+      {
+        "line": 36,
+        "error": "Unknown identifier `markedNextKey`",
+        "occurrences": 8
+      },
+      {
+        "line": 31,
+        "error": "unsolved goals",
+        "occurrences": 1
+      },
+      {
+        "line": 40,
+        "error": "Unknown identifier `actualMarkedAtom`",
+        "occurrences": 1
+      },
+      {
+        "line": 102,
+        "error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "occurrences": 1
+      },
+      {
+        "line": 120,
+        "error": "Unknown identifier `markedNextKey`",
+        "occurrences": 2
+      },
+      {
+        "line": 118,
+        "error": "unsolved goals",
+        "occurrences": 1
+      },
+      {
+        "line": 127,
+        "error": "Unknown identifier `markedNextKey`",
+        "occurrences": 2
+      },
+      {
+        "line": 125,
+        "error": "unsolved goals",
+        "occurrences": 1
+      },
+      {
+        "line": 145,
+        "error": "Unknown identifier `eventTotalVariation`",
+        "occurrences": 1
+      },
+      {
+        "line": 146,
+        "error": "Unknown identifier `eventTotalVariation_le_one`",
+        "occurrences": 1
+      },
+      {
+        "line": 147,
+        "error": "Unknown identifier `abs_measureReal_sub_le_eventTotalVariation`",
+        "occurrences": 1
+      },
+      {
+        "line": 145,
+        "error": "unsolved goals",
+        "occurrences": 1
+      },
+      {
+        "line": 152,
+        "error": "Unknown identifier `eventTotalVariation`",
+        "occurrences": 1
+      },
+      {
+        "line": 167,
+        "error": "Unknown identifier `sourceInput`",
+        "occurrences": 1
+      },
+      {
+        "line": 179,
+        "error": "Application type mismatch: The argument",
+        "occurrences": 1
+      }
+    ],
+    "root_groups": [
+      {
+        "group": "COUNTERMODEL_NAMESPACE",
+        "count": 28
+      },
+      {
+        "group": "PROBABILITY_SUPPORT_NAMESPACE",
+        "count": 5
+      },
+      {
+        "group": "STATE_PATH_MAP_COMPOSITION",
+        "count": 1
+      },
+      {
+        "group": "OLD_KEY_MAP_MEASURABILITY",
+        "count": 1
+      }
+    ],
+    "previous_transport_diagnostics_no_longer_reported": true,
+    "research_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "negative_controls": "NOT_REACHED",
+    "workflows_passed": 5,
+    "workflows_failed": 1,
+    "workflows_pending": 1,
+    "workflows_total": 7,
+    "workflow_observation": [
+      {
+        "name": "F1 multi-agent protocols focused smoke",
+        "id": 46652272810,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "425e00c06a77ee2f3d223aa639e49929b352e8ae"
+      },
+      {
+        "name": "Research Lean",
+        "id": 46652271318,
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "425e00c06a77ee2f3d223aa639e49929b352e8ae"
+      },
+      {
+        "name": "Research integrity",
+        "id": 46652271147,
+        "status": "queued",
+        "conclusion": null,
+        "head_sha": "425e00c06a77ee2f3d223aa639e49929b352e8ae"
+      },
+      {
+        "name": "Integrity portability",
+        "id": 46652271114,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "425e00c06a77ee2f3d223aa639e49929b352e8ae"
+      },
+      {
+        "name": "Executable verification",
+        "id": 46652271123,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "425e00c06a77ee2f3d223aa639e49929b352e8ae"
+      },
+      {
+        "name": "Lean",
+        "id": 46652271133,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "425e00c06a77ee2f3d223aa639e49929b352e8ae"
+      },
+      {
+        "name": "Application contract",
+        "id": 46652271103,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "425e00c06a77ee2f3d223aa639e49929b352e8ae"
+      }
+    ],
+    "independent_accepted": false
+  },
+  "repair_revision5": {
+    "scope": "Remove ambiguous selective open; explicitly qualify original frozen countermodel and ProbabilitySupport symbols; establish exact state-path and key projection measurability separately; explicitly type the sampled/old-state pair and readMark map.",
+    "source_preflight": {
+      "scope": "STATIC_EXACT_QUALIFICATION_AND_PROOF_BODY_REPLACEMENT_ONLY",
+      "status": "PASS",
+      "repaired_theorems": [
+        "keyLaw_original",
+        "measurable_oldKeyMarkStream"
+      ],
+      "qualification_only_declarations": [
+        "reference_mark_atom",
+        "reactive_marked_prefix_reference",
+        "aligned_row_diagonal",
+        "crossed_row_diagonal",
+        "marked_stream_tv_one",
+        "unmarked_stream_tv_zero",
+        "different_strict_mechanisms"
+      ],
+      "qualified_identifier_occurrences": {
+        "actualMarkedAtom": 4,
+        "markedNextKey": 3,
+        "sourceInput": 1,
+        "eventTotalVariation": 2,
+        "eventTotalVariation_le_one": 1,
+        "abs_measureReal_sub_le_eventTotalVariation": 1,
+        "eventTotalVariation_self": 1
+      },
+      "unchanged_statement_headers_after_namespace_normalization": true,
+      "protected_provider_count": 30,
+      "protected_workflow_count": 26,
+      "declarations_preserved": 63,
+      "negative_controls_preserved": 6,
+      "expected_integrated_tests": 2365,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "failed_source_blob": "177fba10965650e2ec9f5e7298425055d70e61de",
+    "compiled_modules_preserved": {
+      "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryRows.lean": "901ff4d820936d73be6d3413fc61259cc32208e8",
+      "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryTransport.lean": "0ba4fb19c0eb7a6303d189755972e790daa4fd5a"
+    },
     "fresh_ci_required": true
   }
 }
