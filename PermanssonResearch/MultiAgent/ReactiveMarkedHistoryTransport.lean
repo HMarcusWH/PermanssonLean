@@ -141,22 +141,23 @@ theorem trace_law_product (a old : Bool) :
   -- Rewriting the kernel family directly inside traj leaves its old instance.
   have htraj (k l : (n : ℕ) → Kernel ((i : Finset.Iic n) → Trace) Trace)
       [∀ n, IsMarkovKernel (k n)] [∀ n, IsMarkovKernel (l n)] (h : k = l) :
-      Kernel.trajMeasure (Measure.dirac (traceStart old)) k =
-        Kernel.trajMeasure (Measure.dirac (traceStart old)) l := by
-    subst l
-    rfl
+      Kernel.trajMeasure (X := fun _ : ℕ => Trace) (Measure.dirac (traceStart old)) k =
+        Kernel.trajMeasure (X := fun _ : ℕ => Trace) (Measure.dirac (traceStart old)) l := by
+    subst l <;> rfl
   calc
     traceLaw a old =
-        Kernel.trajMeasure (Measure.dirac (traceStart old))
+        Kernel.trajMeasure (X := fun _ : ℕ => Trace) (Measure.dirac (traceStart old))
           (fun n => Kernel.const ((i : Finset.Iic n) → Trace) (μ (n+1))) := by
       unfold traceLaw Chronological.law
       exact htraj _ _ hκ
     _ = Measure.infinitePi (traceMarginal a old) := by
       unfold Kernel.trajMeasure
-      change (Kernel.traj (fun n => Kernel.const _ (μ (n+1))) 0) ∘ₘ
+      change (Kernel.traj (X := fun _ : ℕ => Trace)
+        (fun n => Kernel.const ((i : Finset.Iic n) → Trace) (μ (n+1))) 0) ∘ₘ
         ((Measure.dirac (traceStart old)).map e.symm) = _
       rw [hzero]
-      change Measure.infinitePiNat μ = Measure.infinitePi μ
+      change Measure.infinitePiNat (X := fun _ : ℕ => Trace) μ =
+        Measure.infinitePi μ
       exact ((Measure.isProjectiveLimit_infinitePi μ).unique
         (Measure.isProjectiveLimit_infinitePiNat μ)).symm
 
@@ -197,18 +198,19 @@ theorem map_succ_infinitePi {E F : Type*} [MeasurableSpace E] [MeasurableSpace F
     constructor
     · intro hw j hj
       obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp hj
-      simpa [e,u] using hw i hi
+      change f (w (i+1)) ∈ t i
+      exact hw i hi
     · intro hw i hi
       have hh := hw (e i) (Finset.mem_map.mpr ⟨i,hi,rfl⟩)
-      simpa [e,u] using hh
+      change f (w (i+1)) ∈ t i at hh
+      exact hh
   rw [Measure.map_apply hm (MeasurableSet.pi s.countable_toSet (fun i _ => ht i)),
     he,Measure.infinitePi_pi μ (fun i _ => hf (ht (i-1))),Finset.prod_map]
   apply Finset.prod_congr rfl
   intro i _
   rw [Measure.map_apply hf (ht i)]
-  change (μ (i+1)) (f ⁻¹' t ((i+1)-1)) =
-    (μ (i+1)) (f ⁻¹' t i)
-  simp only [Nat.add_sub_cancel]
+  change (μ (i+1)) (f ⁻¹' t i) = (μ (i+1)) (f ⁻¹' t i)
+  rfl
 
 def markStream (w : ℕ → Trace) : ℕ → Mark := fun n => traceMark (w (n+1))
 

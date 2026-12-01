@@ -1013,7 +1013,7 @@
         "F1-P05",
         "R2-A04"
       ],
-      "status": "TRANSPORT_PROOFS_REPAIRED_LIVE_EXECUTION_PENDING",
+      "status": "EXPLICIT_DEPENDENT_FAMILY_AND_INDEX_REDUCTION_LIVE_EXECUTION_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -1154,6 +1154,130 @@
       },
       "expected_integrated_tests": 2365,
       "last_observed_ci": {
+        "head": "de5be184a02e6f18679a9c2f43fd29915888d6c2",
+        "synthetic_merge": "d82a5d28793b26b6b9ce67bab5d1477cd5d15ee9",
+        "executed_tree": "d31bc4e05bf00f7e9fa6e52576b533fd37da68ea",
+        "run_id": 46587067400,
+        "job_id": 142435455187,
+        "attempt": 1,
+        "conclusion": "FAILURE",
+        "stage": "RESEARCH_BUILD",
+        "successful_module_builds": [
+          "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryRows.lean"
+        ],
+        "failed_module": "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryTransport.lean",
+        "diagnostics": [
+          {
+            "line": 145,
+            "declaration": "trace_law_product",
+            "error": "Application type mismatch: dependent state-space family X not inferred for second trajMeasure application"
+          },
+          {
+            "line": 200,
+            "declaration": "map_succ_infinitePi",
+            "error": "Forward finite-box membership: successor embedding not reduced by simpa"
+          },
+          {
+            "line": 203,
+            "declaration": "map_succ_infinitePi",
+            "error": "Reverse finite-box membership: successor embedding not reduced by simpa"
+          },
+          {
+            "line": 211,
+            "declaration": "map_succ_infinitePi",
+            "error": "simp made no progress on final summand equality"
+          }
+        ],
+        "previous_diagnostics_no_longer_reported": [
+          "trace_state_pathLaw_eq",
+          "Nat.succ.inj"
+        ],
+        "fixture": "NOT_REACHED",
+        "research_regressions": "SKIPPED",
+        "target_axiom_audit": "NOT_REACHED",
+        "negative_controls": "NOT_REACHED",
+        "workflows_passed": 6,
+        "workflows_total": 7,
+        "workflow_observation": [
+          {
+            "name": "Integrity portability",
+            "id": 46587067426,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+          },
+          {
+            "name": "F1 multi-agent protocols focused smoke",
+            "id": 46587067381,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+          },
+          {
+            "name": "Lean",
+            "id": 46587067390,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+          },
+          {
+            "name": "Executable verification",
+            "id": 46587067391,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+          },
+          {
+            "name": "Application contract",
+            "id": 46587067418,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+          },
+          {
+            "name": "Research integrity",
+            "id": 46587067461,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46587067400,
+            "status": "completed",
+            "conclusion": "failure",
+            "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+          }
+        ],
+        "independent_accepted": false
+      },
+      "repair_scope": "Explicitly qualify the existing original opponentMark projection with concrete H → Mark type; remove ambiguous opens in rows and transport only; preserve mathematical obligations",
+      "source_preflight": {
+        "scope": "STATIC_EXACT_SOURCE_REPLACEMENT_ONLY",
+        "status": "PASS",
+        "ambiguous_open_directives_removed": 2,
+        "qualified_projection_occurrences": 7,
+        "projection": "PermanssonResearch.MultiAgent.Autonomous.opponentMark",
+        "projection_type": "H → Mark",
+        "mathematical_change": false,
+        "unchanged_sources": {
+          "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryFixture.lean": "177fba10965650e2ec9f5e7298425055d70e61de",
+          "PermanssonResearch.lean": "92642b4584bb554815234beb70b3fdebd8676816",
+          "verification/research/test_m02_reactive_marked_path.py": "fc32e60e6bb71a7721ee19cfa17c236ba3e3f813",
+          "verification/research/test_m02_reactive_marked_path_lean.py": "95b7ad7c7d4da7b3528b2ad0a46afb24a46221fa",
+          "verification/research/m02_reactive_marked_fixture.json": "d59f79a307c093e177a0ae35ff57df5b6060306f",
+          "PermanssonResearch/MultiAgent/AutonomousMarkedKernel.lean": "761ee3c9d3d53159fe2fd83c803661998c10992d",
+          "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717",
+          "lean-toolchain": "12359f928f18e4a89ebd1444a0310b025931b17d",
+          "lake-manifest.json": "e98358df88565d8a4eaf5bd9b3237b102aa7159d"
+        },
+        "declarations_preserved": 63,
+        "negative_controls_preserved": 6,
+        "expected_integrated_tests": 2365,
+        "local_lean_execution": false,
+        "local_python_execution": false
+      },
+      "previous_observed_ci": {
         "head": "9b6fb852b05b174048e5ad339482fd34ca108073",
         "synthetic_merge": "2d54736d8c7e07a22cf61c0c380c5f4e81b27b59",
         "executed_tree": "4dc57c4fc1bba78ca1c74e19f9399cf6fa4d7b07",
@@ -1247,126 +1371,6 @@
         ],
         "independent_accepted": false
       },
-      "repair_scope": "Explicitly qualify the existing original opponentMark projection with concrete H → Mark type; remove ambiguous opens in rows and transport only; preserve mathematical obligations",
-      "source_preflight": {
-        "scope": "STATIC_EXACT_SOURCE_REPLACEMENT_ONLY",
-        "status": "PASS",
-        "ambiguous_open_directives_removed": 2,
-        "qualified_projection_occurrences": 7,
-        "projection": "PermanssonResearch.MultiAgent.Autonomous.opponentMark",
-        "projection_type": "H → Mark",
-        "mathematical_change": false,
-        "unchanged_sources": {
-          "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryFixture.lean": "177fba10965650e2ec9f5e7298425055d70e61de",
-          "PermanssonResearch.lean": "92642b4584bb554815234beb70b3fdebd8676816",
-          "verification/research/test_m02_reactive_marked_path.py": "fc32e60e6bb71a7721ee19cfa17c236ba3e3f813",
-          "verification/research/test_m02_reactive_marked_path_lean.py": "95b7ad7c7d4da7b3528b2ad0a46afb24a46221fa",
-          "verification/research/m02_reactive_marked_fixture.json": "d59f79a307c093e177a0ae35ff57df5b6060306f",
-          "PermanssonResearch/MultiAgent/AutonomousMarkedKernel.lean": "761ee3c9d3d53159fe2fd83c803661998c10992d",
-          "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717",
-          "lean-toolchain": "12359f928f18e4a89ebd1444a0310b025931b17d",
-          "lake-manifest.json": "e98358df88565d8a4eaf5bd9b3237b102aa7159d"
-        },
-        "declarations_preserved": 63,
-        "negative_controls_preserved": 6,
-        "expected_integrated_tests": 2365,
-        "local_lean_execution": false,
-        "local_python_execution": false
-      },
-      "previous_observed_ci": {
-        "head": "e03a0e8565215f35f62e7f18e35d087922a74c5f",
-        "synthetic_merge": "fe7a90d72e952f9cd19d36397440ae57f9e27bc4",
-        "executed_tree": "f0cad58fc3fbaef387f1ac13de742578c18223f8",
-        "run_id": 46544721168,
-        "job_id": 142292303790,
-        "attempt": 1,
-        "conclusion": "FAILURE",
-        "stage": "RESEARCH_BUILD",
-        "failed_module": "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryRows.lean",
-        "diagnostics": [
-          {
-            "line": 12,
-            "error": "ambiguous identifier opponentMark, possible interpretations: [Autonomous.opponentMark, Autonomous.opponentMark]"
-          },
-          {
-            "line": 121,
-            "declaration": "historyRow_mark",
-            "error": "Unknown identifier opponentMark"
-          },
-          {
-            "line": 125,
-            "declaration": "reactive_marked_row_actual",
-            "error": "Unknown identifier opponentMark"
-          },
-          {
-            "line": 142,
-            "declaration": "reactive_marked_row_atom",
-            "error": "Unknown identifier opponentMark"
-          }
-        ],
-        "warning": {
-          "line": 38,
-          "error": "Unnecessary tactic sequencing (nonblocking)"
-        },
-        "dependent_modules": "NOT_REACHED",
-        "research_regressions": "SKIPPED",
-        "target_axiom_audit": "NOT_REACHED",
-        "negative_controls": "NOT_REACHED",
-        "workflows_passed": 6,
-        "workflows_total": 7,
-        "workflow_observation": [
-          {
-            "id": 46544721160,
-            "name": "F1 multi-agent protocols focused smoke",
-            "status": "completed",
-            "conclusion": "success",
-            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
-          },
-          {
-            "id": 46544721281,
-            "name": "Application contract",
-            "status": "completed",
-            "conclusion": "success",
-            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
-          },
-          {
-            "id": 46544721183,
-            "name": "Executable verification",
-            "status": "completed",
-            "conclusion": "success",
-            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
-          },
-          {
-            "id": 46544721111,
-            "name": "Integrity portability",
-            "status": "completed",
-            "conclusion": "success",
-            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
-          },
-          {
-            "id": 46544721168,
-            "name": "Research Lean",
-            "status": "completed",
-            "conclusion": "failure",
-            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
-          },
-          {
-            "id": 46544721103,
-            "name": "Research integrity",
-            "status": "completed",
-            "conclusion": "success",
-            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
-          },
-          {
-            "id": 46544721124,
-            "name": "Lean",
-            "status": "completed",
-            "conclusion": "success",
-            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
-          }
-        ],
-        "independent_accepted": false
-      },
       "repair_revision3": {
         "scope": "Explicit path-map equality; dependent Markov-family equality transport for trajMeasure; explicit Nat.succ injectivity and reduced predecessor index in the finite-box product argument.",
         "source_preflight": {
@@ -1387,6 +1391,37 @@
           "local_python_execution": false
         },
         "failed_source_blob": "1b11bf8600bb7334516c4702d42ec435a0ec2526",
+        "unchanged_rows_blob": "901ff4d820936d73be6d3413fc61259cc32208e8",
+        "unchanged_fixture_blob": "177fba10965650e2ec9f5e7298425055d70e61de",
+        "fresh_ci_required": true
+      },
+      "repair_revision4": {
+        "scope": "Explicit constant dependent state family in trajMeasure, traj and infinitePiNat; direct definitional reduction of successor embedding and predecessor index in both finite-box membership directions and final product summand.",
+        "source_preflight": {
+          "scope": "STATIC_EXACT_PROOF_BODY_REPLACEMENT_ONLY",
+          "status": "PASS",
+          "repaired_theorems": [
+            "trace_law_product",
+            "map_succ_infinitePi"
+          ],
+          "unchanged_statement_headers": true,
+          "pinned_mathlib_source_review": {
+            "revision": "5ed2965256430c3649e86755f9576b54eca72435",
+            "providers": [
+              "Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean",
+              "Mathlib/Probability/ProductMeasure.lean"
+            ],
+            "dependent_family_parameter": "X"
+          },
+          "protected_provider_count": 30,
+          "protected_workflow_count": 26,
+          "declarations_preserved": 63,
+          "negative_controls_preserved": 6,
+          "expected_integrated_tests": 2365,
+          "local_lean_execution": false,
+          "local_python_execution": false
+        },
+        "failed_source_blob": "2fda3bd8511931ad997f622074197eb8d8a9ebf5",
         "unchanged_rows_blob": "901ff4d820936d73be6d3413fc61259cc32208e8",
         "unchanged_fixture_blob": "177fba10965650e2ec9f5e7298425055d70e61de",
         "fresh_ci_required": true

@@ -1,6 +1,6 @@
 {
   "format": "Permansson.M05.CandidateEvidence.v1",
-  "status": "TRANSPORT_PROOFS_REPAIRED_COMPILER_PENDING",
+  "status": "EXPLICIT_DEPENDENT_FAMILY_AND_INDEX_REDUCTION_COMPILER_PENDING",
   "baseline": "91325b2574f788f9c039596d4f7278acef4d1803",
   "baseline_tree": "67a52bf1455a14d28c14dd9715ede647c03c4c6a",
   "historical_case": "M-02",
@@ -209,7 +209,7 @@
   "genuine_checkout_census": false,
   "local_lean_execution": false,
   "local_python_execution": false,
-  "revision": 3,
+  "revision": 4,
   "prior_failed_execution": {
     "head": "e03a0e8565215f35f62e7f18e35d087922a74c5f",
     "synthetic_merge": "fe7a90d72e952f9cd19d36397440ae57f9e27bc4",
@@ -451,6 +451,135 @@
       "local_python_execution": false
     },
     "failed_source_blob": "1b11bf8600bb7334516c4702d42ec435a0ec2526",
+    "unchanged_rows_blob": "901ff4d820936d73be6d3413fc61259cc32208e8",
+    "unchanged_fixture_blob": "177fba10965650e2ec9f5e7298425055d70e61de",
+    "fresh_ci_required": true
+  },
+  "third_failed_execution": {
+    "head": "de5be184a02e6f18679a9c2f43fd29915888d6c2",
+    "synthetic_merge": "d82a5d28793b26b6b9ce67bab5d1477cd5d15ee9",
+    "executed_tree": "d31bc4e05bf00f7e9fa6e52576b533fd37da68ea",
+    "run_id": 46587067400,
+    "job_id": 142435455187,
+    "attempt": 1,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "successful_module_builds": [
+      "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryRows.lean"
+    ],
+    "failed_module": "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryTransport.lean",
+    "diagnostics": [
+      {
+        "line": 145,
+        "declaration": "trace_law_product",
+        "error": "Application type mismatch: dependent state-space family X not inferred for second trajMeasure application"
+      },
+      {
+        "line": 200,
+        "declaration": "map_succ_infinitePi",
+        "error": "Forward finite-box membership: successor embedding not reduced by simpa"
+      },
+      {
+        "line": 203,
+        "declaration": "map_succ_infinitePi",
+        "error": "Reverse finite-box membership: successor embedding not reduced by simpa"
+      },
+      {
+        "line": 211,
+        "declaration": "map_succ_infinitePi",
+        "error": "simp made no progress on final summand equality"
+      }
+    ],
+    "previous_diagnostics_no_longer_reported": [
+      "trace_state_pathLaw_eq",
+      "Nat.succ.inj"
+    ],
+    "fixture": "NOT_REACHED",
+    "research_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "negative_controls": "NOT_REACHED",
+    "workflows_passed": 6,
+    "workflows_total": 7,
+    "workflow_observation": [
+      {
+        "name": "Integrity portability",
+        "id": 46587067426,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+      },
+      {
+        "name": "F1 multi-agent protocols focused smoke",
+        "id": 46587067381,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+      },
+      {
+        "name": "Lean",
+        "id": 46587067390,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+      },
+      {
+        "name": "Executable verification",
+        "id": 46587067391,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+      },
+      {
+        "name": "Application contract",
+        "id": 46587067418,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+      },
+      {
+        "name": "Research integrity",
+        "id": 46587067461,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+      },
+      {
+        "name": "Research Lean",
+        "id": 46587067400,
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "de5be184a02e6f18679a9c2f43fd29915888d6c2"
+      }
+    ],
+    "independent_accepted": false
+  },
+  "repair_revision4": {
+    "scope": "Explicit constant dependent state family in trajMeasure, traj and infinitePiNat; direct definitional reduction of successor embedding and predecessor index in both finite-box membership directions and final product summand.",
+    "source_preflight": {
+      "scope": "STATIC_EXACT_PROOF_BODY_REPLACEMENT_ONLY",
+      "status": "PASS",
+      "repaired_theorems": [
+        "trace_law_product",
+        "map_succ_infinitePi"
+      ],
+      "unchanged_statement_headers": true,
+      "pinned_mathlib_source_review": {
+        "revision": "5ed2965256430c3649e86755f9576b54eca72435",
+        "providers": [
+          "Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean",
+          "Mathlib/Probability/ProductMeasure.lean"
+        ],
+        "dependent_family_parameter": "X"
+      },
+      "protected_provider_count": 30,
+      "protected_workflow_count": 26,
+      "declarations_preserved": 63,
+      "negative_controls_preserved": 6,
+      "expected_integrated_tests": 2365,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "failed_source_blob": "2fda3bd8511931ad997f622074197eb8d8a9ebf5",
     "unchanged_rows_blob": "901ff4d820936d73be6d3413fc61259cc32208e8",
     "unchanged_fixture_blob": "177fba10965650e2ec9f5e7298425055d70e61de",
     "fresh_ci_required": true
