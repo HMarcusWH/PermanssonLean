@@ -51,7 +51,7 @@ theorem law_margin_le_member {J : Type*} (domain : Set J)
     (base treated : J → ℝ) {i : J} (hi : i ∈ domain) :
     lawMargin domain base treated ≤ lawEffect base treated i := by
   unfold lawMargin
-  apply csInf_le _ ⟨i, hi, rfl⟩
+  refine csInf_le ?_ ⟨i, hi, rfl⟩
   refine ⟨0, ?_⟩
   rintro r ⟨j, _, rfl⟩
   exact law_effect_nonneg base treated j

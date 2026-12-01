@@ -1,6 +1,6 @@
 {
   "format": "Permansson.M06.CandidateEvidence.v1",
-  "status": "SOURCE_CANDIDATE_COMPILER_PENDING",
+  "status": "LAW_MARGIN_MEMBER_ELABORATION_REPAIRED_COMPILER_PENDING",
   "baseline": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
   "baseline_tree": "9eec14571887cba649c11a709d5ff3879513d828",
   "historical_case": "later_Q1",
@@ -245,6 +245,164 @@
   "genuine_checkout_census": false,
   "local_lean_execution": false,
   "local_python_execution": false,
-  "revision": 1,
-  "scope_boundary": "State-coordinate discounted scores only; no generic full-prefix or marked-history claim. Separate law-family margin; original point-start specialization requires exact full B1 image."
+  "revision": 2,
+  "scope_boundary": "State-coordinate discounted scores only; no generic full-prefix or marked-history claim. Separate law-family margin; original point-start specialization requires exact full B1 image.",
+  "first_failed_execution": {
+    "head": "c181582bc7c5bc57a7bfac2685692b3b839d4de3",
+    "synthetic_merge": "97370b23f73ad7db3fa4fd0642474a7b44ac14b2",
+    "executed_tree": "0df473b4bb83edd4fa8650c74b468bb4abcefa84",
+    "run_id": 46700482418,
+    "job_id": 142832291832,
+    "attempt": 1,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "successful_module_builds": [
+      "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean"
+    ],
+    "failed_module": "PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean",
+    "diagnostics": [
+      {
+        "line": 54,
+        "column": 19,
+        "declaration": "law_margin_le_member",
+        "error": "Invalid anonymous constructor notation: expected type could not be determined"
+      }
+    ],
+    "downstream_modules": "NOT_REACHED",
+    "research_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "negative_controls": "NOT_REACHED",
+    "workflows_passed": 6,
+    "workflows_total": 7,
+    "workflow_observation": [
+      {
+        "name": "Executable verification",
+        "id": 46700483268,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "c181582bc7c5bc57a7bfac2685692b3b839d4de3"
+      },
+      {
+        "name": "Integrity portability",
+        "id": 46700482733,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "c181582bc7c5bc57a7bfac2685692b3b839d4de3"
+      },
+      {
+        "name": "E1 approximate-quotient focused smoke",
+        "id": 46700482481,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "c181582bc7c5bc57a7bfac2685692b3b839d4de3"
+      },
+      {
+        "name": "Lean",
+        "id": 46700482503,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "c181582bc7c5bc57a7bfac2685692b3b839d4de3"
+      },
+      {
+        "name": "Research integrity",
+        "id": 46700482519,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "c181582bc7c5bc57a7bfac2685692b3b839d4de3"
+      },
+      {
+        "name": "Research Lean",
+        "id": 46700482418,
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "c181582bc7c5bc57a7bfac2685692b3b839d4de3"
+      },
+      {
+        "name": "Application contract",
+        "id": 46700482588,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "c181582bc7c5bc57a7bfac2685692b3b839d4de3"
+      }
+    ],
+    "independent_accepted": false
+  },
+  "repair_revision2": {
+    "scope": "Replace apply csInf_le with refine csInf_le and an explicit goal placeholder, using the existing frozen constitutiveMargin_le_effect proof pattern.",
+    "source_preflight": {
+      "scope": "STATIC_EXACT_SINGLE_LINE_PROOF_REPLACEMENT_ONLY",
+      "status": "PASS",
+      "repaired_theorems": [
+        "law_margin_le_member"
+      ],
+      "unchanged_statement_headers": true,
+      "reference_provider": "PermanssonLean/Regime/ConstitutiveMargin.lean",
+      "reference_provider_blob": "05ca8cdea3d30e97fcdfe02466958ea8bfbde473",
+      "reference_declaration": "constitutiveMargin_le_effect",
+      "protected_provider_count": 46,
+      "protected_workflow_count": 26,
+      "declarations_preserved": 77,
+      "negative_controls_preserved": 13,
+      "expected_integrated_tests": 2377,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "failed_source_blob": "01deb003e2b193a34c0a5cc7ccb8c49185b82b82",
+    "compiled_module_preserved": {
+      "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean": "ddd24cd1c76cdc85d0c860d1cc83cfaf4e75ce6a"
+    },
+    "unchanged_downstream_modules": {
+      "PermanssonResearch/Quotient/DiscountedInitialMarginTransport.lean": "070693b06da750c40a887293d81a7d16d9da048e",
+      "PermanssonResearch/Quotient/DiscountedInitialMismatchFixture.lean": "7350e20019d882d4eddddee0ebbf7b91416353d7"
+    },
+    "fresh_ci_required": true
+  },
+  "predecessor_m05_latest_observation": {
+    "merged_main_observation": [
+      {
+        "name": "Research Lean",
+        "id": 46696386679,
+        "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Executable verification",
+        "id": 46696386614,
+        "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Application contract",
+        "id": 46696387041,
+        "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Integrity portability",
+        "id": 46696387097,
+        "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Research integrity",
+        "id": 46696386941,
+        "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Lean",
+        "id": 46696386710,
+        "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "merged_main_passed": 5,
+    "merged_main_total": 6
+  }
 }
