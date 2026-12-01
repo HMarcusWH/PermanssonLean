@@ -1,0 +1,131 @@
+{
+  "format": "Permansson.M06.FiniteInitialMismatchFixture.v1",
+  "scope": "NEUTRAL_BOOLEAN_LAWS_ONLY",
+  "states": [
+    "false",
+    "true"
+  ],
+  "members": [
+    "ordinary",
+    "adverse"
+  ],
+  "initial_fine": [
+    [
+      "1",
+      "0"
+    ],
+    [
+      "1/2",
+      "1/2"
+    ]
+  ],
+  "initial_coarse": [
+    [
+      "9/10",
+      "1/10"
+    ],
+    [
+      "3/5",
+      "2/5"
+    ]
+  ],
+  "initial_common": [
+    [
+      "9/10",
+      "0"
+    ],
+    [
+      "1/2",
+      "2/5"
+    ]
+  ],
+  "rows": {
+    "baseline": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "intervention": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ]
+  },
+  "score": {
+    "time": 1,
+    "values": [
+      "0",
+      "1"
+    ],
+    "beta": "1/2"
+  },
+  "reference": {
+    "epsilon": "1/10",
+    "eta": "1/50",
+    "beta": "9/10"
+  },
+  "variable_eta": [
+    "1/10",
+    "1/5"
+  ],
+  "nonidentity": {
+    "fine_rates": [
+      [
+        "1/10",
+        "1/5"
+      ],
+      [
+        "7/10",
+        "4/5"
+      ]
+    ],
+    "coarse_rates": [
+      "3/20",
+      "3/4"
+    ],
+    "epsilon": "1/10",
+    "beta": "1/3"
+  },
+  "expected": {
+    "common_mass": "9/10",
+    "initial_tv": "1/10",
+    "discounted_reference": "14/59",
+    "variable_retained": "81/125",
+    "variable_defect": "44/125",
+    "fine_values": [
+      [
+        "0",
+        "1/4"
+      ],
+      [
+        "1/8",
+        "1/8"
+      ]
+    ],
+    "coarse_values": [
+      [
+        "1/40",
+        "9/40"
+      ],
+      [
+        "1/10",
+        "3/20"
+      ]
+    ],
+    "fine_margin": "0",
+    "coarse_margin": "1/20",
+    "each_arm_error": "1/40",
+    "nonidentity_budget": "5/41",
+    "nonidentity_point_budget": "1/41"
+  }
+}
