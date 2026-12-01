@@ -1,6 +1,6 @@
 {
   "format": "Permansson.M05.CandidateEvidence.v1",
-  "status": "MARK_PROJECTION_NAMESPACE_REPAIRED_COMPILER_PENDING",
+  "status": "TRANSPORT_PROOFS_REPAIRED_COMPILER_PENDING",
   "baseline": "91325b2574f788f9c039596d4f7278acef4d1803",
   "baseline_tree": "67a52bf1455a14d28c14dd9715ede647c03c4c6a",
   "historical_case": "M-02",
@@ -209,7 +209,7 @@
   "genuine_checkout_census": false,
   "local_lean_execution": false,
   "local_python_execution": false,
-  "revision": 2,
+  "revision": 3,
   "prior_failed_execution": {
     "head": "e03a0e8565215f35f62e7f18e35d087922a74c5f",
     "synthetic_merge": "fe7a90d72e952f9cd19d36397440ae57f9e27bc4",
@@ -335,6 +335,124 @@
       "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryRows.lean": "8522c1b17eb535d0449a853cbd1173c64956ff8c",
       "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryTransport.lean": "7d740576fbaf1c3c6db5e62bffe7509a538fdf55"
     },
+    "fresh_ci_required": true
+  },
+  "second_failed_execution": {
+    "head": "9b6fb852b05b174048e5ad339482fd34ca108073",
+    "synthetic_merge": "2d54736d8c7e07a22cf61c0c380c5f4e81b27b59",
+    "executed_tree": "4dc57c4fc1bba78ca1c74e19f9399cf6fa4d7b07",
+    "run_id": 46550330523,
+    "job_id": 142311702804,
+    "attempt": 1,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "successful_module_builds": [
+      "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryRows.lean"
+    ],
+    "failed_module": "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryTransport.lean",
+    "diagnostics": [
+      {
+        "line": 96,
+        "declaration": "trace_state_pathLaw_eq",
+        "error": "Type mismatch between statePath and Chronological.pathMap after simplification"
+      },
+      {
+        "line": 136,
+        "declaration": "trace_law_product",
+        "error": "Dependent rewrite motive is not type correct; old IsMarkovKernel family instance"
+      },
+      {
+        "line": 171,
+        "declaration": "map_succ_infinitePi",
+        "error": "omega could not prove injectivity through unreduced successor application"
+      },
+      {
+        "line": 165,
+        "declaration": "map_succ_infinitePi",
+        "error": "Unsolved final finite-product summand equality; embedding and predecessor index unreduced"
+      }
+    ],
+    "fixture": "NOT_REACHED",
+    "research_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "negative_controls": "NOT_REACHED",
+    "workflows_passed": 6,
+    "workflows_total": 7,
+    "workflow_observation": [
+      {
+        "name": "Research Lean",
+        "id": 46550330523,
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "9b6fb852b05b174048e5ad339482fd34ca108073"
+      },
+      {
+        "name": "Executable verification",
+        "id": 46550330482,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "9b6fb852b05b174048e5ad339482fd34ca108073"
+      },
+      {
+        "name": "Research integrity",
+        "id": 46550330476,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "9b6fb852b05b174048e5ad339482fd34ca108073"
+      },
+      {
+        "name": "Application contract",
+        "id": 46550330557,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "9b6fb852b05b174048e5ad339482fd34ca108073"
+      },
+      {
+        "name": "Integrity portability",
+        "id": 46550330479,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "9b6fb852b05b174048e5ad339482fd34ca108073"
+      },
+      {
+        "name": "Lean",
+        "id": 46550330850,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "9b6fb852b05b174048e5ad339482fd34ca108073"
+      },
+      {
+        "name": "F1 multi-agent protocols focused smoke",
+        "id": 46550330441,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "9b6fb852b05b174048e5ad339482fd34ca108073"
+      }
+    ],
+    "independent_accepted": false
+  },
+  "repair_revision3": {
+    "scope": "Explicit path-map equality; dependent Markov-family equality transport for trajMeasure; explicit Nat.succ injectivity and reduced predecessor index in the finite-box product argument.",
+    "source_preflight": {
+      "scope": "STATIC_EXACT_PROOF_BODY_REPLACEMENT_ONLY",
+      "status": "PASS",
+      "repaired_theorems": [
+        "trace_state_pathLaw_eq",
+        "trace_law_product",
+        "map_succ_infinitePi"
+      ],
+      "unchanged_statement_headers": true,
+      "protected_provider_count": 30,
+      "protected_workflow_count": 26,
+      "declarations_preserved": 63,
+      "negative_controls_preserved": 6,
+      "expected_integrated_tests": 2365,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "failed_source_blob": "1b11bf8600bb7334516c4702d42ec435a0ec2526",
+    "unchanged_rows_blob": "901ff4d820936d73be6d3413fc61259cc32208e8",
+    "unchanged_fixture_blob": "177fba10965650e2ec9f5e7298425055d70e61de",
     "fresh_ci_required": true
   }
 }

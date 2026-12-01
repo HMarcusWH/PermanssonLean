@@ -93,7 +93,12 @@ theorem trace_state_pathLaw_eq (a old : Bool) :
     (fun _ => traceKernel a) (model a) (fun _ => Prod.fst)
     (fun _ => measurable_fst) (fun _ z => traceKernel_state_row a z)
     (Measure.dirac (traceStart old))
-  simpa [traceLaw,statePath,Chronological.pathMap,traceStart,Measure.map_dirac' measurable_fst] using hh
+  have hp : Chronological.pathMap (fun _ : ℕ => (Prod.fst : Trace → Y)) =
+      statePath := by
+    funext w n
+    rfl
+  rw [hp] at hh
+  simpa [traceLaw,traceStart,Measure.map_dirac' measurable_fst] using hh
 
 /-- The independent product reference includes the actual fixed start; the
 first sampled history is at index one, not index zero. -/
@@ -132,14 +137,28 @@ theorem trace_law_product (a old : Bool) :
     intro h
     rw [Chronological.historyKernel,StrategicWorldModel.stationaryHistoryKernel,
       Kernel.comap_apply,traceKernel_row,Kernel.const_apply] <;> rfl
-  unfold traceLaw Chronological.law Kernel.trajMeasure
-  rw [hκ]
-  change (Kernel.traj (fun n => Kernel.const _ (μ (n+1))) 0) ∘ₘ
-    ((Measure.dirac (traceStart old)).map e.symm) = _
-  rw [hzero]
-  change Measure.infinitePiNat μ = Measure.infinitePi μ
-  exact ((Measure.isProjectiveLimit_infinitePi μ).unique
-    (Measure.isProjectiveLimit_infinitePiNat μ)).symm
+  -- Transport equality with both dependent Markov instances in scope.
+  -- Rewriting the kernel family directly inside traj leaves its old instance.
+  have htraj (k l : (n : ℕ) → Kernel ((i : Finset.Iic n) → Trace) Trace)
+      [∀ n, IsMarkovKernel (k n)] [∀ n, IsMarkovKernel (l n)] (h : k = l) :
+      Kernel.trajMeasure (Measure.dirac (traceStart old)) k =
+        Kernel.trajMeasure (Measure.dirac (traceStart old)) l := by
+    subst l
+    rfl
+  calc
+    traceLaw a old =
+        Kernel.trajMeasure (Measure.dirac (traceStart old))
+          (fun n => Kernel.const ((i : Finset.Iic n) → Trace) (μ (n+1))) := by
+      unfold traceLaw Chronological.law
+      exact htraj _ _ hκ
+    _ = Measure.infinitePi (traceMarginal a old) := by
+      unfold Kernel.trajMeasure
+      change (Kernel.traj (fun n => Kernel.const _ (μ (n+1))) 0) ∘ₘ
+        ((Measure.dirac (traceStart old)).map e.symm) = _
+      rw [hzero]
+      change Measure.infinitePiNat μ = Measure.infinitePi μ
+      exact ((Measure.isProjectiveLimit_infinitePi μ).unique
+        (Measure.isProjectiveLimit_infinitePiNat μ)).symm
 
 theorem trace_eval (a old : Bool) (n : ℕ) :
     (traceLaw a old).map (fun w => w n) = traceMarginal a old n := by
@@ -168,7 +187,7 @@ theorem map_succ_infinitePi {E F : Type*} [MeasurableSpace E] [MeasurableSpace F
     Measurable.of_eval (fun n => hf.comp (measurable_pi_apply (n+1)))
   apply Measure.eq_infinitePi
   intro s t ht
-  let e : ℕ ↪ ℕ := ⟨fun n => n+1,fun i j h => by omega⟩
+  let e : ℕ ↪ ℕ := ⟨fun n => n+1, fun _ _ h => Nat.succ.inj h⟩
   let u : ℕ → Set E := fun n => f ⁻¹' t (n-1)
   have he : (fun (w : ℕ → E) n => f (w (n+1))) ⁻¹'
       ((s : Set ℕ).pi t) = ((s.map e : Finset ℕ) : Set ℕ).pi u := by
@@ -187,7 +206,9 @@ theorem map_succ_infinitePi {E F : Type*} [MeasurableSpace E] [MeasurableSpace F
   apply Finset.prod_congr rfl
   intro i _
   rw [Measure.map_apply hf (ht i)]
-  simp [e,u]
+  change (μ (i+1)) (f ⁻¹' t ((i+1)-1)) =
+    (μ (i+1)) (f ⁻¹' t i)
+  simp only [Nat.add_sub_cancel]
 
 def markStream (w : ℕ → Trace) : ℕ → Mark := fun n => traceMark (w (n+1))
 
