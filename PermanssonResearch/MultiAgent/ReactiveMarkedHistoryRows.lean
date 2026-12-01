@@ -9,7 +9,6 @@ open scoped ENNReal ProbabilityTheory
 namespace PermanssonResearch.MultiAgent.ReactiveMarkedHistory
 open PermanssonLean PermanssonResearch.MultiAgent
 open MarkedStrategicPathCountermodel
-open Autonomous (opponentMark)
 open PermanssonResearch.X1 (coin coin_probability coin_true coin_false)
 set_option autoImplicit false
 noncomputable section
@@ -118,11 +117,11 @@ theorem reactive_history_row_actual (a : Bool) (y : Y) :
     (reference_history_row_atom a c b k).symm
 
 theorem historyRow_mark (a : Bool) :
-    (historyRow a).map opponentMark = markRow a := by
+    (historyRow a).map (_root_.PermanssonResearch.MultiAgent.Autonomous.opponentMark : H → Mark) = markRow a := by
   rw [historyRow,markRow,Measure.map_map (measurable_of_finite _) (measurable_of_finite _)] <;> rfl
 
 theorem reactive_marked_row_actual (a : Bool) (y : Y) :
-    ((model a).oneStepHistoryKernel y).map opponentMark = markRow a := by
+    ((model a).oneStepHistoryKernel y).map (_root_.PermanssonResearch.MultiAgent.Autonomous.opponentMark : H → Mark) = markRow a := by
   rw [reactive_history_row_actual]
   exact historyRow_mark a
 
@@ -139,7 +138,7 @@ theorem markRow_atom (a b k : Bool) :
   split_ifs <;> simp
 
 theorem reactive_marked_row_atom (a : Bool) (y : Y) (b k : Bool) :
-    (((model a).oneStepHistoryKernel y).map opponentMark) {mark b k} =
+    (((model a).oneStepHistoryKernel y).map (_root_.PermanssonResearch.MultiAgent.Autonomous.opponentMark : H → Mark)) {mark b k} =
       ENNReal.ofReal ((actualMarkedAtom a b k : ℚ) : ℝ) := by
   rw [reactive_marked_row_actual,markRow_atom,fair_atom]
   cases a <;> cases b <;> cases k <;> norm_num [actualMarkedAtom,markedNextKey]

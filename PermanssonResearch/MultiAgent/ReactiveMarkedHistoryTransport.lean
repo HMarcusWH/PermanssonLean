@@ -11,7 +11,6 @@ open scoped ENNReal ProbabilityTheory
 namespace PermanssonResearch.MultiAgent.ReactiveMarkedHistory
 open PermanssonLean
 open MarkedStrategicPathCountermodel (Y)
-open Autonomous (opponentMark)
 set_option autoImplicit false
 noncomputable section
 
@@ -24,7 +23,7 @@ def traceStart (old : Bool) : Trace :=
 
 def recordHistory (h : H) : Trace := (nextState h,(true,h))
 def traceKey (z : Trace) : Bool := stateKey z.1
-def traceMark (z : Trace) : Mark := opponentMark z.2.2
+def traceMark (z : Trace) : Mark := (_root_.PermanssonResearch.MultiAgent.Autonomous.opponentMark : H → Mark) z.2.2
 def recorded (z : Trace) : Prop := z.2.1 = true ∧ z.1 = nextState z.2.2
 
 attribute [local instance] StrategicWorldModel.oneStepHistoryKernel_isMarkov
@@ -70,13 +69,13 @@ theorem traceRow_recorded (a : Bool) : traceRow a {z | recorded z} = 1 := by
 
 theorem traceRow_mark (a : Bool) : (traceRow a).map traceMark = markRow a := by
   rw [traceRow,Measure.map_map (measurable_of_finite traceMark) (measurable_of_finite recordHistory)]
-  change (historyRow a).map opponentMark = _
+  change (historyRow a).map (_root_.PermanssonResearch.MultiAgent.Autonomous.opponentMark : H → Mark) = _
   exact historyRow_mark a
 
 theorem traceRow_key (a : Bool) : (traceRow a).map traceKey = fair := by
   rw [traceRow,Measure.map_map (measurable_of_finite traceKey) (measurable_of_finite recordHistory)]
-  change (historyRow a).map (markKey ∘ opponentMark) = fair
-  rw [← Measure.map_map (measurable_of_finite markKey) (measurable_of_finite opponentMark),
+  change (historyRow a).map (markKey ∘ (_root_.PermanssonResearch.MultiAgent.Autonomous.opponentMark : H → Mark)) = fair
+  rw [← Measure.map_map (measurable_of_finite markKey) (measurable_of_finite (_root_.PermanssonResearch.MultiAgent.Autonomous.opponentMark : H → Mark)),
     historyRow_mark,markRow_key]
 
 def traceLaw (a old : Bool) : Measure (ℕ → Trace) :=

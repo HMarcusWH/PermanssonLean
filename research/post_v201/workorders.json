@@ -359,7 +359,7 @@
       "id": "M-04",
       "case": "original_45/A-04",
       "criterion": "A3-F01",
-      "status": "MERGED_PREMERGE_CI_PASS_POSTMERGE_PENDING",
+      "status": "MERGED_TECHNICAL_SCOPE_PR_AND_POSTMERGE_CI_PASS",
       "depends_on": [
         "P0"
       ],
@@ -878,57 +878,131 @@
         "negative_controls_expected_rejection": 6,
         "research_import_coverage": 725,
         "independent_accepted": false,
-        "postmerge_status": "PENDING_MERGED_MAIN_QUALIFICATION"
+        "postmerge_status": "PASS_6_OF_6"
       },
       "postmerge_workflow_observation": {
         "head": "91325b2574f788f9c039596d4f7278acef4d1803",
-        "passed": 2,
+        "passed": 6,
         "total": 6,
         "runs": [
           {
-            "name": "Research integrity",
-            "id": 46542189126,
-            "status": "queued",
-            "conclusion": null,
-            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
-          },
-          {
-            "name": "Executable verification",
-            "id": 46542189029,
-            "status": "queued",
-            "conclusion": null,
-            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
-          },
-          {
-            "name": "Research Lean",
-            "id": 46542189055,
-            "status": "in_progress",
-            "conclusion": null,
-            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
-          },
-          {
-            "name": "Application contract",
-            "id": 46542189127,
-            "status": "completed",
-            "conclusion": "success",
-            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
-          },
-          {
-            "name": "Integrity portability",
-            "id": 46542189074,
-            "status": "completed",
-            "conclusion": "success",
-            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
-          },
-          {
-            "name": "Lean",
             "id": 46542189093,
-            "status": "in_progress",
-            "conclusion": null,
+            "name": "Lean",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "id": 46542189029,
+            "name": "Executable verification",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "id": 46542189127,
+            "name": "Application contract",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "id": 46542189074,
+            "name": "Integrity portability",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "id": 46542189126,
+            "name": "Research integrity",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "id": 46542189055,
+            "name": "Research Lean",
+            "status": "completed",
+            "conclusion": "success",
             "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
           }
         ],
-        "status": "PENDING_MERGED_MAIN_QUALIFICATION"
+        "status": "PASS_6_OF_6",
+        "tree": "67a52bf1455a14d28c14dd9715ede647c03c4c6a",
+        "run_id": 46542189055,
+        "job_id": 142283478094,
+        "conclusion": "SUCCESS",
+        "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+        "research_tests_passed": 2355,
+        "target_axiom_records": 56,
+        "negative_controls_expected_rejection": 6,
+        "research_import_coverage": 725,
+        "workflows_passed": 6,
+        "workflows_total": 6,
+        "independent_accepted": false
+      },
+      "postmerge_ci_observed": {
+        "head": "91325b2574f788f9c039596d4f7278acef4d1803",
+        "passed": 6,
+        "total": 6,
+        "runs": [
+          {
+            "id": 46542189093,
+            "name": "Lean",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "id": 46542189029,
+            "name": "Executable verification",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "id": 46542189127,
+            "name": "Application contract",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "id": 46542189074,
+            "name": "Integrity portability",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "id": 46542189126,
+            "name": "Research integrity",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "id": 46542189055,
+            "name": "Research Lean",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          }
+        ],
+        "status": "PASS_6_OF_6",
+        "tree": "67a52bf1455a14d28c14dd9715ede647c03c4c6a",
+        "run_id": 46542189055,
+        "job_id": 142283478094,
+        "conclusion": "SUCCESS",
+        "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+        "research_tests_passed": 2355,
+        "target_axiom_records": 56,
+        "negative_controls_expected_rejection": 6,
+        "research_import_coverage": 725,
+        "workflows_passed": 6,
+        "workflows_total": 6,
+        "independent_accepted": false
       }
     },
     {
@@ -939,7 +1013,7 @@
         "F1-P05",
         "R2-A04"
       ],
-      "status": "IMPLEMENTED_SOURCE_CANDIDATE_COMPILER_PENDING",
+      "status": "MARK_PROJECTION_NAMESPACE_REPAIRED_LIVE_EXECUTION_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -1078,7 +1152,127 @@
         ],
         "not_python_or_lean": true
       },
-      "expected_integrated_tests": 2365
+      "expected_integrated_tests": 2365,
+      "last_observed_ci": {
+        "head": "e03a0e8565215f35f62e7f18e35d087922a74c5f",
+        "synthetic_merge": "fe7a90d72e952f9cd19d36397440ae57f9e27bc4",
+        "executed_tree": "f0cad58fc3fbaef387f1ac13de742578c18223f8",
+        "run_id": 46544721168,
+        "job_id": 142292303790,
+        "attempt": 1,
+        "conclusion": "FAILURE",
+        "stage": "RESEARCH_BUILD",
+        "failed_module": "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryRows.lean",
+        "diagnostics": [
+          {
+            "line": 12,
+            "error": "ambiguous identifier opponentMark, possible interpretations: [Autonomous.opponentMark, Autonomous.opponentMark]"
+          },
+          {
+            "line": 121,
+            "declaration": "historyRow_mark",
+            "error": "Unknown identifier opponentMark"
+          },
+          {
+            "line": 125,
+            "declaration": "reactive_marked_row_actual",
+            "error": "Unknown identifier opponentMark"
+          },
+          {
+            "line": 142,
+            "declaration": "reactive_marked_row_atom",
+            "error": "Unknown identifier opponentMark"
+          }
+        ],
+        "warning": {
+          "line": 38,
+          "error": "Unnecessary tactic sequencing (nonblocking)"
+        },
+        "dependent_modules": "NOT_REACHED",
+        "research_regressions": "SKIPPED",
+        "target_axiom_audit": "NOT_REACHED",
+        "negative_controls": "NOT_REACHED",
+        "workflows_passed": 6,
+        "workflows_total": 7,
+        "workflow_observation": [
+          {
+            "id": 46544721160,
+            "name": "F1 multi-agent protocols focused smoke",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
+          },
+          {
+            "id": 46544721281,
+            "name": "Application contract",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
+          },
+          {
+            "id": 46544721183,
+            "name": "Executable verification",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
+          },
+          {
+            "id": 46544721111,
+            "name": "Integrity portability",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
+          },
+          {
+            "id": 46544721168,
+            "name": "Research Lean",
+            "status": "completed",
+            "conclusion": "failure",
+            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
+          },
+          {
+            "id": 46544721103,
+            "name": "Research integrity",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
+          },
+          {
+            "id": 46544721124,
+            "name": "Lean",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "e03a0e8565215f35f62e7f18e35d087922a74c5f"
+          }
+        ],
+        "independent_accepted": false
+      },
+      "repair_scope": "Explicitly qualify the existing original opponentMark projection with concrete H → Mark type; remove ambiguous opens in rows and transport only; preserve mathematical obligations",
+      "source_preflight": {
+        "scope": "STATIC_EXACT_SOURCE_REPLACEMENT_ONLY",
+        "status": "PASS",
+        "ambiguous_open_directives_removed": 2,
+        "qualified_projection_occurrences": 7,
+        "projection": "PermanssonResearch.MultiAgent.Autonomous.opponentMark",
+        "projection_type": "H → Mark",
+        "mathematical_change": false,
+        "unchanged_sources": {
+          "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryFixture.lean": "177fba10965650e2ec9f5e7298425055d70e61de",
+          "PermanssonResearch.lean": "92642b4584bb554815234beb70b3fdebd8676816",
+          "verification/research/test_m02_reactive_marked_path.py": "fc32e60e6bb71a7721ee19cfa17c236ba3e3f813",
+          "verification/research/test_m02_reactive_marked_path_lean.py": "95b7ad7c7d4da7b3528b2ad0a46afb24a46221fa",
+          "verification/research/m02_reactive_marked_fixture.json": "d59f79a307c093e177a0ae35ff57df5b6060306f",
+          "PermanssonResearch/MultiAgent/AutonomousMarkedKernel.lean": "761ee3c9d3d53159fe2fd83c803661998c10992d",
+          "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717",
+          "lean-toolchain": "12359f928f18e4a89ebd1444a0310b025931b17d",
+          "lake-manifest.json": "e98358df88565d8a4eaf5bd9b3237b102aa7159d"
+        },
+        "declarations_preserved": 63,
+        "negative_controls_preserved": 6,
+        "expected_integrated_tests": 2365,
+        "local_lean_execution": false,
+        "local_python_execution": false
+      }
     }
   ],
   "not_in_scope": [
