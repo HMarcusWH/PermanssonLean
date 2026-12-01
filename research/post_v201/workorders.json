@@ -11,10 +11,10 @@
       "genuine_checkout_census": "NOT_EXECUTED",
       "compiled_provider_census": "TARGETED_CI_RECORDS_PRESENT_FULL_CENSUS_NOT_EXECUTED",
       "latest_remote_rebaseline": {
-        "commit": "cb1bebe2463298f02aa14abe3228554f4675ca81",
-        "tree": "d94f97be19a331de596a0ac6fb30d9f568016453",
-        "tracked_entries": 2421,
-        "research_modules": 722,
+        "commit": "91325b2574f788f9c039596d4f7278acef4d1803",
+        "tree": "67a52bf1455a14d28c14dd9715ede647c03c4c6a",
+        "tracked_entries": 2429,
+        "research_modules": 725,
         "active_workflows": 26,
         "recursive_tree_truncated": false
       }
@@ -359,7 +359,7 @@
       "id": "M-04",
       "case": "original_45/A-04",
       "criterion": "A3-F01",
-      "status": "MATHEMATICAL_CANDIDATE_PASS_ROOT_COMPATIBILITY_REPAIRED_LIVE_EXECUTION_PENDING",
+      "status": "MERGED_PREMERGE_CI_PASS_POSTMERGE_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -862,11 +862,227 @@
         "target_axiom_records": 56,
         "negative_controls_expected_rejection": 6,
         "independent_accepted": false
+      },
+      "merged": {
+        "pr": 137,
+        "head": "1ce58eb503898ed17a6ff714f71cb6f2d255d2a0",
+        "synthetic_merge": "08e5b78d2a2c3f9f32ecfcddeddb1255e008cf28",
+        "merge_commit": "91325b2574f788f9c039596d4f7278acef4d1803",
+        "tree": "67a52bf1455a14d28c14dd9715ede647c03c4c6a",
+        "pr_workflows_passed": 6,
+        "pr_workflows_total": 6,
+        "research_tests_passed": 2355,
+        "run_id": 46529046883,
+        "job_id": 142237744281,
+        "target_axiom_records": 56,
+        "negative_controls_expected_rejection": 6,
+        "research_import_coverage": 725,
+        "independent_accepted": false,
+        "postmerge_status": "PENDING_MERGED_MAIN_QUALIFICATION"
+      },
+      "postmerge_workflow_observation": {
+        "head": "91325b2574f788f9c039596d4f7278acef4d1803",
+        "passed": 2,
+        "total": 6,
+        "runs": [
+          {
+            "name": "Research integrity",
+            "id": 46542189126,
+            "status": "queued",
+            "conclusion": null,
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "name": "Executable verification",
+            "id": 46542189029,
+            "status": "queued",
+            "conclusion": null,
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46542189055,
+            "status": "in_progress",
+            "conclusion": null,
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "name": "Application contract",
+            "id": 46542189127,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 46542189074,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          },
+          {
+            "name": "Lean",
+            "id": 46542189093,
+            "status": "in_progress",
+            "conclusion": null,
+            "head_sha": "91325b2574f788f9c039596d4f7278acef4d1803"
+          }
+        ],
+        "status": "PENDING_MERGED_MAIN_QUALIFICATION"
       }
+    },
+    {
+      "id": "M-05",
+      "case": "original_45/M-02",
+      "criteria": [
+        "F1-MA2",
+        "F1-P05",
+        "R2-A04"
+      ],
+      "status": "IMPLEMENTED_SOURCE_CANDIDATE_COMPILER_PENDING",
+      "depends_on": [
+        "P0"
+      ],
+      "baseline": "91325b2574f788f9c039596d4f7278acef4d1803",
+      "baseline_tree": "67a52bf1455a14d28c14dd9715ede647c03c4c6a",
+      "providers": [
+        "PermanssonResearch/MultiAgent/MarkedStrategicPathCountermodel.lean",
+        "PermanssonResearch/MultiAgent/M02ActualMarkedHistoryFixture.lean",
+        "PermanssonResearch/MultiAgent/AutonomousMarkedKernel.lean",
+        "PermanssonResearch/MultiAgent/MarkedCouplingCountermodel.lean",
+        "PermanssonResearch/MultiAgent/AutonomousKey.lean",
+        "PermanssonResearch/MultiAgent/AutonomousSupportClosure.lean",
+        "PermanssonResearch/MultiAgent/AutonomousAEMechanisms.lean",
+        "PermanssonResearch/MultiAgent/BehavioralAutonomy.lean",
+        "PermanssonResearch/MultiAgent/ChronologicalPathLaw.lean",
+        "PermanssonResearch/MultiAgent/EndogenousClockTransport.lean",
+        "PermanssonResearch/MultiAgent/ProductGame.lean",
+        "PermanssonResearch/MultiAgent/Protocols.lean",
+        "PermanssonLean/StrategicWorld/InducedKernel.lean",
+        "PermanssonLean/Quotient/PathLaw.lean",
+        "PermanssonLean/Probability/TotalVariation.lean",
+        "verification/research/test_m02_marked_actual_source_lean.py",
+        "verification/research/test_m02_actual_history_kernel_lean.py",
+        "verification/research/test_next03_m02_marked_coupling.py",
+        "verification/research/tranche10_m02_scope_receipt_addendum.lean",
+        "verification/research/test_x1_normalized_literal_mutation.py",
+        "verification/research/test_a04_actual_four_process.py",
+        "verification/research/test_a04_actual_four_process_lean.py",
+        "verification/research/pr113_a2_successor_identity.py",
+        "verification/research/pr113_a2_successor_identity_v2.py",
+        "verification/research/localized_prefix_support.py",
+        "research/paper_closures/post_merge_79/acceptance_decisions.json",
+        "research/paper_closures/post_merge_112/acceptance_decisions.json",
+        "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean",
+        "PermanssonResearch/Perturbation/FourProcessFactorizationCountermodel.lean",
+        "PermanssonResearch/Perturbation/FourProcessFactorizationPremises.lean"
+      ],
+      "new_modules": [
+        "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryRows.lean",
+        "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryTransport.lean",
+        "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryFixture.lean"
+      ],
+      "candidate_tests": [
+        "verification/research/test_m02_reactive_marked_path.py",
+        "verification/research/test_m02_reactive_marked_path_lean.py"
+      ],
+      "reconciliation": "research/paper_closures/post_v201/M02_RECONCILIATION.md",
+      "evidence_manifest": "research/paper_closures/post_v201/m02_evidence_manifest.json",
+      "required_theorems": [
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.same_opponent_mechanism",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.same_common_mechanism",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.same_physical_kernel",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.reactive_not_strict",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.fair_isProbability",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.fair_atom",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.historyRow_isProbability",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.markRow_isProbability",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.reactive_history_row_atom",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.reference_history_row_atom",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.reactive_history_row_actual",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.historyRow_mark",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.reactive_marked_row_actual",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.markRow_atom",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.reactive_marked_row_atom",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.markRow_key",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.traceKernel_isMarkov",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.traceRow_isProbability",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.traceKernel_row",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.traceKernel_const",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.traceKernel_state_row",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.traceRow_recorded",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.traceRow_mark",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.traceRow_key",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.traceLaw_isProbability",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.trace_state_pathLaw_eq",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.traceMarginal_isProbability",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.trace_law_product",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.trace_eval",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.trace_initial_exact",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.recorded_transition_consistent",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.map_succ_infinitePi",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.measurable_markStream",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.markedLaw_isProbability",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.reactive_marked_pathLaw_eq",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.markedLaw_eval",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.measurable_prefixEvent",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.reactive_marked_prefix_atom",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.reference_mark_atom",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.reactive_marked_prefix_reference",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.empty_marked_prefix",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.postKeyLaw_isProbability",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.postKeyLaw_product",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.unmarked_stream_laws_equal",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.keyMarginal_isProbability",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.keyLaw_product",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.full_key_path_laws_equal",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.keyLaw_original",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.initial_key_preserved",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.measurable_diagonalEvent",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.aligned_row_diagonal",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.crossed_row_diagonal",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.marked_diagonal_event_mass",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.marked_stream_ne",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.marked_stream_tv_one",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.unmarked_stream_tv_zero",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.no_unmarked_separating_event",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.different_strict_mechanisms",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.measurable_oldKeyMarkStream",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.measurable_firstKeyTrueEvent",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.marked_first_key_true",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.old_key_first_true_zero",
+        "PermanssonResearch.MultiAgent.ReactiveMarkedHistory.old_key_marked_law_ne"
+      ],
+      "negative_controls": [
+        "false_marked_equal",
+        "false_strict",
+        "false_same_strict_mechanism",
+        "false_old_key",
+        "false_erased_separation",
+        "false_crossed_diagonal"
+      ],
+      "historical_disposition": "PENDING",
+      "independent_accepted": false,
+      "scope": "NEUTRAL_FINITE_FIXED_BOOLEAN_PROTOCOLS_ONLY",
+      "initial_record": "EMPTY_TAG_AT_ZERO",
+      "independent_arithmetic": {
+        "status": "PASS_EXACT_DYADIC_ENUMERATION",
+        "scope": "Independent integer numerators / 2^n for both constant actions and both starts; all marked prefixes n=0..4 and full key support",
+        "total_prefix_atoms": 1364,
+        "positive_atoms_per_protocol_start": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "not_python_or_lean": true
+      },
+      "expected_integrated_tests": 2365
     }
   ],
   "not_in_scope": [
-    "M-05 and later closure work",
+    "M-06 and later closure work",
     "new application profiles",
     "Rust",
     "independent acceptance",
