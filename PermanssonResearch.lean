@@ -785,6 +785,9 @@ import PermanssonResearch.ApplicationBridge.EquilibriumReceipt
 import PermanssonResearch.Perturbation.FourProcessFactorizationModel
 import PermanssonResearch.Perturbation.FourProcessFactorizationCountermodel
 import PermanssonResearch.Perturbation.FourProcessFactorizationPremises
+import PermanssonResearch.MultiAgent.ReactiveMarkedHistoryRows
+import PermanssonResearch.MultiAgent.ReactiveMarkedHistoryTransport
+import PermanssonResearch.MultiAgent.ReactiveMarkedHistoryFixture
 
 /-!
 # PermanssonResearch

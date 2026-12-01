@@ -1,0 +1,59 @@
+{
+  "format": "Permansson.M05.ReactiveMarkedFixture.v1",
+  "scope": "NEUTRAL_FINITE_FIXED_BOOLEAN_MECHANISM",
+  "treated_actions": [
+    0,
+    1
+  ],
+  "initial_keys": [
+    0,
+    1
+  ],
+  "sampled_actions": [
+    0,
+    1
+  ],
+  "sampled_action_mass": [
+    "1/2",
+    "1/2"
+  ],
+  "history_order": [
+    "treated_action",
+    "sampled_action",
+    "next_key"
+  ],
+  "update": "sampled_action_xor_treated_action",
+  "physical": "unit",
+  "initial_mark": "absent",
+  "horizons": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "expected": {
+    "prefix_atoms_per_protocol_start": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "positive_atoms_per_protocol_start": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "total_prefix_atoms": 1364,
+    "diagonal": [
+      1,
+      0
+    ],
+    "marked_tv": 1,
+    "unmarked_tv": 0,
+    "strict": false
+  }
+}
