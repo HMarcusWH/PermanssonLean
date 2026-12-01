@@ -1013,7 +1013,7 @@
         "F1-P05",
         "R2-A04"
       ],
-      "status": "MERGED_PREMERGE_CI_PASS_POSTMERGE_PENDING",
+      "status": "MERGED_TECHNICAL_SCOPE_PR_AND_POSTMERGE_CI_PASS",
       "depends_on": [
         "P0"
       ],
@@ -1587,13 +1587,6 @@
         },
         "merged_main_observation": [
           {
-            "name": "Research Lean",
-            "id": 46696386679,
-            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
             "name": "Executable verification",
             "id": 46696386614,
             "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
@@ -1627,22 +1620,36 @@
             "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46696386679,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
-        "merged_main_passed": 5,
+        "merged_main_passed": 6,
         "merged_main_total": 6,
-        "independent_accepted": false
+        "independent_accepted": false,
+        "merged_main_execution": {
+          "head": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+          "tree": "9eec14571887cba649c11a709d5ff3879513d828",
+          "run_id": 46696386679,
+          "job_id": 142817441253,
+          "status": "PASS_CANDIDATE_EXECUTION",
+          "integrated_tests": 2365,
+          "declaration_audits": 63,
+          "semantic_rejections": 6,
+          "source_blobs_matched": 39,
+          "research_modules": 728,
+          "independent_accepted": false,
+          "authenticated_ci_receipt": false
+        }
       },
       "latest_merged_main_observation": {
         "merged_main_observation": [
           {
-            "name": "Research Lean",
-            "id": 46696386679,
-            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
             "name": "Executable verification",
             "id": 46696386614,
             "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
@@ -1676,16 +1683,37 @@
             "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46696386679,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
-        "merged_main_passed": 5,
-        "merged_main_total": 6
+        "merged_main_passed": 6,
+        "merged_main_total": 6,
+        "merged_main_execution": {
+          "head": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+          "tree": "9eec14571887cba649c11a709d5ff3879513d828",
+          "run_id": 46696386679,
+          "job_id": 142817441253,
+          "status": "PASS_CANDIDATE_EXECUTION",
+          "integrated_tests": 2365,
+          "declaration_audits": 63,
+          "semantic_rejections": 6,
+          "source_blobs_matched": 39,
+          "research_modules": 728,
+          "independent_accepted": false,
+          "authenticated_ci_receipt": false
+        }
       }
     },
     {
       "id": "M-06",
       "case": "later_Q1",
-      "status": "LAW_MARGIN_MEMBER_ELABORATION_REPAIRED_LIVE_EXECUTION_PENDING",
+      "status": "DIRAC_SPECIALIZATION_ELABORATION_REPAIRED_LIVE_EXECUTION_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -1928,6 +1956,198 @@
         "independent_accepted": false
       },
       "last_observed_ci": {
+        "head": "741f2c47a7a907dc15144611ef4366da47ef418b",
+        "synthetic_merge": "1addf154d4de359153b82bb16f708a51a86312fa",
+        "executed_tree": "1be3bfa5ed164b5b415ed5f013fae2e6cdc035af",
+        "run_id": 46708326766,
+        "job_id": 142860563581,
+        "attempt": 1,
+        "conclusion": "FAILURE",
+        "stage": "RESEARCH_BUILD",
+        "successful_module_builds": [
+          "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean",
+          "PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean"
+        ],
+        "failed_module": "PermanssonResearch/Quotient/DiscountedInitialMarginTransport.lean",
+        "diagnostics": [
+          {
+            "line": 40,
+            "declaration": "initialWitnessOfPoint",
+            "error": "map_dirac' requires explicit point"
+          },
+          {
+            "line": 62,
+            "declaration": "fine_dirac_margin_eq",
+            "error": "fine projection function supplied instead of evaluated probability measure"
+          },
+          {
+            "line": 63,
+            "declaration": "fine_dirac_margin_eq",
+            "error": "same mismatch in intervention"
+          },
+          {
+            "line": 77,
+            "declaration": "coarse_dirac_margin_eq",
+            "error": "coarse projection function supplied instead of evaluated probability measure"
+          },
+          {
+            "line": 78,
+            "declaration": "coarse_dirac_margin_eq",
+            "error": "same mismatch in intervention"
+          }
+        ],
+        "downstream_fixture": "NOT_REACHED",
+        "research_regressions": "SKIPPED",
+        "target_axiom_audit": "NOT_REACHED",
+        "negative_controls": "NOT_REACHED",
+        "workflows_passed": 6,
+        "workflows_total": 7,
+        "workflow_observation": [
+          {
+            "name": "Executable verification",
+            "id": 46708326795,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "Application contract",
+            "id": 46708326990,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "Research integrity",
+            "id": 46708326922,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46708326766,
+            "status": "completed",
+            "conclusion": "failure",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "Lean",
+            "id": 46708326962,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 46708326923,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "E1 approximate-quotient focused smoke",
+            "id": 46708326982,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          }
+        ],
+        "independent_accepted": false
+      },
+      "repair_revision2": {
+        "scope": "Replace apply csInf_le with refine csInf_le and an explicit goal placeholder, using the existing frozen constitutiveMargin_le_effect proof pattern.",
+        "source_preflight": {
+          "scope": "STATIC_EXACT_SINGLE_LINE_PROOF_REPLACEMENT_ONLY",
+          "status": "PASS",
+          "repaired_theorems": [
+            "law_margin_le_member"
+          ],
+          "unchanged_statement_headers": true,
+          "reference_provider": "PermanssonLean/Regime/ConstitutiveMargin.lean",
+          "reference_provider_blob": "05ca8cdea3d30e97fcdfe02466958ea8bfbde473",
+          "reference_declaration": "constitutiveMargin_le_effect",
+          "protected_provider_count": 46,
+          "protected_workflow_count": 26,
+          "declarations_preserved": 77,
+          "negative_controls_preserved": 13,
+          "expected_integrated_tests": 2377,
+          "local_lean_execution": false,
+          "local_python_execution": false
+        },
+        "failed_source_blob": "01deb003e2b193a34c0a5cc7ccb8c49185b82b82",
+        "compiled_module_preserved": {
+          "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean": "ddd24cd1c76cdc85d0c860d1cc83cfaf4e75ce6a"
+        },
+        "unchanged_downstream_modules": {
+          "PermanssonResearch/Quotient/DiscountedInitialMarginTransport.lean": "070693b06da750c40a887293d81a7d16d9da048e",
+          "PermanssonResearch/Quotient/DiscountedInitialMismatchFixture.lean": "7350e20019d882d4eddddee0ebbf7b91416353d7"
+        },
+        "fresh_ci_required": true
+      },
+      "predecessor_m05_latest_observation": {
+        "merged_main_observation": [
+          {
+            "name": "Executable verification",
+            "id": 46696386614,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Application contract",
+            "id": 46696387041,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 46696387097,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research integrity",
+            "id": 46696386941,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lean",
+            "id": 46696386710,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46696386679,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "merged_main_passed": 6,
+        "merged_main_total": 6,
+        "merged_main_execution": {
+          "head": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+          "tree": "9eec14571887cba649c11a709d5ff3879513d828",
+          "run_id": 46696386679,
+          "job_id": 142817441253,
+          "status": "PASS_CANDIDATE_EXECUTION",
+          "integrated_tests": 2365,
+          "declaration_audits": 63,
+          "semantic_rejections": 6,
+          "source_blobs_matched": 39,
+          "research_modules": 728,
+          "independent_accepted": false,
+          "authenticated_ci_receipt": false
+        }
+      },
+      "previous_observed_ci": {
         "head": "c181582bc7c5bc57a7bfac2685692b3b839d4de3",
         "synthetic_merge": "97370b23f73ad7db3fa4fd0642474a7b44ac14b2",
         "executed_tree": "0df473b4bb83edd4fa8650c74b468bb4abcefa84",
@@ -2007,18 +2227,20 @@
         ],
         "independent_accepted": false
       },
-      "repair_revision2": {
-        "scope": "Replace apply csInf_le with refine csInf_le and an explicit goal placeholder, using the existing frozen constitutiveMargin_le_effect proof pattern.",
+      "repair_revision3": {
+        "scope": "Supply explicit Dirac point and parenthesize the four evaluated probability-measure projections. Preserve specialization proof and downstream fixture.",
         "source_preflight": {
-          "scope": "STATIC_EXACT_SINGLE_LINE_PROOF_REPLACEMENT_ONLY",
+          "scope": "STATIC_EXACT_FIVE_SITE_ELABORATION_CORRECTIONS",
           "status": "PASS",
-          "repaired_theorems": [
-            "law_margin_le_member"
+          "source_expression_sites": 5,
+          "reverse_replacement_recovers_original": true,
+          "mathematical_statement_intent_preserved": true,
+          "affected_declarations": [
+            "initialWitnessOfPoint",
+            "fine_dirac_margin_eq",
+            "coarse_dirac_margin_eq"
           ],
-          "unchanged_statement_headers": true,
-          "reference_provider": "PermanssonLean/Regime/ConstitutiveMargin.lean",
-          "reference_provider_blob": "05ca8cdea3d30e97fcdfe02466958ea8bfbde473",
-          "reference_declaration": "constitutiveMargin_le_effect",
+          "specialization_proof_unchanged": true,
           "protected_provider_count": 46,
           "protected_workflow_count": 26,
           "declarations_preserved": 77,
@@ -2027,63 +2249,13 @@
           "local_lean_execution": false,
           "local_python_execution": false
         },
-        "failed_source_blob": "01deb003e2b193a34c0a5cc7ccb8c49185b82b82",
-        "compiled_module_preserved": {
-          "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean": "ddd24cd1c76cdc85d0c860d1cc83cfaf4e75ce6a"
+        "failed_source_blob": "070693b06da750c40a887293d81a7d16d9da048e",
+        "compiled_modules_preserved": {
+          "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean": "ddd24cd1c76cdc85d0c860d1cc83cfaf4e75ce6a",
+          "PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean": "db46620eb8b4ecbc2930df1d0b99b078fe22f24c"
         },
-        "unchanged_downstream_modules": {
-          "PermanssonResearch/Quotient/DiscountedInitialMarginTransport.lean": "070693b06da750c40a887293d81a7d16d9da048e",
-          "PermanssonResearch/Quotient/DiscountedInitialMismatchFixture.lean": "7350e20019d882d4eddddee0ebbf7b91416353d7"
-        },
+        "unchanged_fixture_blob": "7350e20019d882d4eddddee0ebbf7b91416353d7",
         "fresh_ci_required": true
-      },
-      "predecessor_m05_latest_observation": {
-        "merged_main_observation": [
-          {
-            "name": "Research Lean",
-            "id": 46696386679,
-            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
-            "name": "Executable verification",
-            "id": 46696386614,
-            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Application contract",
-            "id": 46696387041,
-            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Integrity portability",
-            "id": 46696387097,
-            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Research integrity",
-            "id": 46696386941,
-            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Lean",
-            "id": 46696386710,
-            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
-            "status": "completed",
-            "conclusion": "success"
-          }
-        ],
-        "merged_main_passed": 5,
-        "merged_main_total": 6
       }
     }
   ],

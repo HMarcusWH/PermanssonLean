@@ -37,7 +37,7 @@ noncomputable def initialWitnessOfPoint
   rows := W
   common := Measure.dirac y
   fine_domination := le_rfl
-  coarse_domination := le_of_eq (Measure.map_dirac' Qc.stateMap_measurable)
+  coarse_domination := le_of_eq (Measure.map_dirac' Qc.stateMap_measurable y)
   epsilon := 0
   epsilon_nonneg := le_rfl
   epsilon_le_one := zero_le_one
@@ -59,8 +59,8 @@ theorem fine_dirac_margin_eq
     (B₁ : ConstitutiveComparisonSet M spec) (J : AdmissibleStrategicIntervention F)
     (β : ℝ) (g : ℕ → JointState Sb Xb → ℝ) :
     lawMargin (diracLawFamily Qc B₁.states B₁.states_nonempty).members
-      (fun y => fineValue Qc M (diracLawFamily Qc B₁.states B₁.states_nonempty).fine y β g)
-      (fun y => fineValue Qc J.intervention.apply (diracLawFamily Qc B₁.states B₁.states_nonempty).fine y β g) =
+      (fun y => fineValue Qc M ((diracLawFamily Qc B₁.states B₁.states_nonempty).fine y) β g)
+      (fun y => fineValue Qc J.intervention.apply ((diracLawFamily Qc B₁.states B₁.states_nonempty).fine y) β g) =
       constitutiveMargin M spec F (projectedDiscountedProperty Qc β g) B₁ J := by
   rfl
 
@@ -74,8 +74,8 @@ theorem coarse_dirac_margin_eq
     (Jbar : AdmissibleStrategicIntervention Fbar)
     (β : ℝ) (g : ℕ → JointState Sb Xb → ℝ) :
     lawMargin (diracLawFamily Qc domain hne).members
-      (fun y => coarseValue Mbar (diracLawFamily Qc domain hne).coarse y β g)
-      (fun y => coarseValue Jbar.intervention.apply (diracLawFamily Qc domain hne).coarse y β g) =
+      (fun y => coarseValue Mbar ((diracLawFamily Qc domain hne).coarse y) β g)
+      (fun y => coarseValue Jbar.intervention.apply ((diracLawFamily Qc domain hne).coarse y) β g) =
       constitutiveMargin Mbar specBar Fbar (discountedWholePathProperty β g) Bbar₁ Jbar := by
   unfold lawMargin constitutiveMargin
   rw [hB, ← Set.image_comp] <;> rfl
