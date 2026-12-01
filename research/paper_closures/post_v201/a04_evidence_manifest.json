@@ -1,0 +1,1149 @@
+{
+  "format": "Permansson.M04.CandidateEvidence.v1",
+  "status": "MATHEMATICAL_CANDIDATE_PASS_ROOT_COMPATIBILITY_REPAIRED_INTEGRATED_CI_PENDING",
+  "baseline": "cb1bebe2463298f02aa14abe3228554f4675ca81",
+  "baseline_tree": "d94f97be19a331de596a0ac6fb30d9f568016453",
+  "protected_provider_blobs": {
+    "PermanssonResearch/Perturbation/FiniteOccupationFactorization.lean": "c0aebf402915f1f0d7a96ca6987285fccd71cf49",
+    "PermanssonResearch/Perturbation/FiniteOccupationProperty.lean": "aab78720ded91f0cf9da46331302f809a7700742",
+    "PermanssonResearch/Perturbation/ContractiveOccupation.lean": "0f10a84626786b705ac9075e53c05b0ed889bf2d",
+    "PermanssonResearch/Perturbation/RegenerativeOccupationFactorization.lean": "89d20636156731ad37e629ea81a93c58e219e2c4",
+    "PermanssonResearch/Perturbation/RegenerativeFirstMomentFactorization.lean": "75cb9289d2c036c7016ea122bc3ea26c1453ea14",
+    "PermanssonResearch/Perturbation/RegenerativeData.lean": "f571e0441a63c06773a84d2aa733dee02a548485",
+    "PermanssonResearch/Perturbation/A04FourOutputNecessityCountermodel.lean": "540eac9a82eff6f5e7957c1588ae82b7909d00e9",
+    "PermanssonResearch/Perturbation/DirectDualContraction.lean": "f401fbd5c2f3cb3b4b475dba86856ed3ab1190ad",
+    "PermanssonResearch/StrategicWorld/DeterministicOrbit.lean": "40953692110d510dbca483321c67f8cf95004d24",
+    "PermanssonResearch/RegimeExit/OccupationPrefixDeletion.lean": "d5c5876ba1819045819a26983f4e4d97edf177c6",
+    "PermanssonLean/Regime/ConstitutiveMargin.lean": "05ca8cdea3d30e97fcdfe02466958ea8bfbde473",
+    "PermanssonLean/Regime/Constitution.lean": "8ceabd8d77483108bf55e094c30d8d4f08b52e07",
+    "verification/research/test_pr113_semantic_factorization_candidates.py": "46de566d426e3224a1881f6c9f2b85f1d805c1c9",
+    "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717"
+  },
+  "modules": [
+    "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean",
+    "PermanssonResearch/Perturbation/FourProcessFactorizationCountermodel.lean",
+    "PermanssonResearch/Perturbation/FourProcessFactorizationPremises.lean"
+  ],
+  "declarations": [
+    "PermanssonResearch.Perturbation.FourProcessFactorization.phase_dist",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.bit_dist",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.intervention_applied",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.matched_action_replacement",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.update_held_fixed",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.four_models_same_physical",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.actual_four_process_rows",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.baseline_kernel_eq",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.step_twice",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.terminal_fixed",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.orbit_tail",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.actual_pathLaw",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.original_treatment_step_lipschitz",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.treatment_step_defect",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.comparison_pathLaw_nontrivial",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.comparison_sets_eq",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.descriptorEmpirical_eq_spec",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.orbit_occupation",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.actual_occupation_limits",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.actual_property_value",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.baseline_value",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.original_treated_value",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.perturbed_treated_value",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.perturbed_treated_low",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.perturbed_treated_high",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.stationary_output",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.three_actual_factorizations",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.fourth_stationary_not_actual",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.not_fourth_factorization",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.no_common_fourth_factorization",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.original_effect",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.perturbed_effect_low",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.original_margin_eq_one",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.perturbed_margin_eq_zero",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.fixed_stationary",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.baseline_stationary",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.treated_stationary",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.fourth_low_stationary",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.stationary_targets_distinct",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.fourth_not_unique_stationary",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.original_baseline_contraction",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.original_treatment_contraction",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.baseline_defect",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.treatment_defect_bound",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.descriptor_lipschitz",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.score_kr",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.functional_lipschitz",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.DJ_targets",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.no_fourth_strict_contraction",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.no_fourth_regenerative_data",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.weakened_premises_hold",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.bitFintype",
+    "PermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq"
+  ],
+  "negative_controls": [
+    "false_fourth_low",
+    "false_margin",
+    "false_surrogate",
+    "false_unique",
+    "false_regeneration",
+    "false_strict"
+  ],
+  "fixture": "verification/research/a04_four_process_fixture.json",
+  "original_acceptance": "PARTIAL_SCOPE",
+  "independent_accepted": false,
+  "authenticated_ci_receipt": false,
+  "genuine_checkout_census": false,
+  "local_lean_execution": false,
+  "postmerge_136": "PASS_6_OF_6",
+  "independent_arithmetic": {
+    "status": "PASS_EXACT_FINITE_ENUMERATION",
+    "scope": "all 16 rows, all ordered distinct state pairs, absorbing classes, both comparison starts, margins and bound; independent exact integer/dyadic arithmetic in connector runtime; not Lean or Python suite",
+    "fixture_blob": "552e9476f5973ce02feb450a52ff97a1f4ecec23",
+    "margins": [
+      1,
+      0
+    ],
+    "contraction": [
+      "0",
+      "1/2",
+      "0",
+      "1"
+    ],
+    "defects": [
+      0,
+      2
+    ],
+    "bound": 4
+  },
+  "revision": 4,
+  "prior_failed_execution": {
+    "head": "688a485e845a16aef25932ae7b0cf111879afd66",
+    "synthetic_merge": "a5f7ad8a5a34ec7a1fc61f564410cf0b4530129e",
+    "executed_tree": "167971a1560ccb5ae54692e40532f35c8fac3526",
+    "run_id": 46484307232,
+    "job_id": 142079638296,
+    "attempt": 1,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "diagnostic": "PermanssonResearch.lean:793:0: invalid 'import' command, it must be used in the beginning of the file",
+    "new_modules_compiled": "NOT_REACHED",
+    "research_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "negative_controls": "NOT_REACHED",
+    "independent_accepted": false
+  },
+  "postmerge_136_observed": {
+    "head": "cb1bebe2463298f02aa14abe3228554f4675ca81",
+    "tree": "d94f97be19a331de596a0ac6fb30d9f568016453",
+    "run_id": 46478410634,
+    "job_id": 142058758773,
+    "conclusion": "SUCCESS",
+    "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+    "research_tests_passed": 2343,
+    "target_axiom_records": 51,
+    "negative_controls_expected_rejection": 5,
+    "research_import_coverage": 722,
+    "workflows_passed": 6,
+    "workflows_total": 6,
+    "independent_accepted": false
+  },
+  "repair": {
+    "scope": "Remove exactly one extra import separator byte; additive predecessor compatibility regression; preserve successful mathematical evidence and failed infrastructure execution",
+    "previous_repair": {
+      "scope": "Explicit finite enumerations; transparent constant target family; fixed-target replacement projection; existing hold-fixed update theorem; sequencing cleanup; additive audit inventory",
+      "source_model_before": "148a249632a6724250c06fabe5cb187d905ca9ba",
+      "previous_repair": {
+        "scope": "Import header relocation, additive regression, evidence and work-order reconciliation; no Lean module proof edits",
+        "source_modules_unchanged": {
+          "PermanssonResearch/Perturbation/FourProcessFactorizationCountermodel.lean": "9f08e25e422d1195721d35686bee8280a9e4bca6",
+          "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean": "148a249632a6724250c06fabe5cb187d905ca9ba",
+          "PermanssonResearch/Perturbation/FourProcessFactorizationPremises.lean": "d7393ef95d26cc041c826f1590d93f4ccc43e955"
+        },
+        "root_preflight": {
+          "scope": "STRUCTURAL_HEADER_AND_TREE_INVENTORY_ONLY",
+          "status": "PASS",
+          "direct_research_imports": 725,
+          "missing": 0,
+          "duplicates": 0,
+          "existing_import_order_preserved": true,
+          "base_documentation_preserved": true,
+          "independent_mutation_replay": [
+            {
+              "id": "historical",
+              "reason": "import after module documentation"
+            },
+            {
+              "id": "missing",
+              "reason": "direct research import inventory mismatch"
+            },
+            {
+              "id": "duplicate",
+              "reason": "duplicate imports"
+            },
+            {
+              "id": "foreign",
+              "reason": "direct research import inventory mismatch"
+            },
+            {
+              "id": "body",
+              "reason": "non-import in research header"
+            },
+            {
+              "id": "unterminated",
+              "reason": "research root documentation terminator"
+            }
+          ],
+          "python_regression": "ADDED_NOT_EXECUTED_IN_CONNECTOR_RUNTIME",
+          "new_test_methods": 1,
+          "expected_integrated_tests": 2354
+        },
+        "forbidden_changes": [
+          "protected workflows",
+          "proof obligations",
+          "negative classifier",
+          "dependency pins",
+          "historical acceptance decisions"
+        ],
+        "fresh_ci_required": true
+      },
+      "root_preflight": {
+        "scope": "STRUCTURAL_HEADER_AND_TREE_INVENTORY_ONLY",
+        "status": "PASS",
+        "direct_research_imports": 725,
+        "missing": 0,
+        "duplicates": 0,
+        "existing_import_order_preserved": true,
+        "base_documentation_preserved": true,
+        "independent_mutation_replay": [
+          {
+            "id": "historical",
+            "reason": "import after module documentation"
+          },
+          {
+            "id": "missing",
+            "reason": "direct research import inventory mismatch"
+          },
+          {
+            "id": "duplicate",
+            "reason": "duplicate imports"
+          },
+          {
+            "id": "foreign",
+            "reason": "direct research import inventory mismatch"
+          },
+          {
+            "id": "body",
+            "reason": "non-import in research header"
+          },
+          {
+            "id": "unterminated",
+            "reason": "research root documentation terminator"
+          }
+        ],
+        "python_regression": "ADDED_NOT_EXECUTED_IN_CONNECTOR_RUNTIME",
+        "new_test_methods": 1,
+        "expected_integrated_tests": 2354
+      },
+      "source_preflight": {
+        "scope": "STATIC_SOURCE_COMPARISON_ONLY",
+        "status": "PASS",
+        "original_model_theorem_headers_preserved": 14,
+        "new_helper": "PermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq",
+        "manual_fintype_instances": [
+          "PermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype",
+          "PermanssonResearch.Perturbation.FourProcessFactorization.bitFintype"
+        ],
+        "unchanged_sources": {
+          "PermanssonResearch/Perturbation/FourProcessFactorizationCountermodel.lean": "9f08e25e422d1195721d35686bee8280a9e4bca6",
+          "PermanssonResearch/Perturbation/FourProcessFactorizationPremises.lean": "d7393ef95d26cc041c826f1590d93f4ccc43e955",
+          "PermanssonResearch.lean": "e00fc7ed7e879e24aabb130ebc8017a26ede29d3",
+          "verification/research/a04_four_process_fixture.json": "552e9476f5973ce02feb450a52ff97a1f4ecec23",
+          "verification/research/test_a04_actual_four_process.py": "9c44b2385007805cdfc26ad98add13099a5fd58e",
+          "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717",
+          "PermanssonLean/Intervention/Apply.lean": "fb110329ed713141c0fdc824ffcea7c0fb113d27",
+          "PermanssonLean/Intervention/Family.lean": "4212a459be07591d49d6bc8a5867d2b589c31f90",
+          "PermanssonLean/Intervention/Replacement.lean": "730839ed4fde1ed9f411c011f1f84d1e6b806c6b"
+        },
+        "old_audit_targets_preserved": 53,
+        "new_audit_targets": 56,
+        "negative_probe_generation_and_classifier": "UNCHANGED",
+        "global_proof_resource_limits": "UNCHANGED",
+        "downstream_modules": "STATIC_REVIEW_ONLY_NO_CONFIRMED_FAILURES",
+        "local_lean_execution": false,
+        "local_python_execution": false,
+        "expected_integrated_tests": 2354
+      },
+      "fresh_ci_required": true
+    },
+    "root_preflight": {
+      "scope": "EXACT_ADDITIVE_ROOT_AND_HISTORICAL_ROOT_COMPARISON_REPLAY",
+      "status": "PASS",
+      "bytes_removed": 1,
+      "predecessor": "cb1bebe2463298f02aa14abe3228554f4675ca81",
+      "predecessor_tree": "d94f97be19a331de596a0ac6fb30d9f568016453",
+      "predecessor_root_blob": "f9a4983dbb9fc7cd47473f2bdce734cf21cb13b9",
+      "exact_predecessor_recovery": true,
+      "historical_base": "674c1b557d99ab080afb65a797a99cb5840eab62",
+      "historical_tree": "b391f32f503f07bcfd7b29d8c24c1f9ad61eb19f",
+      "historical_root_blob": "13dafb1d5fe1930a2f7ed875c333179eaea07250",
+      "historical_replay": {
+        "predecessor": {
+          "pass": true,
+          "removed": 90,
+          "residual_characters": 38880,
+          "expected_characters": 38880
+        },
+        "failing": {
+          "pass": false,
+          "removed": 93,
+          "residual_characters": 38883,
+          "expected_characters": 38880
+        },
+        "corrected": {
+          "pass": true,
+          "removed": 93,
+          "residual_characters": 38880,
+          "expected_characters": 38880
+        }
+      },
+      "research_modules": 725,
+      "new_imports": 3,
+      "mutations_rejected": [
+        {
+          "id": "previous_failure",
+          "reason": "predecessor root differs"
+        },
+        {
+          "id": "missing",
+          "reason": "additive import multiplicity or placement"
+        },
+        {
+          "id": "duplicate",
+          "reason": "additive import multiplicity or placement"
+        },
+        {
+          "id": "after_doc",
+          "reason": "additive import multiplicity or placement"
+        },
+        {
+          "id": "inherited_edit",
+          "reason": "predecessor root differs"
+        },
+        {
+          "id": "documentation_edit",
+          "reason": "root documentation boundary"
+        }
+      ],
+      "python_regression": "ADDED_NOT_EXECUTED_IN_CONNECTOR_RUNTIME",
+      "expected_integrated_tests": 2355
+    },
+    "unchanged_sources": {
+      "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean": "59bb2bd79075e6d9aeefdaaf472e15acf947f3ac",
+      "PermanssonResearch/Perturbation/FourProcessFactorizationCountermodel.lean": "9f08e25e422d1195721d35686bee8280a9e4bca6",
+      "PermanssonResearch/Perturbation/FourProcessFactorizationPremises.lean": "d7393ef95d26cc041c826f1590d93f4ccc43e955",
+      "verification/research/test_a04_actual_four_process_lean.py": "a62190666bc508c56a6b12a5ed6e0d8ce73243bb",
+      "verification/research/a04_four_process_fixture.json": "552e9476f5973ce02feb450a52ff97a1f4ecec23",
+      "verification/research/pr113_a2_successor_identity.py": "ed85ef347b78c2fcfe445f43d30ed1b626cf8e3b",
+      "verification/research/pr113_a2_successor_identity_v2.py": "31b5b95f8ebe39d5cd5d17051cfd3711eaa1ea33",
+      "verification/research/localized_prefix_support.py": "93462e9546ba494e8384d75ce49ff9020f831216",
+      "verification/research/localized_prefix_gate.py": "6f15dca74895e59a4d4bfcb54d38b471a1798be3",
+      "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717",
+      "lean-toolchain": "12359f928f18e4a89ebd1444a0310b025931b17d",
+      "lake-manifest.json": "e98358df88565d8a4eaf5bd9b3237b102aa7159d"
+    },
+    "fresh_ci_required": true
+  },
+  "latest_failed_execution": {
+    "head": "34c0df1d492b666eb8011d4dfd27ff4591da6288",
+    "synthetic_merge": "3c0eb25843ce48081952cd0870ccd232990d1b25",
+    "executed_tree": "ae3e4df27c8d4dcd7b7c3dbee4bb2ee90615cdea",
+    "run_id": 46501337629,
+    "job_id": 142139872023,
+    "attempt": 1,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_REGRESSIONS",
+    "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+    "research_build": "PASS",
+    "research_build_jobs": 4536,
+    "new_modules_compiled": 3,
+    "research_tests_total": 2354,
+    "research_tests_passed": 2351,
+    "research_test_failures": 1,
+    "research_test_errors": 2,
+    "m04_tests_passed": 11,
+    "target_axiom_records": 56,
+    "negative_controls_expected_rejection": 6,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "failed_tests": [
+      {
+        "test": "test_localized_prefix_compiler.LocalizedCompilerIntegration.test_actual_final_source_and_semantic_mutations",
+        "outcome": "ERROR",
+        "diagnostic": "A2 historical/current compiler proof or semantic negative missing"
+      },
+      {
+        "test": "test_pr113_disposable_transition_rehearsal.RealDisposableRehearsalTests.test_exact_current_source_25_to_30_in_detached_git_worktree",
+        "outcome": "ERROR",
+        "diagnostic": "Research root differs from exact historical A2 import bridge"
+      },
+      {
+        "test": "test_pr113_a2_successor_compiler.SuccessorA2CompilerExecution.test_real_current_source_positive_and_negative_lean",
+        "outcome": "FAIL",
+        "diagnostic": "Research root differs from exact historical A2 import bridge"
+      }
+    ],
+    "workflows_passed": 5,
+    "workflows_total": 6,
+    "workflow_observation": [
+      {
+        "name": "Executable verification",
+        "id": 46501337653,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+      },
+      {
+        "name": "Lean",
+        "id": 46501337532,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+      },
+      {
+        "name": "Integrity portability",
+        "id": 46501337576,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+      },
+      {
+        "name": "Research integrity",
+        "id": 46501337776,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+      },
+      {
+        "name": "Application contract",
+        "id": 46501337847,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+      },
+      {
+        "name": "Research Lean",
+        "id": 46501337629,
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+      }
+    ],
+    "authenticated_ci_receipt": false,
+    "independent_accepted": false
+  },
+  "execution_history": [
+    {
+      "head": "688a485e845a16aef25932ae7b0cf111879afd66",
+      "synthetic_merge": "a5f7ad8a5a34ec7a1fc61f564410cf0b4530129e",
+      "executed_tree": "167971a1560ccb5ae54692e40532f35c8fac3526",
+      "run_id": 46484307232,
+      "job_id": 142079638296,
+      "attempt": 1,
+      "conclusion": "FAILURE",
+      "stage": "RESEARCH_BUILD",
+      "diagnostic": "PermanssonResearch.lean:793:0: invalid 'import' command, it must be used in the beginning of the file",
+      "new_modules_compiled": "NOT_REACHED",
+      "research_regressions": "SKIPPED",
+      "target_axiom_audit": "NOT_REACHED",
+      "negative_controls": "NOT_REACHED",
+      "independent_accepted": false
+    },
+    {
+      "head": "27538a96e2aa98ff8f68ab23caf607a694af1e02",
+      "synthetic_merge": "45f45264d0e3ab7ad68bf3c99f4c18194dcd31e4",
+      "executed_tree": "203b4e3ad4edb0295829371f1def0ce78a9758b9",
+      "run_id": 46495801652,
+      "job_id": 142120278140,
+      "attempt": 1,
+      "conclusion": "FAILURE",
+      "stage": "RESEARCH_BUILD",
+      "failed_module": "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean",
+      "diagnostics": [
+        {
+          "line": 17,
+          "declaration": "Phase",
+          "error": "Tactic rewrite failed in generated Fintype derivation"
+        },
+        {
+          "line": 21,
+          "declaration": "Bit",
+          "error": "Tactic rewrite failed in generated Fintype derivation"
+        },
+        {
+          "line": 94,
+          "declaration": "matched_action_replacement",
+          "error": "(kernel) deterministic timeout"
+        },
+        {
+          "line": 97,
+          "declaration": "update_held_fixed",
+          "error": "(kernel) deterministic timeout"
+        }
+      ],
+      "warnings": [
+        {
+          "line": 127,
+          "diagnostic": "Unnecessary tactic sequencing"
+        }
+      ],
+      "dependent_modules": "NOT_REACHED",
+      "research_regressions": "SKIPPED",
+      "target_axiom_audit": "NOT_REACHED",
+      "negative_controls": "NOT_REACHED",
+      "independent_accepted": false
+    },
+    {
+      "head": "34c0df1d492b666eb8011d4dfd27ff4591da6288",
+      "synthetic_merge": "3c0eb25843ce48081952cd0870ccd232990d1b25",
+      "executed_tree": "ae3e4df27c8d4dcd7b7c3dbee4bb2ee90615cdea",
+      "run_id": 46501337629,
+      "job_id": 142139872023,
+      "attempt": 1,
+      "conclusion": "FAILURE",
+      "stage": "RESEARCH_REGRESSIONS",
+      "candidate_observation": "PASS_CANDIDATE_EXECUTION",
+      "research_build": "PASS",
+      "research_build_jobs": 4536,
+      "new_modules_compiled": 3,
+      "research_tests_total": 2354,
+      "research_tests_passed": 2351,
+      "research_test_failures": 1,
+      "research_test_errors": 2,
+      "m04_tests_passed": 11,
+      "target_axiom_records": 56,
+      "negative_controls_expected_rejection": 6,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "failed_tests": [
+        {
+          "test": "test_localized_prefix_compiler.LocalizedCompilerIntegration.test_actual_final_source_and_semantic_mutations",
+          "outcome": "ERROR",
+          "diagnostic": "A2 historical/current compiler proof or semantic negative missing"
+        },
+        {
+          "test": "test_pr113_disposable_transition_rehearsal.RealDisposableRehearsalTests.test_exact_current_source_25_to_30_in_detached_git_worktree",
+          "outcome": "ERROR",
+          "diagnostic": "Research root differs from exact historical A2 import bridge"
+        },
+        {
+          "test": "test_pr113_a2_successor_compiler.SuccessorA2CompilerExecution.test_real_current_source_positive_and_negative_lean",
+          "outcome": "FAIL",
+          "diagnostic": "Research root differs from exact historical A2 import bridge"
+        }
+      ],
+      "workflows_passed": 5,
+      "workflows_total": 6,
+      "workflow_observation": [
+        {
+          "name": "Executable verification",
+          "id": 46501337653,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+        },
+        {
+          "name": "Lean",
+          "id": 46501337532,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+        },
+        {
+          "name": "Integrity portability",
+          "id": 46501337576,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+        },
+        {
+          "name": "Research integrity",
+          "id": 46501337776,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+        },
+        {
+          "name": "Application contract",
+          "id": 46501337847,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+        },
+        {
+          "name": "Research Lean",
+          "id": 46501337629,
+          "status": "completed",
+          "conclusion": "failure",
+          "head_sha": "34c0df1d492b666eb8011d4dfd27ff4591da6288"
+        }
+      ],
+      "authenticated_ci_receipt": false,
+      "independent_accepted": false
+    }
+  ],
+  "math_ci_observed": {
+    "scope": "OBSERVED_GITHUB_JOB_LOG_NOT_INDEPENDENT_ACCEPTANCE",
+    "head": "34c0df1d492b666eb8011d4dfd27ff4591da6288",
+    "checked_sha": "3c0eb25843ce48081952cd0870ccd232990d1b25",
+    "tree": "ae3e4df27c8d4dcd7b7c3dbee4bb2ee90615cdea",
+    "run_id": 46501337629,
+    "job_id": 142139872023,
+    "status": "PASS_CANDIDATE_EXECUTION",
+    "source_bindings": {
+      "PermanssonLean/Regime/Constitution.lean": {
+        "git_blob": "8ceabd8d77483108bf55e094c30d8d4f08b52e07",
+        "sha256": "4a54b94ab828fa1ed15c9a8086af638e4b2cfe4bcc409b4404f7826d0feaa272"
+      },
+      "PermanssonLean/Regime/ConstitutiveMargin.lean": {
+        "git_blob": "05ca8cdea3d30e97fcdfe02466958ea8bfbde473",
+        "sha256": "320a9c42741df9c393c668661aae4c4d069a2603359caef96eeb0ee32bb1c740"
+      },
+      "PermanssonResearch.lean": {
+        "git_blob": "e00fc7ed7e879e24aabb130ebc8017a26ede29d3",
+        "sha256": "f0ed12a7650a7a8e392af63003171a3c8a92f9fc906744a09b75668a303e5b02"
+      },
+      "PermanssonResearch/Perturbation/A04FourOutputNecessityCountermodel.lean": {
+        "git_blob": "540eac9a82eff6f5e7957c1588ae82b7909d00e9",
+        "sha256": "8c4e34af4f3f688c1fca6f6b595e5e6324e991d3dafde801bc5846ad64343ebc"
+      },
+      "PermanssonResearch/Perturbation/ContractiveOccupation.lean": {
+        "git_blob": "0f10a84626786b705ac9075e53c05b0ed889bf2d",
+        "sha256": "7db647af38a0947b515b5328a9bc08f0f5d5605d97032ee5cc99408f5df64eeb"
+      },
+      "PermanssonResearch/Perturbation/DirectDualContraction.lean": {
+        "git_blob": "f401fbd5c2f3cb3b4b475dba86856ed3ab1190ad",
+        "sha256": "93bb9b180a2061ac2d9f3989fa9e11aeabd64ad94607e6309bbaec7ba40709b7"
+      },
+      "PermanssonResearch/Perturbation/FiniteOccupationFactorization.lean": {
+        "git_blob": "c0aebf402915f1f0d7a96ca6987285fccd71cf49",
+        "sha256": "fd986fabeef6dd171d9d7fcd3b8a916145c5c437254165fda607dea1df040cf2"
+      },
+      "PermanssonResearch/Perturbation/FiniteOccupationProperty.lean": {
+        "git_blob": "aab78720ded91f0cf9da46331302f809a7700742",
+        "sha256": "49b2c06448d1adf9db34365f30047fe9be8b822b4807ce7f2f0bd66a1f0d5748"
+      },
+      "PermanssonResearch/Perturbation/FourProcessFactorizationCountermodel.lean": {
+        "git_blob": "9f08e25e422d1195721d35686bee8280a9e4bca6",
+        "sha256": "09b2c95f73cfa266e01bbaae9c44a03ea1a4edcbeb3f1b4945a85e0a72f76443"
+      },
+      "PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean": {
+        "git_blob": "59bb2bd79075e6d9aeefdaaf472e15acf947f3ac",
+        "sha256": "41352334299997d7efc607082269ef294c0f966a866aaaad7b6348b46d9cbc0a"
+      },
+      "PermanssonResearch/Perturbation/FourProcessFactorizationPremises.lean": {
+        "git_blob": "d7393ef95d26cc041c826f1590d93f4ccc43e955",
+        "sha256": "6b81b092c97e8ae88d0a25de496f9f64ae3e2673486f284d5a8f2cdc19b5b7f6"
+      },
+      "PermanssonResearch/Perturbation/RegenerativeData.lean": {
+        "git_blob": "f571e0441a63c06773a84d2aa733dee02a548485",
+        "sha256": "8c0a9f162f3b6d5eef1f3031ccf597b3b6831edbbeb85d232695be7c9bfbb321"
+      },
+      "PermanssonResearch/Perturbation/RegenerativeFirstMomentFactorization.lean": {
+        "git_blob": "75cb9289d2c036c7016ea122bc3ea26c1453ea14",
+        "sha256": "61cc390b87458994719bb28b759b8367c8f8dc5decebaf1e8d75c48e658ae268"
+      },
+      "PermanssonResearch/Perturbation/RegenerativeOccupationFactorization.lean": {
+        "git_blob": "89d20636156731ad37e629ea81a93c58e219e2c4",
+        "sha256": "5dc066a9625a9db254b9c7faf50cdae67bbb4fbe432a640182bffcace1610530"
+      },
+      "PermanssonResearch/RegimeExit/OccupationPrefixDeletion.lean": {
+        "git_blob": "d5c5876ba1819045819a26983f4e4d97edf177c6",
+        "sha256": "70df1b210835d9eb08417da706f253eb4fada66802487a1556346e18a6d030c2"
+      },
+      "PermanssonResearch/StrategicWorld/DeterministicOrbit.lean": {
+        "git_blob": "40953692110d510dbca483321c67f8cf95004d24",
+        "sha256": "3474ea817b246cc92d9712bc5ac5e65054701b485215eb73ac28a4e6edb1dddb"
+      },
+      "lake-manifest.json": {
+        "git_blob": "e98358df88565d8a4eaf5bd9b3237b102aa7159d",
+        "sha256": "974d255f7eced6a5f90a046ce6e5cdd5a49e86463caaca2453a6e40d9b26ea9a"
+      },
+      "lean-toolchain": {
+        "git_blob": "12359f928f18e4a89ebd1444a0310b025931b17d",
+        "sha256": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632"
+      },
+      "verification/research/a04_four_process_fixture.json": {
+        "git_blob": "552e9476f5973ce02feb450a52ff97a1f4ecec23",
+        "sha256": "7cd09e4b3b4cd405ed5f7a95063bcc8df7b0ba676cbefc3ee03ebbdc5282c690"
+      },
+      "verification/research/test_a04_actual_four_process.py": {
+        "git_blob": "9c44b2385007805cdfc26ad98add13099a5fd58e",
+        "sha256": "abc5ac0f3ea1ad706752613154320e107ee8310c7e4a7d4ea089956997929a25"
+      },
+      "verification/research/test_a04_actual_four_process_lean.py": {
+        "git_blob": "a62190666bc508c56a6b12a5ed6e0d8ce73243bb",
+        "sha256": "4df59e781d5aa1ecb69aca668e644a487230da0b08d7f1457c09c200d8bb5e53"
+      },
+      "verification/research/test_pr113_semantic_factorization_candidates.py": {
+        "git_blob": "46de566d426e3224a1881f6c9f2b85f1d805c1c9",
+        "sha256": "4581a13bb8b89cc36339666cc3a47f72d52c244e8d5a96797502a04e763aa8e4"
+      },
+      "verification/research/test_x1_normalized_literal_mutation.py": {
+        "git_blob": "0d441de6417c2f485f75f2cd0b105c02b1b0d717",
+        "sha256": "d2709a4e8db85bb509583a8852a26cbb7b5beac850abff2588bbd1daf17c2abb"
+      }
+    },
+    "axioms": {
+      "PermanssonResearch.Perturbation.FourProcessFactorization.DJ_targets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.actual_four_process_rows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.actual_occupation_limits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.actual_pathLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.actual_property_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.baseline_defect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.baseline_kernel_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.baseline_stationary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.baseline_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.bitFintype": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.bit_dist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.comparison_pathLaw_nontrivial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.comparison_sets_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.descriptorEmpirical_eq_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.descriptor_lipschitz": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.fixed_stationary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.four_models_same_physical": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.fourth_low_stationary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.fourth_not_unique_stationary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.fourth_stationary_not_actual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.functional_lipschitz": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.intervention_applied": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.matched_action_replacement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.no_common_fourth_factorization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.no_fourth_regenerative_data": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.no_fourth_strict_contraction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.not_fourth_factorization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.orbit_occupation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.orbit_tail": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.original_baseline_contraction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.original_effect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.original_margin_eq_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.original_treated_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.original_treatment_contraction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.original_treatment_step_lipschitz": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.perturbed_effect_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.perturbed_margin_eq_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.perturbed_treated_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.perturbed_treated_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.perturbed_treated_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.phase_dist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.score_kr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.stationary_output": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.stationary_targets_distinct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.step_twice": [],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.terminal_fixed": [],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.three_actual_factorizations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.treated_stationary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.treatment_defect_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.treatment_step_defect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.update_held_fixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.weakened_premises_hold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "executions": {
+      "FourProcessFactorizationCountermodel": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/PermanssonLean/PermanssonLean/PermanssonResearch/Perturbation/FourProcessFactorizationCountermodel.lean"
+        ],
+        "log_sha256": "d46990d340d3ed12c1bdf76a043e512657fc8df9ce9532d1414c79da678df582",
+        "returncode": 0
+      },
+      "FourProcessFactorizationModel": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/PermanssonLean/PermanssonLean/PermanssonResearch/Perturbation/FourProcessFactorizationModel.lean"
+        ],
+        "log_sha256": "ca03e198136cb4cf2df514c902abfb03041cb8709615f7d5722cf6e69eabad97",
+        "returncode": 0
+      },
+      "FourProcessFactorizationPremises": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/PermanssonLean/PermanssonLean/PermanssonResearch/Perturbation/FourProcessFactorizationPremises.lean"
+        ],
+        "log_sha256": "38202ae96473d7e8ee9016063e996749bf38244fe7bb7270547176e4c4ed4877",
+        "returncode": 0
+      },
+      "compiler_version": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "--version"
+        ],
+        "log_sha256": "ef004a0edd1d90dc25e990baca318e43afc3340a791013d072584e5ad277e223",
+        "returncode": 0
+      },
+      "false_fourth_low": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_fourth_low.lean"
+        ],
+        "log_sha256": "db435c5021381a4ba14de54fcd04600cb2f8881318b85896ad152cd6f71fae95",
+        "returncode": 1
+      },
+      "false_margin": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_margin.lean"
+        ],
+        "log_sha256": "f17f37ec5fd7a7fc728d561ff1f1bc5a40dfd46b3ae6e04b7898c92b6d22afbc",
+        "returncode": 1
+      },
+      "false_regeneration": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_regeneration.lean"
+        ],
+        "log_sha256": "2c455d55a632a3b7cdcf54257c03c8ccbf36bb2614657491d1ca64c2cf9fb74c",
+        "returncode": 1
+      },
+      "false_strict": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_strict.lean"
+        ],
+        "log_sha256": "088f9e42695ce02a74401f016770569f5e14c797d6ac1daea0a64804cffe932d",
+        "returncode": 1
+      },
+      "false_surrogate": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_surrogate.lean"
+        ],
+        "log_sha256": "6f51bf11d07253818fec32135dcb7b3d8c3e44038c59f55166984be2572f8307",
+        "returncode": 1
+      },
+      "false_unique": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_unique.lean"
+        ],
+        "log_sha256": "545eb8554088e6863fee81a0e8d53e82d666539da454161693c8fd02638380b4",
+        "returncode": 1
+      },
+      "positive": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/FourProcessPositive.lean"
+        ],
+        "log_sha256": "ba4a19392f9b95117e0c07b9afb67c220d2a9d7a287771196ad8a84376294202",
+        "returncode": 0
+      }
+    },
+    "negative_controls": {
+      "false_fourth_low": {
+        "diagnostic": "torization.J false)| =\n  1\n'PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac : ∀\n  (b : PermanssonResearch.Perturbation.FourProcessFactorization.Bit),\n  PermanssonResearch.Perturbation.FourProcessFactorization.Φ (MeasureTheory.Measure.dirac b) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.score b\n'PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Phase\n'PermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.bitFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Bit\n'PermanssonResearch.Perturbation.FourProcessFactorization.bitFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq : ∀ (p : Bool),\n  (have this := (PermanssonResearch.Perturbation.FourProcessFactorization.J p).intervention.replacement;\n    this) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.replacement\n'PermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_fourth_low.lean:120:92: error: unsolved goals\n⊢ False\n\nwarning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it\n",
+        "probe_sha256": "bbdaf9d3636bb330c4c0ce7fcb7f8e53783bb452a298c4f59ce4c45fa3bf4796",
+        "span": [
+          120,
+          122
+        ],
+        "status": "EXPECTED_MATHEMATICAL_REJECTION"
+      },
+      "false_margin": {
+        "diagnostic": "Factorization.J false)| =\n  1\n'PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac : ∀\n  (b : PermanssonResearch.Perturbation.FourProcessFactorization.Bit),\n  PermanssonResearch.Perturbation.FourProcessFactorization.Φ (MeasureTheory.Measure.dirac b) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.score b\n'PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Phase\n'PermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.bitFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Bit\n'PermanssonResearch.Perturbation.FourProcessFactorization.bitFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq : ∀ (p : Bool),\n  (have this := (PermanssonResearch.Perturbation.FourProcessFactorization.J p).intervention.replacement;\n    this) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.replacement\n'PermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_margin.lean:120:123: error: unsolved goals\n⊢ False\n\nwarning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it\n",
+        "probe_sha256": "07beb7412a8695aa1d70ab4b278a49f4137c9164d07116cd0af55d259bb5e65b",
+        "span": [
+          120,
+          122
+        ],
+        "status": "EXPECTED_MATHEMATICAL_REJECTION"
+      },
+      "false_regeneration": {
+        "diagnostic": "ization.J false)| =\n  1\n'PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac : ∀\n  (b : PermanssonResearch.Perturbation.FourProcessFactorization.Bit),\n  PermanssonResearch.Perturbation.FourProcessFactorization.Φ (MeasureTheory.Measure.dirac b) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.score b\n'PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Phase\n'PermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.bitFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Bit\n'PermanssonResearch.Perturbation.FourProcessFactorization.bitFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq : ∀ (p : Bool),\n  (have this := (PermanssonResearch.Perturbation.FourProcessFactorization.J p).intervention.replacement;\n    this) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.replacement\n'PermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_regeneration.lean:120:113: error: unsolved goals\n⊢ False\n\nwarning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it\n",
+        "probe_sha256": "d402533c272dd1095cd4967e8af26007768b69e4aae367325928b0a920c85116",
+        "span": [
+          120,
+          122
+        ],
+        "status": "EXPECTED_MATHEMATICAL_REJECTION"
+      },
+      "false_strict": {
+        "diagnostic": "Factorization.J false)| =\n  1\n'PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac : ∀\n  (b : PermanssonResearch.Perturbation.FourProcessFactorization.Bit),\n  PermanssonResearch.Perturbation.FourProcessFactorization.Φ (MeasureTheory.Measure.dirac b) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.score b\n'PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Phase\n'PermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.bitFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Bit\n'PermanssonResearch.Perturbation.FourProcessFactorization.bitFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq : ∀ (p : Bool),\n  (have this := (PermanssonResearch.Perturbation.FourProcessFactorization.J p).intervention.replacement;\n    this) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.replacement\n'PermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_strict.lean:120:110: error: unsolved goals\n⊢ False\n\nwarning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it\n",
+        "probe_sha256": "dc708aa1a64f9cce02de46687bacf0d8ff7143a39653f6643c764435601d2701",
+        "span": [
+          120,
+          122
+        ],
+        "status": "EXPECTED_MATHEMATICAL_REJECTION"
+      },
+      "false_surrogate": {
+        "diagnostic": "torization.J false)| =\n  1\n'PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac : ∀\n  (b : PermanssonResearch.Perturbation.FourProcessFactorization.Bit),\n  PermanssonResearch.Perturbation.FourProcessFactorization.Φ (MeasureTheory.Measure.dirac b) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.score b\n'PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Phase\n'PermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.bitFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Bit\n'PermanssonResearch.Perturbation.FourProcessFactorization.bitFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq : ∀ (p : Bool),\n  (have this := (PermanssonResearch.Perturbation.FourProcessFactorization.J p).intervention.replacement;\n    this) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.replacement\n'PermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_surrogate.lean:120:127: error: unsolved goals\n⊢ False\n\nwarning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it\n",
+        "probe_sha256": "5bf7ece5075dcb3339dceed4aca29395135fd72012ac730b7e925f944c94e37f",
+        "span": [
+          120,
+          122
+        ],
+        "status": "EXPECTED_MATHEMATICAL_REJECTION"
+      },
+      "false_unique": {
+        "diagnostic": "Factorization.J false)| =\n  1\n'PermanssonResearch.Perturbation.FourProcessFactorization.margin_difference_eq_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac : ∀\n  (b : PermanssonResearch.Perturbation.FourProcessFactorization.Bit),\n  PermanssonResearch.Perturbation.FourProcessFactorization.Φ (MeasureTheory.Measure.dirac b) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.score b\n'PermanssonResearch.Perturbation.FourProcessFactorization.Φ_dirac' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Phase\n'PermanssonResearch.Perturbation.FourProcessFactorization.phaseFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.bitFintype : Fintype\n  PermanssonResearch.Perturbation.FourProcessFactorization.Bit\n'PermanssonResearch.Perturbation.FourProcessFactorization.bitFintype' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq : ∀ (p : Bool),\n  (have this := (PermanssonResearch.Perturbation.FourProcessFactorization.J p).intervention.replacement;\n    this) =\n    PermanssonResearch.Perturbation.FourProcessFactorization.replacement\n'PermanssonResearch.Perturbation.FourProcessFactorization.J_replacement_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n/home/runner/work/_temp/permansson-a04-pkgpl17o/candidate/false_unique.lean:120:125: error: unsolved goals\n⊢ False\n\nwarning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it\n",
+        "probe_sha256": "0ba807d02dc388b0ca0e6ab95890be840119d9ada97ae0287da362e210375358",
+        "span": [
+          120,
+          122
+        ],
+        "status": "EXPECTED_MATHEMATICAL_REJECTION"
+      }
+    },
+    "positive_probe_sha256": "f90b97c47ea0bd9340fd0b0896f220ad18955d1bad8674a93077848896795a47",
+    "authenticated_ci_receipt": false,
+    "independent_accepted": false
+  }
+}
