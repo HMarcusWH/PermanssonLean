@@ -1,6 +1,6 @@
 {
   "format": "Permansson.M06.CandidateEvidence.v1",
-  "status": "DIRAC_SPECIALIZATION_ELABORATION_REPAIRED_COMPILER_PENDING",
+  "status": "FIXTURE_ELABORATION_AND_NOTATION_REPAIRED_COMPILER_PENDING",
   "baseline": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
   "baseline_tree": "9eec14571887cba649c11a709d5ff3879513d828",
   "historical_case": "later_Q1",
@@ -245,7 +245,7 @@
   "genuine_checkout_census": false,
   "local_lean_execution": false,
   "local_python_execution": false,
-  "revision": 3,
+  "revision": 4,
   "scope_boundary": "State-coordinate discounted scores only; no generic full-prefix or marked-history claim. Separate law-family margin; original point-start specialization requires exact full B1 image.",
   "first_failed_execution": {
     "head": "c181582bc7c5bc57a7bfac2685692b3b839d4de3",
@@ -547,6 +547,192 @@
       "PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean": "db46620eb8b4ecbc2930df1d0b99b078fe22f24c"
     },
     "unchanged_fixture_blob": "7350e20019d882d4eddddee0ebbf7b91416353d7",
+    "fresh_ci_required": true
+  },
+  "third_failed_execution": {
+    "head": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3",
+    "synthetic_merge": "725ec218dc6d4d5c2665e78c4e085b8ef5bcbc28",
+    "executed_tree": "a16cf7ceddab7c9b4a591fd1797f69b2cb1966ca",
+    "run_id": 46726192407,
+    "job_id": 142924716808,
+    "attempt": 1,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "successful_module_builds": [
+      "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean",
+      "PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean",
+      "PermanssonResearch/Quotient/DiscountedInitialMarginTransport.lean"
+    ],
+    "failed_module": "PermanssonResearch/Quotient/DiscountedInitialMismatchFixture.lean",
+    "diagnostics": [
+      {
+        "line": 221,
+        "column": 23,
+        "error": "unsolved goals"
+      },
+      {
+        "line": 300,
+        "column": 46,
+        "error": "Application type mismatch: The argument"
+      },
+      {
+        "line": 283,
+        "column": 67,
+        "error": "unsolved goals"
+      },
+      {
+        "line": 476,
+        "column": 2,
+        "error": "'change' tactic failed, pattern"
+      },
+      {
+        "line": 630,
+        "column": 77,
+        "error": "unexpected token 'namespace'; expected 'lemma'"
+      },
+      {
+        "line": 658,
+        "column": 50,
+        "error": "Unknown identifier `«Q».stateMap`"
+      },
+      {
+        "line": 659,
+        "column": 43,
+        "error": "Unknown identifier `«Q».stateMap`"
+      },
+      {
+        "line": 660,
+        "column": 22,
+        "error": "Unknown identifier `«Q».stateMap_measurable`"
+      },
+      {
+        "line": 658,
+        "column": 88,
+        "error": "unsolved goals"
+      }
+    ],
+    "diagnostic_count": 9,
+    "repair_groups": [
+      {
+        "name": "zeroWitness",
+        "lines": [
+          221
+        ]
+      },
+      {
+        "name": "single_score_value",
+        "lines": [
+          283,
+          300
+        ]
+      },
+      {
+        "name": "malformed_projected_domination",
+        "lines": [
+          476
+        ]
+      },
+      {
+        "name": "namespace comment",
+        "lines": [
+          630
+        ]
+      },
+      {
+        "name": "mixed_coarse_domination",
+        "lines": [
+          658,
+          659,
+          660
+        ]
+      }
+    ],
+    "research_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "negative_controls": "NOT_REACHED",
+    "workflows_passed": 6,
+    "workflows_total": 7,
+    "workflow_observation": [
+      {
+        "name": "Application contract",
+        "id": 46726192432,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+      },
+      {
+        "name": "E1 approximate-quotient focused smoke",
+        "id": 46726192553,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+      },
+      {
+        "name": "Lean",
+        "id": 46726192500,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+      },
+      {
+        "name": "Research integrity",
+        "id": 46726192429,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+      },
+      {
+        "name": "Executable verification",
+        "id": 46726192427,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+      },
+      {
+        "name": "Integrity portability",
+        "id": 46726192554,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+      },
+      {
+        "name": "Research Lean",
+        "id": 46726192407,
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+      }
+    ],
+    "independent_accepted": false
+  },
+  "repair_revision4": {
+    "scope": "Zero-map domination by bot_le; typed coordinate evaluation and explicit pushforward identity; simplify singleton indicator before ENNReal conversion; ordinary namespace comment; four fully qualified original compression projections.",
+    "source_preflight": {
+      "scope": "STATIC_EXACT_FIXTURE_REPAIR_FIVE_GROUPS",
+      "status": "PASS",
+      "reverse_replacement_recovers_original": true,
+      "mathematical_statement_intent_preserved": true,
+      "affected_declarations": [
+        "zeroWitness",
+        "single_score_value",
+        "malformed_projected_domination",
+        "mixed_coarse_domination"
+      ],
+      "namespace_comment_corrected": true,
+      "protected_provider_count": 46,
+      "protected_workflow_count": 26,
+      "declarations_preserved": 77,
+      "negative_controls_preserved": 13,
+      "expected_integrated_tests": 2377,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "failed_source_blob": "7350e20019d882d4eddddee0ebbf7b91416353d7",
+    "compiled_modules_preserved": {
+      "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean": "ddd24cd1c76cdc85d0c860d1cc83cfaf4e75ce6a",
+      "PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean": "db46620eb8b4ecbc2930df1d0b99b078fe22f24c",
+      "PermanssonResearch/Quotient/DiscountedInitialMarginTransport.lean": "07df01e9223c2f9b8471a1236905d6df598c101d"
+    },
     "fresh_ci_required": true
   }
 }

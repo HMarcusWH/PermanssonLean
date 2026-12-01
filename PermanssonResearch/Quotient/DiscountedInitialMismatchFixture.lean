@@ -218,7 +218,9 @@ def zeroWitness (t i : Bool) :
   rows := rowWitness t
   common := 0
   fine_domination := bot_le
-  coarse_domination := by simp
+  coarse_domination := by
+    rw [Measure.map_zero]
+    exact bot_le
   epsilon := 1
   epsilon_nonneg := zero_le_one
   epsilon_le_one := le_rfl
@@ -294,10 +296,15 @@ theorem single_score_value (P : Measure (ℕ → Y)) (k : ℕ) (β : ℝ) :
       cases b <;> simp [scoreAt, keyState, hw, Set.indicator]
     · intro n hn
       simp [scoreAt, hn]
+  have heval : Measurable (fun w : ℕ → Y => w k) :=
+    measurable_pi_apply k
+  have hmap :
+      (P.map (fun w : ℕ → Y => w k)) {keyState true} =
+        P ((fun w : ℕ → Y => w k) ⁻¹' {keyState true}) :=
+    Measure.map_apply heval (measurableSet_singleton (keyState true))
   rw [hfun, integral_const_mul, integral_indicator_const (1:ℝ)
-    ((measurableSet_singleton (keyState true)).preimage (measurable_pi_apply k))]
-  simp only [Measure.real, smul_eq_mul, mul_one,
-    Measure.map_apply (measurable_pi_apply k) (measurableSet_singleton (keyState true))]
+    ((measurableSet_singleton (keyState true)).preimage heval)]
+  simp only [Measure.real, smul_eq_mul, mul_one, hmap]
 
 theorem actual_time_zero_score :
     |fineValue compression (model false) (fineLaw false) 0 (scoreAt 0) -
@@ -473,8 +480,9 @@ theorem malformed_projected_domination :
   have he := Measure.le_iff.mp h {keyState true} (measurableSet_singleton _)
   rw [Measure.dirac_apply' _ (measurableSet_singleton _), coarse_atom] at he
   have ht : ENNReal.ofReal (coarseRate false : ℝ) ≠ ⊤ := ENNReal.ofReal_ne_top
-  change (1:ℝ≥0∞) ≤ ENNReal.ofReal (coarseRate false : ℝ) at he
-  have hh := ENNReal.toReal_mono ht he
+  have he' : (1:ℝ≥0∞) ≤ ENNReal.ofReal (coarseRate false : ℝ) := by
+    simpa [Set.indicator] using he
+  have hh := ENNReal.toReal_mono ht he'
   norm_num [coarseRate, ENNReal.toReal_ofReal] at hh
 
 /-- Exact finite reference, with a separate actual canonical identification
@@ -626,7 +634,7 @@ theorem actual_margin_requires_both_budgets :
   rw [actual_full_fine_margin, actual_full_coarse_margin]
   norm_num
 
-/-- Distinct, original nonidentity projection and literal full B1 bridge.
+/- Distinct, original nonidentity projection and literal full B1 bridge.
 Reuse the Q05 verified atom domination, not a new unproved kernel premise. -/
 namespace OriginalProjection
 open PermanssonResearch.Quotient.Q05ActualOriginalMarginWitnessFixture
@@ -655,10 +663,10 @@ theorem mixed_fine_domination : mixedCommon ≤ mixedFine.toMeasure := by
   change (common false).map liftFine ≤ ((fineLaw false).toMeasure).map liftFine
   exact Measure.map_mono (common_fine false) (measurable_of_finite liftFine)
 
-theorem mixed_coarse_domination : mixedCommon.map Q.stateMap ≤ mixedCoarse.toMeasure := by
-  change ((common false).map liftFine).map Q.stateMap ≤ ((coarseLaw false).toMeasure).map liftCoarse
-  rw [Measure.map_map Q.stateMap_measurable (measurable_of_finite liftFine)]
-  have he : Q.stateMap ∘ liftFine = liftCoarse := by funext y; rfl
+theorem mixed_coarse_domination : mixedCommon.map (_root_.PermanssonResearch.Quotient.Q05ActualOriginalMarginWitnessFixture.compression).stateMap ≤ mixedCoarse.toMeasure := by
+  change ((common false).map liftFine).map (_root_.PermanssonResearch.Quotient.Q05ActualOriginalMarginWitnessFixture.compression).stateMap ≤ ((coarseLaw false).toMeasure).map liftCoarse
+  rw [Measure.map_map (_root_.PermanssonResearch.Quotient.Q05ActualOriginalMarginWitnessFixture.compression).stateMap_measurable (measurable_of_finite liftFine)]
+  have he : (_root_.PermanssonResearch.Quotient.Q05ActualOriginalMarginWitnessFixture.compression).stateMap ∘ liftFine = liftCoarse := by funext y; rfl
   rw [he]
   exact Measure.map_mono (common_coarse false) (measurable_of_finite liftCoarse)
 
