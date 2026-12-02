@@ -1,0 +1,13 @@
+{
+  "format": "Permansson.M07.FiniteKRFixture.v1",
+  "states": [0, 1],
+  "distance": [["0", "3"], ["3", "0"]],
+  "mu": ["3/4", "1/4"],
+  "nu": ["1/4", "3/4"],
+  "potential": ["0", "-3"],
+  "optimal": [["1/4", "1/2"], ["0", "1/4"]],
+  "nonoptimal": [["0", "3/4"], ["1/4", "0"]],
+  "wrong_marginal": [["1", "0"], ["0", "0"]],
+  "excessive": ["0", "-4"],
+  "expected_optimum": "3/2"
+}

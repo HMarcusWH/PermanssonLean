@@ -155,14 +155,39 @@ class InitialMismatchArithmetic(unittest.TestCase):
         self.assertEqual(budget(0,F(1,20),b),F(self.exp["nonidentity_point_budget"]))
 
     def test_exact_additive_root(self):
-        original=subprocess.check_output(["git","--no-replace-objects","-C",str(ROOT),
-                                          "show",BASELINE+":PermanssonResearch.lean"])
-        current=(ROOT/"PermanssonResearch.lean").read_bytes()
-        for module in MODULES:
-            line=("import "+module+"\n").encode()
-            self.assertEqual(current.count(line),1)
-            current=current.replace(line,b"",1)
-        self.assertEqual(current,original)
+        # Preserve the exact historical M-06 delta, then check every later
+        # root addition against actual tracked Lean paths.
+        from test_a04_actual_four_process import check_exact_additive_root, check_research_root
+
+        merged = "6c6059c0e19ca77779f1c2082f5b424ffa3ab7d3"
+        def git(*args):
+            return subprocess.check_output(
+                ["git","--no-replace-objects","-C",str(ROOT),*args],timeout=60)
+        def paths(rev):
+            raw=git("ls-tree","-r","-z","--name-only",rev,"--","PermanssonResearch/")
+            return {p.decode("utf-8","strict") for p in raw.split(b"\0") if p.endswith(b".lean")}
+
+        git("merge-base","--is-ancestor",BASELINE,merged)
+        git("merge-base","--is-ancestor",merged,"HEAD")
+        self.assertEqual(git("rev-parse",merged+":PermanssonResearch.lean").strip(),
+                         b"cf8b2d46f19e409d5b422e8ed77925147fc58a86")
+        original=git("show",BASELINE+":PermanssonResearch.lean")
+        historical=git("show",merged+":PermanssonResearch.lean")
+        m06_imports={("import "+module+"\n").encode() for module in MODULES}
+        self.assertEqual(check_exact_additive_root(historical,original,m06_imports),4)
+        prior,current=paths(merged),paths("HEAD")
+        self.assertTrue(prior <= current)
+        source=(ROOT/"PermanssonResearch.lean").read_bytes()
+        self.assertEqual(source,git("show","HEAD:PermanssonResearch.lean"))
+        added={("import "+p.removesuffix(".lean").replace("/",".")+"\n").encode()
+               for p in current-prior}
+        if added:
+            self.assertEqual(check_exact_additive_root(source,historical,added),len(added))
+        else:
+            self.assertEqual(source,historical)
+        self.assertEqual(check_research_root(source.decode("utf-8"),
+            {p.removesuffix(".lean").replace("/",".") for p in current}),len(current))
+
 
 if __name__=="__main__":
     unittest.main()
