@@ -1,0 +1,12 @@
+{
+  "format": "Permansson.M08.GeometricKRFixture.v1",
+  "carrier": "Nat",
+  "source": 0,
+  "parameter": "1/2",
+  "target_mass": "p*(1-p)^n",
+  "potential": "-n",
+  "coupling": "n -> (0,n)",
+  "expected_w1": "1",
+  "heavy_point": "2^n",
+  "max_prefix": 64
+}

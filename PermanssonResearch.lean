@@ -794,6 +794,9 @@ import PermanssonResearch.Quotient.DiscountedInitialMarginTransport
 import PermanssonResearch.Quotient.DiscountedInitialMismatchFixture
 import PermanssonResearch.Probability.FiniteKRComplementarity
 import PermanssonResearch.Probability.FiniteKRComplementarityFixture
+import PermanssonResearch.Probability.FirstMomentDualAttainment
+import PermanssonResearch.Probability.KRComplementaryEquality
+import PermanssonResearch.Probability.FirstMomentKRAttainmentFixture
 
 /-!
 # PermanssonResearch
