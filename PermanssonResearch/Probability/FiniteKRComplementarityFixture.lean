@@ -14,6 +14,10 @@ noncomputable def fixtureMetric : MetricSpace Bool := FiniteTransportRegression.
 def fixtureMeasurable : MeasurableSpace Bool := ⊤
 attribute [local instance] fixtureMetric fixtureMeasurable
 
+-- The fixture uses the top measurable space, not the ambient Bool instance.
+def fixtureDiscrete : DiscreteMeasurableSpace Bool := ⟨fun _ => trivial⟩
+attribute [local instance] fixtureDiscrete
+
 theorem metric_distance (i j : Bool) : dist i j = if i = j then 0 else 3 := by
   change dist (if i then (3 : ℝ) else 0) (if j then (3 : ℝ) else 0) = _
   cases i <;> cases j <;> norm_num [Real.dist_eq]
@@ -110,7 +114,8 @@ theorem good_complementary :
       potential i - potential j = dist i j := by
   intro i j h
   rw [actual_atom] at h
-  cases i <;> cases j <;> norm_num [plan, potential, metric_distance] at h ⊢
+  cases i <;> cases j <;>
+    norm_num [plan] at h <;> norm_num [potential, metric_distance]
 
 theorem actual_optimal : (actualCoupling false).cost = couplingW1 left.measure right.measure :=
   (complementary_certifies _ _ _ _ potential_admissible good_complementary).1

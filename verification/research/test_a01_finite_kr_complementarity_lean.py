@@ -88,7 +88,7 @@ def negative_probe(positive, label):
              "open PermanssonResearch.ActionTrace PermanssonResearch.Probability\n"
              f"open {NS} {FIX}\n"
              f"namespace {FIX}.Negative\n"
-             f"attribute [local instance] {FIX}.fixtureMetric {FIX}.fixtureMeasurable\n"
+             f"attribute [local instance] {FIX}.fixtureMetric {FIX}.fixtureMeasurable {FIX}.fixtureDiscrete\n"
              f"theorem reject_{label} : {statement} := by\n"
              + (f"  {rewrite}\n" if rewrite else "")
              + "  norm_num [potential]\n"
@@ -146,8 +146,8 @@ def run_audit(root, output_dir, timeout=600):
         expected=dict(manifest["protected_provider_blobs"])
         expected.update(manifest["modules"])
         expected.update(manifest["fixture_and_test_blobs"])
-        paths=list(expected)+[MANIFEST,"PermanssonResearch.lean",
-                              "verification/research/test_a01_finite_kr_complementarity_lean.py"]
+        expected["verification/research/test_a01_finite_kr_complementarity_lean.py"]=manifest["compiler_driver_blob"]
+        paths=list(expected)+[MANIFEST,"PermanssonResearch.lean"]
         for path in paths:
             raw=(root/path).read_bytes()
             require(raw==git("show","HEAD:"+path),"non-Git bytes: "+path)
@@ -224,6 +224,7 @@ class FiniteKRLean(unittest.TestCase):
             positive=positive_probe()
             neg,(lo,hi)=negative_probe(positive,label)
             self.assertTrue(neg.startswith(positive))
+            self.assertIn(f"attribute [local instance] {FIX}.fixtureMetric {FIX}.fixtureMeasurable {FIX}.fixtureDiscrete\n",neg)
             self.assertTrue(neg.splitlines()[lo-1].startswith("theorem reject_"))
             self.assertEqual(neg.splitlines()[hi-1],"  norm_num [potential]")
 

@@ -2387,7 +2387,7 @@
     {
       "id": "M-07",
       "case": "original_45/A-01",
-      "status": "FOUNDATIONAL_PROOF_REPAIRS_LIVE_EXECUTION_PENDING",
+      "status": "FIXTURE_INSTANCE_AND_PROOF_REPAIRS_LIVE_EXECUTION_PENDING",
       "depends_on": [
         "P0",
         "M-06"
@@ -2511,6 +2511,173 @@
       },
       "scope_boundary": "Finite actual measure-valued KR attainment and positive-atom complementary equality; abstract residual M-08 remains open.",
       "last_observed_ci": {
+        "head": "efb6e157e6d582c744cf92170b9a159b9ce71988",
+        "synthetic_merge": "b7955878617f93dfb0552a99445582273854c504",
+        "run_id": 46792716217,
+        "job_id": 143158922115,
+        "conclusion": "FAILURE",
+        "stage": "RESEARCH_BUILD",
+        "successful_module_builds": [
+          "PermanssonResearch/Probability/FiniteKRComplementarity.lean"
+        ],
+        "failed_module": "PermanssonResearch/Probability/FiniteKRComplementarityFixture.lean",
+        "diagnostic_count": 22,
+        "diagnostics": [
+          {
+            "line": 38,
+            "column": 2,
+            "error": "missing MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 61,
+            "column": 6,
+            "error": "missing MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 60,
+            "column": 92,
+            "error": "unsolved MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 65,
+            "column": 6,
+            "error": "missing MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 64,
+            "column": 94,
+            "error": "unsolved MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 71,
+            "column": 11,
+            "error": "missing MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 72,
+            "column": 12,
+            "error": "missing MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 73,
+            "column": 21,
+            "error": "missing MeasurableSingletonClass (Bool × Bool)"
+          },
+          {
+            "line": 77,
+            "column": 2,
+            "error": "missing MeasurableSingletonClass (Bool × Bool)"
+          },
+          {
+            "line": 90,
+            "column": 8,
+            "error": "missing MeasurableSingletonClass (Bool × Bool)"
+          },
+          {
+            "line": 88,
+            "column": 58,
+            "error": "unsolved MeasurableSingletonClass (Bool × Bool)"
+          },
+          {
+            "line": 97,
+            "column": 8,
+            "error": "missing MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 97,
+            "column": 34,
+            "error": "missing MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 95,
+            "column": 70,
+            "error": "unsolved MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 106,
+            "column": 6,
+            "error": "missing MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 105,
+            "column": 98,
+            "error": "unsolved MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 113,
+            "column": 26,
+            "error": "No goals to be solved"
+          },
+          {
+            "line": 116,
+            "column": 3,
+            "error": "missing MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 120,
+            "column": 3,
+            "error": "missing MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 138,
+            "column": 6,
+            "error": "missing MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 137,
+            "column": 87,
+            "error": "unsolved MeasurableSingletonClass Bool"
+          },
+          {
+            "line": 151,
+            "column": 2,
+            "error": "missing MeasurableSingletonClass Bool"
+          }
+        ],
+        "workflows_passed": 6,
+        "workflows_total": 7,
+        "integrated_regressions": "SKIPPED",
+        "target_axiom_audit": "NOT_REACHED",
+        "semantic_negatives": "NOT_REACHED",
+        "independent_accepted": false
+      },
+      "repair_revision2": {
+        "revision": 2,
+        "scope": "Three proof-only repairs in foundational module",
+        "failed_source_blob": "98ffdd6f9be3524a7373c0ef35554052e1021066",
+        "repaired_source_blob": "47207be89502a4d2c80d24a3f94928722e77b19d",
+        "repairs": [
+          {
+            "id": "R2-01",
+            "declaration": "normalized_neg",
+            "change": "Explicit ring identity and abs_neg"
+          },
+          {
+            "id": "R2-02",
+            "declaration": "finite_exists_optimal_kr_potential",
+            "change": "Local Nonempty Y instance witnessed by existing y0"
+          },
+          {
+            "id": "R2-03",
+            "declaration": "coupling_gap",
+            "change": "Named pointwise integral_sub equalities with Pi.sub_apply"
+          }
+        ],
+        "static_preflight": {
+          "status": "PASS_EXACT_REVERSIBLE_REPLACEMENTS",
+          "theorem_headers_unchanged": true,
+          "original_source_recovered": true,
+          "fixture_preserved": "767bd66af3ba94330972bc116e6d00c57b7441bc",
+          "protected_provider_count": 14,
+          "decls_preserved": 44,
+          "negative_controls_preserved": 9,
+          "expected_integrated_tests": 2386,
+          "local_lean_execution": false,
+          "local_python_execution": false
+        },
+        "fresh_ci_required": true
+      },
+      "previous_observed_ci": {
         "head": "a69ad6e4218a1c2b6c8050e486f3411bd561aaa6",
         "synthetic_merge": "ed6444d00abe76a3798a121768c6d9d9338da0a5",
         "run_id": 46777695470,
@@ -2546,33 +2713,51 @@
         "semantic_negatives": "NOT_REACHED",
         "independent_accepted": false
       },
-      "repair_revision2": {
-        "revision": 2,
-        "scope": "Three proof-only repairs in foundational module",
-        "failed_source_blob": "98ffdd6f9be3524a7373c0ef35554052e1021066",
-        "repaired_source_blob": "47207be89502a4d2c80d24a3f94928722e77b19d",
+      "repair_revision3": {
+        "revision": 3,
+        "scope": "Fixture instance and proof repair; matching negative-probe instance and exact driver blob binding",
+        "failed_fixture_blob": "767bd66af3ba94330972bc116e6d00c57b7441bc",
+        "repaired_fixture_blob": "0a9cb69ae44ac601e1483ebed1be216f870d3506",
+        "previous_driver_blob": "4f1247ebd46c5c3ba9ae097fd1b4cf84ef634b88",
+        "repaired_driver_blob": "be9fb85e7eec96065cf2aa0dd658431503eade0e",
+        "compiled_module_preserved": {
+          "path": "PermanssonResearch/Probability/FiniteKRComplementarity.lean",
+          "sha": "47207be89502a4d2c80d24a3f94928722e77b19d"
+        },
         "repairs": [
           {
-            "id": "R2-01",
-            "declaration": "normalized_neg",
-            "change": "Explicit ring identity and abs_neg"
+            "id": "R3-01",
+            "change": "Named local DiscreteMeasurableSpace Bool instance for the actual top measurable space; follows the compiled BoundedBirkhoffRegression pattern",
+            "observed_diagnostics": 21
           },
           {
-            "id": "R2-02",
-            "declaration": "finite_exists_optimal_kr_potential",
-            "change": "Local Nonempty Y instance witnessed by existing y0"
+            "id": "R3-02",
+            "change": "Separate hypothesis normalization from goal normalization using sequential goal-aware combinators",
+            "observed_diagnostics": 1
           },
           {
-            "id": "R2-03",
-            "declaration": "coupling_gap",
-            "change": "Named pointwise integral_sub equalities with Pi.sub_apply"
+            "id": "R3-03",
+            "change": "Restore the same named discrete instance in all generated negative probes and check their layout",
+            "observed_diagnostics": 0,
+            "kind": "preventive_consistency"
+          },
+          {
+            "id": "R3-04",
+            "change": "Validate the actual compiler-driver blob against the declared manifest field",
+            "observed_diagnostics": 0,
+            "kind": "verification_hardening"
           }
         ],
+        "reference_provider": {
+          "path": "PermanssonResearch/Probability/BoundedBirkhoffRegression.lean",
+          "sha": "6a2e61ce6c9889cc7097548ad83ccb56914a8c06"
+        },
         "static_preflight": {
           "status": "PASS_EXACT_REVERSIBLE_REPLACEMENTS",
-          "theorem_headers_unchanged": true,
-          "original_source_recovered": true,
-          "fixture_preserved": "767bd66af3ba94330972bc116e6d00c57b7441bc",
+          "fixture_theorem_headers_unchanged": true,
+          "original_fixture_recovered": true,
+          "original_driver_recovered": true,
+          "foundational_module_unchanged": true,
           "protected_provider_count": 14,
           "decls_preserved": 44,
           "negative_controls_preserved": 9,

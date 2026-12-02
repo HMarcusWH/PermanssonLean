@@ -1,6 +1,6 @@
 {
   "format": "Permansson.M07.FiniteKRSourceEvidence.v1",
-  "status": "FOUNDATIONAL_PROOF_REPAIRS_LIVE_EXECUTION_PENDING",
+  "status": "FIXTURE_INSTANCE_AND_PROOF_REPAIRS_LIVE_EXECUTION_PENDING",
   "baseline": "6c6059c0e19ca77779f1c2082f5b424ffa3ab7d3",
   "baseline_tree": "9535cff3ab3c66af8f2c9e422a41dfe37cd56be8",
   "historical_case": "original_45/A-01",
@@ -24,7 +24,7 @@
   },
   "modules": {
     "PermanssonResearch/Probability/FiniteKRComplementarity.lean": "47207be89502a4d2c80d24a3f94928722e77b19d",
-    "PermanssonResearch/Probability/FiniteKRComplementarityFixture.lean": "767bd66af3ba94330972bc116e6d00c57b7441bc"
+    "PermanssonResearch/Probability/FiniteKRComplementarityFixture.lean": "0a9cb69ae44ac601e1483ebed1be216f870d3506"
   },
   "declarations": [
     "PermanssonResearch.Probability.FiniteKR.normalized_closed",
@@ -88,7 +88,7 @@
     "verification/research/test_a01_finite_kr_complementarity.py": "3890e0476a4cb2805c002d29d0a0341255974d65",
     "verification/research/test_q1_initial_mismatch.py": "5d54ca9ba66ac7b6060eeeb753003e9cb4484b21"
   },
-  "compiler_driver_blob": "4f1247ebd46c5c3ba9ae097fd1b4cf84ef634b88",
+  "compiler_driver_blob": "be9fb85e7eec96065cf2aa0dd658431503eade0e",
   "expected_integrated_tests": 2386,
   "expected_research_modules": 734,
   "local_exact_arithmetic": {
@@ -207,6 +207,191 @@
       "theorem_headers_unchanged": true,
       "original_source_recovered": true,
       "fixture_preserved": "767bd66af3ba94330972bc116e6d00c57b7441bc",
+      "protected_provider_count": 14,
+      "decls_preserved": 44,
+      "negative_controls_preserved": 9,
+      "expected_integrated_tests": 2386,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "fresh_ci_required": true
+  },
+  "second_failed_execution": {
+    "head": "efb6e157e6d582c744cf92170b9a159b9ce71988",
+    "synthetic_merge": "b7955878617f93dfb0552a99445582273854c504",
+    "run_id": 46792716217,
+    "job_id": 143158922115,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "successful_module_builds": [
+      "PermanssonResearch/Probability/FiniteKRComplementarity.lean"
+    ],
+    "failed_module": "PermanssonResearch/Probability/FiniteKRComplementarityFixture.lean",
+    "diagnostic_count": 22,
+    "diagnostics": [
+      {
+        "line": 38,
+        "column": 2,
+        "error": "missing MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 61,
+        "column": 6,
+        "error": "missing MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 60,
+        "column": 92,
+        "error": "unsolved MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 65,
+        "column": 6,
+        "error": "missing MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 64,
+        "column": 94,
+        "error": "unsolved MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 71,
+        "column": 11,
+        "error": "missing MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 72,
+        "column": 12,
+        "error": "missing MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 73,
+        "column": 21,
+        "error": "missing MeasurableSingletonClass (Bool × Bool)"
+      },
+      {
+        "line": 77,
+        "column": 2,
+        "error": "missing MeasurableSingletonClass (Bool × Bool)"
+      },
+      {
+        "line": 90,
+        "column": 8,
+        "error": "missing MeasurableSingletonClass (Bool × Bool)"
+      },
+      {
+        "line": 88,
+        "column": 58,
+        "error": "unsolved MeasurableSingletonClass (Bool × Bool)"
+      },
+      {
+        "line": 97,
+        "column": 8,
+        "error": "missing MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 97,
+        "column": 34,
+        "error": "missing MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 95,
+        "column": 70,
+        "error": "unsolved MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 106,
+        "column": 6,
+        "error": "missing MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 105,
+        "column": 98,
+        "error": "unsolved MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 113,
+        "column": 26,
+        "error": "No goals to be solved"
+      },
+      {
+        "line": 116,
+        "column": 3,
+        "error": "missing MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 120,
+        "column": 3,
+        "error": "missing MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 138,
+        "column": 6,
+        "error": "missing MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 137,
+        "column": 87,
+        "error": "unsolved MeasurableSingletonClass Bool"
+      },
+      {
+        "line": 151,
+        "column": 2,
+        "error": "missing MeasurableSingletonClass Bool"
+      }
+    ],
+    "workflows_passed": 6,
+    "workflows_total": 7,
+    "integrated_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "semantic_negatives": "NOT_REACHED",
+    "independent_accepted": false
+  },
+  "repair_revision3": {
+    "revision": 3,
+    "scope": "Fixture instance and proof repair; matching negative-probe instance and exact driver blob binding",
+    "failed_fixture_blob": "767bd66af3ba94330972bc116e6d00c57b7441bc",
+    "repaired_fixture_blob": "0a9cb69ae44ac601e1483ebed1be216f870d3506",
+    "previous_driver_blob": "4f1247ebd46c5c3ba9ae097fd1b4cf84ef634b88",
+    "repaired_driver_blob": "be9fb85e7eec96065cf2aa0dd658431503eade0e",
+    "compiled_module_preserved": {
+      "path": "PermanssonResearch/Probability/FiniteKRComplementarity.lean",
+      "sha": "47207be89502a4d2c80d24a3f94928722e77b19d"
+    },
+    "repairs": [
+      {
+        "id": "R3-01",
+        "change": "Named local DiscreteMeasurableSpace Bool instance for the actual top measurable space; follows the compiled BoundedBirkhoffRegression pattern",
+        "observed_diagnostics": 21
+      },
+      {
+        "id": "R3-02",
+        "change": "Separate hypothesis normalization from goal normalization using sequential goal-aware combinators",
+        "observed_diagnostics": 1
+      },
+      {
+        "id": "R3-03",
+        "change": "Restore the same named discrete instance in all generated negative probes and check their layout",
+        "observed_diagnostics": 0,
+        "kind": "preventive_consistency"
+      },
+      {
+        "id": "R3-04",
+        "change": "Validate the actual compiler-driver blob against the declared manifest field",
+        "observed_diagnostics": 0,
+        "kind": "verification_hardening"
+      }
+    ],
+    "reference_provider": {
+      "path": "PermanssonResearch/Probability/BoundedBirkhoffRegression.lean",
+      "sha": "6a2e61ce6c9889cc7097548ad83ccb56914a8c06"
+    },
+    "static_preflight": {
+      "status": "PASS_EXACT_REVERSIBLE_REPLACEMENTS",
+      "fixture_theorem_headers_unchanged": true,
+      "original_fixture_recovered": true,
+      "original_driver_recovered": true,
+      "foundational_module_unchanged": true,
       "protected_provider_count": 14,
       "decls_preserved": 44,
       "negative_controls_preserved": 9,
