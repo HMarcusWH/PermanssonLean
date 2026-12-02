@@ -1013,7 +1013,7 @@
         "F1-P05",
         "R2-A04"
       ],
-      "status": "FIXTURE_NAMESPACES_AND_TYPED_MAP_COMPOSITIONS_REPAIRED_LIVE_EXECUTION_PENDING",
+      "status": "MERGED_TECHNICAL_SCOPE_PR_AND_POSTMERGE_CI_PASS",
       "depends_on": [
         "P0"
       ],
@@ -1563,6 +1563,803 @@
         "compiled_modules_preserved": {
           "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryRows.lean": "901ff4d820936d73be6d3413fc61259cc32208e8",
           "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryTransport.lean": "0ba4fb19c0eb7a6303d189755972e790daa4fd5a"
+        },
+        "fresh_ci_required": true
+      },
+      "merge_qualification": {
+        "merge_commit": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+        "tree": "9eec14571887cba649c11a709d5ff3879513d828",
+        "pr": 138,
+        "pr_head": "c0733c55828184716912926af2a511db75642eca",
+        "synthetic_merge": "5884b9035d213ee567965c5c7c809527c74a92cb",
+        "premerge": {
+          "workflows_passed": 7,
+          "workflows_total": 7,
+          "research_run": 46678749132,
+          "research_job": 142753872778,
+          "integrated_tests": 2365,
+          "declaration_audits": 63,
+          "semantic_rejections": 6,
+          "source_blobs_matched": 39,
+          "research_modules": 728,
+          "candidate_status": "PASS_CANDIDATE_EXECUTION",
+          "independent_accepted": false
+        },
+        "merged_main_observation": [
+          {
+            "name": "Executable verification",
+            "id": 46696386614,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Application contract",
+            "id": 46696387041,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 46696387097,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research integrity",
+            "id": 46696386941,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lean",
+            "id": 46696386710,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46696386679,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "merged_main_passed": 6,
+        "merged_main_total": 6,
+        "independent_accepted": false,
+        "merged_main_execution": {
+          "head": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+          "tree": "9eec14571887cba649c11a709d5ff3879513d828",
+          "run_id": 46696386679,
+          "job_id": 142817441253,
+          "status": "PASS_CANDIDATE_EXECUTION",
+          "integrated_tests": 2365,
+          "declaration_audits": 63,
+          "semantic_rejections": 6,
+          "source_blobs_matched": 39,
+          "research_modules": 728,
+          "independent_accepted": false,
+          "authenticated_ci_receipt": false
+        }
+      },
+      "latest_merged_main_observation": {
+        "merged_main_observation": [
+          {
+            "name": "Executable verification",
+            "id": 46696386614,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Application contract",
+            "id": 46696387041,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 46696387097,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research integrity",
+            "id": 46696386941,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lean",
+            "id": 46696386710,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46696386679,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "merged_main_passed": 6,
+        "merged_main_total": 6,
+        "merged_main_execution": {
+          "head": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+          "tree": "9eec14571887cba649c11a709d5ff3879513d828",
+          "run_id": 46696386679,
+          "job_id": 142817441253,
+          "status": "PASS_CANDIDATE_EXECUTION",
+          "integrated_tests": 2365,
+          "declaration_audits": 63,
+          "semantic_rejections": 6,
+          "source_blobs_matched": 39,
+          "research_modules": 728,
+          "independent_accepted": false,
+          "authenticated_ci_receipt": false
+        }
+      }
+    },
+    {
+      "id": "M-06",
+      "case": "later_Q1",
+      "status": "FIXTURE_ELABORATION_AND_NOTATION_REPAIRED_LIVE_EXECUTION_PENDING",
+      "depends_on": [
+        "P0"
+      ],
+      "baseline": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+      "baseline_tree": "9eec14571887cba649c11a709d5ff3879513d828",
+      "providers": [
+        "PermanssonLean/StrategicWorld/Model.lean",
+        "PermanssonLean/StrategicWorld/InducedKernel.lean",
+        "PermanssonLean/StrategicWorld/PathLaw.lean",
+        "PermanssonLean/Quotient/PathLaw.lean",
+        "PermanssonLean/Quotient/KernelIntertwining.lean",
+        "PermanssonLean/Quotient/Compression.lean",
+        "PermanssonLean/Regime/ConstitutiveMargin.lean",
+        "PermanssonLean/Regime/Perturbation.lean",
+        "PermanssonLean/Regime/Property.lean",
+        "PermanssonLean/Probability/TotalVariation.lean",
+        "PermanssonLean/Probability/FinitePrefixTV.lean",
+        "PermanssonLean/Intervention/Family.lean",
+        "PermanssonLean/Intervention/Apply.lean",
+        "PermanssonResearch/Probability/EventTVCalculus.lean",
+        "PermanssonResearch/Probability/DependentHistoryCommonMass.lean",
+        "PermanssonResearch/Probability/DiscountedInitialBudget.lean",
+        "PermanssonResearch/Probability/SummablePathScores.lean",
+        "PermanssonResearch/Probability/CompProdPushforward.lean",
+        "PermanssonResearch/MultipleLimit/FiniteCanonicalPath.lean",
+        "PermanssonResearch/MultipleLimit/StationaryCanonicalShift.lean",
+        "PermanssonResearch/Quotient/DiscountedCanonicalSourceWitness.lean",
+        "PermanssonResearch/Quotient/DiscountedCanonicalBridge.lean",
+        "PermanssonResearch/Quotient/DiscountedProjectedOutputs.lean",
+        "PermanssonResearch/Quotient/DiscountedCanonicalMarginClosure.lean",
+        "PermanssonResearch/Quotient/DiscountedOriginalMargin.lean",
+        "PermanssonResearch/Quotient/DiscountedCanonicalWitnessExamples.lean",
+        "PermanssonResearch/Quotient/DiscountedOriginalMarginExamples.lean",
+        "PermanssonResearch/Quotient/NonstationaryProjectedTransport.lean",
+        "PermanssonResearch/Quotient/Q05ActualAtomClosure.lean",
+        "PermanssonResearch/Quotient/Q05ActualOriginalMarginAdapter.lean",
+        "PermanssonResearch/Quotient/Q05ActualOriginalMarginWitnessFixture.lean",
+        "PermanssonResearch/X1/TypedModels.lean",
+        "PermanssonResearch/ConstitutiveQuasi/ComparisonTransport.lean",
+        "verification/research/test_x1_normalized_literal_mutation.py",
+        "verification/research/test_next04_discounted_outputs.py",
+        "verification/research/test_paper_discounted_initial_lean.py",
+        "verification/research/test_q05_actual_atom_closure_lean.py",
+        "verification/research/test_q05_nonidentity_source_fixture.py",
+        "verification/research/test_m02_reactive_marked_path_lean.py",
+        "verification/research/test_m02_reactive_marked_path.py",
+        "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryRows.lean",
+        "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryTransport.lean",
+        "PermanssonResearch/MultiAgent/ReactiveMarkedHistoryFixture.lean",
+        "verification/research/m02_reactive_marked_fixture.json",
+        "research/paper_closures/post_v201/M02_RECONCILIATION.md",
+        "research/paper_closures/post_v201/m02_evidence_manifest.json"
+      ],
+      "new_modules": [
+        "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean",
+        "PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean",
+        "PermanssonResearch/Quotient/DiscountedInitialMarginTransport.lean",
+        "PermanssonResearch/Quotient/DiscountedInitialMismatchFixture.lean"
+      ],
+      "candidate_tests": [
+        "verification/research/test_q1_initial_mismatch.py",
+        "verification/research/test_q1_actual_initial_mismatch_lean.py"
+      ],
+      "reconciliation": "research/paper_closures/post_v201/Q1_RECONCILIATION.md",
+      "evidence_manifest": "research/paper_closures/post_v201/q1_evidence_manifest.json",
+      "required_theorems": [
+        "PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch.canonical_initial_mismatch_output_error",
+        "PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch.canonical_projected_marginal",
+        "PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch.canonical_initial_mismatch_marginal_tv",
+        "PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch.initialBudget_constant",
+        "PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch.initialBudget_zero_rows",
+        "PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch.initialBudget_zero_discount",
+        "PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch.initialBudget_full_initial",
+        "PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch.initialBudget_zero_common",
+        "PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch.initial_witness_output",
+        "PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch.initial_witness_constant_output",
+        "PermanssonResearch.Quotient.DiscountedLawFamilyMargin.law_effect_nonneg",
+        "PermanssonResearch.Quotient.DiscountedLawFamilyMargin.law_margin_le_member",
+        "PermanssonResearch.Quotient.DiscountedLawFamilyMargin.law_margin_abs_le_of_uniform",
+        "PermanssonResearch.Quotient.DiscountedLawFamilyMargin.actual_canonical_law_family_margin",
+        "PermanssonResearch.Quotient.DiscountedInitialMarginTransport.point_initial_budget_eq",
+        "PermanssonResearch.Quotient.DiscountedInitialMarginTransport.fine_dirac_margin_eq",
+        "PermanssonResearch.Quotient.DiscountedInitialMarginTransport.coarse_dirac_margin_eq",
+        "PermanssonResearch.Quotient.DiscountedInitialMarginTransport.actual_canonical_initial_margin_dirac_specialization",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_induced_row",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.baseline_identity_row",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_treatment_model",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_world_preserved",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.compression_state_id",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.compression_path_id",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_same_rows",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.twoMass_atom",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.twoMass_total",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.common_mass",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.common_fine",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.common_coarse",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.common_projected",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.fine_atom",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.coarse_atom",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.genuine_initial_mismatch",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.common_not_probability",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.witness_budget",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.zero_witness_budget",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_initial_marginals",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_time_zero_tv",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.scoreAt_measurable",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.scoreAt_bounds",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.single_score_value",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_time_zero_score",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_discounted_bound",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_zero_common_bound",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_zero_discount_bound",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.full_comparison_members",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_full_law_family_bound",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.reference_budget",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.variable_retained_two",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_variable_envelope",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.beta_zero_budget",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.no_zero_initial_budget",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.no_wrong_reference_budget",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.no_wrong_chronology_product",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.no_invalid_discount",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.mixed_not_original_dirac",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.malformed_fine_domination",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.malformed_projected_domination",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.lawMargin_bool",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.literal_full_fine_margin",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.literal_full_coarse_margin",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.literal_adverse_start_matters",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.literal_omitted_baseline_budget_fails",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_one_atom",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_fine_one_value",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_coarse_one_value",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_full_fine_margin",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_full_coarse_margin",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_separate_arm_errors",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_adverse_start_matters",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.actual_margin_requires_both_budgets",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.OriginalProjection.mixed_common_mass",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.OriginalProjection.mixed_fine_domination",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.OriginalProjection.mixed_coarse_domination",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.OriginalProjection.actual_nonidentity_mixed_bound",
+        "PermanssonResearch.Quotient.DiscountedInitialMismatchFixture.OriginalProjection.original_projection_dirac_margin"
+      ],
+      "negative_controls": [
+        "false_fine_domination",
+        "false_projected_domination",
+        "false_mass_one",
+        "false_erased_time_zero",
+        "false_erased_actual_score",
+        "false_wrong_budget",
+        "false_unnormalized_discount",
+        "false_chronology",
+        "false_discount_one",
+        "false_mixed_point",
+        "false_omitted_baseline",
+        "false_omitted_intervention",
+        "false_dropped_adverse"
+      ],
+      "historical_disposition": "PENDING",
+      "independent_accepted": false,
+      "scope": "CANONICAL_DISCOUNTED_STATE_SCORE_INITIAL_SUBMEASURE_AND_FULL_LAW_FAMILY_WITH_DIRAC_SPECIALIZATION",
+      "independent_arithmetic": {
+        "status": "PASS_EXACT_RATIONAL_JS_INDEPENDENT_PREFLIGHT",
+        "scope": "two literal initial-law pairs; every common atom, four arm values, full-domain margins, chronological retention, constant and mixed projection budgets",
+        "common_pairs": 2,
+        "arm_pairs": 4,
+        "reference_budget": "14/59",
+        "mixed_budget": "5/41",
+        "fine_margin": "0",
+        "coarse_margin": "1/20",
+        "not_python_or_lean": true
+      },
+      "expected_integrated_tests": 2377,
+      "predecessor_m05": {
+        "merge_commit": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+        "tree": "9eec14571887cba649c11a709d5ff3879513d828",
+        "pr": 138,
+        "pr_head": "c0733c55828184716912926af2a511db75642eca",
+        "synthetic_merge": "5884b9035d213ee567965c5c7c809527c74a92cb",
+        "premerge": {
+          "workflows_passed": 7,
+          "workflows_total": 7,
+          "research_run": 46678749132,
+          "research_job": 142753872778,
+          "integrated_tests": 2365,
+          "declaration_audits": 63,
+          "semantic_rejections": 6,
+          "source_blobs_matched": 39,
+          "research_modules": 728,
+          "candidate_status": "PASS_CANDIDATE_EXECUTION",
+          "independent_accepted": false
+        },
+        "merged_main_observation": [
+          {
+            "name": "Research Lean",
+            "id": 46696386679,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Executable verification",
+            "id": 46696386614,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Application contract",
+            "id": 46696387041,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 46696387097,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research integrity",
+            "id": 46696386941,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lean",
+            "id": 46696386710,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "merged_main_passed": 5,
+        "merged_main_total": 6,
+        "independent_accepted": false
+      },
+      "last_observed_ci": {
+        "head": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3",
+        "synthetic_merge": "725ec218dc6d4d5c2665e78c4e085b8ef5bcbc28",
+        "executed_tree": "a16cf7ceddab7c9b4a591fd1797f69b2cb1966ca",
+        "run_id": 46726192407,
+        "job_id": 142924716808,
+        "attempt": 1,
+        "conclusion": "FAILURE",
+        "stage": "RESEARCH_BUILD",
+        "successful_module_builds": [
+          "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean",
+          "PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean",
+          "PermanssonResearch/Quotient/DiscountedInitialMarginTransport.lean"
+        ],
+        "failed_module": "PermanssonResearch/Quotient/DiscountedInitialMismatchFixture.lean",
+        "diagnostics": [
+          {
+            "line": 221,
+            "column": 23,
+            "error": "unsolved goals"
+          },
+          {
+            "line": 300,
+            "column": 46,
+            "error": "Application type mismatch: The argument"
+          },
+          {
+            "line": 283,
+            "column": 67,
+            "error": "unsolved goals"
+          },
+          {
+            "line": 476,
+            "column": 2,
+            "error": "'change' tactic failed, pattern"
+          },
+          {
+            "line": 630,
+            "column": 77,
+            "error": "unexpected token 'namespace'; expected 'lemma'"
+          },
+          {
+            "line": 658,
+            "column": 50,
+            "error": "Unknown identifier `«Q».stateMap`"
+          },
+          {
+            "line": 659,
+            "column": 43,
+            "error": "Unknown identifier `«Q».stateMap`"
+          },
+          {
+            "line": 660,
+            "column": 22,
+            "error": "Unknown identifier `«Q».stateMap_measurable`"
+          },
+          {
+            "line": 658,
+            "column": 88,
+            "error": "unsolved goals"
+          }
+        ],
+        "diagnostic_count": 9,
+        "repair_groups": [
+          {
+            "name": "zeroWitness",
+            "lines": [
+              221
+            ]
+          },
+          {
+            "name": "single_score_value",
+            "lines": [
+              283,
+              300
+            ]
+          },
+          {
+            "name": "malformed_projected_domination",
+            "lines": [
+              476
+            ]
+          },
+          {
+            "name": "namespace comment",
+            "lines": [
+              630
+            ]
+          },
+          {
+            "name": "mixed_coarse_domination",
+            "lines": [
+              658,
+              659,
+              660
+            ]
+          }
+        ],
+        "research_regressions": "SKIPPED",
+        "target_axiom_audit": "NOT_REACHED",
+        "negative_controls": "NOT_REACHED",
+        "workflows_passed": 6,
+        "workflows_total": 7,
+        "workflow_observation": [
+          {
+            "name": "Application contract",
+            "id": 46726192432,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+          },
+          {
+            "name": "E1 approximate-quotient focused smoke",
+            "id": 46726192553,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+          },
+          {
+            "name": "Lean",
+            "id": 46726192500,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+          },
+          {
+            "name": "Research integrity",
+            "id": 46726192429,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+          },
+          {
+            "name": "Executable verification",
+            "id": 46726192427,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 46726192554,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46726192407,
+            "status": "completed",
+            "conclusion": "failure",
+            "head_sha": "75879c2c35fe8ea52e75b980d0809f4bfdb0b3e3"
+          }
+        ],
+        "independent_accepted": false
+      },
+      "repair_revision2": {
+        "scope": "Replace apply csInf_le with refine csInf_le and an explicit goal placeholder, using the existing frozen constitutiveMargin_le_effect proof pattern.",
+        "source_preflight": {
+          "scope": "STATIC_EXACT_SINGLE_LINE_PROOF_REPLACEMENT_ONLY",
+          "status": "PASS",
+          "repaired_theorems": [
+            "law_margin_le_member"
+          ],
+          "unchanged_statement_headers": true,
+          "reference_provider": "PermanssonLean/Regime/ConstitutiveMargin.lean",
+          "reference_provider_blob": "05ca8cdea3d30e97fcdfe02466958ea8bfbde473",
+          "reference_declaration": "constitutiveMargin_le_effect",
+          "protected_provider_count": 46,
+          "protected_workflow_count": 26,
+          "declarations_preserved": 77,
+          "negative_controls_preserved": 13,
+          "expected_integrated_tests": 2377,
+          "local_lean_execution": false,
+          "local_python_execution": false
+        },
+        "failed_source_blob": "01deb003e2b193a34c0a5cc7ccb8c49185b82b82",
+        "compiled_module_preserved": {
+          "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean": "ddd24cd1c76cdc85d0c860d1cc83cfaf4e75ce6a"
+        },
+        "unchanged_downstream_modules": {
+          "PermanssonResearch/Quotient/DiscountedInitialMarginTransport.lean": "070693b06da750c40a887293d81a7d16d9da048e",
+          "PermanssonResearch/Quotient/DiscountedInitialMismatchFixture.lean": "7350e20019d882d4eddddee0ebbf7b91416353d7"
+        },
+        "fresh_ci_required": true
+      },
+      "predecessor_m05_latest_observation": {
+        "merged_main_observation": [
+          {
+            "name": "Executable verification",
+            "id": 46696386614,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Application contract",
+            "id": 46696387041,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 46696387097,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research integrity",
+            "id": 46696386941,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lean",
+            "id": 46696386710,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46696386679,
+            "head_sha": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "merged_main_passed": 6,
+        "merged_main_total": 6,
+        "merged_main_execution": {
+          "head": "4ba00f398718d4619eaa3cdc4dd42700ae772c5a",
+          "tree": "9eec14571887cba649c11a709d5ff3879513d828",
+          "run_id": 46696386679,
+          "job_id": 142817441253,
+          "status": "PASS_CANDIDATE_EXECUTION",
+          "integrated_tests": 2365,
+          "declaration_audits": 63,
+          "semantic_rejections": 6,
+          "source_blobs_matched": 39,
+          "research_modules": 728,
+          "independent_accepted": false,
+          "authenticated_ci_receipt": false
+        }
+      },
+      "previous_observed_ci": {
+        "head": "741f2c47a7a907dc15144611ef4366da47ef418b",
+        "synthetic_merge": "1addf154d4de359153b82bb16f708a51a86312fa",
+        "executed_tree": "1be3bfa5ed164b5b415ed5f013fae2e6cdc035af",
+        "run_id": 46708326766,
+        "job_id": 142860563581,
+        "attempt": 1,
+        "conclusion": "FAILURE",
+        "stage": "RESEARCH_BUILD",
+        "successful_module_builds": [
+          "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean",
+          "PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean"
+        ],
+        "failed_module": "PermanssonResearch/Quotient/DiscountedInitialMarginTransport.lean",
+        "diagnostics": [
+          {
+            "line": 40,
+            "declaration": "initialWitnessOfPoint",
+            "error": "map_dirac' requires explicit point"
+          },
+          {
+            "line": 62,
+            "declaration": "fine_dirac_margin_eq",
+            "error": "fine projection function supplied instead of evaluated probability measure"
+          },
+          {
+            "line": 63,
+            "declaration": "fine_dirac_margin_eq",
+            "error": "same mismatch in intervention"
+          },
+          {
+            "line": 77,
+            "declaration": "coarse_dirac_margin_eq",
+            "error": "coarse projection function supplied instead of evaluated probability measure"
+          },
+          {
+            "line": 78,
+            "declaration": "coarse_dirac_margin_eq",
+            "error": "same mismatch in intervention"
+          }
+        ],
+        "downstream_fixture": "NOT_REACHED",
+        "research_regressions": "SKIPPED",
+        "target_axiom_audit": "NOT_REACHED",
+        "negative_controls": "NOT_REACHED",
+        "workflows_passed": 6,
+        "workflows_total": 7,
+        "workflow_observation": [
+          {
+            "name": "Executable verification",
+            "id": 46708326795,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "Application contract",
+            "id": 46708326990,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "Research integrity",
+            "id": 46708326922,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "Research Lean",
+            "id": 46708326766,
+            "status": "completed",
+            "conclusion": "failure",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "Lean",
+            "id": 46708326962,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 46708326923,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          },
+          {
+            "name": "E1 approximate-quotient focused smoke",
+            "id": 46708326982,
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "741f2c47a7a907dc15144611ef4366da47ef418b"
+          }
+        ],
+        "independent_accepted": false
+      },
+      "repair_revision3": {
+        "scope": "Supply explicit Dirac point and parenthesize the four evaluated probability-measure projections. Preserve specialization proof and downstream fixture.",
+        "source_preflight": {
+          "scope": "STATIC_EXACT_FIVE_SITE_ELABORATION_CORRECTIONS",
+          "status": "PASS",
+          "source_expression_sites": 5,
+          "reverse_replacement_recovers_original": true,
+          "mathematical_statement_intent_preserved": true,
+          "affected_declarations": [
+            "initialWitnessOfPoint",
+            "fine_dirac_margin_eq",
+            "coarse_dirac_margin_eq"
+          ],
+          "specialization_proof_unchanged": true,
+          "protected_provider_count": 46,
+          "protected_workflow_count": 26,
+          "declarations_preserved": 77,
+          "negative_controls_preserved": 13,
+          "expected_integrated_tests": 2377,
+          "local_lean_execution": false,
+          "local_python_execution": false
+        },
+        "failed_source_blob": "070693b06da750c40a887293d81a7d16d9da048e",
+        "compiled_modules_preserved": {
+          "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean": "ddd24cd1c76cdc85d0c860d1cc83cfaf4e75ce6a",
+          "PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean": "db46620eb8b4ecbc2930df1d0b99b078fe22f24c"
+        },
+        "unchanged_fixture_blob": "7350e20019d882d4eddddee0ebbf7b91416353d7",
+        "fresh_ci_required": true
+      },
+      "repair_revision4": {
+        "scope": "Zero-map domination by bot_le; typed coordinate evaluation and explicit pushforward identity; simplify singleton indicator before ENNReal conversion; ordinary namespace comment; four fully qualified original compression projections.",
+        "source_preflight": {
+          "scope": "STATIC_EXACT_FIXTURE_REPAIR_FIVE_GROUPS",
+          "status": "PASS",
+          "reverse_replacement_recovers_original": true,
+          "mathematical_statement_intent_preserved": true,
+          "affected_declarations": [
+            "zeroWitness",
+            "single_score_value",
+            "malformed_projected_domination",
+            "mixed_coarse_domination"
+          ],
+          "namespace_comment_corrected": true,
+          "protected_provider_count": 46,
+          "protected_workflow_count": 26,
+          "declarations_preserved": 77,
+          "negative_controls_preserved": 13,
+          "expected_integrated_tests": 2377,
+          "local_lean_execution": false,
+          "local_python_execution": false
+        },
+        "failed_source_blob": "7350e20019d882d4eddddee0ebbf7b91416353d7",
+        "compiled_modules_preserved": {
+          "PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean": "ddd24cd1c76cdc85d0c860d1cc83cfaf4e75ce6a",
+          "PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean": "db46620eb8b4ecbc2930df1d0b99b078fe22f24c",
+          "PermanssonResearch/Quotient/DiscountedInitialMarginTransport.lean": "07df01e9223c2f9b8471a1236905d6df598c101d"
         },
         "fresh_ci_required": true
       }

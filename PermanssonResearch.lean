@@ -788,6 +788,10 @@ import PermanssonResearch.Perturbation.FourProcessFactorizationPremises
 import PermanssonResearch.MultiAgent.ReactiveMarkedHistoryRows
 import PermanssonResearch.MultiAgent.ReactiveMarkedHistoryTransport
 import PermanssonResearch.MultiAgent.ReactiveMarkedHistoryFixture
+import PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch
+import PermanssonResearch.Quotient.DiscountedLawFamilyMargin
+import PermanssonResearch.Quotient.DiscountedInitialMarginTransport
+import PermanssonResearch.Quotient.DiscountedInitialMismatchFixture
 
 /-!
 # PermanssonResearch
