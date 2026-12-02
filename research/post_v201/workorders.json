@@ -2816,7 +2816,7 @@
     {
       "id": "M-08",
       "case": "original_45/A-01_plus_abstract_residual",
-      "status": "DUAL_AND_CONDITIONAL_AE_SOURCE_CANDIDATE_COMPILER_PENDING",
+      "status": "FOUNDATIONAL_PROOF_REPAIRS_LIVE_EXECUTION_PENDING",
       "depends_on": [
         "P0",
         "M-07"
@@ -2824,8 +2824,8 @@
       "baseline": "b21022251ec981267ad7f36dfcf19f2296633b30",
       "baseline_tree": "37eee3a6febc669d1df774bd2214833e0b963e06",
       "milestones": {
-        "M-08a": "SOURCE_CANDIDATE_COMPILER_PENDING",
-        "M-08c": "CONDITIONAL_SOURCE_CANDIDATE_COMPILER_PENDING",
+        "M-08a": "FOUNDATIONAL_PROOF_REPAIRS_LIVE_EXECUTION_PENDING",
+        "M-08c": "CONDITIONAL_SOURCE_CANDIDATE_DEPENDENT_BUILD_PENDING",
         "M-08b": "OPEN_GENERAL_POLISH_PRIMAL_ATTAINMENT"
       },
       "new_modules": [
@@ -2980,7 +2980,95 @@
           "independent_accepted": false
         }
       },
-      "scope_boundary": "Normalized first-moment dual attainment and conditional actual coupling AE equality. General Polish primal attainment and unconditional joint witness remain M-08b."
+      "scope_boundary": "Normalized first-moment dual attainment and conditional actual coupling AE equality. General Polish primal attainment and unconditional joint witness remain M-08b.",
+      "last_observed_ci": {
+        "head": "e0e0f6475ad7d463676d5fb0a0f49c496e16164a",
+        "synthetic_merge": "da3bcae446c9168d0406d8e041ed5a19cfd476cc",
+        "executed_tree": "409b2b1896b286b3babc486eb8853ddb51ded44a",
+        "run_id": 46929822451,
+        "job_id": 143634983153,
+        "conclusion": "FAILURE",
+        "stage": "RESEARCH_BUILD",
+        "failed_module": "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
+        "diagnostic_count": 4,
+        "diagnostics": [
+          {
+            "line": 158,
+            "column": 4,
+            "declaration": "firstMoment_signed_le",
+            "error": "absolute-value inequality inferred limiting f instead of clip n f"
+          },
+          {
+            "line": 194,
+            "column": 6,
+            "declaration": "quantized_integrable",
+            "error": "finite coordinate g representation not definitionally matched in simplifier"
+          },
+          {
+            "line": 241,
+            "column": 60,
+            "declaration": "integral_continuousOn",
+            "error": "unexpected token '('; expected ']'"
+          },
+          {
+            "line": 241,
+            "column": 8,
+            "declaration": "integral_continuousOn",
+            "error": "linarith failed after inline triangle expression did not parse"
+          }
+        ],
+        "workflow_count": 7,
+        "workflows_passed": 6,
+        "checks_total": 10,
+        "checks_passed": 9,
+        "dependent_modules": "NOT_REACHED",
+        "integrated_regressions": "SKIPPED",
+        "target_axiom_audit": "NOT_REACHED",
+        "semantic_negatives": "NOT_REACHED",
+        "independent_accepted": false
+      },
+      "repair_revision2": {
+        "revision": 2,
+        "scope": "Three proof-only repairs in foundational module",
+        "failed_source_blob": "26788f82d064178eb5af228c36bd88b70138456e",
+        "repaired_source_blob": "db37200ec5a74c537193702294d2c9260a6d7776",
+        "repairs": [
+          {
+            "id": "R2-01",
+            "declaration": "firstMoment_signed_le",
+            "change": "Explicitly typed bound for each clipped objective prior to passing to ge_of_tendsto'",
+            "observed_diagnostics": 1
+          },
+          {
+            "id": "R2-02",
+            "declaration": "quantized_integrable",
+            "change": "Explicitly unfold local g and quantizer in the finite-coordinate bound; retain restricted simp",
+            "observed_diagnostics": 1
+          },
+          {
+            "id": "R2-03",
+            "declaration": "integral_continuousOn",
+            "change": "Named second triangle inequality; linarith only on three distances and quantizer error inequalities",
+            "observed_diagnostics": 2
+          }
+        ],
+        "static_preflight": {
+          "status": "PASS_EXACT_REVERSIBLE_REPLACEMENTS",
+          "theorem_headers_unchanged": true,
+          "original_source_recovered": true,
+          "downstream_modules_preserved": {
+            "PermanssonResearch/Probability/KRComplementaryEquality.lean": "23feeb22089616ba503560cbe157b3732784fa55",
+            "PermanssonResearch/Probability/FirstMomentKRAttainmentFixture.lean": "cadc5d0b4ea179811d26fbe09223a02648786874"
+          },
+          "protected_provider_count": 22,
+          "decls_preserved": 70,
+          "negative_controls_preserved": 10,
+          "expected_integrated_tests": 2396,
+          "local_lean_execution": false,
+          "local_python_execution": false
+        },
+        "fresh_ci_required": true
+      }
     }
   ],
   "not_in_scope": [

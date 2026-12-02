@@ -154,9 +154,12 @@ theorem firstMoment_signed_le (μ ν : Measure Y) [IsProbabilityMeasure μ]
   have ht : Tendsto (fun n : ℕ => signedDual μ ν (clip n f)) atTop
       (𝓝 (signedDual μ ν f)) :=
     (integral_clip_tendsto μ y0 hμ hf).sub (integral_clip_tendsto ν y0 hν hf)
-  exact ge_of_tendsto' ht fun n => (le_abs_self _).trans
-    (firstMoment_w1DualLE_couplingW1 μ ν y0 hμ hν (clip n f)
-      (clip_isKRTest n (normalized_lipschitz y0 hf)))
+  have hb : ∀ n : ℕ, signedDual μ ν (clip n f) ≤ couplingW1 μ ν := by
+    intro n
+    exact (le_abs_self (signedDual μ ν (clip n f))).trans
+      (firstMoment_w1DualLE_couplingW1 μ ν y0 hμ hν (clip n f)
+        (clip_isKRTest n (normalized_lipschitz y0 hf)))
+  exact ge_of_tendsto' ht hb
 
 section Quantized
 
@@ -191,7 +194,7 @@ theorem quantized_integrable (μ : Measure Y) [IsProbabilityMeasure μ]
   exact Integrable.of_bound
     ((measurable_of_finite g).comp (finiteIndex_measurable (centers y0) n)).aestronglyMeasurable
     (FiniteLipschitzExtension.radius g) (ae_of_all _ fun y => by
-      simpa only [Real.norm_eq_abs] using
+      simpa only [Real.norm_eq_abs, g, quantizer] using
         FiniteLipschitzExtension.value_le_radius g (finiteIndex (centers y0) n y))
 
 theorem integral_quantized_error (μ : Measure Y) [IsProbabilityMeasure μ]
@@ -237,9 +240,10 @@ theorem integral_continuousOn (μ : Measure Y) [IsProbabilityMeasure μ]
       ∫ y, error y0 n y ∂μ := by
     rw [dist_comm, Real.dist_eq]
     exact integral_quantized_error μ y0 hμ n hf
+  have h3 := dist_triangle (quantizedIntegral μ y0 n g)
+    (quantizedIntegral μ y0 n f) (∫ y, f y ∂μ)
   exact (dist_triangle _ (quantizedIntegral μ y0 n g) _).trans_lt
-    (by linarith [dist_triangle (quantizedIntegral μ y0 n g)
-      (quantizedIntegral μ y0 n f) (∫ y, f y ∂μ)])
+    (by linarith only [h1,h2,h3,hg,he])
 
 theorem signed_continuousOn (μ ν : Measure Y) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (y0 : Y)
