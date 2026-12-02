@@ -64,7 +64,10 @@ theorem normalized_neg (y0 : Y) {f : Y → ℝ}
     (hf : f ∈ normalizedPotentials y0) : (fun y => -f y) ∈ normalizedPotentials y0 := by
   refine ⟨by simp [hf.1], ?_⟩
   intro x y
-  simpa [neg_sub_neg, abs_sub_comm] using hf.2 x y
+  change |(-f x) - (-f y)| ≤ dist x y
+  have he : (-f x) - (-f y) = -(f x - f y) := by ring
+  rw [he, abs_neg]
+  exact hf.2 x y
 
 variable [MeasurableSpace Y] [MeasurableSingletonClass Y]
 
@@ -101,6 +104,7 @@ theorem finite_exists_optimal_kr_potential (μ ν : Measure Y) [IsProbabilityMea
     ∃ f : Y → ℝ, f y0 = 0 ∧ IsKRTest f ∧ signedDual μ ν f = couplingW1 μ ν := by
   obtain ⟨f, hf, hm⟩ := (normalized_compact y0).exists_isMaxOn
     (normalized_nonempty y0) (signed_continuous μ ν).continuousOn
+  letI : Nonempty Y := ⟨y0⟩
   have htest := FiniteTransport.finite_isKRTest (normalized_lipschitz y0 hf)
   refine ⟨f, hf.1, htest, le_antisymm ?_ ?_⟩
   · exact (le_abs_self _).trans (finite_w1DualLE_couplingW1 μ ν f htest)
@@ -144,9 +148,17 @@ theorem coupling_gap (μ ν : Measure Y) (γ : IntegrableCoupling μ ν)
   have h1 : Integrable (fun z : Y × Y => f z.1) γ.law := Integrable.of_finite
   have h2 : Integrable (fun z : Y × Y => f z.2) γ.law := Integrable.of_finite
   change (Row.ofMeasure γ.law).expect (fun z => dist z.1 z.2 - (f z.1 - f z.2)) = _
-  rw [Row.expect_eq_integral, Row.ofMeasure_measure,
-    integral_sub γ.cost_integrable (h1.sub h2), integral_sub h1 h2,
-    ← hiμ, ← hiν] <;> rfl
+  rw [Row.expect_eq_integral, Row.ofMeasure_measure]
+  have hdiff :
+      (∫ z, f z.1 - f z.2 ∂γ.law) =
+        (∫ z, f z.1 ∂γ.law) - (∫ z, f z.2 ∂γ.law) := by
+    simpa only [Pi.sub_apply] using (integral_sub h1 h2)
+  have hslack :
+      (∫ z, dist z.1 z.2 - (f z.1 - f z.2) ∂γ.law) =
+        (∫ z, dist z.1 z.2 ∂γ.law) -
+          (∫ z, f z.1 - f z.2 ∂γ.law) := by
+    simpa only [Pi.sub_apply] using (integral_sub γ.cost_integrable (h1.sub h2))
+  rw [hslack, hdiff, ← hiμ, ← hiν] <;> rfl
 
 theorem optimal_complementary (μ ν : Measure Y) (γ : IntegrableCoupling μ ν)
     (f : Y → ℝ) (hf : IsKRTest f)

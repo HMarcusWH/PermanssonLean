@@ -1,6 +1,6 @@
 {
   "format": "Permansson.M07.FiniteKRSourceEvidence.v1",
-  "status": "SOURCE_CANDIDATE_COMPILER_PENDING",
+  "status": "FOUNDATIONAL_PROOF_REPAIRS_LIVE_EXECUTION_PENDING",
   "baseline": "6c6059c0e19ca77779f1c2082f5b424ffa3ab7d3",
   "baseline_tree": "9535cff3ab3c66af8f2c9e422a41dfe37cd56be8",
   "historical_case": "original_45/A-01",
@@ -23,7 +23,7 @@
     "lake-manifest.json": "e98358df88565d8a4eaf5bd9b3237b102aa7159d"
   },
   "modules": {
-    "PermanssonResearch/Probability/FiniteKRComplementarity.lean": "98ffdd6f9be3524a7373c0ef35554052e1021066",
+    "PermanssonResearch/Probability/FiniteKRComplementarity.lean": "47207be89502a4d2c80d24a3f94928722e77b19d",
     "PermanssonResearch/Probability/FiniteKRComplementarityFixture.lean": "767bd66af3ba94330972bc116e6d00c57b7441bc"
   },
   "declarations": [
@@ -143,5 +143,77 @@
     "empirical identification",
     "independent historical acceptance",
     "publication"
-  ]
+  ],
+  "first_failed_execution": {
+    "head": "a69ad6e4218a1c2b6c8050e486f3411bd561aaa6",
+    "synthetic_merge": "ed6444d00abe76a3798a121768c6d9d9338da0a5",
+    "run_id": 46777695470,
+    "job_id": 143107412254,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "failed_module": "PermanssonResearch/Probability/FiniteKRComplementarity.lean",
+    "diagnostics": [
+      {
+        "line": 67,
+        "column": 2,
+        "declaration": "normalized_neg",
+        "error": "absolute-value normalization mismatch"
+      },
+      {
+        "line": 104,
+        "column": 16,
+        "declaration": "finite_exists_optimal_kr_potential",
+        "error": "failed to synthesize Nonempty Y"
+      },
+      {
+        "line": 148,
+        "column": 4,
+        "declaration": "coupling_gap",
+        "error": "integral_sub pointwise lambda rewrite mismatch"
+      }
+    ],
+    "workflows_passed": 6,
+    "workflows_total": 7,
+    "dependent_fixture": "NOT_REACHED",
+    "integrated_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "semantic_negatives": "NOT_REACHED",
+    "independent_accepted": false
+  },
+  "repair_revision2": {
+    "revision": 2,
+    "scope": "Three proof-only repairs in foundational module",
+    "failed_source_blob": "98ffdd6f9be3524a7373c0ef35554052e1021066",
+    "repaired_source_blob": "47207be89502a4d2c80d24a3f94928722e77b19d",
+    "repairs": [
+      {
+        "id": "R2-01",
+        "declaration": "normalized_neg",
+        "change": "Explicit ring identity and abs_neg"
+      },
+      {
+        "id": "R2-02",
+        "declaration": "finite_exists_optimal_kr_potential",
+        "change": "Local Nonempty Y instance witnessed by existing y0"
+      },
+      {
+        "id": "R2-03",
+        "declaration": "coupling_gap",
+        "change": "Named pointwise integral_sub equalities with Pi.sub_apply"
+      }
+    ],
+    "static_preflight": {
+      "status": "PASS_EXACT_REVERSIBLE_REPLACEMENTS",
+      "theorem_headers_unchanged": true,
+      "original_source_recovered": true,
+      "fixture_preserved": "767bd66af3ba94330972bc116e6d00c57b7441bc",
+      "protected_provider_count": 14,
+      "decls_preserved": 44,
+      "negative_controls_preserved": 9,
+      "expected_integrated_tests": 2386,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "fresh_ci_required": true
+  }
 }
