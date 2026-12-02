@@ -792,6 +792,8 @@ import PermanssonResearch.Quotient.DiscountedCanonicalInitialMismatch
 import PermanssonResearch.Quotient.DiscountedLawFamilyMargin
 import PermanssonResearch.Quotient.DiscountedInitialMarginTransport
 import PermanssonResearch.Quotient.DiscountedInitialMismatchFixture
+import PermanssonResearch.Probability.FiniteKRComplementarity
+import PermanssonResearch.Probability.FiniteKRComplementarityFixture
 
 /-!
 # PermanssonResearch
