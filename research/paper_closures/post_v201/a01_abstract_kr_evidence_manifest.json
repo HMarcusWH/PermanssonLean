@@ -1,13 +1,13 @@
 {
   "format": "Permansson.M08.FirstMomentKRSourceEvidence.v1",
-  "status": "FOUNDATIONAL_PROOF_REPAIRS_LIVE_EXECUTION_PENDING",
+  "status": "FOUNDATIONAL_LIMIT_DIRECTION_REPAIR_LIVE_EXECUTION_PENDING",
   "baseline": "b21022251ec981267ad7f36dfcf19f2296633b30",
   "baseline_tree": "37eee3a6febc669d1df774bd2214833e0b963e06",
   "historical_case": "original_45/A-01",
   "historical_disposition": "PARTIAL_SCOPE",
   "scope": "SEPARABLE_BOREL_PSEUDOMETRIC_FINITE_FIRST_MOMENT_DUAL_ATTAINMENT_AND_CONDITIONAL_AE_COMPLEMENTARITY",
   "milestones": {
-    "M-08a": "FOUNDATIONAL_PROOF_REPAIRS_LIVE_EXECUTION_PENDING",
+    "M-08a": "FOUNDATIONAL_LIMIT_DIRECTION_REPAIR_LIVE_EXECUTION_PENDING",
     "M-08c": "CONDITIONAL_SOURCE_CANDIDATE_DEPENDENT_BUILD_PENDING",
     "M-08b": "OPEN_GENERAL_POLISH_PRIMAL_ATTAINMENT"
   },
@@ -36,7 +36,7 @@
     "lake-manifest.json": "e98358df88565d8a4eaf5bd9b3237b102aa7159d"
   },
   "modules": {
-    "PermanssonResearch/Probability/FirstMomentDualAttainment.lean": "db37200ec5a74c537193702294d2c9260a6d7776",
+    "PermanssonResearch/Probability/FirstMomentDualAttainment.lean": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
     "PermanssonResearch/Probability/KRComplementaryEquality.lean": "23feeb22089616ba503560cbe157b3732784fa55",
     "PermanssonResearch/Probability/FirstMomentKRAttainmentFixture.lean": "cadc5d0b4ea179811d26fbe09223a02648786874"
   },
@@ -222,6 +222,9 @@
       ],
       "Mathlib/Topology/Instances/Nat.lean": [
         "Nat.dist_eq"
+      ],
+      "Mathlib/Topology/Order/OrderClosed.lean": [
+        "le_of_tendsto'"
       ]
     }
   },
@@ -311,6 +314,75 @@
     ],
     "static_preflight": {
       "status": "PASS_EXACT_REVERSIBLE_REPLACEMENTS",
+      "theorem_headers_unchanged": true,
+      "original_source_recovered": true,
+      "downstream_modules_preserved": {
+        "PermanssonResearch/Probability/KRComplementaryEquality.lean": "23feeb22089616ba503560cbe157b3732784fa55",
+        "PermanssonResearch/Probability/FirstMomentKRAttainmentFixture.lean": "cadc5d0b4ea179811d26fbe09223a02648786874"
+      },
+      "protected_provider_count": 22,
+      "decls_preserved": 70,
+      "negative_controls_preserved": 10,
+      "expected_integrated_tests": 2396,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "fresh_ci_required": true
+  },
+  "second_failed_execution": {
+    "head": "c350ff0580206cc75d1cc9b494550f79aa6390bd",
+    "synthetic_merge": "d9ad60826ca5755b095e87170d314320d9805a90",
+    "executed_tree": "8f8b17f32f90bb2dc1dd51aae4835a890e52d193",
+    "run_id": 46939047690,
+    "job_id": 143668307543,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "failed_module": "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
+    "diagnostic_count": 1,
+    "diagnostics": [
+      {
+        "line": 162,
+        "column": 26,
+        "declaration": "firstMoment_signed_le",
+        "error": "ge_of_tendsto' expects lower bounds on the convergent sequence; hb supplies upper bounds"
+      }
+    ],
+    "resolved_prior_diagnostics": 3,
+    "quantizer_representation_diagnostic_absent": true,
+    "continuity_diagnostics_absent": true,
+    "workflow_count": 7,
+    "workflows_passed": 6,
+    "checks_total": 10,
+    "checks_passed": 9,
+    "dependent_modules": "NOT_REACHED",
+    "integrated_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "semantic_negatives": "NOT_REACHED",
+    "independent_accepted": false
+  },
+  "repair_revision3": {
+    "revision": 3,
+    "scope": "One proof-line correction in the foundational module",
+    "failed_source_blob": "db37200ec5a74c537193702294d2c9260a6d7776",
+    "repaired_source_blob": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
+    "repairs": [
+      {
+        "id": "R3-01",
+        "declaration": "firstMoment_signed_le",
+        "line": 162,
+        "change": "Replace ge_of_tendsto' with le_of_tendsto' to preserve an upper bound under convergence",
+        "observed_diagnostics": 1
+      }
+    ],
+    "pinned_provider": {
+      "revision": "5ed2965256430c3649e86755f9576b54eca72435",
+      "path": "Mathlib/Topology/Order/OrderClosed.lean",
+      "declaration": "le_of_tendsto'",
+      "signature": "{x : Filter β} [hx : NeBot x] (lim : Tendsto f x (𝓝 a)) (h : ∀ c, f c ≤ b) : a ≤ b",
+      "verified_from_pinned_source": true
+    },
+    "static_preflight": {
+      "status": "PASS_EXACT_REVERSIBLE_SINGLE_LINE_REPLACEMENT",
       "theorem_headers_unchanged": true,
       "original_source_recovered": true,
       "downstream_modules_preserved": {

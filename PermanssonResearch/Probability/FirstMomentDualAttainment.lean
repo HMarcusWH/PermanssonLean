@@ -159,7 +159,7 @@ theorem firstMoment_signed_le (μ ν : Measure Y) [IsProbabilityMeasure μ]
     exact (le_abs_self (signedDual μ ν (clip n f))).trans
       (firstMoment_w1DualLE_couplingW1 μ ν y0 hμ hν (clip n f)
         (clip_isKRTest n (normalized_lipschitz y0 hf)))
-  exact ge_of_tendsto' ht hb
+  exact le_of_tendsto' ht hb
 
 section Quantized
 
