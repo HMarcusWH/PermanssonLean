@@ -4,7 +4,7 @@ import PermanssonResearch.Probability.FirstMomentDualAttainment
 complementarity for normalized first-moment potentials. The theorem does not
 assume bounded potentials or claim existence of an optimal coupling. -/
 
-open MeasureTheory ProbabilityTheory Filter
+open MeasureTheory ProbabilityTheory Filter TopologicalSpace
 open scoped Topology
 namespace PermanssonResearch.Probability.FirstMomentAttainment
 set_option autoImplicit false
