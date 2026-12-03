@@ -1,0 +1,574 @@
+{
+  "format": "Permansson.M08.FirstMomentKRSourceEvidence.v1",
+  "status": "GEOMETRIC_FIXTURE_COMPUTABILITY_CAST_REPAIR_LIVE_EXECUTION_PENDING",
+  "baseline": "b21022251ec981267ad7f36dfcf19f2296633b30",
+  "baseline_tree": "37eee3a6febc669d1df774bd2214833e0b963e06",
+  "historical_case": "original_45/A-01",
+  "historical_disposition": "PARTIAL_SCOPE",
+  "scope": "SEPARABLE_BOREL_PSEUDOMETRIC_FINITE_FIRST_MOMENT_DUAL_ATTAINMENT_AND_CONDITIONAL_AE_COMPLEMENTARITY",
+  "milestones": {
+    "M-08a": "FOUNDATIONAL_MODULE_BUILT_REVISION_4_AUDITS_PENDING",
+    "M-08c": "COMPLEMENTARY_MODULE_BUILT_REVISION_4_AUDITS_PENDING",
+    "M-08b": "OPEN_GENERAL_POLISH_PRIMAL_ATTAINMENT"
+  },
+  "protected_provider_blobs": {
+    "PermanssonResearch/Probability/FirstMomentKantorovichDuality.lean": "e6b3fafd0fd9c195b3cb62c5344e8b188aed2038",
+    "PermanssonResearch/Probability/FirstMomentQuantization.lean": "a6c1180554128ed95d545e37a43ef5396e7af1ea",
+    "PermanssonResearch/Probability/FiniteLipschitzExtension.lean": "9808b889a476763b6ec92e20c80ae2e7804bd4dc",
+    "PermanssonResearch/Probability/FinitePartitionCoupling.lean": "bbcb065e774b77badae0e992183039d1507be50c",
+    "PermanssonResearch/Probability/FiniteKantorovichDuality.lean": "7e79a52c2f56be4f78ec4d0dedd8db4d53c51d8b",
+    "PermanssonResearch/Probability/FiniteKRComplementarity.lean": "47207be89502a4d2c80d24a3f94928722e77b19d",
+    "PermanssonResearch/Probability/FiniteKRComplementarityFixture.lean": "0a9cb69ae44ac601e1483ebed1be216f870d3506",
+    "PermanssonResearch/Probability/CouplingDualBound.lean": "b20dc2a80e07403d650431b19459aefe9258d32e",
+    "PermanssonResearch/Probability/KantorovichDual.lean": "e837e75c82685010e79d75a3328d0a0dd77e547c",
+    "PermanssonResearch/StrategicWorld/ActionTrace.lean": "3614db5e03cca3311641ff135b31cbc4d43e719d",
+    "PermanssonResearch/StrategicWorld/ActionTraceInitialLaw.lean": "2f3d42290a7a4ce8370a951c6550064e60c4ee4c",
+    "PermanssonResearch/Probability/FirstMomentTransportRegression.lean": "d7180e584bf8d99d1e3c1205abec07a1ef6915f4",
+    "PermanssonResearch/Probability/FullPathProductRegression.lean": "b21b2e0e62371ce848a37e8bc4e786e2dd338495",
+    "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717",
+    "verification/research/test_a04_actual_four_process.py": "a5c94c6d6079f5e4e3723e4f858d469f11729e3d",
+    "verification/research/test_q1_initial_mismatch.py": "5d54ca9ba66ac7b6060eeeb753003e9cb4484b21",
+    "verification/research/test_a01_finite_kr_complementarity_lean.py": "be9fb85e7eec96065cf2aa0dd658431503eade0e",
+    "verification/research/test_a01_finite_kr_complementarity.py": "3890e0476a4cb2805c002d29d0a0341255974d65",
+    "verification/research/a01_finite_kr_fixture.json": "62e00349eb8293f3865cf5f2a0c1488bc9dec603",
+    "research/paper_closures/post_v201/a01_finite_kr_evidence_manifest.json": "4b3bbb44f1f22857ba027058850cb05fccf10491",
+    "lean-toolchain": "12359f928f18e4a89ebd1444a0310b025931b17d",
+    "lake-manifest.json": "e98358df88565d8a4eaf5bd9b3237b102aa7159d"
+  },
+  "modules": {
+    "PermanssonResearch/Probability/FirstMomentDualAttainment.lean": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
+    "PermanssonResearch/Probability/KRComplementaryEquality.lean": "0a4410609ea0b37dd3ba6614a2db0c7ed1e134fa",
+    "PermanssonResearch/Probability/FirstMomentKRAttainmentFixture.lean": "b63b1b8c7b357e072df93d1954946a4e1b4d6b53"
+  },
+  "declarations": [
+    "PermanssonResearch.Probability.FirstMomentAttainment.normalized_closed",
+    "PermanssonResearch.Probability.FirstMomentAttainment.normalized_abs_le",
+    "PermanssonResearch.Probability.FirstMomentAttainment.normalized_compact",
+    "PermanssonResearch.Probability.FirstMomentAttainment.normalized_nonempty",
+    "PermanssonResearch.Probability.FirstMomentAttainment.normalized_lipschitz",
+    "PermanssonResearch.Probability.FirstMomentAttainment.normalize_mem",
+    "PermanssonResearch.Probability.FirstMomentAttainment.normalized_neg",
+    "PermanssonResearch.Probability.FirstMomentAttainment.normalized_integrable",
+    "PermanssonResearch.Probability.FirstMomentAttainment.signed_normalize",
+    "PermanssonResearch.Probability.FirstMomentAttainment.signed_neg",
+    "PermanssonResearch.Probability.FirstMomentAttainment.clip_abs_le",
+    "PermanssonResearch.Probability.FirstMomentAttainment.clip_isKRTest",
+    "PermanssonResearch.Probability.FirstMomentAttainment.clip_tendsto",
+    "PermanssonResearch.Probability.FirstMomentAttainment.integral_clip_tendsto",
+    "PermanssonResearch.Probability.FirstMomentAttainment.firstMoment_signed_le",
+    "PermanssonResearch.Probability.FirstMomentAttainment.quantizedIntegral_continuous",
+    "PermanssonResearch.Probability.FirstMomentAttainment.quantizedIntegral_eq",
+    "PermanssonResearch.Probability.FirstMomentAttainment.quantized_integrable",
+    "PermanssonResearch.Probability.FirstMomentAttainment.integral_quantized_error",
+    "PermanssonResearch.Probability.FirstMomentAttainment.integral_continuousOn",
+    "PermanssonResearch.Probability.FirstMomentAttainment.signed_continuousOn",
+    "PermanssonResearch.Probability.FirstMomentAttainment.firstMoment_exists_optimal_potential",
+    "PermanssonResearch.Probability.FirstMomentAttainment.finite_normalized_compatibility",
+    "PermanssonResearch.Probability.FirstMomentAttainment.finite_signed_compatibility",
+    "PermanssonResearch.Probability.FirstMomentAttainment.slack_nonneg",
+    "PermanssonResearch.Probability.FirstMomentAttainment.first_pullback_integrable",
+    "PermanssonResearch.Probability.FirstMomentAttainment.second_pullback_integrable",
+    "PermanssonResearch.Probability.FirstMomentAttainment.slack_integrable",
+    "PermanssonResearch.Probability.FirstMomentAttainment.actual_coupling_gap",
+    "PermanssonResearch.Probability.FirstMomentAttainment.optimal_ae_complementary",
+    "PermanssonResearch.Probability.FirstMomentAttainment.ae_complementary_certifies",
+    "PermanssonResearch.Probability.FirstMomentAttainment.exists_potential_for_optimal_coupling",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.half_ne_zero",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.half_ne_one",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.target_atom_real",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.target_atom_positive",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.nat_dist_zero",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.mean_series",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.source_moment",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.target_moment",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.target_mean",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.potential_normalized",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.graph_measurable",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.actual_cost",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.graph_atom",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.graph_atom_ne_zero",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.actual_complementary",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.actual_optimal",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.actual_dual_attains",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.actual_W1",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.signed_value",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.reverse_value",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.all_graph_atoms_saturate",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.no_bounded_signed_attainer",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.no_bounded_absolute_attainer",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.clipped_strict",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.clipped_converges",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.equal_law_zero",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.equal_law_distinct_potentials",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.heavyTarget_probability",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.heavyTarget_no_first_moment",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.reverse_not_complementary",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.excessive_slope_rejected",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.general_attainment_on_fixture",
+    "PermanssonResearch.Probability.FirstMomentAttainment.Fixture.conditional_pair_on_fixture",
+    "PermanssonResearch.Probability.firstMoment_couplingW1_eq_dual_supremum",
+    "PermanssonResearch.Probability.firstMoment_couplingW1_le_of_w1DualLE",
+    "PermanssonResearch.Probability.FiniteKR.finite_exists_optimal_kr_potential",
+    "PermanssonResearch.Probability.FiniteKR.finite_exists_complementary_pair",
+    "PermanssonResearch.Probability.FiniteKR.Fixture.actual_W1"
+  ],
+  "negative_controls": [
+    "wrong_orientation",
+    "false_zero_distance",
+    "bounded_signed_attainer",
+    "bounded_absolute_attainer",
+    "clipped_attains",
+    "false_unique_normalized_potential",
+    "false_nonzero_equal_law",
+    "false_heavy_first_moment",
+    "reversed_complementarity",
+    "excessive_slope"
+  ],
+  "fixture_and_test_blobs": {
+    "verification/research/first_moment_kr_fixture.json": "ef8e4e74cf52915e09f643d2475d9364837d5dd9",
+    "verification/research/test_first_moment_kr_attainment.py": "8cd2e95dde4073b6ffb9601c081f4482406279cc"
+  },
+  "compiler_driver_blob": "2de19ed11b910ae87a66436b466a44c0370eaaa9",
+  "expected_integrated_tests": 2396,
+  "expected_research_modules": 737,
+  "expected_tracked_files": 2461,
+  "expected_source_records": 30,
+  "local_exact_arithmetic": {
+    "status": "PASS_EXACT_RATIONAL_PYTHON_NORMAL_AND_OPTIMIZED",
+    "normal_passed": 8,
+    "optimized_passed": 8,
+    "test_methods": 8,
+    "prefix_radius_max": 64,
+    "quantization_comparisons": 1089,
+    "fixture_blob": "ef8e4e74cf52915e09f643d2475d9364837d5dd9",
+    "test_blob": "8cd2e95dde4073b6ffb9601c081f4482406279cc",
+    "matched_locally_executed_bytes": true,
+    "not_lean_execution": true
+  },
+  "predecessor_m06": {
+    "head": "6c6059c0e19ca77779f1c2082f5b424ffa3ab7d3",
+    "tree": "9535cff3ab3c66af8f2c9e422a41dfe37cd56be8",
+    "event": "push",
+    "workflows_passed": 6,
+    "workflows_total": 6,
+    "research_run": 46776287198,
+    "research_job": 143102528864,
+    "integrated_tests": 2377,
+    "declaration_audits": 77,
+    "negative_controls": 13,
+    "source_records": 56,
+    "research_modules": 732,
+    "status": "PASS_CANDIDATE_EXECUTION",
+    "authenticated_ci_receipt": false,
+    "independent_accepted": false
+  },
+  "predecessor_m07": {
+    "pr": 140,
+    "pr_head": "46f11d76d47a272f5aa76b61ec4aac99d233ac18",
+    "synthetic_merge": "ae230612cece557313c34545712df522acba0d18",
+    "merge_commit": "b21022251ec981267ad7f36dfcf19f2296633b30",
+    "tree": "37eee3a6febc669d1df774bd2214833e0b963e06",
+    "pr_workflows_passed": 7,
+    "pr_workflows_total": 7,
+    "pr_research_run": 46877687276,
+    "pr_research_job": 143448088605,
+    "merged_main": {
+      "head": "b21022251ec981267ad7f36dfcf19f2296633b30",
+      "tree": "37eee3a6febc669d1df774bd2214833e0b963e06",
+      "event": "push",
+      "workflows_passed": 6,
+      "workflows_total": 6,
+      "research_run": 46905580517,
+      "research_job": 143546716227,
+      "integrated_tests": 2386,
+      "declaration_audits": 44,
+      "negative_controls": 9,
+      "source_records": 22,
+      "research_modules": 734,
+      "status": "PASS_CANDIDATE_EXECUTION",
+      "authenticated_ci_receipt": false,
+      "independent_accepted": false
+    }
+  },
+  "pinned_mathlib_interfaces": {
+    "revision": "5ed2965256430c3649e86755f9576b54eca72435",
+    "providers": {
+      "Mathlib/Topology/Compactness/Compact.lean": [
+        "isCompact_pi_infinite"
+      ],
+      "Mathlib/Topology/MetricSpace/Pseudo/Defs.lean": [
+        "Metric.continuousOn_iff'",
+        "Metric.continuousAt_iff'"
+      ],
+      "Mathlib/MeasureTheory/Integral/Bochner/Basic.lean": [
+        "integral_eq_zero_iff_of_nonneg",
+        "integral_map"
+      ],
+      "Mathlib/MeasureTheory/Function/L1Space/Integrable.lean": [
+        "integrable_map_measure",
+        "MeasurePreserving.integrable_comp_of_integrable"
+      ],
+      "Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean": [
+        "Measure.isProbabilityMeasure_map_iff"
+      ],
+      "Mathlib/Probability/Distributions/Geometric.lean": [
+        "geometricMeasure",
+        "integrable_geometricMeasure_iff",
+        "integral_geometricMeasure",
+        "geometricMeasure_real_singleton"
+      ],
+      "Mathlib/Analysis/SpecificLimits/Normed.lean": [
+        "hasSum_coe_mul_geometric_of_norm_lt_one"
+      ],
+      "Mathlib/Topology/Instances/Nat.lean": [
+        "Nat.dist_eq"
+      ],
+      "Mathlib/Topology/Order/OrderClosed.lean": [
+        "le_of_tendsto'"
+      ]
+    }
+  },
+  "local_lean_execution": false,
+  "genuine_checkout_census": "NOT_EXECUTED",
+  "authenticated_ci_receipt": false,
+  "independent_accepted": false,
+  "nonclaims": [
+    "general Polish primal attainment",
+    "unconditional abstract attaining pair",
+    "bounded dual maximizer on unbounded carriers",
+    "new application profile",
+    "empirical identification",
+    "historical acceptance",
+    "publication"
+  ],
+  "first_failed_execution": {
+    "head": "e0e0f6475ad7d463676d5fb0a0f49c496e16164a",
+    "synthetic_merge": "da3bcae446c9168d0406d8e041ed5a19cfd476cc",
+    "executed_tree": "409b2b1896b286b3babc486eb8853ddb51ded44a",
+    "run_id": 46929822451,
+    "job_id": 143634983153,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "failed_module": "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
+    "diagnostic_count": 4,
+    "diagnostics": [
+      {
+        "line": 158,
+        "column": 4,
+        "declaration": "firstMoment_signed_le",
+        "error": "absolute-value inequality inferred limiting f instead of clip n f"
+      },
+      {
+        "line": 194,
+        "column": 6,
+        "declaration": "quantized_integrable",
+        "error": "finite coordinate g representation not definitionally matched in simplifier"
+      },
+      {
+        "line": 241,
+        "column": 60,
+        "declaration": "integral_continuousOn",
+        "error": "unexpected token '('; expected ']'"
+      },
+      {
+        "line": 241,
+        "column": 8,
+        "declaration": "integral_continuousOn",
+        "error": "linarith failed after inline triangle expression did not parse"
+      }
+    ],
+    "workflow_count": 7,
+    "workflows_passed": 6,
+    "checks_total": 10,
+    "checks_passed": 9,
+    "dependent_modules": "NOT_REACHED",
+    "integrated_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "semantic_negatives": "NOT_REACHED",
+    "independent_accepted": false
+  },
+  "repair_revision2": {
+    "revision": 2,
+    "scope": "Three proof-only repairs in foundational module",
+    "failed_source_blob": "26788f82d064178eb5af228c36bd88b70138456e",
+    "repaired_source_blob": "db37200ec5a74c537193702294d2c9260a6d7776",
+    "repairs": [
+      {
+        "id": "R2-01",
+        "declaration": "firstMoment_signed_le",
+        "change": "Explicitly typed bound for each clipped objective prior to passing to ge_of_tendsto'",
+        "observed_diagnostics": 1
+      },
+      {
+        "id": "R2-02",
+        "declaration": "quantized_integrable",
+        "change": "Explicitly unfold local g and quantizer in the finite-coordinate bound; retain restricted simp",
+        "observed_diagnostics": 1
+      },
+      {
+        "id": "R2-03",
+        "declaration": "integral_continuousOn",
+        "change": "Named second triangle inequality; linarith only on three distances and quantizer error inequalities",
+        "observed_diagnostics": 2
+      }
+    ],
+    "static_preflight": {
+      "status": "PASS_EXACT_REVERSIBLE_REPLACEMENTS",
+      "theorem_headers_unchanged": true,
+      "original_source_recovered": true,
+      "downstream_modules_preserved": {
+        "PermanssonResearch/Probability/KRComplementaryEquality.lean": "23feeb22089616ba503560cbe157b3732784fa55",
+        "PermanssonResearch/Probability/FirstMomentKRAttainmentFixture.lean": "cadc5d0b4ea179811d26fbe09223a02648786874"
+      },
+      "protected_provider_count": 22,
+      "decls_preserved": 70,
+      "negative_controls_preserved": 10,
+      "expected_integrated_tests": 2396,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "fresh_ci_required": true
+  },
+  "second_failed_execution": {
+    "head": "c350ff0580206cc75d1cc9b494550f79aa6390bd",
+    "synthetic_merge": "d9ad60826ca5755b095e87170d314320d9805a90",
+    "executed_tree": "8f8b17f32f90bb2dc1dd51aae4835a890e52d193",
+    "run_id": 46939047690,
+    "job_id": 143668307543,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "failed_module": "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
+    "diagnostic_count": 1,
+    "diagnostics": [
+      {
+        "line": 162,
+        "column": 26,
+        "declaration": "firstMoment_signed_le",
+        "error": "ge_of_tendsto' expects lower bounds on the convergent sequence; hb supplies upper bounds"
+      }
+    ],
+    "resolved_prior_diagnostics": 3,
+    "quantizer_representation_diagnostic_absent": true,
+    "continuity_diagnostics_absent": true,
+    "workflow_count": 7,
+    "workflows_passed": 6,
+    "checks_total": 10,
+    "checks_passed": 9,
+    "dependent_modules": "NOT_REACHED",
+    "integrated_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "semantic_negatives": "NOT_REACHED",
+    "independent_accepted": false
+  },
+  "repair_revision3": {
+    "revision": 3,
+    "scope": "One proof-line correction in the foundational module",
+    "failed_source_blob": "db37200ec5a74c537193702294d2c9260a6d7776",
+    "repaired_source_blob": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
+    "repairs": [
+      {
+        "id": "R3-01",
+        "declaration": "firstMoment_signed_le",
+        "line": 162,
+        "change": "Replace ge_of_tendsto' with le_of_tendsto' to preserve an upper bound under convergence",
+        "observed_diagnostics": 1
+      }
+    ],
+    "pinned_provider": {
+      "revision": "5ed2965256430c3649e86755f9576b54eca72435",
+      "path": "Mathlib/Topology/Order/OrderClosed.lean",
+      "declaration": "le_of_tendsto'",
+      "signature": "{x : Filter β} [hx : NeBot x] (lim : Tendsto f x (𝓝 a)) (h : ∀ c, f c ≤ b) : a ≤ b",
+      "verified_from_pinned_source": true
+    },
+    "static_preflight": {
+      "status": "PASS_EXACT_REVERSIBLE_SINGLE_LINE_REPLACEMENT",
+      "theorem_headers_unchanged": true,
+      "original_source_recovered": true,
+      "downstream_modules_preserved": {
+        "PermanssonResearch/Probability/KRComplementaryEquality.lean": "23feeb22089616ba503560cbe157b3732784fa55",
+        "PermanssonResearch/Probability/FirstMomentKRAttainmentFixture.lean": "cadc5d0b4ea179811d26fbe09223a02648786874"
+      },
+      "protected_provider_count": 22,
+      "decls_preserved": 70,
+      "negative_controls_preserved": 10,
+      "expected_integrated_tests": 2396,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "fresh_ci_required": true
+  },
+  "third_failed_execution": {
+    "head": "0bf082fd1db5fbe016187a77c9d48f5ae13c1cbf",
+    "synthetic_merge": "e4258da23e29e9be58512bc05bf59691f18e1f3c",
+    "executed_tree": "76f3b3c76ee4afbd854337ac18a1a82de5bdabc1",
+    "run_id": 46958841604,
+    "job_id": 143740746961,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "compiled_foundational_module": {
+      "path": "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
+      "git_blob": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
+      "result": "BUILT_SUCCESSFULLY",
+      "log_line": "2026-12-02T20:14:42.8136179Z ⚠ [4481/4550] Built PermanssonResearch.Probability.FirstMomentDualAttainment (4.3s)"
+    },
+    "failed_module": "PermanssonResearch/Probability/KRComplementaryEquality.lean",
+    "diagnostic_count": 4,
+    "diagnostics": [
+      {
+        "line": 62,
+        "column": 10,
+        "error": "Unknown identifier SeparableSpace"
+      },
+      {
+        "line": 100,
+        "column": 13,
+        "error": "failed to synthesize TopologicalSpace.SeparableSpace Y"
+      },
+      {
+        "line": 112,
+        "column": 28,
+        "error": "failed to synthesize TopologicalSpace.SeparableSpace Y"
+      },
+      {
+        "line": 112,
+        "column": 9,
+        "error": "rcases failed on unresolved elaboration metavariable"
+      }
+    ],
+    "workflow_count": 7,
+    "workflows_passed": 6,
+    "checks_total": 10,
+    "checks_passed": 9,
+    "fixture_compilation": "NOT_REACHED",
+    "integrated_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "semantic_negatives": "NOT_REACHED",
+    "independent_accepted": false
+  },
+  "repair_revision4": {
+    "revision": 4,
+    "scope": "One namespace-opening correction in the dependent complementary equality module",
+    "failed_source_blob": "23feeb22089616ba503560cbe157b3732784fa55",
+    "repaired_source_blob": "0a4410609ea0b37dd3ba6614a2db0c7ed1e134fa",
+    "repairs": [
+      {
+        "id": "R4-01",
+        "line": 7,
+        "change": "Open TopologicalSpace so the existing SeparableSpace binder resolves",
+        "observed_diagnostics": 4,
+        "root_cause": "Missing namespace; remaining diagnostics are consistent with cascading missing instance resolution"
+      }
+    ],
+    "static_preflight": {
+      "status": "PASS_EXACT_REVERSIBLE_SINGLE_LINE_REPLACEMENT",
+      "theorem_headers_unchanged": true,
+      "original_source_recovered": true,
+      "compiled_foundational_blob_preserved": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
+      "fixture_blob_preserved": "cadc5d0b4ea179811d26fbe09223a02648786874",
+      "protected_provider_count": 22,
+      "decls_preserved": 70,
+      "negative_controls_preserved": 10,
+      "expected_integrated_tests": 2396,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "fresh_ci_required": true
+  },
+  "fourth_failed_execution": {
+    "head": "4d103146a79e3cf78f9fde59c4f0aff1b3a14fec",
+    "synthetic_merge": "718e1b11563ebabb76882f34932e918aa8365179",
+    "executed_tree": "973d5e8c842e29625e2abf0800796e6a362934a5",
+    "run_id": 46993810025,
+    "job_id": 143867638958,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_BUILD",
+    "compiled_mathematical_modules": [
+      {
+        "path": "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
+        "git_blob": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
+        "result": "BUILT_SUCCESSFULLY",
+        "log_line": "2026-12-02T23:35:03.7093262Z ⚠ [4488/4550] Built PermanssonResearch.Probability.FirstMomentDualAttainment (4.2s)"
+      },
+      {
+        "path": "PermanssonResearch/Probability/KRComplementaryEquality.lean",
+        "git_blob": "0a4410609ea0b37dd3ba6614a2db0c7ed1e134fa",
+        "result": "BUILT_SUCCESSFULLY",
+        "log_line": "2026-12-02T23:35:19.8527372Z ⚠ [4500/4550] Built PermanssonResearch.Probability.KRComplementaryEquality (3.8s)"
+      }
+    ],
+    "failed_module": "PermanssonResearch/Probability/FirstMomentKRAttainmentFixture.lean",
+    "diagnostic_count": 3,
+    "diagnostics": [
+      {
+        "line": 15,
+        "column": 4,
+        "error": "failed to compile definition half; Real.instDivInvMonoid is noncomputable"
+      },
+      {
+        "line": 44,
+        "column": 22,
+        "error": "Nat.cast_nonneg n type mismatch in abs_of_nonneg"
+      },
+      {
+        "line": 66,
+        "column": 64,
+        "error": "Nat.cast_nonneg n type mismatch in abs_of_nonneg"
+      }
+    ],
+    "workflow_count": 7,
+    "workflows_passed": 6,
+    "checks_total": 10,
+    "checks_passed": 9,
+    "integrated_regressions": "SKIPPED",
+    "target_axiom_audit": "NOT_REACHED",
+    "semantic_negatives": "NOT_REACHED",
+    "independent_accepted": false
+  },
+  "repair_revision5": {
+    "revision": 5,
+    "scope": "Fixture-only computability annotation and explicit real cast elaboration",
+    "failed_source_blob": "cadc5d0b4ea179811d26fbe09223a02648786874",
+    "repaired_source_blob": "b63b1b8c7b357e072df93d1954946a4e1b4d6b53",
+    "repairs": [
+      {
+        "id": "R5-01",
+        "line": 15,
+        "change": "Mark half noncomputable; definition remains exactly one half",
+        "observed_diagnostics": 1
+      },
+      {
+        "id": "R5-02",
+        "lines": [
+          44,
+          66
+        ],
+        "change": "Type nonnegativity explicitly as (0 : ℝ) ≤ (n : ℝ)",
+        "observed_diagnostics": 2
+      },
+      {
+        "id": "R5-03",
+        "line": 255,
+        "change": "Explicit real nonnegativity of the natural cast of 2^n before Nat.cast_pow",
+        "observed_diagnostics": 0,
+        "preventive": true
+      }
+    ],
+    "static_preflight": {
+      "status": "PASS_EXACT_REVERSIBLE_FOUR_SITE_REPLACEMENT",
+      "theorem_headers_unchanged": true,
+      "original_source_recovered": true,
+      "compiled_mathematical_blobs_preserved": {
+        "PermanssonResearch/Probability/FirstMomentDualAttainment.lean": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
+        "PermanssonResearch/Probability/KRComplementaryEquality.lean": "0a4410609ea0b37dd3ba6614a2db0c7ed1e134fa"
+      },
+      "protected_provider_count": 22,
+      "decls_preserved": 70,
+      "negative_controls_preserved": 10,
+      "expected_integrated_tests": 2396,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "fresh_ci_required": true
+  }
+}
