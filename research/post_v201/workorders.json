@@ -2816,7 +2816,7 @@
     {
       "id": "M-08",
       "case": "original_45/A-01_plus_abstract_residual",
-      "status": "COMPLEMENTARY_NAMESPACE_REPAIR_LIVE_EXECUTION_PENDING",
+      "status": "GEOMETRIC_FIXTURE_COMPUTABILITY_CAST_REPAIR_LIVE_EXECUTION_PENDING",
       "depends_on": [
         "P0",
         "M-07"
@@ -2824,8 +2824,8 @@
       "baseline": "b21022251ec981267ad7f36dfcf19f2296633b30",
       "baseline_tree": "37eee3a6febc669d1df774bd2214833e0b963e06",
       "milestones": {
-        "M-08a": "FOUNDATIONAL_MODULE_BUILT_REVISION_3_AUDITS_PENDING",
-        "M-08c": "COMPLEMENTARY_NAMESPACE_REPAIR_LIVE_EXECUTION_PENDING",
+        "M-08a": "FOUNDATIONAL_MODULE_BUILT_REVISION_4_AUDITS_PENDING",
+        "M-08c": "COMPLEMENTARY_MODULE_BUILT_REVISION_4_AUDITS_PENDING",
         "M-08b": "OPEN_GENERAL_POLISH_PRIMAL_ATTAINMENT"
       },
       "new_modules": [
@@ -2982,48 +2982,50 @@
       },
       "scope_boundary": "Normalized first-moment dual attainment and conditional actual coupling AE equality. General Polish primal attainment and unconditional joint witness remain M-08b.",
       "last_observed_ci": {
-        "head": "0bf082fd1db5fbe016187a77c9d48f5ae13c1cbf",
-        "synthetic_merge": "e4258da23e29e9be58512bc05bf59691f18e1f3c",
-        "executed_tree": "76f3b3c76ee4afbd854337ac18a1a82de5bdabc1",
-        "run_id": 46958841604,
-        "job_id": 143740746961,
+        "head": "4d103146a79e3cf78f9fde59c4f0aff1b3a14fec",
+        "synthetic_merge": "718e1b11563ebabb76882f34932e918aa8365179",
+        "executed_tree": "973d5e8c842e29625e2abf0800796e6a362934a5",
+        "run_id": 46993810025,
+        "job_id": 143867638958,
         "conclusion": "FAILURE",
         "stage": "RESEARCH_BUILD",
-        "compiled_foundational_module": {
-          "path": "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
-          "git_blob": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
-          "result": "BUILT_SUCCESSFULLY",
-          "log_line": "2026-12-02T20:14:42.8136179Z ⚠ [4481/4550] Built PermanssonResearch.Probability.FirstMomentDualAttainment (4.3s)"
-        },
-        "failed_module": "PermanssonResearch/Probability/KRComplementaryEquality.lean",
-        "diagnostic_count": 4,
+        "compiled_mathematical_modules": [
+          {
+            "path": "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
+            "git_blob": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
+            "result": "BUILT_SUCCESSFULLY",
+            "log_line": "2026-12-02T23:35:03.7093262Z ⚠ [4488/4550] Built PermanssonResearch.Probability.FirstMomentDualAttainment (4.2s)"
+          },
+          {
+            "path": "PermanssonResearch/Probability/KRComplementaryEquality.lean",
+            "git_blob": "0a4410609ea0b37dd3ba6614a2db0c7ed1e134fa",
+            "result": "BUILT_SUCCESSFULLY",
+            "log_line": "2026-12-02T23:35:19.8527372Z ⚠ [4500/4550] Built PermanssonResearch.Probability.KRComplementaryEquality (3.8s)"
+          }
+        ],
+        "failed_module": "PermanssonResearch/Probability/FirstMomentKRAttainmentFixture.lean",
+        "diagnostic_count": 3,
         "diagnostics": [
           {
-            "line": 62,
-            "column": 10,
-            "error": "Unknown identifier SeparableSpace"
+            "line": 15,
+            "column": 4,
+            "error": "failed to compile definition half; Real.instDivInvMonoid is noncomputable"
           },
           {
-            "line": 100,
-            "column": 13,
-            "error": "failed to synthesize TopologicalSpace.SeparableSpace Y"
+            "line": 44,
+            "column": 22,
+            "error": "Nat.cast_nonneg n type mismatch in abs_of_nonneg"
           },
           {
-            "line": 112,
-            "column": 28,
-            "error": "failed to synthesize TopologicalSpace.SeparableSpace Y"
-          },
-          {
-            "line": 112,
-            "column": 9,
-            "error": "rcases failed on unresolved elaboration metavariable"
+            "line": 66,
+            "column": 64,
+            "error": "Nat.cast_nonneg n type mismatch in abs_of_nonneg"
           }
         ],
         "workflow_count": 7,
         "workflows_passed": 6,
         "checks_total": 10,
         "checks_passed": 9,
-        "fixture_compilation": "NOT_REACHED",
         "integrated_regressions": "SKIPPED",
         "target_axiom_audit": "NOT_REACHED",
         "semantic_negatives": "NOT_REACHED",
@@ -3072,31 +3074,48 @@
         "fresh_ci_required": true
       },
       "previous_observed_ci": {
-        "head": "c350ff0580206cc75d1cc9b494550f79aa6390bd",
-        "synthetic_merge": "d9ad60826ca5755b095e87170d314320d9805a90",
-        "executed_tree": "8f8b17f32f90bb2dc1dd51aae4835a890e52d193",
-        "run_id": 46939047690,
-        "job_id": 143668307543,
+        "head": "0bf082fd1db5fbe016187a77c9d48f5ae13c1cbf",
+        "synthetic_merge": "e4258da23e29e9be58512bc05bf59691f18e1f3c",
+        "executed_tree": "76f3b3c76ee4afbd854337ac18a1a82de5bdabc1",
+        "run_id": 46958841604,
+        "job_id": 143740746961,
         "conclusion": "FAILURE",
         "stage": "RESEARCH_BUILD",
-        "failed_module": "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
-        "diagnostic_count": 1,
+        "compiled_foundational_module": {
+          "path": "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
+          "git_blob": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
+          "result": "BUILT_SUCCESSFULLY",
+          "log_line": "2026-12-02T20:14:42.8136179Z ⚠ [4481/4550] Built PermanssonResearch.Probability.FirstMomentDualAttainment (4.3s)"
+        },
+        "failed_module": "PermanssonResearch/Probability/KRComplementaryEquality.lean",
+        "diagnostic_count": 4,
         "diagnostics": [
           {
-            "line": 162,
-            "column": 26,
-            "declaration": "firstMoment_signed_le",
-            "error": "ge_of_tendsto' expects lower bounds on the convergent sequence; hb supplies upper bounds"
+            "line": 62,
+            "column": 10,
+            "error": "Unknown identifier SeparableSpace"
+          },
+          {
+            "line": 100,
+            "column": 13,
+            "error": "failed to synthesize TopologicalSpace.SeparableSpace Y"
+          },
+          {
+            "line": 112,
+            "column": 28,
+            "error": "failed to synthesize TopologicalSpace.SeparableSpace Y"
+          },
+          {
+            "line": 112,
+            "column": 9,
+            "error": "rcases failed on unresolved elaboration metavariable"
           }
         ],
-        "resolved_prior_diagnostics": 3,
-        "quantizer_representation_diagnostic_absent": true,
-        "continuity_diagnostics_absent": true,
         "workflow_count": 7,
         "workflows_passed": 6,
         "checks_total": 10,
         "checks_passed": 9,
-        "dependent_modules": "NOT_REACHED",
+        "fixture_compilation": "NOT_REACHED",
         "integrated_regressions": "SKIPPED",
         "target_axiom_audit": "NOT_REACHED",
         "semantic_negatives": "NOT_REACHED",
@@ -3160,6 +3179,52 @@
           "original_source_recovered": true,
           "compiled_foundational_blob_preserved": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
           "fixture_blob_preserved": "cadc5d0b4ea179811d26fbe09223a02648786874",
+          "protected_provider_count": 22,
+          "decls_preserved": 70,
+          "negative_controls_preserved": 10,
+          "expected_integrated_tests": 2396,
+          "local_lean_execution": false,
+          "local_python_execution": false
+        },
+        "fresh_ci_required": true
+      },
+      "repair_revision5": {
+        "revision": 5,
+        "scope": "Fixture-only computability annotation and explicit real cast elaboration",
+        "failed_source_blob": "cadc5d0b4ea179811d26fbe09223a02648786874",
+        "repaired_source_blob": "b63b1b8c7b357e072df93d1954946a4e1b4d6b53",
+        "repairs": [
+          {
+            "id": "R5-01",
+            "line": 15,
+            "change": "Mark half noncomputable; definition remains exactly one half",
+            "observed_diagnostics": 1
+          },
+          {
+            "id": "R5-02",
+            "lines": [
+              44,
+              66
+            ],
+            "change": "Type nonnegativity explicitly as (0 : ℝ) ≤ (n : ℝ)",
+            "observed_diagnostics": 2
+          },
+          {
+            "id": "R5-03",
+            "line": 255,
+            "change": "Explicit real nonnegativity of the natural cast of 2^n before Nat.cast_pow",
+            "observed_diagnostics": 0,
+            "preventive": true
+          }
+        ],
+        "static_preflight": {
+          "status": "PASS_EXACT_REVERSIBLE_FOUR_SITE_REPLACEMENT",
+          "theorem_headers_unchanged": true,
+          "original_source_recovered": true,
+          "compiled_mathematical_blobs_preserved": {
+            "PermanssonResearch/Probability/FirstMomentDualAttainment.lean": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
+            "PermanssonResearch/Probability/KRComplementaryEquality.lean": "0a4410609ea0b37dd3ba6614a2db0c7ed1e134fa"
+          },
           "protected_provider_count": 22,
           "decls_preserved": 70,
           "negative_controls_preserved": 10,

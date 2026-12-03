@@ -12,7 +12,7 @@ open scoped ENNReal NNReal Topology
 namespace PermanssonResearch.Probability.FirstMomentAttainment.Fixture
 set_option autoImplicit false
 
-def half : unitInterval := ⟨1/2, by constructor <;> norm_num⟩
+noncomputable def half : unitInterval := ⟨1/2, by constructor <;> norm_num⟩
 
 theorem half_ne_zero : half ≠ 0 := by
   intro h
@@ -41,7 +41,7 @@ theorem target_atom_positive (n : ℕ) : 0 < target.real {n} := by
 
 theorem nat_dist_zero (n : ℕ) : dist n 0 = (n : ℝ) := by
   rw [Nat.dist_eq]
-  simp [abs_of_nonneg (Nat.cast_nonneg n)]
+  simp [abs_of_nonneg (show (0 : ℝ) ≤ (n : ℝ) by positivity)]
 
 theorem mean_series : HasSum (fun n : ℕ => (1/2 : ℝ)^n * (1/2) * (n : ℝ)) 1 := by
   have h := (hasSum_coe_mul_geometric_of_norm_lt_one (r := (1/2 : ℝ))
@@ -63,7 +63,7 @@ theorem target_moment : Integrable (fun n : ℕ => dist n 0) target := by
   have he : (fun n : ℕ => (1 - (half : ℝ))^n * (half : ℝ) * ‖dist n 0‖) =
       (fun n : ℕ => (1/2 : ℝ)^n * (1/2) * (n : ℝ)) := by
     funext n
-    norm_num [half,nat_dist_zero,Real.norm_eq_abs,abs_of_nonneg (Nat.cast_nonneg n)]
+    norm_num [half,nat_dist_zero,Real.norm_eq_abs,abs_of_nonneg (show (0 : ℝ) ≤ (n : ℝ) by positivity)]
   rw [he]
   exact mean_series.summable
 
@@ -252,7 +252,8 @@ theorem heavyTarget_no_first_moment :
   have he : (fun n : ℕ => (1 - (half : ℝ))^n * (half : ℝ) *
       ‖dist (2^n : ℕ) 0‖) = fun _ : ℕ => (1/2 : ℝ) := by
     funext n
-    rw [nat_dist_zero,Real.norm_eq_abs,abs_of_nonneg (Nat.cast_nonneg _),Nat.cast_pow]
+    rw [nat_dist_zero,Real.norm_eq_abs,
+      abs_of_nonneg (show (0 : ℝ) ≤ ((2^n : ℕ) : ℝ) by positivity),Nat.cast_pow]
     change (1-(1/2 : ℝ))^n * (1/2 : ℝ) * (2 : ℝ)^n = 1/2
     have hh : (1-(1/2 : ℝ))^n * (2 : ℝ)^n = 1 := by
       rw [← mul_pow]
