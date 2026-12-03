@@ -1,0 +1,15 @@
+{
+  "format": "Permansson.M08b.OptimalCouplingFixture.v1",
+  "carrier": "Nat",
+  "parameter": "1/2",
+  "source": "geometric",
+  "target": "successor_pushforward",
+  "potential": "-n",
+  "graph_cost": "1",
+  "independent_cost": "5/3",
+  "bad_atom": [2, 1],
+  "tied_source": [0, 1],
+  "tied_target": [2, 3],
+  "tied_cost": "2",
+  "max_prefix": 48
+}
