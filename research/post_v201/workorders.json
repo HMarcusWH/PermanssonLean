@@ -2816,7 +2816,7 @@
     {
       "id": "M-08",
       "case": "original_45/A-01_plus_abstract_residual",
-      "status": "M08B_SOURCE_CANDIDATE_COMPILER_PENDING",
+      "status": "M08B_REVISION_2_ELABORATION_REPAIRS_COMPILER_PENDING",
       "depends_on": [
         "P0",
         "M-07"
@@ -2824,9 +2824,9 @@
       "baseline": "b21022251ec981267ad7f36dfcf19f2296633b30",
       "baseline_tree": "37eee3a6febc669d1df774bd2214833e0b963e06",
       "milestones": {
-        "M-08a": "MERGED_PR_CI_PASS_MAIN_PENDING",
-        "M-08c": "MERGED_PR_CI_PASS_MAIN_PENDING",
-        "M-08b": "SOURCE_CANDIDATE_COMPILER_PENDING"
+        "M-08a": "MERGED_PR_AND_MAIN_CI_PASS",
+        "M-08c": "MERGED_PR_AND_MAIN_CI_PASS",
+        "M-08b": "REVISION_2_ELABORATION_REPAIRS_COMPILER_PENDING"
       },
       "new_modules": [
         "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
@@ -3251,6 +3251,57 @@
             "conclusion": "success"
           },
           {
+            "name": "Application contract",
+            "id": 47164280044,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research integrity",
+            "id": 47164280082,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 47164280097,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research Lean",
+            "id": 47164280031,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "base_qualified": true,
+        "modules": [
+          "PermanssonResearch/Probability/FixedMarginalCompactness.lean",
+          "PermanssonResearch/Probability/OptimalCouplingAttainment.lean",
+          "PermanssonResearch/Probability/JointKRAttainment.lean",
+          "PermanssonResearch/Probability/OptimalCouplingAttainmentFixture.lean"
+        ],
+        "manifest": "research/paper_closures/post_v201/a01_primal_attainment_evidence_manifest.json",
+        "reconciliation": "research/paper_closures/post_v201/A01_PRIMAL_ATTAINMENT_RECONCILIATION.md",
+        "declaration_targets": 55,
+        "negative_controls": 11,
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false,
+        "initial_main_workflow_observation": [
+          {
+            "name": "Executable verification",
+            "id": 47164280224,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lean",
+            "id": 47164280182,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
             "name": "Research Lean",
             "id": 47164280031,
             "status": "in_progress",
@@ -3275,19 +3326,143 @@
             "conclusion": "success"
           }
         ],
-        "base_qualified": false,
-        "modules": [
-          "PermanssonResearch/Probability/FixedMarginalCompactness.lean",
-          "PermanssonResearch/Probability/OptimalCouplingAttainment.lean",
-          "PermanssonResearch/Probability/JointKRAttainment.lean",
-          "PermanssonResearch/Probability/OptimalCouplingAttainmentFixture.lean"
-        ],
-        "manifest": "research/paper_closures/post_v201/a01_primal_attainment_evidence_manifest.json",
-        "reconciliation": "research/paper_closures/post_v201/A01_PRIMAL_ATTAINMENT_RECONCILIATION.md",
-        "declaration_targets": 55,
-        "negative_controls": 11,
-        "independent_accepted": false,
-        "authenticated_ci_receipt": false
+        "first_failed_execution": {
+          "head": "3397b51d42e821273732a10d2e6bb31ae9115d9a",
+          "synthetic_merge": "7986453ff3cf5f010fd41b5e0f9bf5124ff81bd1",
+          "executed_tree": "4964a213e465758384caa1a86c396c2427072e41",
+          "run_id": 47169712767,
+          "job_id": 144479396741,
+          "conclusion": "FAILURE",
+          "stage": "RESEARCH_BUILD",
+          "compiled_module": {
+            "path": "PermanssonResearch/Probability/FixedMarginalCompactness.lean",
+            "git_blob": "f0d8ec690c08d676913013fad1f3ae8215148e29",
+            "result": "BUILT_SUCCESSFULLY"
+          },
+          "failed_module": "PermanssonResearch/Probability/OptimalCouplingAttainment.lean",
+          "diagnostic_count": 9,
+          "diagnostics": [
+            {
+              "line": 18,
+              "column": 46,
+              "error": "elaboration function for `Mathlib.Tactic.superscriptTerm` has not been implemented"
+            },
+            {
+              "line": 20,
+              "column": 24,
+              "error": "Invalid projection: Type of"
+            },
+            {
+              "line": 20,
+              "column": 28,
+              "error": "Invalid projection: Type of"
+            },
+            {
+              "line": 24,
+              "column": 29,
+              "error": "Invalid projection: Type of"
+            },
+            {
+              "line": 24,
+              "column": 33,
+              "error": "Invalid projection: Type of"
+            },
+            {
+              "line": 24,
+              "column": 58,
+              "error": "Invalid projection: Type of"
+            },
+            {
+              "line": 24,
+              "column": 62,
+              "error": "Invalid projection: Type of"
+            },
+            {
+              "line": 118,
+              "column": 2,
+              "error": "Type mismatch"
+            },
+            {
+              "line": 141,
+              "column": 54,
+              "error": "Application type mismatch: The argument"
+            }
+          ],
+          "workflows_passed": 6,
+          "workflows_total": 7,
+          "integrated_regressions": "SKIPPED",
+          "target_axiom_audit": "NOT_REACHED",
+          "semantic_negatives": "NOT_REACHED",
+          "dependent_modules": "NOT_REACHED",
+          "independent_accepted": false
+        },
+        "repair_revision2": {
+          "revision": 2,
+          "scope": "Three localized elaboration/proof-expression repair groups; no change to mathematical hypotheses or conclusions",
+          "failed_source_blob": "291fcc1ff5a24837e1e8db6e1855b0fd1702d581",
+          "repaired_source_blob": "d3f8b3844d824d2a016d2d40e699bdff3d7b609b",
+          "repairs": [
+            {
+              "id": "R2-01",
+              "lines": [
+                18,
+                20,
+                24
+              ],
+              "observed_diagnostics": 7,
+              "change": "Explicit BoundedContinuousFunction type and typed product lambda; preserves the bounded continuous truncation."
+            },
+            {
+              "id": "R2-02",
+              "lines": [
+                116,
+                118
+              ],
+              "observed_diagnostics": 1,
+              "change": "Explicit LowerSemicontinuousWithinAt.congr_of_eventuallyEq; scalar eventual equality rather than generic relation congruence."
+            },
+            {
+              "id": "R2-03",
+              "lines": [
+                140,
+                141
+              ],
+              "observed_diagnostics": 1,
+              "change": "Explicit μp and νp arguments to the fixed-marginal membership theorem."
+            }
+          ],
+          "pinned_provider_interfaces": [
+            {
+              "revision": "5ed2965256430c3649e86755f9576b54eca72435",
+              "path": "Mathlib/Topology/ContinuousMap/Bounded/Basic.lean",
+              "blob": "585d9d176eb564e3c1df48636820e578a036fd7c",
+              "declaration": "BoundedContinuousFunction.mkOfBound"
+            },
+            {
+              "revision": "5ed2965256430c3649e86755f9576b54eca72435",
+              "path": "Mathlib/Topology/Semicontinuity/Defs.lean",
+              "blob": "d47c66a8651ffb21f904700b0162a24457e64e06",
+              "declaration": "LowerSemicontinuousWithinAt.congr_of_eventuallyEq"
+            }
+          ],
+          "static_preflight": {
+            "status": "PASS_EXACT_REVERSIBLE_REPLACEMENTS",
+            "theorem_headers_unchanged": true,
+            "original_source_recovered": true,
+            "preserved_modules": {
+              "PermanssonResearch/Probability/FixedMarginalCompactness.lean": "f0d8ec690c08d676913013fad1f3ae8215148e29",
+              "PermanssonResearch/Probability/JointKRAttainment.lean": "326346b812edc0b840774de7dd0756b50a774182",
+              "PermanssonResearch/Probability/OptimalCouplingAttainmentFixture.lean": "3036f9f12e2cbaf0b4ceb33e033e15c996a9d2c1"
+            },
+            "protected_provider_workflow_count": 56,
+            "declaration_targets_preserved": 55,
+            "negative_controls_preserved": 11,
+            "expected_integrated_tests": 2406,
+            "local_lean_execution": false,
+            "local_python_execution": false
+          },
+          "fresh_ci_required": true
+        }
       }
     }
   ],

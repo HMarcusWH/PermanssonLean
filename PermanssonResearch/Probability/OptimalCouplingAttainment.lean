@@ -15,9 +15,9 @@ noncomputable section
 variable {Y : Type*} [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
   [SecondCountableTopology Y]
 
-def truncatedTransportCost (n : ℕ) : (Y × Y) →ᵇ ℝ :=
+def truncatedTransportCost (n : ℕ) : BoundedContinuousFunction (Y × Y) ℝ :=
   BoundedContinuousFunction.mkOfBound
-    ⟨fun z => min (dist z.1 z.2) (n : ℝ),
+    ⟨fun z : Y × Y => min (dist z.1 z.2) (n : ℝ),
       (continuous_fst.dist continuous_snd).min continuous_const⟩
     (n : ℝ) (by
       intro x y
@@ -113,7 +113,7 @@ theorem cost_lowerSemicontinuousOn (μ ν : ProbabilityMeasure Y)
     · intro n
       exact (truncatedCost_continuous n).continuousOn.lowerSemicontinuousOn
   intro γ hγ
-  apply (hs γ hγ).congr_of_eventuallyEq hγ
+  refine LowerSemicontinuousWithinAt.congr_of_eventuallyEq (hs γ hγ) hγ ?_
   filter_upwards [self_mem_nhdsWithin] with θ hθ
   exact (cost_eq_iSup_truncatedCost θ (hi θ hθ)).symm
 
@@ -138,7 +138,7 @@ theorem firstMoment_exists_optimal_coupling (μ ν : Measure Y)
     · exact ⟨η.cost, η, rfl⟩
     · rintro c ⟨ξ,rfl⟩
       have hξ : asProbabilityCoupling ξ ∈ fixedMarginalCouplings μp νp :=
-        integrableCoupling_mem_fixedMarginalCouplings ξ
+        integrableCoupling_mem_fixedMarginalCouplings (μ := μp) (ν := νp) ξ
       exact (isMinOn_iff.mp hmin) (asProbabilityCoupling ξ) hξ
   · exact csInf_le ⟨0, by rintro c ⟨ξ,rfl⟩; exact ξ.cost_nonneg⟩ ⟨η,rfl⟩
 
