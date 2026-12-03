@@ -1,0 +1,88 @@
+{
+  "three_node": {
+    "format": "Permansson.Research.CompositionRequest.v1",
+    "registry": "Permansson.Research.ScalarDistanceRules.v1",
+    "nodes": [
+      {
+        "id": "ab",
+        "rule": "literal_abs_bound",
+        "subject": {
+          "format": "Permansson.Research.ScalarDistanceSubject.v1",
+          "scope": "synthetic_arithmetic",
+          "coordinate_space": "rational_line",
+          "property": "absolute_distance",
+          "metric": "abs_rational",
+          "normalization": "unscaled",
+          "units": "abstract",
+          "start": {
+            "id": "a",
+            "value": "0"
+          },
+          "end": {
+            "id": "b",
+            "value": "3/2"
+          }
+        },
+        "parents": [],
+        "bound": "2"
+      },
+      {
+        "id": "bc",
+        "rule": "literal_abs_bound",
+        "subject": {
+          "format": "Permansson.Research.ScalarDistanceSubject.v1",
+          "scope": "synthetic_arithmetic",
+          "coordinate_space": "rational_line",
+          "property": "absolute_distance",
+          "metric": "abs_rational",
+          "normalization": "unscaled",
+          "units": "abstract",
+          "start": {
+            "id": "b",
+            "value": "3/2"
+          },
+          "end": {
+            "id": "c",
+            "value": "3"
+          }
+        },
+        "parents": [],
+        "bound": "3"
+      },
+      {
+        "id": "ac",
+        "rule": "triangle_bound",
+        "subject": {
+          "format": "Permansson.Research.ScalarDistanceSubject.v1",
+          "scope": "synthetic_arithmetic",
+          "coordinate_space": "rational_line",
+          "property": "absolute_distance",
+          "metric": "abs_rational",
+          "normalization": "unscaled",
+          "units": "abstract",
+          "start": {
+            "id": "a",
+            "value": "0"
+          },
+          "end": {
+            "id": "c",
+            "value": "3"
+          }
+        },
+        "parents": [
+          "ab",
+          "bc"
+        ],
+        "bound": "5"
+      }
+    ]
+  },
+  "expected": {
+    "actual_distance": "3",
+    "bound": "5",
+    "root_multiplicity": {
+      "ab": 1,
+      "bc": 1
+    }
+  }
+}

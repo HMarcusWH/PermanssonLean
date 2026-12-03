@@ -801,6 +801,12 @@ import PermanssonResearch.Probability.FixedMarginalCompactness
 import PermanssonResearch.Probability.OptimalCouplingAttainment
 import PermanssonResearch.Probability.JointKRAttainment
 import PermanssonResearch.Probability.OptimalCouplingAttainmentFixture
+import PermanssonResearch.Composition.CapabilityContract
+import PermanssonResearch.Composition.ContractRefinement
+import PermanssonResearch.Composition.SemanticCompatibility
+import PermanssonResearch.Composition.ErrorBudgetComposition
+import PermanssonResearch.Composition.PipelineSoundness
+import PermanssonResearch.Composition.CompositionFixtures
 
 /-!
 # PermanssonResearch

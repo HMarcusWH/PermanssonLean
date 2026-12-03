@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:research:composition-request:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "registry",
+    "nodes"
+  ],
+  "properties": {
+    "format": {
+      "const": "Permansson.Research.CompositionRequest.v1"
+    },
+    "registry": {
+      "const": "Permansson.Research.ScalarDistanceRules.v1"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rule",
+          "subject",
+          "parents",
+          "bound"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "rule": {
+            "enum": [
+              "literal_abs_bound",
+              "triangle_bound"
+            ]
+          },
+          "subject": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "format",
+              "scope",
+              "coordinate_space",
+              "property",
+              "metric",
+              "normalization",
+              "units",
+              "start",
+              "end"
+            ],
+            "properties": {
+              "format": {
+                "const": "Permansson.Research.ScalarDistanceSubject.v1"
+              },
+              "scope": {
+                "const": "synthetic_arithmetic"
+              },
+              "coordinate_space": {
+                "const": "rational_line"
+              },
+              "property": {
+                "const": "absolute_distance"
+              },
+              "metric": {
+                "const": "abs_rational"
+              },
+              "normalization": {
+                "const": "unscaled"
+              },
+              "units": {
+                "const": "abstract"
+              },
+              "start": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "value"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,31}$"
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 320,
+                    "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+                  }
+                }
+              },
+              "end": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "value"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,31}$"
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 320,
+                    "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+                  }
+                }
+              }
+            }
+          },
+          "parents": {
+            "type": "array",
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,31}$"
+            }
+          },
+          "bound": {
+            "type": "string",
+            "maxLength": 320,
+            "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "rule": {
+                  "const": "literal_abs_bound"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "parents": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "rule": {
+                  "const": "triangle_bound"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "parents": {
+                  "minItems": 2
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
