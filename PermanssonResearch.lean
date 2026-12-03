@@ -797,6 +797,10 @@ import PermanssonResearch.Probability.FiniteKRComplementarityFixture
 import PermanssonResearch.Probability.FirstMomentDualAttainment
 import PermanssonResearch.Probability.KRComplementaryEquality
 import PermanssonResearch.Probability.FirstMomentKRAttainmentFixture
+import PermanssonResearch.Probability.FixedMarginalCompactness
+import PermanssonResearch.Probability.OptimalCouplingAttainment
+import PermanssonResearch.Probability.JointKRAttainment
+import PermanssonResearch.Probability.OptimalCouplingAttainmentFixture
 
 /-!
 # PermanssonResearch

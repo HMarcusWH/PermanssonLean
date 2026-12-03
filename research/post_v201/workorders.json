@@ -2816,7 +2816,7 @@
     {
       "id": "M-08",
       "case": "original_45/A-01_plus_abstract_residual",
-      "status": "GEOMETRIC_FIXTURE_COMPUTABILITY_CAST_REPAIR_LIVE_EXECUTION_PENDING",
+      "status": "M08B_SOURCE_CANDIDATE_COMPILER_PENDING",
       "depends_on": [
         "P0",
         "M-07"
@@ -2824,9 +2824,9 @@
       "baseline": "b21022251ec981267ad7f36dfcf19f2296633b30",
       "baseline_tree": "37eee3a6febc669d1df774bd2214833e0b963e06",
       "milestones": {
-        "M-08a": "FOUNDATIONAL_MODULE_BUILT_REVISION_4_AUDITS_PENDING",
-        "M-08c": "COMPLEMENTARY_MODULE_BUILT_REVISION_4_AUDITS_PENDING",
-        "M-08b": "OPEN_GENERAL_POLISH_PRIMAL_ATTAINMENT"
+        "M-08a": "MERGED_PR_CI_PASS_MAIN_PENDING",
+        "M-08c": "MERGED_PR_CI_PASS_MAIN_PENDING",
+        "M-08b": "SOURCE_CANDIDATE_COMPILER_PENDING"
       },
       "new_modules": [
         "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
@@ -3233,6 +3233,61 @@
           "local_python_execution": false
         },
         "fresh_ci_required": true
+      },
+      "primal_candidate": {
+        "baseline": "f02681cccd5ba4431fb9c5cfc5bef112c3c903e0",
+        "baseline_tree": "fc9b6a97af8d6a7e4f24bf7a5e4cc2d6adf43182",
+        "pr141_main_workflows": [
+          {
+            "name": "Executable verification",
+            "id": 47164280224,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lean",
+            "id": 47164280182,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research Lean",
+            "id": 47164280031,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Application contract",
+            "id": 47164280044,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research integrity",
+            "id": 47164280082,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 47164280097,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "base_qualified": false,
+        "modules": [
+          "PermanssonResearch/Probability/FixedMarginalCompactness.lean",
+          "PermanssonResearch/Probability/OptimalCouplingAttainment.lean",
+          "PermanssonResearch/Probability/JointKRAttainment.lean",
+          "PermanssonResearch/Probability/OptimalCouplingAttainmentFixture.lean"
+        ],
+        "manifest": "research/paper_closures/post_v201/a01_primal_attainment_evidence_manifest.json",
+        "reconciliation": "research/paper_closures/post_v201/A01_PRIMAL_ATTAINMENT_RECONCILIATION.md",
+        "declaration_targets": 55,
+        "negative_controls": 11,
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
       }
     }
   ],
