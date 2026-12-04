@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:research:finite-provider-request:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "registry",
+    "scope",
+    "transport"
+  ],
+  "properties": {
+    "format": {
+      "const": "Permansson.Research.FiniteProviderRequest.v1"
+    },
+    "registry": {
+      "const": "Permansson.Research.FiniteProviderRegistry.v1"
+    },
+    "scope": {
+      "const": "STAGED_NEUTRAL_FINITE_ARITHMETIC"
+    },
+    "transport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "cq1",
+        "approximate"
+      ],
+      "properties": {
+        "format": {
+          "const": "Permansson.App.CQ1TransportRequest.v1"
+        },
+        "cq1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "format",
+            "baseline",
+            "intervention",
+            "region",
+            "basin",
+            "comparison",
+            "property_set",
+            "horizon",
+            "eta"
+          ],
+          "properties": {
+            "format": {
+              "const": "Permansson.App.FiniteCQ1Request.v1"
+            },
+            "baseline": {
+              "type": "object"
+            },
+            "intervention": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "treated"
+              ],
+              "properties": {
+                "target": {
+                  "enum": [
+                    "alpha",
+                    "U",
+                    "alpha+U"
+                  ]
+                },
+                "treated": {
+                  "type": "object"
+                }
+              }
+            },
+            "region": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                }
+              }
+            },
+            "basin": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                }
+              }
+            },
+            "comparison": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                }
+              }
+            },
+            "property_set": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                }
+              }
+            },
+            "horizon": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "eta": {
+              "type": "string",
+              "maxLength": 160
+            }
+          }
+        },
+        "approximate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "baseline",
+            "treated"
+          ],
+          "properties": {
+            "baseline": {
+              "type": "object"
+            },
+            "treated": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}

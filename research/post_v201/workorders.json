@@ -2816,7 +2816,7 @@
     {
       "id": "M-08",
       "case": "original_45/A-01_plus_abstract_residual",
-      "status": "M08_ALL_MILESTONES_MERGED_MAIN_CI_PENDING",
+      "status": "M08_ALL_MILESTONES_MERGED_MAIN_CI_PASS",
       "depends_on": [
         "P0",
         "M-07"
@@ -2826,7 +2826,7 @@
       "milestones": {
         "M-08a": "MERGED_PR_AND_MAIN_CI_PASS",
         "M-08c": "MERGED_PR_AND_MAIN_CI_PASS",
-        "M-08b": "MERGED_PR_CI_PASS_MAIN_PENDING"
+        "M-08b": "MERGED_PR_AND_MAIN_CI_PASS"
       },
       "new_modules": [
         "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
@@ -3518,21 +3518,68 @@
           ],
           "main_qualified": false,
           "independent_accepted": false,
-          "authenticated_ci_receipt": false
+          "authenticated_ci_receipt": false,
+          "main_qualification_observed": {
+            "workflows": [
+              {
+                "name": "Research Lean",
+                "id": 47202484512,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Integrity portability",
+                "id": 47202484081,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Executable verification",
+                "id": 47202484272,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Lean",
+                "id": 47202484083,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Research integrity",
+                "id": 47202484331,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Application contract",
+                "id": 47202484235,
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ],
+            "main_qualified": true,
+            "research_run": 47202484512,
+            "research_job": 144597612914,
+            "integrated_tests": 2406,
+            "declaration_audits": 55,
+            "semantic_negatives": 11,
+            "research_modules": 741
+          }
         }
       }
     },
     {
       "id": "A-01",
-      "status": "A01A_STAGED_SOURCE_CANDIDATE_COMPILER_PENDING",
+      "status": "A01B_STAGED_SOURCE_CANDIDATE_COMPILER_PENDING",
       "depends_on": [
         "P0"
       ],
       "baseline": "c1cb76182c3a813298c1b870e2bc142d4bfac824",
       "baseline_tree": "59cd574db6b6288e8416df2b9a727187823ea984",
       "milestones": {
-        "A01a": "SOURCE_CANDIDATE_COMPILER_PENDING",
-        "A01b": "R1_R2_PROVIDER_BINDINGS_PENDING",
+        "A01a": "MERGED_PR_CI_PASS_MAIN_PENDING",
+        "A01b": "R1_R2_SOURCE_CANDIDATE_COMPILER_PENDING",
         "A01c": "R3_R5_AND_WHOLE_RUN_INTEGRATION_PENDING"
       },
       "new_modules": [
@@ -3588,7 +3635,157 @@
       "independent_accepted": false,
       "authenticated_ci_receipt": false,
       "genuine_checkout_census": "NOT_EXECUTED",
-      "scope_boundary": "Neutral scalar arithmetic foundation only; no real-world domain inputs or new active application providers."
+      "scope_boundary": "Neutral scalar arithmetic foundation only; no real-world domain inputs or new active application providers.",
+      "foundation_merge_observation": {
+        "merge_commit": "70569629d99427e3dab4c7d737dbb02d37603e0d",
+        "tree": "029b188e58ce97da23fee3441f6b08136f75cf3b",
+        "pr_head": "343797c6d2082c19c3f99970e3d49dfa9fa8e088",
+        "synthetic_merge": "4f6e903a1f1604d506ae9d9cf36658896a11a937",
+        "research_run": 47204698603,
+        "research_job": 144605532752,
+        "pr_workflows_passed": 6,
+        "pr_workflows_total": 6,
+        "pr_jobs_passed": 9,
+        "integrated_tests": 2428,
+        "declaration_audits": 23,
+        "negative_controls": 5,
+        "source_records": 95,
+        "research_modules": 747,
+        "main_workflows": [
+          {
+            "name": "Application contract",
+            "id": 47236398501,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Research Lean",
+            "id": 47236398578,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Lean",
+            "id": 47236398570,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Research integrity",
+            "id": 47236398670,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Executable verification",
+            "id": 47236398571,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Integrity portability",
+            "id": 47236398611,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "main_qualified": false,
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
+      },
+      "provider_candidate": {
+        "baseline": "70569629d99427e3dab4c7d737dbb02d37603e0d",
+        "baseline_tree": "029b188e58ce97da23fee3441f6b08136f75cf3b",
+        "modules": [
+          "PermanssonResearch/Composition/FiniteProviderSubject.lean",
+          "PermanssonResearch/Composition/InducedKernelBinding.lean",
+          "PermanssonResearch/Composition/FinitePropertyBinding.lean",
+          "PermanssonResearch/Composition/CQ1CertificateBinding.lean",
+          "PermanssonResearch/Composition/CQ1TransportBinding.lean",
+          "PermanssonResearch/Composition/FiniteProviderPipeline.lean",
+          "PermanssonResearch/Composition/FiniteProviderFixtures.lean"
+        ],
+        "required_theorems": [
+          "PermanssonResearch.Composition.original_held_fixed",
+          "PermanssonResearch.Composition.approximate_held_fixed",
+          "PermanssonResearch.Composition.matrix_eq_of_entries",
+          "PermanssonResearch.Composition.matrixBinding_eq",
+          "PermanssonResearch.Composition.checkMatrixBinding_sound",
+          "PermanssonResearch.Composition.bound_matrix_atom",
+          "PermanssonResearch.Composition.checked_matrices",
+          "PermanssonResearch.Composition.checked_bound_survival",
+          "PermanssonResearch.Composition.checked_bound_prefix",
+          "PermanssonResearch.Composition.checked_survival_pair",
+          "PermanssonResearch.Composition.checked_cq1_binding",
+          "PermanssonResearch.Composition.checked_transport_binding",
+          "PermanssonResearch.Composition.provider_earlier",
+          "PermanssonResearch.Composition.provider_local_sound",
+          "PermanssonResearch.Composition.finite_provider_pipeline_sound",
+          "PermanssonResearch.Composition.finite_provider_final",
+          "PermanssonResearch.Composition.ProviderFixture.mix_held_fixed",
+          "PermanssonResearch.Composition.ProviderFixture.fixture_original",
+          "PermanssonResearch.Composition.ProviderFixture.fixture_approximate",
+          "PermanssonResearch.Composition.ProviderFixture.fixture_matrix_checks",
+          "PermanssonResearch.Composition.ProviderFixture.fixture_survival_checks",
+          "PermanssonResearch.Composition.ProviderFixture.fixture_cq1_check",
+          "PermanssonResearch.Composition.ProviderFixture.fixture_transport_check",
+          "PermanssonResearch.Composition.ProviderFixture.fixture_provider_external",
+          "PermanssonResearch.Composition.ProviderFixture.fixture_provider_receipts",
+          "PermanssonResearch.Composition.ProviderFixture.fixture_provider_final",
+          "PermanssonResearch.Composition.ProviderFixture.fixture_transport_margin",
+          "PermanssonResearch.Composition.ProviderFixture.wrong_matrix_check",
+          "PermanssonResearch.Composition.ProviderFixture.wrong_property_check",
+          "PermanssonResearch.Composition.ProviderFixture.wrong_horizon_check",
+          "PermanssonResearch.Composition.ProviderFixture.dropped_comparison_check",
+          "PermanssonResearch.Composition.ProviderFixture.retention_without_certificate",
+          "PermanssonResearch.Composition.ProviderFixture.false_transport_budget",
+          "PermanssonResearch.Composition.ProviderFixture.wrong_target_rejected",
+          "PermanssonResearch.Composition.pipeline_sound",
+          "PermanssonResearch.ApplicationBridge.FiniteWorldInput.inducedAtom_eq_primitives",
+          "PermanssonResearch.ApplicationBridge.MenuReceipt.checked_survival_table_canonical",
+          "PermanssonResearch.ApplicationBridge.FiniteScoreReceipt.baseline_value",
+          "PermanssonResearch.ApplicationBridge.FiniteScoreReceipt.checked_finite_constitutive_certificate",
+          "PermanssonResearch.ApplicationBridge.CQ1TransportReceipt.checked_transported_certificate"
+        ],
+        "generated_declarations": [
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.original_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.approximate_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.matrix_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.survival_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.cq1_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.transport_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.external_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.receipts_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.composed",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.literal_margin"
+        ],
+        "negative_controls": [
+          "wrong_matrix",
+          "wrong_property",
+          "wrong_horizon",
+          "dropped_comparison",
+          "retention_as_certificate",
+          "false_transport",
+          "wrong_target"
+        ],
+        "generated_negative_controls": [
+          "wrong_generated_matrix"
+        ],
+        "candidate_tests": [
+          "verification/research/test_composition_providers.py",
+          "verification/research/test_composition_providers_lean.py"
+        ],
+        "manifest": "research/post_v201/composition/a01b_evidence_manifest.json",
+        "reconciliation": "research/post_v201/composition/A01B_PROVIDER_RECONCILIATION.md",
+        "expected_integrated_tests": 2464,
+        "expected_research_modules": 754,
+        "staged_rules": [
+          "R1",
+          "R2"
+        ],
+        "active_rules": [],
+        "scope_boundary": "Neutral finite arithmetic staged composition; fixed graph and literal inputs; no external model identification or active registry; OS whole-run and installed qualification deferred."
+      }
     }
   ],
   "not_in_scope": [

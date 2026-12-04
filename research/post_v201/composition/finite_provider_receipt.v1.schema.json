@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:research:finite-provider-receipt:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "request_identity",
+    "reference",
+    "nodes",
+    "status",
+    "scope_status",
+    "lean_status",
+    "empirical_identification",
+    "scientific_claims_verified",
+    "origin_authenticated",
+    "independent_acceptance"
+  ],
+  "properties": {
+    "format": {
+      "const": "Permansson.Research.FiniteProviderReceipt.v1"
+    },
+    "request_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "sha256"
+      ],
+      "properties": {
+        "profile": {
+          "const": "Permansson.App.TypedRationalJCS.v1"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "commit",
+        "tree",
+        "registry",
+        "identity_status"
+      ],
+      "properties": {
+        "repository": {
+          "const": "HMarcusWH/PermanssonLean"
+        },
+        "commit": {
+          "const": "70569629d99427e3dab4c7d737dbb02d37603e0d"
+        },
+        "tree": {
+          "const": "029b188e58ce97da23fee3441f6b08136f75cf3b"
+        },
+        "registry": {
+          "const": "Permansson.Research.FiniteProviderRegistry.v1"
+        },
+        "identity_status": {
+          "const": "REFERENCE_ONLY_NOT_AUTHENTICATED"
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "provider",
+          "node_input_identity",
+          "subject_identity",
+          "parents",
+          "parent_receipts",
+          "guarantee",
+          "provider_receipt",
+          "receipt_sha256"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "k0",
+              "k1",
+              "a0",
+              "a1",
+              "survival",
+              "cq1",
+              "transport"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "kernel",
+              "survival",
+              "cq1",
+              "transport"
+            ]
+          },
+          "provider": {
+            "type": "object"
+          },
+          "node_input_identity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "profile",
+              "sha256"
+            ],
+            "properties": {
+              "profile": {
+                "const": "Permansson.App.TypedRationalJCS.v1"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "subject_identity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "profile",
+              "sha256"
+            ],
+            "properties": {
+              "profile": {
+                "const": "Permansson.App.TypedRationalJCS.v1"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "parents": {
+            "type": "array",
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "k0",
+                "k1",
+                "a0",
+                "a1",
+                "survival",
+                "cq1",
+                "transport"
+              ]
+            }
+          },
+          "parent_receipts": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "guarantee": {
+            "type": "object"
+          },
+          "provider_receipt": {
+            "type": "object"
+          },
+          "receipt_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "status": {
+      "const": "UNVERIFIED_CANDIDATE"
+    },
+    "scope_status": {
+      "const": "STAGED_NUMERIC_ONLY"
+    },
+    "lean_status": {
+      "const": "NOT_EXECUTED"
+    },
+    "empirical_identification": {
+      "const": "NOT_IDENTIFIED"
+    },
+    "scientific_claims_verified": {
+      "const": false
+    },
+    "origin_authenticated": {
+      "const": false
+    },
+    "independent_acceptance": {
+      "const": false
+    }
+  }
+}

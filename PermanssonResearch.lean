@@ -807,6 +807,13 @@ import PermanssonResearch.Composition.SemanticCompatibility
 import PermanssonResearch.Composition.ErrorBudgetComposition
 import PermanssonResearch.Composition.PipelineSoundness
 import PermanssonResearch.Composition.CompositionFixtures
+import PermanssonResearch.Composition.FiniteProviderSubject
+import PermanssonResearch.Composition.InducedKernelBinding
+import PermanssonResearch.Composition.FinitePropertyBinding
+import PermanssonResearch.Composition.CQ1CertificateBinding
+import PermanssonResearch.Composition.CQ1TransportBinding
+import PermanssonResearch.Composition.FiniteProviderPipeline
+import PermanssonResearch.Composition.FiniteProviderFixtures
 
 /-!
 # PermanssonResearch
