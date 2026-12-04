@@ -1,6 +1,6 @@
 {
   "format": "Permansson.A01b.FiniteProviderSourceEvidence.v1",
-  "status": "REVISION_2_FIXTURE_PROOF_REPAIR_COMPILER_PENDING",
+  "status": "REVISION_3_SOURCE_MANIFEST_REPAIR_CI_PENDING",
   "baseline": "70569629d99427e3dab4c7d737dbb02d37603e0d",
   "baseline_tree": "029b188e58ce97da23fee3441f6b08136f75cf3b",
   "baseline_pr": 143,
@@ -174,7 +174,7 @@
     "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717"
   },
   "fixture_and_test_blobs": {
-    "research/post_v201/composition/A01B_PROVIDER_RECONCILIATION.md": "af744cd40a3ac74c4ddf84d86a05d7f271351a26",
+    "research/post_v201/composition/A01B_PROVIDER_RECONCILIATION.md": "44597dac53fe152e37a50a4c4ae7b63e3b4db0b7",
     "research/post_v201/composition/finite_provider_receipt.v1.schema.json": "deded977fa92999da80e58334046b5b225d5fe65",
     "research/post_v201/composition/finite_provider_request.v1.schema.json": "d72bff9f553f5321b49937ca34e2342afd3c678e",
     "research/post_v201/composition/finite_provider_rule.v1.schema.json": "0052c4ee2054ed37f5a880528df79fcc4f21effb",
@@ -457,5 +457,88 @@
     "qualified": true,
     "independent_accepted": false,
     "authenticated_ci_receipt": false
+  },
+  "second_failed_execution": {
+    "revision": 2,
+    "head": "21448629016e123f553f63a3bde0c2b0b79dcdb2",
+    "synthetic_merge": "6172ff2d1e5818ea1ac535e855ea929843163dab",
+    "executed_tree": "bf9f0a23cba9a3dc0dcee56fa5b507da8498f529",
+    "run_id": 47397311190,
+    "job_id": 145266170232,
+    "conclusion": "FAILURE",
+    "stage": "RESEARCH_REGRESSIONS_A01B_SOURCE_PREFLIGHT",
+    "workflows_passed": 5,
+    "workflows_total": 6,
+    "research_library_build": "PASS",
+    "library_transitive_axiom_audit": "PASS",
+    "compiled_modules": {
+      "PermanssonResearch/Composition/FiniteProviderSubject.lean": "6968ecd5dbae4a465560614e427a1df8592fdb5e",
+      "PermanssonResearch/Composition/InducedKernelBinding.lean": "2015eb03b66e220d3bb66949b5cc45f4b2f76486",
+      "PermanssonResearch/Composition/FinitePropertyBinding.lean": "bdd7bbf99465163e5c99c3d5dd8e5c87c80427bc",
+      "PermanssonResearch/Composition/CQ1CertificateBinding.lean": "a76ca9330839fa9d739a156237d26a2df4ce4fea",
+      "PermanssonResearch/Composition/CQ1TransportBinding.lean": "5e88c9e76fdc0a989be88ec78394cfffd5ba7387",
+      "PermanssonResearch/Composition/FiniteProviderPipeline.lean": "0525af794b03409b01f48afe19cc3f32369c4368",
+      "PermanssonResearch/Composition/FiniteProviderFixtures.lean": "e96f5b46a9fee6c427387dd566bdaa1838a72d08"
+    },
+    "numeric_tests": {
+      "passed": 34,
+      "total": 34
+    },
+    "integrated_regressions": {
+      "passed": 2463,
+      "total": 2464,
+      "errors": 1,
+      "failures": 0,
+      "seconds": 4032.609
+    },
+    "failed_test": "test_composition_providers_lean.FiniteProviderLean.test_live_provider_composition",
+    "error": "RuntimeError: source blob mismatch: research/post_v201/composition/A01B_PROVIDER_RECONCILIATION.md",
+    "source_blob_mismatch": {
+      "path": "research/post_v201/composition/A01B_PROVIDER_RECONCILIATION.md",
+      "manifest_expected": "af744cd40a3ac74c4ddf84d86a05d7f271351a26",
+      "committed_actual": "44597dac53fe152e37a50a4c4ae7b63e3b4db0b7"
+    },
+    "static_declaration_audit": "NOT_REACHED",
+    "generated_replay": "NOT_REACHED",
+    "semantic_negatives": "NOT_REACHED",
+    "post_regression_workflow_steps": "SKIPPED",
+    "independent_accepted": false,
+    "authenticated_ci_receipt": false
+  },
+  "repair_revision3": {
+    "revision": 3,
+    "scope": "Evidence metadata only; correct stale pin to the existing revision-2 reconciliation document, retain both failed executions and unchanged qualification targets.",
+    "repairs": [
+      {
+        "id": "R3-01",
+        "path": "research/post_v201/composition/a01b_evidence_manifest.json",
+        "field": "fixture_and_test_blobs",
+        "pinned_path": "research/post_v201/composition/A01B_PROVIDER_RECONCILIATION.md",
+        "previous_blob": "af744cd40a3ac74c4ddf84d86a05d7f271351a26",
+        "corrected_blob": "44597dac53fe152e37a50a4c4ae7b63e3b4db0b7"
+      },
+      {
+        "id": "R3-02",
+        "path": "research/post_v201/workorders.json",
+        "change": "Record revision-2 observed CI failure and revision-3 source-only repair; retain revision-1 evidence."
+      }
+    ],
+    "static_preflight": {
+      "revision2_tree": "bf9f0a23cba9a3dc0dcee56fa5b507da8498f529",
+      "pinned_source_count": 139,
+      "revision2_mismatches": 1,
+      "expected_final_mismatches": 0,
+      "preserved_module_count": 7,
+      "protected_provider_workflow_count": 117,
+      "static_declaration_targets": 40,
+      "generated_declaration_targets": 10,
+      "static_negative_controls": 7,
+      "generated_negative_controls": 1,
+      "expected_integrated_tests": 2464,
+      "expected_research_modules": 754,
+      "local_lean_execution": false,
+      "local_python_execution": false
+    },
+    "fresh_ci_required": true
   }
 }
