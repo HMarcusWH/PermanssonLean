@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:research:composition-rule:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "active",
+    "rules",
+    "deferred"
+  ],
+  "properties": {
+    "format": {
+      "const": "Permansson.Research.ScalarDistanceRules.v1"
+    },
+    "active": {
+      "const": false
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "arity",
+          "lean_theorem"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "literal_abs_bound",
+              "triangle_bound"
+            ]
+          },
+          "arity": {
+            "enum": [
+              0,
+              2
+            ]
+          },
+          "lean_theorem": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "deferred": {
+      "const": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7"
+      ]
+    }
+  }
+}
