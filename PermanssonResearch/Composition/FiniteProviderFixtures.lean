@@ -28,7 +28,7 @@ def mixInput (p : ℚ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : FiniteWorldInput 1 3 2 
     exact False.elim (h trivial)
   world_nonneg := by
     intro s x a xp
-    split <;> norm_num
+    split_ifs <;> norm_num
   update_nonneg := by intros; norm_num
   alpha_sum_one := by
     intro s x

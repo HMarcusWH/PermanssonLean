@@ -3571,15 +3571,15 @@
     },
     {
       "id": "A-01",
-      "status": "A01B_STAGED_SOURCE_CANDIDATE_COMPILER_PENDING",
+      "status": "A01B_REVISION_2_FIXTURE_PROOF_REPAIR_COMPILER_PENDING",
       "depends_on": [
         "P0"
       ],
       "baseline": "c1cb76182c3a813298c1b870e2bc142d4bfac824",
       "baseline_tree": "59cd574db6b6288e8416df2b9a727187823ea984",
       "milestones": {
-        "A01a": "MERGED_PR_CI_PASS_MAIN_PENDING",
-        "A01b": "R1_R2_SOURCE_CANDIDATE_COMPILER_PENDING",
+        "A01a": "MERGED_PR_AND_MAIN_CI_PASS",
+        "A01b": "R1_R2_REVISION_2_FIXTURE_PROOF_REPAIR_COMPILER_PENDING",
         "A01c": "R3_R5_AND_WHOLE_RUN_INTEGRATION_PENDING"
       },
       "new_modules": [
@@ -3689,9 +3689,64 @@
             "conclusion": "success"
           }
         ],
-        "main_qualified": false,
+        "main_qualified": true,
         "independent_accepted": false,
-        "authenticated_ci_receipt": false
+        "authenticated_ci_receipt": false,
+        "main_qualification_observed": {
+          "head": "70569629d99427e3dab4c7d737dbb02d37603e0d",
+          "tree": "029b188e58ce97da23fee3441f6b08136f75cf3b",
+          "research_run": 47236398578,
+          "research_job": 144716571134,
+          "workflows": [
+            {
+              "name": "Integrity portability",
+              "id": 47236398611,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Research Lean",
+              "id": 47236398578,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Lean",
+              "id": 47236398570,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Application contract",
+              "id": 47236398501,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Executable verification",
+              "id": 47236398571,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Research integrity",
+              "id": 47236398670,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "workflows_passed": 6,
+          "workflows_total": 6,
+          "integrated_tests": 2428,
+          "declaration_audits": 23,
+          "negative_controls": 5,
+          "source_records": 95,
+          "research_modules": 747,
+          "status": "PASS_CANDIDATE_EXECUTION",
+          "qualified": true,
+          "independent_accepted": false,
+          "authenticated_ci_receipt": false
+        }
       },
       "provider_candidate": {
         "baseline": "70569629d99427e3dab4c7d737dbb02d37603e0d",
@@ -3784,7 +3839,92 @@
           "R2"
         ],
         "active_rules": [],
-        "scope_boundary": "Neutral finite arithmetic staged composition; fixed graph and literal inputs; no external model identification or active registry; OS whole-run and installed qualification deferred."
+        "scope_boundary": "Neutral finite arithmetic staged composition; fixed graph and literal inputs; no external model identification or active registry; OS whole-run and installed qualification deferred.",
+        "first_failed_execution": {
+          "revision": 1,
+          "head": "997735b0cece8d6dfa9dd364075ac7fb421dda02",
+          "synthetic_merge": "4d526e7dc5e6b0307cc520e9f22f099abe14757b",
+          "executed_tree": "82af40f4dcbf5e282e8126465c86bc4062e81409",
+          "run_id": 47238879410,
+          "job_id": 144725099761,
+          "conclusion": "FAILURE",
+          "stage": "RESEARCH_BUILD",
+          "workflows_passed": 5,
+          "workflows_total": 6,
+          "compiled_modules": {
+            "PermanssonResearch/Composition/FiniteProviderSubject.lean": "6968ecd5dbae4a465560614e427a1df8592fdb5e",
+            "PermanssonResearch/Composition/InducedKernelBinding.lean": "2015eb03b66e220d3bb66949b5cc45f4b2f76486",
+            "PermanssonResearch/Composition/FinitePropertyBinding.lean": "bdd7bbf99465163e5c99c3d5dd8e5c87c80427bc",
+            "PermanssonResearch/Composition/CQ1CertificateBinding.lean": "a76ca9330839fa9d739a156237d26a2df4ce4fea",
+            "PermanssonResearch/Composition/CQ1TransportBinding.lean": "5e88c9e76fdc0a989be88ec78394cfffd5ba7387",
+            "PermanssonResearch/Composition/FiniteProviderPipeline.lean": "0525af794b03409b01f48afe19cc3f32369c4368"
+          },
+          "failed_module": "PermanssonResearch/Composition/FiniteProviderFixtures.lean",
+          "failed_blob": "57b218d46cf7afea60a078cdfc4f18d32da77a95",
+          "diagnostic_count": 1,
+          "diagnostics": [
+            {
+              "line": 29,
+              "column": 18,
+              "error": "unsolved goals",
+              "goals": [
+                "a = 0: 0 ≤ if xp = x then 1 else 0",
+                "¬ a = 0: 0 ≤ if xp = 2 then 1 else 0"
+              ]
+            }
+          ],
+          "downstream_placeholder_warnings": [
+            {
+              "line": 173,
+              "column": 8
+            },
+            {
+              "line": 176,
+              "column": 35
+            }
+          ],
+          "integrated_regressions": "SKIPPED",
+          "static_declaration_audit": "NOT_REACHED",
+          "generated_replay": "NOT_REACHED",
+          "semantic_negatives": "NOT_REACHED",
+          "independent_accepted": false
+        },
+        "repair_revision2": {
+          "revision": 2,
+          "scope": "One fixture-only proof tactic correction",
+          "failed_source_blob": "57b218d46cf7afea60a078cdfc4f18d32da77a95",
+          "repaired_source_blob": "e96f5b46a9fee6c427387dd566bdaa1838a72d08",
+          "repairs": [
+            {
+              "id": "R2-01",
+              "line": 31,
+              "observed_diagnostics": 1,
+              "change": "Replace split with split_ifs in mixInput.world_nonneg; discharge both nested if conditions by norm_num."
+            }
+          ],
+          "static_preflight": {
+            "status": "PASS_EXACT_REVERSIBLE_SINGLE_SITE_REPLACEMENT",
+            "theorem_statements_unchanged": true,
+            "original_source_recovered": true,
+            "preserved_compiled_modules": {
+              "PermanssonResearch/Composition/FiniteProviderSubject.lean": "6968ecd5dbae4a465560614e427a1df8592fdb5e",
+              "PermanssonResearch/Composition/InducedKernelBinding.lean": "2015eb03b66e220d3bb66949b5cc45f4b2f76486",
+              "PermanssonResearch/Composition/FinitePropertyBinding.lean": "bdd7bbf99465163e5c99c3d5dd8e5c87c80427bc",
+              "PermanssonResearch/Composition/CQ1CertificateBinding.lean": "a76ca9330839fa9d739a156237d26a2df4ce4fea",
+              "PermanssonResearch/Composition/CQ1TransportBinding.lean": "5e88c9e76fdc0a989be88ec78394cfffd5ba7387",
+              "PermanssonResearch/Composition/FiniteProviderPipeline.lean": "0525af794b03409b01f48afe19cc3f32369c4368"
+            },
+            "protected_provider_workflow_count": 117,
+            "static_declaration_targets": 40,
+            "generated_declaration_targets": 10,
+            "static_negative_controls": 7,
+            "generated_negative_controls": 1,
+            "expected_integrated_tests": 2464,
+            "local_lean_execution": false,
+            "local_python_execution": false
+          },
+          "fresh_ci_required": true
+        }
       }
     }
   ],
