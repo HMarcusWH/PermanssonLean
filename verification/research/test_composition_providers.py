@@ -19,7 +19,7 @@ from verification.research.composition.provider_registry import GRAPH,wire_regis
 from verification.research.composition.provider_receipts import propose_providers
 from verification.research.composition.provider_verifier import verify_providers
 from verification.research.composition.provider_executor import execute_providers
-from verification.research.composition.provider_emit import emit_provider_source
+from verification.research.composition.provider_emit import emit_provider_source, _target_held_fixed
 from permansson_app.receipts.cq1_transport import check_cq1_transport
 from permansson_app.errors import AppError
 
@@ -204,8 +204,21 @@ class ProviderCompositionTests(unittest.TestCase):
         d=raw(deepcopy(FIX["reified_four_state"]))
         receipt,checked=execute_providers(d)
         source,meta=emit_provider_source(d,receipt)
-        self.assertIn("def matrix0 : RationalMarkovMatrix",source)
+        for name in ("matrix0", "matrix1", "approxMatrix0", "approxMatrix1"):
+            self.assertIn(f"def {name} : RationalMarkovMatrix 4 where",source)
+        self.assertEqual(source.count("  entry_nonneg := by\n    decide +kernel"),4)
+        self.assertEqual(source.count("  row_sum_one := by\n    decide +kernel"),4)
+        self.assertIn("def baseTable : ℕ → Fin 4 → ℚ",source)
+        self.assertIn("def treatedTable : ℕ → Fin 4 → ℚ",source)
         self.assertIn("def payload : FiniteProviderPayload 2 2 2",source)
+        self.assertIn("  receipt := {\n    K0 := matrix0\n    K1 := matrix1",source)
+        self.assertIn("change sourcePairAdmissible .alpha baseInput treatedInput",source)
+        self.assertIn("sourcePairAdmissible .alpha approxBaseInput approxTreatedInput",source)
+        self.assertIn("fun _ _ _ => Iff.rfl, fun _ _ _ _ => rfl",source)
+        self.assertEqual(source.count("#print axioms "),10)
+        self.assertEqual(_target_held_fixed("alpha","  "),["  · intro s x a xp sp","    rfl"])
+        self.assertEqual(_target_held_fixed("update","  "),["  · intro s x a","    rfl"])
+        self.assertEqual(_target_held_fixed("both","  "),["  · trivial"])
         self.assertIn("finite_provider_final payload external_checked receipts_checked",source)
         self.assertEqual(len(meta["theorem_qualified_names"]),10)
         self.assertEqual(meta["scope"]["joint_states"],4)

@@ -19,6 +19,18 @@ ROLES=("k0","k1","a0","a1")
 SOURCE_NAMES=("baseInput","treatedInput","approxBaseInput","approxTreatedInput")
 MATRIX_NAMES=("matrix0","matrix1","approxMatrix0","approxMatrix1")
 
+def _target_held_fixed(target, indent):
+    """Prove the declared unchanged primitive by definitional equality.
+
+    The verifier has already checked the corresponding literal source
+    primitives; Lean still checks equality of the reflected fields.
+    """
+    if target == "both":
+        return [indent + "· trivial"]
+    args = {"alpha": "s x a xp sp", "update": "s x a"}[target]
+    return [indent + "· intro " + args, indent + "  rfl"]
+
+
 def emit_provider_source(raw, receipt):
     checked=verify_providers(raw,receipt,WorkBudget())
     subject=parse_finite_subject(raw)
@@ -27,7 +39,9 @@ def emit_provider_source(raw, receipt):
     require(all(1<=n<=MAX_DIM for n in dims),"literal source limited to 1..2 per dimension")
     ns,nx,na=dims
     N=ns*nx
-    dim=f"({ns} * {nx})"
+    # Use the literal finite cardinality for the matrix and table proofs.
+    # Fin N is definitionally Fin (ns * nx) at these concrete dimensions.
+    dim=str(N)
     nodes={n["id"]:n["provider_receipt"] for n in bounded_json(receipt,MAX_RECEIPT_BYTES)["nodes"]}
     lines=[
         "import PermanssonResearch.Composition.FiniteProviderPipeline",
@@ -56,11 +70,9 @@ def emit_provider_source(raw, receipt):
         lines += [f"def {matrix_name} : RationalMarkovMatrix {dim} where",
                   f"  entry := fun i j => {body}",
                   "  entry_nonneg := by",
-                  "    intro i j",
-                  "    fin_cases i <;> fin_cases j <;> norm_num",
+                  "    decide +kernel",
                   "  row_sum_one := by",
-                  "    intro i",
-                  "    fin_cases i <;> norm_num [Fin.sum_univ_succ]", ""]
+                  "    decide +kernel", ""]
     survival=nodes["survival"]
     for name,key in (("baseTable","baseline_survival"),("treatedTable","treated_survival")):
         body=_nat_case("t",[_fin_case("y",[rational_expr(exact_result(v,probability=True))
@@ -85,16 +97,29 @@ def emit_provider_source(raw, receipt):
               f"  secondStart := {subject.states.index(subject.comparison[1])}","",
               f"def payload : FiniteProviderPayload {ns} {nx} {na} where",
               "  subject := subject",
-              "  receipt := { K0 := matrix0, K1 := matrix1, A0 := approxMatrix0, A1 := approxMatrix1,",
-              f"    baseTable := baseTable, treatedTable := treatedTable, delta0 := {d0}, deltaJ := {dJ} }}","",
+              "  receipt := {",
+              "    K0 := matrix0",
+              "    K1 := matrix1",
+              "    A0 := approxMatrix0",
+              "    A1 := approxMatrix1",
+              "    baseTable := baseTable",
+              "    treatedTable := treatedTable",
+              f"    delta0 := {d0}",
+              f"    deltaJ := {dJ} }}","",
               "theorem original_checked : originalAdmissible subject := by",
-              "  unfold originalAdmissible sourcePairAdmissible HeldFixed",
-              "  simp only [subject, baseInput, treatedInput]",
-              "  decide +kernel","",
+              f"  change sourcePairAdmissible .{target} baseInput treatedInput",
+              "  refine ⟨?_, ?_⟩",
+              "  · exact ⟨fun _ _ _ => Iff.rfl, fun _ _ _ _ => rfl⟩",
+              *_target_held_fixed(target, "  "), "",
               "theorem approximate_checked : approximateAdmissible subject := by",
-              "  unfold approximateAdmissible sourcePairAdmissible HeldFixed",
-              "  simp only [subject, baseInput, approxBaseInput, approxTreatedInput]",
-              "  decide +kernel","",
+              "  change HeldFixed baseInput approxBaseInput ∧ HeldFixed baseInput approxTreatedInput ∧",
+              f"    sourcePairAdmissible .{target} approxBaseInput approxTreatedInput",
+              "  refine ⟨?_, ?_, ?_⟩",
+              "  · exact ⟨fun _ _ _ => Iff.rfl, fun _ _ _ _ => rfl⟩",
+              "  · exact ⟨fun _ _ _ => Iff.rfl, fun _ _ _ _ => rfl⟩",
+              "  · refine ⟨?_, ?_⟩",
+              "    · exact ⟨fun _ _ _ => Iff.rfl, fun _ _ _ _ => rfl⟩",
+              *_target_held_fixed(target, "    "), "",
               "theorem matrix_checked : MatrixChecks payload := by",
               "  unfold MatrixChecks","  decide +kernel","",
               "theorem survival_checked : SurvivalChecks payload := by",

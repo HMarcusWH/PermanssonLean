@@ -1,7 +1,9 @@
 """A-01b literal finite provider binding, generated replay and strict negatives."""
 from __future__ import annotations
 
+import base64
 import hashlib
+import re
 import json
 import os
 from pathlib import Path
@@ -113,6 +115,11 @@ GENERATED_DECLS = [
     "PermanssonResearch.Composition.ReifiedFiniteProvider.literal_margin"
 ]
 GENERATED_NEGATIVE = "wrong_generated_matrix"
+# Keep the original raw bytes outside the checkout. Publish recoverable,
+# bounded frames on unexpected generated replay failures without changing
+# the protected CI workflow or treating these observations as authentication.
+FAILURE_CHUNK_BYTES = 3072
+MAX_FAILURE_BYTES = 2 * 1024 * 1024
 
 
 def require(ok, message):
@@ -122,6 +129,25 @@ def require(ok, message):
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def failure_frames(label, raw):
+    """Losslessly frame the retained prefix, with explicit completeness."""
+    published = min(len(raw), MAX_FAILURE_BYTES)
+    sha = digest(raw)
+    for offset in range(0, published, FAILURE_CHUNK_BYTES):
+        chunk = raw[offset:min(published, offset + FAILURE_CHUNK_BYTES)]
+        yield {"label": label, "offset": offset, "total_bytes": len(raw),
+               "published_bytes": published, "complete": published == len(raw),
+               "sha256": sha, "base64": base64.b64encode(chunk).decode("ascii")}
+
+
+def compiler_summary(log):
+    # The first located error, not just the downstream axiom output.
+    match = re.search(r"(?m)^[^\n]+?:\d+:\d+: error:", log)
+    start = match.start() if match else 0
+    return (log[start:start + 6000] + "\n--- final compiler context ---\n"
+            + log[-3000:])
 
 
 def positive_probe():
@@ -167,7 +193,11 @@ def run_audit(root, output_dir, timeout=600):
         try:
             run = subprocess.run(args,cwd=root,capture_output=True,timeout=timeout)
         except (OSError,subprocess.TimeoutExpired) as exc:
-            raw=str(exc).encode("utf-8")
+            # TimeoutExpired carries partial captured bytes; do not discard
+            # the diagnostics that preceded the timeout.
+            raw=((getattr(exc, "stdout", None) or b"") + b"\n"
+                 + (getattr(exc, "stderr", None) or b"") + b"\n"
+                 + str(exc).encode("utf-8"))
             (out/(label+".out")).write_bytes(raw)
             report["executions"][label]={"command":args,"returncode":None,
                                           "log_sha256":digest(raw),"status":"INVALID_ENVIRONMENT"}
@@ -179,6 +209,23 @@ def run_audit(root, output_dir, timeout=600):
                                       "log_sha256":digest(raw)}
         save()
         return run.returncode,raw.decode("utf-8",errors="replace")
+
+    def retain_generated_failure(label, source_path):
+        retained = {}
+        for kind, path in (("source", source_path), ("compiler_log", out/(label+".out"))):
+            if not path.is_file():
+                retained[kind] = {"status": "UNAVAILABLE"}
+                continue
+            raw = path.read_bytes()
+            published = min(len(raw), MAX_FAILURE_BYTES)
+            retained[kind] = {"sha256": digest(raw), "bytes": len(raw),
+                              "published_bytes": published,
+                              "published_complete": published == len(raw),
+                              "retained_locally": True}
+            for frame in failure_frames(label + ":" + kind, raw):
+                print("A01B_FAILURE_BYTES " + json.dumps(frame, sort_keys=True), flush=True)
+        report.setdefault("generated_failure_evidence", {})[label] = retained
+        save()
 
     try:
         require(not git("status","--porcelain=v1","--untracked-files=all").strip(),
@@ -276,11 +323,17 @@ def run_audit(root, output_dir, timeout=600):
         (out/"generated_request.json").write_bytes(raw)
         (out/"generated_candidate_receipt.json").write_bytes(wire)
         (out/"generated_source_metadata.json").write_bytes(canonical_bytes(meta))
-        code,log=execute("generated_positive",cmd+[str(generated)])
-        require(code==0 and not INVALID.search(log),"literal provider replay failed: "+log[-3000:])
         report["generated_source_metadata"]=meta
-        report["generated_axioms"]=check_axioms(log,GENERATED_DECLS)
-        report["generated_type_and_axiom_output"]=log
+        save()
+        try:
+            code,log=execute("generated_positive",cmd+[str(generated)])
+            require(code==0 and not INVALID.search(log),
+                    "literal provider replay failed: "+compiler_summary(log))
+            report["generated_axioms"]=check_axioms(log,GENERATED_DECLS)
+            report["generated_type_and_axiom_output"]=log
+        except Exception:
+            retain_generated_failure("generated_positive", generated)
+            raise
         # Keep every positive declaration; add precisely one false theorem
         # comparing the actual base source with a different validated matrix.
         extra=("\nnamespace "+MODULE+"\n"
@@ -296,13 +349,17 @@ def run_audit(root, output_dir, timeout=600):
         end=off+1+next(i for i,l in enumerate(lines) if l.startswith("  norm_num"))
         negative=out/"WrongGeneratedMatrix.lean"
         negative.write_bytes((source+extra).encode("utf-8"))
-        code,log=execute(GENERATED_NEGATIVE,cmd+[str(negative)])
-        accepted=semantic_rejection(code,log,(start,end),negative)
-        report["generated_negative_controls"]={GENERATED_NEGATIVE:{
-            "span":[start,end],"probe_sha256":digest(negative.read_bytes()),
-            "status":"EXPECTED_MATHEMATICAL_REJECTION" if accepted else "INVALID_REJECTION",
-            "diagnostic":log[-1800:]}}
-        require(accepted,"not the designated generated-source rejection: "+log[-1800:])
+        try:
+            code,log=execute(GENERATED_NEGATIVE,cmd+[str(negative)])
+            accepted=semantic_rejection(code,log,(start,end),negative)
+            report["generated_negative_controls"]={GENERATED_NEGATIVE:{
+                "span":[start,end],"probe_sha256":digest(negative.read_bytes()),
+                "status":"EXPECTED_MATHEMATICAL_REJECTION" if accepted else "INVALID_REJECTION",
+                "diagnostic":log[-1800:]}}
+            require(accepted,"not the designated generated-source rejection: "+compiler_summary(log))
+        except Exception:
+            retain_generated_failure(GENERATED_NEGATIVE, negative)
+            raise
         require(git("rev-parse","HEAD").decode().strip()==report["head"],"head moved")
         require(all(digest((root/p).read_bytes())==v["sha256"]
                     for p,v in report["sources"].items()),"source bytes changed")
@@ -329,6 +386,23 @@ class FiniteProviderLean(unittest.TestCase):
             self.assertTrue(neg.startswith(positive))
             self.assertTrue(neg.splitlines()[lo-1].startswith("theorem reject_"))
             self.assertEqual(neg.splitlines()[hi-1],"  norm_num")
+        sample = b"primary compiler error\n" + b"x" * 8192 + b"\x00\xff"
+        frames = list(failure_frames("test", sample))
+        self.assertEqual(b"".join(base64.b64decode(f["base64"], validate=True)
+                                  for f in frames), sample)
+        self.assertEqual([f["offset"] for f in frames],
+                         list(range(0, len(sample), FAILURE_CHUNK_BYTES)))
+        self.assertTrue(all(f["complete"] and f["sha256"] == digest(sample)
+                            and f["total_bytes"] == len(sample) for f in frames))
+        oversized = b"x" * (MAX_FAILURE_BYTES + 1)
+        clipped = list(failure_frames("oversized", oversized))
+        self.assertTrue(all(not f["complete"] and f["published_bytes"] == MAX_FAILURE_BYTES
+                            for f in clipped))
+        self.assertEqual(sum(len(base64.b64decode(f["base64"])) for f in clipped),
+                         MAX_FAILURE_BYTES)
+        diagnostic = "prefix\nfixture.lean:17:4: error: primary diagnostic\n" + "x" * 12000
+        self.assertIn("fixture.lean:17:4: error: primary diagnostic", compiler_summary(diagnostic))
+        self.assertNotIn("primary diagnostic", diagnostic[-3000:])
 
     def test_live_provider_composition(self):
         timeout=int(os.environ.get("PERMANSSON_A01B_CHECK_TIMEOUT","600"))
