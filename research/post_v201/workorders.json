@@ -3571,7 +3571,7 @@
     },
     {
       "id": "A-01",
-      "status": "A01C1_R3_PREFIX_PROPERTY_BUDGET_SOURCE_CANDIDATE_CI_PENDING",
+      "status": "A01C2A_R4_EXACT_QUOTIENT_SOURCE_CANDIDATE_CI_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -3579,8 +3579,8 @@
       "baseline_tree": "59cd574db6b6288e8416df2b9a727187823ea984",
       "milestones": {
         "A01a": "MERGED_PR_AND_MAIN_CI_PASS",
-        "A01b": "R1_R2_MERGED_PR_CI_PASS_MAIN_CI_PENDING",
-        "A01c": "R3_PREFIX_TV_SOURCE_CANDIDATE; R4_R5_WHOLE_RUN_AND_GENERIC_METRIC_PENDING"
+        "A01b": "R1_R2_MERGED_PR_AND_MAIN_CI_PASS",
+        "A01c": "R3_PREFIX_TV_MERGED_PR_CI_PASS; R4A_SOURCE_CANDIDATE; R4B_R4C_R5_WHOLE_RUN_GENERIC_METRIC_PENDING"
       },
       "new_modules": [
         "PermanssonResearch/Composition/CapabilityContract.lean",
@@ -5086,6 +5086,451 @@
           ],
           "transported_margin": "9/10",
           "shared_work_target": 74,
+          "root_inverse_restoration": true,
+          "local_full_python_execution": false,
+          "local_lean_execution": false,
+          "genuine_checkout_census": false
+        }
+      },
+      "property_budget_merge_observation": {
+        "merge_commit": "d184184cab2430083c014483c107b0d040afe4af",
+        "tree": "c792e6fb79e79203a3e1d04533d854a9e6a1937d",
+        "pr_head": "418d4cdad9b10893c7a6864babd3769ee5c65650",
+        "synthetic_merge": "bef874d7a2f83f885452300a9e4904ca89dc4bc2",
+        "pr_workflows_passed": 6,
+        "pr_workflows_total": 6,
+        "pr_jobs_passed": 9,
+        "research_run": 47524828646,
+        "research_job": 145688922903,
+        "integrated_tests": 2484,
+        "static_declaration_audits": 11,
+        "generated_declaration_audits": 14,
+        "semantic_negatives": 4,
+        "source_records": 158,
+        "research_modules": 755,
+        "status": "PASS_CANDIDATE_EXECUTION",
+        "main_workflows": [
+          {
+            "name": "Research integrity",
+            "id": 47548528974,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Lean",
+            "id": 47548528845,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Executable verification",
+            "id": 47548529012,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Research Lean",
+            "id": 47548528929,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Integrity portability",
+            "id": 47548528868,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "main_qualified": false,
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
+      },
+      "quotient_candidate": {
+        "baseline": "d184184cab2430083c014483c107b0d040afe4af",
+        "baseline_tree": "c792e6fb79e79203a3e1d04533d854a9e6a1937d",
+        "modules": [
+          "PermanssonResearch/Composition/ExactQuotientBinding.lean",
+          "PermanssonResearch/Composition/QuotientCompositionFixtures.lean",
+          "PermanssonResearch/Composition/QuotientPropertyTransport.lean"
+        ],
+        "required_theorems": [
+          "PermanssonResearch.Composition.checkExactQuotient_sound",
+          "PermanssonResearch.Composition.checked_actual_lumpability",
+          "PermanssonResearch.Composition.lumped_survival",
+          "PermanssonResearch.Composition.lumped_prefix_value",
+          "PermanssonResearch.Composition.checked_coarse_value",
+          "PermanssonResearch.Composition.effect_image_eq",
+          "PermanssonResearch.Composition.finite_margin_witness_transport",
+          "PermanssonResearch.Composition.finite_margin_witness_unique",
+          "PermanssonResearch.Composition.checked_role_transport",
+          "PermanssonResearch.Composition.checked_coarse_tables",
+          "PermanssonResearch.Composition.checked_pair_margin",
+          "PermanssonResearch.Composition.checked_quotient_guarantee",
+          "PermanssonResearch.Composition.quotient_after_pipeline",
+          "PermanssonResearch.Composition.QuotientFixture.heldSix",
+          "PermanssonResearch.Composition.QuotientFixture.six_original",
+          "PermanssonResearch.Composition.QuotientFixture.six_approximate",
+          "PermanssonResearch.Composition.QuotientFixture.six_matrix",
+          "PermanssonResearch.Composition.QuotientFixture.six_survival",
+          "PermanssonResearch.Composition.QuotientFixture.six_cq1",
+          "PermanssonResearch.Composition.QuotientFixture.six_transport",
+          "PermanssonResearch.Composition.QuotientFixture.six_external",
+          "PermanssonResearch.Composition.QuotientFixture.six_receipts",
+          "PermanssonResearch.Composition.QuotientFixture.six_property_checked",
+          "PermanssonResearch.Composition.QuotientFixture.six_quotient_checked",
+          "PermanssonResearch.Composition.QuotientFixture.six_composed",
+          "PermanssonResearch.Composition.QuotientFixture.six_original_effects",
+          "PermanssonResearch.Composition.QuotientFixture.six_approximate_effects",
+          "PermanssonResearch.Composition.QuotientFixture.six_dropped_minimum_rejected",
+          "PermanssonResearch.ApplicationBridge.QuotientReceipt.lumped_exit_value",
+          "PermanssonResearch.ApplicationBridge.FiniteScoreReceipt.baseline_value",
+          "PermanssonResearch.Composition.property_budget_after_pipeline"
+        ],
+        "generated_declarations": [
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.original_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.approximate_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.matrix_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.survival_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.cq1_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.transport_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.external_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.receipts_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.composed",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.literal_margin",
+          "PermanssonResearch.Composition.ReifiedPropertyBudget.property_tables_checked",
+          "PermanssonResearch.Composition.ReifiedPropertyBudget.property_values_checked",
+          "PermanssonResearch.Composition.ReifiedPropertyBudget.property_budgets_checked",
+          "PermanssonResearch.Composition.ReifiedPropertyBudget.composed_property_budget",
+          "PermanssonResearch.Composition.ReifiedExactQuotient.quotient_checked",
+          "PermanssonResearch.Composition.ReifiedExactQuotient.quotient_composed",
+          "PermanssonResearch.Composition.ReifiedExactQuotient.coarse_comparison_count",
+          "PermanssonResearch.Composition.ReifiedExactQuotient.literal_finite_margins"
+        ],
+        "six_literal_declarations": [
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_feasibility",
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_primitives",
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_matrices",
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_tables",
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_geometry",
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_margins"
+        ],
+        "negative_controls": [
+          "treatment_wrong_matrix",
+          "wrong_property",
+          "wrong_region",
+          "dropped_comparison",
+          "false_margin",
+          "wrong_time_table",
+          "collapsed_cq1",
+          "six_dropped_minimum"
+        ],
+        "candidate_tests": [
+          "verification/research/test_composition_quotient.py",
+          "verification/research/test_composition_quotient_lean.py"
+        ],
+        "manifest": "research/post_v201/composition/a01c2_evidence_manifest.json",
+        "reconciliation": "research/post_v201/composition/A01C2_QUOTIENT_RECONCILIATION.md",
+        "expected_integrated_tests": 2514,
+        "expected_research_modules": 758,
+        "expected_source_records": 181,
+        "staged_rules": [
+          "R4_EXACT_INDUCED_QUOTIENT",
+          "R4_FINITE_EFFECT_IMAGE"
+        ],
+        "active_rules": [],
+        "scope_boundary": "Exact finite induced-law property and numerical margin transport only; coarse CQ1/original-margin and approximate quotient are separate.",
+        "preflight": {
+          "status": "PASS_EXACT_SOURCE_TREE_AND_INDEPENDENT_RATIONAL_PREFLIGHT",
+          "method": "Connector-side exact BigInt rational arithmetic enumerated all alpha/P/U atoms, checked all fine and coarse row sums, fiber sums, prefix values, effects, and role-specific budgets on both fixed neutral fixtures. No local execution of Python provider or Lean.",
+          "fixtures": {
+            "collapsed": {
+              "states": 4,
+              "coarse_states": 2,
+              "horizon": 1,
+              "comparison_indices": [
+                0,
+                2
+              ],
+              "comparison_image": [
+                0
+              ],
+              "original_effects": [
+                "1",
+                "1"
+              ],
+              "approximate_effects": [
+                "9/10",
+                "9/10"
+              ],
+              "original_margin": "1",
+              "approximate_margin": "9/10",
+              "baseline_delta": "1/10",
+              "intervention_delta": "0",
+              "baseline_envelope": "1/10",
+              "intervention_envelope": "0",
+              "retained_lower_bound": "9/10",
+              "coarse_property_tables": [
+                [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "1",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "9/10",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ]
+              ],
+              "coarse_kernels": [
+                [
+                  [
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                [
+                  [
+                    "9/10",
+                    "1/10"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "1"
+                  ]
+                ]
+              ],
+              "work": 250
+            },
+            "nontrivial": {
+              "states": 6,
+              "coarse_states": 3,
+              "horizon": 2,
+              "comparison_indices": [
+                0,
+                1,
+                3,
+                4
+              ],
+              "comparison_image": [
+                0,
+                1
+              ],
+              "original_effects": [
+                "1",
+                "15/16",
+                "1",
+                "15/16"
+              ],
+              "approximate_effects": [
+                "81/100",
+                "1269/1600",
+                "81/100",
+                "1269/1600"
+              ],
+              "original_margin": "15/16",
+              "approximate_margin": "1269/1600",
+              "baseline_delta": "1/10",
+              "intervention_delta": "0",
+              "baseline_envelope": "19/100",
+              "intervention_envelope": "0",
+              "retained_lower_bound": "299/400",
+              "coarse_property_tables": [
+                [
+                  [
+                    "1",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "1",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "1",
+                    "1",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "1",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1/4",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1/16",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "1",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "9/10",
+                    "37/40",
+                    "0"
+                  ],
+                  [
+                    "81/100",
+                    "1369/1600",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "1",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1/4",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1/16",
+                    "0"
+                  ]
+                ]
+              ],
+              "coarse_kernels": [
+                [
+                  [
+                    "1",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "1/4",
+                    "3/4"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                [
+                  [
+                    "9/10",
+                    "0",
+                    "1/10"
+                  ],
+                  [
+                    "0",
+                    "37/40",
+                    "3/40"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "1/4",
+                    "3/4"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ]
+              ],
+              "work": 432
+            }
+          },
           "root_inverse_restoration": true,
           "local_full_python_execution": false,
           "local_lean_execution": false,
