@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:research:exact-quotient-composition-request:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "registry",
+    "scope",
+    "upstream_request",
+    "quotient"
+  ],
+  "properties": {
+    "format": {
+      "const": "Permansson.Research.ExactQuotientCompositionRequest.v1"
+    },
+    "registry": {
+      "const": "Permansson.Research.ExactQuotientCompositionRegistry.v1"
+    },
+    "scope": {
+      "const": "STAGED_NEUTRAL_EXACT_FINITE_QUOTIENT"
+    },
+    "upstream_request": {
+      "$ref": "urn:permansson:research:prefix-property-budget-request:v1"
+    },
+    "quotient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategic_states",
+        "world_states",
+        "strategic_map",
+        "world_map"
+      ],
+      "properties": {
+        "strategic_states": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "world_states": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "strategic_map": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 6,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "world_map": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 6,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      }
+    }
+  }
+}

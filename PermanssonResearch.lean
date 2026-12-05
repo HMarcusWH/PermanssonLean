@@ -815,6 +815,9 @@ import PermanssonResearch.Composition.CQ1TransportBinding
 import PermanssonResearch.Composition.FiniteProviderPipeline
 import PermanssonResearch.Composition.FiniteProviderFixtures
 import PermanssonResearch.Composition.PrefixPropertyBudget
+import PermanssonResearch.Composition.ExactQuotientBinding
+import PermanssonResearch.Composition.QuotientPropertyTransport
+import PermanssonResearch.Composition.QuotientCompositionFixtures
 
 /-!
 # PermanssonResearch
