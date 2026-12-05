@@ -814,6 +814,7 @@ import PermanssonResearch.Composition.CQ1CertificateBinding
 import PermanssonResearch.Composition.CQ1TransportBinding
 import PermanssonResearch.Composition.FiniteProviderPipeline
 import PermanssonResearch.Composition.FiniteProviderFixtures
+import PermanssonResearch.Composition.PrefixPropertyBudget
 
 /-!
 # PermanssonResearch
