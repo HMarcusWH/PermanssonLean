@@ -818,6 +818,8 @@ import PermanssonResearch.Composition.PrefixPropertyBudget
 import PermanssonResearch.Composition.ExactQuotientBinding
 import PermanssonResearch.Composition.QuotientPropertyTransport
 import PermanssonResearch.Composition.QuotientCompositionFixtures
+import PermanssonResearch.Composition.CoarseCQ1Binding
+import PermanssonResearch.Composition.CoarseCQ1Fixtures
 
 /-!
 # PermanssonResearch
