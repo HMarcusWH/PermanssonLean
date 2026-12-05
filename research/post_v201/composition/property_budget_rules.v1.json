@@ -1,0 +1,73 @@
+{
+  "format": "Permansson.Research.PrefixPropertyBudgetRegistry.v1",
+  "active": false,
+  "scope": "STAGED_NEUTRAL_FINITE_PREFIX_TV",
+  "reference": {
+    "repository": "HMarcusWH/PermanssonLean",
+    "commit": "8b2983c1bf140ec27aad550b09b294aae6f45e60",
+    "tree": "e8a4f9025742c271b5a9eea4ee3184c71f69f71a",
+    "registry": "Permansson.Research.PrefixPropertyBudgetRegistry.v1",
+    "identity_status": "REFERENCE_ONLY_NOT_AUTHENTICATED",
+    "providers": [
+      {
+        "path": "PermanssonResearch/ApplicationBridge/FiniteScoreReceipt.lean",
+        "git_blob": "8913156660aa15ae1795e29d916e661ecac15b2b"
+      },
+      {
+        "path": "PermanssonResearch/ApplicationBridge/QuantitativeReceipt.lean",
+        "git_blob": "47eaf72f406073c2922f98d1223c2290abacc737"
+      },
+      {
+        "path": "PermanssonResearch/ApplicationBridge/CQ1TransportReceipt.lean",
+        "git_blob": "6021486ba310c899b81b7ebe50fad818c4dafd66"
+      },
+      {
+        "path": "PermanssonResearch/ConstitutiveQuasi/BoundedTV.lean",
+        "git_blob": "1f92e36c112aa0ea741e758d89100018bb1445ac"
+      },
+      {
+        "path": "PermanssonResearch/Composition/FiniteProviderPipeline.lean",
+        "git_blob": "0525af794b03409b01f48afe19cc3f32369c4368"
+      },
+      {
+        "path": "verification/research/composition/provider_verifier.py",
+        "git_blob": "0f9308bbd915b5931f50deafe0c5cbae67972372"
+      }
+    ]
+  },
+  "upstream_registry": "Permansson.Research.FiniteProviderRegistry.v1",
+  "graph": [
+    {
+      "id": "property_baseline",
+      "rule": "R3_PREFIX_EVENT_TV",
+      "parents": [
+        "k0",
+        "a0",
+        "transport"
+      ]
+    },
+    {
+      "id": "property_intervention",
+      "rule": "R3_PREFIX_EVENT_TV",
+      "parents": [
+        "k1",
+        "a1",
+        "transport"
+      ]
+    }
+  ],
+  "property_kind": "PREFIX_SURVIVAL_INDICATOR",
+  "metric": "EVENT_TV",
+  "normalization": "UNIT_INTERVAL",
+  "horizon": "INHERITED_0_TO_6",
+  "comparison": "EXACT_ORDERED_UPSTREAM_B1",
+  "deferred": [
+    "GENERIC_METRIC",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "OS_BUDGET",
+    "A09"
+  ]
+}

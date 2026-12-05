@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:research:prefix-property-budget-request:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "registry",
+    "scope",
+    "upstream_request"
+  ],
+  "properties": {
+    "format": {
+      "const": "Permansson.Research.PrefixPropertyBudgetRequest.v1"
+    },
+    "registry": {
+      "const": "Permansson.Research.PrefixPropertyBudgetRegistry.v1"
+    },
+    "scope": {
+      "const": "STAGED_NEUTRAL_FINITE_PREFIX_TV"
+    },
+    "upstream_request": {
+      "$ref": "urn:permansson:research:finite-provider-request:v1"
+    }
+  }
+}

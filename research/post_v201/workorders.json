@@ -3571,7 +3571,7 @@
     },
     {
       "id": "A-01",
-      "status": "A01B_REVISION_5_GENERATED_NEGATIVE_DIAGNOSTIC_REPAIR_COMPILER_PENDING",
+      "status": "A01C1_R3_PREFIX_PROPERTY_BUDGET_SOURCE_CANDIDATE_CI_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -3579,8 +3579,8 @@
       "baseline_tree": "59cd574db6b6288e8416df2b9a727187823ea984",
       "milestones": {
         "A01a": "MERGED_PR_AND_MAIN_CI_PASS",
-        "A01b": "R1_R2_REVISION_5_GENERATED_NEGATIVE_DIAGNOSTIC_REPAIR_COMPILER_PENDING",
-        "A01c": "R3_R5_AND_WHOLE_RUN_INTEGRATION_PENDING"
+        "A01b": "R1_R2_MERGED_PR_CI_PASS_MAIN_CI_PENDING",
+        "A01c": "R3_PREFIX_TV_SOURCE_CANDIDATE; R4_R5_WHOLE_RUN_AND_GENERIC_METRIC_PENDING"
       },
       "new_modules": [
         "PermanssonResearch/Composition/CapabilityContract.lean",
@@ -4940,6 +4940,156 @@
             "generated_negative_controls": 1
           },
           "fresh_ci_required": true
+        }
+      },
+      "provider_merge_observation": {
+        "merge_commit": "8b2983c1bf140ec27aad550b09b294aae6f45e60",
+        "tree": "e8a4f9025742c271b5a9eea4ee3184c71f69f71a",
+        "pr_head": "541eeffc5cd50c79a2e16df667ec695cf8e9c478",
+        "synthetic_merge": "2423b864ddf3d8f573bf0b3bd83e76d1aeef035c",
+        "base": "70569629d99427e3dab4c7d737dbb02d37603e0d",
+        "pr_workflows_passed": 6,
+        "pr_workflows_total": 6,
+        "pr_jobs_passed": 9,
+        "research_run": 47473998418,
+        "research_job": 145529011636,
+        "integrated_tests": 2464,
+        "research_modules": 754,
+        "source_records": 141,
+        "numeric_tests": 34,
+        "static_declaration_audits": 40,
+        "generated_declaration_audits": 10,
+        "static_semantic_negatives": 7,
+        "generated_semantic_negatives": 1,
+        "execution_status": "PASS_CANDIDATE_EXECUTION",
+        "main_workflows": [
+          {
+            "name": "Research Lean",
+            "id": 47523191118,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Application contract",
+            "id": 47523191126,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Executable verification",
+            "id": 47523191151,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research integrity",
+            "id": 47523191155,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lean",
+            "id": 47523191133,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 47523191131,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "main_qualified": false,
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
+      },
+      "property_budget_candidate": {
+        "baseline": "8b2983c1bf140ec27aad550b09b294aae6f45e60",
+        "baseline_tree": "e8a4f9025742c271b5a9eea4ee3184c71f69f71a",
+        "modules": [
+          "PermanssonResearch/Composition/PrefixPropertyBudget.lean"
+        ],
+        "required_theorems": [
+          "PermanssonResearch.Composition.checkPropertyTables_sound",
+          "PermanssonResearch.Composition.intervened_prefix_value",
+          "PermanssonResearch.Composition.prefix_property_tv_bound",
+          "PermanssonResearch.Composition.checked_property_tables",
+          "PermanssonResearch.Composition.checked_property_budgets",
+          "PermanssonResearch.Composition.property_budget_after_pipeline",
+          "PermanssonResearch.ApplicationBridge.QuantitativeReceipt.realized_uniformTV",
+          "PermanssonResearch.ConstitutiveQuasi.finitePathExpectation_abs_le_geometric",
+          "PermanssonResearch.Composition.checked_bound_prefix",
+          "PermanssonResearch.ApplicationBridge.FiniteScoreReceipt.intervened_value",
+          "PermanssonResearch.ApplicationBridge.CQ1TransportReceipt.geometricTVEnvelope_cast"
+        ],
+        "generated_declarations": [
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.original_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.approximate_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.matrix_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.survival_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.cq1_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.transport_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.external_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.receipts_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.composed",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.literal_margin",
+          "PermanssonResearch.Composition.ReifiedPropertyBudget.property_tables_checked",
+          "PermanssonResearch.Composition.ReifiedPropertyBudget.property_values_checked",
+          "PermanssonResearch.Composition.ReifiedPropertyBudget.property_budgets_checked",
+          "PermanssonResearch.Composition.ReifiedPropertyBudget.composed_property_budget"
+        ],
+        "negative_controls": [
+          "region_not_property",
+          "wrong_role_table",
+          "wrong_time_table",
+          "swapped_tv_budget"
+        ],
+        "candidate_tests": [
+          "verification/research/test_composition_property_budget.py",
+          "verification/research/test_composition_property_budget_lean.py"
+        ],
+        "manifest": "research/post_v201/composition/a01c1_evidence_manifest.json",
+        "reconciliation": "research/post_v201/composition/A01C1_PROPERTY_BUDGET_RECONCILIATION.md",
+        "expected_integrated_tests": 2484,
+        "expected_research_modules": 755,
+        "expected_source_records": 158,
+        "staged_rules": [
+          "R3_PREFIX_EVENT_TV"
+        ],
+        "active_rules": [],
+        "scope_boundary": "Finite bounded prefix score on exact upstream subject, role-specific TV budgets; R4/R5, generic metric, OS isolation and installed qualification remain pending.",
+        "preflight": {
+          "status": "PASS_EXACT_SOURCE_TREE_AND_INDEPENDENT_RATIONAL_PREFLIGHT",
+          "method": "Read actual frozen R1/R2 fixture through GitHub; independently enumerate exact alpha/P/U atoms and killed tables with BigInt rational arithmetic; inspect actual provider theorem statements, new source declarations and test inventories. Not execution of Python provider or Lean.",
+          "joint_states": 4,
+          "matrices": 4,
+          "property_tables": 4,
+          "horizon": 1,
+          "region_states": 4,
+          "property_states": 2,
+          "comparison_indices": [
+            0,
+            2
+          ],
+          "baseline_delta": "1/10",
+          "intervention_delta": "0",
+          "baseline_property_budget": "1/10",
+          "intervention_property_budget": "0",
+          "baseline_property_errors": [
+            "1/10",
+            "1/10"
+          ],
+          "intervention_property_errors": [
+            "0",
+            "0"
+          ],
+          "transported_margin": "9/10",
+          "shared_work_target": 74,
+          "root_inverse_restoration": true,
+          "local_full_python_execution": false,
+          "local_lean_execution": false,
+          "genuine_checkout_census": false
         }
       }
     }
