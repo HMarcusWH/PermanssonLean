@@ -174,6 +174,27 @@ def negative_probe(positive, label):
                              len(positive.splitlines())+1+end)
 
 
+def generated_negative_probe(positive, module):
+    # Preserve every checked positive declaration and append only the
+    # intended false matrix binding.  After rewriting with the independently
+    # kernel-checked equality, remove the now-unused local hypothesis so the
+    # strict shared rejection parser sees a genuinely closed False goal.
+    require(positive.endswith("\n"), "generated positive source lacks final newline")
+    extra=("\nnamespace "+module+"\n"
+           "open PermanssonResearch.Composition\n"
+           "theorem reject_generated_matrix : checkMatrixBinding baseInput matrix1 = true := by\n"
+           "  have hf : checkMatrixBinding baseInput matrix1 = false := by decide +kernel\n"
+           "  rw [hf]\n"
+           "  clear hf\n"
+           "  norm_num\n"
+           "end "+module+"\n")
+    off=len(positive.splitlines())
+    lines=extra.splitlines()
+    start=off+1+next(i for i,l in enumerate(lines) if l.startswith("theorem reject_"))
+    end=off+1+next(i for i,l in enumerate(lines) if l.startswith("  norm_num"))
+    return positive+extra, (start,end)
+
+
 def run_audit(root, output_dir, timeout=600):
     root, out = Path(root).resolve(), Path(output_dir).resolve()
     require(root != out and root not in out.parents, "output must be outside source")
@@ -336,19 +357,10 @@ def run_audit(root, output_dir, timeout=600):
             raise
         # Keep every positive declaration; add precisely one false theorem
         # comparing the actual base source with a different validated matrix.
-        extra=("\nnamespace "+MODULE+"\n"
-               "open PermanssonResearch.Composition\n"
-               "theorem reject_generated_matrix : checkMatrixBinding baseInput matrix1 = true := by\n"
-               "  have hf : checkMatrixBinding baseInput matrix1 = false := by decide +kernel\n"
-               "  rw [hf]\n"
-               "  norm_num\n"
-               "end "+MODULE+"\n")
-        off=len(source.splitlines())
-        lines=extra.splitlines()
-        start=off+1+next(i for i,l in enumerate(lines) if l.startswith("theorem reject_"))
-        end=off+1+next(i for i,l in enumerate(lines) if l.startswith("  norm_num"))
+        negative_source,(start,end)=generated_negative_probe(source,MODULE)
+        require(negative_source.startswith(source),"generated positive source changed")
         negative=out/"WrongGeneratedMatrix.lean"
-        negative.write_bytes((source+extra).encode("utf-8"))
+        negative.write_bytes(negative_source.encode("utf-8"))
         try:
             code,log=execute(GENERATED_NEGATIVE,cmd+[str(negative)])
             accepted=semantic_rejection(code,log,(start,end),negative)
@@ -386,6 +398,29 @@ class FiniteProviderLean(unittest.TestCase):
             self.assertTrue(neg.startswith(positive))
             self.assertTrue(neg.splitlines()[lo-1].startswith("theorem reject_"))
             self.assertEqual(neg.splitlines()[hi-1],"  norm_num")
+        # Synthetic diagnostic/parser checks: these exercise the exact shared
+        # parser contract, not a fabricated compiler pass.
+        module = "PermanssonResearch.Composition.ReifiedFiniteProvider"
+        positive = "import PermanssonResearch.Composition.FiniteProviderPipeline\n\n"
+        neg,(lo,hi) = generated_negative_probe(positive,module)
+        self.assertTrue(neg.startswith(positive))
+        probe = neg.splitlines()
+        self.assertEqual(probe[lo-1],
+            "theorem reject_generated_matrix : checkMatrixBinding baseInput matrix1 = true := by")
+        self.assertEqual(probe[lo:hi],[
+            "  have hf : checkMatrixBinding baseInput matrix1 = false := by decide +kernel",
+            "  rw [hf]", "  clear hf", "  norm_num"])
+        path = Path("WrongGeneratedMatrix.lean")
+        header = f"{path}:{lo}:81: error: unsolved goals\n"
+        tail = "\nwarning: manifest out of date\n"
+        closed = header + "⊢ False\n" + tail
+        with_context = header + "hf : checkMatrixBinding baseInput matrix1 = false\n⊢ False\n" + tail
+        self.assertTrue(semantic_rejection(1,closed,(lo,hi),path))
+        self.assertFalse(semantic_rejection(1,with_context,(lo,hi),path))
+        self.assertFalse(semantic_rejection(0,closed,(lo,hi),path))
+        self.assertFalse(semantic_rejection(1,closed,(hi+1,hi+2),path))
+        self.assertFalse(semantic_rejection(1,closed,(lo,hi),Path("Foreign.lean")))
+        self.assertFalse(semantic_rejection(1,closed+closed,(lo,hi),path))
         sample = b"primary compiler error\n" + b"x" * 8192 + b"\x00\xff"
         frames = list(failure_frames("test", sample))
         self.assertEqual(b"".join(base64.b64decode(f["base64"], validate=True)

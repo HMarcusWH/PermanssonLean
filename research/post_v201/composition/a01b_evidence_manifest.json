@@ -1,6 +1,6 @@
 {
   "format": "Permansson.A01b.FiniteProviderSourceEvidence.v1",
-  "status": "REVISION_4_GENERATED_SOURCE_REPAIR_COMPILER_PENDING",
+  "status": "REVISION_5_GENERATED_NEGATIVE_DIAGNOSTIC_REPAIR_COMPILER_PENDING",
   "baseline": "70569629d99427e3dab4c7d737dbb02d37603e0d",
   "baseline_tree": "029b188e58ce97da23fee3441f6b08136f75cf3b",
   "baseline_pr": 143,
@@ -189,7 +189,7 @@
     "verification/research/composition/provider_verifier.py": "0f9308bbd915b5931f50deafe0c5cbae67972372",
     "verification/research/test_composition_providers.py": "4941fd930d525c284912f57e540617bb3494e1ce"
   },
-  "compiler_driver_blob": "a5ed11dfdef8df905c44a0156733020707bbc7f5",
+  "compiler_driver_blob": "c5f87d4b7fc39f5d62783a047446708adf034e8a",
   "declarations": [
     "PermanssonResearch.Composition.original_held_fixed",
     "PermanssonResearch.Composition.approximate_held_fixed",
@@ -940,6 +940,527 @@
       "diagnostic_helper_roundtrip": true,
       "oversize_explicit": true,
       "primary_error_preserved": true,
+      "full_local_provider_suite": false,
+      "local_lean_execution": false,
+      "expected_final_pinned_sources": 139,
+      "expected_source_records": 141,
+      "expected_integrated_tests": 2464,
+      "expected_research_modules": 754,
+      "static_declaration_targets": 40,
+      "generated_declaration_targets": 10,
+      "static_negative_controls": 7,
+      "generated_negative_controls": 1
+    },
+    "fresh_ci_required": true
+  },
+  "fourth_failed_execution": {
+    "revision": 4,
+    "head": "4acb2aec7ea133e912cdd22d3d02474f952925e7",
+    "synthetic_merge": "0eccc9b0e4623b54af3afa193448a862ec585262",
+    "executed_tree": "d107f5001172deeed7fc0cd7e9e45c35eadb03af",
+    "run_id": 47461643413,
+    "job_id": 145488391539,
+    "conclusion": "FAILURE",
+    "stage": "GENERATED_LITERAL_PROVIDER_NEGATIVE_DIAGNOSTIC",
+    "workflows_passed": 5,
+    "workflows_total": 6,
+    "research_library_build": "PASS",
+    "library_transitive_axiom_audit": "PASS",
+    "compiled_modules": {
+      "PermanssonResearch/Composition/FiniteProviderSubject.lean": "6968ecd5dbae4a465560614e427a1df8592fdb5e",
+      "PermanssonResearch/Composition/InducedKernelBinding.lean": "2015eb03b66e220d3bb66949b5cc45f4b2f76486",
+      "PermanssonResearch/Composition/FinitePropertyBinding.lean": "bdd7bbf99465163e5c99c3d5dd8e5c87c80427bc",
+      "PermanssonResearch/Composition/CQ1CertificateBinding.lean": "a76ca9330839fa9d739a156237d26a2df4ce4fea",
+      "PermanssonResearch/Composition/CQ1TransportBinding.lean": "5e88c9e76fdc0a989be88ec78394cfffd5ba7387",
+      "PermanssonResearch/Composition/FiniteProviderPipeline.lean": "0525af794b03409b01f48afe19cc3f32369c4368",
+      "PermanssonResearch/Composition/FiniteProviderFixtures.lean": "e96f5b46a9fee6c427387dd566bdaa1838a72d08"
+    },
+    "source_records_verified": 141,
+    "pinned_sources": 139,
+    "numeric_tests": {
+      "passed": 34,
+      "total": 34
+    },
+    "integrated_regressions": {
+      "passed": 2463,
+      "total": 2464,
+      "errors": 1,
+      "failures": 0,
+      "seconds": 3188.81
+    },
+    "static_declaration_audit": {
+      "passed": 40,
+      "total": 40,
+      "axioms": {
+        "PermanssonResearch.ApplicationBridge.CQ1TransportReceipt.checked_transported_certificate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.ApplicationBridge.FiniteScoreReceipt.baseline_value": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.ApplicationBridge.FiniteScoreReceipt.checked_finite_constitutive_certificate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.ApplicationBridge.FiniteWorldInput.inducedAtom_eq_primitives": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.ApplicationBridge.MenuReceipt.checked_survival_table_canonical": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.dropped_comparison_check": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.false_transport_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.fixture_approximate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.fixture_cq1_check": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.fixture_matrix_checks": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.fixture_original": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.fixture_provider_external": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.fixture_provider_final": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.fixture_provider_receipts": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.fixture_survival_checks": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.fixture_transport_check": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.fixture_transport_margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.mix_held_fixed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.retention_without_certificate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.wrong_horizon_check": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.wrong_matrix_check": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.wrong_property_check": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ProviderFixture.wrong_target_rejected": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.approximate_held_fixed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.bound_matrix_atom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.checkMatrixBinding_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.checked_bound_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.checked_bound_survival": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.checked_cq1_binding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.checked_matrices": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.checked_survival_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.checked_transport_binding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.finite_provider_final": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.finite_provider_pipeline_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.matrixBinding_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.matrix_eq_of_entries": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.original_held_fixed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.pipeline_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.provider_earlier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.provider_local_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "compiler_log_sha256": "d956204b309cb625b76737a3238087e159e325776ef8b23372dd847119ee535b"
+    },
+    "static_semantic_negatives": {
+      "passed": 7,
+      "total": 7,
+      "records": {
+        "dropped_comparison": {
+          "status": "EXPECTED_MATHEMATICAL_REJECTION",
+          "probe_sha256": "38602836d1dedf8f1ca3b42430bb1904f9f93f29404957082f3acf15cc4c7ef1",
+          "compiler_log_sha256": "153b524a40fabd4d6134fd5f96824784c786f892af19a8922a9caf977316b986",
+          "span": [
+            89,
+            91
+          ]
+        },
+        "false_transport": {
+          "status": "EXPECTED_MATHEMATICAL_REJECTION",
+          "probe_sha256": "3ff3f60237802f9b335e30214286ffb4740386ff7a90532ec212a8e32ea24037",
+          "compiler_log_sha256": "a5eb9720c7ac4a1eaef793253af1883b5e790dcd5172325b8435745425328d28",
+          "span": [
+            89,
+            91
+          ]
+        },
+        "retention_as_certificate": {
+          "status": "EXPECTED_MATHEMATICAL_REJECTION",
+          "probe_sha256": "2502ecc8c1ed4a361ca70e341074fd16b8d941e36ccbbcfd876b616a520008a0",
+          "compiler_log_sha256": "aae59766492e4cce9568734704c315b654b1201504dabba2a52de6716c791fbc",
+          "span": [
+            89,
+            91
+          ]
+        },
+        "wrong_horizon": {
+          "status": "EXPECTED_MATHEMATICAL_REJECTION",
+          "probe_sha256": "2962419e55b0e254fb0308da955adc8bd2be97719ac9333544fa6d954f635b53",
+          "compiler_log_sha256": "bbf8d929b61935b3feb4ed224ab945eea1760c5eb6540b2c5b0730a726739902",
+          "span": [
+            89,
+            91
+          ]
+        },
+        "wrong_matrix": {
+          "status": "EXPECTED_MATHEMATICAL_REJECTION",
+          "probe_sha256": "7eb6169b3d9df756caffdd634457764b98d29aef43117a674bcc1ef95da9890e",
+          "compiler_log_sha256": "d06cc33e5ad9da53bea71e44fecc61be8c1fb62cb508926902df039f46a9afba",
+          "span": [
+            89,
+            91
+          ]
+        },
+        "wrong_property": {
+          "status": "EXPECTED_MATHEMATICAL_REJECTION",
+          "probe_sha256": "269d878e98292933457a27673b880d36c80849e43b6222bb6e6abf8ac66dfe45",
+          "compiler_log_sha256": "f420ab491c8cd829f6feb684c59f25d552fbc851e377e135855601d2da178732",
+          "span": [
+            89,
+            91
+          ]
+        },
+        "wrong_target": {
+          "status": "EXPECTED_MATHEMATICAL_REJECTION",
+          "probe_sha256": "975c844f263a0ce3977e8ad6c2b9d90a9cf0b3826e7108722c6c067fbcc8a120",
+          "compiler_log_sha256": "433bae25a31d1c5a616f8592f03a15d66fd92eb7332661764bbcfce52b7ef7ce",
+          "span": [
+            89,
+            91
+          ]
+        }
+      }
+    },
+    "generated_replay": {
+      "status": "PASS",
+      "compiler_returncode": 0,
+      "compiler_log_sha256": "5b2ec2eabce96cb11be95664d59ebd713977ead10ebf7610ec95476c69bf503d",
+      "source_metadata": {
+        "checked_receipt_sha256": "def76dc088625dcd6c7804c0e56afdd08e3016ddc4be134c11013c123982aa3f",
+        "empirical_identification": "NOT_IDENTIFIED",
+        "format": "Permansson.Research.FiniteProviderLeanSourceCandidate.v1",
+        "independent_acceptance": false,
+        "lean_status": "NOT_EXECUTED",
+        "origin_authenticated": false,
+        "p_u_infeasible_normalized_extensions": {
+          "a0": [],
+          "a1": [],
+          "k0": [],
+          "k1": []
+        },
+        "receipt_bytes_sha256": "def76dc088625dcd6c7804c0e56afdd08e3016ddc4be134c11013c123982aa3f",
+        "request_bytes_sha256": "4ced60c1e0ce6ce635128f24b8e07776d45aa30e6b93f1a07bd5f305d52e4ed9",
+        "request_identity": {
+          "profile": "Permansson.App.TypedRationalJCS.v1",
+          "sha256": "855f494921f90397d0d5bd499c84b74a45d126b5a6e6465dac2a5d097670bf9d"
+        },
+        "scope": {
+          "comparison_indices": [
+            0,
+            2
+          ],
+          "horizon": 1,
+          "interpretation": "FINITE_REALIZED_MODEL_ONLY",
+          "joint_states": 4,
+          "na": 2,
+          "ns": 2,
+          "nx": 2,
+          "target": "alpha"
+        },
+        "source_sha256": "614a9deeef5f7c33b79c9a99b10e227c32d5d0fad358e0b84422ec607b3090bb",
+        "theorem_qualified_names": [
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.original_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.approximate_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.matrix_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.survival_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.cq1_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.transport_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.external_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.receipts_checked",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.composed",
+          "PermanssonResearch.Composition.ReifiedFiniteProvider.literal_margin"
+        ]
+      }
+    },
+    "generated_declaration_audit": {
+      "passed": 10,
+      "total": 10,
+      "axioms": {
+        "PermanssonResearch.Composition.ReifiedFiniteProvider.approximate_checked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ReifiedFiniteProvider.composed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ReifiedFiniteProvider.cq1_checked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ReifiedFiniteProvider.external_checked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ReifiedFiniteProvider.literal_margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ReifiedFiniteProvider.matrix_checked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ReifiedFiniteProvider.original_checked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ReifiedFiniteProvider.receipts_checked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ReifiedFiniteProvider.survival_checked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PermanssonResearch.Composition.ReifiedFiniteProvider.transport_checked": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "generated_semantic_negative": {
+      "status": "INVALID_REJECTION",
+      "compiler_returncode": 1,
+      "compiler_log_sha256": "3861474bca70c397a5e40df2d5c20c6c8550bf6f19f7fba14634078e8adb549c",
+      "record": {
+        "diagnostic": "  PermanssonResearch.Composition.providerReceiptValid PermanssonResearch.Composition.ReifiedFiniteProvider.payload i\n'PermanssonResearch.Composition.ReifiedFiniteProvider.receipts_checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Composition.ReifiedFiniteProvider.composed : (PermanssonResearch.Composition.SurvivalGuarantee\n      PermanssonResearch.Composition.ReifiedFiniteProvider.payload ∧\n    PermanssonResearch.Composition.CQ1Guarantee PermanssonResearch.Composition.ReifiedFiniteProvider.payload) ∧\n  PermanssonResearch.Composition.TransportGuarantee PermanssonResearch.Composition.ReifiedFiniteProvider.payload\n'PermanssonResearch.Composition.ReifiedFiniteProvider.composed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPermanssonResearch.Composition.ReifiedFiniteProvider.literal_margin : PermanssonResearch.Composition.ReifiedFiniteProvider.subject.kappa -\n      PermanssonResearch.ApplicationBridge.CQ1TransportReceipt.env\n        PermanssonResearch.Composition.ReifiedFiniteProvider.payload.receipt.delta0\n        PermanssonResearch.Composition.ReifiedFiniteProvider.subject.horizon -\n    PermanssonResearch.ApplicationBridge.CQ1TransportReceipt.env\n      PermanssonResearch.Composition.ReifiedFiniteProvider.payload.receipt.deltaJ\n      PermanssonResearch.Composition.ReifiedFiniteProvider.subject.horizon =\n  4 / 5\n'PermanssonResearch.Composition.ReifiedFiniteProvider.literal_margin' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n/home/runner/work/_temp/permansson-a01b-186ru8s7/candidate/WrongGeneratedMatrix.lean:265:81: error: unsolved goals\nhf : checkMatrixBinding baseInput matrix1 = false\n⊢ False\n\nwarning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it\n",
+        "probe_sha256": "c4c3ba0034346a04201ea201288d4f6ebe218bab6247e3e84cbc4d3965f60979",
+        "span": [
+          265,
+          268
+        ],
+        "status": "INVALID_REJECTION"
+      },
+      "retained_evidence": {
+        "compiler_log": {
+          "bytes": 4125,
+          "published_bytes": 4125,
+          "published_complete": true,
+          "retained_locally": true,
+          "sha256": "3861474bca70c397a5e40df2d5c20c6c8550bf6f19f7fba14634078e8adb549c"
+        },
+        "source": {
+          "bytes": 23434,
+          "published_bytes": 23434,
+          "published_complete": true,
+          "retained_locally": true,
+          "sha256": "c4c3ba0034346a04201ea201288d4f6ebe218bab6247e3e84cbc4d3965f60979"
+        }
+      },
+      "primary_diagnostic": "WrongGeneratedMatrix.lean:265:81: error: unsolved goals\nhf : checkMatrixBinding baseInput matrix1 = false\n⊢ False",
+      "cause": "The generated proof reduced to False at the designated span but left the named hypothesis hf in context; the unchanged strict parser requires an exactly closed False goal."
+    },
+    "failed_test": "test_composition_providers_lean.FiniteProviderLean.test_live_provider_composition",
+    "post_regression_workflow_steps": "SKIPPED",
+    "independent_accepted": false,
+    "authenticated_ci_receipt": false
+  },
+  "repair_revision5": {
+    "revision": 5,
+    "scope": "Generated negative probe diagnostic correction only; preserve positive emitter, literal data, mathematical library and strict semantic rejection parser.",
+    "root_cause_status": "CONFIRMED_FROM_RECOVERED_REVISION_4_SOURCE_AND_COMPILER_DIAGNOSTIC",
+    "repairs": [
+      {
+        "id": "R5-01",
+        "path": "verification/research/test_composition_providers_lean.py",
+        "change": "After kernel-checking hf and rewriting the wrong-matrix proposition, clear the now-unused local hypothesis before norm_num; factor the exact negative suffix and dynamically calculated span into generated_negative_probe. Preserve the entire checked positive source as an exact prefix."
+      },
+      {
+        "id": "R5-02",
+        "path": "verification/research/test_composition_providers_lean.py",
+        "change": "Extend existing negative layout regression with exact probe text/span and synthetic closed-False, context, wrong exit code, wrong span, wrong path and duplicate diagnostic controls. Keep the shared semantic_rejection implementation byte-identical."
+      },
+      {
+        "id": "R5-03",
+        "paths": [
+          "research/post_v201/composition/a01b_evidence_manifest.json",
+          "research/post_v201/workorders.json"
+        ],
+        "change": "Record revision-4 actual positive replay and failed negative diagnostic, then re-pin the sole changed driver and verify the completed tree."
+      }
+    ],
+    "changed_source_blobs": [
+      {
+        "path": "verification/research/test_composition_providers_lean.py",
+        "old": "a5ed11dfdef8df905c44a0156733020707bbc7f5",
+        "sha": "c5f87d4b7fc39f5d62783a047446708adf034e8a"
+      }
+    ],
+    "static_preflight": {
+      "status": "PASS_ISOLATED_EXACT_PARSER_AND_PROBE_PREFLIGHT",
+      "revision4_recovered_source_sha256": "c4c3ba0034346a04201ea201288d4f6ebe218bab6247e3e84cbc4d3965f60979",
+      "revision4_recovered_compiler_log_sha256": "3861474bca70c397a5e40df2d5c20c6c8550bf6f19f7fba14634078e8adb549c",
+      "recovered_bytes_verified": true,
+      "positive_source_sha256": "614a9deeef5f7c33b79c9a99b10e227c32d5d0fad358e0b84422ec607b3090bb",
+      "positive_source_bytes": 23094,
+      "expected_repaired_negative_source_sha256": "b9e94157e5b7aff84626748256ded4d7976ab196f4eed47999e8434ad357b031",
+      "expected_repaired_negative_source_bytes": 23445,
+      "expected_repaired_negative_span": [
+        265,
+        269
+      ],
+      "exact_driver_inverse_restoration": true,
+      "extracted_probe_helper_sha256": "ae638bdb5062e110af99cbf6b1a8e46eac83ce4106d118a9f4b3b14acfa30e6a",
+      "extracted_shared_parser_sha256": "2625b11f385783b0d1fe0b5dcb6ff1ad5f9d1993735905c2a1147ea7e4bdad58",
+      "extracted_invalid_regex_sha256": "e1b374fe6614024a008d2da8f768d13ffc59ac30cb177918f089b50ba722160c",
+      "local_python_extracted_snippets_compiled": true,
+      "local_generated_probe_layout_passed": true,
+      "local_diagnostic_checks_passed": 9,
+      "local_diagnostic_checks_total": 9,
+      "diagnostic_test_scope": "Actual revision-4 primary diagnostic rejected; synthetic context-free diagnostic accepted; negative parser adversaries rejected. No new compiler output asserted.",
       "full_local_provider_suite": false,
       "local_lean_execution": false,
       "expected_final_pinned_sources": 139,
