@@ -3571,7 +3571,7 @@
     },
     {
       "id": "A-01",
-      "status": "A01C2A_R4_EXACT_QUOTIENT_SOURCE_CANDIDATE_CI_PENDING",
+      "status": "A01C2B_R4_COARSE_CQ1_SOURCE_CANDIDATE_CI_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -3580,7 +3580,7 @@
       "milestones": {
         "A01a": "MERGED_PR_AND_MAIN_CI_PASS",
         "A01b": "R1_R2_MERGED_PR_AND_MAIN_CI_PASS",
-        "A01c": "R3_PREFIX_TV_MERGED_PR_CI_PASS; R4A_SOURCE_CANDIDATE; R4B_R4C_R5_WHOLE_RUN_GENERIC_METRIC_PENDING"
+        "A01c": "R3_PREFIX_TV_MERGED_PR_AND_MAIN_CI_PASS; R4A_MERGED_PR_CI_PASS; R4B_SOURCE_CANDIDATE; R4C_R5_WHOLE_RUN_GENERIC_METRIC_PENDING"
       },
       "new_modules": [
         "PermanssonResearch/Composition/CapabilityContract.lean",
@@ -5111,37 +5111,43 @@
         "status": "PASS_CANDIDATE_EXECUTION",
         "main_workflows": [
           {
-            "name": "Research integrity",
-            "id": 47548528974,
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "name": "Lean",
-            "id": 47548528845,
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "name": "Executable verification",
-            "id": 47548529012,
-            "status": "queued",
-            "conclusion": null
-          },
-          {
-            "name": "Research Lean",
-            "id": 47548528929,
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
             "name": "Integrity portability",
             "id": 47548528868,
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "name": "Executable verification",
+            "id": 47548529012,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research Lean",
+            "id": 47548528929,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Application contract",
+            "id": 47548528884,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research integrity",
+            "id": 47548528974,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lean",
+            "id": 47548528845,
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
-        "main_qualified": false,
+        "main_qualified": true,
         "independent_accepted": false,
         "authenticated_ci_receipt": false
       },
@@ -5529,6 +5535,181 @@
                 ]
               ],
               "work": 432
+            }
+          },
+          "root_inverse_restoration": true,
+          "local_full_python_execution": false,
+          "local_lean_execution": false,
+          "genuine_checkout_census": false
+        }
+      },
+      "quotient_merge_observation": {
+        "merge_commit": "fd29636c7a4da3b5f27e3a0025164f484fc3e286",
+        "tree": "94af7113dd5e7b59a7e80f08ba130b3cf61d7179",
+        "pr_head": "b0b410097f77890f59a4abc23a64dee77555500e",
+        "synthetic_merge": "11b62437e2dca34f68629189d665a47c234fcf10",
+        "pr_workflows_passed": 6,
+        "pr_workflows_total": 6,
+        "pr_jobs_passed": 9,
+        "research_run": 47550162940,
+        "research_job": 145767774019,
+        "integrated_tests": 2514,
+        "static_declaration_audits": 31,
+        "generated_declaration_audits": 18,
+        "six_literal_declarations": 6,
+        "semantic_negatives": 8,
+        "source_records": 181,
+        "research_modules": 758,
+        "status": "PASS_CANDIDATE_EXECUTION",
+        "main_workflows": [
+          {
+            "name": "Integrity portability",
+            "id": 47581295256,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Research Lean",
+            "id": 47581295269,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Application contract",
+            "id": 47581295323,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Executable verification",
+            "id": 47581295310,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Research integrity",
+            "id": 47581295248,
+            "status": "queued",
+            "conclusion": null
+          }
+        ],
+        "main_qualified": false,
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
+      },
+      "coarse_cq1_candidate": {
+        "baseline": "fd29636c7a4da3b5f27e3a0025164f484fc3e286",
+        "baseline_tree": "94af7113dd5e7b59a7e80f08ba130b3cf61d7179",
+        "modules": [
+          "PermanssonResearch/Composition/CoarseCQ1Binding.lean",
+          "PermanssonResearch/Composition/CoarseCQ1Fixtures.lean"
+        ],
+        "required_theorems": [
+          "PermanssonResearch.Composition.checked_coarse_source_matrices",
+          "PermanssonResearch.Composition.checkCoarseCQ1_sound",
+          "PermanssonResearch.Composition.checked_realized_pair_cq1",
+          "PermanssonResearch.Composition.realized_pair_margin_correspondence",
+          "PermanssonResearch.Composition.checked_coarse_cq1_guarantee",
+          "PermanssonResearch.Composition.coarse_original_correspondence",
+          "PermanssonResearch.Composition.coarse_approximate_correspondence",
+          "PermanssonResearch.Composition.coarse_cq1_after_pipeline",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.heldThree",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.coarse_admissible",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.coarse_matrix_checked",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.coarse_checked",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.coarse_composed",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.coarse_eta",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.coarse_wrong_source_rejected",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.coarse_duplicate_witness_rejected",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.coarse_lower_bound_not_attained_rejected",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.coarse_wrong_label_numeric_gate_pass",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.coarse_wrong_label_rejected",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.six_original_correspondence",
+          "PermanssonResearch.Composition.CoarseCQ1Fixture.six_approximate_correspondence",
+          "PermanssonResearch.ApplicationBridge.FiniteScoreReceipt.checked_finite_constitutive_certificate",
+          "PermanssonResearch.Composition.quotient_after_pipeline"
+        ],
+        "generated_declarations": [
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_feasibility",
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_primitives",
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_matrices",
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_tables",
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_geometry",
+          "PermanssonResearch.Composition.ReifiedSixQuotient.six_literal_margins",
+          "PermanssonResearch.Composition.ReifiedCoarseCQ1.literal_coarse_feasibility",
+          "PermanssonResearch.Composition.ReifiedCoarseCQ1.literal_coarse_primitives",
+          "PermanssonResearch.Composition.ReifiedCoarseCQ1.literal_coarse_matrices",
+          "PermanssonResearch.Composition.ReifiedCoarseCQ1.literal_coarse_witnesses",
+          "PermanssonResearch.Composition.ReifiedCoarseCQ1.literal_margin_and_eta",
+          "PermanssonResearch.Composition.ReifiedCoarseCQ1.literal_pair_correspondence"
+        ],
+        "negative_controls": [
+          "wrong_coarse_source",
+          "duplicate_coarse_start",
+          "lower_bound_as_margin",
+          "dropped_comparison",
+          "foreign_coarse_property",
+          "swapped_coarse_margins"
+        ],
+        "candidate_tests": [
+          "verification/research/test_composition_coarse_cq1.py",
+          "verification/research/test_composition_coarse_cq1_lean.py"
+        ],
+        "manifest": "research/post_v201/composition/a01c2b_evidence_manifest.json",
+        "reconciliation": "research/post_v201/composition/A01C2B_COARSE_CQ1_RECONCILIATION.md",
+        "expected_integrated_tests": 2539,
+        "expected_research_modules": 760,
+        "expected_source_records": 197,
+        "staged_rules": [
+          "R4B_LITERAL_COARSE_INDUCED_KERNEL",
+          "R4B_PAIRED_REALIZED_CQ1"
+        ],
+        "active_rules": [],
+        "scope_boundary": "Explicit coarse typed source models, separate actual induced-realized-model fine/coarse certificates, exact attained original and approximate margin correspondence; no primitive intertwining or exact GR/PR inference.",
+        "preflight": {
+          "status": "PASS_EXACT_SOURCE_TREE_AND_INDEPENDENT_RATIONAL_PREFLIGHT",
+          "method": "Connector-side exact BigInt rational arithmetic reconstructs all four coarse alpha/P/U atoms, checks equality to the R4a matrices, computes prefix values and full comparison minima on both fixed neutral fixtures. The singleton comparison is ineligible. No local execution of Python provider or Lean.",
+          "fixtures": {
+            "nontrivial": {
+              "coarse_states": 3,
+              "coarse_comparison_image": [
+                0,
+                1
+              ],
+              "original_effects": [
+                "1",
+                "15/16"
+              ],
+              "approximate_effects": [
+                "81/100",
+                "1269/1600"
+              ],
+              "original_margin": "15/16",
+              "approximate_margin": "1269/1600",
+              "approximate_eta": "19/100",
+              "retained_lower_bound": "299/400",
+              "coarse_region_survival": "1",
+              "numeric_work_target": 600,
+              "eligible_comparison": true
+            },
+            "collapsed": {
+              "coarse_states": 2,
+              "coarse_comparison_image": [
+                0
+              ],
+              "original_effects": [
+                "1"
+              ],
+              "approximate_effects": [
+                "9/10"
+              ],
+              "original_margin": "1",
+              "approximate_margin": "9/10",
+              "approximate_eta": "1/10",
+              "retained_lower_bound": "9/10",
+              "coarse_region_survival": "1",
+              "numeric_work_target": null,
+              "eligible_comparison": false
             }
           },
           "root_inverse_restoration": true,
