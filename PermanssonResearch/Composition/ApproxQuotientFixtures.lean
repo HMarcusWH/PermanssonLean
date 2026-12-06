@@ -9,6 +9,7 @@ open PermanssonResearch.Composition
 open PermanssonResearch.Composition.QuotientFixture
 open PermanssonResearch.Composition.CoarseCQ1Fixture
 open PermanssonResearch.ApplicationBridge
+open PermanssonResearch.ApplicationBridge.ControlTableReceipt
 open PermanssonResearch.ApplicationBridge.CQ1TransportReceipt
 open PermanssonResearch.ApplicationBridge.QuotientReceipt
 open PermanssonResearch.ReverseSolver

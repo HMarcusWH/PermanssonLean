@@ -822,6 +822,8 @@ import PermanssonResearch.Composition.CoarseCQ1Binding
 import PermanssonResearch.Composition.CoarseCQ1Fixtures
 import PermanssonResearch.Composition.ApproxQuotientBinding
 import PermanssonResearch.Composition.ApproxQuotientFixtures
+import PermanssonResearch.Composition.ApproxQuotientComposition
+import PermanssonResearch.Composition.ApproxCompositionFixtures
 
 /-!
 # PermanssonResearch
