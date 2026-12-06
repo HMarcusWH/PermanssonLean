@@ -1,0 +1,117 @@
+"""R4c1: independently checked actual finite-law arithmetic fixtures."""
+from copy import deepcopy
+from fractions import Fraction as F
+from itertools import product
+from pathlib import Path
+import ast
+import sys
+import unittest
+
+ROOT=Path(__file__).resolve().parents[2]
+APP=ROOT/"apps/permansson/application-successor/src"
+for p in (ROOT,APP):
+    if str(p) not in sys.path:
+        sys.path.insert(0,str(p))
+
+from permansson_app.errors import AppError
+from verification.research.composition.approx_quotient_role_producer import propose_role
+from verification.research.composition.approx_quotient_role_verifier import check_role
+
+# Neutral abstract state labels. Fine states 0 and 1 belong to one fiber but
+# have different projected successor laws. The fine projection is not assumed
+# Markov; the second fine row cannot be replaced by the first representative.
+K=tuple(tuple(map(F,row)) for row in (("9/10","0","1/10"),("0","4/5","1/5"),("0","0","1")))
+C=tuple(tuple(map(F,row)) for row in (("9/10","1/10"),("0","1")))
+STATES=(("u0","x0"),("u1","x0"),("u0","x1"))
+COARSE=(("c0","x0"),("c0","x1"))
+PROJ=(0,0,1)
+FIBERS=((0,1),(2,))
+SELECTED=STATES[:2]
+COARSE_SELECTED=COARSE[:1]
+
+def args(h=2):
+    return K,C,STATES,COARSE,PROJ,FIBERS,SELECTED,COARSE_SELECTED,h
+
+def literal_path_sum(M,start,allowed,h):
+    total=F(0)
+    for tail in product(range(len(M)),repeat=h):
+        p=(start,)+tail
+        if not all(i in allowed for i in p):
+            continue
+        mass=F(1)
+        for i,j in zip(p,p[1:]):
+            mass*=M[i][j]
+        total+=mass
+    return total
+
+class ApproxQuotientRoleTests(unittest.TestCase):
+    def test_nonlumpable(self):
+        r=propose_role(*args())
+        self.assertEqual(check_role(*args(),r),r)
+        self.assertEqual(r["row_tv"],["0","1/10","0"])
+        self.assertEqual(r["defect"],"1/10")
+        self.assertEqual(r["envelope"],["0","1/10","19/100"])
+        self.assertEqual(r["fine_table"][-1],["81/100","16/25","0"])
+        self.assertEqual(r["coarse_table"][-1],["81/100","0"])
+        self.assertEqual(r["errors"][-1],["0","17/100","0"])
+
+    def test_path_sum(self):
+        r=propose_role(*args(4))
+        check_role(*args(4),r)
+        for t in range(5):
+            for i,c in enumerate(PROJ):
+                self.assertEqual(F(r["fine_table"][t][i]),literal_path_sum(K,i,{0,1},t))
+                self.assertEqual(F(r["coarse_table"][t][c]),literal_path_sum(C,c,{0},t))
+
+    def test_time_zero(self):
+        r=propose_role(*args(0))
+        check_role(*args(0),r)
+        self.assertEqual(r["envelope"],["0"])
+        self.assertEqual(r["errors"],[["0","0","0"]])
+
+    def test_every_row_defect(self):
+        r=propose_role(*args())
+        r["defect"]="0"
+        r["row_tv"]=["0","0","0"]
+        r["envelope"]=["0","0","0"]
+        with self.assertRaises(AppError):
+            check_role(*args(),r)
+
+    def test_tampered_result(self):
+        r=propose_role(*args())
+        for field in ("projected_rows","fine_table","coarse_table","errors","envelope"):
+            bad=deepcopy(r)
+            if field=="envelope":
+                bad[field][-1]="1"
+            else:
+                bad[field][-1][0]="1"
+            if bad!=r:
+                with self.assertRaises(AppError):
+                    check_role(*args(),bad)
+
+    def test_dropped_fiber(self):
+        a=list(args())
+        a[5]=((0,),(2,))
+        with self.assertRaises(AppError):
+            check_role(*a,propose_role(*args()))
+
+    def test_non_descending_property(self):
+        a=list(args())
+        a[6]=STATES[:1]
+        with self.assertRaises(AppError):
+            check_role(*a,propose_role(*args()))
+
+    def test_unnormalized_row(self):
+        a=list(args())
+        a[0]=(K[0],(F(0),F(1),F(1)),K[2])
+        with self.assertRaises(AppError):
+            check_role(*a,propose_role(*args()))
+
+    def test_independent_checker(self):
+        source=ROOT/"verification/research/composition/approx_quotient_role_verifier.py"
+        tree=ast.parse(source.read_text())
+        imported=[n.module or "" for n in ast.walk(tree) if isinstance(n,ast.ImportFrom)]
+        self.assertFalse(any("producer" in p for p in imported))
+
+if __name__=="__main__":
+    unittest.main()
