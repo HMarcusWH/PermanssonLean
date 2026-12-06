@@ -5719,7 +5719,7 @@
         }
       },
       "coarse_cq1_observation": {
-        "status": "PASS_CANDIDATE_EXECUTION_UNMERGED",
+        "status": "MERGED_MAIN_CI_PASS_CANDIDATE_EXECUTION",
         "pr": 147,
         "head": "e00512c499fd91fad0135df8784058e3b15a508c",
         "synthetic_merge": "bcddeb5d1e27abac8a4ac9931785f1cf2727b1cb",
@@ -5729,7 +5729,7 @@
         "research_run": 47582229156,
         "research_job": 145869087990,
         "research_tests_passed": 2539,
-        "postmerge_status": "MERGED_MAIN_CI_IN_PROGRESS",
+        "postmerge_status": "MERGED_MAIN_CI_PASS",
         "independent_accepted": false,
         "actual_merge_commit": "3eb92d7202a562b702bd52f9c8a191716ac1c361",
         "merged_tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
@@ -5738,14 +5738,23 @@
           "tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
           "research_run": 47659087346,
           "research_job": 146112237613,
-          "research_build_and_axiom_audit": "SUCCESS",
-          "integrated_regressions": "IN_PROGRESS",
+          "research_status": "SUCCESS",
+          "integrated_regressions": 2539,
+          "static_axiom_records": 23,
+          "generated_axiom_records": 12,
+          "semantic_negatives": 6,
+          "coarse_cq1_candidate_execution": "PASS_CANDIDATE_EXECUTION",
           "passed_workflows": [
-            "Executable verification",
+            "Lean",
+            "Application contract",
+            "Research Lean",
+            "Research integrity",
             "Integrity portability",
-            "Lean"
+            "Executable verification"
           ],
-          "full_qualification": "PENDING"
+          "full_qualification": "PASS_ALL_SIX_MERGED_MAIN_WORKFLOWS",
+          "independent_acceptance": false,
+          "authenticated_ci_receipt": false
         }
       },
       "approx_quotient_candidate": {
@@ -5822,7 +5831,6 @@
         "remaining": [
           "fresh pinned compiler build of repaired and previously blocked R4c modules",
           "integrated numeric and generated proof qualification, including strict negative compiler controls",
-          "actual #147 full merged-main qualification",
           "fresh exact-head #148 CI",
           "separate #148 merge authorization and merged-main qualification",
           "generic arbitrary-input Lean reflection outside fixed replay scope",
@@ -5883,6 +5891,59 @@
                 "Lean"
               ],
               "full_qualification": "PENDING"
+            }
+          },
+          {
+            "status": "SOURCE_REPAIRED_CI_PENDING",
+            "failed_head": "cfa03ab46ae2563a2c5c52b75250d72a7d7da5b1",
+            "failed_synthetic_merge": "8588030a5e3205d9e434d992e19d9564a28f721a",
+            "failed_run": 47673153635,
+            "failed_job": 146156756349,
+            "failed_step": "Build research library and audit its transitive axioms",
+            "previous_three_edge_error": "NOT_REPORTED_IN_NEW_BUILD",
+            "diagnostics": [
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientBinding.lean",
+                "line": 68,
+                "message": "unexpected token 'open'; expected 'lemma'",
+                "repair": "Move theorem-local open Classical in before declaration documentation."
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientBinding.lean",
+                "line": 86,
+                "message": "unsolved positive-case sum equality after push_cast",
+                "repair": "Explicit Finset.sum_congr, with extensional membership equality of filters and pointwise reflexivity; handles differing synthesized decidability instances."
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientBinding.lean",
+                "line": 105,
+                "message": "unsolved equality between conditional sums with c ∈ D and decode c ∈ E",
+                "repair": "Prove defining membership equivalence and use pointwise sum congruence with both predicate cases."
+              }
+            ],
+            "test_disposition": "All downstream research tests skipped again; all original theorem statements and execution targets retained.",
+            "main_observation": {
+              "commit": "3eb92d7202a562b702bd52f9c8a191716ac1c361",
+              "tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+              "research_run": 47659087346,
+              "research_job": 146112237613,
+              "research_status": "SUCCESS",
+              "integrated_regressions": 2539,
+              "static_axiom_records": 23,
+              "generated_axiom_records": 12,
+              "semantic_negatives": 6,
+              "coarse_cq1_candidate_execution": "PASS_CANDIDATE_EXECUTION",
+              "passed_workflows": [
+                "Lean",
+                "Application contract",
+                "Research Lean",
+                "Research integrity",
+                "Integrity portability",
+                "Executable verification"
+              ],
+              "full_qualification": "PASS_ALL_SIX_MERGED_MAIN_WORKFLOWS",
+              "independent_acceptance": false,
+              "authenticated_ci_receipt": false
             }
           }
         ]

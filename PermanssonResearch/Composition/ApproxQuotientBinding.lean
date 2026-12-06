@@ -64,9 +64,9 @@ def realizedProjection (q : Fin n → Fin m) :
 theorem realizedProjection_measurable (q : Fin n → Fin m) :
     Measurable (realizedProjection q) := Measurable.of_discrete
 
+open Classical in
 /-- All fine rows are projected by their actual fiber mass, not by a
 representative of the source fiber. -/
-open Classical in
 theorem projected_kernel_real (K : RationalMarkovMatrix n) (q : Fin n → Fin m)
     (y : Fin n) (E : Set (JointState Unit (Fin m))) :
     (((realizedModel K).inducedKernel (decode y)).map (realizedProjection q)).real E =
@@ -94,7 +94,7 @@ theorem projected_kernel_real (K : RationalMarkovMatrix n) (q : Fin n → Fin m)
             exact ⟨by simpa [hz] using hc, hz⟩
         rw [if_pos hcD, hf]
         unfold fiberMass
-        push_cast
+        push_cast <;> exact Finset.sum_congr (by ext z; simp) (fun _ _ => rfl)
       · have hcD : c ∉ D := by simp [D, hc]
         rw [if_neg hcD]
         apply Finset.sum_eq_zero
@@ -102,7 +102,16 @@ theorem projected_kernel_real (K : RationalMarkovMatrix n) (q : Fin n → Fin m)
         have h := Finset.mem_filter.mp hz
         have he : decode (q z) ∈ E := (Finset.mem_filter.mp h.1).2
         exact False.elim (hc (by simpa [h.2] using he))
-    _ = _ := by rw [Finset.sum_filter]
+    _ = _ := by
+      rw [Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro c _
+      have hD : c ∈ D ↔ decode c ∈ E := by simp [D]
+      by_cases hc : decode c ∈ E
+      · have hcD : c ∈ D := hD.mpr hc
+        simp only [if_pos hcD, if_pos hc]
+      · have hcD : c ∉ D := fun h => hc (hD.mp h)
+        simp only [if_neg hcD, if_neg hc]
 
 /-- Reflection of half-L1 fiber discrepancy into actual event TV. -/
 theorem realized_projected_eventTV_le (K : RationalMarkovMatrix n)

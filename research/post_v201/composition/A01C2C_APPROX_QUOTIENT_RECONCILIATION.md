@@ -168,3 +168,33 @@ Its full merged-main qualification remains pending.
 
 This is a source repair, not observed compiler success or independent
 acceptance. The original source-anchored baseline is preserved.
+
+## CI repair round 2 — 2026-12-06
+
+Exact failed candidate `cfa03ab46ae2563a2c5c52b75250d72a7d7da5b1`; synthetic merge `8588030a5e3205d9e434d992e19d9564a28f721a`.
+Research Lean run 47673153635, job 146156756349, reported three
+primary diagnostics in ApproxQuotientBinding.lean. The earlier addition
+monotonicity error is no longer reported. The previous theorem-local
+classical-scope repair placed the command after a declaration doc comment,
+which the parser rejected. Move the scope before the comment.
+
+The positive fiber-sum case and final conditional-sum case are not solved
+by implicit normalization: the former prints identical filtered sums after
+push_cast, and the latter compares membership in D with its defining event
+predicate. Close these goals explicitly with Finset.sum_congr, extensional
+filter equality, and the defining membership equivalence. No new premises,
+axioms, or mathematical weakening. Rebuild before claiming successful
+elaboration of any dependent R4c module.
+
+The actual #147 merged-main job 146112237613
+completed successfully at `3eb92d7202a562b702bd52f9c8a191716ac1c361` (tree
+`fc9dcc86f812574deebd579a5f15cd2904ec66bb`). Its emitted R4b candidate execution
+record reports PASS_CANDIDATE_EXECUTION, 23 static and 12 generated axiom
+records, six semantic negatives, and the integrated run completed 2,539
+tests. All six merged-main workflows passed. Independent acceptance and
+authenticated receipt flags remain false. The historical #147 source
+manifest is not rewritten.
+
+Round 2 repairs are source candidates only until fresh compiler CI passes.
+The previous failing build skipped all research regression and replay
+steps; these targets are unchanged.
