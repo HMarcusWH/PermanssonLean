@@ -17,16 +17,16 @@ from permansson_app.errors import AppError
 from verification.research.composition.approx_quotient_role_producer import propose_role
 from verification.research.composition.approx_quotient_role_verifier import check_role
 
-# Neutral abstract state labels. Fine states 0 and 1 belong to one fiber but
+# Neutral abstract state labels. Fine states 0 and 2 belong to one fiber but
 # have different projected successor laws. The fine projection is not assumed
 # Markov; the second fine row cannot be replaced by the first representative.
-K=tuple(tuple(map(F,row)) for row in (("9/10","0","1/10"),("0","4/5","1/5"),("0","0","1")))
+K=tuple(tuple(map(F,row)) for row in (("9/10","1/10","0","0"),("0","1","0","0"),("0","0","4/5","1/5"),("0","0","0","1")))
 C=tuple(tuple(map(F,row)) for row in (("9/10","1/10"),("0","1")))
-STATES=(("u0","x0"),("u1","x0"),("u0","x1"))
+STATES=(("u0","x0"),("u0","x1"),("u1","x0"),("u1","x1"))
 COARSE=(("c0","x0"),("c0","x1"))
-PROJ=(0,0,1)
-FIBERS=((0,1),(2,))
-SELECTED=STATES[:2]
+PROJ=(0,1,0,1)
+FIBERS=((0,2),(1,3))
+SELECTED=(STATES[0],STATES[2])
 COARSE_SELECTED=COARSE[:1]
 
 def args(h=2):
@@ -48,31 +48,31 @@ class ApproxQuotientRoleTests(unittest.TestCase):
     def test_nonlumpable(self):
         r=propose_role(*args())
         self.assertEqual(check_role(*args(),r),r)
-        self.assertEqual(r["row_tv"],["0","1/10","0"])
+        self.assertEqual(r["row_tv"],["0","0","1/10","0"])
         self.assertEqual(r["defect"],"1/10")
         self.assertEqual(r["envelope"],["0","1/10","19/100"])
-        self.assertEqual(r["fine_table"][-1],["81/100","16/25","0"])
+        self.assertEqual(r["fine_table"][-1],["81/100","0","16/25","0"])
         self.assertEqual(r["coarse_table"][-1],["81/100","0"])
-        self.assertEqual(r["errors"][-1],["0","17/100","0"])
+        self.assertEqual(r["errors"][-1],["0","0","17/100","0"])
 
     def test_path_sum(self):
         r=propose_role(*args(4))
         check_role(*args(4),r)
         for t in range(5):
             for i,c in enumerate(PROJ):
-                self.assertEqual(F(r["fine_table"][t][i]),literal_path_sum(K,i,{0,1},t))
+                self.assertEqual(F(r["fine_table"][t][i]),literal_path_sum(K,i,{0,2},t))
                 self.assertEqual(F(r["coarse_table"][t][c]),literal_path_sum(C,c,{0},t))
 
     def test_time_zero(self):
         r=propose_role(*args(0))
         check_role(*args(0),r)
         self.assertEqual(r["envelope"],["0"])
-        self.assertEqual(r["errors"],[["0","0","0"]])
+        self.assertEqual(r["errors"],[["0","0","0","0"]])
 
     def test_every_row_defect(self):
         r=propose_role(*args())
         r["defect"]="0"
-        r["row_tv"]=["0","0","0"]
+        r["row_tv"]=["0","0","0","0"]
         r["envelope"]=["0","0","0"]
         with self.assertRaises(AppError):
             check_role(*args(),r)
@@ -91,7 +91,7 @@ class ApproxQuotientRoleTests(unittest.TestCase):
 
     def test_dropped_fiber(self):
         a=list(args())
-        a[5]=((0,),(2,))
+        a[5]=((0,),(1,3))
         with self.assertRaises(AppError):
             check_role(*a,propose_role(*args()))
 
@@ -103,7 +103,7 @@ class ApproxQuotientRoleTests(unittest.TestCase):
 
     def test_unnormalized_row(self):
         a=list(args())
-        a[0]=(K[0],(F(0),F(1),F(1)),K[2])
+        a[0]=(K[0],(F(0),F(1),F(1),F(0)),K[2],K[3])
         with self.assertRaises(AppError):
             check_role(*a,propose_role(*args()))
 

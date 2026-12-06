@@ -820,7 +820,6 @@ import PermanssonResearch.Composition.QuotientPropertyTransport
 import PermanssonResearch.Composition.QuotientCompositionFixtures
 import PermanssonResearch.Composition.CoarseCQ1Binding
 import PermanssonResearch.Composition.CoarseCQ1Fixtures
-
 import PermanssonResearch.Composition.ApproxQuotientBinding
 import PermanssonResearch.Composition.ApproxQuotientFixtures
 

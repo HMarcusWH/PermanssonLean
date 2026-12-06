@@ -185,7 +185,7 @@ theorem checked_projected_property_bound (K : RationalMarkovMatrix n)
   have hf : Measurable f := measurable_prefixMap (realizedProjection_measurable q) T
   haveI : IsProbabilityMeasure μ := by dsimp [μ]; infer_instance
   haveI : IsProbabilityMeasure ν := by dsimp [ν]; infer_instance
-  haveI : IsProbabilityMeasure (μ.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  haveI : IsProbabilityMeasure (μ.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   have hp := abs_measureReal_sub_le_eventTotalVariation (μ.map f) ν
     (measurableSet_prefixSet Q T)
   have ht := checked_projected_prefix_tv K C q δ h y T

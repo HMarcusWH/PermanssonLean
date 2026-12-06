@@ -16,13 +16,16 @@ projected-prefix TV theorem. The prefix indicator descends only under full
 fiber preimage. The projected fine law is not assumed Markov.
 
 The first candidate also supplies an independently computed rational role
-record and a neutral nonlumpable 3-to-2 fixture. The Python role interface
+record and a neutral nonlumpable 4-to-2 fixture. The Python role interface
 operates on already supplied matrices, not arbitrary external models. It is
 not an active application capability, a source-admissibility receipt, or
 an authenticated proof. Its independent consumer checks exact row sums,
 complete fibers, every row's event-TV discrepancy, all time-indexed
 recurrences, and the geometric envelope. The first Lean fixture uses the
-existing six-state typed input and a deliberately different coarse baseline.
+existing six-state typed input and a deliberately different coarse baseline;
+a separate four-state canonical realized fixture has distinct projected rows
+inside one fiber. The Python and Lean nonlumpable fixtures use the same
+rational matrix and product-map ordering.
 
 ## Further R4c work before qualification
 
@@ -34,7 +37,7 @@ existing six-state typed input and a deliberately different coarse baseline.
   role, not with a pooled defect. Check attained fine and coarse minima
   separately; keep finite comparison and genuine CQ-1 certificates distinct.
 - Add literal replay/axiom records and semantic compiler mutations, including
-  a nonlumpable fine source, treatment-only error, zero horizon, dropped
+  a typed nonlumpable fine source binding, treatment-only error, zero horizon, dropped
   comparison, incorrect source factorization, and collapsed comparison.
 - Run the genuine pinned compiler and integrated existing CI, inspect actual
   logs, and retain separate PR and merged-main receipts. No compiler or
@@ -43,3 +46,5 @@ existing six-state typed input and a deliberately different coarse baseline.
 No frozen core, app registry, workflow, dependency pin, independent acceptance
 decision or paper is altered. No empirical, operational, exact GR/PR,
 or authenticated proof claim is made.
+
+Revision 2: fixed the exact import-header inverse (remove only the two new import lines, not a separator) and used the already compiled map probability instance interface from CylinderTotalVariation. The four-to-two neutral fixture has row defects [0,0,1/10,0], horizon-two values [81/100,0,16/25,0] versus [81/100,0], and maximum horizon-two property error 17/100 within 19/100. These are candidate arithmetic targets, not a new local compiler receipt.
