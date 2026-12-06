@@ -259,4 +259,42 @@ theorem coarse_approximate_certificate :
       approxSubject.horizon 0 approxData.coarseApproximateMargin :=
   checked_approx_coarse_approximate approxPayload approxData approxCoarseInputs approx_composed.2 0 coarse_approximate_checked
 
+
+/-- The nonzero-defect four-role fixture genuinely violates exact
+lumpability, not just another field of the exact quotient contract. -/
+theorem approx_four_lumpable_rejected : ¬ FourLumpable approxPayload approxGeometry := by
+  decide +kernel
+
+/-- Change a physical row that is inactive under the supplied treated alpha.
+Every induced-matrix check still passes, but the original typed intervention
+is no longer admissible. -/
+def wrongCoarseTreatment : FiniteWorldInput 1 3 2 where
+  feasible := fun _ _ _ => True
+  alpha := coarseK1.alpha
+  world := fun _ x a xp =>
+    if x = 1 ∧ a = 0 then worldRow x 1 xp else worldRow x a xp
+  update := fun _ _ _ _ _ => 1
+  alpha_nonneg := by decide +kernel
+  alpha_zero_of_infeasible := by
+    intro s x a h
+    exact False.elim (h trivial)
+  world_nonneg := by decide +kernel
+  update_nonneg := by decide +kernel
+  alpha_sum_one := by decide +kernel
+  world_sum_one := by decide +kernel
+  update_sum_one := by decide +kernel
+
+def wrongApproxCoarseInputs : CoarseCQ1Inputs 1 3 2 :=
+  { approxCoarseInputs with treated := wrongCoarseTreatment }
+
+theorem approx_wrong_label_numeric_gate_pass :
+    checkApproxComposition approxPayload approxData wrongApproxCoarseInputs = true := by
+  decide +kernel
+
+theorem approx_wrong_label_rejected : ¬ CoarseSourceAdmissible approxPayload wrongApproxCoarseInputs := by
+  intro h
+  have hp := h.1.1.2 (0 : Fin 1) (1 : Fin 3) (0 : Fin 2) (1 : Fin 3)
+  change (1/4 : ℚ) = 1 at hp
+  norm_num at hp
+
 end PermanssonResearch.Composition.ApproxCompositionFixture

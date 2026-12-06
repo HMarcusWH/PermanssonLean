@@ -69,3 +69,46 @@ qualification remain separate work. Candidate positive and negative
 Python tests are discovered by the existing research workflow.
 
 Independent connector-side exact rational preflight reconstructed all eight typed matrices from the actual fixture alpha/P/U rows, enumerated all bounded prefix events, and verified the four defects and complete comparison minima. See the additive work-order observation. This is not a local Python, Lean, or authenticated receipt.
+
+## R4c3: formal four-role composition and fixed literal replay
+
+This continuation adds the source-level composition theorem, which consumes
+the existing R3 theorem and actual matrix binding, separate typed coarse
+source-admissibility witnesses, complete geometry, four projected-row
+defect checks, all coarse region/property table checks, attained fine and
+coarse minimum witnesses, and two distinct coarse comparison starts.
+It proves four actual role property/region bounds, two finite effect/minimum
+transport bounds, and the inherited coarse-approximate lower bound. The
+coarse cross-role bound uses the triangle inequality and caps at 1 for
+unit-interval prefix events. No independence of errors is assumed.
+
+The generic result is not a coarse CQ-1 theorem. Two separate optional
+checked-CQ1 lemmas construct actual realized-model certificates only after
+the full existing CQ-1 checker passes on each declared coarse pair. The
+fixed neutral fixture supplies those two additional checks at eta=0.
+The existing numeric graph and its NOT_EVALUATED coarse CQ1 status stay
+unchanged; no source or proof status is promoted by the numeric receipt.
+
+The fixed generated probe re-verifies the R3-based numeric receipt,
+reflects all eight typed source models and matrices, full state-map and
+comparison geometry, exact projected row masses/defects, region/property
+tables and their errors, attained effects, margins and budget expressions.
+It references the static formal theorem only after checking these exact
+literals. A changed but valid model cannot silently inherit this fixed
+proof. The earlier generic 1..2 coordinate emitter is untouched.
+
+Candidate evidence: 50 named static theorem/axiom records, 12 generated
+records, seven isolated negative compiler targets. The inactive P-row
+control additionally proves that numeric matrix equality cannot establish
+the held-fixed typed intervention gate. The evidence driver uses the
+existing strict closed-False diagnostic classifier, source pins, exact
+root inverse and actual Lean version; it records raw probe/log bytes in
+an external candidate directory. It does not authenticate CI merely from
+environment variables.
+
+Status: source candidate, CI and compiler qualification pending. At the
+start of this continuation, the first #148 head had Executable verification
+successful and five queued workflows, so no actual Lean diagnostic had
+been observed. The new head requires its own CI. #147 is still separately
+unmerged and must receive its own merged-main qualification before successor
+integration.

@@ -124,5 +124,31 @@ class ApproxQuotientCompositionTests(unittest.TestCase):
         self.assertFalse(any("producer" in (n.module or "") for n in ast.walk(tree)
                              if isinstance(n,ast.ImportFrom)))
 
+
+    def test_changed_inactive_physical_row(self):
+        obj=fixture()
+        m=obj["coarse_models"]["k1"]
+        # At x1, action a0 has zero mass. Alter its physical row only.
+        row=next(r for r in m["P"] if r["s"]=="c0" and r["x"]=="x1" and r["a"]=="a0")
+        row["weights"]={"x0":"0","x1":"1/4","x2":"3/4"}
+        from permansson_app.finite_world import induced_kernel, parse_finite_world
+        self.assertEqual(induced_kernel(parse_finite_world(m)),
+                         induced_kernel(parse_finite_world(fixture()["coarse_models"]["k1"])))
+        with self.assertRaises(AppError):
+            parse_request(canonical_bytes(obj))
+
+    def test_fixed_source_candidate_metadata(self):
+        from hashlib import sha256
+        from verification.research.composition.approx_quotient_emit import emit_approximate_quotient_source
+        raw,r,_=candidate()
+        wire=canonical_bytes(r)
+        source,meta=emit_approximate_quotient_source(raw,wire)
+        self.assertEqual(meta["source_sha256"],sha256(source.encode("utf-8")).hexdigest())
+        self.assertEqual(meta["lean_status"],"NOT_EXECUTED")
+        self.assertEqual(len(meta["theorem_qualified_names"]),12)
+        self.assertIn("literal_role_defects",source)
+        self.assertIn("literal_coarse_approximate",source)
+        self.assertFalse(meta["origin_authenticated"])
+
 if __name__=="__main__":
     unittest.main()

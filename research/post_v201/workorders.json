@@ -5734,12 +5734,12 @@
       },
       "approx_quotient_candidate": {
         "status": "SOURCE_CANDIDATE_CI_PENDING",
-        "milestone": "A-01c2c / R4c1 + R4c2 numeric",
+        "milestone": "A-01c2c / R4c1–R4c3",
         "predecessor_head": "e00512c499fd91fad0135df8784058e3b15a508c",
         "predecessor_tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
         "actual_upstream_rule": "R3",
         "comparison_scope": "TWO_DISTINCT_COARSE_COMPARISON_STARTS",
-        "source_scope": "finite realized projected row defect and geometric prefix property; full numeric R3-based graph",
+        "source_scope": "Generic finite realized four-role composition theorem, checked separate coarse CQ1 gates, fixed literal eight-model 2x3-to-1x3 replay candidate, inactive R3-based numeric graph",
         "independent_accepted": false,
         "authenticated_ci_receipt": false,
         "active_rules": [],
@@ -5804,12 +5804,31 @@
           }
         },
         "remaining": [
-          "formal four-role composition and literal generated reflection",
-          "static compiler and axiom qualification",
-          "separate coarse CQ1 qualification",
-          "fresh exact-head CI and actual merged-main qualification",
+          "actual pinned compiler and integrated numeric execution",
+          "repair actual CI diagnostics if any",
+          "fresh exact-head qualification",
+          "actual #147 and #148 separate merged-main qualification",
+          "generic arbitrary-input Lean reflection outside fixed replay scope",
           "independent review and app activation"
-        ]
+        ],
+        "evidence_manifest": "research/post_v201/composition/a01c2c_evidence_manifest.json",
+        "compiler_targets": {
+          "static": 50,
+          "generated": 12,
+          "negative": 7
+        },
+        "earlier_head_observation": {
+          "head": "7a447ecd04be4aa8316db84e9c7f28f677dd7522",
+          "executed_workflows": [
+            {
+              "name": "Executable verification",
+              "conclusion": "success",
+              "run_id": 47656354109
+            }
+          ],
+          "other_workflows": "QUEUED_AT_OBSERVATION",
+          "qualification": "NOT_QUALIFIED"
+        }
       }
     }
   ],
