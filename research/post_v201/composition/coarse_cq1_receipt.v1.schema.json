@@ -1,0 +1,691 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:research:coarse-cq1-composition-receipt:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "request_identity",
+    "reference",
+    "upstream_receipt",
+    "nodes",
+    "law_scope",
+    "margin_scope",
+    "status",
+    "scope_status",
+    "lean_status",
+    "empirical_identification",
+    "scientific_claims_verified",
+    "origin_authenticated",
+    "independent_acceptance"
+  ],
+  "properties": {
+    "format": {
+      "const": "Permansson.Research.CoarseCQ1CompositionReceipt.v1"
+    },
+    "request_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "sha256"
+      ],
+      "properties": {
+        "profile": {
+          "const": "Permansson.App.TypedRationalJCS.v1"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "reference": {
+      "const": {
+        "repository": "HMarcusWH/PermanssonLean",
+        "commit": "fd29636c7a4da3b5f27e3a0025164f484fc3e286",
+        "tree": "94af7113dd5e7b59a7e80f08ba130b3cf61d7179",
+        "registry": "Permansson.Research.CoarseCQ1CompositionRegistry.v1",
+        "identity_status": "REFERENCE_ONLY_NOT_AUTHENTICATED",
+        "providers": [
+          {
+            "path": "PermanssonResearch/Composition/ExactQuotientBinding.lean",
+            "git_blob": "d129a41a2a862e79a4dfd0034d1bd715b0ff0224"
+          },
+          {
+            "path": "PermanssonResearch/Composition/QuotientPropertyTransport.lean",
+            "git_blob": "9c621598ee5bad82b96e3902dad3502a32e156d6"
+          },
+          {
+            "path": "PermanssonResearch/ApplicationBridge/FiniteScoreReceipt.lean",
+            "git_blob": "8913156660aa15ae1795e29d916e661ecac15b2b"
+          },
+          {
+            "path": "PermanssonResearch/Composition/InducedKernelBinding.lean",
+            "git_blob": "2015eb03b66e220d3bb66949b5cc45f4b2f76486"
+          },
+          {
+            "path": "PermanssonResearch/Composition/FiniteProviderSubject.lean",
+            "git_blob": "6968ecd5dbae4a465560614e427a1df8592fdb5e"
+          },
+          {
+            "path": "verification/research/composition/quotient_verifier.py",
+            "git_blob": "fdde77de31db2da170a350b5085399366a404050"
+          },
+          {
+            "path": "apps/permansson/application-successor/src/permansson_app/receipts/cq1.py",
+            "git_blob": "e8e1dc72f1c235e56a2bcf6b5205fba29c8bf2f3"
+          },
+          {
+            "path": "apps/permansson/application-successor/src/permansson_app/receipts/finite_world.py",
+            "git_blob": "550c26641726b45b976f3de7b7886e10b06b8060"
+          }
+        ]
+      }
+    },
+    "upstream_receipt": {
+      "$ref": "urn:permansson:research:exact-quotient-composition-receipt:v1"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "rule",
+            "role",
+            "request_identity",
+            "source_identity",
+            "parents",
+            "parent_receipts",
+            "provider_receipt",
+            "receipt_sha256"
+          ],
+          "properties": {
+            "id": {
+              "const": "coarse_k0"
+            },
+            "rule": {
+              "const": "R4B_LITERAL_COARSE_INDUCED_KERNEL"
+            },
+            "role": {
+              "const": "k0"
+            },
+            "request_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "profile",
+                "sha256"
+              ],
+              "properties": {
+                "profile": {
+                  "const": "Permansson.App.TypedRationalJCS.v1"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "source_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "profile",
+                "sha256"
+              ],
+              "properties": {
+                "profile": {
+                  "const": "Permansson.App.TypedRationalJCS.v1"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "parents": {
+              "const": [
+                "quotient_k0"
+              ]
+            },
+            "parent_receipts": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "provider_receipt": {
+              "type": "object"
+            },
+            "receipt_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "rule",
+            "role",
+            "request_identity",
+            "source_identity",
+            "parents",
+            "parent_receipts",
+            "provider_receipt",
+            "receipt_sha256"
+          ],
+          "properties": {
+            "id": {
+              "const": "coarse_k1"
+            },
+            "rule": {
+              "const": "R4B_LITERAL_COARSE_INDUCED_KERNEL"
+            },
+            "role": {
+              "const": "k1"
+            },
+            "request_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "profile",
+                "sha256"
+              ],
+              "properties": {
+                "profile": {
+                  "const": "Permansson.App.TypedRationalJCS.v1"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "source_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "profile",
+                "sha256"
+              ],
+              "properties": {
+                "profile": {
+                  "const": "Permansson.App.TypedRationalJCS.v1"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "parents": {
+              "const": [
+                "quotient_k1"
+              ]
+            },
+            "parent_receipts": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "provider_receipt": {
+              "type": "object"
+            },
+            "receipt_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "rule",
+            "role",
+            "request_identity",
+            "source_identity",
+            "parents",
+            "parent_receipts",
+            "provider_receipt",
+            "receipt_sha256"
+          ],
+          "properties": {
+            "id": {
+              "const": "coarse_a0"
+            },
+            "rule": {
+              "const": "R4B_LITERAL_COARSE_INDUCED_KERNEL"
+            },
+            "role": {
+              "const": "a0"
+            },
+            "request_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "profile",
+                "sha256"
+              ],
+              "properties": {
+                "profile": {
+                  "const": "Permansson.App.TypedRationalJCS.v1"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "source_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "profile",
+                "sha256"
+              ],
+              "properties": {
+                "profile": {
+                  "const": "Permansson.App.TypedRationalJCS.v1"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "parents": {
+              "const": [
+                "quotient_a0"
+              ]
+            },
+            "parent_receipts": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "provider_receipt": {
+              "type": "object"
+            },
+            "receipt_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "rule",
+            "role",
+            "request_identity",
+            "source_identity",
+            "parents",
+            "parent_receipts",
+            "provider_receipt",
+            "receipt_sha256"
+          ],
+          "properties": {
+            "id": {
+              "const": "coarse_a1"
+            },
+            "rule": {
+              "const": "R4B_LITERAL_COARSE_INDUCED_KERNEL"
+            },
+            "role": {
+              "const": "a1"
+            },
+            "request_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "profile",
+                "sha256"
+              ],
+              "properties": {
+                "profile": {
+                  "const": "Permansson.App.TypedRationalJCS.v1"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "source_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "profile",
+                "sha256"
+              ],
+              "properties": {
+                "profile": {
+                  "const": "Permansson.App.TypedRationalJCS.v1"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "parents": {
+              "const": [
+                "quotient_a1"
+              ]
+            },
+            "parent_receipts": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "provider_receipt": {
+              "type": "object"
+            },
+            "receipt_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "rule",
+            "pair",
+            "request_identity",
+            "target",
+            "parents",
+            "parent_receipts",
+            "fine_receipt",
+            "coarse_receipt",
+            "fine_comparison_witnesses",
+            "coarse_comparison_witnesses",
+            "finite_margin",
+            "scope_status",
+            "receipt_sha256"
+          ],
+          "properties": {
+            "id": {
+              "const": "coarse_cq1_original"
+            },
+            "rule": {
+              "const": "R4B_PAIRED_REALIZED_CQ1"
+            },
+            "pair": {
+              "const": "original"
+            },
+            "request_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "profile",
+                "sha256"
+              ],
+              "properties": {
+                "profile": {
+                  "const": "Permansson.App.TypedRationalJCS.v1"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "target": {
+              "enum": [
+                "alpha",
+                "U",
+                "alpha+U"
+              ]
+            },
+            "parents": {
+              "const": [
+                "coarse_k0",
+                "coarse_k1",
+                "quotient_margin",
+                "cq1"
+              ]
+            },
+            "parent_receipts": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "fine_receipt": {
+              "type": "object"
+            },
+            "coarse_receipt": {
+              "type": "object"
+            },
+            "fine_comparison_witnesses": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              }
+            },
+            "coarse_comparison_witnesses": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              }
+            },
+            "finite_margin": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+            },
+            "scope_status": {
+              "const": "FINITE_REALIZED_PAIR_NUMERIC_NOT_LEAN"
+            },
+            "receipt_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "rule",
+            "pair",
+            "request_identity",
+            "target",
+            "parents",
+            "parent_receipts",
+            "fine_receipt",
+            "coarse_receipt",
+            "fine_comparison_witnesses",
+            "coarse_comparison_witnesses",
+            "finite_margin",
+            "scope_status",
+            "receipt_sha256"
+          ],
+          "properties": {
+            "id": {
+              "const": "coarse_cq1_approximate"
+            },
+            "rule": {
+              "const": "R4B_PAIRED_REALIZED_CQ1"
+            },
+            "pair": {
+              "const": "approximate"
+            },
+            "request_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "profile",
+                "sha256"
+              ],
+              "properties": {
+                "profile": {
+                  "const": "Permansson.App.TypedRationalJCS.v1"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "target": {
+              "enum": [
+                "alpha",
+                "U",
+                "alpha+U"
+              ]
+            },
+            "parents": {
+              "const": [
+                "coarse_a0",
+                "coarse_a1",
+                "quotient_margin",
+                "transport"
+              ]
+            },
+            "parent_receipts": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "fine_receipt": {
+              "type": "object"
+            },
+            "coarse_receipt": {
+              "type": "object"
+            },
+            "fine_comparison_witnesses": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              }
+            },
+            "coarse_comparison_witnesses": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              }
+            },
+            "finite_margin": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+            },
+            "scope_status": {
+              "const": "FINITE_REALIZED_PAIR_NUMERIC_NOT_LEAN"
+            },
+            "receipt_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      ],
+      "items": false
+    },
+    "law_scope": {
+      "const": "EXPLICIT_COARSE_ALPHA_P_U_INDUCED_REALIZED_MODELS"
+    },
+    "margin_scope": {
+      "const": "EXACT_ATTAINED_FINE_COARSE_FINITE_CQ1_MARGIN"
+    },
+    "status": {
+      "const": "UNVERIFIED_CANDIDATE"
+    },
+    "scope_status": {
+      "const": "STAGED_NUMERIC_ONLY"
+    },
+    "lean_status": {
+      "const": "NOT_EXECUTED"
+    },
+    "empirical_identification": {
+      "const": "NOT_IDENTIFIED"
+    },
+    "scientific_claims_verified": {
+      "const": false
+    },
+    "origin_authenticated": {
+      "const": false
+    },
+    "independent_acceptance": {
+      "const": false
+    }
+  }
+}

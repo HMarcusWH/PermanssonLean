@@ -1,0 +1,111 @@
+{
+  "format": "Permansson.Research.CoarseCQ1CompositionRegistry.v1",
+  "active": false,
+  "scope": "STAGED_NEUTRAL_COARSE_REALIZED_CQ1",
+  "reference": {
+    "repository": "HMarcusWH/PermanssonLean",
+    "commit": "fd29636c7a4da3b5f27e3a0025164f484fc3e286",
+    "tree": "94af7113dd5e7b59a7e80f08ba130b3cf61d7179",
+    "registry": "Permansson.Research.CoarseCQ1CompositionRegistry.v1",
+    "identity_status": "REFERENCE_ONLY_NOT_AUTHENTICATED",
+    "providers": [
+      {
+        "path": "PermanssonResearch/Composition/ExactQuotientBinding.lean",
+        "git_blob": "d129a41a2a862e79a4dfd0034d1bd715b0ff0224"
+      },
+      {
+        "path": "PermanssonResearch/Composition/QuotientPropertyTransport.lean",
+        "git_blob": "9c621598ee5bad82b96e3902dad3502a32e156d6"
+      },
+      {
+        "path": "PermanssonResearch/ApplicationBridge/FiniteScoreReceipt.lean",
+        "git_blob": "8913156660aa15ae1795e29d916e661ecac15b2b"
+      },
+      {
+        "path": "PermanssonResearch/Composition/InducedKernelBinding.lean",
+        "git_blob": "2015eb03b66e220d3bb66949b5cc45f4b2f76486"
+      },
+      {
+        "path": "PermanssonResearch/Composition/FiniteProviderSubject.lean",
+        "git_blob": "6968ecd5dbae4a465560614e427a1df8592fdb5e"
+      },
+      {
+        "path": "verification/research/composition/quotient_verifier.py",
+        "git_blob": "fdde77de31db2da170a350b5085399366a404050"
+      },
+      {
+        "path": "apps/permansson/application-successor/src/permansson_app/receipts/cq1.py",
+        "git_blob": "e8e1dc72f1c235e56a2bcf6b5205fba29c8bf2f3"
+      },
+      {
+        "path": "apps/permansson/application-successor/src/permansson_app/receipts/finite_world.py",
+        "git_blob": "550c26641726b45b976f3de7b7886e10b06b8060"
+      }
+    ]
+  },
+  "upstream_registry": "Permansson.Research.ExactQuotientCompositionRegistry.v1",
+  "graph": [
+    {
+      "id": "coarse_k0",
+      "rule": "R4B_LITERAL_COARSE_INDUCED_KERNEL",
+      "parents": [
+        "quotient_k0"
+      ]
+    },
+    {
+      "id": "coarse_k1",
+      "rule": "R4B_LITERAL_COARSE_INDUCED_KERNEL",
+      "parents": [
+        "quotient_k1"
+      ]
+    },
+    {
+      "id": "coarse_a0",
+      "rule": "R4B_LITERAL_COARSE_INDUCED_KERNEL",
+      "parents": [
+        "quotient_a0"
+      ]
+    },
+    {
+      "id": "coarse_a1",
+      "rule": "R4B_LITERAL_COARSE_INDUCED_KERNEL",
+      "parents": [
+        "quotient_a1"
+      ]
+    },
+    {
+      "id": "coarse_cq1_original",
+      "rule": "R4B_PAIRED_REALIZED_CQ1",
+      "parents": [
+        "coarse_k0",
+        "coarse_k1",
+        "quotient_margin",
+        "cq1"
+      ]
+    },
+    {
+      "id": "coarse_cq1_approximate",
+      "rule": "R4B_PAIRED_REALIZED_CQ1",
+      "parents": [
+        "coarse_a0",
+        "coarse_a1",
+        "quotient_margin",
+        "transport"
+      ]
+    }
+  ],
+  "law_scope": "EXPLICIT_COARSE_ALPHA_P_U_INDUCED_REALIZED_MODELS",
+  "comparison": "EXACT_ORDERED_IMAGE_WITH_TWO_DISTINCT_STARTS",
+  "margin_scope": "EXACT_ATTAINED_FINE_COARSE_FINITE_CQ1_MARGIN",
+  "budget_profile": "QUOTIENT_DETERMINISTIC_V1_MAX_1024",
+  "deferred": [
+    "R4C_APPROXIMATE_QUOTIENT",
+    "R5",
+    "R6",
+    "R7",
+    "GENERIC_METRIC",
+    "OS_BUDGET",
+    "A02",
+    "A09"
+  ]
+}
