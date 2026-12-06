@@ -48,3 +48,22 @@ decision or paper is altered. No empirical, operational, exact GR/PR,
 or authenticated proof claim is made.
 
 Revision 2: fixed the exact import-header inverse (remove only the two new import lines, not a separator) and used the already compiled map probability instance interface from CylinderTotalVariation. The four-to-two neutral fixture has row defects [0,0,1/10,0], horizon-two values [81/100,0,16/25,0] versus [81/100,0], and maximum horizon-two property error 17/100 within 19/100. These are candidate arithmetic targets, not a new local compiler receipt.
+
+## R4c2 numeric graph addition (candidate)
+
+R4c now has a fixed 14-node numeric graph using the actual verified R3
+receipt, four explicit separately validated coarse sources and an
+aggregate finite-margin node. The exact quotient and coarse CQ-1 input
+parsers are reused ONLY for geometry and source-admissibility checks.
+An R4a exact proof/receipt is deliberately not an antecedent. The
+selected scope retains two distinct coarse comparison starts.
+
+Every role checks its actual fine and coarse matrix, all destination
+fiber masses, per-row defect, both complete region/property tables
+and the geometric envelope for every time and start. The aggregate
+binds the complete ordered comparison image, exact attained minima,
+the inherited R3 lower bound, and distinct quotient/cross-role budgets.
+The new graph is inactive and numeric only. Actual generic compiler
+reflection across the four-role graph and independent coarse CQ-1
+qualification remain separate work. Candidate positive and negative
+Python tests are discovered by the existing research workflow.
