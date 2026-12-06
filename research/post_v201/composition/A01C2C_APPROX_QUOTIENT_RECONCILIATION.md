@@ -264,3 +264,40 @@ an observed compiler pass. Preserve the previously qualified R4b main,
 the now-compiled R4c binding/role fixture source, all 24 test methods,
 57 static declarations, 14 generated declarations, and seven semantic
 negative targets. Only the affected source pins are refreshed.
+
+## RP-05 follow-up — typed fiber inventory repair
+
+At candidate `998f824ade29b88118f585f9f3c787dd8499b244`, research run 47705804215 was still queued;
+the round-3 infimum proof repair therefore has no new Lean diagnostic.
+Do not rewrite the mathematical sources while qualification is pending.
+
+A local, isolated Python harness reproduced a lower-level contract defect
+in `check_role`: Python tuple equality allowed Boolean, Fraction and
+floating-point aliases of the expected integer fiber indices, and malformed
+outer/inner fiber containers raised raw TypeError. The canonical integrated
+request parser already supplies integer indices; this is a direct-call
+validation defect, not evidence of an integrated parser bypass.
+
+The repair checks exact list/tuple containers, the expected number of
+groups, nonempty groups, exact integer element types and bounds before
+requiring the original ordered projection-derived fiber equality. Valid
+list and tuple representations remain supported. The existing dropped-fiber
+test now also covers numeric aliases, malformed containers, empty groups,
+out-of-range indices and reordered indices. Existing test method counts
+are unchanged.
+
+Actual local evidence: five copied complete source files were matched to
+their exact Git blob hashes. The local harness used exact function extracts
+for killed_survival/MAX_BITS and require/keys, not a full repository
+checkout. All nine role tests passed before and after the patch; all five
+reproduced malformed-input cases now raise the expected AppError rather
+than being accepted or producing TypeError. The two patched blobs were
+locally hashed before the Git commit:
+`4433ac406497feb8dc208d30d97532ca1eb06f6c` (verifier) and
+`6e1ba94b553ba024e0913ee1bc009ec5ab980ec6` (test).
+The staged tree must match these tested bytes.
+
+No new Lean changes, mathematical assumptions, application activation,
+workflow changes or qualification claims. Full composition, static and
+generated compiler replay, all 24 test methods and all six exact-head
+workflows remain mandatory.

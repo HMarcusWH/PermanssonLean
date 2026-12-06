@@ -6021,6 +6021,50 @@
           "static_lean_changed": false,
           "existing_test_methods_preserved": true,
           "qualified": false
+        },
+        "typed_fiber_contract_repair": {
+          "status": "PASS_ISOLATED_ROLE_TESTS_AND_REPRODUCTION_NOT_FULL_CHECKOUT",
+          "head_observed": "998f824ade29b88118f585f9f3c787dd8499b244",
+          "research_run": 47705804215,
+          "research_job": 146259960454,
+          "research_status": "QUEUED",
+          "scope": "R4c1 direct role verifier, not integrated parser bypass",
+          "method": "Manually materialized five byte-exact Git source files, verified all five Git blob SHA-1 identities, and supplied exact killed_survival/MAX_BITS and require/keys function extracts from the pinned upstream sources in an isolated Python harness. Ran the actual nine role tests before and after the patch. Full checkout and Lean execution unavailable.",
+          "original_verified_blobs": {
+            "verification/research/composition/approx_quotient_role_producer.py": "6bffdf1b79a3584d0afed5900066d443ed3c6f9b",
+            "verification/research/composition/approx_quotient_role_verifier.py": "d2836d9d663fe89be0c1e5b61303e018f0500fdd",
+            "verification/research/test_composition_approx_quotient_role.py": "25e7849ab88d2648c14b7913ac876ed897e818bb",
+            "apps/permansson/application-successor/src/permansson_app/identity.py": "eaf0e4c2ce348df50c1b1b9cc46b30d08ac1b5d9",
+            "apps/permansson/application-successor/src/permansson_app/errors.py": "4ad1889909303b2e4633a1176af7451d7eafa316"
+          },
+          "upstream_extract_sources": {
+            "apps/permansson/application-successor/src/permansson_app/engines/cq1.py": "1c41a68635905258bc977dea22c31efc2b23d8a9",
+            "verification/research/composition/contracts.py": "3655a15e7be4ae07a94bbd1ac51c8bb2e1019152"
+          },
+          "baseline": {
+            "tests_passed": 9,
+            "boolean_alias": "ACCEPTED",
+            "fraction_alias": "ACCEPTED",
+            "float_alias": "ACCEPTED",
+            "none_container": "TypeError",
+            "integer_group": "TypeError"
+          },
+          "repair": "Check exact list/tuple shape, group count, nonempty groups, exact int index type and bounds before checking ordered equality against projection-derived fibers.",
+          "after": {
+            "tests_passed": 9,
+            "reproduced_invalid_cases_rejected": 5,
+            "total_invalid_fiber_subcases": 9,
+            "valid_list_representation": "ACCEPTED",
+            "expected_error": "AppError(COMPOSITION_CONTRACT)",
+            "tested_blobs": {
+              "verification/research/composition/approx_quotient_role_verifier.py": "4433ac406497feb8dc208d30d97532ca1eb06f6c",
+              "verification/research/test_composition_approx_quotient_role.py": "6e1ba94b553ba024e0913ee1bc009ec5ab980ec6"
+            }
+          },
+          "qualification": "NOT_INTEGRATED_OR_COMPILER_QUALIFIED",
+          "lean_source_changed": false,
+          "independent_acceptance": false,
+          "authenticated_ci_receipt": false
         }
       }
     }

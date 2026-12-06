@@ -216,16 +216,16 @@
     "PermanssonResearch/Composition/ApproxQuotientBinding.lean": "099cabde76b5e78107df31df4059b004efa71d0b",
     "PermanssonResearch/Composition/ApproxQuotientComposition.lean": "9fccfbb0542aeae5a54c693b9b9a2c09a9916dac",
     "PermanssonResearch/Composition/ApproxQuotientFixtures.lean": "eeaf9b3e0ca29a3dd264b0abb72888ae9e621c72",
-    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "5888c672481d355d9abfe90f4ada8fe22f60a85e",
+    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "b5b6ae3da33ca8589f760c4a2a71153be0ae32e4",
     "verification/research/composition/approx_quotient_contracts.py": "f220e28f89004b88baf14ce9dd29bb149f2eb2a2",
     "verification/research/composition/approx_quotient_emit.py": "77b48292317bc27e46aac597107a9726cd550c9b",
     "verification/research/composition/approx_quotient_executor.py": "63718e86adbd0ca74b52df3145e63113022fe198",
     "verification/research/composition/approx_quotient_producer.py": "5da0b02ab550390c49300c71ece13e4043002850",
     "verification/research/composition/approx_quotient_role_producer.py": "6bffdf1b79a3584d0afed5900066d443ed3c6f9b",
-    "verification/research/composition/approx_quotient_role_verifier.py": "d2836d9d663fe89be0c1e5b61303e018f0500fdd",
+    "verification/research/composition/approx_quotient_role_verifier.py": "4433ac406497feb8dc208d30d97532ca1eb06f6c",
     "verification/research/composition/approx_quotient_verifier.py": "5abbbc12524d673c40e3bbb9751b7d93d4d24e21",
     "verification/research/test_composition_approx_quotient.py": "d50a8fc2d96f765f04658f5a453d8a4fa37084d7",
-    "verification/research/test_composition_approx_quotient_role.py": "25e7849ab88d2648c14b7913ac876ed897e818bb"
+    "verification/research/test_composition_approx_quotient_role.py": "6e1ba94b553ba024e0913ee1bc009ec5ab980ec6"
   },
   "compiler_driver_blob": "f316e9432dd96d78b47e9939d4327e68cd13ae86",
   "declarations": [
@@ -389,5 +389,18 @@
       "a0": "7/80",
       "a1": "1/5"
     }
+  },
+  "typed_fiber_contract_repair": {
+    "head_observed": "998f824ade29b88118f585f9f3c787dd8499b244",
+    "actual_isolated_role_tests": 9,
+    "full_checkout_execution": false,
+    "malformed_reproductions_rejected": 5,
+    "invalid_fiber_subcases": 9,
+    "locally_tested_blobs": {
+      "verification/research/composition/approx_quotient_role_verifier.py": "4433ac406497feb8dc208d30d97532ca1eb06f6c",
+      "verification/research/test_composition_approx_quotient_role.py": "6e1ba94b553ba024e0913ee1bc009ec5ab980ec6"
+    },
+    "lean_source_changed": false,
+    "qualified": false
   }
 }

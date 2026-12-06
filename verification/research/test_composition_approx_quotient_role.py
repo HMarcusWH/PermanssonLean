@@ -113,10 +113,26 @@ class ApproxQuotientRoleTests(unittest.TestCase):
                     check_role(*args(),bad)
 
     def test_dropped_fiber(self):
+        receipt=propose_role(*args())
         a=list(args())
-        a[5]=((0,),(1,3))
-        with self.assertRaises(AppError):
-            check_role(*a,propose_role(*args()))
+        a[5]=[list(f) for f in FIBERS]
+        self.assertEqual(check_role(*a,receipt),receipt)
+        invalid=(
+            ((0,),(1,3)),
+            ((False,2),(True,3)),
+            ((F(0),F(2)),(F(1),F(3))),
+            ((0.0,2.0),(1.0,3.0)),
+            None,
+            (0,(1,3)),
+            ((),(1,3)),
+            ((0,2),(1,4)),
+            ((2,0),(1,3)),
+        )
+        for fibers in invalid:
+            with self.subTest(fibers=fibers):
+                a[5]=fibers
+                with self.assertRaises(AppError):
+                    check_role(*a,receipt)
 
     def test_non_descending_property(self):
         a=list(args())

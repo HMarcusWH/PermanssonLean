@@ -35,6 +35,10 @@ def check_role(K,C,states,coarse_states,projection,fibers,selected,coarse_select
     require(len(projection)==n and all(type(c) is int and 0<=c<m for c in projection)
             and set(projection)==set(range(m)),"non-surjective projection")
     expected_fibers=tuple(tuple(i for i,c in enumerate(projection) if c==j) for j in range(m))
+    require(type(fibers) in (tuple,list) and len(fibers)==m and
+            all(type(f) in (tuple,list) and len(f)>0 and
+                all(type(i) is int and 0<=i<n for i in f) for f in fibers),
+            "invalid typed fiber inventory")
     require(tuple(tuple(f) for f in fibers)==expected_fibers,"incomplete fiber inventory")
     require(len(set(selected))==len(selected)>0 and set(selected)<=set(states) and
             len(set(coarse_selected))==len(coarse_selected)>0 and
