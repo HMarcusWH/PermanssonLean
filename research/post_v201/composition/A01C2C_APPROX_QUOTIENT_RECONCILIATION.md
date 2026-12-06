@@ -67,3 +67,5 @@ The new graph is inactive and numeric only. Actual generic compiler
 reflection across the four-role graph and independent coarse CQ-1
 qualification remain separate work. Candidate positive and negative
 Python tests are discovered by the existing research workflow.
+
+Independent connector-side exact rational preflight reconstructed all eight typed matrices from the actual fixture alpha/P/U rows, enumerated all bounded prefix events, and verified the four defects and complete comparison minima. See the additive work-order observation. This is not a local Python, Lean, or authenticated receipt.

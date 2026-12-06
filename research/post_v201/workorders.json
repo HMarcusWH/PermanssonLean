@@ -3571,7 +3571,7 @@
     },
     {
       "id": "A-01",
-      "status": "A01C2B_R4_COARSE_CQ1_SOURCE_CANDIDATE_CI_PENDING",
+      "status": "A01C2C_R4_APPROX_QUOTIENT_SOURCE_CANDIDATE_CI_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -5717,6 +5717,99 @@
           "local_lean_execution": false,
           "genuine_checkout_census": false
         }
+      },
+      "coarse_cq1_observation": {
+        "status": "PASS_CANDIDATE_EXECUTION_UNMERGED",
+        "pr": 147,
+        "head": "e00512c499fd91fad0135df8784058e3b15a508c",
+        "synthetic_merge": "bcddeb5d1e27abac8a4ac9931785f1cf2727b1cb",
+        "tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+        "pr_workflows_passed": 6,
+        "pr_workflows_total": 6,
+        "research_run": 47582229156,
+        "research_job": 145869087990,
+        "research_tests_passed": 2539,
+        "postmerge_status": "NOT_MERGED",
+        "independent_accepted": false
+      },
+      "approx_quotient_candidate": {
+        "status": "SOURCE_CANDIDATE_CI_PENDING",
+        "milestone": "A-01c2c / R4c1 + R4c2 numeric",
+        "predecessor_head": "e00512c499fd91fad0135df8784058e3b15a508c",
+        "predecessor_tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+        "actual_upstream_rule": "R3",
+        "comparison_scope": "TWO_DISTINCT_COARSE_COMPARISON_STARTS",
+        "source_scope": "finite realized projected row defect and geometric prefix property; full numeric R3-based graph",
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false,
+        "active_rules": [],
+        "preflight": {
+          "status": "PASS_INDEPENDENT_EXACT_BIGINT_ARITHMETIC",
+          "method": "Read actual fine and coarse predecessor fixtures, reconstruct eight typed induced matrices from alpha/P/U, enumerate finite path probabilities and verify every role-specific error and complete comparison minima; not a Python or Lean run.",
+          "fixture": {
+            "defects": {
+              "k0": "1/20",
+              "k1": "1/10",
+              "a0": "1/20",
+              "a1": "1/5"
+            },
+            "envelopes": {
+              "k0": "39/400",
+              "k1": "19/100",
+              "a0": "39/400",
+              "a1": "9/25"
+            },
+            "comparison_image": [
+              0,
+              1
+            ],
+            "original": {
+              "fine_effects": [
+                "1",
+                "15/16",
+                "361/400",
+                "15/16"
+              ],
+              "coarse_effects": [
+                "357/400",
+                "15/16"
+              ],
+              "fine_margin": "361/400",
+              "coarse_margin": "357/400",
+              "quotient_budget": "23/80",
+              "coarse_lower_bound": "123/200"
+            },
+            "approximate": {
+              "fine_effects": [
+                "81/100",
+                "1269/1600",
+                "289/400",
+                "1269/1600"
+              ],
+              "coarse_effects": [
+                "273/400",
+                "1269/1600"
+              ],
+              "fine_margin": "289/400",
+              "coarse_margin": "273/400",
+              "quotient_budget": "183/400",
+              "coarse_lower_bound": "53/200"
+            },
+            "inherited_fine_approximate_lower_bound": "57/80",
+            "coarse_approximate_inherited_lower_bound": "51/200",
+            "cross_role_budgets": {
+              "baseline": "77/200",
+              "intervention": "11/20"
+            }
+          }
+        },
+        "remaining": [
+          "formal four-role composition and literal generated reflection",
+          "static compiler and axiom qualification",
+          "separate coarse CQ1 qualification",
+          "fresh exact-head CI and actual merged-main qualification",
+          "independent review and app activation"
+        ]
       }
     }
   ],
