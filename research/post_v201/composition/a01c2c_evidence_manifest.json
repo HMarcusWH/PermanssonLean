@@ -214,9 +214,9 @@
   "source_blobs": {
     "PermanssonResearch/Composition/ApproxCompositionFixtures.lean": "ca0090e30d6d9760303da0dedc2dd50400ed881f",
     "PermanssonResearch/Composition/ApproxQuotientBinding.lean": "099cabde76b5e78107df31df4059b004efa71d0b",
-    "PermanssonResearch/Composition/ApproxQuotientComposition.lean": "172bf1a85f39cf121e9490766b9d9875acabbf73",
+    "PermanssonResearch/Composition/ApproxQuotientComposition.lean": "9fccfbb0542aeae5a54c693b9b9a2c09a9916dac",
     "PermanssonResearch/Composition/ApproxQuotientFixtures.lean": "eeaf9b3e0ca29a3dd264b0abb72888ae9e621c72",
-    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "d9f61f63c87e2840979ec16fe58c0f8546c4d3e4",
+    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "5888c672481d355d9abfe90f4ada8fe22f60a85e",
     "verification/research/composition/approx_quotient_contracts.py": "f220e28f89004b88baf14ce9dd29bb149f2eb2a2",
     "verification/research/composition/approx_quotient_emit.py": "77b48292317bc27e46aac597107a9726cd550c9b",
     "verification/research/composition/approx_quotient_executor.py": "63718e86adbd0ca74b52df3145e63113022fe198",
@@ -357,6 +357,18 @@
       ],
       "status": "SOURCE_REPAIRED_CI_PENDING",
       "original_statement_and_targets_preserved": true
+    },
+    {
+      "failed_head": "bf58a0040a8b3a0be2be7b90cddd53cddf42a87c",
+      "run": 47696148660,
+      "job": 146229556017,
+      "source_path": "PermanssonResearch/Composition/ApproxQuotientComposition.lean",
+      "diagnostic_lines": [
+        332
+      ],
+      "status": "SOURCE_REPAIRED_CI_PENDING",
+      "original_statement_and_targets_preserved": true,
+      "previous_binding_and_role_fixture_built": true
     }
   ],
   "regression_hardening_observation": {

@@ -235,3 +235,32 @@ The new assertions have not yet executed in a genuine checkout.
 Current local network probe cannot resolve GitHub, and Lean/Lake are not
 installed. The independent enumeration is a preflight, not a compiler
 or integrated-test receipt.
+
+## CI repair round 3 — 2026-12-06
+
+Exact failed candidate `bf58a0040a8b3a0be2be7b90cddd53cddf42a87c`; synthetic merge `b0a94fbe09fd4129726e2d6e44747fc924239ed0`.
+Research Lean run 47696148660, job 146229556017, reached
+ApproxQuotientComposition.lean. Actual compiler logs show successful builds
+of ApproxQuotientBinding (including the repaired projected-event fiber sum)
+and ApproxQuotientFixtures (including nonlumpability). The other five
+required workflows passed on this candidate.
+
+The only newly observed primary source error is line 332:19 in
+realized_margin_eq_of_finite_minimum: the anonymous nonempty witness in
+the tactic application of le_csInf has no determined expected type.
+The second diagnostic at 332:2 is the ensuing unsolved real-valued goal.
+Follow the existing qualified FiniteScoreReceipt proof: first establish
+a named lower-bound predicate explicitly typed over the exact effect
+image, then conclude by expected-type-directed exact le_csInf with the
+attaining comparison witness. This retains the declared actual
+constitutiveMargin equality, complete comparison set, and original
+attained rational minimum. The proof does not introduce additional
+assumptions or weaken the conclusion.
+
+The dependent full composition fixture and all subsequent integrated
+regressions, generated proof replay, strict negatives and whole-library
+axiom qualification were not reached. Round 3 is a source repair, not
+an observed compiler pass. Preserve the previously qualified R4b main,
+the now-compiled R4c binding/role fixture source, all 24 test methods,
+57 static declarations, 14 generated declarations, and seven semantic
+negative targets. Only the affected source pins are refreshed.

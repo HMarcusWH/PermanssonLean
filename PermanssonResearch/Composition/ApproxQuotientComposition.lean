@@ -329,10 +329,12 @@ theorem realized_margin_eq_of_finite_minimum (K J : RationalMarkovMatrix n)
     · refine ⟨decode x, hx, ?_⟩
       rw [effect_eq, encode_decode]
       exact_mod_cast hatt
-  · apply le_csInf ⟨_, decode x, hx, rfl⟩
-    rintro r ⟨y, hy, rfl⟩
-    rw [effect_eq]
-    exact_mod_cast hl (encode y) hy
+  · have hlower : ∀ r ∈ constitutiveEffect (realizedModel K) ((prefixScore Q L).toRegimeProperty L)
+          (rationalStrategicIntervention K J) '' liftSet B, (a : ℝ) ≤ r := by
+      rintro r ⟨y, hy, rfl⟩
+      rw [effect_eq]
+      exact_mod_cast hl (encode y) hy
+    exact le_csInf ⟨_, decode x, hx, rfl⟩ hlower
 
 /-- An actual comparison-domain correspondence with two attained margins.
 This is not a claim that the original and compressed strategic primitives

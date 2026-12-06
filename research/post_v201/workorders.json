@@ -5829,7 +5829,7 @@
           }
         },
         "remaining": [
-          "fresh pinned compiler build of repaired and previously blocked R4c modules",
+          "fresh pinned compiler build of repaired composition and previously blocked full R4c fixture",
           "integrated numeric and generated proof qualification, including strict negative compiler controls",
           "fresh exact-head #148 CI",
           "separate #148 merge authorization and merged-main qualification",
@@ -5945,6 +5945,45 @@
               "independent_acceptance": false,
               "authenticated_ci_receipt": false
             }
+          },
+          {
+            "status": "SOURCE_REPAIRED_CI_PENDING",
+            "failed_head": "bf58a0040a8b3a0be2be7b90cddd53cddf42a87c",
+            "failed_synthetic_merge": "b0a94fbe09fd4129726e2d6e44747fc924239ed0",
+            "failed_run": 47696148660,
+            "failed_job": 146229556017,
+            "failed_step": "Build research library and audit its transitive axioms",
+            "previous_round_outcome": {
+              "ApproxQuotientBinding": "BUILT",
+              "ApproxQuotientFixtures": "BUILT",
+              "ApproxQuotientComposition": "FAILED",
+              "ApproxCompositionFixtures": "BLOCKED"
+            },
+            "diagnostics": [
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientComposition.lean",
+                "line": 332,
+                "column": 19,
+                "message": "Invalid anonymous constructor notation: expected type could not be determined",
+                "repair": "Name the explicitly typed lower-bound predicate on the exact comparison effect image, then use the same expected-type-directed exact le_csInf application as the qualified FiniteScoreReceipt provider."
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientComposition.lean",
+                "line": 332,
+                "column": 2,
+                "message": "unsolved goals: ℝ",
+                "classification": "CASCADE_FROM_UNTYPED_WITNESS"
+              }
+            ],
+            "observed_passed_workflows": [
+              "Lean",
+              "Integrity portability",
+              "Research integrity",
+              "Application contract",
+              "Executable verification"
+            ],
+            "test_disposition": "Integrated numerical regressions, generated replay, semantic negatives and whole-library axiom audit not reached; all targets retained.",
+            "source_delta": "One proof body repaired; no theorem statement, fixture, checker, compiler target or frozen provider changes."
           }
         ],
         "regression_hardening": {
