@@ -5734,12 +5734,12 @@
       },
       "approx_quotient_candidate": {
         "status": "SOURCE_CANDIDATE_CI_PENDING",
-        "milestone": "A-01c2c / R4c1–R4c3",
+        "milestone": "A-01c2c / R4c1–R4c4",
         "predecessor_head": "e00512c499fd91fad0135df8784058e3b15a508c",
         "predecessor_tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
         "actual_upstream_rule": "R3",
         "comparison_scope": "TWO_DISTINCT_COARSE_COMPARISON_STARTS",
-        "source_scope": "Generic finite realized four-role composition theorem, checked separate coarse CQ1 gates, fixed literal eight-model 2x3-to-1x3 replay candidate, inactive R3-based numeric graph",
+        "source_scope": "Generic finite realized four-role composition and actual constitutive-margin comparison, separate CQ1 gates, fixed literal eight-model 2x3-to-1x3 replay candidate, inactive R3-based numeric graph",
         "independent_accepted": false,
         "authenticated_ci_receipt": false,
         "active_rules": [],
@@ -5813,8 +5813,8 @@
         ],
         "evidence_manifest": "research/post_v201/composition/a01c2c_evidence_manifest.json",
         "compiler_targets": {
-          "static": 50,
-          "generated": 12,
+          "static": 57,
+          "generated": 14,
           "negative": 7
         },
         "earlier_head_observation": {

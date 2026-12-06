@@ -5,7 +5,7 @@
   "baseline_tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
   "baseline_pr": 147,
   "baseline_main_qualified_at_observation": false,
-  "scope": "FINITE_REALIZED_R3_FOUR_ROLE_APPROXIMATE_QUOTIENT_FIXED_2x3_TO_1x3_REPLAY",
+  "scope": "FINITE_REALIZED_R3_FOUR_ROLE_APPROXIMATE_QUOTIENT_ACTUAL_MARGIN_FIXED_2x3_TO_1x3_REPLAY",
   "protected_provider_blobs": {
     ".github/workflows/a2-smoke.yml": "b1a3c2001614ac873ec015d05d2dfd7e7e04344f",
     ".github/workflows/a3-contractive-smoke.yml": "d17cb4a6eecf5083f0eb92dd8437719c752c6e4f",
@@ -212,22 +212,22 @@
     "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717"
   },
   "source_blobs": {
-    "PermanssonResearch/Composition/ApproxCompositionFixtures.lean": "ad12589bb566b9d3e1b500f8a8d60959c0e6d07d",
+    "PermanssonResearch/Composition/ApproxCompositionFixtures.lean": "ca0090e30d6d9760303da0dedc2dd50400ed881f",
     "PermanssonResearch/Composition/ApproxQuotientBinding.lean": "dfb9c7c33ec35e17b29a098bbd7123e4edee7cb2",
-    "PermanssonResearch/Composition/ApproxQuotientComposition.lean": "58f8ccd4ea2724891abbf8749c6e7d89a9bd158a",
+    "PermanssonResearch/Composition/ApproxQuotientComposition.lean": "172bf1a85f39cf121e9490766b9d9875acabbf73",
     "PermanssonResearch/Composition/ApproxQuotientFixtures.lean": "eeaf9b3e0ca29a3dd264b0abb72888ae9e621c72",
-    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "a7cff69abf6e5e4065ee0414fa1acc436118d1e7",
+    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "694136cceac2589bafe6e667d692cf1e8a342b1b",
     "verification/research/composition/approx_quotient_contracts.py": "f220e28f89004b88baf14ce9dd29bb149f2eb2a2",
-    "verification/research/composition/approx_quotient_emit.py": "10d139f0a2a96be8a2a4a6f075c52312f56b26f7",
+    "verification/research/composition/approx_quotient_emit.py": "77b48292317bc27e46aac597107a9726cd550c9b",
     "verification/research/composition/approx_quotient_executor.py": "63718e86adbd0ca74b52df3145e63113022fe198",
     "verification/research/composition/approx_quotient_producer.py": "5da0b02ab550390c49300c71ece13e4043002850",
     "verification/research/composition/approx_quotient_role_producer.py": "6bffdf1b79a3584d0afed5900066d443ed3c6f9b",
     "verification/research/composition/approx_quotient_role_verifier.py": "d2836d9d663fe89be0c1e5b61303e018f0500fdd",
     "verification/research/composition/approx_quotient_verifier.py": "5abbbc12524d673c40e3bbb9751b7d93d4d24e21",
-    "verification/research/test_composition_approx_quotient.py": "b7cdbc81163b3ede20b168801ca42857171150ef",
+    "verification/research/test_composition_approx_quotient.py": "c9e64350fa57def298835e7f57958484aa89bb3c",
     "verification/research/test_composition_approx_quotient_role.py": "d00ec9f663525485a1f4d05887988d6dc9d9e674"
   },
-  "compiler_driver_blob": "f39ec8a5f7e9d054ac0cc1d31849bd2255b389a8",
+  "compiler_driver_blob": "a76ecb41ab4550a072a00811b5e8342fec34cb79",
   "declarations": [
     "PermanssonResearch.Composition.checkApproxRole_sound",
     "PermanssonResearch.Composition.fiberMass_sum",
@@ -249,6 +249,9 @@
     "PermanssonResearch.Composition.approx_quotient_after_pipeline",
     "PermanssonResearch.Composition.checked_approx_coarse_original",
     "PermanssonResearch.Composition.checked_approx_coarse_approximate",
+    "PermanssonResearch.Composition.realized_margin_eq_of_finite_minimum",
+    "PermanssonResearch.Composition.realized_pair_margin_budget_of_minima",
+    "PermanssonResearch.Composition.checked_realized_pair_margin_budget",
     "PermanssonResearch.Composition.ApproxQuotientFixture.original_defect_checked",
     "PermanssonResearch.Composition.ApproxQuotientFixture.original_zero_defect_rejected",
     "PermanssonResearch.Composition.ApproxQuotientFixture.original_small_defect_rejected",
@@ -278,7 +281,11 @@
     "PermanssonResearch.Composition.ApproxCompositionFixture.coarse_original_certificate",
     "PermanssonResearch.Composition.ApproxCompositionFixture.coarse_approximate_certificate",
     "PermanssonResearch.Composition.ApproxCompositionFixture.approx_wrong_label_numeric_gate_pass",
-    "PermanssonResearch.Composition.ApproxCompositionFixture.approx_wrong_label_rejected"
+    "PermanssonResearch.Composition.ApproxCompositionFixture.approx_wrong_label_rejected",
+    "PermanssonResearch.Composition.ApproxCompositionFixture.fine_original_certificate",
+    "PermanssonResearch.Composition.ApproxCompositionFixture.fine_approximate_certificate",
+    "PermanssonResearch.Composition.ApproxCompositionFixture.actual_original_margin_correspondence",
+    "PermanssonResearch.Composition.ApproxCompositionFixture.actual_approximate_margin_correspondence"
   ],
   "generated_declarations": [
     "PermanssonResearch.Composition.ReifiedApproximateQuotient.literal_fine_feasibility",
@@ -292,7 +299,9 @@
     "PermanssonResearch.Composition.ReifiedApproximateQuotient.literal_margin_budgets",
     "PermanssonResearch.Composition.ReifiedApproximateQuotient.literal_composition",
     "PermanssonResearch.Composition.ReifiedApproximateQuotient.literal_coarse_original",
-    "PermanssonResearch.Composition.ReifiedApproximateQuotient.literal_coarse_approximate"
+    "PermanssonResearch.Composition.ReifiedApproximateQuotient.literal_coarse_approximate",
+    "PermanssonResearch.Composition.ReifiedApproximateQuotient.literal_actual_original_margin",
+    "PermanssonResearch.Composition.ReifiedApproximateQuotient.literal_actual_approximate_margin"
   ],
   "negative_controls": [
     "wrong_treatment_defect",

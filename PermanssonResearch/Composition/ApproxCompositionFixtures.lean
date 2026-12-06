@@ -297,4 +297,43 @@ theorem approx_wrong_label_rejected : ¬ CoarseSourceAdmissible approxPayload wr
   change (1/4 : ℚ) = 1 at hp
   norm_num at hp
 
+
+/-- Independent finite certificate at the exact attained fine original margin. -/
+theorem fine_original_certificate :
+    RealizedPairCQ1 (inducedMatrix fine0) (inducedMatrix fine1)
+      approxSubject.region approxSubject.basin approxSubject.comparison approxSubject.propertySet
+      approxSubject.horizon 0 approxGeometry.originalMargin :=
+  checked_realized_pair_cq1 _ _ _ _ _ _ _ _ _ 0 1 (by decide +kernel)
+
+/-- Do not substitute the inherited lower bound for the actual fine margin. -/
+theorem fine_approximate_certificate :
+    RealizedPairCQ1 (inducedMatrix fineA0) (inducedMatrix fineA1)
+      approxSubject.region approxSubject.basin approxSubject.comparison approxSubject.propertySet
+      approxSubject.horizon 0 approxGeometry.approximateMargin :=
+  checked_realized_pair_cq1 _ _ _ _ _ _ _ _ _ 0 1 (by decide +kernel)
+
+theorem actual_original_margin_correspondence :
+    RealizedPairMarginBudget (inducedMatrix fine0) (inducedMatrix fine1)
+      (inducedMatrix coarseK0) (inducedMatrix coarseK1)
+      approxSubject.region approxSubject.basin approxSubject.comparison approxSubject.propertySet
+      approxGeometry.region approxGeometry.basin approxGeometry.comparison approxGeometry.propertySet
+      approxSubject.horizon approxGeometry.originalMargin approxData.coarseOriginalMargin
+      (env approxData.defect0 approxSubject.horizon + env approxData.defectJ approxSubject.horizon) := by
+  apply checked_realized_pair_margin_budget (q := approxGeometry.projection) (η := 0) (ηc := 0)
+  · exact fine_original_certificate
+  · exact coarse_original_certificate
+  · exact approx_composed.2.originalMargin
+
+theorem actual_approximate_margin_correspondence :
+    RealizedPairMarginBudget (inducedMatrix fineA0) (inducedMatrix fineA1)
+      (inducedMatrix coarseKA0) (inducedMatrix coarseKA1)
+      approxSubject.region approxSubject.basin approxSubject.comparison approxSubject.propertySet
+      approxGeometry.region approxGeometry.basin approxGeometry.comparison approxGeometry.propertySet
+      approxSubject.horizon approxGeometry.approximateMargin approxData.coarseApproximateMargin
+      (env approxData.defectA0 approxSubject.horizon + env approxData.defectAJ approxSubject.horizon) := by
+  apply checked_realized_pair_margin_budget (q := approxGeometry.projection) (η := 0) (ηc := 0)
+  · exact fine_approximate_certificate
+  · exact coarse_approximate_certificate
+  · exact approx_composed.2.approximateMargin
+
 end PermanssonResearch.Composition.ApproxCompositionFixture

@@ -145,9 +145,10 @@ class ApproxQuotientCompositionTests(unittest.TestCase):
         source,meta=emit_approximate_quotient_source(raw,wire)
         self.assertEqual(meta["source_sha256"],sha256(source.encode("utf-8")).hexdigest())
         self.assertEqual(meta["lean_status"],"NOT_EXECUTED")
-        self.assertEqual(len(meta["theorem_qualified_names"]),12)
+        self.assertEqual(len(meta["theorem_qualified_names"]),14)
         self.assertIn("literal_role_defects",source)
         self.assertIn("literal_coarse_approximate",source)
+        self.assertIn("literal_actual_approximate_margin",source)
         self.assertFalse(meta["origin_authenticated"])
 
 if __name__=="__main__":

@@ -97,7 +97,7 @@ It references the static formal theorem only after checking these exact
 literals. A changed but valid model cannot silently inherit this fixed
 proof. The earlier generic 1..2 coordinate emitter is untouched.
 
-Candidate evidence: 50 named static theorem/axiom records, 12 generated
+Candidate evidence: 57 named static theorem/axiom records, 14 generated
 records, seven isolated negative compiler targets. The inactive P-row
 control additionally proves that numeric matrix equality cannot establish
 the held-fixed typed intervention gate. The evidence driver uses the
@@ -112,3 +112,23 @@ successful and five queued workflows, so no actual Lean diagnostic had
 been observed. The new head requires its own CI. #147 is still separately
 unmerged and must receive its own merged-main qualification before successor
 integration.
+
+## R4c4: actual original constitutive-margin interface
+
+The finite attained-minimum witness now has a direct theorem identifying
+the original constitutiveMargin on a supplied actual realized-model
+comparison object whose state set is exactly the declared finite set.
+This equality does not assume positivity or persistence. A generic pair
+theorem applies the quotient effect/minimum budget to the two actual
+comparison objects. An additional wrapper consumes separately checked
+CQ-1 certificates to obtain those objects, without treating numerical
+positivity as a proof of CQ-1.
+
+The neutral fixture independently checks all four realized fine/coarse
+CQ-1 pairs at eta=0 (the region is the entire state space), using the
+actual attained margins rather than the inherited lower bound. The two
+actual original-margin budget correspondences are explicit static
+theorems and are included in the fixed literal replay. The numeric graph
+remains NOT_EVALUATED for coarse CQ1; these are separate formal
+candidate checks, not a released application profile or authenticated
+proof receipt.

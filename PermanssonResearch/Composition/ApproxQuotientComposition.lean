@@ -6,7 +6,7 @@ No exact lumpability, exact GR/PR, or coarse CQ-1 is inferred. -/
 namespace PermanssonResearch.Composition
 
 open MeasureTheory ProbabilityTheory
-open PermanssonLean PermanssonLean.ProbabilitySupport
+open PermanssonLean PermanssonLean.ProbabilitySupport PermanssonLean.RegimeSpecification
 open PermanssonResearch.ApplicationBridge
 open PermanssonResearch.ApplicationBridge.ControlTableReceipt
 open PermanssonResearch.ApplicationBridge.MenuReceipt
@@ -16,6 +16,7 @@ open PermanssonResearch.ApplicationBridge.QuotientReceipt
 open PermanssonResearch.ReverseSolver
 open PermanssonResearch.ReverseSolver.FiniteStrategicRealization
 open PermanssonResearch.Quotient
+open PermanssonResearch.ConstitutiveQuasi
 set_option autoImplicit false
 attribute [local instance] StrategicWorldModel.inducedKernel_isMarkov
 
@@ -306,5 +307,79 @@ theorem checked_approx_coarse_approximate (p : FiniteProviderPayload ns nx na)
       p.subject.horizon η d.coarseApproximateMargin := by
   rw [g.sourceBound.2.2.1, g.sourceBound.2.2.2] at h
   exact checked_realized_pair_cq1 _ _ _ _ _ _ _ _ _ _ _ h
+
+
+/-- Link the independently checked attained finite minimum to the original
+constitutiveMargin of the actual realized model and comparison object.
+Positivity and persistence are not required for this equality. -/
+theorem realized_margin_eq_of_finite_minimum (K J : RationalMarkovMatrix n)
+    (R basin B Q : Finset (Fin n)) (L : ℕ) (a : ℚ)
+    (D : ConstitutiveComparisonSet (realizedModel K) (spec R basin))
+    (hD : D.states = liftSet B)
+    (h : FiniteMarginWitness B (finiteEffect K J Q L) a) :
+    constitutiveMargin (realizedModel K) (spec R basin) (researchActionFamily K)
+      ((prefixScore Q L).toRegimeProperty L) D (rationalStrategicIntervention K J) = (a : ℝ) := by
+  obtain ⟨hl, x, hx, hatt⟩ := h
+  unfold finiteEffect at hl hatt
+  unfold constitutiveMargin
+  rw [hD]
+  apply le_antisymm
+  · apply csInf_le
+    · exact ⟨0, by rintro r ⟨y, -, rfl⟩; exact constitutiveEffect_nonneg _ _ _ _⟩
+    · refine ⟨decode x, hx, ?_⟩
+      rw [effect_eq, encode_decode]
+      exact_mod_cast hatt
+  · apply le_csInf ⟨_, decode x, hx, rfl⟩
+    rintro r ⟨y, hy, rfl⟩
+    rw [effect_eq]
+    exact_mod_cast hl (encode y) hy
+
+/-- An actual comparison-domain correspondence with two attained margins.
+This is not a claim that the original and compressed strategic primitives
+intertwine, nor an Exact GR/PR assertion. -/
+def RealizedPairMarginBudget (K J : RationalMarkovMatrix n) (C D : RationalMarkovMatrix m)
+    (R basin B Q : Finset (Fin n)) (Rc basinc Bc Qc : Finset (Fin m))
+    (L : ℕ) (a b e : ℚ) : Prop :=
+  ∃ E : ConstitutiveComparisonSet (realizedModel K) (spec R basin),
+    ∃ F : ConstitutiveComparisonSet (realizedModel C) (spec Rc basinc),
+      E.states = liftSet B ∧ F.states = liftSet Bc ∧
+      constitutiveMargin (realizedModel K) (spec R basin) (researchActionFamily K)
+        ((prefixScore Q L).toRegimeProperty L) E (rationalStrategicIntervention K J) = (a : ℝ) ∧
+      constitutiveMargin (realizedModel C) (spec Rc basinc) (researchActionFamily C)
+        ((prefixScore Qc L).toRegimeProperty L) F (rationalStrategicIntervention C D) = (b : ℝ) ∧
+      |constitutiveMargin (realizedModel K) (spec R basin) (researchActionFamily K)
+          ((prefixScore Q L).toRegimeProperty L) E (rationalStrategicIntervention K J) -
+        constitutiveMargin (realizedModel C) (spec Rc basinc) (researchActionFamily C)
+          ((prefixScore Qc L).toRegimeProperty L) F (rationalStrategicIntervention C D)| ≤ (e : ℝ)
+
+theorem realized_pair_margin_budget_of_minima
+    (K J : RationalMarkovMatrix n) (C D : RationalMarkovMatrix m)
+    (R basin B Q : Finset (Fin n)) (Rc basinc Bc Qc : Finset (Fin m))
+    (L : ℕ) (q : Fin n → Fin m) (a b e : ℚ)
+    (E : ConstitutiveComparisonSet (realizedModel K) (spec R basin))
+    (F : ConstitutiveComparisonSet (realizedModel C) (spec Rc basinc))
+    (hE : E.states = liftSet B) (hF : F.states = liftSet Bc)
+    (hp : ApproxPairGuarantee B Bc q (finiteEffect K J Q L) (finiteEffect C D Qc L) a b e) :
+    RealizedPairMarginBudget K J C D R basin B Q Rc basinc Bc Qc L a b e := by
+  have ha := realized_margin_eq_of_finite_minimum K J R basin B Q L a E hE hp.fineMinimum
+  have hb := realized_margin_eq_of_finite_minimum C D Rc basinc Bc Qc L b F hF hp.coarseMinimum
+  refine ⟨E,F,hE,hF,ha,hb,?_⟩
+  rw [ha,hb]
+  exact_mod_cast hp.marginBudget
+
+/-- A separately checked CQ-1 certificate on each side supplies the required
+original comparison objects. The margin budget is still obtained from the
+four-role quotient calculation, not from either positivity claim. -/
+theorem checked_realized_pair_margin_budget
+    (K J : RationalMarkovMatrix n) (C D : RationalMarkovMatrix m)
+    (R basin B Q : Finset (Fin n)) (Rc basinc Bc Qc : Finset (Fin m))
+    (L : ℕ) (q : Fin n → Fin m) (η ηc a b e : ℚ)
+    (hf : RealizedPairCQ1 K J R basin B Q L η a)
+    (hc : RealizedPairCQ1 C D Rc basinc Bc Qc L ηc b)
+    (hp : ApproxPairGuarantee B Bc q (finiteEffect K J Q L) (finiteEffect C D Qc L) a b e) :
+    RealizedPairMarginBudget K J C D R basin B Q Rc basinc Bc Qc L a b e := by
+  obtain ⟨E,hE,_,_⟩ := hf
+  obtain ⟨F,hF,_,_⟩ := hc
+  exact realized_pair_margin_budget_of_minima K J C D R basin B Q Rc basinc Bc Qc L q a b e E F hE hF hp
 
 end PermanssonResearch.Composition

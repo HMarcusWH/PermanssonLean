@@ -22,7 +22,8 @@ NAMES = ("literal_fine_feasibility", "literal_coarse_feasibility",
          "literal_primitives", "literal_matrices", "literal_geometry",
          "literal_role_defects", "literal_prefix_tables", "literal_effects",
          "literal_margin_budgets", "literal_composition",
-         "literal_coarse_original", "literal_coarse_approximate")
+         "literal_coarse_original", "literal_coarse_approximate",
+         "literal_actual_original_margin", "literal_actual_approximate_margin")
 FIELDS = ("K0", "K1", "A0", "A1")
 TABLE_FIELDS = ("originalBase", "originalTreated", "approximateBase", "approximateTreated")
 DEFECT_FIELDS = ("defect0", "defectJ", "defectA0", "defectAJ")
@@ -185,6 +186,20 @@ def emit_approximate_quotient_source(raw, wire):
         "    approxGeometry.region approxGeometry.basin approxGeometry.comparison approxGeometry.propertySet",
         "    approxSubject.horizon 0 approxData.coarseApproximateMargin :=",
         "  coarse_approximate_certificate","",
+        "theorem literal_actual_original_margin : RealizedPairMarginBudget (inducedMatrix fine0) (inducedMatrix fine1)",
+        "    (inducedMatrix coarseK0) (inducedMatrix coarseK1)",
+        "    approxSubject.region approxSubject.basin approxSubject.comparison approxSubject.propertySet",
+        "    approxGeometry.region approxGeometry.basin approxGeometry.comparison approxGeometry.propertySet",
+        "    approxSubject.horizon approxGeometry.originalMargin approxData.coarseOriginalMargin",
+        "    (env approxData.defect0 approxSubject.horizon + env approxData.defectJ approxSubject.horizon) :=",
+        "  actual_original_margin_correspondence","",
+        "theorem literal_actual_approximate_margin : RealizedPairMarginBudget (inducedMatrix fineA0) (inducedMatrix fineA1)",
+        "    (inducedMatrix coarseKA0) (inducedMatrix coarseKA1)",
+        "    approxSubject.region approxSubject.basin approxSubject.comparison approxSubject.propertySet",
+        "    approxGeometry.region approxGeometry.basin approxGeometry.comparison approxGeometry.propertySet",
+        "    approxSubject.horizon approxGeometry.approximateMargin approxData.coarseApproximateMargin",
+        "    (env approxData.defectA0 approxSubject.horizon + env approxData.defectAJ approxSubject.horizon) :=",
+        "  actual_approximate_margin_correspondence","",
         "end " + MODULE,""]
     names = [MODULE + "." + n for n in NAMES]
     for name in names:

@@ -43,7 +43,8 @@ DECLS=[NS+n for n in (
     "quotient_three_edge_budget","checkApproxComposition_sound",
     "checked_approx_role_guarantee","finite_minimum_abs_le","finite_effect_approx_bound",
     "checked_approx_pair","prefix_value_diff_le_one","checked_approx_composition",
-    "approx_quotient_after_pipeline","checked_approx_coarse_original","checked_approx_coarse_approximate")]
+    "approx_quotient_after_pipeline","checked_approx_coarse_original","checked_approx_coarse_approximate",
+    "realized_margin_eq_of_finite_minimum","realized_pair_margin_budget_of_minima","checked_realized_pair_margin_budget")]
 DECLS += [RNS+n for n in ("original_defect_checked","original_zero_defect_rejected",
     "original_small_defect_rejected","original_typed_prefix_budget","nonlumpable_checked",
     "nonlumpable_not_exact","nonlumpable_wrong_zero","nonlumpable_second_row",
@@ -54,11 +55,14 @@ DECLS += [FNS+n for n in ("approx_original","approx_approximate","approx_coarse_
     "approx_wrong_treatment_defect","approx_wrong_minimum","approx_wrong_comparison",
     "approx_wrong_source","approx_wrong_witness","coarse_original_checked",
     "coarse_approximate_checked","coarse_original_certificate","coarse_approximate_certificate",
-    "approx_wrong_label_numeric_gate_pass","approx_wrong_label_rejected")]
+    "approx_wrong_label_numeric_gate_pass","approx_wrong_label_rejected",
+    "fine_original_certificate","fine_approximate_certificate",
+    "actual_original_margin_correspondence","actual_approximate_margin_correspondence")]
 GEN_DECLS=[GNS+n for n in ("literal_fine_feasibility","literal_coarse_feasibility",
     "literal_primitives","literal_matrices","literal_geometry","literal_role_defects",
     "literal_prefix_tables","literal_effects","literal_margin_budgets","literal_composition",
-    "literal_coarse_original","literal_coarse_approximate")]
+    "literal_coarse_original","literal_coarse_approximate",
+    "literal_actual_original_margin","literal_actual_approximate_margin")]
 NEGATIVES={
     "wrong_treatment_defect":"checkApproxComposition approxPayload { approxData with defectJ := 0 } approxCoarseInputs",
     "wrong_approximate_defect":"checkApproxComposition approxPayload { approxData with defectAJ := 0 } approxCoarseInputs",
