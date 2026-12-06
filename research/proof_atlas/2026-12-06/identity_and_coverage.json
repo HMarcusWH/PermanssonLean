@@ -1,0 +1,121 @@
+{
+  "format": "Permansson.ProofAtlasIdentity.v0.1",
+  "repository": "HMarcusWH/PermanssonLean",
+  "date": "2026-12-06",
+  "historical": {
+    "commit": "c5a36cd6189e2a249d5f4bc11f31698917dc8b10",
+    "tree": "e3211713f1ef508ea891f534509116accaad56a4",
+    "tracked_files": 2332,
+    "lean_files": 798,
+    "lexical_units": 7690
+  },
+  "main": {
+    "commit": "fd29636c7a4da3b5f27e3a0025164f484fc3e286",
+    "tree": "94af7113dd5e7b59a7e80f08ba130b3cf61d7179",
+    "tracked_files": 2542,
+    "lean_files": 847,
+    "research_modules": 758,
+    "regressions_observed": 2514,
+    "ci_status": "6/6 PASS",
+    "research_run": 47581295269,
+    "research_job": 145866105396,
+    "compiled_axiom_audit_declarations": 14159
+  },
+  "candidate": {
+    "pr": 147,
+    "head": "e00512c499fd91fad0135df8784058e3b15a508c",
+    "base": "fd29636c7a4da3b5f27e3a0025164f484fc3e286",
+    "synthetic": "bcddeb5d1e27abac8a4ac9931785f1cf2727b1cb",
+    "tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+    "tracked_files": 2557,
+    "lean_files": 849,
+    "research_modules": 760,
+    "regressions_observed": 2539,
+    "ci_status": "6/6 PASS",
+    "research_run": 47582229156,
+    "research_job": 145869087990,
+    "merged": false
+  },
+  "historical_indexes": [
+    {
+      "path": "paper2/v2.0.1/indices/statement_index.json",
+      "main_blob": "f32e1cb35dd7bef01bf19f42b133e4cedca7fa77",
+      "original_source": "preserved published source index"
+    },
+    {
+      "path": "paper2/v2.0.1/indices/source_citation_index.json",
+      "main_blob": "108a2ac76b19a725fa470d54bd5a4322ad9e8574",
+      "original_source": "preserved published source index"
+    },
+    {
+      "path": "paper2/v2.0.1/indices/manuscript_label_index.json",
+      "main_blob": "d126e9b26783e6cfaf213fd1adfe045c84fa8d19",
+      "original_source": "preserved published source index"
+    },
+    {
+      "path": "paper2/v2.0.1/indices/all_lean_written_connections.json",
+      "main_blob": "3fa223e04a09ece15d0a1a3af4e3a19e3266781f",
+      "original_source": "preserved published source index"
+    },
+    {
+      "path": "docs/reference/MODULE_MANIFEST_v1.1.1.json",
+      "main_blob": "a5fb43653d0ef1e000cd999f140cfa4d7a2910d9",
+      "original_source": "preserved published source index"
+    },
+    {
+      "path": "paper2/v2.0.1/indices/earlier_paper_written_obligations.json",
+      "main_blob": "cf5a7b37bf93c29b71b8dcec4288bbb4c6dfe6d3",
+      "original_source": "preserved published source index"
+    },
+    {
+      "path": "research/post_v201/workorders.json",
+      "main_blob": "ee7e372eab4932d9b9c879bd133f5ae25efb490e",
+      "original_source": "live workorder snapshot"
+    }
+  ],
+  "guide_markdown": {
+    "path": "docs/reference/Permansson_Mathematical_Reference_Guide_v1.1.1.md",
+    "git_blob": "281d5dbd50f29c6f8d0808fa06b8a0711f72f3d0",
+    "bytes": 463248,
+    "role": "repository authoritative technical guide; library PDF not byte-identical"
+  },
+  "published_manuscript_pdf_sha256": "56a6ea1538e0a31f8555f4457b706e96d159ed96d3e1add7bba7b6847e4b3d17",
+  "coverage": {
+    "historical_module_routes": 798,
+    "unchanged_historical_lean": 797,
+    "changed_historical_roots": 1,
+    "added_main_lean": 49,
+    "added_pr_lean": 2,
+    "all_manuscript_statements": 147,
+    "statement_kinds": {
+      "lemma": 16,
+      "theorem": 51,
+      "proposition": 40,
+      "definition": 15,
+      "corollary": 6,
+      "example": 17,
+      "counterexample": 1,
+      "construction": 1
+    },
+    "printed_anchors": 538,
+    "directly_numbered_anchors": 199,
+    "other_label_anchors": 339,
+    "earlier_obligations": 51,
+    "earlier_required_entries": 201,
+    "cases": 56,
+    "case_dispositions": {
+      "PENDING": 15,
+      "PARTIAL_SCOPE": 30,
+      "SOURCE_PRESENT_REVIEW_PENDING": 11
+    }
+  },
+  "limitations": {
+    "full_individual_semantic_review": false,
+    "full_compiled_type_census": false,
+    "proof_term_dependencies_extracted": false,
+    "independent_acceptance": false,
+    "local_genuine_checkout": false,
+    "local_lean_execution": false,
+    "source_only_candidate_overlay": true
+  }
+}

@@ -1,0 +1,472 @@
+{
+  "format": "PermanssonProofAtlasForwardLedger-v1",
+  "as_of": "2026-12-06",
+  "main": "fd29636c7a4da3b5f27e3a0025164f484fc3e286",
+  "qualified_candidate": "e00512c499fd91fad0135df8784058e3b15a508c",
+  "authority": "Master Build Plan v1.2 (2026-11-26); research/post_v201/workorders.json; observed exact-source CI; separately identified reviewer recommendations, not new release authorization",
+  "dependency_semantics": "depends lists implementation reading/order prerequisites, not asserted kernel proof-term edges. R4c intentionally does not depend on a positive exact-lumpability receipt for its own approximate inputs.",
+  "workstreams": [
+    {
+      "id": "P0",
+      "status": "PARTIAL_REMOTE_INVENTORY_ONLY",
+      "depends": [],
+      "scope": "Full clean-checkout, elaborated declaration and proof-term dependency census",
+      "next": "Run a genuine current Lean checkout; export declaration types, theorem ownership, constant dependencies and source provenance. Do not reuse the obsolete #132 tree pin.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch.lean",
+          "git_blob": "55ba4393aa3f945bb9c50b3102d11b3d8fc6c98f",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "AE-00",
+      "status": "MERGED_TECHNICAL_SCOPE",
+      "depends": [
+        "P0"
+      ],
+      "scope": "Bounded static and discounted approximate-equilibrium certificates",
+      "next": "Preserve verified scope; no global equilibrium solver claim.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/Games/BimatrixRegret.lean",
+          "git_blob": "e5a1e967f2e89961b9f463bc29f0a25497c20ed2",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/Games/ApproximateDiscounted.lean",
+          "git_blob": "42afc60a8d224132085d0d9ec84c4640753775b3",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/Games/KiteMixing.lean",
+          "git_blob": "d4409ef4fefabe68cba964f0f190e8b1bf481a49",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "AE-01",
+      "status": "PROVIDER_PRESENT_INTEGRATION_OPEN",
+      "depends": [
+        "AE-00"
+      ],
+      "scope": "Generic literal exact candidate and residual evidence",
+      "next": "Bind exact game, candidate, masks, residuals and declared policy classes.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/ApplicationBridge/EquilibriumReceipt.lean",
+          "git_blob": "c18fee5285061bf083a278aad07c19bd379192a7",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/Games/ApproximateDiscounted.lean",
+          "git_blob": "42afc60a8d224132085d0d9ec84c4640753775b3",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "AE-02",
+      "status": "PROVIDER_PRESENT_INTEGRATION_OPEN",
+      "depends": [
+        "AE-01"
+      ],
+      "scope": "Verified equilibrium-to-regime transport",
+      "next": "Require actual reference-policy and primitive-distance premises, not regret alone.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/Games/EquilibriumRegimeTransport.lean",
+          "git_blob": "5ed8d40642544cad26e7d8bc81ea18a6c60d24aa",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/Perturbation/PrimitiveProductTV.lean",
+          "git_blob": "19b48eafa20c3f94e585a5a65b0c25d816ccaf44",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/Perturbation/ProductActionError.lean",
+          "git_blob": "b4c850fb1896d48a8e9283ff0a4995dda7d54803",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "M-01–M-08",
+      "status": "MERGED_TECHNICAL_SCOPES",
+      "depends": [
+        "P0"
+      ],
+      "scope": "Post-v2.0.1 mathematical repair and attainment work",
+      "next": "Retain exact scope of each receipt; historical case acceptance remains separate; reconcile stale M-08b text and M-06 case-ID discrepancy.",
+      "provider_routes": [
+        {
+          "path": "research/post_v201/workorders.json",
+          "git_blob": "9f053b75cb0f2d8b925fded0540eb85191408fce",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "A-01/R1–R3",
+      "status": "MERGED_TECHNICAL_SCOPE",
+      "depends": [
+        "P0"
+      ],
+      "scope": "Typed finite composition, actual kernel and certificate binding, prefix error budgets",
+      "next": "Retain independent assumptions, full comparison domain and separate baseline/intervention budgets.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/Composition/PrefixPropertyBudget.lean",
+          "git_blob": "ff3008efaa781df205744d0ebd2b264b3d6d895e",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/ApplicationBridge/CQ1TransportReceipt.lean",
+          "git_blob": "6021486ba310c899b81b7ebe50fad818c4dafd66",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/ApplicationBridge/FiniteScoreReceipt.lean",
+          "git_blob": "8913156660aa15ae1795e29d916e661ecac15b2b",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "A-01/R4a",
+      "status": "MERGED_MAIN_CI_PASS",
+      "depends": [
+        "A-01/R1–R3"
+      ],
+      "scope": "Exact induced-law quotient and finite margin correspondence",
+      "next": "Keep exact lumpability, complete comparison image and finite-property restrictions explicit.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/Composition/ExactQuotientBinding.lean",
+          "git_blob": "d129a41a2a862e79a4dfd0034d1bd715b0ff0224",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/Composition/QuotientPropertyTransport.lean",
+          "git_blob": "9c621598ee5bad82b96e3902dad3502a32e156d6",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "A-01/R4b",
+      "status": "QUALIFIED_PR147_UNMERGED",
+      "depends": [
+        "A-01/R4a"
+      ],
+      "scope": "Actual fine/coarse realized-model finite constitutive certificates",
+      "next": "Ready for separately authorized merge; do not identify a finite certificate with exact GR/PR.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/Composition/CoarseCQ1Binding.lean",
+          "git_blob": "2565dace2d224ee3338f7dfa8ad7799b65fe2841",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/Composition/CoarseCQ1Fixtures.lean",
+          "git_blob": "add93076f7b35c9bf5f89b103b4bfbe21547d3c9",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "A-01/R4c",
+      "status": "PROVIDER_PRESENT_COMPOSITION_OPEN",
+      "depends": [
+        "A-01/R1–R3"
+      ],
+      "specializations": [
+        "A-01/R4a",
+        "A-01/R4b"
+      ],
+      "scope": "Approximate quotient of declared typed models with projected prefix and margin bounds",
+      "next": "Branch directly from R1–R3. Check all projected-row defects, actual coarse model admissibility, complete comparison image, prefix property pullback, role-specific budgets. Exact R4a/b are zero-defect specializations, not prerequisites on non-lumpable input.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/Quotient/ApproxPrefix.lean",
+          "git_blob": "7247a08f724e3079e7c4472263e193cd4b598e17",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/Quotient/GeometricQuotient.lean",
+          "git_blob": "890b67c869b584f932e55ff52a910fe4e84c9605",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/Quotient/GeometricMargin.lean",
+          "git_blob": "68ba3bb1650f9a4ef1e63bd531740a6a41cbf585",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/Quotient/ApproxAdversaries.lean",
+          "git_blob": "41397e43bd530d0ea0e2e6bf0ad2e352a71acd08",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "A-01/R5",
+      "status": "PROVIDER_PRESENT_COMPOSITION_OPEN",
+      "depends": [
+        "A-01/R1–R3"
+      ],
+      "scope": "Finite belief and monitor/history receipt composition",
+      "next": "Bind actual chronology, initial observation, positive-support legal actions and same monitor; distinguish first-entry from retryable residence.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/ApplicationBridge/BeliefTreeReceipt.lean",
+          "git_blob": "67a81077a06acb753d720cefeb9a86fa86c9565e",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/ReverseSolver/BeliefChronology.lean",
+          "git_blob": "f38740cd33a3697a044f53f0e2c2a2130848ac8b",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/ReverseSolver/BeliefMonitor.lean",
+          "git_blob": "6685db3bebb474b58d84d533874b9bed71b4bfb7",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/ReverseSolver/FirstEntryMonitor.lean",
+          "git_blob": "d241343e1c743c8cbceea173e2d8b4f1625f6e48",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "A-01/R6",
+      "status": "PROVIDER_PRESENT_COMPOSITION_OPEN",
+      "depends": [
+        "AE-01",
+        "AE-02",
+        "A-01/R1–R3"
+      ],
+      "scope": "Verified reference policy plus checked primitive errors to original finite margin",
+      "next": "Compose literal reference/candidate evidence with actual primitive TV and common property, full comparison domain, distinct role budgets. No eps-Nash-only inference.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/Games/EquilibriumRegimeTransport.lean",
+          "git_blob": "5ed8d40642544cad26e7d8bc81ea18a6c60d24aa",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/Perturbation/PrimitiveMargin.lean",
+          "git_blob": "c7e9739b4f332f49344cf7f4a9548923cbaa498b",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "A-01/R7",
+      "status": "DEPENDENCY_OPEN",
+      "depends": [
+        "CT-05"
+      ],
+      "scope": "Continuous-time verified interval composition",
+      "next": "Only after actual timed-process and interval-certification providers.",
+      "provider_routes": [],
+      "independent_acceptance": false
+    },
+    {
+      "id": "PD-01–PD-02",
+      "status": "OPEN_EXTENSION",
+      "depends": [
+        "P0"
+      ],
+      "scope": "Predictive signatures and minimal quotient relative to a declared finite class",
+      "next": "Freeze observations, intervention semantics, support and legal labels. Distinguish encoding equivalence from predictive equivalence and relative minimality.",
+      "provider_routes": [
+        {
+          "path": "PermanssonLean/Intervention/Signature.lean",
+          "git_blob": "ad9017124358a56f6f465346d5bd736c74113e92",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/ReverseSolver/AnchoredHistoryEquiv.lean",
+          "git_blob": "4dcf3524acd2ecbbf48c2279d2c1c2e652e3ecd4",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonLean/Quotient/PathLaw.lean",
+          "git_blob": "eec7e0410475daa67b45fb5de1010c4e30c79c32",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "NT-01–NT-02",
+      "status": "OPEN_EXTENSION",
+      "depends": [
+        "P0"
+      ],
+      "scope": "Richer nontriviality and uniqueness reconciliation",
+      "next": "State initial-law/start class and required persistence, uniqueness or descriptor conditions; distinguish provider theorem from proposed generalization.",
+      "provider_routes": [
+        {
+          "path": "PermanssonLean/Regime/Occupation.lean",
+          "git_blob": "ad0ddae714bf3c3e46f935b151719867d9b54582",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonLean/Regime/GeneratedRegime.lean",
+          "git_blob": "c14e5f64cb20db2e9a19022870271de2c7fe5764",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/MultipleLimit/FiniteObservedLimitUniqueness.lean",
+          "git_blob": "c1d07a9a06bddc0878774f149bc35f8017d18608",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "CT-00–CT-06",
+      "status": "OPEN_RESEARCH_LANE",
+      "depends": [
+        "P0"
+      ],
+      "scope": "Continuous-time construction, killed path, common-clock bound, time occupation, rational enclosures and conditional extension",
+      "next": "CT-00 audit Mathlib prerequisites; CT-01 actual process/semigroup; CT-02 killed path; CT-03 common-clock comparison; CT-04 occupation; CT-05 certified interval/truncation; CT-06 conditional extension. Discrete clocks and Poisson equations are not continuous-time process proofs.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/Probability/RegenerativePoisson.lean",
+          "git_blob": "ae4579d4a08865d0e23b1ef6dbc773682c3f3b05",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/MultiAgent/EndogenousClock.lean",
+          "git_blob": "48c0c237df3d3d7169f918604e9ea0c91d1ea20c",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "PO-01–PO-04",
+      "status": "OPEN_GENERALIZATION",
+      "depends": [
+        "P0",
+        "A-01/R5"
+      ],
+      "scope": "General partial observation, measurable belief/filter kernels and verified scope",
+      "next": "Establish measurable/disintegration prerequisites, actual information law and admissible policies; finite tree receipt is only a specialization.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/ReverseSolver/BeliefKernel.lean",
+          "git_blob": "42d2d924fb38d8f3c47c597b0ec5dfd8e5552e97",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/ReverseSolver/BeliefFilter.lean",
+          "git_blob": "c35d0641a32a19c772c5213ec6e257c4b65661e4",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "PermanssonResearch/ReverseSolver/BeliefChronology.lean",
+          "git_blob": "f38740cd33a3697a044f53f0e2c2a2130848ac8b",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "EI-01–EI-03",
+      "status": "OPEN_IDENTIFICATION_SCOPE",
+      "depends": [
+        "P0"
+      ],
+      "scope": "Identification, model-set uncertainty and simultaneous statistical coverage",
+      "next": "Separate mathematical model certificate from identification and evidence; no general empirical or simultaneous-coverage claim.",
+      "provider_routes": [
+        {
+          "path": "PermanssonResearch/MultiAgent/FiniteMediation.lean",
+          "git_blob": "688f6804d28af8b6039d9ad35af6f0d5eabfe12a",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "A-02–A-11",
+      "status": "OPEN_APPLICATION_AND_RELEASE_LANES",
+      "depends": [
+        "P0"
+      ],
+      "scope": "A-02 authenticated proof evidence; A-03 X1 benchmark; A-04 AE integration; A-05 nonfinite evidence; A-06 chronology/provenance adapters; A-07 federation trust; A-08 platform qualification; A-09 release runtime/policy; A-10 independent 45+11 acceptance; A-11 new guide/paper",
+      "next": "Do not mutate installed registry or count qualified candidate math as active application. Reconcile source, runtime, provenance and release gates before publication.",
+      "provider_routes": [
+        {
+          "path": "apps/permansson/application-successor/src/permansson_app/data/claim_registry.json",
+          "git_blob": "340d733a8daff9edb6ce861ec798532703798c3f",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        },
+        {
+          "path": "apps/permansson/application-successor/src/permansson_app/budget.py",
+          "git_blob": "a088e0f54c2932e7ce3eff46bd9f152bf6c5d36a",
+          "availability": "PRESENT_AT_PR147_HEAD"
+        }
+      ],
+      "independent_acceptance": false
+    },
+    {
+      "id": "NOV",
+      "status": "OPEN_EXTERNAL_COMPARISON",
+      "depends": [
+        "P0"
+      ],
+      "scope": "Theorem-level prior-art and novelty assessment",
+      "next": "Compare precise hypotheses, results and proof dependencies against primary literature. No blanket novelty or priority claim.",
+      "provider_routes": [],
+      "independent_acceptance": false
+    }
+  ],
+  "unresolved_provider_paths": [],
+  "ledger_reconciliation": [
+    {
+      "id": "A-01c2a",
+      "finding": "Older source-candidate-pending status superseded by merged #146 and exact-source merged-main pass."
+    },
+    {
+      "id": "A-01c2b",
+      "finding": "#147 source-candidate status superseded by passing candidate evidence, not merged status."
+    },
+    {
+      "id": "M-08",
+      "finding": "All milestones merged/main CI pass; older M-08b pending prose/not_in_scope conflicts with observed technical completion; preserve historical records and use overlay."
+    },
+    {
+      "id": "M-06",
+      "finding": "Workorder later_Q1 disposition PENDING differs from frozen guide later_11/Q1 SOURCE_PRESENT_REVIEW_PENDING; do not overwrite either historical record without reviewer reconciliation."
+    }
+  ],
+  "nonclaims": [
+    "No independent historical acceptance changes",
+    "No installed runtime activation",
+    "No full elaborated declaration census or kernel proof-term dependency export",
+    "No exhaustive reading/semantic review of all source files",
+    "No merge or release authorization"
+  ]
+}
