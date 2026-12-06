@@ -132,3 +132,39 @@ theorems and are included in the fixed literal replay. The numeric graph
 remains NOT_EVALUATED for coarse CQ1; these are separate formal
 candidate checks, not a released application profile or authenticated
 proof receipt.
+
+## CI repair round 1 — 2026-12-06
+
+Exact failed candidate: `e8d30fa766bdf62b3ef3d3a7b0cda6650656da2e`; synthetic merge `ad605d680a7536cdb95f6159ec899341004c75f8`.
+Research Lean run 47660521262, job 146116756602, failed in
+the pinned research-library build. The subsequent numerical regressions,
+source-generated proofs, negative controls and release evidence were skipped.
+
+Observed primary compiler diagnostics (old source line numbers):
+1. `ApproxQuotientBinding.lean:72:12`: failed to synthesize
+   `DecidablePred fun c => decode c ∈ E`. The finite-event filter occurs in
+   the theorem type, before its tactic proof's `classical` is available.
+   Use the same theorem-local `open Classical in` pattern as the existing
+   qualified `realized_kernel_real` provider.
+2. `ApproxQuotientBinding.lean:209:6`: type mismatch from
+   `add_le_add_left` in the three-edge budget; the installed lemma
+   added the common term on the opposite side to the target. Establish
+   the explicit inner absolute-value triangle inequality and combine
+   it with linear arithmetic.
+
+The projected-event TV warning was downstream of the failed declaration,
+not an accepted proof placeholder. Both repairs preserve theorem statements,
+the geometric envelope, source identity conditions, exact arithmetic
+fixtures and all declared compiler/negative targets. No frozen provider,
+workflow, registry, release or application file is changed.
+
+Qualification sequence: rerun the pinned research build, inspect any
+new diagnostics in the previously blocked dependent modules, run all
+existing integrated regressions and strict generated-source audits, then
+require the six workflows on the exact new candidate head. #147 is now
+merged at `3eb92d7202a562b702bd52f9c8a191716ac1c361`; its research-library build and transitive axiom
+audit passed, while integrated regressions were running at observation.
+Its full merged-main qualification remains pending.
+
+This is a source repair, not observed compiler success or independent
+acceptance. The original source-anchored baseline is preserved.

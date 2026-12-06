@@ -66,6 +66,7 @@ theorem realizedProjection_measurable (q : Fin n → Fin m) :
 
 /-- All fine rows are projected by their actual fiber mass, not by a
 representative of the source fiber. -/
+open Classical in
 theorem projected_kernel_real (K : RationalMarkovMatrix n) (q : Fin n → Fin m)
     (y : Fin n) (E : Set (JointState Unit (Fin m))) :
     (((realizedModel K).inducedKernel (decode y)).map (realizedProjection q)).real E =
@@ -205,8 +206,9 @@ theorem quotient_three_edge_budget (f g c d x z y : ℝ)
     |c-d| ≤ x+z+y := by
   calc
     |c-d| ≤ |c-f| + |f-d| := abs_sub_le _ _ _
-    _ ≤ |c-f| + (|f-g| + |g-d|) :=
-      add_le_add_left (abs_sub_le _ _ _) _
+    _ ≤ |c-f| + (|f-g| + |g-d|) := by
+      have hstep : |f-d| ≤ |f-g| + |g-d| := abs_sub_le f g d
+      linarith
     _ ≤ x+z+y := by
       rw [abs_sub_comm c f]
       linarith

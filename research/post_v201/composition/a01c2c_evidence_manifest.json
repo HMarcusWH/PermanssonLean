@@ -213,10 +213,10 @@
   },
   "source_blobs": {
     "PermanssonResearch/Composition/ApproxCompositionFixtures.lean": "ca0090e30d6d9760303da0dedc2dd50400ed881f",
-    "PermanssonResearch/Composition/ApproxQuotientBinding.lean": "dfb9c7c33ec35e17b29a098bbd7123e4edee7cb2",
+    "PermanssonResearch/Composition/ApproxQuotientBinding.lean": "424098f4d75128ff1da3855741d19cde56b27526",
     "PermanssonResearch/Composition/ApproxQuotientComposition.lean": "172bf1a85f39cf121e9490766b9d9875acabbf73",
     "PermanssonResearch/Composition/ApproxQuotientFixtures.lean": "eeaf9b3e0ca29a3dd264b0abb72888ae9e621c72",
-    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "694136cceac2589bafe6e667d692cf1e8a342b1b",
+    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "e9cfddbbc9f3da21340bc2cf9dacf8241b04c4db",
     "verification/research/composition/approx_quotient_contracts.py": "f220e28f89004b88baf14ce9dd29bb149f2eb2a2",
     "verification/research/composition/approx_quotient_emit.py": "77b48292317bc27e46aac597107a9726cd550c9b",
     "verification/research/composition/approx_quotient_executor.py": "63718e86adbd0ca74b52df3145e63113022fe198",
@@ -331,5 +331,19 @@
     "No exact GR/PR or empirical identification",
     "Coarse CQ1 requires independent checker gates; numeric graph does not promote certificate status",
     "Fixed literal proof is not generic source-factorization equivalence"
+  ],
+  "ci_repair_observations": [
+    {
+      "failed_head": "e8d30fa766bdf62b3ef3d3a7b0cda6650656da2e",
+      "run": 47660521262,
+      "job": 146116756602,
+      "source_path": "PermanssonResearch/Composition/ApproxQuotientBinding.lean",
+      "diagnostic_lines": [
+        72,
+        209
+      ],
+      "status": "SOURCE_REPAIRED_CI_PENDING",
+      "original_statement_and_targets_preserved": true
+    }
   ]
 }

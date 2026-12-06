@@ -5729,11 +5729,27 @@
         "research_run": 47582229156,
         "research_job": 145869087990,
         "research_tests_passed": 2539,
-        "postmerge_status": "NOT_MERGED",
-        "independent_accepted": false
+        "postmerge_status": "MERGED_MAIN_CI_IN_PROGRESS",
+        "independent_accepted": false,
+        "actual_merge_commit": "3eb92d7202a562b702bd52f9c8a191716ac1c361",
+        "merged_tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+        "merged_main_observation": {
+          "commit": "3eb92d7202a562b702bd52f9c8a191716ac1c361",
+          "tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+          "research_run": 47659087346,
+          "research_job": 146112237613,
+          "research_build_and_axiom_audit": "SUCCESS",
+          "integrated_regressions": "IN_PROGRESS",
+          "passed_workflows": [
+            "Executable verification",
+            "Integrity portability",
+            "Lean"
+          ],
+          "full_qualification": "PENDING"
+        }
       },
       "approx_quotient_candidate": {
-        "status": "SOURCE_CANDIDATE_CI_PENDING",
+        "status": "SOURCE_REPAIRED_CI_PENDING",
         "milestone": "A-01c2c / R4c1–R4c4",
         "predecessor_head": "e00512c499fd91fad0135df8784058e3b15a508c",
         "predecessor_tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
@@ -5804,10 +5820,11 @@
           }
         },
         "remaining": [
-          "actual pinned compiler and integrated numeric execution",
-          "repair actual CI diagnostics if any",
-          "fresh exact-head qualification",
-          "actual #147 and #148 separate merged-main qualification",
+          "fresh pinned compiler build of repaired and previously blocked R4c modules",
+          "integrated numeric and generated proof qualification, including strict negative compiler controls",
+          "actual #147 full merged-main qualification",
+          "fresh exact-head #148 CI",
+          "separate #148 merge authorization and merged-main qualification",
           "generic arbitrary-input Lean reflection outside fixed replay scope",
           "independent review and app activation"
         ],
@@ -5828,7 +5845,47 @@
           ],
           "other_workflows": "QUEUED_AT_OBSERVATION",
           "qualification": "NOT_QUALIFIED"
-        }
+        },
+        "ci_repair_rounds": [
+          {
+            "status": "SOURCE_REPAIRS_COMMITTED_CI_PENDING",
+            "failed_head": "e8d30fa766bdf62b3ef3d3a7b0cda6650656da2e",
+            "failed_synthetic_merge": "ad605d680a7536cdb95f6159ec899341004c75f8",
+            "failed_run": 47660521262,
+            "failed_job": 146116756602,
+            "failed_step": "Build research library and audit its transitive axioms",
+            "diagnostics": [
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientBinding.lean",
+                "line": 72,
+                "message": "failed to synthesize DecidablePred fun c => decode c ∈ E",
+                "repair": "Use theorem-local open Classical in before declaration, following realized_kernel_real in QuantitativeReceipt.lean; retain local classical proof."
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientBinding.lean",
+                "line": 209,
+                "message": "add_le_add_left type mismatch: addition on wrong side",
+                "repair": "Prove explicit triangle bound for f,g,d and combine by linarith without orientation-dependent lemma."
+              }
+            ],
+            "test_disposition": "Integrated numerical regressions, literal replay, axiom completion, and semantic negatives were skipped by failed build; unchanged and still unqualified.",
+            "source_delta": "Two proof elaboration repairs; no theorem statement, numeric input, checker, compiler target, or frozen provider changes.",
+            "main_observation": {
+              "commit": "3eb92d7202a562b702bd52f9c8a191716ac1c361",
+              "tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+              "research_run": 47659087346,
+              "research_job": 146112237613,
+              "research_build_and_axiom_audit": "SUCCESS",
+              "integrated_regressions": "IN_PROGRESS",
+              "passed_workflows": [
+                "Executable verification",
+                "Integrity portability",
+                "Lean"
+              ],
+              "full_qualification": "PENDING"
+            }
+          }
+        ]
       }
     }
   ],
