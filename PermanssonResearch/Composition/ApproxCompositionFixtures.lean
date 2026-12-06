@@ -88,8 +88,12 @@ def coarseKA0 := coarseVary (9/10) (17/20) (by norm_num) (by norm_num) (by norm_
 def coarseKA1 := coarseVary 0 (1/5) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 def approxSubject : FiniteProviderSubject 2 3 2 :=
-  { sixSubject with base := fine0, treated := fine1, approxBase := fineA0,
-    approxTreated := fineA1, kappa := 361/400 }
+  { sixSubject with
+    base := fine0
+    treated := fine1
+    approxBase := fineA0
+    approxTreated := fineA1
+    kappa := 361/400 }
 
 def approxPayload : FiniteProviderPayload 2 3 2 where
   subject := approxSubject

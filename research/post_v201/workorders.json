@@ -5829,7 +5829,7 @@
           }
         },
         "remaining": [
-          "fresh pinned compiler build of repaired composition and previously blocked full R4c fixture",
+          "fresh pinned compiler build of the final typed R4c fixture; confirm disappearance or independently diagnose all three non-reduction errors",
           "integrated numeric and generated proof qualification, including strict negative compiler controls",
           "fresh exact-head #148 CI",
           "separate #148 merge authorization and merged-main qualification",
@@ -5984,6 +5984,65 @@
             ],
             "test_disposition": "Integrated numerical regressions, generated replay, semantic negatives and whole-library axiom audit not reached; all targets retained.",
             "source_delta": "One proof body repaired; no theorem statement, fixture, checker, compiler target or frozen provider changes."
+          },
+          {
+            "status": "SOURCE_REPAIRED_CI_PENDING",
+            "failed_head": "c9809e46f281ecc89f4bfec4c33e12930ee0d7a9",
+            "failed_synthetic_merge": "f2c9fb536beb29739e357a73f0bf6c11f530a912",
+            "failed_run": 47706669216,
+            "failed_job": 146262668986,
+            "failed_step": "Build research library and audit its transitive axioms",
+            "previous_round_outcome": {
+              "ApproxQuotientBinding": "BUILT",
+              "ApproxQuotientFixtures": "BUILT",
+              "ApproxQuotientComposition": "BUILT",
+              "ApproxCompositionFixtures": "FAILED"
+            },
+            "diagnostics": [
+              {
+                "path": "PermanssonResearch/Composition/ApproxCompositionFixtures.lean",
+                "line": 91,
+                "column": 74,
+                "message": "unexpected identifier; expected '}'",
+                "classification": "PRIMARY_PARSE_ERROR",
+                "repair": "Use one-field-per-line structure-update layout after `with`, as in the same fixture's approxGeometry definition; retain sixSubject and every override exactly."
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxCompositionFixtures.lean",
+                "line": 175,
+                "column": 2,
+                "message": "Tactic decide failed because the Decidable instance did not reduce to isTrue or isFalse",
+                "declaration": "approx_cq1",
+                "classification": "LIKELY_CASCADE_FROM_MALFORMED_APPROXSUBJECT_REQUIRES_FRESH_COMPILER_CONFIRMATION"
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxCompositionFixtures.lean",
+                "line": 200,
+                "column": 2,
+                "message": "Tactic decide failed because the Decidable instance did not reduce to isTrue or isFalse",
+                "declaration": "approx_composition_checked",
+                "classification": "LIKELY_CASCADE_FROM_MALFORMED_APPROXSUBJECT_REQUIRES_FRESH_COMPILER_CONFIRMATION"
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxCompositionFixtures.lean",
+                "line": 292,
+                "column": 2,
+                "message": "Tactic decide failed because the Decidable instance did not reduce to isTrue or isFalse",
+                "declaration": "approx_wrong_label_numeric_gate_pass",
+                "classification": "LIKELY_CASCADE_FROM_MALFORMED_APPROXSUBJECT_REQUIRES_FRESH_COMPILER_CONFIRMATION"
+              }
+            ],
+            "observed_passed_workflows": [
+              "Lean",
+              "Integrity portability",
+              "Research integrity"
+            ],
+            "observed_queued_workflows": [
+              "Executable verification",
+              "Application contract"
+            ],
+            "test_disposition": "Integrated numerical regressions, generated replay, semantic negatives and whole-library axiom audit not reached; all targets retained.",
+            "source_delta": "One structure update reformatted; no literal value, theorem statement, proof obligation, checker, compiler target or frozen provider changes."
           }
         ],
         "regression_hardening": {

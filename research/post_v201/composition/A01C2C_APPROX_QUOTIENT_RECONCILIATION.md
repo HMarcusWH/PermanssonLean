@@ -301,3 +301,31 @@ No new Lean changes, mathematical assumptions, application activation,
 workflow changes or qualification claims. Full composition, static and
 generated compiler replay, all 24 test methods and all six exact-head
 workflows remain mandatory.
+
+## CI repair round 4 — 2026-12-07
+
+Exact failed candidate `c9809e46f281ecc89f4bfec4c33e12930ee0d7a9`; synthetic merge `f2c9fb536beb29739e357a73f0bf6c11f530a912`.
+Research Lean run 47706669216, job 146262668986, compiled
+ApproxQuotientBinding, ApproxQuotientFixtures and ApproxQuotientComposition.
+In particular, the round-3 constitutive-margin infimum repair compiled.
+The remaining failed module is ApproxCompositionFixtures.lean.
+
+Observed first error at 91:74: unexpected identifier; expected '}' in the
+multiline approxSubject structure update. Change that definition to the
+one-field-per-line layout used by the same module's approxGeometry update.
+Keep sixSubject as the source, all four model overrides, and kappa=361/400
+unchanged. Three decide +kernel non-reduction diagnostics at 175, 200
+and 292 occur in approx_cq1, approx_composition_checked and
+approx_wrong_label_numeric_gate_pass. These depend on approxSubject,
+so are likely consequences of the malformed definition. They are not
+observed false propositions; a fresh build must establish whether any
+remain independent failures. Do not edit their proof obligations or
+replace kernel reduction with an unchecked computation.
+
+At observation, three other exact-head workflows had passed and two
+were queued. The integrated regressions, literal replay, strict
+negative controls and whole-library axiom audit were skipped after the
+build failure. No mathematical formula, literal fixture value, checker,
+protected source, or test target is weakened. Refresh only changed
+candidate pins. The three compiled R4c modules remain byte-identical.
+Full #148 qualification remains pending.

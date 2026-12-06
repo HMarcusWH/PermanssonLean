@@ -212,11 +212,11 @@
     "verification/research/test_x1_normalized_literal_mutation.py": "0d441de6417c2f485f75f2cd0b105c02b1b0d717"
   },
   "source_blobs": {
-    "PermanssonResearch/Composition/ApproxCompositionFixtures.lean": "ca0090e30d6d9760303da0dedc2dd50400ed881f",
+    "PermanssonResearch/Composition/ApproxCompositionFixtures.lean": "191254bcb244e7a6d36b712eef931e0123e65a43",
     "PermanssonResearch/Composition/ApproxQuotientBinding.lean": "099cabde76b5e78107df31df4059b004efa71d0b",
     "PermanssonResearch/Composition/ApproxQuotientComposition.lean": "9fccfbb0542aeae5a54c693b9b9a2c09a9916dac",
     "PermanssonResearch/Composition/ApproxQuotientFixtures.lean": "eeaf9b3e0ca29a3dd264b0abb72888ae9e621c72",
-    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "b5b6ae3da33ca8589f760c4a2a71153be0ae32e4",
+    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "aaa9376a4e8f3b96ea4e72bd6eac07e3d5132a74",
     "verification/research/composition/approx_quotient_contracts.py": "f220e28f89004b88baf14ce9dd29bb149f2eb2a2",
     "verification/research/composition/approx_quotient_emit.py": "77b48292317bc27e46aac597107a9726cd550c9b",
     "verification/research/composition/approx_quotient_executor.py": "63718e86adbd0ca74b52df3145e63113022fe198",
@@ -369,6 +369,22 @@
       "status": "SOURCE_REPAIRED_CI_PENDING",
       "original_statement_and_targets_preserved": true,
       "previous_binding_and_role_fixture_built": true
+    },
+    {
+      "failed_head": "c9809e46f281ecc89f4bfec4c33e12930ee0d7a9",
+      "run": 47706669216,
+      "job": 146262668986,
+      "source_path": "PermanssonResearch/Composition/ApproxCompositionFixtures.lean",
+      "diagnostic_lines": [
+        91,
+        175,
+        200,
+        292
+      ],
+      "status": "SOURCE_REPAIRED_CI_PENDING",
+      "original_statement_and_targets_preserved": true,
+      "previous_three_modules_built": true,
+      "cascade_diagnostics_require_confirmation": true
     }
   ],
   "regression_hardening_observation": {
