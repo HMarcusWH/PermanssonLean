@@ -216,7 +216,7 @@
     "PermanssonResearch/Composition/ApproxQuotientBinding.lean": "099cabde76b5e78107df31df4059b004efa71d0b",
     "PermanssonResearch/Composition/ApproxQuotientComposition.lean": "172bf1a85f39cf121e9490766b9d9875acabbf73",
     "PermanssonResearch/Composition/ApproxQuotientFixtures.lean": "eeaf9b3e0ca29a3dd264b0abb72888ae9e621c72",
-    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "5d183d6fc4d3cfdaf7181d8ce5c391eb0d00c039",
+    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "d9f61f63c87e2840979ec16fe58c0f8546c4d3e4",
     "verification/research/composition/approx_quotient_contracts.py": "f220e28f89004b88baf14ce9dd29bb149f2eb2a2",
     "verification/research/composition/approx_quotient_emit.py": "77b48292317bc27e46aac597107a9726cd550c9b",
     "verification/research/composition/approx_quotient_executor.py": "63718e86adbd0ca74b52df3145e63113022fe198",
@@ -224,10 +224,10 @@
     "verification/research/composition/approx_quotient_role_producer.py": "6bffdf1b79a3584d0afed5900066d443ed3c6f9b",
     "verification/research/composition/approx_quotient_role_verifier.py": "d2836d9d663fe89be0c1e5b61303e018f0500fdd",
     "verification/research/composition/approx_quotient_verifier.py": "5abbbc12524d673c40e3bbb9751b7d93d4d24e21",
-    "verification/research/test_composition_approx_quotient.py": "c9e64350fa57def298835e7f57958484aa89bb3c",
-    "verification/research/test_composition_approx_quotient_role.py": "d00ec9f663525485a1f4d05887988d6dc9d9e674"
+    "verification/research/test_composition_approx_quotient.py": "d50a8fc2d96f765f04658f5a453d8a4fa37084d7",
+    "verification/research/test_composition_approx_quotient_role.py": "25e7849ab88d2648c14b7913ac876ed897e818bb"
   },
-  "compiler_driver_blob": "a76ecb41ab4550a072a00811b5e8342fec34cb79",
+  "compiler_driver_blob": "f316e9432dd96d78b47e9939d4327e68cd13ae86",
   "declarations": [
     "PermanssonResearch.Composition.checkApproxRole_sound",
     "PermanssonResearch.Composition.fiberMass_sum",
@@ -358,5 +358,24 @@
       "status": "SOURCE_REPAIRED_CI_PENDING",
       "original_statement_and_targets_preserved": true
     }
-  ]
+  ],
+  "regression_hardening_observation": {
+    "head_observed": "5bdaf4c5717ff142d3eb4e0abc7b77d6e4046e41",
+    "actual_execution": false,
+    "existing_tests_preserved": true,
+    "work_units": {
+      "r1r2": 17,
+      "r3": 28,
+      "r4c_roles": 304,
+      "r4c_aggregate": 11,
+      "per_pass": 360,
+      "proposal_and_verification": 720
+    },
+    "prefix_tv_h2": {
+      "k0": "39/400",
+      "k1": "1/10",
+      "a0": "7/80",
+      "a1": "1/5"
+    }
+  }
 }

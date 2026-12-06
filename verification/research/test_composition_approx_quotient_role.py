@@ -44,6 +44,27 @@ def literal_path_sum(M,start,allowed,h):
         total+=mass
     return total
 
+def literal_projected_path_law(M,start,h,projection):
+    """Enumerate the complete point-started prefix law, not just survival."""
+    masses={}
+    for tail in product(range(len(M)),repeat=h):
+        path=(start,)+tail
+        mass=F(1)
+        for i,j in zip(path,path[1:]):
+            mass*=M[i][j]
+        key=tuple(projection[i] for i in path)
+        masses[key]=masses.get(key,F(0))+mass
+    if sum(masses.values(),F(0))!=1:
+        raise AssertionError("independently enumerated prefix law is not normalized")
+    return masses
+
+def literal_prefix_tv(K,C,start,h,projection):
+    """Project actual fine histories before comparing complete prefix laws."""
+    fine=literal_projected_path_law(K,start,h,projection)
+    coarse=literal_projected_path_law(C,projection[start],h,tuple(range(len(C))))
+    support=fine.keys() | coarse.keys()
+    return sum((abs(fine.get(k,F(0))-coarse.get(k,F(0))) for k in support),F(0))/2
+
 class ApproxQuotientRoleTests(unittest.TestCase):
     def test_nonlumpable(self):
         r=propose_role(*args())
@@ -62,6 +83,8 @@ class ApproxQuotientRoleTests(unittest.TestCase):
             for i,c in enumerate(PROJ):
                 self.assertEqual(F(r["fine_table"][t][i]),literal_path_sum(K,i,{0,2},t))
                 self.assertEqual(F(r["coarse_table"][t][c]),literal_path_sum(C,c,{0},t))
+                self.assertLessEqual(literal_prefix_tv(K,C,i,t,PROJ),F(r["envelope"][t]))
+        self.assertEqual(literal_prefix_tv(K,C,2,2,PROJ),F("17/100"))
 
     def test_time_zero(self):
         r=propose_role(*args(0))

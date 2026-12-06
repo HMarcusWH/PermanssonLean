@@ -195,10 +195,16 @@ def run_audit(root,output,timeout=600):
         positive("static",static,DECLS)
         raw=canonical_bytes(fixture())
         wire,checked=execute_approximate_quotient(raw)
-        require(checked["status"]=="VERIFIED_EXACT_RATIONAL_CANDIDATE","independent R4c check")
+        require(checked["status"]=="VERIFIED_EXACT_RATIONAL_CANDIDATE"
+                and checked["checked_nodes"]==14 and checked["shared_work_units"]==720,
+                "independent R4c graph/work check")
         _,upraw,_=parse_request(raw)
         source,meta=emit_approximate_quotient_source(raw,wire)
         require(meta["theorem_qualified_names"]==GEN_DECLS and meta["lean_status"]=="NOT_EXECUTED"
+                and meta["scope"]=="FIXED_NEUTRAL_2x3_TO_1x3_FOUR_ROLE_SOURCE"
+                and meta["origin_authenticated"] is False
+                and meta["independent_acceptance"] is False
+                and meta["empirical_identification"]=="NOT_IDENTIFIED"
                 and meta["request_bytes_sha256"]==digest(raw) and meta["receipt_bytes_sha256"]==digest(wire)
                 and meta["checked_receipt_sha256"]==checked["receipt_sha256"]
                 and meta["upstream_request_bytes_sha256"]==digest(upraw)

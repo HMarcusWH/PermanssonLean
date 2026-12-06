@@ -198,3 +198,40 @@ manifest is not rewritten.
 Round 2 repairs are source candidates only until fresh compiler CI passes.
 The previous failing build skipped all research regression and replay
 steps; these targets are unchanged.
+
+## RP-02 / RP-05–09 — deterministic preflight and regression hardening
+
+The round-2 research workflow (47693488638, head `5bdaf4c5717ff142d3eb4e0abc7b77d6e4046e41`) was still
+queued at inspection, so no additional compiler diagnostic was available.
+Do not rewrite the pending Lean proof on speculation. Preserve all four
+static modules and the previous parser/fiber-sum repair. Implement the
+numerical and replay qualification work now, within the existing test methods.
+
+A separate exact BigInt calculation reconstructed all eight typed fixture
+matrices from the actual source JSON and enumerated the complete normalized
+point-started prefix laws for every fine start and t=0,1,2. Fine histories
+were projected before computing half-L1 TV over the union of supports.
+Horizon-two maxima, in k0,k1,a0,a1 order, are 39/400, 1/10, 7/80, 1/5;
+the respective envelopes are 39/400, 19/100, 39/400, 9/25. All are within
+bounds. The k0 envelope is attained. The full prefix-law test is distinct
+from checking only the survival-property table.
+
+The exact deterministic counter is 17 R1/R2 units, 28 R3 units, 304
+R4c role units and 11 aggregate units per pass: 360 per pass, 720 for
+proposal plus verification. The tests now require success at 720 and
+rejection at 719, and verifier-only success at 360 and rejection at 359.
+This does not change the existing maximum work limit or assert OS
+resource isolation. Tamper controls refresh candidate digests and
+dependent parent digests; altered defects, attained minima (including
+substitution of the lower bound), comparison image and coarse sources
+must still fail independent verification.
+
+The fixed replay verifies the 14-node/720-unit numeric candidate and
+the emitted source scope, exact request/receipt/source identities, and
+non-promotion flags. Existing 24 test methods, 57 static declarations,
+14 generated declarations, seven strict compiler negatives, frozen
+providers and all Lean theorem statements remain unchanged.
+The new assertions have not yet executed in a genuine checkout.
+Current local network probe cannot resolve GitHub, and Lean/Lake are not
+installed. The independent enumeration is a preflight, not a compiler
+or integrated-test receipt.

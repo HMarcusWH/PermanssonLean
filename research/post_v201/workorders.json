@@ -5946,7 +5946,43 @@
               "authenticated_ci_receipt": false
             }
           }
-        ]
+        ],
+        "regression_hardening": {
+          "status": "SOURCE_AUDIT_AND_INDEPENDENT_EXACT_PATH_ENUMERATION_PASS",
+          "head_observed": "5bdaf4c5717ff142d3eb4e0abc7b77d6e4046e41",
+          "research_run": 47693488638,
+          "research_status": "QUEUED",
+          "method": "Read actual fine/coarse predecessor fixtures and exact R4c mutations; reconstruct all eight typed induced matrices with BigInt rationals; enumerate full normalized point-started prefix laws, project fine histories before TV comparison; derive counter charges from exact current source. No local execution of Python or Lean.",
+          "maximum_prefix_tv_h2": {
+            "k0": "39/400",
+            "k1": "1/10",
+            "a0": "7/80",
+            "a1": "1/5"
+          },
+          "geometric_envelopes_h2": {
+            "k0": "39/400",
+            "k1": "19/100",
+            "a0": "39/400",
+            "a1": "9/25"
+          },
+          "work_units": {
+            "r1r2": 17,
+            "r3": 28,
+            "r4c_roles": 304,
+            "r4c_aggregate": 11,
+            "per_pass": 360,
+            "proposal_and_verification": 720
+          },
+          "implementation": [
+            "Independent full-prefix-law TV assertions on every role, start and time, including nonlumpable role fixture",
+            "Exact work budget success/failure boundaries: full 720/719, verifier-only 360/359",
+            "Rehashed malformed role, margin, image and source controls, not merely stale-checksum rejection",
+            "Generated replay metadata and exact numeric graph/work checks"
+          ],
+          "static_lean_changed": false,
+          "existing_test_methods_preserved": true,
+          "qualified": false
+        }
       }
     }
   ],
