@@ -3571,7 +3571,7 @@
     },
     {
       "id": "A-01",
-      "status": "A01C2B_R4_COARSE_CQ1_SOURCE_CANDIDATE_CI_PENDING",
+      "status": "A01C2C_R4_APPROX_QUOTIENT_SOURCE_CANDIDATE_CI_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -5716,6 +5716,449 @@
           "local_full_python_execution": false,
           "local_lean_execution": false,
           "genuine_checkout_census": false
+        }
+      },
+      "coarse_cq1_observation": {
+        "status": "MERGED_MAIN_CI_PASS_CANDIDATE_EXECUTION",
+        "pr": 147,
+        "head": "e00512c499fd91fad0135df8784058e3b15a508c",
+        "synthetic_merge": "bcddeb5d1e27abac8a4ac9931785f1cf2727b1cb",
+        "tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+        "pr_workflows_passed": 6,
+        "pr_workflows_total": 6,
+        "research_run": 47582229156,
+        "research_job": 145869087990,
+        "research_tests_passed": 2539,
+        "postmerge_status": "MERGED_MAIN_CI_PASS",
+        "independent_accepted": false,
+        "actual_merge_commit": "3eb92d7202a562b702bd52f9c8a191716ac1c361",
+        "merged_tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+        "merged_main_observation": {
+          "commit": "3eb92d7202a562b702bd52f9c8a191716ac1c361",
+          "tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+          "research_run": 47659087346,
+          "research_job": 146112237613,
+          "research_status": "SUCCESS",
+          "integrated_regressions": 2539,
+          "static_axiom_records": 23,
+          "generated_axiom_records": 12,
+          "semantic_negatives": 6,
+          "coarse_cq1_candidate_execution": "PASS_CANDIDATE_EXECUTION",
+          "passed_workflows": [
+            "Lean",
+            "Application contract",
+            "Research Lean",
+            "Research integrity",
+            "Integrity portability",
+            "Executable verification"
+          ],
+          "full_qualification": "PASS_ALL_SIX_MERGED_MAIN_WORKFLOWS",
+          "independent_acceptance": false,
+          "authenticated_ci_receipt": false
+        }
+      },
+      "approx_quotient_candidate": {
+        "status": "SOURCE_REPAIRED_CI_PENDING",
+        "milestone": "A-01c2c / R4c1–R4c4",
+        "predecessor_head": "e00512c499fd91fad0135df8784058e3b15a508c",
+        "predecessor_tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+        "actual_upstream_rule": "R3",
+        "comparison_scope": "TWO_DISTINCT_COARSE_COMPARISON_STARTS",
+        "source_scope": "Generic finite realized four-role composition and actual constitutive-margin comparison, separate CQ1 gates, fixed literal eight-model 2x3-to-1x3 replay candidate, inactive R3-based numeric graph",
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false,
+        "active_rules": [],
+        "preflight": {
+          "status": "PASS_INDEPENDENT_EXACT_BIGINT_ARITHMETIC",
+          "method": "Read actual fine and coarse predecessor fixtures, reconstruct eight typed induced matrices from alpha/P/U, enumerate finite path probabilities and verify every role-specific error and complete comparison minima; not a Python or Lean run.",
+          "fixture": {
+            "defects": {
+              "k0": "1/20",
+              "k1": "1/10",
+              "a0": "1/20",
+              "a1": "1/5"
+            },
+            "envelopes": {
+              "k0": "39/400",
+              "k1": "19/100",
+              "a0": "39/400",
+              "a1": "9/25"
+            },
+            "comparison_image": [
+              0,
+              1
+            ],
+            "original": {
+              "fine_effects": [
+                "1",
+                "15/16",
+                "361/400",
+                "15/16"
+              ],
+              "coarse_effects": [
+                "357/400",
+                "15/16"
+              ],
+              "fine_margin": "361/400",
+              "coarse_margin": "357/400",
+              "quotient_budget": "23/80",
+              "coarse_lower_bound": "123/200"
+            },
+            "approximate": {
+              "fine_effects": [
+                "81/100",
+                "1269/1600",
+                "289/400",
+                "1269/1600"
+              ],
+              "coarse_effects": [
+                "273/400",
+                "1269/1600"
+              ],
+              "fine_margin": "289/400",
+              "coarse_margin": "273/400",
+              "quotient_budget": "183/400",
+              "coarse_lower_bound": "53/200"
+            },
+            "inherited_fine_approximate_lower_bound": "57/80",
+            "coarse_approximate_inherited_lower_bound": "51/200",
+            "cross_role_budgets": {
+              "baseline": "77/200",
+              "intervention": "11/20"
+            }
+          }
+        },
+        "remaining": [
+          "fresh pinned generated literal_primitives compiler replay with split proof; preserve the already compiled static R4c modules",
+          "integrated regression qualification, including all seven strict semantic compiler negatives",
+          "fresh exact-head #148 CI",
+          "separate #148 merge authorization and merged-main qualification",
+          "generic arbitrary-input Lean reflection outside fixed replay scope",
+          "independent review and app activation"
+        ],
+        "evidence_manifest": "research/post_v201/composition/a01c2c_evidence_manifest.json",
+        "compiler_targets": {
+          "static": 57,
+          "generated": 14,
+          "negative": 7
+        },
+        "earlier_head_observation": {
+          "head": "7a447ecd04be4aa8316db84e9c7f28f677dd7522",
+          "executed_workflows": [
+            {
+              "name": "Executable verification",
+              "conclusion": "success",
+              "run_id": 47656354109
+            }
+          ],
+          "other_workflows": "QUEUED_AT_OBSERVATION",
+          "qualification": "NOT_QUALIFIED"
+        },
+        "ci_repair_rounds": [
+          {
+            "status": "SOURCE_REPAIRS_COMMITTED_CI_PENDING",
+            "failed_head": "e8d30fa766bdf62b3ef3d3a7b0cda6650656da2e",
+            "failed_synthetic_merge": "ad605d680a7536cdb95f6159ec899341004c75f8",
+            "failed_run": 47660521262,
+            "failed_job": 146116756602,
+            "failed_step": "Build research library and audit its transitive axioms",
+            "diagnostics": [
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientBinding.lean",
+                "line": 72,
+                "message": "failed to synthesize DecidablePred fun c => decode c ∈ E",
+                "repair": "Use theorem-local open Classical in before declaration, following realized_kernel_real in QuantitativeReceipt.lean; retain local classical proof."
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientBinding.lean",
+                "line": 209,
+                "message": "add_le_add_left type mismatch: addition on wrong side",
+                "repair": "Prove explicit triangle bound for f,g,d and combine by linarith without orientation-dependent lemma."
+              }
+            ],
+            "test_disposition": "Integrated numerical regressions, literal replay, axiom completion, and semantic negatives were skipped by failed build; unchanged and still unqualified.",
+            "source_delta": "Two proof elaboration repairs; no theorem statement, numeric input, checker, compiler target, or frozen provider changes.",
+            "main_observation": {
+              "commit": "3eb92d7202a562b702bd52f9c8a191716ac1c361",
+              "tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+              "research_run": 47659087346,
+              "research_job": 146112237613,
+              "research_build_and_axiom_audit": "SUCCESS",
+              "integrated_regressions": "IN_PROGRESS",
+              "passed_workflows": [
+                "Executable verification",
+                "Integrity portability",
+                "Lean"
+              ],
+              "full_qualification": "PENDING"
+            }
+          },
+          {
+            "status": "SOURCE_REPAIRED_CI_PENDING",
+            "failed_head": "cfa03ab46ae2563a2c5c52b75250d72a7d7da5b1",
+            "failed_synthetic_merge": "8588030a5e3205d9e434d992e19d9564a28f721a",
+            "failed_run": 47673153635,
+            "failed_job": 146156756349,
+            "failed_step": "Build research library and audit its transitive axioms",
+            "previous_three_edge_error": "NOT_REPORTED_IN_NEW_BUILD",
+            "diagnostics": [
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientBinding.lean",
+                "line": 68,
+                "message": "unexpected token 'open'; expected 'lemma'",
+                "repair": "Move theorem-local open Classical in before declaration documentation."
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientBinding.lean",
+                "line": 86,
+                "message": "unsolved positive-case sum equality after push_cast",
+                "repair": "Explicit Finset.sum_congr, with extensional membership equality of filters and pointwise reflexivity; handles differing synthesized decidability instances."
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientBinding.lean",
+                "line": 105,
+                "message": "unsolved equality between conditional sums with c ∈ D and decode c ∈ E",
+                "repair": "Prove defining membership equivalence and use pointwise sum congruence with both predicate cases."
+              }
+            ],
+            "test_disposition": "All downstream research tests skipped again; all original theorem statements and execution targets retained.",
+            "main_observation": {
+              "commit": "3eb92d7202a562b702bd52f9c8a191716ac1c361",
+              "tree": "fc9dcc86f812574deebd579a5f15cd2904ec66bb",
+              "research_run": 47659087346,
+              "research_job": 146112237613,
+              "research_status": "SUCCESS",
+              "integrated_regressions": 2539,
+              "static_axiom_records": 23,
+              "generated_axiom_records": 12,
+              "semantic_negatives": 6,
+              "coarse_cq1_candidate_execution": "PASS_CANDIDATE_EXECUTION",
+              "passed_workflows": [
+                "Lean",
+                "Application contract",
+                "Research Lean",
+                "Research integrity",
+                "Integrity portability",
+                "Executable verification"
+              ],
+              "full_qualification": "PASS_ALL_SIX_MERGED_MAIN_WORKFLOWS",
+              "independent_acceptance": false,
+              "authenticated_ci_receipt": false
+            }
+          },
+          {
+            "status": "SOURCE_REPAIRED_CI_PENDING",
+            "failed_head": "bf58a0040a8b3a0be2be7b90cddd53cddf42a87c",
+            "failed_synthetic_merge": "b0a94fbe09fd4129726e2d6e44747fc924239ed0",
+            "failed_run": 47696148660,
+            "failed_job": 146229556017,
+            "failed_step": "Build research library and audit its transitive axioms",
+            "previous_round_outcome": {
+              "ApproxQuotientBinding": "BUILT",
+              "ApproxQuotientFixtures": "BUILT",
+              "ApproxQuotientComposition": "FAILED",
+              "ApproxCompositionFixtures": "BLOCKED"
+            },
+            "diagnostics": [
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientComposition.lean",
+                "line": 332,
+                "column": 19,
+                "message": "Invalid anonymous constructor notation: expected type could not be determined",
+                "repair": "Name the explicitly typed lower-bound predicate on the exact comparison effect image, then use the same expected-type-directed exact le_csInf application as the qualified FiniteScoreReceipt provider."
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxQuotientComposition.lean",
+                "line": 332,
+                "column": 2,
+                "message": "unsolved goals: ℝ",
+                "classification": "CASCADE_FROM_UNTYPED_WITNESS"
+              }
+            ],
+            "observed_passed_workflows": [
+              "Lean",
+              "Integrity portability",
+              "Research integrity",
+              "Application contract",
+              "Executable verification"
+            ],
+            "test_disposition": "Integrated numerical regressions, generated replay, semantic negatives and whole-library axiom audit not reached; all targets retained.",
+            "source_delta": "One proof body repaired; no theorem statement, fixture, checker, compiler target or frozen provider changes."
+          },
+          {
+            "status": "SOURCE_REPAIRED_CI_PENDING",
+            "failed_head": "c9809e46f281ecc89f4bfec4c33e12930ee0d7a9",
+            "failed_synthetic_merge": "f2c9fb536beb29739e357a73f0bf6c11f530a912",
+            "failed_run": 47706669216,
+            "failed_job": 146262668986,
+            "failed_step": "Build research library and audit its transitive axioms",
+            "previous_round_outcome": {
+              "ApproxQuotientBinding": "BUILT",
+              "ApproxQuotientFixtures": "BUILT",
+              "ApproxQuotientComposition": "BUILT",
+              "ApproxCompositionFixtures": "FAILED"
+            },
+            "diagnostics": [
+              {
+                "path": "PermanssonResearch/Composition/ApproxCompositionFixtures.lean",
+                "line": 91,
+                "column": 74,
+                "message": "unexpected identifier; expected '}'",
+                "classification": "PRIMARY_PARSE_ERROR",
+                "repair": "Use one-field-per-line structure-update layout after `with`, as in the same fixture's approxGeometry definition; retain sixSubject and every override exactly."
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxCompositionFixtures.lean",
+                "line": 175,
+                "column": 2,
+                "message": "Tactic decide failed because the Decidable instance did not reduce to isTrue or isFalse",
+                "declaration": "approx_cq1",
+                "classification": "LIKELY_CASCADE_FROM_MALFORMED_APPROXSUBJECT_REQUIRES_FRESH_COMPILER_CONFIRMATION"
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxCompositionFixtures.lean",
+                "line": 200,
+                "column": 2,
+                "message": "Tactic decide failed because the Decidable instance did not reduce to isTrue or isFalse",
+                "declaration": "approx_composition_checked",
+                "classification": "LIKELY_CASCADE_FROM_MALFORMED_APPROXSUBJECT_REQUIRES_FRESH_COMPILER_CONFIRMATION"
+              },
+              {
+                "path": "PermanssonResearch/Composition/ApproxCompositionFixtures.lean",
+                "line": 292,
+                "column": 2,
+                "message": "Tactic decide failed because the Decidable instance did not reduce to isTrue or isFalse",
+                "declaration": "approx_wrong_label_numeric_gate_pass",
+                "classification": "LIKELY_CASCADE_FROM_MALFORMED_APPROXSUBJECT_REQUIRES_FRESH_COMPILER_CONFIRMATION"
+              }
+            ],
+            "observed_passed_workflows": [
+              "Lean",
+              "Integrity portability",
+              "Research integrity"
+            ],
+            "observed_queued_workflows": [
+              "Executable verification",
+              "Application contract"
+            ],
+            "test_disposition": "Integrated numerical regressions, generated replay, semantic negatives and whole-library axiom audit not reached; all targets retained.",
+            "source_delta": "One structure update reformatted; no literal value, theorem statement, proof obligation, checker, compiler target or frozen provider changes."
+          },
+          {
+            "status": "SOURCE_REPAIRED_CI_PENDING",
+            "failed_head": "e1d67eee49d0916f7bb80b221d8b0d21ada8b107",
+            "failed_synthetic_merge": "5d6ab5df925c9bae396a508370a87e73917dff83",
+            "failed_run": 47717632443,
+            "failed_job": 146297556633,
+            "failed_step": "Run research-only exact rational regressions (CQ-1 and D0)",
+            "diagnostics": [
+              {
+                "path": "ReifiedApproximateQuotient.lean",
+                "line": 48,
+                "column": 2,
+                "declaration": "literal_primitives",
+                "message": "failed to synthesize Decidable for full 24-clause primitive equality conjunction",
+                "repair": "Retain exact theorem proposition, construct its conjunction via 24 explicit proof holes, close each with decide +kernel; leave other conjunctions unchanged."
+              }
+            ],
+            "observed_static_module_exit_codes": {
+              "ApproxQuotientBinding": 0,
+              "ApproxQuotientFixtures": 0,
+              "ApproxQuotientComposition": 0,
+              "ApproxCompositionFixtures": 0
+            },
+            "observed_static_axiom_records": 57,
+            "observed_r4c_test_methods_passed": 23,
+            "observed_r4c_test_methods_error": 1,
+            "observed_generated_compiler_exit_code": 1,
+            "observed_semantic_negatives_executed": 0,
+            "recovered_generated_source_bytes": 80371,
+            "recovered_generated_source_sha256": "aedfd2243539e115e56991914a5f1c271510ab5a7aefd562b15da979f0c2792d",
+            "recovered_generated_log_bytes": 143607,
+            "preflight": "Recovered complete source frames, confirmed all 24 original ordered alpha/P/U clauses; replacement confined to primitive proof body. Isolated proposed Python helper syntax and construction checks passed; no local Lean or full repository execution.",
+            "source_delta": "Emitter proof generation, existing metadata test, evidence manifest, work-order and reconciliation records only; all 4 static Lean modules, 24 test methods, 57 static/14 generated targets and 7 semantic negatives retained.",
+            "qualification": "PENDING_FRESH_EXACT_HEAD_CI"
+          }
+        ],
+        "regression_hardening": {
+          "status": "SOURCE_AUDIT_AND_INDEPENDENT_EXACT_PATH_ENUMERATION_PASS",
+          "head_observed": "5bdaf4c5717ff142d3eb4e0abc7b77d6e4046e41",
+          "research_run": 47693488638,
+          "research_status": "QUEUED",
+          "method": "Read actual fine/coarse predecessor fixtures and exact R4c mutations; reconstruct all eight typed induced matrices with BigInt rationals; enumerate full normalized point-started prefix laws, project fine histories before TV comparison; derive counter charges from exact current source. No local execution of Python or Lean.",
+          "maximum_prefix_tv_h2": {
+            "k0": "39/400",
+            "k1": "1/10",
+            "a0": "7/80",
+            "a1": "1/5"
+          },
+          "geometric_envelopes_h2": {
+            "k0": "39/400",
+            "k1": "19/100",
+            "a0": "39/400",
+            "a1": "9/25"
+          },
+          "work_units": {
+            "r1r2": 17,
+            "r3": 28,
+            "r4c_roles": 304,
+            "r4c_aggregate": 11,
+            "per_pass": 360,
+            "proposal_and_verification": 720
+          },
+          "implementation": [
+            "Independent full-prefix-law TV assertions on every role, start and time, including nonlumpable role fixture",
+            "Exact work budget success/failure boundaries: full 720/719, verifier-only 360/359",
+            "Rehashed malformed role, margin, image and source controls, not merely stale-checksum rejection",
+            "Generated replay metadata and exact numeric graph/work checks"
+          ],
+          "static_lean_changed": false,
+          "existing_test_methods_preserved": true,
+          "qualified": false
+        },
+        "typed_fiber_contract_repair": {
+          "status": "PASS_ISOLATED_ROLE_TESTS_AND_REPRODUCTION_NOT_FULL_CHECKOUT",
+          "head_observed": "998f824ade29b88118f585f9f3c787dd8499b244",
+          "research_run": 47705804215,
+          "research_job": 146259960454,
+          "research_status": "QUEUED",
+          "scope": "R4c1 direct role verifier, not integrated parser bypass",
+          "method": "Manually materialized five byte-exact Git source files, verified all five Git blob SHA-1 identities, and supplied exact killed_survival/MAX_BITS and require/keys function extracts from the pinned upstream sources in an isolated Python harness. Ran the actual nine role tests before and after the patch. Full checkout and Lean execution unavailable.",
+          "original_verified_blobs": {
+            "verification/research/composition/approx_quotient_role_producer.py": "6bffdf1b79a3584d0afed5900066d443ed3c6f9b",
+            "verification/research/composition/approx_quotient_role_verifier.py": "d2836d9d663fe89be0c1e5b61303e018f0500fdd",
+            "verification/research/test_composition_approx_quotient_role.py": "25e7849ab88d2648c14b7913ac876ed897e818bb",
+            "apps/permansson/application-successor/src/permansson_app/identity.py": "eaf0e4c2ce348df50c1b1b9cc46b30d08ac1b5d9",
+            "apps/permansson/application-successor/src/permansson_app/errors.py": "4ad1889909303b2e4633a1176af7451d7eafa316"
+          },
+          "upstream_extract_sources": {
+            "apps/permansson/application-successor/src/permansson_app/engines/cq1.py": "1c41a68635905258bc977dea22c31efc2b23d8a9",
+            "verification/research/composition/contracts.py": "3655a15e7be4ae07a94bbd1ac51c8bb2e1019152"
+          },
+          "baseline": {
+            "tests_passed": 9,
+            "boolean_alias": "ACCEPTED",
+            "fraction_alias": "ACCEPTED",
+            "float_alias": "ACCEPTED",
+            "none_container": "TypeError",
+            "integer_group": "TypeError"
+          },
+          "repair": "Check exact list/tuple shape, group count, nonempty groups, exact int index type and bounds before checking ordered equality against projection-derived fibers.",
+          "after": {
+            "tests_passed": 9,
+            "reproduced_invalid_cases_rejected": 5,
+            "total_invalid_fiber_subcases": 9,
+            "valid_list_representation": "ACCEPTED",
+            "expected_error": "AppError(COMPOSITION_CONTRACT)",
+            "tested_blobs": {
+              "verification/research/composition/approx_quotient_role_verifier.py": "4433ac406497feb8dc208d30d97532ca1eb06f6c",
+              "verification/research/test_composition_approx_quotient_role.py": "6e1ba94b553ba024e0913ee1bc009ec5ab980ec6"
+            }
+          },
+          "qualification": "NOT_INTEGRATED_OR_COMPILER_QUALIFIED",
+          "lean_source_changed": false,
+          "independent_acceptance": false,
+          "authenticated_ci_receipt": false
         }
       }
     }
