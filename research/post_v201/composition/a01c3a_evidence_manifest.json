@@ -256,7 +256,7 @@
     "PermanssonResearch/Composition/BeliefResidenceFixtures.lean": "d9311de2202cce9a728a0fda896ba09c11a18228",
     "verification/research/composition/belief_residence_trace.py": "e02e13d75b6876d2e48a7d60ba2dec199d3a9e0e",
     "verification/research/test_composition_belief_residence.py": "e4cb63a45b64162191428f9857df9787f2830351",
-    "research/post_v201/composition/A01C3A_BELIEF_RESIDENCE_RECONCILIATION.md": "68b1456c8fd6f333b104865228c33dce55e25a8f"
+    "research/post_v201/composition/A01C3A_BELIEF_RESIDENCE_RECONCILIATION.md": "53d029d242bbb3140cac0a6267244235e735864f"
   },
   "compiler_driver_blob": "231d507287f91e3cb45a9ad61ea1bddbc0d33041",
   "declarations": [
@@ -313,5 +313,68 @@
     "No arbitrary external model or numeric optimum certificate",
     "No empirical identification or exact GR/PR",
     "No full R5 acceptance from trace tests"
-  ]
+  ],
+  "merged_main_reconciliation": {
+    "predecessor": {
+      "status": "MERGED_MAIN_REPLAY_PENDING",
+      "pr": 148,
+      "qualified_head": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+      "actual_merge_commit": "30e114f10e9ff0f4386ca74b601d311cbc793007",
+      "qualified_tree": "f55c79bd83b39a185117cef8e49842b53f70e5e7",
+      "comparison": {
+        "base": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+        "head": "30e114f10e9ff0f4386ca74b601d311cbc793007",
+        "ahead_by": 1,
+        "behind_by": 0,
+        "changed_paths": 0,
+        "method": "GitHub ancestor-to-descendant compare; direct tree field not returned by connector"
+      },
+      "postmerge_workflows": [
+        {
+          "name": "Research Lean",
+          "id": 47828690739,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Integrity portability",
+          "id": 47828691067,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Lean",
+          "id": 47828690790,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Research integrity",
+          "id": 47828690815,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Executable verification",
+          "id": 47828690781,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Application contract",
+          "id": 47828690828,
+          "status": "queued",
+          "conclusion": null
+        }
+      ],
+      "merged_main_qualified": false,
+      "independent_accepted": false,
+      "authenticated_ci_receipt": false
+    },
+    "original_successor_head": "928c92d5a747025079ff1bc07f1619ca79ea5092",
+    "original_successor_tree": "91039b75fe7cf271c3628840fb5cc462b45ac37e",
+    "merge_method": "two-parent merge commit with only additive reconciliation metadata changed from original successor",
+    "historical_provider_baseline_retained": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+    "qualification": "FRESH_PR_AND_MERGED_MAIN_REPLAY_REQUIRED"
+  }
 }

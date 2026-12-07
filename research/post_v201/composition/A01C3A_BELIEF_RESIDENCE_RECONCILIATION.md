@@ -67,3 +67,31 @@ horizon, menu, observation, prior and event identities. Retain the distinction
 between observation-history and full-state-information policy classes.
 Only after those gates may R5 be called complete. No active registry, installed
 application, protected source, independent acceptance, or publication change.
+
+## Merged-main reconciliation — 2026-12-07
+
+The owner authorized integration of PR #148. GitHub merged the exact qualified
+head `d350d99bca7ab3011aa7f706ed13003629135ac8` into main as `30e114f10e9ff0f4386ca74b601d311cbc793007`.
+The GitHub comparison from qualified head to actual merge reports one added
+commit, zero behind and zero changed paths. The qualified provider baseline
+and historical source pins are deliberately retained. The connector does not
+return the actual merge tree field; the source-equivalence observation is
+based on the complete ancestor-to-descendant comparison. The actual merged
+commit must be checked by the existing source-bound CI replay.
+
+The six merged-main workflow observations are:
+- Research Lean: run 47828690739 — queued
+- Integrity portability: run 47828691067 — queued
+- Lean: run 47828690790 — queued
+- Research integrity: run 47828690815 — queued
+- Executable verification: run 47828690781 — queued
+- Application contract: run 47828690828 — queued
+
+PR #149 is reconciled by incorporating the actual #148 merge commit as an
+additional parent while preserving its original mathematical modules, tests,
+compiler driver and provider pins. Only this reconciliation document, the
+manifest's updated document blob and additive evidence, and the work-order
+ledger are changed. All earlier candidate observations remain historical.
+No merged-main qualification, independent acceptance, or new application
+activation is asserted. Fresh PR CI must pass before successor integration;
+actual #148 merged-main qualification remains mandatory.
