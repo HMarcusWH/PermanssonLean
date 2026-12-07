@@ -5829,8 +5829,8 @@
           }
         },
         "remaining": [
-          "fresh pinned compiler build of the final typed R4c fixture; confirm disappearance or independently diagnose all three non-reduction errors",
-          "integrated numeric and generated proof qualification, including strict negative compiler controls",
+          "fresh pinned generated literal_primitives compiler replay with split proof; preserve the already compiled static R4c modules",
+          "integrated regression qualification, including all seven strict semantic compiler negatives",
           "fresh exact-head #148 CI",
           "separate #148 merge authorization and merged-main qualification",
           "generic arbitrary-input Lean reflection outside fixed replay scope",
@@ -6043,6 +6043,41 @@
             ],
             "test_disposition": "Integrated numerical regressions, generated replay, semantic negatives and whole-library axiom audit not reached; all targets retained.",
             "source_delta": "One structure update reformatted; no literal value, theorem statement, proof obligation, checker, compiler target or frozen provider changes."
+          },
+          {
+            "status": "SOURCE_REPAIRED_CI_PENDING",
+            "failed_head": "e1d67eee49d0916f7bb80b221d8b0d21ada8b107",
+            "failed_synthetic_merge": "5d6ab5df925c9bae396a508370a87e73917dff83",
+            "failed_run": 47717632443,
+            "failed_job": 146297556633,
+            "failed_step": "Run research-only exact rational regressions (CQ-1 and D0)",
+            "diagnostics": [
+              {
+                "path": "ReifiedApproximateQuotient.lean",
+                "line": 48,
+                "column": 2,
+                "declaration": "literal_primitives",
+                "message": "failed to synthesize Decidable for full 24-clause primitive equality conjunction",
+                "repair": "Retain exact theorem proposition, construct its conjunction via 24 explicit proof holes, close each with decide +kernel; leave other conjunctions unchanged."
+              }
+            ],
+            "observed_static_module_exit_codes": {
+              "ApproxQuotientBinding": 0,
+              "ApproxQuotientFixtures": 0,
+              "ApproxQuotientComposition": 0,
+              "ApproxCompositionFixtures": 0
+            },
+            "observed_static_axiom_records": 57,
+            "observed_r4c_test_methods_passed": 23,
+            "observed_r4c_test_methods_error": 1,
+            "observed_generated_compiler_exit_code": 1,
+            "observed_semantic_negatives_executed": 0,
+            "recovered_generated_source_bytes": 80371,
+            "recovered_generated_source_sha256": "aedfd2243539e115e56991914a5f1c271510ab5a7aefd562b15da979f0c2792d",
+            "recovered_generated_log_bytes": 143607,
+            "preflight": "Recovered complete source frames, confirmed all 24 original ordered alpha/P/U clauses; replacement confined to primitive proof body. Isolated proposed Python helper syntax and construction checks passed; no local Lean or full repository execution.",
+            "source_delta": "Emitter proof generation, existing metadata test, evidence manifest, work-order and reconciliation records only; all 4 static Lean modules, 24 test methods, 57 static/14 generated targets and 7 semantic negatives retained.",
+            "qualification": "PENDING_FRESH_EXACT_HEAD_CI"
           }
         ],
         "regression_hardening": {

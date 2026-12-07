@@ -212,6 +212,21 @@ class ApproxQuotientCompositionTests(unittest.TestCase):
         self.assertIs(meta["independent_acceptance"],False)
         self.assertEqual(meta["empirical_identification"],"NOT_IDENTIFIED")
         self.assertEqual(len(meta["theorem_qualified_names"]),14)
+        # All eight models still contribute their complete alpha/P/U equalities.
+        # Only the proof construction changes: one kernel decision per clause.
+        primitive=source.split("theorem literal_primitives :\n",1)[1].split(
+            "\ntheorem literal_matrices :",1)[0]
+        statement,proof=primitive.split(" := by\n",1)
+        clauses=statement.split(" ∧\n  ")
+        names=("fine0","fine1","fineA0","fineA1",
+               "coarseK0","coarseK1","coarseKA0","coarseKA1")
+        expected=[f"{name}.{field}" for name in names
+                  for field in ("alpha","world","update")]
+        self.assertEqual(len(clauses),24)
+        for clause,field in zip(clauses,expected):
+            self.assertIn(", "+field+" ",clause)
+        self.assertEqual(proof.strip(),
+                         "refine ⟨"+", ".join(["?_"]*24)+"⟩\n  all_goals decide +kernel")
         self.assertIn("literal_role_defects",source)
         self.assertIn("literal_coarse_approximate",source)
         self.assertIn("literal_actual_approximate_margin",source)

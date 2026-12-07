@@ -47,10 +47,14 @@ def emit_approximate_quotient_source(raw, wire):
         if not dimensions:
             return rat(values)
         return _fin_case(variables[0], [nest(x, dimensions[1:], variables[1:]) for x in values], dimensions[0])
-    def conjunction(name, clauses):
+    def conjunction(name, clauses, *, split=False):
         require(bool(clauses), "empty generated declaration")
+        # Avoid synthesizing one Decidable instance for the large primitive
+        # conjunction. Its statement is unchanged; every leaf is kernel checked.
+        proof = (["  refine ⟨" + ", ".join(["?_"] * len(clauses)) + "⟩",
+                  "  all_goals decide +kernel"] if split else ["  decide +kernel"])
         return ["theorem " + name + " :", "  " + " ∧\n  ".join(clauses) + " := by",
-                "  decide +kernel", ""]
+                *proof, ""]
     lines = ["import PermanssonResearch.Composition.ApproxCompositionFixtures", "",
              "namespace " + MODULE,
              "open PermanssonResearch.Composition",
@@ -83,7 +87,7 @@ def emit_approximate_quotient_source(raw, wire):
         lines += [f"theorem literal_{label}_feasibility (s : Fin {size}) (x : Fin 3) (a : Fin 2) :",
                   "  " + " ∧ ".join(f"{n}.feasible s x a" for n in names) + " := by",
                   "  exact ⟨trivial,trivial,trivial,trivial⟩", ""]
-    lines += conjunction("literal_primitives", clauses)
+    lines += conjunction("literal_primitives", clauses, split=True)
     parents = parent_records(got["upstream_receipt"])
     nodes = got["nodes"][:4]
     clauses = []

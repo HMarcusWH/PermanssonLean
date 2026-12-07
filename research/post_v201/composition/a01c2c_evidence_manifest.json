@@ -216,15 +216,15 @@
     "PermanssonResearch/Composition/ApproxQuotientBinding.lean": "099cabde76b5e78107df31df4059b004efa71d0b",
     "PermanssonResearch/Composition/ApproxQuotientComposition.lean": "9fccfbb0542aeae5a54c693b9b9a2c09a9916dac",
     "PermanssonResearch/Composition/ApproxQuotientFixtures.lean": "eeaf9b3e0ca29a3dd264b0abb72888ae9e621c72",
-    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "aaa9376a4e8f3b96ea4e72bd6eac07e3d5132a74",
+    "research/post_v201/composition/A01C2C_APPROX_QUOTIENT_RECONCILIATION.md": "9641a9586f120e569a6c1f98733ea88483b7bbe1",
     "verification/research/composition/approx_quotient_contracts.py": "f220e28f89004b88baf14ce9dd29bb149f2eb2a2",
-    "verification/research/composition/approx_quotient_emit.py": "77b48292317bc27e46aac597107a9726cd550c9b",
+    "verification/research/composition/approx_quotient_emit.py": "b36b06b0334a3752d2e1a81346f9c68b10d9a31a",
     "verification/research/composition/approx_quotient_executor.py": "63718e86adbd0ca74b52df3145e63113022fe198",
     "verification/research/composition/approx_quotient_producer.py": "5da0b02ab550390c49300c71ece13e4043002850",
     "verification/research/composition/approx_quotient_role_producer.py": "6bffdf1b79a3584d0afed5900066d443ed3c6f9b",
     "verification/research/composition/approx_quotient_role_verifier.py": "4433ac406497feb8dc208d30d97532ca1eb06f6c",
     "verification/research/composition/approx_quotient_verifier.py": "5abbbc12524d673c40e3bbb9751b7d93d4d24e21",
-    "verification/research/test_composition_approx_quotient.py": "d50a8fc2d96f765f04658f5a453d8a4fa37084d7",
+    "verification/research/test_composition_approx_quotient.py": "78108c81d36939a1b5fa81577f4b30b440ee4606",
     "verification/research/test_composition_approx_quotient_role.py": "6e1ba94b553ba024e0913ee1bc009ec5ab980ec6"
   },
   "compiler_driver_blob": "f316e9432dd96d78b47e9939d4327e68cd13ae86",
@@ -385,6 +385,20 @@
       "original_statement_and_targets_preserved": true,
       "previous_three_modules_built": true,
       "cascade_diagnostics_require_confirmation": true
+    },
+    {
+      "failed_head": "e1d67eee49d0916f7bb80b221d8b0d21ada8b107",
+      "run": 47717632443,
+      "job": 146297556633,
+      "source_path": "verification/research/composition/approx_quotient_emit.py",
+      "generated_diagnostic": "ReifiedApproximateQuotient.lean:48:2 failed to synthesize Decidable",
+      "status": "SOURCE_REPAIRED_CI_PENDING",
+      "original_statement_and_targets_preserved": true,
+      "static_axiom_records": 57,
+      "r4c_methods_passed": 23,
+      "r4c_methods_error": 1,
+      "semantic_negatives_executed": 0,
+      "repair": "Split literal_primitives into 24 kernel-decided conjuncts without changing its proposition."
     }
   ],
   "regression_hardening_observation": {
