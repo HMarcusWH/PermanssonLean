@@ -1,0 +1,69 @@
+# A-01c3a / R5a — literal residence event composition
+
+Source candidate, not qualified. This is the first R5 submilestone, stacked
+on PR #148 head d350d99bca7ab3011aa7f706ed13003629135ac8, tree
+f55c79bd83b39a185117cef8e49842b53f70e5e7. The actual PR synthetic merge
+c939dac2f9cfec3dc75516f1b375a0462f5d2435 passed all six required workflows.
+Research run 47726917217, job 146327317980, recorded 2563 integrated
+regressions, all 24 R4c methods, 57 static and 14 generated axiom records,
+seven expected mathematical rejections, and 220 source records.
+No independent acceptance or authenticated proof receipt was claimed.
+PR #148 remains unmerged; its actual merged-main qualification is mandatory
+before successor integration. The successor draft targets main solely so
+the unchanged required workflows execute. Do not merge this stacked PR first.
+
+## Actual selected scope
+
+Reuse BeliefMonitor's actual controlled finite kernel, hidden augmented
+monitor, common legal menu and chronological observation-history law. Reuse
+MonitorEventOptimality's trace recursion and the existing compact and
+first-entry monitors, rather than implement another solver. Bind reward
+to the independent retryable block event and independently specified
+first-ever entry event, with the full initial-plus-successors physical word.
+For T+m transitions and duration m, the qualifying block contains m+1
+observations, starting by T. Retryable completion after an earlier failed
+visit is legal only in the retryable language. The two derived specializations
+give a bound for every behavioral observation-history policy in the declared
+common-menu model and an attaining observation tree under that same law.
+A checked trace claim also has direct correspondence to the actual monitor
+scan, not merely an asserted terminal score.
+
+No hidden physical or monitor state is exposed to the policy. The research
+chronology is action / transition / observation; the application
+BeliefTreeReceipt uses initial observation / action / transition, embedded
+by an extra ignored-control initial step. This R5a does not identify those
+two chronologies or accept an application receipt as a research proof.
+No arbitrary external belief input, generic numerical tree optimum,
+composition DAG activation, or new public application profile is included.
+
+## Evidence
+
+Local execution of the two new Python files passed four unittest methods.
+The complete bounded-word loop checks 3076 combinations across both event
+languages, horizons 0..6, all deadline/duration splits and every binary
+physical word, against independent literal block / earliest-entry predicates.
+The checker rejects non-Boolean words and claims, aliased integer types,
+incorrect length, unsupported modes and excessive horizons. These are
+trace-level tests, not an integrated repository test or numeric proof
+of a belief optimum. The exact two locally executed Git blob identities
+are e02e13d75b6876d2e48a7d60ba2dec199d3a9e0e and
+e4cb63a45b64162191428f9857df9787f2830351.
+
+Two new Lean modules, 22 static declaration/axiom targets, five strict
+closed-False compiler negatives and two compiler-driver methods are added.
+The known fixed trace [target,outside,target,target] must separate retryable
+and first-entry completion. Time-zero, post-success physical exit, wrong
+duration, wrong horizon and endpoint substitution are explicitly tested.
+These Lean targets are not yet executed: local DNS and Lean/Lake remain
+unavailable. Existing CI is used without changing its trust profile.
+
+## Remaining R5 work
+
+Qualify the new source; then bind the existing rational belief-tree receipts
+and their actual chronological law with an explicit initial-observation
+chronology correspondence. Add independent exact numerical tree/history
+value checks and the staged R5 composition rule with full input, property,
+horizon, menu, observation, prior and event identities. Retain the distinction
+between observation-history and full-state-information policy classes.
+Only after those gates may R5 be called complete. No active registry, installed
+application, protected source, independent acceptance, or publication change.

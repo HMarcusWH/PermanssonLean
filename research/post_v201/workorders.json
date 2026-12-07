@@ -3571,7 +3571,7 @@
     },
     {
       "id": "A-01",
-      "status": "A01C2C_R4_APPROX_QUOTIENT_SOURCE_CANDIDATE_CI_PENDING",
+      "status": "A01C3A_R5_LITERAL_RESIDENCE_SOURCE_CANDIDATE_CI_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -6160,6 +6160,76 @@
           "independent_acceptance": false,
           "authenticated_ci_receipt": false
         }
+      },
+      "approx_quotient_qualification_observation": {
+        "status": "PASS_PR_CANDIDATE_EXECUTION_AWAITING_MERGED_MAIN",
+        "pr": 148,
+        "head": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+        "synthetic_merge": "c939dac2f9cfec3dc75516f1b375a0462f5d2435",
+        "tree": "f55c79bd83b39a185117cef8e49842b53f70e5e7",
+        "research_run": 47726917217,
+        "research_job": 146327317980,
+        "workflows_passed": 6,
+        "workflows_total": 6,
+        "integrated_regressions": 2563,
+        "r4c_methods": 24,
+        "static_axiom_records": 57,
+        "generated_axiom_records": 14,
+        "semantic_negatives": 7,
+        "source_records": 220,
+        "merged_main_qualified": false,
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
+      },
+      "belief_residence_candidate": {
+        "status": "SOURCE_CANDIDATE_CI_PENDING",
+        "milestone": "A-01c3a / R5a",
+        "baseline": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+        "baseline_tree": "f55c79bd83b39a185117cef8e49842b53f70e5e7",
+        "predecessor": {
+          "status": "PASS_PR_CANDIDATE_EXECUTION_AWAITING_MERGED_MAIN",
+          "pr": 148,
+          "head": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+          "synthetic_merge": "c939dac2f9cfec3dc75516f1b375a0462f5d2435",
+          "tree": "f55c79bd83b39a185117cef8e49842b53f70e5e7",
+          "research_run": 47726917217,
+          "research_job": 146327317980,
+          "workflows_passed": 6,
+          "workflows_total": 6,
+          "integrated_regressions": 2563,
+          "r4c_methods": 24,
+          "static_axiom_records": 57,
+          "generated_axiom_records": 14,
+          "semantic_negatives": 7,
+          "source_records": 220,
+          "merged_main_qualified": false,
+          "independent_accepted": false,
+          "authenticated_ci_receipt": false
+        },
+        "scope": "ACTUAL_OBSERVATION_HISTORY_LAW_LITERAL_RETRYABLE_AND_FIRST_ENTRY_EVENT_BINDING",
+        "chronology": "CONTROL_TRANSITION_OBSERVATION",
+        "application_initial_observation_correspondence": "DEFERRED_R5B",
+        "modules": [
+          "PermanssonResearch/Composition/BeliefResidenceComposition.lean",
+          "PermanssonResearch/Composition/BeliefResidenceFixtures.lean"
+        ],
+        "manifest": "research/post_v201/composition/a01c3a_evidence_manifest.json",
+        "reconciliation": "research/post_v201/composition/A01C3A_BELIEF_RESIDENCE_RECONCILIATION.md",
+        "numeric_tests_passed_locally": 4,
+        "exhaustive_trace_comparisons": 3076,
+        "static_targets": 22,
+        "strict_negative_targets": 5,
+        "compiler_driver_methods": 2,
+        "active_rules": [],
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false,
+        "remaining": [
+          "R5a pinned compiler and integrated CI qualification",
+          "R4c actual merged-main qualification before successor integration",
+          "R5b application observe-first receipt and exact chronological-law bridge",
+          "R5 staged numeric composition DAG, complete identity and independent optimum checks",
+          "whole-run isolation and application release gates"
+        ]
       }
     }
   ],
