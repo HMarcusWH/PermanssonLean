@@ -3571,7 +3571,7 @@
     },
     {
       "id": "A-01",
-      "status": "A01C3B_R5_BOUND_BELIEF_SOURCE_CANDIDATE_CI_PENDING",
+      "status": "A01C3C1_R5_HIDDEN_SUPPORT_FEASIBILITY_SOURCE_CANDIDATE_CI_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -6620,6 +6620,125 @@
           "complete staged R5 composition DAG and resource isolation",
           "A-09 and independent acceptance before application activation"
         ]
+      },
+      "r5a_merged_main_qualification": {
+        "status": "PASS_ALL_SIX_MERGED_MAIN_WORKFLOWS",
+        "commit": "e5455f29cc5b0c93c9110abc2928b5730800f283",
+        "tree": "4666e1f7db7af95a2313b1050f6e62e048e4cbd7",
+        "research_run": 47887597116,
+        "research_job": 146868800662,
+        "workflows_passed": 6,
+        "integrated_regressions": 2569,
+        "research_modules": 766,
+        "r5a_methods": 6,
+        "static_axiom_records": 22,
+        "semantic_negatives": 5,
+        "source_records": 233,
+        "receipt_status": "PASS_CANDIDATE_EXECUTION",
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
+      },
+      "r5b_qualification_and_merge": {
+        "status": "MERGED_PR_QUALIFIED_MAIN_REPLAY_PENDING",
+        "pr": 150,
+        "qualified_head": "f27adefe413f751c5a0207e92b00f9b03f33e1ad",
+        "synthetic_merge": "a1b7bd172a873f216b509492a7b4aba060c88bd9",
+        "actual_merge_commit": "e10273a877ad54176a503ec3f4a37502f3b83d0d",
+        "tree": "b9069f8dad38bf35b195f1ddb531c13d955f6275",
+        "actual_tree_verified_via_git_commit": true,
+        "pr_research_run": 47889759714,
+        "pr_research_job": 146876502153,
+        "pr_workflows_passed": 6,
+        "integrated_regressions": 2580,
+        "research_modules": 767,
+        "r5b_methods": 11,
+        "static_axiom_records": 8,
+        "generated_axiom_records": 17,
+        "semantic_negatives": 5,
+        "source_records": 255,
+        "receipt_status": "PASS_CANDIDATE_EXECUTION",
+        "postmerge_workflows": [
+          {
+            "name": "Application contract",
+            "id": 47922378003,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Research integrity",
+            "id": 47922378057,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Lean",
+            "id": 47922377802,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Integrity portability",
+            "id": 47922377776,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Research Lean",
+            "id": 47922377826,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Executable verification",
+            "id": 47922377873,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "merged_main_qualified": false,
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
+      },
+      "hidden_support_feasibility_candidate": {
+        "status": "SOURCE_CANDIDATE_CI_PENDING",
+        "milestone": "A-01c3c1 / R5c-01",
+        "baseline": "e10273a877ad54176a503ec3f4a37502f3b83d0d",
+        "baseline_tree": "b9069f8dad38bf35b195f1ddb531c13d955f6275",
+        "manifest": "research/post_v201/composition/a01c3c1_evidence_manifest.json",
+        "reconciliation": "research/post_v201/composition/A01C3C1_HIDDEN_SUPPORT_FEASIBILITY_RECONCILIATION.md",
+        "new_modules": [
+          "PermanssonResearch/Composition/BeliefContinuationFeasibility.lean",
+          "PermanssonResearch/Composition/BeliefFeasibilityFixtures.lean"
+        ],
+        "static_targets": 27,
+        "strict_negative_targets": 6,
+        "numeric_tests": 10,
+        "compiler_driver_methods": 2,
+        "expected_integrated_tests": 2592,
+        "expected_research_modules": 769,
+        "local_preflight": {
+          "status": "PASS_ISOLATED_EXACT_PATH_TESTS",
+          "methods_passed": 7,
+          "parameter_comparisons": 36,
+          "source_identity": "EXACT_GIT_BLOBS_MATCH_LOCAL_TESTED_BYTES",
+          "tested_blobs": {
+            "verification/research/composition/belief_feasibility.py": "7247d369e862ea9dc35c87217cde63eb884bbbe4",
+            "verification/research/test_composition_belief_feasibility.py": "5b6526fe262d50bddca8cb6d6eb234dcc751a0cb"
+          },
+          "scope": "standalone reference and independent physical-path enumeration; no Lean or full repository execution"
+        },
+        "scope": "FINITE_COMPLETE_OBSERVATION_HISTORY_POLICY_FEASIBILITY_NEUTRAL_SEPARATORS",
+        "remaining": [
+          "R5b actual merged-main qualification",
+          "R5c-01 actual pinned compiler and integrated CI",
+          "R5c-02 actual-law optimum, attainment and optional blind receipt",
+          "R5c-03 monitor lifting",
+          "R5c-04 through R5c-06 complete DAG, resource isolation, qualification",
+          "R6/R7 and A-09"
+        ],
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false,
+        "active_rules": []
       }
     }
   ],

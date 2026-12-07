@@ -827,6 +827,8 @@ import PermanssonResearch.Composition.ApproxCompositionFixtures
 import PermanssonResearch.Composition.BeliefResidenceComposition
 import PermanssonResearch.Composition.BeliefResidenceFixtures
 import PermanssonResearch.Composition.BoundBeliefComposition
+import PermanssonResearch.Composition.BeliefContinuationFeasibility
+import PermanssonResearch.Composition.BeliefFeasibilityFixtures
 
 /-!
 # PermanssonResearch
