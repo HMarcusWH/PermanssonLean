@@ -39,6 +39,7 @@ def options (i : Fin 3) : Finset (Fin 2) :=
 
 theorem options_exact : AdmittedExactly sourceInput options := by
   unfold AdmittedExactly
+  simp only [sourceInput]
   decide +kernel
 
 def likelihood (reveal : Bool) (x o : Fin 3) : ℚ :=

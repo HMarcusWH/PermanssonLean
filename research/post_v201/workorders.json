@@ -3571,7 +3571,7 @@
     },
     {
       "id": "A-01",
-      "status": "A01C3C1_R5_HIDDEN_SUPPORT_FEASIBILITY_SOURCE_CANDIDATE_CI_PENDING",
+      "status": "A01C3C1_R5_HIDDEN_SUPPORT_FEASIBILITY_REPAIR_SOURCE_CANDIDATE_CI_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -6700,7 +6700,7 @@
         "authenticated_ci_receipt": false
       },
       "hidden_support_feasibility_candidate": {
-        "status": "SOURCE_CANDIDATE_CI_PENDING",
+        "status": "REPAIR_SOURCE_CANDIDATE_CI_PENDING",
         "milestone": "A-01c3c1 / R5c-01",
         "baseline": "e10273a877ad54176a503ec3f4a37502f3b83d0d",
         "baseline_tree": "b9069f8dad38bf35b195f1ddb531c13d955f6275",
@@ -6729,7 +6729,6 @@
         },
         "scope": "FINITE_COMPLETE_OBSERVATION_HISTORY_POLICY_FEASIBILITY_NEUTRAL_SEPARATORS",
         "remaining": [
-          "R5b actual merged-main qualification",
           "R5c-01 actual pinned compiler and integrated CI",
           "R5c-02 actual-law optimum, attainment and optional blind receipt",
           "R5c-03 monitor lifting",
@@ -6738,7 +6737,101 @@
         ],
         "independent_accepted": false,
         "authenticated_ci_receipt": false,
-        "active_rules": []
+        "active_rules": [],
+        "repair_history": [
+          {
+            "id": "RF-01",
+            "status": "REPAIR_SOURCE_CANDIDATE_CI_PENDING",
+            "failed_head": "29b0c1f4b07224c860c0acfceba01cdf800e97b5",
+            "failed_tree": "4aa90c2c520f6ecfcae593c327b9a264dc219eaf",
+            "failed_synthetic_merge": "f77bd5ce42783eef9a4e8a7d5e9db022cec89258",
+            "failed_research_run": 47925636303,
+            "failed_research_job": 147000115278,
+            "failed_workflow_stage": "Build research library and audit its transitive axioms",
+            "failed_workflows": 1,
+            "passed_workflows": 5,
+            "primary_diagnostics": 1,
+            "path": "PermanssonResearch/Composition/BeliefFeasibilityFixtures.lean",
+            "line": 42,
+            "column": 2,
+            "declaration": "options_exact",
+            "diagnostic": "failed to synthesize Decidable for ∀ (y : Fin (1 * 3)) (a : Fin 2), a ∈ options y ↔ sourceInput.feasible (jointIndex.symm y).1 (jointIndex.symm y).2 a",
+            "general_module_compiled": true,
+            "unchanged_general_module_blob": "cbf21d316962df50e70d6e7472077a228653fa0d",
+            "failed_fixture_blob": "1479287369a9830fe9d0fec6407ca10f53d7efda",
+            "repaired_fixture_blob": "868bd84015765b4a830d673f2115ef8b858eadd8",
+            "failed_manifest_blob": "3bd8b506a19e369736f74aaa234bbf170e4b7865",
+            "failed_reconciliation_blob": "fd34dd5a5961564c7352630f561a352eb28d62fd",
+            "old_proof": "theorem options_exact : AdmittedExactly sourceInput options := by\n  unfold AdmittedExactly\n  decide +kernel\n",
+            "new_proof": "theorem options_exact : AdmittedExactly sourceInput options := by\n  unfold AdmittedExactly\n  simp only [sourceInput]\n  decide +kernel\n",
+            "inverse_patch_exact": true,
+            "regression_stage": "SKIPPED_AFTER_BUILD_FAILURE",
+            "proof_statement_changes": 0,
+            "fixture_data_changes": 0,
+            "negative_control_changes": 0,
+            "protected_provider_changes": 0,
+            "local_lean_execution": "NOT_EXECUTED",
+            "qualification": "PENDING_FRESH_EXACT_HEAD_CI"
+          }
+        ]
+      },
+      "r5b_merged_main_qualification": {
+        "status": "PASS_ALL_SIX_MERGED_MAIN_WORKFLOWS",
+        "commit": "e10273a877ad54176a503ec3f4a37502f3b83d0d",
+        "tree": "b9069f8dad38bf35b195f1ddb531c13d955f6275",
+        "research_run": 47922377826,
+        "research_job": 146988566403,
+        "workflows_passed": 6,
+        "workflows": [
+          {
+            "name": "Executable verification",
+            "id": 47922377873,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Application contract",
+            "id": 47922378003,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 47922377776,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research integrity",
+            "id": 47922378057,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lean",
+            "id": 47922377802,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research Lean",
+            "id": 47922377826,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "integrated_regressions": 2580,
+        "research_modules": 767,
+        "r5a_static_axiom_records": 22,
+        "r5a_semantic_negatives": 5,
+        "r5b_static_axiom_records": 8,
+        "r5b_generated_axiom_records": 17,
+        "r5b_semantic_negatives": 5,
+        "r5b_source_records": 255,
+        "receipt_status": "PASS_CANDIDATE_EXECUTION",
+        "merged_main_qualified": true,
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
       }
     }
   ],

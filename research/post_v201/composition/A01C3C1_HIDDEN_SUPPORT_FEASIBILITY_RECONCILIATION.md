@@ -65,3 +65,15 @@ provider changes; no new empirical or independent acceptance claim.
 Next: R5c-02 complete-policy value domination and attainment, optional blind
 receipt and actual source-bound general receipt reflection; R5c-03 monitor
 lifting; R5c-04–06 composition DAG, whole-run isolation and qualification.
+
+## RF-01 — fixture proof elaboration repair
+
+The original candidate 29b0c1f4b07224c860c0acfceba01cdf800e97b5 (tree 4aa90c2c520f6ecfcae593c327b9a264dc219eaf; synthetic merge f77bd5ce42783eef9a4e8a7d5e9db022cec89258) passed five of six workflows. Research Lean run 47925636303, job 147000115278, failed in the initial library build. The complete log contains one primary source error at BeliefFeasibilityFixtures.lean:42:2, theorem options_exact: failed to synthesize Decidable for the projected feasibility predicate. The general BeliefContinuationFeasibility module compiled. All later research regressions and dedicated proof audits were skipped; no mathematical counterexample was established.
+
+The repair adds only `simp only [sourceInput]` between `unfold AdmittedExactly` and `decide +kernel`. This is the source-projection exposure pattern already used in the frozen, qualified application belief emitter. The exact inverse patch restores the entire original fixture file. Old blob 1479287369a9830fe9d0fec6407ca10f53d7efda; replacement 868bd84015765b4a830d673f2115ef8b858eadd8. The general module, all source data, theorem statements, proof targets, six semantic negatives, and test methods are preserved. The historical failed candidate, logs and manifest remain addressable. New source has not yet been compiled; fresh hosted execution is required.
+
+### Effective predecessor status
+
+The earlier pending main-replay observation above is retained as historical evidence. R5b actual merged-main replay is now complete: all six workflows passed at e10273a877ad54176a503ec3f4a37502f3b83d0d, tree b9069f8dad38bf35b195f1ddb531c13d955f6275; Research Lean run 47922377826, job 146988566403. Final full log: 2580 integrated tests OK; 767 research modules covered; R5a 22 static records and five expected mathematical rejections; R5b eight static and seventeen generated records, five expected mathematical rejections, 255 source records, PASS_CANDIDATE_EXECUTION. Both receipts bind the actual merged main and tree. Independent acceptance and authenticated-receipt flags remain false.
+
+R5c-01 repaired candidate qualification targets remain 27 static theorem audits, six semantic negatives, twelve new regression methods, 2592 integrated tests and 769 research modules. No protected workflow, installed application or registry change.
