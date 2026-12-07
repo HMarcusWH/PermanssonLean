@@ -3571,7 +3571,7 @@
     },
     {
       "id": "A-01",
-      "status": "A01C2C_R4_APPROX_QUOTIENT_SOURCE_CANDIDATE_CI_PENDING",
+      "status": "A01C3A_R5_LITERAL_RESIDENCE_SOURCE_REPAIRED_CI_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -6160,6 +6160,278 @@
           "independent_acceptance": false,
           "authenticated_ci_receipt": false
         }
+      },
+      "approx_quotient_qualification_observation": {
+        "status": "PASS_PR_CANDIDATE_EXECUTION_AWAITING_MERGED_MAIN",
+        "pr": 148,
+        "head": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+        "synthetic_merge": "c939dac2f9cfec3dc75516f1b375a0462f5d2435",
+        "tree": "f55c79bd83b39a185117cef8e49842b53f70e5e7",
+        "research_run": 47726917217,
+        "research_job": 146327317980,
+        "workflows_passed": 6,
+        "workflows_total": 6,
+        "integrated_regressions": 2563,
+        "r4c_methods": 24,
+        "static_axiom_records": 57,
+        "generated_axiom_records": 14,
+        "semantic_negatives": 7,
+        "source_records": 220,
+        "merged_main_qualified": false,
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
+      },
+      "belief_residence_candidate": {
+        "status": "SOURCE_REPAIRED_CI_PENDING",
+        "milestone": "A-01c3a / R5a",
+        "baseline": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+        "baseline_tree": "f55c79bd83b39a185117cef8e49842b53f70e5e7",
+        "predecessor": {
+          "status": "PASS_PR_CANDIDATE_EXECUTION_AWAITING_MERGED_MAIN",
+          "pr": 148,
+          "head": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+          "synthetic_merge": "c939dac2f9cfec3dc75516f1b375a0462f5d2435",
+          "tree": "f55c79bd83b39a185117cef8e49842b53f70e5e7",
+          "research_run": 47726917217,
+          "research_job": 146327317980,
+          "workflows_passed": 6,
+          "workflows_total": 6,
+          "integrated_regressions": 2563,
+          "r4c_methods": 24,
+          "static_axiom_records": 57,
+          "generated_axiom_records": 14,
+          "semantic_negatives": 7,
+          "source_records": 220,
+          "merged_main_qualified": false,
+          "independent_accepted": false,
+          "authenticated_ci_receipt": false
+        },
+        "scope": "ACTUAL_OBSERVATION_HISTORY_LAW_LITERAL_RETRYABLE_AND_FIRST_ENTRY_EVENT_BINDING",
+        "chronology": "CONTROL_TRANSITION_OBSERVATION",
+        "application_initial_observation_correspondence": "DEFERRED_R5B",
+        "modules": [
+          "PermanssonResearch/Composition/BeliefResidenceComposition.lean",
+          "PermanssonResearch/Composition/BeliefResidenceFixtures.lean"
+        ],
+        "manifest": "research/post_v201/composition/a01c3a_evidence_manifest.json",
+        "reconciliation": "research/post_v201/composition/A01C3A_BELIEF_RESIDENCE_RECONCILIATION.md",
+        "numeric_tests_passed_locally": 4,
+        "exhaustive_trace_comparisons": 3076,
+        "static_targets": 22,
+        "strict_negative_targets": 5,
+        "compiler_driver_methods": 2,
+        "active_rules": [],
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false,
+        "remaining": [
+          "R5a reward-binding proof repair: fresh pinned compiler, 22 static targets, five strict semantic negatives and integrated CI qualification",
+          "R4c actual merged-main qualification before successor integration",
+          "R5b application observe-first receipt and exact chronological-law bridge",
+          "R5 staged numeric composition DAG, complete identity and independent optimum checks",
+          "whole-run isolation and application release gates"
+        ],
+        "merged_main_reconciliation": {
+          "predecessor": {
+            "status": "MERGED_MAIN_REPLAY_PENDING",
+            "pr": 148,
+            "qualified_head": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+            "actual_merge_commit": "30e114f10e9ff0f4386ca74b601d311cbc793007",
+            "qualified_tree": "f55c79bd83b39a185117cef8e49842b53f70e5e7",
+            "comparison": {
+              "base": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+              "head": "30e114f10e9ff0f4386ca74b601d311cbc793007",
+              "ahead_by": 1,
+              "behind_by": 0,
+              "changed_paths": 0,
+              "method": "GitHub ancestor-to-descendant compare; direct tree field not returned by connector"
+            },
+            "postmerge_workflows": [
+              {
+                "name": "Research Lean",
+                "id": 47828690739,
+                "status": "queued",
+                "conclusion": null
+              },
+              {
+                "name": "Integrity portability",
+                "id": 47828691067,
+                "status": "queued",
+                "conclusion": null
+              },
+              {
+                "name": "Lean",
+                "id": 47828690790,
+                "status": "queued",
+                "conclusion": null
+              },
+              {
+                "name": "Research integrity",
+                "id": 47828690815,
+                "status": "queued",
+                "conclusion": null
+              },
+              {
+                "name": "Executable verification",
+                "id": 47828690781,
+                "status": "queued",
+                "conclusion": null
+              },
+              {
+                "name": "Application contract",
+                "id": 47828690828,
+                "status": "queued",
+                "conclusion": null
+              }
+            ],
+            "merged_main_qualified": false,
+            "independent_accepted": false,
+            "authenticated_ci_receipt": false
+          },
+          "original_successor_head": "928c92d5a747025079ff1bc07f1619ca79ea5092",
+          "original_successor_tree": "91039b75fe7cf271c3628840fb5cc462b45ac37e",
+          "merge_method": "two-parent merge commit with only additive reconciliation metadata changed from original successor",
+          "historical_provider_baseline_retained": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+          "qualification": "FRESH_PR_AND_MERGED_MAIN_REPLAY_REQUIRED"
+        },
+        "ci_repair_rounds": [
+          {
+            "status": "SOURCE_REPAIRED_CI_PENDING",
+            "failed_head": "d1650c0ef72e6c88a0f5949def493534d7b00366",
+            "failed_synthetic_merge": "3be66c5739957d3feb875b23060bc821ef0b0b52",
+            "failed_run": 47829077275,
+            "failed_job": 146662888430,
+            "failed_step": "Build research library and audit its transitive axioms",
+            "diagnostics": [
+              {
+                "path": "PermanssonResearch/Composition/BeliefResidenceComposition.lean",
+                "line": 147,
+                "column": 2,
+                "declaration": "retry_trace_binding",
+                "message": "'change' tactic failed: proposed conditional real reward is not definitionally equal to monitoredReward target"
+              },
+              {
+                "path": "PermanssonResearch/Composition/BeliefResidenceComposition.lean",
+                "line": 158,
+                "column": 2,
+                "declaration": "first_trace_binding",
+                "message": "'change' tactic failed: proposed conditional real reward is not definitionally equal to monitoredReward target"
+              }
+            ],
+            "repair": "In each proof retain the existing trace-accept equality; explicitly unfold monitoredReward and ObservationMonitor.toMonitor in the goal and equality, rewrite by that equality, split the Boolean conditional, and normalize rational-to-real casts. Do not rely on definitional equality between a cast of a conditional and a conditional of casts.",
+            "preflight": "Exact source patch and reverse-patch equality verify that only the two proof bodies changed. Local Lean/Lake unavailable. Fresh compiler qualification required.",
+            "observed_other_workflows_passed": 5,
+            "integrated_regressions": "SKIPPED",
+            "static_axiom_records": "NOT_REACHED",
+            "semantic_negatives": "NOT_REACHED",
+            "original_statements_preserved": true,
+            "protected_provider_changes": 0,
+            "expected_static_targets": 22,
+            "expected_negative_targets": 5,
+            "expected_new_regression_methods": 6,
+            "merged_main_status_at_repair": {
+              "commit": "30e114f10e9ff0f4386ca74b601d311cbc793007",
+              "workflows": [
+                {
+                  "name": "Executable verification",
+                  "id": 47828690781,
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Research Lean",
+                  "id": 47828690739,
+                  "status": "in_progress",
+                  "conclusion": null
+                },
+                {
+                  "name": "Application contract",
+                  "id": 47828690828,
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Integrity portability",
+                  "id": 47828691067,
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Lean",
+                  "id": 47828690790,
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Research integrity",
+                  "id": 47828690815,
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "qualification": "PENDING_COMPLETE_REPLAY",
+              "observed_research_job": 146661551287,
+              "last_available_log_timestamp": "2026-12-07T15:22:19.0993263Z",
+              "observed_passing_test_lines": 473,
+              "unexpected_errors_in_available_log": 0
+            }
+          }
+        ]
+      },
+      "r4c_merged_main_observation": {
+        "status": "MERGED_MAIN_REPLAY_PENDING",
+        "pr": 148,
+        "qualified_head": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+        "actual_merge_commit": "30e114f10e9ff0f4386ca74b601d311cbc793007",
+        "qualified_tree": "f55c79bd83b39a185117cef8e49842b53f70e5e7",
+        "comparison": {
+          "base": "d350d99bca7ab3011aa7f706ed13003629135ac8",
+          "head": "30e114f10e9ff0f4386ca74b601d311cbc793007",
+          "ahead_by": 1,
+          "behind_by": 0,
+          "changed_paths": 0,
+          "method": "GitHub ancestor-to-descendant compare; direct tree field not returned by connector"
+        },
+        "postmerge_workflows": [
+          {
+            "name": "Research Lean",
+            "id": 47828690739,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Integrity portability",
+            "id": 47828691067,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Lean",
+            "id": 47828690790,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Research integrity",
+            "id": 47828690815,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Executable verification",
+            "id": 47828690781,
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "name": "Application contract",
+            "id": 47828690828,
+            "status": "queued",
+            "conclusion": null
+          }
+        ],
+        "merged_main_qualified": false,
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
       }
     }
   ],
