@@ -95,3 +95,11 @@ ledger are changed. All earlier candidate observations remain historical.
 No merged-main qualification, independent acceptance, or new application
 activation is asserted. Fresh PR CI must pass before successor integration;
 actual #148 merged-main qualification remains mandatory.
+
+## CI repair round 1 — 2026-12-07
+
+The reconciled head `d1650c0ef72e6c88a0f5949def493534d7b00366` (synthetic merge `3be66c5739957d3feb875b23060bc821ef0b0b52`) failed Research Lean run 47829077275, job 146662888430 at the research-library build. The only primary compiler errors are lines 147:2 and 158:2 in BeliefResidenceComposition.lean, respectively retry_trace_binding and first_trace_binding. Both are failed definitional-equality changes from monitoredReward to a conditional real reward; no contradiction in the independent trace-event predicates was reported. All five other workflows passed. The downstream fixture build, integrated regressions, static audit and five semantic negatives are not yet qualified.
+
+The repair uses the existing retry_trace_accept or first_trace_accept equality, explicitly simplifies monitoredReward and ObservationMonitor.toMonitor in the equality and target, rewrites, splits the conditional, and normalizes the rational casts. The patch is confined to the two proof bodies; applying its exact inverse reproduces the original entire Lean source. The declarations, fixtures, numeric trace tests, compiler driver, historical provider pins and all acceptance targets remain unchanged. No new axioms or relaxed gates. Local Lean/Lake are unavailable; fresh pinned compiler execution is necessary.
+
+Merged-main #148 remains a separate qualification: actual commit `30e114f10e9ff0f4386ca74b601d311cbc793007`, Research Lean job 146661551287. Its library and transitive axiom build passed; the available log shows 473 passing test lines, no unexpected errors, and no completed R4c receipt yet. Workflow observation at this repair: Executable verification completed/success; Research Lean in_progress; Application contract completed/success; Integrity portability completed/success; Lean completed/success; Research integrity completed/success. Neither a partial log nor the earlier PR pass establishes full merged-main qualification.

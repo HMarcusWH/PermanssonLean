@@ -144,23 +144,17 @@ theorem retry_trace_binding (G : Fin n → Prop) [DecidablePred G] (m : ℕ) :
     TraceEventBinding (C := C) (compactResidenceMonitor G m).toMonitor
       (retryEvent G m) := by
   intro y xs
-  change ((if (compactResidenceMonitor G m).accept
-    (FiniteMonitor.run (compactResidenceMonitor G m).toMonitor 0 y
-      ((compactResidenceMonitor G m).initial y) xs).2 then (1 : ℚ) else 0) : ℝ) =
-    (if retryEvent G m y xs then 1 else 0)
-  rw [retry_trace_accept]
-  split_ifs <;> norm_num
+  have ha := retry_trace_accept G m y xs
+  simp only [monitoredReward, ObservationMonitor.toMonitor] at ha ⊢
+  rw [ha] <;> split_ifs <;> norm_num
 
 theorem first_trace_binding (G : Fin n → Prop) [DecidablePred G] (T m : ℕ) :
     TraceEventBinding (C := C) (firstEntryMonitor G T m).toMonitor
       (firstEvent G T m) := by
   intro y xs
-  change ((if (firstEntryMonitor G T m).accept
-    (FiniteMonitor.run (firstEntryMonitor G T m).toMonitor 0 y
-      ((firstEntryMonitor G T m).initial y) xs).2 then (1 : ℚ) else 0) : ℝ) =
-    (if firstEvent G T m y xs then 1 else 0)
-  rw [first_trace_accept]
-  split_ifs <;> norm_num
+  have ha := first_trace_accept G T m y xs
+  simp only [monitoredReward, ObservationMonitor.toMonitor] at ha ⊢
+  rw [ha] <;> split_ifs <;> norm_num
 
 end Binding
 
