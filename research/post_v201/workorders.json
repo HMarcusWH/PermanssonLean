@@ -3571,7 +3571,7 @@
     },
     {
       "id": "A-01",
-      "status": "A01C3A_R5_LITERAL_RESIDENCE_SOURCE_REPAIRED_CI_PENDING",
+      "status": "A01C3B_R5_BOUND_BELIEF_SOURCE_CANDIDATE_CI_PENDING",
       "depends_on": [
         "P0"
       ],
@@ -6182,7 +6182,7 @@
         "authenticated_ci_receipt": false
       },
       "belief_residence_candidate": {
-        "status": "SOURCE_REPAIRED_CI_PENDING",
+        "status": "MERGED_PR_QUALIFIED_MAIN_REPLAY_PENDING",
         "milestone": "A-01c3a / R5a",
         "baseline": "d350d99bca7ab3011aa7f706ed13003629135ac8",
         "baseline_tree": "f55c79bd83b39a185117cef8e49842b53f70e5e7",
@@ -6375,7 +6375,67 @@
               "unexpected_errors_in_available_log": 0
             }
           }
-        ]
+        ],
+        "qualification_observation": {
+          "status": "MERGED_PR_QUALIFIED_MAIN_REPLAY_PENDING",
+          "pr": 149,
+          "qualified_head": "d84c5f085b5a8b523209478ebb785df6e84e3d3d",
+          "synthetic_merge": "20c9b02dcd0b6cea326d9f472c948e6e243ac551",
+          "actual_merge_commit": "e5455f29cc5b0c93c9110abc2928b5730800f283",
+          "tree": "4666e1f7db7af95a2313b1050f6e62e048e4cbd7",
+          "actual_tree_verified_via_git_commit": true,
+          "pr_research_run": 47856195336,
+          "pr_research_job": 146757691476,
+          "pr_workflows_passed": 6,
+          "integrated_regressions": 2569,
+          "research_modules": 766,
+          "r5a_methods": 6,
+          "static_axiom_records": 22,
+          "semantic_negatives": 5,
+          "source_records": 233,
+          "receipt_status": "PASS_CANDIDATE_EXECUTION",
+          "postmerge_workflows": [
+            {
+              "name": "Integrity portability",
+              "id": 47887597427,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Application contract",
+              "id": 47887597324,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Lean",
+              "id": 47887597141,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Research integrity",
+              "id": 47887597237,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Executable verification",
+              "id": 47887597232,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Research Lean",
+              "id": 47887597116,
+              "status": "queued",
+              "conclusion": null
+            }
+          ],
+          "merged_main_qualified": false,
+          "independent_accepted": false,
+          "authenticated_ci_receipt": false
+        }
       },
       "r4c_merged_main_observation": {
         "status": "MERGED_MAIN_REPLAY_PENDING",
@@ -6432,6 +6492,134 @@
         "merged_main_qualified": false,
         "independent_accepted": false,
         "authenticated_ci_receipt": false
+      },
+      "r4c_merged_main_qualification": {
+        "status": "PASS_ALL_SIX_MERGED_MAIN_WORKFLOWS",
+        "commit": "30e114f10e9ff0f4386ca74b601d311cbc793007",
+        "tree": "f55c79bd83b39a185117cef8e49842b53f70e5e7",
+        "research_run": 47828690739,
+        "research_job": 146661551287,
+        "workflows_passed": 6,
+        "integrated_regressions": 2563,
+        "research_modules": 764,
+        "r4c_methods": 24,
+        "static_axiom_records": 57,
+        "generated_axiom_records": 14,
+        "semantic_negatives": 7,
+        "source_records": 220,
+        "receipt_status": "PASS_CANDIDATE_EXECUTION",
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false
+      },
+      "bound_belief_candidate": {
+        "status": "SOURCE_CANDIDATE_CI_PENDING",
+        "milestone": "A-01c3b / R5b",
+        "baseline": "e5455f29cc5b0c93c9110abc2928b5730800f283",
+        "baseline_tree": "4666e1f7db7af95a2313b1050f6e62e048e4cbd7",
+        "predecessor": {
+          "status": "MERGED_PR_QUALIFIED_MAIN_REPLAY_PENDING",
+          "pr": 149,
+          "qualified_head": "d84c5f085b5a8b523209478ebb785df6e84e3d3d",
+          "synthetic_merge": "20c9b02dcd0b6cea326d9f472c948e6e243ac551",
+          "actual_merge_commit": "e5455f29cc5b0c93c9110abc2928b5730800f283",
+          "tree": "4666e1f7db7af95a2313b1050f6e62e048e4cbd7",
+          "actual_tree_verified_via_git_commit": true,
+          "pr_research_run": 47856195336,
+          "pr_research_job": 146757691476,
+          "pr_workflows_passed": 6,
+          "integrated_regressions": 2569,
+          "research_modules": 766,
+          "r5a_methods": 6,
+          "static_axiom_records": 22,
+          "semantic_negatives": 5,
+          "source_records": 233,
+          "receipt_status": "PASS_CANDIDATE_EXECUTION",
+          "postmerge_workflows": [
+            {
+              "name": "Integrity portability",
+              "id": 47887597427,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Application contract",
+              "id": 47887597324,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Lean",
+              "id": 47887597141,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Research integrity",
+              "id": 47887597237,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Executable verification",
+              "id": 47887597232,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Research Lean",
+              "id": 47887597116,
+              "status": "queued",
+              "conclusion": null
+            }
+          ],
+          "merged_main_qualified": false,
+          "independent_accepted": false,
+          "authenticated_ci_receipt": false
+        },
+        "scope": "FIXED_NEUTRAL_1x2_TWO_ACTION_THREE_OBSERVATION_H2_TERMINAL_INDICATOR",
+        "chronology": "OBSERVE_INITIAL_THEN_ACT_P_U_RESEARCH_IDENTITY_STEP_ZERO",
+        "manifest": "research/post_v201/composition/a01c3b_evidence_manifest.json",
+        "reconciliation": "research/post_v201/composition/A01C3B_BOUND_BELIEF_RECONCILIATION.md",
+        "local_preflight": {
+          "status": "PASS_ISOLATED_LITERAL_ORACLE_TESTS",
+          "methods_passed": 3,
+          "complete_plans": 64,
+          "blind_plans": 4,
+          "selected_terminal_law": [
+            "55/64",
+            "9/64"
+          ],
+          "optimum": "55/64",
+          "blind": "3/4",
+          "gain": "7/64",
+          "initial_observation_law": [
+            "1/2",
+            "1/2",
+            "0"
+          ],
+          "no_initial_readout_retained_optimum": "27/32",
+          "scope": "Literal packaged fixture rows copied from pinned source; local exact Fraction enumeration. No full repository execution, no application provider execution locally, no Lean execution.",
+          "tested_blobs": {
+            "verification/research/composition/belief_path_oracle.py": "3be124f1aae19f349141022aaff7f44d55e7ea9c",
+            "verification/research/test_belief_path_oracle.py": "7b143c6f73ab60625dbd8e9578cc85c7f3c4c54e"
+          }
+        },
+        "static_targets": 8,
+        "generated_targets": 17,
+        "strict_negative_targets": 5,
+        "numeric_tests": 9,
+        "compiler_driver_methods": 2,
+        "active_rules": [],
+        "independent_accepted": false,
+        "authenticated_ci_receipt": false,
+        "remaining": [
+          "R5b pinned compiler and full integrated CI",
+          "R5a actual merged-main qualification",
+          "R5b separate merge authorization and merged-main replay",
+          "general hidden-support menus and residence-event monitor lifting",
+          "complete staged R5 composition DAG and resource isolation",
+          "A-09 and independent acceptance before application activation"
+        ]
       }
     }
   ],
