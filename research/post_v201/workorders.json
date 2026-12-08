@@ -3571,7 +3571,7 @@
     },
     {
       "id": "A-01",
-      "status": "A01C3C1_R5_HIDDEN_SUPPORT_FEASIBILITY_REPAIR_SOURCE_CANDIDATE_CI_PENDING",
+      "status": "R5C_02_TO_06_NATIVE_FINITE_RESEARCH_CANDIDATE",
       "depends_on": [
         "P0"
       ],
@@ -6999,6 +6999,16 @@
         "merged_main_qualified": true,
         "independent_accepted": false,
         "authenticated_ci_receipt": false
+      },
+      "native_finite_candidate": {
+        "predecessor": "15ac35bc0ba422e10e4827ec107b507e11723270",
+        "pull_request": 152,
+        "scope": "research/post_v201/composition/native_finite_scope.v1.json",
+        "runbook": "research/post_v201/composition/NATIVE_FINITE_GRAPH.md",
+        "compatibility": "research/post_v201/compatibility/README.md",
+        "merged_main_replay": "REQUIRES_ACTUAL_MERGE",
+        "independent_acceptance": false,
+        "release_activation": false
       }
     }
   ],

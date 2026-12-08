@@ -829,6 +829,13 @@ import PermanssonResearch.Composition.BeliefResidenceFixtures
 import PermanssonResearch.Composition.BoundBeliefComposition
 import PermanssonResearch.Composition.BeliefContinuationFeasibility
 import PermanssonResearch.Composition.BeliefFeasibilityFixtures
+import PermanssonResearch.Compatibility.FFBBPFiniteLaw
+import PermanssonResearch.Composition.CompleteBeliefFixtures
+import PermanssonResearch.Composition.CompleteBeliefValue
+import PermanssonResearch.Composition.CompleteBlindValue
+import PermanssonResearch.Composition.NativeFiniteGraph
+import PermanssonResearch.Composition.ObserveFirstResidence
+import PermanssonResearch.Composition.ObserveFirstResidenceFixtures
 
 /-!
 # PermanssonResearch
