@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "mapping": {
+      "const": "Permansson.Research.ExactObject.v1"
+    },
+    "source_profile": {
+      "enum": [
+        "Permansson.App.TypedRationalJCS.v1",
+        "Encabulator2.ExactIndentedUTF8.v1"
+      ]
+    },
+    "target_profile": {
+      "enum": [
+        "Permansson.App.TypedRationalJCS.v1",
+        "Encabulator2.ExactIndentedUTF8.v1"
+      ]
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "target_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "semantic_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "target_orders": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "rows",
+          "columns",
+          "labels"
+        ]
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true,
+        "maxItems": 24
+      }
+    }
+  },
+  "required": [
+    "mapping",
+    "source_profile",
+    "target_profile",
+    "source_sha256",
+    "target_sha256",
+    "semantic_sha256",
+    "target_orders"
+  ],
+  "additionalProperties": false
+}

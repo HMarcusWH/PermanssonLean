@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Permansson Research exact object v1",
+  "$comment": "Wire validation also rejects duplicate keys, invalid Unicode, unsafe metadata and over-budget payloads. The typed decoder checks shape, positivity, endpoints, support and mass.",
+  "$defs": {
+    "rational": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$",
+      "$comment": "The decoder also checks canonical reduction and sign."
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "maxItems": 24
+    },
+    "vector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rational"
+      },
+      "maxItems": 24
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "boolean"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "interval"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lower": {
+          "$ref": "#/$defs/rational"
+        },
+        "upper": {
+          "$ref": "#/$defs/rational"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "lower",
+        "upper"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "matrix"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rows": {
+          "$ref": "#/$defs/labels"
+        },
+        "columns": {
+          "$ref": "#/$defs/labels"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vector"
+          },
+          "maxItems": 24
+        },
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "rows",
+        "columns",
+        "values",
+        "shape"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "count_measure"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "$ref": "#/$defs/labels"
+        },
+        "atoms": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,255})$"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "labels",
+        "atoms"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "probability"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "$ref": "#/$defs/labels"
+        },
+        "values": {
+          "$ref": "#/$defs/vector"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "labels",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "raw_mass"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "$ref": "#/$defs/labels"
+        },
+        "values": {
+          "$ref": "#/$defs/vector"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "labels",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "subprobability"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "$ref": "#/$defs/labels"
+        },
+        "values": {
+          "$ref": "#/$defs/vector"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "labels",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "reward"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "$ref": "#/$defs/labels"
+        },
+        "values": {
+          "$ref": "#/$defs/vector"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "labels",
+        "values"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
