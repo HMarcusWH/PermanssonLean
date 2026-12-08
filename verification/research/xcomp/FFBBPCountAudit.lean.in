@@ -1,0 +1,80 @@
+import PermanssonResearch.Compatibility.CountFixture
+import FFBBP.Foundations.FiniteChannels
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+/-! Receiver-authored consumers. This file runs only in the selected FFBBP world. -/
+namespace CountAudit
+open FFBBP.FiniteLaw FFBBP.FiniteChannels FFBBP.FiniteSupport FFBBP.FiniteVariation
+universe u v
+
+theorem normalize {α : Type u} (xs : List (α × Nat)) :
+    (∃ p : Law α, p.atoms = xs) ↔ 0 < totalMass xs :=
+  normalizationExists xs
+
+theorem restrict {α : Type u} (p : Law α) (a b : α → Bool) (h : 0 < eventCount p.atoms b) :
+    RatioEq (probability (condition p b h) a)
+      ⟨eventCount p.atoms (fun x => b x && a x), eventCount p.atoms b, h⟩ :=
+  conditionProbability p a b h
+
+theorem nullEvent {α : Type u} (p : Law α) (b : α → Bool) (h : eventCount p.atoms b = 0) :
+    ¬ ∃ q : Law α, q.atoms = restrictAtoms b p.atoms :=
+  nullConditionRejected p b h
+
+theorem mix {α : Type u} {β : Type v} [DecidableEq α] (p : Law α) (k : α → Law β)
+    (ks : List α) (h : covers ks p.atoms) (event : β → Bool) :
+    RatioEq (probability (channelOn p k ks h) event)
+      (scaledExpectation p (fun x => eventCount (scaledRow k ks x).atoms event)
+        (channelScale k ks) (channelScalePositive k ks)) :=
+  channelOnEvent p k ks h event
+
+theorem tv {α : Type u} [DecidableEq α] (p q : Law α) :
+    RatioEq (totalVariation p q)
+      ⟨l1Count (commonSupport p q) (commonCount p q) (commonCount q p),
+        2 * commonDen p q, Nat.mul_pos (Nat.zero_lt_succ 1) (commonDenPositive p q)⟩ :=
+  variationHalfL1 p q
+
+open PermanssonResearch.Compatibility.CountFixture
+
+def p : Law Bool := ⟨inputs, by decide⟩
+def q : Law Bool := ⟨comparison, by decide⟩
+def kernel (a : Bool) : Law Bool := ⟨firstRows a, by cases a <;> decide⟩
+def kernel₂ (a : Bool) : Law Bool := ⟨secondRows a, by cases a <;> decide⟩
+
+theorem selected :
+    RatioEq (probability p id) ⟨1,2,by decide⟩ ∧
+    RatioEq (probability (condition p id (by decide)) id) oneRatio ∧
+    (¬ ∃ k : Law Bool, k.atoms = restrictAtoms (fun _ => false) p.atoms) ∧
+    RatioEq (probability (channelLaw p kernel) id) ⟨5,8,by decide⟩ ∧
+    RatioEq (probability (channelLaw (channelLaw p kernel) kernel₂) id) ⟨13,24,by decide⟩ ∧
+    RatioEq (totalVariation p q) ⟨1,4,by decide⟩ :=
+  ⟨rfl, rfl, nullConditionRejected p _ rfl, rfl, rfl, rfl⟩
+
+open Lean Elab Command Meta
+
+private def inspectProof (name consumer : Name) : CommandElabM Unit := do
+  let orig ← getConstInfo name
+  let cons ← getConstInfo consumer
+  liftTermElabM do
+    unless ← isDefEq orig.type cons.type do throwError "type mismatch at {name}"
+  let deps ← Lean.collectAxioms name
+  let cdeps ← Lean.collectAxioms consumer
+  unless deps.isEmpty && cdeps.isEmpty do throwError "nonempty axiom closure at {name}"
+  let some pr := orig.value? (allowOpaque := true) | throwError "missing proof at {name}"
+  let row := Json.mkObj [("declaration", toJson name.toString), ("consumer", toJson consumer.toString),
+    ("type", toJson (reprStr orig.type)), ("universes", toJson (orig.levelParams.map Name.toString)),
+    ("consumerType", toJson (reprStr cons.type)), ("proof", toJson (reprStr pr)),
+    ("axioms", toJson (deps.toList.map Name.toString))]
+  liftIO <| IO.println ("XCOMP_PROOF " ++ row.compress)
+
+run_cmd inspectProof `FFBBP.FiniteLaw.normalizationExists `CountAudit.normalize
+run_cmd inspectProof `FFBBP.FiniteLaw.conditionProbability `CountAudit.restrict
+run_cmd inspectProof `FFBBP.FiniteLaw.nullConditionRejected `CountAudit.nullEvent
+run_cmd inspectProof `FFBBP.FiniteChannels.channelOnEvent `CountAudit.mix
+run_cmd inspectProof `FFBBP.FiniteVariation.variationHalfL1 `CountAudit.tv
+run_cmd inspectProof `CountAudit.selected `CountAudit.selected
+run_cmd do
+  let imports := (← getEnv).header.moduleNames.toList.map Name.toString
+  liftIO <| IO.println ("XCOMP_MODULES " ++ (toJson imports).compress)
+
+end CountAudit

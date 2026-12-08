@@ -1,0 +1,116 @@
+{
+  "schema": "Permansson.SelectedReplayReference.v1",
+  "status": "LOCAL_PREMERGE_OBSERVATIONS",
+  "records": [
+    {
+      "operation": "ffbbp",
+      "source_commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
+      "source_tree": "5c0028f97585351d8604110c0b97fda9c2197f6d",
+      "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "scope": "SELECTED_FFBBP_SOURCE_PROOFS",
+      "imported_modules": 1483,
+      "imported_objects_sha256": "d8a3b2036e0be624811839114d8b1d71442ecd3757e04973552dcb53afc06c3b",
+      "fresh_source_count": 15,
+      "common_input_sha256": "ecf66cd5f353d38d3f5106d2d8c87bef9ed2f97e5e4cd5f270c573c1dac80f92",
+      "template_sha256": "e5d88d92e8b5389fa98f44c6eb722779a70987a0d248454c30a833f1b3705349",
+      "audit_stdout_sha256": "7572be7e4ad6814c4bec03d72d35594dff9eef3177bef9ed99304398825d3dc7",
+      "exports": [
+        {
+          "declaration": "FFBBP.FiniteLaw.normalizationExists",
+          "type_sha256": "6e9ec653bdc8d48d38493456e53c120d3e03285409f73c445dcffb9d427b8194",
+          "proof_sha256": "d0da1ffeb2a3cf9aeb04b99333713515977aea474bc048db8cd13d6e216a1852",
+          "axioms": []
+        },
+        {
+          "declaration": "FFBBP.FiniteLaw.conditionProbability",
+          "type_sha256": "1f56389fd0f2f5037457a637b640e882f25854ca6fac93992a63482a310acf09",
+          "proof_sha256": "9745493fc9883b2f1123b5fefe3c7c65f965c1bc6026e39c2ed8f5938938a598",
+          "axioms": []
+        },
+        {
+          "declaration": "FFBBP.FiniteLaw.nullConditionRejected",
+          "type_sha256": "ec336ce8fdea2cf142c2b9039e412a1fbe3f58ebf3dfa1e82aa2d2f408db3837",
+          "proof_sha256": "b74cd56b460e49d409829724bf6cb95c5e9fa408fa85778732e2340be4cc63b8",
+          "axioms": []
+        },
+        {
+          "declaration": "FFBBP.FiniteChannels.channelOnEvent",
+          "type_sha256": "5820626b7d52e7a4f66b59c0fd43f8001389cf633f903a63426d59378abd1482",
+          "proof_sha256": "7bf4058cfcab42331620782338a77b1200fa506539d24517a42b83a87a528042",
+          "axioms": []
+        },
+        {
+          "declaration": "FFBBP.FiniteVariation.variationHalfL1",
+          "type_sha256": "bbe1ceba55055e5f22ab07c049983723f81dd13799fe61bb47e39efbff3ffd58",
+          "proof_sha256": "e20a66e17f5d8575a5851e8e50d403e22385145b6bf39350eee6273fa6a65799",
+          "axioms": []
+        },
+        {
+          "declaration": "CountAudit.selected",
+          "type_sha256": "087fc7ec615f745690f82c49bac20e27020afefe733f269b8c2e3c3819040e0a",
+          "proof_sha256": "e125086ce183ea3df499948fe16caf0ec59d160566e8f6ed4a09168fb4c8de6c",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "operation": "portable-linear",
+      "source_commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+      "source_tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2",
+      "compiler": "Lean (version 4.33.0-rc2, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+      "scope": "PORTABLE_LINEAR_TYPED_PREDICATES",
+      "host_commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "imported_modules": 2506,
+      "imported_objects_sha256": "02968ea68633adf1bab5d53352c985426ca97f3abfda74750ac2433471e47299",
+      "template_sha256": "1fbf50114be85f62ed4d62cbe7f3f58cccf4198138169839e495410c9214f7a0",
+      "audit_stdout_sha256": "c7f09e8cb4800161d4bd914f3c5bfddbb247ff36585266fd85c6c1c623878a6e",
+      "exports": [
+        {
+          "declaration": "Encabulator.PortableLinear.optimal_sound",
+          "type_sha256": "258795963593018c366d20ac2adb625c81746dd0c8afc4eaaa1cd9890b99f414",
+          "proof_sha256": "ee31de205a9ab71343af4ac1a912afe80b8bbd37b7298fc6a552116de5b33493",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Encabulator.PortableLinear.farkas_sound",
+          "type_sha256": "954ec61a1f1a826ee231363b730da2e51ca8ec631407682bb695a5e7d7e0010f",
+          "proof_sha256": "d629807f8582c219b2df48c9622c6bdcd250573df295a240462e994249e7e9e0",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "LinearAudit.exampleChecks",
+          "type_sha256": "8e9c04ea0969c2e54d0794e291aa330cc41dceebca9407c3acdf1d648a924435",
+          "proof_sha256": "9ea638296a8ffc2c2e09b9ecf50799d0d9728796040bce9303fa53586b1ed3e6",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "receiver-counts",
+      "declaration": "PermanssonResearch.Compatibility.SelectedCounts.selected",
+      "actual_module_sha256": "51ea070fd12da0d2c4552f0eb32c625dd01133e38851ccb1d781376d8d3a66d4",
+      "common_input_sha256": "ecf66cd5f353d38d3f5106d2d8c87bef9ed2f97e5e4cd5f270c573c1dac80f92",
+      "compiled_object_sha256": "d5c2dfde1038c85f0ef3bf24a1d5e7dfa4d94d3cfe64b208559dc8efc0d6e181",
+      "audit_stdout_sha256": "d46c7fbff550f6597a24a3603458a3038eb935824dc0e33c987854bc298c6940",
+      "type_sha256": "93e703998118f7ff83e51133428c451f6d71e037d6b0e4efbc8c8a14d29d2800",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes": []
+    }
+  ]
+}

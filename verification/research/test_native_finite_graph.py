@@ -167,7 +167,7 @@ class NativeWorkerTests(unittest.TestCase):
                                 replace(DEFAULT, wall_seconds=1), stage)
 
     def test_cancellation_during_worker_wait_removes_staging(self):
-        with patch('verification.research.composition.native_run.select.select', side_effect=KeyboardInterrupt):
+        with patch('permansson_app.single_worker.select.select', side_effect=KeyboardInterrupt):
             with self.assertRaises(KeyboardInterrupt):
                 run(self.source, self.output)
         self.assertEqual(list(self.directory.iterdir()), [self.source])
