@@ -132,7 +132,8 @@
       "environment": "opica",
       "source": "ZP",
       "host": "Z",
-      "scope": "Three historical provider-side policy APIs."
+      "scope": "Three historical provider-side policy APIs.",
+      "external_objects_sha256": "80cb4b64157dd05db41400ceff036eaafb67d6ab0aebe99e7d7ce69734d09443"
     },
     "portable-linear": {
       "environment": "signed-gram",
@@ -145,7 +146,8 @@
       "environment": "signed-gram",
       "source": "ZE",
       "host": "E2",
-      "scope": "Negative quadratic-form checker and fixed signed Gram component."
+      "scope": "Negative quadratic-form checker and fixed signed Gram component.",
+      "external_objects_sha256": "ecf49b657ad661e5c888793b42e4d68a9eea485249345f5f38c28a1374b9f0f7"
     }
   }
 }

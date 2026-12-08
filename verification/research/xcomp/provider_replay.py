@@ -47,12 +47,16 @@ def git(root, *args):
                                         "GIT_CONFIG_GLOBAL": os.devnull}, timeout=120)
 
 
-def checkout(root, expected):
-    require(git(root, "rev-parse", "HEAD").decode().strip() == expected["commit"], "wrong checkout commit")
-    require(git(root, "rev-parse", "HEAD^{tree}").decode().strip() == expected["tree"], "wrong checkout tree")
+def clean(root):
     require(not git(root, "status", "--porcelain", "--untracked-files=all"), f"dirty checkout: {root}")
     require(all(x.startswith(b"H ") for x in git(root, "ls-files", "-v", "-z").split(b"\x00") if x),
             "hidden index entries are outside the replay profile")
+
+
+def checkout(root, expected):
+    require(git(root, "rev-parse", "HEAD").decode().strip() == expected["commit"], "wrong checkout commit")
+    require(git(root, "rev-parse", "HEAD^{tree}").decode().strip() == expected["tree"], "wrong checkout tree")
+    clean(root)
 
 
 def package_paths(source, lock_hash):
@@ -67,7 +71,7 @@ def package_paths(source, lock_hash):
                 and pkg["type"] == "git" and not pkg.get("subDir"), "unsupported package")
         root = plain(source / ".lake/packages" / name)
         require(git(root, "rev-parse", "HEAD").decode().strip() == pkg["rev"], f"wrong package revision: {name}")
-        require(not git(root, "status", "--porcelain", "--untracked-files=all"), f"dirty package: {name}")
+        clean(root)
         result[name] = plain(root / ".lake/build/lib/lean")
     return result
 
@@ -117,7 +121,7 @@ def environment(prefix, out, packages):
     home.mkdir()
     return {"HOME": str(home), "PATH": os.pathsep.join([str(prefix / "bin"), os.defpath]),
             "LEAN_SYSROOT": str(prefix), "LEAN_PATH": os.pathsep.join(map(str, packages.values())),
-            "LC_ALL": "C.UTF-8", "GIT_NO_REPLACE_OBJECTS": "1", "GIT_CONFIG_NOSYSTEM": "1",
+            "LC_ALL": "C.UTF-8", "LEAN_NUM_THREADS": "1", "GIT_NO_REPLACE_OBJECTS": "1", "GIT_CONFIG_NOSYSTEM": "1",
             "GIT_CONFIG_GLOBAL": os.devnull, "PYTHONDONTWRITEBYTECODE": "1"}
 
 
@@ -190,6 +194,11 @@ def opica(source, host, prefix, packages, out, env):
     produce, verify = out / "produce", out / "verify"
     invoke([*command, "--output-dir", produce], out, env, out, "historical-produce", 7200)
     invoke([*command, "--output-dir", verify, "--verify", produce], out, env, out, "historical-verify", 7200)
+    return opica_evidence(verify, prefix, packages)
+
+
+def opica_evidence(verify, prefix, packages):
+    """Inspect the native artifacts after the historical verifier succeeds."""
     receipt = json.loads((verify / "acceptance.json").read_bytes())
     require(receipt["source"]["commit"] == inventory()["ZP"]["commit"] and receipt["mode"] == "POLICY_ADAPTER_ONLY"
             and receipt["model_optimality"] == "NOT_ESTABLISHED" and receipt["RH"] == receipt["Step4"] == "OPEN",
@@ -199,6 +208,9 @@ def opica(source, host, prefix, packages, out, env):
     report = json.loads((verify / "result.json").read_bytes())
     roots = {"fresh": verify / "objects", **packages, "sysroot": prefix / "lib/lean"}
     imported = objects(report["imported_objects"], roots, ("PermanssonLean.", "PermanssonResearch."))
+    for module, item in imported.items():
+        native_hashes = {suffix[1:]: digest for suffix, digest in item["files"].items() if suffix.startswith(".olean")}
+        require(native_hashes == report["imported_objects"][module], "independently resolved OPICA object differs")
     return {"scope": "HISTORICAL_OPICA_POLICY_ADAPTER", "imports": imported, "receipt": receipt,
             "acceptance_sha256": sha(verify / "acceptance.json")}
 
