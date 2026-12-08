@@ -47,14 +47,13 @@ def decorate : (n : ℕ) → ℕ → Z → S → Samples Z C O n → Samples (Z 
     let next := step t y s p.1 z
     (p.1, p.2.1, (z, next), decorate n (t+1) z next p.2.2.2)
 
+omit [Fintype Z] [Fintype C] [Fintype O] [Fintype S] in
 theorem decorate_preserves_observations (n : ℕ) :
     ∀ t y s (p : Samples Z C O n),
       Samples.observable n (decorate step n t y s p) = Samples.observable n p := by
   induction n with
   | zero => intros; rfl
   | succ n ih => intros; simp only [decorate, Samples.observable, ih]
-
-variable [Nonempty C]
 
 private def sampleMean (h t : ℕ) (π : Behavioral C O h) (y : Z)
     (f : Samples Z C O h → ℝ) : ℝ := ∑ p, M.sampleMass h t π y p * f p
@@ -79,7 +78,12 @@ private theorem lift_sampleMean (h : ℕ) :
   | zero =>
     intro t π y s f
     change (∑ p : PUnit, (1 : ℝ) * f p) = ∑ _p : PUnit, (1 : ℝ) * f PUnit.unit
-    simp
+    simp only [Fintype.sum_unique, one_mul]
+    apply Finset.sum_eq_single PUnit.unit
+    · intro p _ hp
+      exact (hp (by cases p; rfl)).elim
+    · intro hp
+      exact (hp (Finset.mem_univ _)).elim
   | succ h ih =>
     intro t π y s f
     rw [sampleMean_succ, sampleMean_succ]
@@ -92,12 +96,13 @@ private theorem lift_sampleMean (h : ℕ) :
     intro z _
     simp only [liftModel, graphRow, mul_ite, ite_mul, mul_zero, zero_mul,
       Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-    rw [ih]
-    rfl
+    exact congrArg (fun v : ℝ => π.1.weight c * (M.transition t y c).weight z *
+      (M.observation t z c).weight o * v)
+      (ih (t+1) (π.2 c o) z (step t y s c z) (fun p => f (c,o,(z,step t y s c z),p)))
 
 /-- Exact change of variables for the two actual finite chronological laws.
 Taking a physical-path indicator gives equality of the corresponding masses. -/
-theorem lift_chronological_integral [MeasurableSpace Z] [MeasurableSingletonClass Z]
+theorem lift_chronological_integral [Nonempty C] [MeasurableSpace Z] [MeasurableSingletonClass Z]
     [MeasurableSpace S] [MeasurableSingletonClass S]
     (b : Distribution Z) (h t : ℕ) (π : Behavioral C O h)
     (f : (Z × S) × Samples (Z × S) C O h → ℝ) :
@@ -147,6 +152,7 @@ theorem retryable_physical_deadline (G : Fin (ns*nx) → Prop) [DecidablePred G]
         pre.length ≤ T ∧ block.length = d+1 ∧ ∀ w ∈ block, G w :=
   retry_event_deadline G T d _ _ (physicalWord_length (T+d) p)
 
+omit [Fintype S] in
 private theorem terminal_after_real_steps (η : Monitor (Fin na) (ns*nx) S) (h : ℕ) :
     ∀ (t : ℕ) (y : BeliefTreeReceipt.Joint ns nx) (s : S)
       (p : Samples (BeliefTreeReceipt.Joint ns nx) (Fin na) (Fin no) h),
@@ -159,6 +165,7 @@ private theorem terminal_after_real_steps (η : Monitor (Fin na) (ns*nx) S) (h :
 
 variable [NeZero na] (m : RationalObservationInput ns nx na no) (prior : RationalBelief ns nx)
 
+omit [NeZero na] in
 /-- The dummy transition has the same physical start and successor on every
 positive-mass atom, including at horizon zero. -/
 theorem root_identity_on_support (h : ℕ) (π : Behavioral (Fin na) (Fin no) (h+1))

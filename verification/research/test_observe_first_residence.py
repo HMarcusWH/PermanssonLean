@@ -1,5 +1,4 @@
 """Physical residence under the provider's actual selected observation policy."""
-from copy import deepcopy
 import json
 from pathlib import Path
 import sys
@@ -63,7 +62,6 @@ class ObserveFirstResidenceTests(unittest.TestCase):
                               (1, 1, [["s", "healthy"]] * 2), (1, 1, ["s"])]:
             with self.subTest(d=d, m=m, targets=targets), self.assertRaises(AppError):
                 self.law(d, m, targets)
-        self.receipt = deepcopy(self.receipt)
         self.receipt["optimal_policy_tree"]["observations"][0]["selected_action"] = "foreign"
         with self.assertRaises(AppError):
             self.law()

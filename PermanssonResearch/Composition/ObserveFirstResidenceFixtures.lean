@@ -21,8 +21,8 @@ def interrupted : Belief.Samples Joint (Fin 1) (Fin 1) 4 :=
   (0, 0, (0, 0), 0, 0, (0, 1), 0, 0, (0, 0), 0, 0, (0, 0), PUnit.unit)
 
 theorem no_dummy_transition :
-    physicalWord 0 initialRead.2.2.2 = [] ∧
-      checkTraceEvent .firstEntry target 0 0 0 (physicalWord 0 initialRead.2.2.2) true = true := by
+    physicalWord (ns := 1) (nx := 2) (na := 1) (no := 1) 0 initialRead.2.2.2 = [] ∧
+      checkTraceEvent .firstEntry target 0 0 0 (physicalWord (ns := 1) (nx := 2) (na := 1) (no := 1) 0 initialRead.2.2.2) true = true := by
   constructor <;> decide +kernel
 
 theorem hidden_retry_separator :

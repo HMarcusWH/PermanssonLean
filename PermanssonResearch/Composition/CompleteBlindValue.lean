@@ -94,8 +94,7 @@ theorem completeBlindValue_actual [NeZero na] (h : ℕ) (B : ℚ)
   have hvalue : ∀ seq' : List (Fin na), seq'.length = h →
       actualValue m prior R h (blindPolicy h seq') = (seqValue m R seq' prior.weight : ℝ) := by
     intro seq' hl
-    subst h
-    rw [blindPolicy, actualValue_tree, constTree_value]
+    rw [← hl, blindPolicy, actualValue_tree, constTree_value]
   refine ⟨⟨seq, hlen, hlegal, ?_, by rw [hvalue seq hlen, hv]⟩, fun s hs hl => ?_⟩
   · subst h
     exact selected_root_legal m prior options _ _ (constTree_legal m options seq
