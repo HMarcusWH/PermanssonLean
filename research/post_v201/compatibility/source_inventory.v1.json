@@ -1,0 +1,1096 @@
+{
+  "format": "Permansson.Research.PinnedSourceInventory.v1",
+  "plan_revision": "1.3.1",
+  "scope": "Immutable historical source inputs to the local research pilot. Qualification and release are separate.",
+  "snapshots": {
+    "P": {
+      "repository": "HMarcusWH/PermanssonLean",
+      "commit": "e10273a877ad54176a503ec3f4a37502f3b83d0d",
+      "tree": "b9069f8dad38bf35b195f1ddb531c13d955f6275",
+      "snapshot_role": "MERGED_R5B",
+      "sources": [
+        {
+          "id": "P01",
+          "path": "research/post_v201/workorders.json",
+          "blob": "d8daeb130e963232df3689b764597df3bd56d76d",
+          "role": "Effective work-order reconciliation; older summary strings are stale.",
+          "sha256": "d258aa79c961fcd440b9f65fdf7e46ce3d1ad51cb988016f0c3dc492de1d73b3"
+        },
+        {
+          "id": "P06",
+          "path": "PermanssonResearch/ApplicationBridge/BeliefTreeReceipt.lean",
+          "blob": "67a81077a06acb753d720cefeb9a86fa86c9565e",
+          "role": "Observe-first chronology; LegalB, RootLegal, actualValue, expectFrom, expect_tree, actualValue_eq, checked_terminal_law.",
+          "sha256": "77fa39a8083535354a4cd5df5a8ef457a11a7e9eb3dc7a72871ea81839d97519"
+        },
+        {
+          "id": "P07",
+          "path": "PermanssonResearch/Composition/BoundBeliefComposition.lean",
+          "blob": "3e2875af849570866f347341090fcadfffa348b3",
+          "role": "BoundBeliefSubject/Receipt; checked_bound_belief_optimum; fixed old receipt, not general sparse feasibility.",
+          "sha256": "8cdf88217835fbb96c3f7703a4c3d4e5490d82cd29dd6fed7510780483562a76"
+        },
+        {
+          "id": "P08",
+          "path": "PermanssonResearch/Composition/CapabilityContract.lean",
+          "blob": "f6211eb631b42c39f317386cc691ae1ef300dc73",
+          "role": "CapabilityContract premise, guarantee, accepts, sound; checkedGuarantee.",
+          "sha256": "4e5b0b0c228db82b3182288c31f6ee51488d5f6d88a4c01f3c7766388a0782e2"
+        },
+        {
+          "id": "P09",
+          "path": "PermanssonResearch/Composition/PipelineSoundness.lean",
+          "blob": "d788eff313e5c499b5ed5008aa2ca462b6597be5",
+          "role": "Pipeline, SemanticTransport edges, localSound, pipeline_sound.",
+          "sha256": "c84d7724ec2decc29073941a5df504d7036883d13d4140917b7092127114ebc2"
+        },
+        {
+          "id": "P10",
+          "path": "apps/permansson/application-successor/src/permansson_app/identity.py",
+          "blob": "eaf0e4c2ce348df50c1b1b9cc46b30d08ac1b5d9",
+          "role": "Permansson.App.TypedRationalJCS.v1, rational_text, semantic_identity; compact UTF-16-key-ordered bytes.",
+          "sha256": "21a59b8315256b78aafc654dff534b308607fcacc2f132e9c7a3397c59165cd4"
+        },
+        {
+          "id": "P11",
+          "path": "apps/permansson/application-successor/src/permansson_app/engines/lp_types.py",
+          "blob": "dfb97cf4240e9d4aa033d2f27dfb6710aef4353b",
+          "role": "LP and parse_lp; lower-bound shift, sign, rows, offsets, original identity.",
+          "sha256": "e80ff5d9977038859559addddd6ad1159ab014c11fd7ec655787451ee1fae823"
+        },
+        {
+          "id": "P12",
+          "path": "apps/permansson/application-successor/src/permansson_app/engines/lp.py",
+          "blob": "9abd28394e49548558b986261bb3c403fd49881e",
+          "role": "propose_lp_optimum, bounded exact generator; keep independent checker.",
+          "sha256": "8c5392d92d2098a39969505817fc645efcf06e5da9a4d18c4a4ef39bc74f432c"
+        },
+        {
+          "id": "P13",
+          "path": "apps/permansson/application-successor/src/permansson_app/receipts/lp.py",
+          "blob": "c7ad8cad210df6282e6d503f2e9d980698e8a8eb",
+          "role": "check_lp_certificate, check_farkas_certificate; original variable/value binding.",
+          "sha256": "9fbd4d3c2784873a408e49e91634e2f61c4f66179f8983725e3e105623929064"
+        },
+        {
+          "id": "P14",
+          "path": "PermanssonResearch/ApplicationBridge/LinearProgramReceipt.lean",
+          "blob": "af99e3a6df564018d0add557747b183c4cb8c6f0",
+          "role": "optimum_over_reals, infeasible_over_reals, weak_duality; max/inequality form.",
+          "sha256": "f6f4271cedd14c8d3ef326d74626daba6352677cad847701379105edfc83288d"
+        },
+        {
+          "id": "P15",
+          "path": "apps/permansson/application-successor/src/permansson_app/federation/contracts.py",
+          "blob": "5ced41b38780c10961394b29970b8467fa067c94",
+          "role": "ExchangeContract v1: numeric/evidence_only, origin_authenticated=False.",
+          "sha256": "d7a82c116c0ce52eba2f18b87e4b0b7be0cfaa9819a4abff1991901573710453"
+        },
+        {
+          "id": "P16",
+          "path": "apps/permansson/application-successor/src/permansson_app/federation/compatibility.py",
+          "blob": "82ec89c3259ed5e3b3a59d79098ed680e028cb91",
+          "role": "verify_compatibility: exact consumer-owned field match, not authority to execute.",
+          "sha256": "2468baf9525648e3bdeb1a3440f5f474dba1634169cc455977799453582d326d"
+        },
+        {
+          "id": "P17",
+          "path": "apps/permansson/application-successor/docs/FEDERATION_CONTRACT.md",
+          "blob": "5ddea00c1b887e715731780be0f9229e7bd30073",
+          "role": "Read-only federation and origin boundary.",
+          "sha256": "35f08c830b1b70341451b69c6c9a21df2f56ad9e33d7d0b96866b91633eb596e"
+        },
+        {
+          "id": "P18",
+          "path": "apps/permansson/application-successor/src/permansson_app/budget.py",
+          "blob": "a088e0f54c2932e7ce3eff46bd9f152bf6c5d36a",
+          "role": "Existing Linux whole-run staging, CPU/wall/address-space/output policy.",
+          "sha256": "4ddfae70c4a28ee78d0d40df86ed73323c4fc4b61b85b8fbdeba5cecb743e403"
+        },
+        {
+          "id": "P19",
+          "path": "apps/permansson/application-successor/src/permansson_app/data/capabilities.json",
+          "blob": "0121a46ec6ba09c03774eba859f8af8ce269b400",
+          "role": "Frozen 26 exact numeric profiles + two native entries.",
+          "sha256": "2dcc9fb97f4f2b1b068a88eb55785ea83254b26fe253722b4dd00c3415aaf47d"
+        },
+        {
+          "id": "P20",
+          "path": "apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md",
+          "blob": "5f4cf34b9fc8d55d1fe93adf883e3e51a3d03acd",
+          "role": "Actual per-profile producer/checker/Lean candidate routes.",
+          "sha256": "1b9bd8fda8ca9b7968c96c98ec31a8376c67add0cfacda598cba050a15c2167d"
+        },
+        {
+          "id": "P21",
+          "path": "apps/permansson/application-successor/pyproject.toml",
+          "blob": "725ff10c0cbfc5c515852d44533ca250632785be",
+          "role": "Python 3.12/3.13, installed resources and package pins.",
+          "sha256": "5dbbcea66202124d4ed7614adc217ae6bcee80bbd9d8cbc530c1fbc2eff1f134"
+        },
+        {
+          "id": "P22",
+          "path": "PermanssonResearch/ReverseSolver/ComputableFiniteMonitor.lean",
+          "blob": "6845d01efebc4e729e798cb4b8ca444a914b1098",
+          "role": "Selected OPICA provider; file blob equal to original selected pin.",
+          "sha256": "7b35a2d55c351350898f89860f4921964f2b0af655840df5f564b5ec1da328a3"
+        },
+        {
+          "id": "P24",
+          "path": "lean-toolchain",
+          "blob": "12359f928f18e4a89ebd1444a0310b025931b17d",
+          "role": "Lean 4.34.0",
+          "sha256": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632"
+        },
+        {
+          "id": "P25",
+          "path": "lake-manifest.json",
+          "blob": "e98358df88565d8a4eaf5bd9b3237b102aa7159d",
+          "role": "Mathlib and transitive lockfile.",
+          "sha256": "974d255f7eced6a5f90a046ce6e5cdd5a49e86463caaca2453a6e40d9b26ea9a"
+        },
+        {
+          "id": "P26",
+          "path": "verification/application_successor/release_gate.py",
+          "blob": "604890391288b37d9b4ed4a41015c0a91a8347a5",
+          "role": "Existing frozen application release gate; v1.2 inspected source, re-resolve exact current type.",
+          "sha256": "261a8fee75fe5ebd5698373ea982ec31b40b5b6651272413a38514982896107a"
+        },
+        {
+          "id": "P27",
+          "path": "PermanssonResearch/Perturbation/ProductActionError.lean",
+          "blob": "b4c850fb1896d48a8e9283ff0a4995dda7d54803",
+          "role": "Reuse product action errors and all-tied result; v1.2 provider.",
+          "sha256": "dbff922e84a6dcb1187c5b4e8bbe591b6ddcb37ed94f1eb71eb74194acdcdbdb"
+        },
+        {
+          "id": "P28",
+          "path": "PermanssonResearch/Games/EquilibriumRegimeTransport.lean",
+          "blob": "5ed8d40642544cad26e7d8bc81ea18a6c60d24aa",
+          "role": "R6/AE-02 general typed transport; v1.2 provider.",
+          "sha256": "2edc0a0462002d24f84db9ba1d11486a2c86ca5b4f2db1eae9a2dc74d5e4ff96"
+        },
+        {
+          "id": "P29",
+          "path": "PermanssonResearch/ApplicationBridge/FiniteWorldInput.lean",
+          "blob": "9b2dc4b7a55d5f31867bf8a79ec0cb499c02d5dd",
+          "role": "Typed α/P/U realization; v1.2 provider.",
+          "sha256": "046894c6d8c9571a60d9b33fd791be824fbf3c91f208ca435145e21799871a32"
+        },
+        {
+          "id": "P30",
+          "path": "PermanssonResearch/ReverseSolver/BeliefKernel.lean",
+          "blob": "42d2d924fb38d8f3c47c597b0ec5dfd8e5552e97",
+          "role": "Research after-transition observation convention; v1.2 provider.",
+          "sha256": "996f4cc294dae5807494cbbbb733ae246f4e79dcdba4febc8b1048e21a8cd946"
+        },
+        {
+          "id": "P31",
+          "path": "PermanssonResearch/ReverseSolver/BeliefFilter.lean",
+          "blob": "c35d0641a32a19c772c5213ec6e257c4b65661e4",
+          "role": "Finite filtering substrate; v1.2 provider.",
+          "sha256": "c8cc5f1f254b2116a909ca558cd83eaabaf186add380350cab7ee214ca4ce0cf"
+        },
+        {
+          "id": "P32",
+          "path": "PermanssonResearch/ReverseSolver/BeliefMonitor.lean",
+          "blob": "6685db3bebb474b58d84d533874b9bed71b4bfb7",
+          "role": "Hidden monitor substrate; v1.2 provider.",
+          "sha256": "25a111ad8566c6dda4967c165279d9d1949808f079908114f891baa06acf3eb1"
+        },
+        {
+          "id": "P33",
+          "path": "PermanssonLean/Intervention/Signature.lean",
+          "blob": "ad9017124358a56f6f465346d5bd736c74113e92",
+          "role": "Existing model-level signatures; not new history-level signature.",
+          "sha256": "e83be27294eac790ff99c1daf210d4e0108783eebd0652aba9b0a8e17735a7bb"
+        },
+        {
+          "id": "P34",
+          "path": "PermanssonResearch/MultiAgent/FiniteMediation.lean",
+          "blob": "688f6804d28af8b6039d9ad35af6f0d5eabfe12a",
+          "role": "Existing finite causal witness substrate.",
+          "sha256": "2404c03891bb8912e73239e9b902ba76b7f02b656a659f7db8efeada63fabe3a"
+        },
+        {
+          "id": "P35",
+          "path": "application/schemas/identified_set.schema.json",
+          "blob": "0267c61970fa87f36305472d92f26797bbcc3d99",
+          "role": "Frozen legacy reporting; do not broaden in place.",
+          "sha256": "c434a005310fd3e22a941dd11211d835cbda09306d211827927059d6eda3067c"
+        },
+        {
+          "id": "P36",
+          "path": "PermanssonResearch/Specialized/GramSeparation.lean",
+          "blob": "996c2fe096da5ef496b2972ed03e5495a2747ff7",
+          "role": "Existing Gram separation theorem; maintain actual source link.",
+          "sha256": "9c3704950798c4d9a542dcecad802883f3aa52743d58b23618e011386cdc9396"
+        },
+        {
+          "id": "P37",
+          "path": "PermanssonResearch/ApplicationBridge/RationalAlgebraReceipt.lean",
+          "blob": "e29d683e0072463e4fbc02ce034f090cb3343f58",
+          "role": "Existing algebra receipt bridge; no blanket signed-Gram equivalence.",
+          "sha256": "1ddd0972fe1348e42f497c9253184ef290857847ca29adcee9cc8e11462afdc1"
+        },
+        {
+          "id": "P38",
+          "path": "apps/permansson/application-successor/docs/ARCHITECTURE.md",
+          "blob": "503b61b98b1364b13716678366c0af3fdc8fd448",
+          "role": "Existing governance, replay and release boundary.",
+          "sha256": "1165ce2f333cf4a2bd624464771d78139d1efa2ba43df4c1a7b2a760f1e1a17b"
+        },
+        {
+          "id": "P39",
+          "path": "PermanssonResearch/Probability/DependentHistoryCommonMass.lean",
+          "blob": "224dbb8f7871f2bf130c8e330f5d387b42e51374",
+          "role": "Existing dependent-path common-mass theorem; distinguish IID.",
+          "sha256": "471a561f008715d8794533fd84d50794a2b9f9cbbd078cc516ea5de8231706f9"
+        },
+        {
+          "id": "P40",
+          "path": "PermanssonResearch/Specialized/E05FullGramMaskingCountermodel.lean",
+          "blob": "36dbaa0b08d79f5beaa4996df838182861859163",
+          "role": "Actual full-form masking countermodel; added_component_masks_actual_negative_gram, original_signed_negative_but_total_positive.",
+          "sha256": "89301bb1d3ef79a20527b5cd704fe7faf3df1e2480046f438bef5ee053cb5366"
+        },
+        {
+          "id": "P41",
+          "path": "PermanssonResearch/Specialized/GramDegeneracy.lean",
+          "blob": "6690e22e3b114580547b6ebf0234d0db98ad8d86",
+          "role": "Merged M-02 zero-gap and normalized-witness results; reuse, do not implement a duplicate.",
+          "sha256": "19481d7455b8ee789e28debf50f73122670bdc4bbf850b1d58c6f2e28e725f14"
+        }
+      ],
+      "environment_files": [
+        {
+          "path": "apps/permansson/application-successor/pyproject.toml",
+          "blob": "725ff10c0cbfc5c515852d44533ca250632785be",
+          "sha256": "5dbbcea66202124d4ed7614adc217ae6bcee80bbd9d8cbc530c1fbc2eff1f134"
+        },
+        {
+          "path": "lake-manifest.json",
+          "blob": "e98358df88565d8a4eaf5bd9b3237b102aa7159d",
+          "sha256": "974d255f7eced6a5f90a046ce6e5cdd5a49e86463caaca2453a6e40d9b26ea9a"
+        },
+        {
+          "path": "lakefile.toml",
+          "blob": "115d8db722a364cded5214077770990c51dc8973",
+          "sha256": "24e753d2b2e1ef6baee936e85a312ba8515548f5fbb3180398da5aca0ac38193"
+        },
+        {
+          "path": "lean-toolchain",
+          "blob": "12359f928f18e4a89ebd1444a0310b025931b17d",
+          "sha256": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632"
+        }
+      ],
+      "toolchain_declared": "leanprover/lean4:v4.34.0"
+    },
+    "PH": {
+      "repository": "HMarcusWH/PermanssonLean",
+      "commit": "15ac35bc0ba422e10e4827ec107b507e11723270",
+      "tree": "eecab995b5a0b4b7c1e7e3671fc6308d368c8907",
+      "snapshot_role": "PR151_6_OF_6_CI_PASS_NOT_MERGED",
+      "sources": [
+        {
+          "id": "P02",
+          "path": "research/post_v201/composition/A01C3C1_HIDDEN_SUPPORT_FEASIBILITY_RECONCILIATION.md",
+          "blob": "c6dfa65f998f6f3e9caa34dfcefcab71b5d1f62b",
+          "role": "R5c-01 scope and two repair histories.",
+          "sha256": "f6ff9fe595226ff27ecc6e71237dfa73a4b17ec35d0b8c4ec2780d92b41d56d9"
+        },
+        {
+          "id": "P03",
+          "path": "research/post_v201/composition/a01c3c1_evidence_manifest.json",
+          "blob": "163dea2e9d74cc9928dd96dce34a950e64adb24c",
+          "role": "261 pinned sources; 27 theorem targets, six semantic negatives.",
+          "sha256": "7f6206d996e83626f680311c6cd5062a7d824f334aeddc4d1c12a9312470f11f"
+        },
+        {
+          "id": "P04",
+          "path": "PermanssonResearch/Composition/BeliefContinuationFeasibility.lean",
+          "blob": "31856102b6171786fe60ceccb4393acf789684ab",
+          "role": "continuationFeasible_iff_tree, continuationFeasible_iff_behavioral, rootFeasible_iff, blindFeasible_iff_sequence, completeValue_none_iff_no_policy, viableValue_eq_value_full.",
+          "sha256": "303b5e5e15dc286e520821085eaa46ee9da706bec3a2d4facb6e386db0e26b9b"
+        },
+        {
+          "id": "P05",
+          "path": "PermanssonResearch/Composition/BeliefFeasibilityFixtures.lean",
+          "blob": "868bd84015765b4a830d673f2115ef8b858eadd8",
+          "role": "Separators for negative reward, None vs Some 0, missing blind policy, zero observations, zero horizon.",
+          "sha256": "5063aa06fc739cc1dc32907bab92455ebf6ee3b93a7b3ffdf2b69365a502f0a2"
+        }
+      ],
+      "environment_files": [
+        {
+          "path": "apps/permansson/application-successor/pyproject.toml",
+          "blob": "725ff10c0cbfc5c515852d44533ca250632785be",
+          "sha256": "5dbbcea66202124d4ed7614adc217ae6bcee80bbd9d8cbc530c1fbc2eff1f134"
+        },
+        {
+          "path": "lake-manifest.json",
+          "blob": "e98358df88565d8a4eaf5bd9b3237b102aa7159d",
+          "sha256": "974d255f7eced6a5f90a046ce6e5cdd5a49e86463caaca2453a6e40d9b26ea9a"
+        },
+        {
+          "path": "lakefile.toml",
+          "blob": "115d8db722a364cded5214077770990c51dc8973",
+          "sha256": "24e753d2b2e1ef6baee936e85a312ba8515548f5fbb3180398da5aca0ac38193"
+        },
+        {
+          "path": "lean-toolchain",
+          "blob": "12359f928f18e4a89ebd1444a0310b025931b17d",
+          "sha256": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632"
+        }
+      ]
+    },
+    "Z": {
+      "repository": "HMarcusWH/zeta-23-lean",
+      "commit": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+      "tree": "89aef9e06243f00bd8c904f26c28a6906a3539d9",
+      "snapshot_role": "OBSERVED_MAIN_NOT_NEW_PROVIDER_ADMISSION",
+      "sources": [
+        {
+          "id": "Z01",
+          "path": "research/RHRC/permansson/README.md",
+          "blob": "a65c2b4af90040d77e8328f073b55daa7e4f0966",
+          "role": "Three Permansson integration surfaces and independent authority.",
+          "sha256": "96039e29013decca15e86680e2e07170f723413e9e4a780cf1f69181560dd45b"
+        },
+        {
+          "id": "Z02",
+          "path": "research/RHRC/integration/opica_composition/providers/permansson/selected_exports.json",
+          "blob": "af83726b311dd2e16310282bccbe21991b259f36",
+          "role": "Exact selected provider: three FQNs; source and lock SHA256; POLICY_ADAPTER_ONLY.",
+          "sha256": "d252fcbf4947d6c70c8eed191bb4e49cdfdb3827755d486e2c4c68f7c999fdbd"
+        },
+        {
+          "id": "Z03",
+          "path": "research/RHRC/integration/opica_composition/provider.py",
+          "blob": "d2fa9861a5c60c70844b5faafd6a4846516af918",
+          "role": "Isolated source closure, exact bytes and independent audit/consumer runner.",
+          "sha256": "876ff0bb3abb69ebd8dd80716594241e872a633508f9eb3b6ed5457fefc45853"
+        },
+        {
+          "id": "Z04",
+          "path": "research/RHRC/integration/opica_composition/FRAMEWORK_PROVIDERS.json",
+          "blob": "3a7887ea0c3c18f29e24115635915eff602dd660",
+          "role": "Host and provider version split; cross_version_imports=false.",
+          "sha256": "2ae6da4b881ace608b5e51d7f08ddbc5bfa72acb7d0a04be5b92482df7f8197e"
+        },
+        {
+          "id": "Z05",
+          "path": "research/RHRC/integration/opica_composition/providers/permansson/ProviderAudit.lean.in",
+          "blob": "5eeb4ee4bac0b78110f3ed68a9332a9368f5e622",
+          "role": "Independent expected-type consumer template.",
+          "sha256": "1bb0ecd41edf0090fe55acd1fd8249299834b7a5453ad48c39a20ab68786f647"
+        },
+        {
+          "id": "Z06",
+          "path": "Zeta23/Permansson/FORMAL_VERIFICATION_NOTES.md",
+          "blob": "3af684b225ca615c4d112a15ab3961a360558b26",
+          "role": "Historical auxiliary joint-process well-posedness; not current external provider.",
+          "sha256": "f53f0e5c2b65b09be0c1e86df5b7e4cc70f2224dc94755ebb8f40059d268d64d"
+        },
+        {
+          "id": "Z07",
+          "path": "research/RHRC/ffbbp/README.md",
+          "blob": "d45dd59c26f0d3743d79d596ccd16ca196ed543a",
+          "role": "Earlier FFBBP assurance interface; not current public Lean import.",
+          "sha256": "51dc31d20574115a0c9189fd6aa5243daf4bdc9040dc1105f98fee86a75333a7"
+        },
+        {
+          "id": "Z08",
+          "path": "research/RHRC/ffbbp/opica_composition.py",
+          "blob": "3fbf7685c5967f37f8d37a44f0c6016d275cb57e",
+          "role": "Exact expected-gate inventory, finite reduction sufficiency and countermodel boundaries.",
+          "sha256": "614e7333be86b0e78c00e702ddcc6ae6b0b9bab788dc348f3812dce052d84765"
+        },
+        {
+          "id": "Z09",
+          "path": "research/RHRC/integration/INTEGRATION_BOUNDARY.json",
+          "blob": "028a19d09fe98630f1aaecfbde34ab18bef99d0b",
+          "role": "Claim firewall: framework output does not establish mathematical theorem.",
+          "sha256": "0bd4e1980e175f9fe771e67a4166fda2f6242c851326a6ed5e7f6c18fc5d417e"
+        },
+        {
+          "id": "Z10",
+          "path": "lean-toolchain",
+          "blob": "c084c7fbe586b0276863b66f16d2955a43bc3fc6",
+          "role": "Lean 4.33.0-rc2",
+          "sha256": "0d3c76ccd8772d8bcbe207241421a760312b71a6aa82f84194391fdf5cb026d6"
+        },
+        {
+          "id": "Z11",
+          "path": "lake-manifest.json",
+          "blob": "af9ef405e4e292f2e0176b12b6cb66f547575314",
+          "role": "Exact host dependency lock.",
+          "sha256": "1847b362e15efd927e75aa8b5442e491f998e4a3f730f9dcaca9841f2957c448"
+        }
+      ],
+      "environment_files": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "lake-manifest.json",
+          "blob": "af9ef405e4e292f2e0176b12b6cb66f547575314",
+          "sha256": "1847b362e15efd927e75aa8b5442e491f998e4a3f730f9dcaca9841f2957c448"
+        },
+        {
+          "path": "lakefile.toml",
+          "blob": "a0b94fc92bf5bd94cbdcedab56a3673b399f1a29",
+          "sha256": "d25733c0d58c0bf748e4205e1f1353ac690d6d85cecac434d0da4af76f91a001"
+        },
+        {
+          "path": "lean-toolchain",
+          "blob": "c084c7fbe586b0276863b66f16d2955a43bc3fc6",
+          "sha256": "0d3c76ccd8772d8bcbe207241421a760312b71a6aa82f84194391fdf5cb026d6"
+        }
+      ],
+      "toolchain_declared": "leanprover/lean4:v4.33.0-rc2"
+    },
+    "ZP": {
+      "repository": "HMarcusWH/PermanssonLean",
+      "commit": "17c315f7df7abf457eb94d393bd526d46da6f6f4",
+      "tree": "1bd1c31a67d28c97b82d6234d6c013b31336a0fd",
+      "snapshot_role": "EXISTING_OPICA_SELECTED_PIN_RETAIN",
+      "sources": [
+        {
+          "id": "P23",
+          "path": "PermanssonResearch/ReverseSolver/ComputableFiniteMonitor.lean",
+          "blob": "6845d01efebc4e729e798cb4b8ca444a914b1098",
+          "role": "Historical actual OPICA provider source; keep pin unchanged.",
+          "sha256": "7b35a2d55c351350898f89860f4921964f2b0af655840df5f564b5ec1da328a3"
+        }
+      ],
+      "environment_files": [
+        {
+          "path": "lake-manifest.json",
+          "blob": "e98358df88565d8a4eaf5bd9b3237b102aa7159d",
+          "sha256": "974d255f7eced6a5f90a046ce6e5cdd5a49e86463caaca2453a6e40d9b26ea9a"
+        },
+        {
+          "path": "lakefile.toml",
+          "blob": "115d8db722a364cded5214077770990c51dc8973",
+          "sha256": "24e753d2b2e1ef6baee936e85a312ba8515548f5fbb3180398da5aca0ac38193"
+        },
+        {
+          "path": "lean-toolchain",
+          "blob": "12359f928f18e4a89ebd1444a0310b025931b17d",
+          "sha256": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632"
+        }
+      ],
+      "toolchain_declared": "leanprover/lean4:v4.34.0"
+    },
+    "E1": {
+      "repository": "HMarcusWH/Riemann-Encabulator",
+      "commit": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
+      "tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314",
+      "snapshot_role": "OBSERVED_PUBLISHED_RC_SOURCE_ARCHIVE_NOT_RECHECKED",
+      "sources": [
+        {
+          "id": "E101",
+          "path": "Cargo.toml",
+          "blob": "7a29edb76cc4d40b97b6857cd79e885ccdb447cd",
+          "role": "Package riemann-encabulator, 1.0.0-rc.1, Rust 1.85+.",
+          "sha256": "c0675f6e5ced18d1f2977545c0463ef3e6ebbff3d63dcb4bba91c7c9c1651d93"
+        },
+        {
+          "id": "E102",
+          "path": "README.md",
+          "blob": "4d9da0696da99b79da1b1816a0b99d515b1d7a00",
+          "role": "Bounded i64 fractions, explicit failure; no constant-time qualification.",
+          "sha256": "a77ae7c4b58ae4e854a2798bb3ae8f88669bd46b11640356cec04ae79843b28d"
+        },
+        {
+          "id": "E103",
+          "path": "src/rational.rs",
+          "blob": "a0b3b8500e38186cbd58de9e5b7a84a78aa90f15",
+          "role": "Rational::new, numerator, denominator and checked bounded i64 operations.",
+          "sha256": "fe4dbf4722f5f1b90add7d8b01b31d29d923fb5d1a62b427fe7b89e8d29d996f"
+        },
+        {
+          "id": "E104",
+          "path": "src/matrix.rs",
+          "blob": "ef0ff49afea26be58d63e3534b69fc18b904aa98",
+          "role": "RationalMatrix: explicit row/column coordinates and checked mul_into; caller-owned buffers.",
+          "sha256": "6d7aa595f533842684542fda5b188a7ab971604340450ac5a2e572402d342501"
+        },
+        {
+          "id": "E105",
+          "path": "src/certificate.rs",
+          "blob": "a20daf2157058f601934de773d832dbae2dae8fe",
+          "role": "Supplied factor and nonpositive witness verification; no general LP solver.",
+          "sha256": "e3ec629b3e96fba7cfdc28f972d25db9d5bed2c4e06e20439d705e32da9260e4"
+        }
+      ],
+      "environment_files": [
+        {
+          "path": "Cargo.lock",
+          "blob": "6f39f4e53d74f72c27a09f544de9221707cd791f",
+          "sha256": "8c9ac188230765eceb9b74fa7f8d5026da260a999363aa72d403ded2b35ee4dd"
+        },
+        {
+          "path": "Cargo.toml",
+          "blob": "7a29edb76cc4d40b97b6857cd79e885ccdb447cd",
+          "sha256": "c0675f6e5ced18d1f2977545c0463ef3e6ebbff3d63dcb4bba91c7c9c1651d93"
+        },
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "rust-toolchain.toml",
+          "blob": "b8a736cea6165501dec29fc8cc9d3b5c1fc02337",
+          "sha256": "b323b19900e4b811af0a8facce5ec11249ed135ae5a46ff5c0be90067521e11f"
+        }
+      ]
+    },
+    "E2": {
+      "repository": "HMarcusWH/Riemann-Encabulator-2",
+      "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1",
+      "snapshot_role": "OBSERVED_ALPHA_RELEASE_SOURCE_ARCHIVES_NOT_RECHECKED",
+      "sources": [
+        {
+          "id": "E201",
+          "path": "Cargo.toml",
+          "blob": "8af2906cf1e35338ea753b04993e08e765a2449b",
+          "role": "Separate 2.0.0-alpha.1 package and inherited library name.",
+          "sha256": "2edf4caca808831698ce65f7c39d97c037479cd43a22ceb0c6cebf52f94cd1cd"
+        },
+        {
+          "id": "E202",
+          "path": "docs/RELEASE_STATUS.md",
+          "blob": "d056e5e54d831bb1c94dde7fd21a73b65b0643d0",
+          "role": "Eight separately named packages; prerelease and independent-review boundaries.",
+          "sha256": "7f16d118bec9f19df723460c530ade09592259f7678d40a013e61f807f7aca21"
+        },
+        {
+          "id": "E203",
+          "path": "docs/GETTING_STARTED.md",
+          "blob": "4b90f4533c4a853b2341b167ce5f5a382ae4ccad",
+          "role": "Distinct Cargo aliases for both generations.",
+          "sha256": "42a3fbe568f4940316011271c3b7b39529a12de7fec94f90afb36cbc3d16fda8"
+        },
+        {
+          "id": "E204",
+          "path": "companions/proof-runtime/README.md",
+          "blob": "f56896117a7617746596d6d3af2c4f086b55af5f",
+          "role": "Bounded standard-form LP and other finite certificate planners.",
+          "sha256": "ba8d7868d89cc86a83564ee2c2ad87f35cf827546a78deb301a131cd110523e1"
+        },
+        {
+          "id": "E205",
+          "path": "companions/proof-runtime/domains/linear-program.mjs",
+          "blob": "da6976f04f43be52185ab9e996cdeddbab60113e",
+          "role": "LP producer domain; inspect exact exported API before integration.",
+          "sha256": "35e350be91563a46adea521e75a6f3252969fa0b27d673ac8e17e6e61ca954e6"
+        },
+        {
+          "id": "E206",
+          "path": "companions/proof-runtime/linear-program-rules.mjs",
+          "blob": "2744fc43adfe7aebf3a2bf4c913801261d5b3ade",
+          "role": "LP rule implementation; exact rule inventory must be audited.",
+          "sha256": "4423711cb3d03e59694ba2cb9e5ce9387a103638e28ede282a2e4bbf46e47ac3"
+        },
+        {
+          "id": "E207",
+          "path": "companions/proof-runtime/lean/EncabulatorLinearProgram.lean",
+          "blob": "be342ff6bf2dcfc5a2101dfd4ac820a5ba63250b",
+          "role": "Encabulator.LinearProgram.farkas_infeasible; equality form.",
+          "sha256": "dcd12d6f5c21fcbad7bdd7c743131241f9c0660c7f394c9937e179437fe0a465"
+        },
+        {
+          "id": "E208",
+          "path": "companions/proof-runtime/lean/EncabulatorLinearProgramBounds.lean",
+          "blob": "41e3f3f919422c99d6c096b42f982637dfdb55f6",
+          "role": "Encabulator.LinearProgramBounds.dual_bound and unbounded_below.",
+          "sha256": "77695ca562538157df65b0b733d005f5e137cd9ef42f39f59bc0ecb59d387a10"
+        },
+        {
+          "id": "E209",
+          "path": "companions/proof-verifier/CONDITIONAL.md",
+          "blob": "ac594593d03884feb3e05ca424e121115dd8badf",
+          "role": "Typed external antecedents; actual used sets; conditional vs established.",
+          "sha256": "908aa05cd99085000d00f199d9eee9272fbbfd111d91c6dfbeb0c98e2791c8de"
+        },
+        {
+          "id": "E210",
+          "path": "companions/python-sdk/README.md",
+          "blob": "47a0a189219d474e064dd31b8433066946c5a282",
+          "role": "ProofVerifier, verify_conditional, expected goal/policy, resource statuses.",
+          "sha256": "294c7ff2f319b41aff365229ae7d181cebc92cb60a3bd88a8110ff6b9007213b"
+        },
+        {
+          "id": "E211",
+          "path": "companions/python-sdk/src/encabulator_proof/_wire.py",
+          "blob": "c9451f1e9755c97f179011580ce8472eac6d3734",
+          "role": "Native sorted-key indented UTF-8 bytes with terminal LF; metadata integers bounded; bool/float excluded; typed rational normalization belongs to schema.",
+          "sha256": "b7bd819f61b2258d03200a116a35e5101e0549456776de563a3f3c3eca709947"
+        },
+        {
+          "id": "E212",
+          "path": "profiles/validated-real/README.md",
+          "blob": "07db622f60b641de721cc808b7b9df73ea9e3057",
+          "role": "Bounded Rational128 enclosures; Interval::exp, tail and overflow contracts.",
+          "sha256": "e50221f6fda52fcb08c0e637d5adc733d1a11b766c2d33498a8202f17fb1a2c4"
+        },
+        {
+          "id": "E213",
+          "path": "profiles/validated-real/src/elementary.rs",
+          "blob": "1cd2399f3857e9cd340411d4cb02a6a660c77233",
+          "role": "Interval::exp(self, terms: u16), zero exact, <=-127 coarse enclosure, otherwise strict tail ratio and reciprocal; explicit WideError.",
+          "sha256": "f20c1c97017d48f1c11cc649ae02b6e9640487dcd4f1053a3ead4b7b4cda8bcb"
+        },
+        {
+          "id": "E214",
+          "path": "profiles/arbitrary-precision/src/metered.rs",
+          "blob": "59dd44dab23f4fe6bddb3b27dd1251d6bd11d60a",
+          "role": "Optional metered arbitrary-precision candidate; check actual limits.",
+          "sha256": "62c9231a9f499e1e181f626cd057f48086ef8b8daba9aaa506918ebe0ccf76b9"
+        },
+        {
+          "id": "E215",
+          "path": "companions/proof-verifier/src/conditional.rs",
+          "blob": "b79911e95a467b02d827d6901906546f592f6e3b",
+          "role": "Conditional verifier implementation; do not widen spectral rule registry.",
+          "sha256": "83dd821fd396e00ab257aa34ed1e6cc48a5604caa64e3e3fdd3848f04168416d"
+        },
+        {
+          "id": "E216",
+          "path": "verification/lean/EncabulatorSignedGram.lean",
+          "blob": "63bb0270f66fb7ef53769e3c203a682eec064027",
+          "role": "Encabulator.SignedGram.check_sound imports Zeta23.ExceptionalZero.ProbeGramNegativity; actual replay pin ZE via E224/E226, not current Z.",
+          "sha256": "47446839b4c32d7f44e603a9f535afa2b00c09af0956f4a595e27332e36bbe3d"
+        },
+        {
+          "id": "E217",
+          "path": "README.md",
+          "blob": "a4262841e45506460d49f4e401c810ceb1ea7bdd",
+          "role": "Generic exact operations, source provenance and bounded claim boundaries.",
+          "sha256": "afbcd515b0b9bb38272b2e3f0b7cdb2a13b0abe7fbb75cdc1568c11a17fffeb9"
+        },
+        {
+          "id": "E218",
+          "path": "src/wide.rs",
+          "blob": "d94b11d09aba6dde3c1a139bc7b54cfbc192c57c",
+          "role": "Public Rational128 and Rational128Matrix; explicit checked wide errors and narrowing.",
+          "sha256": "e47d0114df39f51a58f59090f6821d0d9c00fc043f06875d5ee38996b9e1ced6"
+        },
+        {
+          "id": "E219",
+          "path": "src/arithmetic/rational128.rs",
+          "blob": "0c62293f4e88015ef199cb80183e271b8644175f",
+          "role": "Underlying instrumented arithmetic kernel, Widths, Failure; not the public wide API.",
+          "sha256": "ff0b86e3844efa982ab193e6e28968ef240a6df307b4110a2a35bf9548d4d6bd"
+        },
+        {
+          "id": "E220",
+          "path": "companions/proof-runtime/domains/certificates.mjs",
+          "blob": "89e498bf622a599ae7fc45ff5d68086b70ffc33b",
+          "role": "verifyLinearProgram exact certificate-check route, separate from problem construction.",
+          "sha256": "91b1496abeae3aea8d235cd89f522c0a62c3f9846157cbd8bfea6a3f252772c7"
+        },
+        {
+          "id": "E221",
+          "path": "verification/formal/registry.json",
+          "blob": "d55005149f615f97fcb1a724e95e3b74e16fe64d",
+          "role": "Typed Lean predicate/soundness registry, including PortableLinear checkOptimal/checkFarkas/checkUnbounded.",
+          "sha256": "8f83dec5739c77d4343f92365815f8c3186049d96b3739fcd816ae609186a245"
+        },
+        {
+          "id": "E222",
+          "path": "verification/formal/PortableLinearChecks.lean",
+          "blob": "e62a8b2c6ae5c71386f75c574c9060acc704906d",
+          "role": "Actual generic typed rational LP Boolean checks and real-valued soundness theorems; not proof of entire native executable.",
+          "sha256": "6143a8031f6e46442883fd0574d6f32468f18db449a3f390fba97f66c6aae96f"
+        },
+        {
+          "id": "E223",
+          "path": "docs/LEAN_CHECKS.md",
+          "blob": "e79136b6c3d93869b5be20d20ef839a00de3bc12",
+          "role": "Distinguishes source replay, concrete instances, generic Lean predicate soundness and limited native refinement.",
+          "sha256": "e4b1d3d6790104f094101786033202785570f3bedb9f642dd482e3bbe2e54180"
+        },
+        {
+          "id": "E224",
+          "path": "docs/adr/proof-v1-lean-signed-gram-checker.md",
+          "blob": "914a17aa7e6b850f136f9c08f5a521b2878c6d19",
+          "role": "Signed Gram checker generation and required prior pinned Zeta23 replay.",
+          "sha256": "85d06142b5476238c710e465f36db352bfc495fdff20078827947aaa271b5235"
+        },
+        {
+          "id": "E225",
+          "path": "companions/proof-runtime/exact.mjs",
+          "blob": "14a3d8fe4a8c5a9dbe29e328517e6e6561b81c8e",
+          "role": "Node exact wire bounds: MAX_DIMENSION=24, 256 rational digits, bounded intermediate bit size.",
+          "sha256": "16c1a4f08837f01c5ee45b873ad55db53b21c07af8e46b03633c849bb4267e27"
+        },
+        {
+          "id": "E226",
+          "path": "docs/adr/proof-v1-lean-adapter.md",
+          "blob": "8d6f3b158ac1c5656bc8a429f4d6cab8d82329a5",
+          "role": "Exact historical adapter replay pin ZE (Lean 4.33.0-rc2, compiler commit and Mathlib).",
+          "sha256": "c570be92275c70d12330f225e9a5470184cc63a522d05d5d6f99945910406885"
+        },
+        {
+          "id": "E227",
+          "path": "companions/proof-verifier/src/rules.rs",
+          "blob": "3682135b97291c91c9880f2f796f78252054f815",
+          "role": "Native verifier rule implementation; audit exact selected rule and policy before use.",
+          "sha256": "7b35b9c96af6d2e9ab4fc3508f61ea6d2b01a28bbca528d5e50cfbd6202eb0d1"
+        },
+        {
+          "id": "E228",
+          "path": "verification/formal/README.md",
+          "blob": "918c5747d1aa4b9032578b641d53b12cfb3ac036",
+          "role": "Twelve generic terminal checker cases and their mathematical scope, separate from signed Gram.",
+          "sha256": "0ec07fe7bfd97635460f0fa1e20f76adbc06847dcc5f66783ac4e20b5b7347d3"
+        }
+      ],
+      "environment_files": [
+        {
+          "path": "Cargo.lock",
+          "blob": "85bda66b52c6bec8695d87abf09c0b0049940b2e",
+          "sha256": "18a0daa64ba5cbacd0f7504d60e22b3436cb144c603fe2732fc1262c6679da63"
+        },
+        {
+          "path": "Cargo.toml",
+          "blob": "8af2906cf1e35338ea753b04993e08e765a2449b",
+          "sha256": "2edf4caca808831698ce65f7c39d97c037479cd43a22ceb0c6cebf52f94cd1cd"
+        },
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "companions/proof-runtime/package.json",
+          "blob": "c0790428da8eff0c0d71a965a9a5366fcae2ec56",
+          "sha256": "b3f4adba19c4bef468cfffc8a50f39bd64547b29fcb36fd6f6d8910476b336d1"
+        },
+        {
+          "path": "companions/proof-verifier/Cargo.lock",
+          "blob": "b4396e2ce14e49f9dc9c074159645c28cd004d77",
+          "sha256": "8ee9884d9bc0afb80e73cdf91402641434fae0eede7da65c2142da414f87ee34"
+        },
+        {
+          "path": "companions/proof-verifier/Cargo.toml",
+          "blob": "e17b33010cc10cd34c6733ab6870dabb7dfd14fd",
+          "sha256": "0f98bf3e3c98097255108b826b0d5cb8c343ff5959e1c1d96fbf590bddb5d132"
+        },
+        {
+          "path": "companions/proof-verifier/LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "companions/python-sdk/LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "companions/python-sdk/pyproject.toml",
+          "blob": "0ea48762fd6ebe609d14d105017570f7b87f7ae1",
+          "sha256": "721fdaaf5b193c0acbce49c807a1b59cae9c10bfe590122110551b89b3676708"
+        },
+        {
+          "path": "rust-toolchain.toml",
+          "blob": "b8a736cea6165501dec29fc8cc9d3b5c1fc02337",
+          "sha256": "b323b19900e4b811af0a8facce5ec11249ed135ae5a46ff5c0be90067521e11f"
+        }
+      ]
+    },
+    "F": {
+      "repository": "HMarcusWH/FFBBP",
+      "commit": "f6bd525dfb7c477fdbd7cd40738c2e1e48c86792",
+      "tree": "da22071caeaddb48346d16eb49cab775f2dd57ff",
+      "snapshot_role": "BATCH12_26_MERGED",
+      "sources": [
+        {
+          "id": "F01",
+          "path": "verification/BATCH12_3_FOUNDATIONAL_DECISION.md",
+          "blob": "73bb7a4417bd1b1071a38ced2057b9aee5c10198",
+          "role": "Strict empty-axiom gate; conventional category documentary only.",
+          "sha256": "3d21c161db8e26bd65fc123e98e9fba40947a94e3c42e0b93fa14e13c3649d65"
+        },
+        {
+          "id": "F02",
+          "path": "RESEARCH_STATUS.md",
+          "blob": "99fbd518a59ec8788b521a2286227baef5f6de16",
+          "role": "1,040 accepted named reports, 125 tests, 207 build jobs.",
+          "sha256": "60a5ef219a2eda5b16fffd984a8988a4670d6f247e94febf18c42cad0676fe9e"
+        },
+        {
+          "id": "F03",
+          "path": "governance/PUBLICATION_REVIEW.md",
+          "blob": "9a8d2a59849eafa0fdd31a7815dc8817e8c8e32e",
+          "role": "Public abstract scope; no implicit private archive redistribution or project license.",
+          "sha256": "ad5caf1c78b89ac1a99d2140f6a887baffe51951256ae80583bc2203e0508f18"
+        },
+        {
+          "id": "F04",
+          "path": "FFBBP/Foundations/FiniteLaw.lean",
+          "blob": "9f4f50d48362d373117a52d0f0904508e28a9995",
+          "role": "Ratio, RatioEq, Law, atomProbability, LawAgree, rescaleAgreement, splitAtomAgreement, pushforwardProbability.",
+          "sha256": "1cef6439f1c9258f525b1ab07c0acf62fedf5a5e3ffcb6d4e6365cc0ed2fd864"
+        },
+        {
+          "id": "F05",
+          "path": "FFBBP/Foundations/FiniteConditioning.lean",
+          "blob": "04f0e260791015b43cb9aa1bdb2ab11a361c0843",
+          "role": "condition, nullConditionRejected, conditionProbability, conditionMultiplication.",
+          "sha256": "b51960109e9f9ae33f45e82b9ea3aa5b12a538b50302bc8206f8f6c6c8b99b94"
+        },
+        {
+          "id": "F06",
+          "path": "FFBBP/Foundations/FiniteChannels.lean",
+          "blob": "33c04b2179e69a7afe584d5df81e26d4d9cabf6b",
+          "role": "channelOn, commonMassLaw, scaledRowAgreement; row normalization and finite coverage.",
+          "sha256": "c8d9e8e4eb085579d073d291764922f6a8ed6faaa0a05499a05545398c3a05ae"
+        },
+        {
+          "id": "F07",
+          "path": "FFBBP/Foundations/ConditionalHistory.lean",
+          "blob": "778ca9eca570d20d2395c17b4222d22f92919e1d",
+          "role": "historyJoint, historyGroupProbability, historyNullIntersectionRejected, nullHistoryRejected.",
+          "sha256": "268bbfd8b34979279a15f162be4214c6fc3cf02e4f7f0f96b6e1850a25c1edca"
+        },
+        {
+          "id": "F08",
+          "path": "FFBBP/Foundations/PrefixLaws.lean",
+          "blob": "eec550472181163872079f442816c8eb00048ebf",
+          "role": "m02_prefixMarginalization, m02_conditionalLawAgreement; finite count/premise scope.",
+          "sha256": "aa06c67eac0bc87b0666cb24285b5ff981b855753414d0b6146e58f04f87678f"
+        },
+        {
+          "id": "F09",
+          "path": "FFBBP/Foundations/ProductVariation.lean",
+          "blob": "9c12f4b0b20c8237e83af33921cd0331f9f66520",
+          "role": "FFBBP.ProductVariation.productVariationBound is additive TV(L,K)+TV(R,S); productVariationUnit is a separate unit bound. Do not equate to common-mass product bound.",
+          "sha256": "4e56e526d3dd342d4b34e538adb788897671670e3660cbc996626d54143c3fc9"
+        },
+        {
+          "id": "F10",
+          "path": "FFBBP/Foundations/ChannelVariation.lean",
+          "blob": "36909e002d2222496c2e921c46c3d83a892aaf49",
+          "role": "FFBBP.ChannelVariation.channelVariationBound: contraction for the SAME channel K applied to L and Q; channelOnVariation has complete distinct support premises.",
+          "sha256": "7927e3ea69b0c144a683be1a6ab94b72ca52c190316abb473a33fa55d1a01cf2"
+        },
+        {
+          "id": "F11",
+          "path": "FFBBP/Foundations/WordVariation.lean",
+          "blob": "8b05c0616cefd2fd2556cbbdf3ee3ef88c712c04",
+          "role": "iidWordLaw, iidWordVariationBound; not arbitrary dependent histories.",
+          "sha256": "5f7ab419cff5e31b4357e2df30c40ac856128360f12f16830d1a6eea234148b6"
+        },
+        {
+          "id": "F12",
+          "path": "FFBBP/Foundations/Structural.lean",
+          "blob": "eea2612c1545242c695249d6da2b517e42672f99",
+          "role": "FFBBP.StructuralFoundations.Identifiable, ObservationRel, IdentifiedSet, m01_observationLawFactorization, m03_orbitQuotientMap, m13_identifiedSetCharacterization, m14_coarseningInclusion; explicit quotient premises.",
+          "sha256": "30d0642b56a90a27b6fa008864b2bf0c61f88a105c224f3ccc131ea1464a6a43"
+        },
+        {
+          "id": "F13",
+          "path": "FFBBP/Foundations/StatisticalLimits.lean",
+          "blob": "359838c41381028b0b5b3d38333c09a94d30e901",
+          "role": "Finite statistical limitations; exact statement/premise crosswalk required.",
+          "sha256": "461f379f9fac3d50b771f85ce18a6fa5b1eb8816133560459fe365baa5c1e12e"
+        },
+        {
+          "id": "F14",
+          "path": "FFBBP/Foundations/FiniteEventBounds.lean",
+          "blob": "3294e108d04f893662d138e2b690b81465f13a65",
+          "role": "probabilityIntersectionBounds; exact finite event accounting.",
+          "sha256": "72eadd1ea728d8aadf723b0240b4b7fd70377f1ccd0c637f66ac84cc5f9d75b8"
+        },
+        {
+          "id": "F15",
+          "path": "FFBBP/Foundations/SignedScalarIntervals.lean",
+          "blob": "2d1b2f49a243ddfa2bf2fafc5fe9b9662bf1508b",
+          "role": "InInterval, OneCompatible, TwoCompatible; signed integer scope.",
+          "sha256": "7266c44254faab4eed46d7fd8e1f502c4fd27fcd0e3617a93e58760ba6b13df4"
+        },
+        {
+          "id": "F16",
+          "path": "lean-toolchain",
+          "blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+          "role": "Lean 4.35.0",
+          "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+        },
+        {
+          "id": "F17",
+          "path": "lake-manifest.json",
+          "blob": "d0d5afd6f802f8159255011089485e0806a64fc1",
+          "role": "Exact Mathlib and transitive dependency lock.",
+          "sha256": "4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a"
+        },
+        {
+          "id": "F18",
+          "path": "verification/G63_G149_BUILD_PLAN.md",
+          "blob": "8ec1475dfcb440157a27e95334440d18bab71e99",
+          "role": "G63–G149 mathematical build plan; use F19 for the actual CSV crosswalk.",
+          "sha256": "252e721bfb9cf27c1dfcf38839326ed4e9e1978a3dc42d718c2cdf6aa2e6d3d7"
+        },
+        {
+          "id": "F19",
+          "path": "archive-index/G63_G149_CROSSWALK.csv",
+          "blob": "a784491c75b1b865f80c02212c56108f0bf7ccff",
+          "role": "Actual round-by-round planning crosswalk; not all accepted results.",
+          "sha256": "1f667d1761104c2107e5ff46434a432cc8c50c0d4444c7ec307614b5ee1cddcb"
+        },
+        {
+          "id": "F20",
+          "path": "FFBBP/Foundations/FiniteVariation.lean",
+          "blob": "0e2ff25dafffde2106610a840d70583eef3a6d3b",
+          "role": "totalVariation and variationHalfL1 with complete distinct support and exact normalization.",
+          "sha256": "bea0f745d18b8e24866fc0b50c390e8003f7eb679faf231accaeb7b43d373f84"
+        },
+        {
+          "id": "F21",
+          "path": "governance/PUBLICATION_SCOPE.md",
+          "blob": "5fd535622ebded19e15612f4d46af5f988389145",
+          "role": "No project-wide license grant; private material excluded; rights clearance required.",
+          "sha256": "0354898374019a6a81c8af4f4a0dcf3223076cb2823cb38815d57e192153d570"
+        }
+      ],
+      "environment_files": [
+        {
+          "path": "lake-manifest.json",
+          "blob": "d0d5afd6f802f8159255011089485e0806a64fc1",
+          "sha256": "4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a"
+        },
+        {
+          "path": "lakefile.toml",
+          "blob": "327357be180e0cfa63b36fe6e78ad8b1f45f7eb5",
+          "sha256": "bf03108b6122109d5606a5129c3e57ae0c2e9a9acf6b361a7ae4229902e47cdf"
+        },
+        {
+          "path": "lean-toolchain",
+          "blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+          "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+        }
+      ],
+      "toolchain_declared": "leanprover/lean4:v4.35.0"
+    },
+    "FH": {
+      "repository": "HMarcusWH/FFBBP",
+      "commit": "8242c16681582f8f76f98c0e09d38ffd4ac00dfd",
+      "tree": "de3b1147fab223527f10778482504beb2f1dd2dd",
+      "snapshot_role": "PR40_R1_CI_FAILURE_NOT_ADMITTED",
+      "sources": [],
+      "environment_files": [
+        {
+          "path": "lake-manifest.json",
+          "blob": "d0d5afd6f802f8159255011089485e0806a64fc1",
+          "sha256": "4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a"
+        },
+        {
+          "path": "lakefile.toml",
+          "blob": "327357be180e0cfa63b36fe6e78ad8b1f45f7eb5",
+          "sha256": "bf03108b6122109d5606a5129c3e57ae0c2e9a9acf6b361a7ae4229902e47cdf"
+        },
+        {
+          "path": "lean-toolchain",
+          "blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+          "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+        }
+      ]
+    },
+    "ZE": {
+      "repository": "HMarcusWH/zeta-23-lean",
+      "commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+      "tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2",
+      "snapshot_role": "HISTORICAL_ENCABULATOR_LEAN_ADAPTER_PIN_NOT_REQUALIFIED",
+      "sources": [
+        {
+          "id": "Z12",
+          "path": "Zeta23/ExceptionalZero/ProbeGramNegativity.lean",
+          "blob": "ecc4b574a657c3e90331440a18cbfdefe32faa70",
+          "role": "Actual adapter replay source: dotProduct_pairBlock_orthoWitness and negative witness result; no terminal RH claim.",
+          "sha256": "309581a647bf92fecfbb26f0d2816494c0df818e2e99d863ac6e6d6d12dedca7"
+        },
+        {
+          "id": "Z13",
+          "path": "lean-toolchain",
+          "blob": "c084c7fbe586b0276863b66f16d2955a43bc3fc6",
+          "role": "Historical selected adapter Lean pin.",
+          "sha256": "0d3c76ccd8772d8bcbe207241421a760312b71a6aa82f84194391fdf5cb026d6"
+        },
+        {
+          "id": "Z14",
+          "path": "lake-manifest.json",
+          "blob": "af9ef405e4e292f2e0176b12b6cb66f547575314",
+          "role": "Historical selected adapter Mathlib and package lock.",
+          "sha256": "1847b362e15efd927e75aa8b5442e491f998e4a3f730f9dcaca9841f2957c448"
+        }
+      ],
+      "environment_files": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "lake-manifest.json",
+          "blob": "af9ef405e4e292f2e0176b12b6cb66f547575314",
+          "sha256": "1847b362e15efd927e75aa8b5442e491f998e4a3f730f9dcaca9841f2957c448"
+        },
+        {
+          "path": "lakefile.toml",
+          "blob": "a0b94fc92bf5bd94cbdcedab56a3673b399f1a29",
+          "sha256": "d25733c0d58c0bf748e4205e1f1353ac690d6d85cecac434d0da4af76f91a001"
+        },
+        {
+          "path": "lean-toolchain",
+          "blob": "c084c7fbe586b0276863b66f16d2955a43bc3fc6",
+          "sha256": "0d3c76ccd8772d8bcbe207241421a760312b71a6aa82f84194391fdf5cb026d6"
+        }
+      ],
+      "toolchain_declared": "leanprover/lean4:v4.33.0-rc2"
+    },
+    "ZG": {
+      "repository": "HMarcusWH/zeta-23-lean",
+      "commit": "a8f2c5930e79a26657fffeabb6833f68ba0d917b",
+      "tree": "9d20fb60fd48d0645dce3ba6ea985081c782ae8e",
+      "snapshot_role": "HISTORICAL_GRAM_SOURCE_REFERENCE_NOT_REPLAY_PIN",
+      "sources": [
+        {
+          "id": "Z15",
+          "path": "Zeta23/ExceptionalZero/ProbeGramNegativity.lean",
+          "blob": "ecc4b574a657c3e90331440a18cbfdefe32faa70",
+          "role": "Earlier source-reference snapshot: same file blob as ZE; not proof of equal transitive closure.",
+          "sha256": "309581a647bf92fecfbb26f0d2816494c0df818e2e99d863ac6e6d6d12dedca7"
+        }
+      ],
+      "environment_files": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "lake-manifest.json",
+          "blob": "af9ef405e4e292f2e0176b12b6cb66f547575314",
+          "sha256": "1847b362e15efd927e75aa8b5442e491f998e4a3f730f9dcaca9841f2957c448"
+        },
+        {
+          "path": "lakefile.toml",
+          "blob": "a0b94fc92bf5bd94cbdcedab56a3673b399f1a29",
+          "sha256": "d25733c0d58c0bf748e4205e1f1353ac690d6d85cecac434d0da4af76f91a001"
+        },
+        {
+          "path": "lean-toolchain",
+          "blob": "c084c7fbe586b0276863b66f16d2955a43bc3fc6",
+          "sha256": "0d3c76ccd8772d8bcbe207241421a760312b71a6aa82f84194391fdf5cb026d6"
+        }
+      ]
+    }
+  }
+}
