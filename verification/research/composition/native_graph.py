@@ -11,6 +11,7 @@ from .approx_quotient_verifier import verify_approximate_quotient
 from .complete_belief import check_complete, propose_complete
 from .contracts import bounded_json, digest, keys, require
 from .observe_first_residence import selected_residence_law
+from .residence_flow import checked_residence_flow
 
 REQUEST = 'Permansson.Research.NativeFiniteGraphRequest.v1'
 RECEIPT = 'Permansson.Research.NativeFiniteGraphReceipt.v1'
@@ -58,14 +59,14 @@ def parse(raw):
     return request, quotient_raw, 1 + search + paths
 
 
-def summarize(request, upstream, provider, budget, charge):
+def summarize(request, upstream, provider, budget, charge, residence):
     budget.charge(3*charge)  # unnormalized DP, native receipt replay, and physical path replay
     belief = check_complete(request['belief'], provider)
     role = request['coarse_role']
     parent = upstream['nodes'][ROLES.index(role)]
     require(parent['role'] == role and parent['coarse_source_identity'] == belief['source_model'],
             'checked coarse source identity mismatch')
-    event = (selected_residence_law(request['belief'], provider, **request['residence'])
+    event = (residence(request['belief'], provider, **request['residence'])
              if provider is not None else None)
     if event is not None:
         require(event['terminal_joint_law'] == belief['selected_terminal_law']
@@ -83,7 +84,7 @@ def propose(raw, budget):
     upstream = bounded_json(propose_approximate_quotient(qraw, budget), quotient.MAX_RECEIPT)
     budget.charge(charge)
     provider = propose_complete(request['belief'])
-    wire = canonical_bytes(summarize(request, upstream, provider, budget, charge))
+    wire = canonical_bytes(summarize(request, upstream, provider, budget, charge, selected_residence_law))
     require(len(wire) <= MAX_RECEIPT, 'integrated receipt limit')
     return wire
 
@@ -95,7 +96,7 @@ def verify(raw, wire, budget):
                'edges', 'evidence', 'independent_acceptance'))
     upstream = obj['quotient_receipt']
     result = verify_approximate_quotient(qraw, canonical_bytes(upstream), budget)
-    rebuilt = summarize(request, upstream, obj['belief_receipt'], budget, charge)
+    rebuilt = summarize(request, upstream, obj['belief_receipt'], budget, charge, checked_residence_flow)
     require(canonical_bytes(obj) == canonical_bytes(rebuilt), 'integrated receipt disagreement')
     return {'format': 'Permansson.Research.NativeFiniteGraphCheck.v1',
             'receipt_bytes_sha256': sha256(wire).hexdigest(),
