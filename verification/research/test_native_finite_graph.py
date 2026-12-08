@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / 'apps/permansson/application-successor/src'
@@ -78,6 +79,40 @@ class NativeGraphTests(unittest.TestCase):
             self.assertEqual((result['optimum'], result['blind']), (observed, blind))
             self.assertEqual(result['gain'], '0' if blind is not None else None)
 
+    def test_integrated_missing_blind_and_absent_policy(self):
+        request = example()
+        for model in request['quotient']['coarse_models'].values():
+            menus = {'x0': ['a0', 'a1'], 'x1': ['a0'], 'x2': ['a1']}
+            for row in model['feasible']:
+                row['actions'] = menus[row['x']]
+            for row in model['alpha']:
+                if row['x'] != 'x0':
+                    row['weights'] = {a: str(int(a in menus[row['x']])) for a in ('a0', 'a1')}
+            for name in ('P', 'U'):
+                model[name] = [row for row in model[name] if row['a'] in menus[row['x']]]
+        belief = request['belief']
+        belief['model'] = request['quotient']['coarse_models'][request['coarse_role']]
+        belief['horizon'] = 1
+        request['residence']['duration'] = 0
+        for row in belief['prior']:
+            row['mass'] = '0' if row['x'] == 'x0' else '1/2'
+        for row in belief['terminal_rewards']:
+            row['value'] = '-1'
+        hidden, _ = execute(canonical_bytes(request))
+        absent = json.loads(hidden)
+        self.assertIsNone(absent['belief_receipt'])
+        self.assertIsNone(absent['belief']['optimum'])
+        self.assertIsNone(absent['residence'])
+        for row in belief['likelihoods']:
+            reveal = row['x'] == 'x2'
+            row['weights'] = {'read': str(int(reveal)), 'other': str(int(not reveal)), 'impossible': '0'}
+        seen, _ = execute(canonical_bytes(request))
+        observed = json.loads(seen)
+        self.assertEqual(observed['belief']['optimum'], '-1')
+        self.assertIsNone(observed['belief']['blind'])
+        self.assertIsNone(observed['belief']['gain'])
+        self.assertEqual(observed['residence']['terminal_joint_law'], observed['belief']['selected_terminal_law'])
+
     def test_both_passes_share_arithmetic_ceiling(self):
         work = self.report['shared_work_units']
         with self.assertRaises(AppError):
@@ -130,6 +165,12 @@ class NativeWorkerTests(unittest.TestCase):
             with self.assertRaises(subprocess.TimeoutExpired):
                 _bounded_worker([sys.executable, '-c', 'import time; time.sleep(60)'],
                                 replace(DEFAULT, wall_seconds=1), stage)
+
+    def test_cancellation_during_worker_wait_removes_staging(self):
+        with patch('verification.research.composition.native_run.select.select', side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                run(self.source, self.output)
+        self.assertEqual(list(self.directory.iterdir()), [self.source])
 
     def test_no_descendants_after_filter(self):
         code = ('from verification.research.composition.native_run import _single_worker; '
