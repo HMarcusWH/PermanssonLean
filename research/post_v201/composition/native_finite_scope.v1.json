@@ -61,7 +61,8 @@
     "PermanssonResearch.Composition.ObserveFirstResidence.retryable_probability",
     "PermanssonResearch.Composition.ObserveFirstResidence.first_entry_probability",
     "PermanssonResearch.Composition.ObserveFirstResidenceFixtures.no_dummy_transition",
-    "PermanssonResearch.Composition.ObserveFirstResidenceFixtures.hidden_retry_separator"
+    "PermanssonResearch.Composition.ObserveFirstResidenceFixtures.hidden_retry_separator",
+    "PermanssonResearch.Composition.ObserveFirstResidence.first_entry_le_retryable"
   ],
   "mandatory_tests": [
     "test_native_finite_graph.NativeGraphTests.test_dag_end_to_end",

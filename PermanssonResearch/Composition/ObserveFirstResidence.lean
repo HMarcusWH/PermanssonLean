@@ -216,6 +216,28 @@ theorem hidden_event_probability [MeasurableSpace S] [MeasurableSingletonClass S
     apply congrArg (fun v : ℝ => _ * v)
     exact (congrArg (monitoredReward η) ht).trans (bind z _)
 
+/-- For the same policy and horizon, the failed first attempt can only lower
+the event probability. A retry may complete a later target block. -/
+theorem first_entry_le_retryable (G : Fin (ns*nx) → Prop) [DecidablePred G] (T d : ℕ)
+    (π : Behavioral (Fin na) (Fin no) (T+d+1)) :
+    physicalProbability m prior (firstEvent G T d) (T+d) π ≤
+      physicalProbability m prior (retryEvent G d) (T+d) π := by
+  unfold physicalProbability
+  rw [Distribution.integral_eq_dot, Distribution.integral_eq_dot]
+  apply Finset.sum_le_sum
+  intro p _
+  apply mul_le_mul_of_nonneg_left _ (Distribution.nonneg _ p)
+  let y := ControlTableReceipt.jointIndex p.1
+  let xs := physicalWord (T+d) p.2.2.2.2
+  change (if firstEvent G T d y xs then (1 : ℝ) else 0) ≤
+    if retryEvent G d y xs then 1 else 0
+  by_cases hf : firstEvent G T d y xs = true
+  · obtain ⟨pre, block, post, hw, ht, _, hl, hall⟩ := (first_event_deadline G T d y xs).mp hf
+    have hr := (retry_event_deadline G T d y xs (physicalWord_length _ _)).mpr
+      ⟨pre, block, post, hw, ht, hl, hall⟩
+    simp [hf, hr]
+  · by_cases hr : retryEvent G d y xs = true <;> simp [hf, hr]
+
 theorem retryable_probability (G : Fin (ns*nx) → Prop) [DecidablePred G] (T d : ℕ)
     (π : Behavioral (Fin na) (Fin no) (T+d+1)) :
     hiddenReward m prior (compactResidenceMonitor G d).toMonitor (T+d) π =
