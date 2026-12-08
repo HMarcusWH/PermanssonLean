@@ -4,6 +4,7 @@ from hashlib import sha256
 import io
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -16,7 +17,7 @@ SCOPE = ROOT / 'research/post_v201/composition/native_finite_scope.v1.json'
 FORMAT = 'Permansson.Research.NativeFiniteQualification.v1'
 
 
-def replay_context(repo, context, candidate, expected_head, scope_hash):
+def replay_context(repo, context, candidate, expected_head, scope_hash, mandatory):
     """Compare an operator-supplied successful PR report against actual Git objects."""
     from verification.integrity.ci_context import require_pr_acceptance
     from verification.integrity.git_objects import full_oid
@@ -24,6 +25,11 @@ def replay_context(repo, context, candidate, expected_head, scope_hash):
         candidate.get('numeric_and_receiving_lean') != 'PASS'
     ):
         raise ValueError('candidate report does not qualify this scope')
+    if (candidate.get('mandatory_tests') != mandatory or type(candidate.get('tests_run')) is not int or
+            candidate['tests_run'] != len(mandatory) or not all(
+                isinstance(candidate.get(k), str) and re.fullmatch(r'[0-9a-f]{64}', candidate[k])
+                for k in ('build_log_sha256', 'log_sha256'))):
+        raise ValueError('candidate lacks the complete scoped test and build evidence')
     observed = candidate['context']
     head = full_oid(expected_head)
     base, synthetic = full_oid(observed['base_sha']), full_oid(observed['checked_sha'])
@@ -54,7 +60,7 @@ def qualify(candidate=None, expected_head=None):
         scope = json.loads(scope_bytes)
         if (candidate is None) != (expected_head is None):
             raise ValueError('supply both a candidate report and its independently selected PR head')
-        comparison = (replay_context(repo, context, candidate, expected_head, scope_hash)
+        comparison = (replay_context(repo, context, candidate, expected_head, scope_hash, scope['mandatory_tests'])
                       if candidate is not None else None)
         # Let Lake rebuild the source closure under the pinned toolchain before any
         # generated theorem driver imports an olean. Keep full build output on stderr.

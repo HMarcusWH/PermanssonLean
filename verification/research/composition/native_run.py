@@ -7,6 +7,9 @@ import argparse
 import ctypes
 import errno
 import os
+import select
+import struct
+import time
 from pathlib import Path
 import signal
 import stat
@@ -21,7 +24,12 @@ sys.path.insert(0, str(ROOT))
 
 from permansson_app.budget import Limits, DEFAULT, limits_from_env
 from permansson_app.errors import AppError
+from permansson_app.identity import canonical_bytes
 from .native_graph import MAX_REQUEST, MAX_WORK, execute
+
+
+TRAILER = struct.Struct('!8sQQ32s32s')
+MAGIC = b'PNATIVE1'
 
 
 def _single_worker():
@@ -57,10 +65,13 @@ def _worker(request, work):
         if not stat.S_ISREG(os.fstat(fd).st_mode):
             raise AppError('INPUT_PATH', 'regular request file required')
         raw = source.read(MAX_REQUEST + 1)
-    wire, _ = execute(raw, work)
+    wire, result = execute(raw, work)
     if os.fstat(1).st_size:
         raise AppError('NATIVE_RUN_FAILED', 'unexpected output before verified receipt')
     sys.stdout.buffer.write(wire)
+    sys.stdout.buffer.write(TRAILER.pack(MAGIC, len(wire), result['shared_work_units'],
+                                         bytes.fromhex(result['request_bytes_sha256']),
+                                         bytes.fromhex(result['receipt_bytes_sha256'])))
     sys.stdout.buffer.flush()
 
 
@@ -73,15 +84,33 @@ def _bounded_worker(command, limits, stage):
             (resource.RLIMIT_FSIZE, 'fsize', min(limits.stream_bytes, limits.output_bytes)),
             (resource.RLIMIT_CORE, 'core', 0))
     arguments = []
+    effective = {}
     for key, name, cap in caps:
         soft, hard = resource.getrlimit(key)
         cap = min([cap] + [v for v in (soft, hard) if v != resource.RLIM_INFINITY])
         arguments.append(f'--{name}={cap}:{cap}')
+        effective[name] = cap
+    start = time.monotonic_ns()
     with subprocess.Popen(['/usr/bin/prlimit', *arguments, '--', *command], stdin=subprocess.DEVNULL,
                           stdout=stage, stderr=subprocess.STDOUT, start_new_session=True,
                           close_fds=True) as child:
         try:
-            return child.wait(timeout=limits.wall_seconds)
+            pidfd = os.pidfd_open(child.pid)
+            try:
+                remaining = max(0, limits.wall_seconds - (time.monotonic_ns()-start)/1e9)
+                if not select.select([pidfd], [], [], remaining)[0]:
+                    raise subprocess.TimeoutExpired(command, limits.wall_seconds)
+                _, status, usage = os.wait4(child.pid, 0)
+                child.returncode = os.waitstatus_to_exitcode(status)
+                elapsed = time.monotonic_ns() - start
+                if elapsed > limits.wall_seconds * 1_000_000_000:
+                    raise subprocess.TimeoutExpired(command, limits.wall_seconds)
+                return child.returncode, {'wall_ns': elapsed,
+                                          'cpu_us': round((usage.ru_stime + usage.ru_utime) * 1_000_000),
+                                          'peak_rss_bytes': usage.ru_maxrss * 1024,
+                                          'effective_prlimits': effective}
+            finally:
+                os.close(pidfd)
         except BaseException:
             child.kill()
             child.wait()
@@ -89,7 +118,7 @@ def _bounded_worker(command, limits, stage):
 
 
 def run(request, output, *, limits=None, work_limit=MAX_WORK):
-    if sys.platform != 'linux':
+    if sys.platform != 'linux' or not hasattr(os, 'pidfd_open'):
         raise AppError('PLATFORM_UNQUALIFIED', 'Linux required for the single-worker profile')
     limits = limits_from_env() if limits is None else limits
     if type(limits) is not Limits or not all(type(v) is int and 0 < v <= getattr(DEFAULT, k)
@@ -108,16 +137,30 @@ def run(request, output, *, limits=None, work_limit=MAX_WORK):
     with tempfile.NamedTemporaryFile(dir=output.parent, prefix='.native-staged-') as stage:
         command = [sys.executable, '-I', '-B', '-c', launcher, str(ROOT), str(APP),
                    str(request), str(work_limit), str(os.getpid())]
-        code = _bounded_worker(command, limits, stage)
+        code, metrics = _bounded_worker(command, limits, stage)
         if code:
             stage.seek(0, os.SEEK_END)
             size = stage.tell()
             stage.seek(max(0, size - 512))
             detail = stage.read().decode('utf-8', 'replace')
             raise AppError('NATIVE_RUN_FAILED', f'worker exit {code}: {detail}')
-        if not os.fstat(stage.fileno()).st_size:
-            raise AppError('NATIVE_RUN_FAILED', 'worker exited without a receipt')
+        size = os.fstat(stage.fileno()).st_size
+        if size <= TRAILER.size:
+            raise AppError('NATIVE_RUN_FAILED', 'missing verified output')
+        stage.seek(-TRAILER.size, os.SEEK_END)
+        magic, length, used, request_hash, receipt_hash = TRAILER.unpack(stage.read(TRAILER.size))
+        if magic != MAGIC or length != size - TRAILER.size or not 0 < used <= work_limit:
+            raise AppError('NATIVE_RUN_FAILED', 'inconsistent staged result')
+        report = {'format': 'Permansson.Research.NativeFiniteRun.v1',
+                  'profile': 'LinuxSingleWorker.v1', 'request_sha256': request_hash.hex(),
+                  'receipt_sha256': receipt_hash.hex(), 'configured_limits': vars(limits),
+                  'work_limit': work_limit, 'shared_work_units': used, 'receipt_bytes': length,
+                  'worker_stream_bytes': size, **metrics}
+        if size + len(canonical_bytes(report)) + 1 > min(limits.stream_bytes, limits.output_bytes):
+            raise AppError('BUDGET_OUTPUT', 'aggregate stream and supervisor report limit exceeded')
+        stage.truncate(length)
         os.link(stage.name, output)  # same filesystem; no overwrites even in a concurrent race
+        return report
 
 
 def main():
@@ -130,7 +173,8 @@ def main():
         raise KeyboardInterrupt
     signal.signal(signal.SIGTERM, cancel)
     try:
-        run(args.request, args.output, work_limit=args.work_limit)
+        report = run(args.request, args.output, work_limit=args.work_limit)
+        sys.stdout.buffer.write(canonical_bytes(report) + b'\n')
     except (AppError, OSError, subprocess.TimeoutExpired) as exc:
         parser.exit(1, f'{exc}\n')
 

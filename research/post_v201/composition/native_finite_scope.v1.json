@@ -124,7 +124,8 @@
     "test_composition_belief_feasibility_provider.HiddenSupportProviderTests.test_legal_now_not_necessarily_viable",
     "test_composition_belief_feasibility_provider.HiddenSupportProviderTests.test_missing_blind_is_undefined",
     "test_native_residence_flow.ResidenceFlowTests.test_all_target_sets_and_deadlines",
-    "test_native_residence_flow.ResidenceFlowTests.test_failed_initial_entry_allows_later_retry"
+    "test_native_residence_flow.ResidenceFlowTests.test_failed_initial_entry_allows_later_retry",
+    "test_native_qualification_receipt.NativeQualificationContextTests.test_replay_compares_actual_tree_and_frozen_test_inventory"
   ],
   "provider_blobs": {
     "PermanssonResearch/Composition/BeliefContinuationFeasibility.lean": "31856102b6171786fe60ceccb4393acf789684ab",

@@ -24,7 +24,7 @@ The receipt embeds the upstream and belief receipts. Its two final edges identif
 
 ## Work limits and outputs
 
-The Linux worker reserves structural work before expanding observation or physical path branches. Proposal and checking draw from one shared counter, including the existing R1–R4 charges. The operator may lower the ceiling with `--work-limit`. `PERMANSSON_RUN_BUDGET` may lower the existing wall, CPU, address space, output and stream ceilings. The worker runs under those OS limits from interpreter startup. Before it reads the request it installs a filter prohibiting new tasks and process-image replacement. All captured output shares a single byte ceiling. The supervisor links the staged file to the requested name only after successful verification. A retry targeting an existing file fails without overwriting it.
+The Linux worker reserves structural work before expanding observation or physical path branches. Proposal and checking draw from one shared counter, including the existing R1–R4 charges. The operator may lower the ceiling with `--work-limit`. `PERMANSSON_RUN_BUDGET` may lower the existing wall, CPU, address space, output and stream ceilings. The worker runs under those OS limits from interpreter startup. Before it reads the request it installs a filter prohibiting new tasks and process-image replacement. All captured output shares a single byte ceiling. The supervisor links the staged file to the requested name only after successful verification. The command prints a run report containing the request and receipt digests, shared work units, applied limits, elapsed time, CPU consumption, peak resident bytes, and staged stream bytes. A retry targeting an existing file preserves the original output.
 
 ## Qualify and replay
 

@@ -98,7 +98,13 @@ class NativeWorkerTests(unittest.TestCase):
     def test_atomic_publication_and_racing_retry(self):
         def attempt():
             try:
-                run(self.source, self.output)
+                report = run(self.source, self.output)
+                import hashlib
+                self.assertEqual(report['receipt_sha256'], hashlib.sha256(self.output.read_bytes()).hexdigest())
+                self.assertEqual(report['receipt_bytes'], self.output.stat().st_size)
+                self.assertGreater(report['cpu_us'], 0)
+                self.assertGreater(report['peak_rss_bytes'], 0)
+                self.assertLessEqual(report['shared_work_units'], report['work_limit'])
                 return True
             except FileExistsError:
                 return False
@@ -118,7 +124,7 @@ class NativeWorkerTests(unittest.TestCase):
 
     def test_cpu_and_wall_deadlines(self):
         with tempfile.TemporaryFile() as stage:
-            code = _bounded_worker([sys.executable, '-c', 'while True: pass'],
+            code, _ = _bounded_worker([sys.executable, '-c', 'while True: pass'],
                                    replace(DEFAULT, cpu_seconds=1), stage)
             self.assertIn(code, (-signal.SIGKILL, -signal.SIGXCPU))
             with self.assertRaises(subprocess.TimeoutExpired):
