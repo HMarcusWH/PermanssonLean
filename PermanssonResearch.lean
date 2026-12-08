@@ -836,6 +836,10 @@ import PermanssonResearch.Composition.CompleteBlindValue
 import PermanssonResearch.Composition.NativeFiniteGraph
 import PermanssonResearch.Composition.ObserveFirstResidence
 import PermanssonResearch.Composition.ObserveFirstResidenceFixtures
+import PermanssonResearch.Compatibility.CountFixture
+import PermanssonResearch.Compatibility.ExternalLPFixtures
+import PermanssonResearch.Compatibility.ExternalLPStandardForm
+import PermanssonResearch.Compatibility.FFBBPSelectedCounts
 
 /-!
 # PermanssonResearch

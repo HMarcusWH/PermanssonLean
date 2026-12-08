@@ -1,0 +1,275 @@
+{
+  "format": "Permansson.Research.CandidateRegistry.v1",
+  "version": 1,
+  "active": false,
+  "scenarios": [
+    {
+      "id": "lp-reflection",
+      "subject": "Primal feasibility, signed dual, strict Farkas and original objective",
+      "platform": "linux-x86_64, CPython 3.12 or 3.13",
+      "authority": "EXACT_RECEIVER_AND_LEAN_CORRESPONDENCE",
+      "limits": "Post-normalization dimension bounds in external_lp.standard_form; rational bit bounds in LP input parser",
+      "dependencies": [
+        "external_lp.py",
+        "ExternalLPStandardForm.lean",
+        "ExternalLPFixtures.lean"
+      ],
+      "tests": [
+        "test_external_lp_native.ExternalLPTests.test_original_max_min_offset",
+        "test_external_lp_native.ExternalLPTests.test_slack_and_signed_dual",
+        "test_external_lp_native.ExternalLPTests.test_tied_fractional_optimum_and_equality_row_order",
+        "test_external_lp_native.ExternalLPTests.test_strict_farkas",
+        "test_external_lp_native.ExternalLPTests.test_foreign_equal_objective_dropped_row_and_changed_rhs",
+        "test_external_lp_native.ExternalLPTests.test_normalized_dimension_cap_and_empty_system",
+        "test_external_lp_native.ExternalLPTests.test_unbounded_result_keeps_its_native_type",
+        "test_external_lp_native.ExternalLPTests.test_canonical_rational_and_witness_shape"
+      ],
+      "lean_modules": [
+        "PermanssonResearch.Compatibility.ExternalLPStandardForm",
+        "PermanssonResearch.Compatibility.ExternalLPFixtures"
+      ],
+      "lean_probes": [
+        "PermanssonResearch/Compatibility/ExternalLPStandardForm.lean",
+        "PermanssonResearch/Compatibility/ExternalLPFixtures.lean"
+      ]
+    },
+    {
+      "id": "conditional-policy",
+      "subject": "Goal identity, used assumptions and receiving-side discharge",
+      "platform": "linux-x86_64, CPython 3.12 or 3.13",
+      "authority": "RECEIVER_POLICY_ONLY",
+      "limits": "Bounded canonical wire and exact used-premise inventory",
+      "dependencies": [
+        "compatibility/authority.py",
+        "compatibility/wire.py"
+      ],
+      "tests": [
+        "test_xcomp_foundations.BindingTests.test_discriminated_replay_modes",
+        "test_xcomp_foundations.BindingTests.test_goal_source_and_mode_are_receiver_owned",
+        "test_xcomp_foundations.BindingTests.test_no_self_approval_or_mode_promotion",
+        "test_xcomp_foundations.BindingTests.test_strict_axioms_and_receiving_environment",
+        "test_xcomp_foundations.BindingTests.test_complete_discharge_inventory"
+      ],
+      "lean_modules": []
+    },
+    {
+      "id": "ffbbp-receiver",
+      "subject": "Repeated weights, partial conditioning, channels and finite total variation",
+      "platform": "linux-x86_64, CPython 3.12 or 3.13",
+      "authority": "RECEIVING_LEAN_AND_EXACT_FINITE_LAW",
+      "limits": "Selected two-label Lean fixture and bounded finite law adversaries",
+      "dependencies": [
+        "FFBBPSelectedCounts.lean",
+        "compatibility/finite_law.py"
+      ],
+      "tests": [
+        "test_xcomp_foundations.CountTests.test_repeated_atom_aggregation",
+        "test_xcomp_foundations.CountTests.test_positive_scale_and_split_law_equality",
+        "test_xcomp_foundations.CountTests.test_zero_mass_not_normalized",
+        "test_xcomp_foundations.CountTests.test_subprobability_mass_preserved",
+        "test_xcomp_foundations.CountTests.test_complete_support_and_half_l1",
+        "test_xcomp_foundations.CountTests.test_joint_law_differs_despite_equal_marginals",
+        "test_xcomp_foundations.CountTests.test_exact_condition_and_null_event",
+        "test_xcomp_foundations.CountTests.test_channel_uses_each_row_normalizer",
+        "test_xcomp_provider_replay.ProviderReplayTests.test_gram_recipe_retains_distinct_historical_roles",
+        "test_xcomp_provider_replay.ProviderReplayTests.test_compiler_and_lock_substitution",
+        "test_xcomp_provider_replay.ProviderReplayTests.test_checkout_identity_and_dirty_or_skipped_source",
+        "test_xcomp_provider_replay.ProviderReplayTests.test_imports_reject_foreign_and_shadow_objects",
+        "test_xcomp_provider_replay.ProviderReplayTests.test_forged_outputs_cannot_supply_the_proposition"
+      ],
+      "lean_modules": [
+        "PermanssonResearch.Compatibility.FFBBPSelectedCounts"
+      ],
+      "lean_probes": [
+        "verification/research/xcomp/ReceiverCountAudit.lean"
+      ]
+    },
+    {
+      "id": "signed-detached",
+      "subject": "Pinned artifact bytes, subject-scoped authority, revocation and one-use challenges",
+      "platform": "linux-x86_64, CPython 3.12 or 3.13",
+      "authority": "RECEIVER_CONFIGURED_ORIGIN",
+      "limits": "Bounded bundle, fresh challenge, expiry and provider key policy",
+      "dependencies": [
+        "permansson_app.federation.origin",
+        "OpenSSL Ed25519",
+        "SQLite"
+      ],
+      "tests": [
+        "test_candidate_evidence_routes.CandidateEvidenceRoutes.test_origin_verifies_bytes_and_consumes_challenge_once",
+        "test_candidate_evidence_routes.CandidateEvidenceRoutes.test_revocation_wrong_source_purpose_scope_stale_and_forgery",
+        "test_candidate_evidence_routes.CandidateEvidenceRoutes.test_concurrent_receivers_commit_at_most_once"
+      ],
+      "lean_modules": []
+    },
+    {
+      "id": "first-moment",
+      "subject": "Two closed first-moment theorem instances, negative conclusion and transitive axioms",
+      "platform": "linux-x86_64, CPython 3.12 or 3.13",
+      "authority": "RECEIVING_LEAN_AND_DETACHED_INSPECTION",
+      "limits": "Two predeclared theorems with model-bound closed premises",
+      "dependencies": [
+        "permansson_app.expert.nonfinite_contract",
+        "application_proof_execution.py",
+        "permansson_app.proof.evidence_consumer"
+      ],
+      "tests": [
+        "test_candidate_evidence_routes.CandidateEvidenceRoutes.test_nonfinite_requests_bind_models_and_allow_only_closed_premises",
+        "test_candidate_evidence_routes.CandidateEvidenceRoutes.test_proof_gate_rejects_bare_data_origin_and_math_substitutions",
+        "test_application_proof_execution.ApplicationProofExecution.test_real_first_moment_receivers"
+      ],
+      "lean_modules": [
+        "PermanssonResearch.Probability.FirstMomentDualAttainment"
+      ]
+    },
+    {
+      "id": "fixed-x1",
+      "subject": "All eight fixed kernels, four horizon vectors, whole comparison domain and baseline occupation",
+      "platform": "linux-x86_64, CPython 3.12 or 3.13",
+      "authority": "EXACT_NUMERIC_CANDIDATE",
+      "limits": "18 states, 8 variants, 9 comparison starts, t=0..3; one worker, OS limits",
+      "dependencies": [
+        "benchmark_sources.PINNED",
+        "x1_commons.py",
+        "x1_exact_tables.json",
+        "permansson_app.x1_candidate"
+      ],
+      "tests": [
+        "test_benchmark_candidate.BenchmarkCandidate.test_x1_full_fixed_domain_and_stationary_targets",
+        "test_benchmark_candidate.BenchmarkCandidate.test_lost_tied_attainer_and_authority_escalation",
+        "test_benchmark_candidate.BenchmarkCandidate.test_input_limits_and_atomic_failure"
+      ],
+      "lean_modules": []
+    },
+    {
+      "id": "ae-regret",
+      "subject": "AE-01 regret request and independent reconstruction",
+      "platform": "linux-x86_64, CPython 3.12 or 3.13",
+      "authority": "EXACT_NUMERIC_CANDIDATE",
+      "limits": "16 actions, 6 states, 16 steps as applicable, 192-bit common denominator; one worker, OS limits",
+      "dependencies": [
+        "benchmark_sources.PINNED",
+        "approx_equilibrium/contract.py",
+        "approx_equilibrium/checker.py"
+      ],
+      "tests": [
+        "test_benchmark_candidate.BenchmarkCandidate.test_regret",
+        "test_benchmark_candidate.BenchmarkCandidate.test_wrong_checkout_cannot_supply_code"
+      ],
+      "lean_modules": []
+    },
+    {
+      "id": "ae-kite",
+      "subject": "AE-01 kite request and independent reconstruction",
+      "platform": "linux-x86_64, CPython 3.12 or 3.13",
+      "authority": "EXACT_NUMERIC_CANDIDATE",
+      "limits": "16 actions, 6 states, 16 steps as applicable, 192-bit common denominator; one worker, OS limits",
+      "dependencies": [
+        "benchmark_sources.PINNED",
+        "approx_equilibrium/contract.py",
+        "approx_equilibrium/checker.py"
+      ],
+      "tests": [
+        "test_benchmark_candidate.BenchmarkCandidate.test_kite",
+        "test_benchmark_candidate.BenchmarkCandidate.test_wrong_checkout_cannot_supply_code"
+      ],
+      "lean_modules": []
+    },
+    {
+      "id": "ae-discounted",
+      "subject": "AE-01 discounted request and independent reconstruction",
+      "platform": "linux-x86_64, CPython 3.12 or 3.13",
+      "authority": "EXACT_NUMERIC_CANDIDATE",
+      "limits": "16 actions, 6 states, 16 steps as applicable, 192-bit common denominator; one worker, OS limits",
+      "dependencies": [
+        "benchmark_sources.PINNED",
+        "approx_equilibrium/contract.py",
+        "approx_equilibrium/checker.py"
+      ],
+      "tests": [
+        "test_benchmark_candidate.BenchmarkCandidate.test_discounted",
+        "test_benchmark_candidate.BenchmarkCandidate.test_wrong_checkout_cannot_supply_code"
+      ],
+      "lean_modules": []
+    },
+    {
+      "id": "ae-transport",
+      "subject": "AE-01 transport request and independent reconstruction",
+      "platform": "linux-x86_64, CPython 3.12 or 3.13",
+      "authority": "EXACT_NUMERIC_CANDIDATE",
+      "limits": "16 actions, 6 states, 16 steps as applicable, 192-bit common denominator; one worker, OS limits",
+      "dependencies": [
+        "benchmark_sources.PINNED",
+        "approx_equilibrium/contract.py",
+        "approx_equilibrium/checker.py"
+      ],
+      "tests": [
+        "test_benchmark_candidate.BenchmarkCandidate.test_transport",
+        "test_benchmark_candidate.BenchmarkCandidate.test_wrong_checkout_cannot_supply_code"
+      ],
+      "lean_modules": []
+    }
+  ],
+  "external_replays": [
+    {
+      "kind": "encabulator-native",
+      "platform": "linux-x86_64",
+      "sources": {
+        "E1": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
+        "E2": "488b503371d1d573824d6c4b9493afd468dec7fa"
+      },
+      "toolchain": "Rust 1.85.1 + Node 22+",
+      "authority": "NATIVE_ARITHMETIC_AND_CONDITIONAL",
+      "required_evidence": "matrix profiles, objective directions, Rust proof modes, actual used assumptions"
+    },
+    {
+      "kind": "portable-linear",
+      "platform": "linux-x86_64",
+      "sources": {
+        "ZE": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+        "E2": "488b503371d1d573824d6c4b9493afd468dec7fa"
+      },
+      "toolchain": "Lean 4.33.0-rc2",
+      "authority": "SOURCE_LEAN",
+      "required_evidence": "portable external linear checks"
+    },
+    {
+      "kind": "signed-gram",
+      "platform": "linux-x86_64",
+      "sources": {
+        "ZE": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+        "E2": "488b503371d1d573824d6c4b9493afd468dec7fa"
+      },
+      "toolchain": "Lean 4.33.0-rc2",
+      "authority": "SOURCE_LEAN",
+      "required_evidence": "selected signed Gram identity"
+    },
+    {
+      "kind": "opica",
+      "platform": "linux-x86_64",
+      "sources": {
+        "ZP": "17c315f7df7abf457eb94d393bd526d46da6f6f4",
+        "Z": "f6471f0e2027e2aaaca1315e0768826ee01e5840"
+      },
+      "toolchain": "Lean 4.34.0",
+      "authority": "HISTORICAL_SOURCE_REPLAY",
+      "required_evidence": "original OPICA consumer at its historical provider"
+    },
+    {
+      "kind": "ffbbp",
+      "platform": "linux-x86_64",
+      "sources": {
+        "FFBBP_40_merge": "47d7075eb5704debb8f5a458abae20e431763ee4"
+      },
+      "toolchain": "Lean 4.35.0",
+      "authority": "SOURCE_LEAN",
+      "required_evidence": "selected counts, channels, conditioning and total variation"
+    }
+  ],
+  "external_decisions": {
+    "ffbbp_distribution": "RIGHTS_UNRESOLVED",
+    "independent_acceptance": "REQUIRES_SEPARATE_REVIEWER",
+    "hosted_signature": "REQUIRES_EXTERNAL_ORIGIN_TRUST",
+    "release": "REQUIRES_RELEASE_AUTHORITY"
+  }
+}

@@ -1,0 +1,14 @@
+[package]
+name = "permansson-external-matrix"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "permansson-external-matrix"
+path = "matrix.rs"
+
+[dependencies]
+v1 = { package = "riemann-encabulator", path = "../v1" }
+v2 = { package = "riemann-encabulator-2", path = "../v2" }
+big = { package = "riemann-encabulator-2-arbitrary-precision", path = "../v2/profiles/arbitrary-precision" }

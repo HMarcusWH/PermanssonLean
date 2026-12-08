@@ -1,0 +1,15 @@
+open Lean Elab Command in
+run_cmd do
+  let imports := (← getEnv).header.moduleNames.toList.map Name.toString
+  liftIO <| IO.println ("XCOMP_MODULES " ++ (toJson imports).compress)
+  for name in [`Encabulator.SignedGram.check_sound, `EncabulatorConsumer.premiseAccepted,
+               `EncabulatorConsumer.checked] do
+    let info ← getConstInfo name
+    let some proof := info.value? (allowOpaque := true) | throwError "missing proof"
+    let axioms ← Lean.collectAxioms name
+    for ax in axioms do
+      unless #[`propext, `Classical.choice, `Quot.sound].contains ax do throwError "unapproved axiom {ax}"
+    let record := Json.mkObj [("name", toJson name.toString),
+      ("universes", toJson (info.levelParams.map Name.toString)),
+      ("axioms", toJson (axioms.toList.map Name.toString)), ("type", toJson (reprStr info.type)), ("proof", toJson (reprStr proof))]
+    liftIO <| IO.println ("XCOMP_GRAM " ++ record.compress)

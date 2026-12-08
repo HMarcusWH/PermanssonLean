@@ -1,0 +1,48 @@
+import PortableLinearChecks
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+namespace LinearAudit
+open Encabulator.PortableLinear Matrix
+
+theorem dual {m n : ℕ} (a : Mat m n) (b : Vec m) (c x : Vec n) (y : Vec m) (v : ℚ)
+    (ok : checkOptimal a b c x y v = true) :
+    (∀ i, 0 ≤ realVec x i) ∧ realMat a *ᵥ realVec x = realVec b ∧
+    realVec c ⬝ᵥ realVec x = (v : ℝ) ∧
+    ∀ z : Fin n → ℝ, (∀ i, 0 ≤ z i) → realMat a *ᵥ z = realVec b → (v : ℝ) ≤ realVec c ⬝ᵥ z :=
+  optimal_sound a b c x y v ok
+
+theorem infeasible {m n : ℕ} (a : Mat m n) (b y : Vec m) (ok : checkFarkas a b y = true) :
+    ¬ ∃ z : Fin n → ℝ, (∀ i, 0 ≤ z i) ∧ realMat a *ᵥ z = realVec b :=
+  farkas_sound a b y ok
+
+theorem exampleChecks :
+    checkOptimal (fun _ _ : Fin 1 => 1) (fun _ => 2) (fun _ => 3) (fun _ => 2)
+      (fun _ => 3) 6 = true ∧
+    checkOptimal (fun _ _ : Fin 1 => 1) (fun _ => 2) (fun _ => 3) (fun _ => 2)
+      (fun _ => 3) 5 = false ∧
+    checkFarkas (fun _ _ : Fin 1 => 1) (fun _ => -2) (fun _ => 1) = true ∧
+    checkFarkas (fun _ _ : Fin 1 => 1) (fun _ => -2) (fun _ => -1) = false := by decide +kernel
+
+open Lean Elab Command Meta
+private def inspectProof (name expected : Name) : CommandElabM Unit := do
+  let info ← getConstInfo name
+  let spec ← getConstInfo expected
+  liftTermElabM do
+    unless ← isDefEq info.type spec.type do throwError "unexpected type {name}"
+  let some proof := info.value? (allowOpaque := true) | throwError "missing proof"
+  let deps ← Lean.collectAxioms name
+  for ax in deps do
+    unless #[`propext, `Classical.choice, `Quot.sound].contains ax do throwError "unapproved axiom {ax}"
+  let record := Json.mkObj [("name", toJson name.toString), ("type", toJson (reprStr info.type)),
+    ("consumerType", toJson (reprStr spec.type)), ("universes", toJson (info.levelParams.map Name.toString)),
+    ("proof", toJson (reprStr proof)), ("axioms", toJson (deps.toList.map Name.toString))]
+  liftIO <| IO.println ("XCOMP_LINEAR " ++ record.compress)
+
+run_cmd inspectProof `Encabulator.PortableLinear.optimal_sound `LinearAudit.dual
+run_cmd inspectProof `Encabulator.PortableLinear.farkas_sound `LinearAudit.infeasible
+run_cmd inspectProof `LinearAudit.exampleChecks `LinearAudit.exampleChecks
+run_cmd do
+  let imports := (← getEnv).header.moduleNames.toList.map Name.toString
+  liftIO <| IO.println ("XCOMP_MODULES " ++ (toJson imports).compress)
+end LinearAudit
