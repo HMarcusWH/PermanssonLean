@@ -322,12 +322,12 @@
     "research/post_v201/composition/a01c3b_evidence_manifest.json": "ff3b0ed933328fe6a04b5f5eca7f867b7212ffcc"
   },
   "source_blobs": {
-    "PermanssonResearch/Composition/BeliefContinuationFeasibility.lean": "cbf21d316962df50e70d6e7472077a228653fa0d",
+    "PermanssonResearch/Composition/BeliefContinuationFeasibility.lean": "31856102b6171786fe60ceccb4393acf789684ab",
     "PermanssonResearch/Composition/BeliefFeasibilityFixtures.lean": "868bd84015765b4a830d673f2115ef8b858eadd8",
     "verification/research/composition/belief_feasibility.py": "7247d369e862ea9dc35c87217cde63eb884bbbe4",
     "verification/research/test_composition_belief_feasibility.py": "5b6526fe262d50bddca8cb6d6eb234dcc751a0cb",
     "verification/research/test_composition_belief_feasibility_provider.py": "486eafbbc04278ba2fef6706d1db36263319cfac",
-    "research/post_v201/composition/A01C3C1_HIDDEN_SUPPORT_FEASIBILITY_RECONCILIATION.md": "d0f2e0e11f802441c0fa401fc0e5bbb207097d1f"
+    "research/post_v201/composition/A01C3C1_HIDDEN_SUPPORT_FEASIBILITY_RECONCILIATION.md": "c6dfa65f998f6f3e9caa34dfcefcab71b5d1f62b"
   },
   "compiler_driver_blob": "6fe7a028f4b88449c0d38a56e8421d8454a1d109",
   "declarations": [
@@ -493,6 +493,173 @@
       "protected_provider_changes": 0,
       "local_lean_execution": "NOT_EXECUTED",
       "qualification": "PENDING_FRESH_EXACT_HEAD_CI"
+    },
+    {
+      "id": "RF-02",
+      "status": "REPAIR_SOURCE_CANDIDATE_CI_PENDING",
+      "failed_head": "fc28c9c0944330224dc4a0107ae388fd11a16a84",
+      "failed_tree": "938c646a50eab60b2572bba4370dae8ac8878664",
+      "failed_synthetic_merge": "c4dd5092be7f2756c8c2a12da3a33d732855b7e3",
+      "failed_research_run": 47944182537,
+      "failed_research_job": 147065183936,
+      "failed_workflow_stage": "Reject proof placeholders and custom axiom declarations",
+      "primary_diagnostics": 1,
+      "path": "PermanssonResearch/Composition/BeliefContinuationFeasibility.lean",
+      "line": 146,
+      "diagnostic": "Standalone ordinary-language word 'admit' in a documentation comment matched the unchanged lexical source firewall. No proof placeholder or mathematical defect at this location.",
+      "old_comment": "/-- An impossible observation need not admit a normalized posterior, and\nits zero forward vector imposes no extra policy feasibility requirement. -/",
+      "new_comment": "/-- An impossible observation need not have a normalized posterior, and\nits zero forward vector imposes no extra policy feasibility requirement. -/",
+      "failed_source_blob": "cbf21d316962df50e70d6e7472077a228653fa0d",
+      "repaired_source_blob": "31856102b6171786fe60ceccb4393acf789684ab",
+      "unchanged_fixture_blob": "868bd84015765b4a830d673f2115ef8b858eadd8",
+      "failed_manifest_blob": "eaa0f0f4e214cce6b28d35575623302b0b65c65b",
+      "failed_reconciliation_blob": "d0f2e0e11f802441c0fa401fc0e5bbb207097d1f",
+      "inverse_patch_exact": true,
+      "preflight": {
+        "scope": "both new Lean modules",
+        "method": "equivalent Unicode alphanumeric-boundary regex",
+        "original_matches": 1,
+        "repaired_matches": 0,
+        "fixture_matches": 0
+      },
+      "mathematical_code_changes": 0,
+      "proof_statement_changes": 0,
+      "fixture_data_changes": 0,
+      "negative_control_changes": 0,
+      "protected_provider_changes": 0,
+      "workflow_changes": 0,
+      "local_lean_execution": "NOT_EXECUTED",
+      "qualification": "PENDING_FRESH_EXACT_HEAD_CI",
+      "historical_execution": {
+        "status": "PASS_CANDIDATE_EXECUTION_SOURCE_FIREWALL_FAILED",
+        "candidate_head": "fc28c9c0944330224dc4a0107ae388fd11a16a84",
+        "checked_git_commit": "c4dd5092be7f2756c8c2a12da3a33d732855b7e3",
+        "tree": "938c646a50eab60b2572bba4370dae8ac8878664",
+        "research_run": 47944182537,
+        "research_job": 147065183936,
+        "workflows": [
+          {
+            "name": "Application contract",
+            "id": 47944182514,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Executable verification",
+            "id": 47944182746,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research integrity",
+            "id": 47944182522,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lean",
+            "id": 47944182631,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Integrity portability",
+            "id": 47944182515,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Research Lean",
+            "id": 47944182537,
+            "status": "completed",
+            "conclusion": "failure"
+          }
+        ],
+        "workflows_passed": 5,
+        "workflows_failed": 1,
+        "integrated_regressions": 2592,
+        "research_modules": 769,
+        "new_regression_methods": 12,
+        "static_axiom_records": 27,
+        "semantic_negatives": 6,
+        "source_records": 263,
+        "receipt_status": "PASS_CANDIDATE_EXECUTION",
+        "research_build": "success",
+        "transitive_axiom_audit": "success",
+        "exact_regressions": "success",
+        "c10_release_proof_evidence": "success",
+        "d0_f_golden_reports": "success",
+        "original_default_target": "success",
+        "research_import_coverage": "success",
+        "source_firewall": "failure",
+        "authenticated_ci_receipt": false,
+        "independent_accepted": false
+      }
     }
-  ]
+  ],
+  "latest_historical_candidate_execution": {
+    "status": "PASS_CANDIDATE_EXECUTION_SOURCE_FIREWALL_FAILED",
+    "candidate_head": "fc28c9c0944330224dc4a0107ae388fd11a16a84",
+    "checked_git_commit": "c4dd5092be7f2756c8c2a12da3a33d732855b7e3",
+    "tree": "938c646a50eab60b2572bba4370dae8ac8878664",
+    "research_run": 47944182537,
+    "research_job": 147065183936,
+    "workflows": [
+      {
+        "name": "Application contract",
+        "id": 47944182514,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Executable verification",
+        "id": 47944182746,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Research integrity",
+        "id": 47944182522,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Lean",
+        "id": 47944182631,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Integrity portability",
+        "id": 47944182515,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Research Lean",
+        "id": 47944182537,
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "workflows_passed": 5,
+    "workflows_failed": 1,
+    "integrated_regressions": 2592,
+    "research_modules": 769,
+    "new_regression_methods": 12,
+    "static_axiom_records": 27,
+    "semantic_negatives": 6,
+    "source_records": 263,
+    "receipt_status": "PASS_CANDIDATE_EXECUTION",
+    "research_build": "success",
+    "transitive_axiom_audit": "success",
+    "exact_regressions": "success",
+    "c10_release_proof_evidence": "success",
+    "d0_f_golden_reports": "success",
+    "original_default_target": "success",
+    "research_import_coverage": "success",
+    "source_firewall": "failure",
+    "authenticated_ci_receipt": false,
+    "independent_accepted": false
+  }
 }

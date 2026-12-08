@@ -143,7 +143,7 @@ theorem continuationFeasible_zero [NeZero na] (h : ℕ) :
       rw [hz]
       exact ih
 
-/-- An impossible observation need not admit a normalized posterior, and
+/-- An impossible observation need not have a normalized posterior, and
 its zero forward vector imposes no extra policy feasibility requirement. -/
 theorem continuationFeasible_zero_mass [NeZero na]
     (h : ℕ) (g : Joint ns nx → ℚ) (hg : ∀ y, 0 ≤ g y)
