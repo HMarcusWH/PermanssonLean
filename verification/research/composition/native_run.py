@@ -6,7 +6,6 @@ OUTPUT is installed atomically only after both arithmetic passes complete.
 import argparse
 import ctypes
 import errno
-import json
 import os
 from pathlib import Path
 import signal
@@ -59,24 +58,34 @@ def _worker(request, work):
             raise AppError('INPUT_PATH', 'regular request file required')
         raw = source.read(MAX_REQUEST + 1)
     wire, _ = execute(raw, work)
+    if os.fstat(1).st_size:
+        raise AppError('NATIVE_RUN_FAILED', 'unexpected output before verified receipt')
     sys.stdout.buffer.write(wire)
     sys.stdout.buffer.flush()
 
 
-def _start_limits(limits, byte_cap, parent):
+def _bounded_worker(command, limits, stage):
     import resource
-    # The worker inherits these limits across interpreter startup and every calculation.
-    def apply():
-        for key, cap in ((resource.RLIMIT_CPU, limits.cpu_seconds),
-                         (resource.RLIMIT_AS, limits.memory_bytes),
-                         (resource.RLIMIT_FSIZE, byte_cap), (resource.RLIMIT_CORE, 0)):
-            _, previous = resource.getrlimit(key)
-            cap = cap if previous == resource.RLIM_INFINITY else min(previous, cap)
-            resource.setrlimit(key, (cap, cap))
-        libc = ctypes.CDLL(None)
-        if libc.prctl(1, signal.SIGKILL, 0, 0, 0) or os.getppid() != parent:
-            os._exit(125)
-    return apply
+    # prlimit applies limits before the interpreter starts. No Python callback
+    # runs in the pre-exec window, including when multiple callers use threads.
+    caps = ((resource.RLIMIT_CPU, 'cpu', limits.cpu_seconds),
+            (resource.RLIMIT_AS, 'as', limits.memory_bytes),
+            (resource.RLIMIT_FSIZE, 'fsize', min(limits.stream_bytes, limits.output_bytes)),
+            (resource.RLIMIT_CORE, 'core', 0))
+    arguments = []
+    for key, name, cap in caps:
+        soft, hard = resource.getrlimit(key)
+        cap = min([cap] + [v for v in (soft, hard) if v != resource.RLIM_INFINITY])
+        arguments.append(f'--{name}={cap}:{cap}')
+    with subprocess.Popen(['/usr/bin/prlimit', *arguments, '--', *command], stdin=subprocess.DEVNULL,
+                          stdout=stage, stderr=subprocess.STDOUT, start_new_session=True,
+                          close_fds=True) as child:
+        try:
+            return child.wait(timeout=limits.wall_seconds)
+        except BaseException:
+            child.kill()
+            child.wait()
+            raise
 
 
 def run(request, output, *, limits=None, work_limit=MAX_WORK):
@@ -90,34 +99,24 @@ def run(request, output, *, limits=None, work_limit=MAX_WORK):
         raise AppError('BUDGET_INPUT', 'invalid cumulative arithmetic budget')
     request, output = Path(request).absolute(), Path(output).absolute()
     # stdout, stderr and the staged result share ONE open file description and one byte ceiling.
-    cap = min(limits.stream_bytes, limits.output_bytes)
-    launcher = ('import sys;sys.path[:0]=sys.argv[1:3];'
-                'from verification.research.composition.native_run import _worker;'
+    launcher = ('import os,sys,ctypes; '
+                'libc=ctypes.CDLL(None); '
+                'os._exit(125) if libc.prctl(1,9,0,0,0) or os.getppid()!=int(sys.argv[5]) else None; '
+                'sys.path[:0]=sys.argv[1:3]; '
+                'from verification.research.composition.native_run import _worker; '
                 '_worker(sys.argv[3],int(sys.argv[4]))')
     with tempfile.NamedTemporaryFile(dir=output.parent, prefix='.native-staged-') as stage:
-        with subprocess.Popen([sys.executable, '-I', '-B', '-c', launcher, str(ROOT), str(APP),
-                               str(request), str(work_limit)], stdin=subprocess.DEVNULL,
-                              stdout=stage, stderr=subprocess.STDOUT, start_new_session=True,
-                              close_fds=True, preexec_fn=_start_limits(limits, cap, os.getpid())) as child:
-            try:
-                code = child.wait(timeout=limits.wall_seconds)
-            except BaseException:
-                child.kill()
-                child.wait()
-                raise
+        command = [sys.executable, '-I', '-B', '-c', launcher, str(ROOT), str(APP),
+                   str(request), str(work_limit), str(os.getpid())]
+        code = _bounded_worker(command, limits, stage)
         if code:
             stage.seek(0, os.SEEK_END)
             size = stage.tell()
             stage.seek(max(0, size - 512))
             detail = stage.read().decode('utf-8', 'replace')
             raise AppError('NATIVE_RUN_FAILED', f'worker exit {code}: {detail}')
-        stage.seek(0)
-        # Fail closed if an unexpected diagnostic shares the stream with a receipt.
-        from permansson_app.strict_json import strict_loads
-        from .native_graph import RECEIPT
-        receipt = strict_loads(stage.read(cap + 1), max_bytes=cap)
-        if type(receipt) is not dict or receipt.get('format') != RECEIPT:
-            raise AppError('NATIVE_RUN_FAILED', 'missing complete receipt')
+        if not os.fstat(stage.fileno()).st_size:
+            raise AppError('NATIVE_RUN_FAILED', 'worker exited without a receipt')
         os.link(stage.name, output)  # same filesystem; no overwrites even in a concurrent race
 
 
@@ -127,6 +126,9 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--work-limit', type=int, default=MAX_WORK)
     args = parser.parse_args()
+    def cancel(signum, frame):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, cancel)
     try:
         run(args.request, args.output, work_limit=args.work_limit)
     except (AppError, OSError, subprocess.TimeoutExpired) as exc:

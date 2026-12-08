@@ -2,7 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 import json
-import os
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -19,7 +19,7 @@ from permansson_app.identity import canonical_bytes
 from verification.research.composition.complete_belief import check_complete, propose_complete
 from verification.research.composition.native_example import example
 from verification.research.composition.native_graph import SharedWork, execute, parse, verify
-from verification.research.composition.native_run import run
+from verification.research.composition.native_run import _bounded_worker, run
 from test_composition_belief_feasibility import fixture
 from test_composition_belief_feasibility_provider import request as sparse_request
 
@@ -115,6 +115,15 @@ class NativeWorkerTests(unittest.TestCase):
             with self.subTest(kwargs=kwargs), self.assertRaises((AppError, OSError)):
                 run(self.source, self.output, **kwargs)
             self.assertEqual(list(self.directory.iterdir()), [self.source])
+
+    def test_cpu_and_wall_deadlines(self):
+        with tempfile.TemporaryFile() as stage:
+            code = _bounded_worker([sys.executable, '-c', 'while True: pass'],
+                                   replace(DEFAULT, cpu_seconds=1), stage)
+            self.assertIn(code, (-signal.SIGKILL, -signal.SIGXCPU))
+            with self.assertRaises(subprocess.TimeoutExpired):
+                _bounded_worker([sys.executable, '-c', 'import time; time.sleep(60)'],
+                                replace(DEFAULT, wall_seconds=1), stage)
 
     def test_no_descendants_after_filter(self):
         code = ('from verification.research.composition.native_run import _single_worker; '
