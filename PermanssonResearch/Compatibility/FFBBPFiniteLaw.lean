@@ -121,8 +121,7 @@ theorem eventTV_halfL1 [MeasurableSpace α] [MeasurableSingletonClass α]
     (xs ys : List (α × ℕ)) (hx : 0 < total xs) (hy : 0 < total ys) :
     PermanssonLean.ProbabilitySupport.eventTotalVariation (row xs hx).measure (row ys hy).measure =
       (∑ a, |(atomCount xs a : ℝ) / total xs - (atomCount ys a : ℝ) / total ys|) / 2 := by
-  rw [PermanssonResearch.ApproxEquilibrium.eventTV_eq_rowTV,
-    PermanssonResearch.ApproxEquilibrium.rowTV_half_l1]
-  rfl
+  exact (PermanssonResearch.ApproxEquilibrium.eventTV_eq_rowTV (row xs hx) (row ys hy)).trans
+    (PermanssonResearch.ApproxEquilibrium.rowTV_half_l1 (row xs hx) (row ys hy))
 
 end PermanssonResearch.Compatibility.FiniteLaw

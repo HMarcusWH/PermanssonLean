@@ -230,7 +230,8 @@ class BindingTests(unittest.TestCase):
                 bind_receipt(policy, obs, {**actual, **mutation})
 
     def test_strict_axioms_and_receiving_environment(self):
-        for mode, repo, axioms in (("source_lean",FFBBP,["propext"]),("receiving_lean",FFBBP,[])):
+        for mode, repo, axioms in (("source_lean",FFBBP,["propext"]),("receiving_lean",FFBBP,[]),
+                                  ("source_lean",FFBBP.lower(),["propext"])):
             with self.assertRaises(ValueError):
                 bind_receipt(*evidence(mode,repo,axioms))
         policy, obs, actual = evidence("receiving_lean",axioms=["propext"])

@@ -16,6 +16,8 @@ HEX = re.compile(r"[0-9a-f]{64}")
 COMMIT = re.compile(r"[0-9a-f]{40}")
 FFBBP = "HMarcusWH/FFBBP"
 RECEIVER = "HMarcusWH/PermanssonLean"
+PILOT_REPOSITORIES = {FFBBP, RECEIVER, "HMarcusWH/zeta-23-lean", "HMarcusWH/Riemann-Encabulator",
+                      "HMarcusWH/Riemann-Encabulator-2"}
 
 
 def _hash(value):
@@ -67,6 +69,8 @@ def bind_receipt(policy, observation, candidate):
         _hash(environment[k])
     if any(type(environment[k]) is not str or not environment[k] for k in ("toolchain", "repository")):
         raise ValueError("missing toolchain or source identity")
+    if environment["repository"] not in PILOT_REPOSITORIES:
+        raise ValueError("repository outside the canonical pilot inventory")
     actual = {"mode": mode, "environment": dict(environment)}
     for name in ("goal", "subject", "evidence", "log", "result"):
         value = getattr(observation, name)
