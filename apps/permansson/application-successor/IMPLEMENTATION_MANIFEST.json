@@ -25,8 +25,8 @@
   },
   "current_inventory": {
     "computed_by": "scripts/inventory.py --write-current (recomputed from git ls-files; see --check)",
-    "manifest_rows": 696,
-    "unique_paths": 696,
+    "manifest_rows": 702,
+    "unique_paths": 702,
     "rows_by_candidate_state": {
       "ADDITIVE_IMPORTS_LOCAL_PINNED_LEAN_BUILD_PENDING_EXACT_HEAD_CI": 1,
       "DOCUMENTATION": 50,
@@ -50,7 +50,7 @@
       "LOCAL_TESTED_LINUX_CPYTHON_3_13_PENDING_EXACT_HEAD_CI": 3,
       "LOCAL_TESTED_LINUX_CPYTHON_3_13_REQUIRE_HASHES_PENDING_EXACT_HEAD_CI": 1,
       "LOCAL_TESTED_NUMERIC_IMPLEMENTATION": 6,
-      "LOCAL_TESTED_PENDING_EXACT_HEAD_CI": 135,
+      "LOCAL_TESTED_PENDING_EXACT_HEAD_CI": 141,
       "LOCAL_TESTED_REQUIRE_HASHES_PENDING_EXACT_HEAD_CI": 1,
       "LOCAL_TESTED_SOURCE_CANDIDATE": 6,
       "NOT_ACTIVATED_REVIEW_GATED": 19,
@@ -63,7 +63,7 @@
       "VENDORED_OFFICIAL_VECTORS_COMMIT_32a48195": 1,
       "VENDORED_THIRD_PARTY_TEST_FIXTURE": 12
     },
-    "tracked_rows": 498,
+    "tracked_rows": 504,
     "absent_rows": 198,
     "absent_rows_by_disposition": {
       "DEFERRED_ALTERNATE_LAYOUT": 70,
@@ -74,7 +74,7 @@
       "REVIEW_GATED": 18,
       "SUPERSEDED_BY_IMPLEMENTED_EQUIVALENT": 32
     },
-    "application_tracked_files": 408,
+    "application_tracked_files": 413,
     "application_tracked_files_without_row": 0,
     "registered_exact_profiles": 26,
     "registered_native_capabilities": 2,
@@ -19091,6 +19091,174 @@
       "candidate": {
         "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
         "sha256": "ad9da3c9bd5ad848c60085121ce6a83c0a139b90281ff35671183b41e81fe9a6",
+        "proof": "NOT_EXECUTED",
+        "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/domain/transform_manifest_v2.py",
+      "base_state": "NOT_PRESENT_ON_MAIN",
+      "classification": "post-v2.0.1 neutral evidence lineage candidate",
+      "disposition": "NEW_TESTED_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [
+        "apps/permansson/application-successor/src/permansson_app/errors.py",
+        "apps/permansson/application-successor/src/permansson_app/identity.py",
+        "apps/permansson/application-successor/src/permansson_app/strict_json.py",
+        "apps/permansson/application-successor/src/permansson_app/versioning.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/bundle.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/roles.py",
+        "apps/permansson/application-successor/src/permansson_app/provenance.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py"
+      ],
+      "work_items": [
+        "I19"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
+        "sha256": "14b8d40e2aa5333d8f737700507a9e30c12f07eecfd7a4b6fcca8a3c408d57bc",
+        "proof": "NOT_EXECUTED",
+        "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/domain/lineage_v2.py",
+      "base_state": "NOT_PRESENT_ON_MAIN",
+      "classification": "post-v2.0.1 neutral evidence lineage candidate",
+      "disposition": "NEW_TESTED_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [
+        "apps/permansson/application-successor/src/permansson_app/errors.py",
+        "apps/permansson/application-successor/src/permansson_app/identity.py",
+        "apps/permansson/application-successor/src/permansson_app/strict_json.py",
+        "apps/permansson/application-successor/src/permansson_app/versioning.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/bundle.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/roles.py",
+        "apps/permansson/application-successor/src/permansson_app/provenance.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py"
+      ],
+      "work_items": [
+        "I19"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
+        "sha256": "152d4fbac894f3eb5280ea87f55cd8fa82c32c31930115ab7cbf4bcec537f2a9",
+        "proof": "NOT_EXECUTED",
+        "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/domain/semantic_v2/__init__.py",
+      "base_state": "NOT_PRESENT_ON_MAIN",
+      "classification": "post-v2.0.1 neutral evidence lineage candidate",
+      "disposition": "NEW_TESTED_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [
+        "apps/permansson/application-successor/src/permansson_app/errors.py",
+        "apps/permansson/application-successor/src/permansson_app/identity.py",
+        "apps/permansson/application-successor/src/permansson_app/strict_json.py",
+        "apps/permansson/application-successor/src/permansson_app/versioning.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/bundle.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/roles.py",
+        "apps/permansson/application-successor/src/permansson_app/provenance.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py"
+      ],
+      "work_items": [
+        "I19"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
+        "sha256": "070112b75bb789c9f9f6652f891d1b45e5a26213999dc3c5faa5fbdbb02afb1f",
+        "proof": "NOT_EXECUTED",
+        "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/data/schemas/source_lineage.v2.schema.json",
+      "base_state": "NOT_PRESENT_ON_MAIN",
+      "classification": "post-v2.0.1 neutral evidence lineage candidate",
+      "disposition": "NEW_TESTED_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [
+        "apps/permansson/application-successor/src/permansson_app/errors.py",
+        "apps/permansson/application-successor/src/permansson_app/identity.py",
+        "apps/permansson/application-successor/src/permansson_app/strict_json.py",
+        "apps/permansson/application-successor/src/permansson_app/versioning.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/bundle.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/roles.py",
+        "apps/permansson/application-successor/src/permansson_app/provenance.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py"
+      ],
+      "work_items": [
+        "I19"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
+        "sha256": "301e21cf153fcb12076e1d9c4821fe1e0755710f801612cb65f5ec051d4ad8f7",
+        "proof": "NOT_EXECUTED",
+        "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py",
+      "base_state": "NOT_PRESENT_ON_MAIN",
+      "classification": "post-v2.0.1 neutral evidence lineage candidate",
+      "disposition": "NEW_TESTED_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [
+        "apps/permansson/application-successor/src/permansson_app/errors.py",
+        "apps/permansson/application-successor/src/permansson_app/identity.py",
+        "apps/permansson/application-successor/src/permansson_app/strict_json.py",
+        "apps/permansson/application-successor/src/permansson_app/versioning.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/bundle.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/roles.py",
+        "apps/permansson/application-successor/src/permansson_app/provenance.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py"
+      ],
+      "work_items": [
+        "I19"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
+        "sha256": "65ebd9a211678128d30a13ea886c0d3a5b65c5dc3ef0d29a9ada1fd41b04a5f3",
+        "proof": "NOT_EXECUTED",
+        "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
+      }
+    },
+    {
+      "path": "verification/research/test_neutral_source_provenance_v2.py",
+      "base_state": "NOT_PRESENT_ON_MAIN",
+      "classification": "post-v2.0.1 neutral evidence lineage candidate",
+      "disposition": "NEW_TESTED_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [
+        "apps/permansson/application-successor/src/permansson_app/errors.py",
+        "apps/permansson/application-successor/src/permansson_app/identity.py",
+        "apps/permansson/application-successor/src/permansson_app/strict_json.py",
+        "apps/permansson/application-successor/src/permansson_app/versioning.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/bundle.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/roles.py",
+        "apps/permansson/application-successor/src/permansson_app/provenance.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py"
+      ],
+      "work_items": [
+        "I19"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
+        "sha256": "f0dc63921b240f8e56776330247288aef76e9d4e73e5d19a51312f6f19a1a2ba",
         "proof": "NOT_EXECUTED",
         "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
       }

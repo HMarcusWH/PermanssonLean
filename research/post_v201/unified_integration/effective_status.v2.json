@@ -939,7 +939,7 @@
       "id": "I19",
       "prior_report": "REPORTED_PARTIAL",
       "source_recovered": false,
-      "current_status": "NOT_RECONSTRUCTED",
+      "current_status": "RECONSTRUCTED_SOURCE_14_LOCAL_CONTROLS_PASS_INSTALLED_AND_INTEGRATED_QUALIFICATION_PENDING",
       "depends_on": [
         "I00",
         "I02"
@@ -948,35 +948,56 @@
       "controls": [
         {
           "id": "I19.D01",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_literal_event_known_cutoff_and_offsets",
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_ambiguous_clock_and_event_order_rejected"
+          ]
         },
         {
           "id": "I19.D02",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_duplicate_revision_and_wrong_role",
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_revision_chronology_retains_raw_order",
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_zip_path_role_and_scope_guard"
+          ]
         },
         {
           "id": "I19.D03",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_member_bytes_and_receipt_replay",
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_real_zip_and_changed_archive",
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_csv_and_json_bind_parser_and_exact_bytes"
+          ]
         },
         {
           "id": "I19.D04",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_missingness_and_zero_not_interchangeable"
+          ]
         },
         {
           "id": "I19.D05",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_retrospective_and_hindcast_never_promoted",
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_historical_metadata_only_and_rights_unverified"
+          ]
         },
         {
           "id": "I19.D06",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_neutral_source_provenance_v2.NeutralLineageTests.test_descriptive_evidence_no_model_identification",
+            "test_domain_lineage_v2.LineageSchemaTests.test_schema_modes_and_runtime_chronology"
+          ]
         }
-      ]
+      ],
+      "new_source_reconstructed": true,
+      "evidence_path": "research/post_v201/unified_integration/i19_local_lineage_controls.v2.json"
     },
     {
       "id": "I20",
