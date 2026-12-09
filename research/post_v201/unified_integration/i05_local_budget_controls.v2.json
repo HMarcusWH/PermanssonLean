@@ -1,0 +1,142 @@
+{
+  "format": "Permansson.Research.I05LocalControls.v2",
+  "parent_checkpoint": "dd4a6e19df0c5ee2cbd79bf249ac6396ccd9717e",
+  "scope": "20 local cumulative accounting, staged observation publication and platform refusal tests, plus a real read-only sample of shared cgroup2 counters. No dedicated group creation, child attachment, kill, cgroup escape prevention, network or filesystem isolation, strict cumulative CPU enforcement, or full CI executed. Live native dispatch is disabled.",
+  "files": [
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/aggregate_budget_v2.py",
+      "size": 8444,
+      "sha256": "5a1138d8ecf34535313cecd0240598bc90cede2fcb64e668cda3a33170849eb8",
+      "git_blob_sha1": "d5eee22b9e00ff3094e156c6c5e11f499a8a9a75"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/platform_contract_v2.py",
+      "size": 8183,
+      "sha256": "420095723a8116a439dc71d51833fb35058b020644321f5106c7e865f9a21368",
+      "git_blob_sha1": "245bf72eed0b93b662855c3d496f1f1f01542667"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/worker_supervisor_v2.py",
+      "size": 6240,
+      "sha256": "7daf2151ad9db877f66a9d6298f38068e496b73f00d4d84f1e7e15424c454d9f",
+      "git_blob_sha1": "f405e22edbbbd93622596900975a8a3a2535776e"
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py",
+      "size": 8992,
+      "sha256": "24d5b3bd026af524b517cbc449063b7f91cf693457445bf30aa70a7fad4da7ef",
+      "git_blob_sha1": "4e544aeb7c4b8fe2ce96a73e5b8c7d07b9418b8c"
+    },
+    {
+      "path": "verification/research/test_provider_process_tree.py",
+      "size": 3311,
+      "sha256": "670f56b893afb31ed0c1afe3a0cc31af705962c15a94f91a582009dbe5039db7",
+      "git_blob_sha1": "21909960f9d8a18b20a3cbe7db2d856b09650cec"
+    }
+  ],
+  "execution": {
+    "scope": "20 local cumulative accounting, staged observation publication and platform refusal tests, plus a real read-only sample of shared cgroup2 counters. No dedicated group creation, child attachment, kill, cgroup escape prevention, network or filesystem isolation, strict cumulative CPU enforcement, or full CI executed. Live native dispatch is disabled.",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "test_ids": [
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_atomic_staged_observation_and_actual_byte_total",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_combined_output_and_work_no_reset",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_counter_reset_group_reuse_and_nested_stages",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_disabled_native_route",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_exact_complete_observation_never_admitted",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_final_cpu_accounted_after_last_stage",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_final_report_is_part_of_output_budget",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_invalid_integer_alias_and_negative_charges",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_live_descendant_rejects_success_and_cancel",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_no_partial_output_and_no_overwrite",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_out_of_order_missing_and_unbound_stage",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_provider_failure_never_value",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_tampered_staged_evidence_not_published",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_task_memory_event_and_wall_limits",
+      "test_aggregate_budget_v2.AggregateBudgetTests.test_two_workers_jointly_exhaust_cpu",
+      "test_provider_process_tree.ProcessTreeObservationTests.test_actual_kernel_record_shape",
+      "test_provider_process_tree.ProcessTreeObservationTests.test_cpu_rate_never_cumulative_claim",
+      "test_provider_process_tree.ProcessTreeObservationTests.test_mountinfo_read_only_and_non_cgroup",
+      "test_provider_process_tree.ProcessTreeObservationTests.test_regular_directory_not_kernel_observer",
+      "test_provider_process_tree.ProcessTreeObservationTests.test_shared_actual_platform_probe_is_never_admission"
+    ],
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "log": "test_atomic_staged_observation_and_actual_byte_total (test_aggregate_budget_v2.AggregateBudgetTests.test_atomic_staged_observation_and_actual_byte_total) ... ok\ntest_combined_output_and_work_no_reset (test_aggregate_budget_v2.AggregateBudgetTests.test_combined_output_and_work_no_reset) ... ok\ntest_counter_reset_group_reuse_and_nested_stages (test_aggregate_budget_v2.AggregateBudgetTests.test_counter_reset_group_reuse_and_nested_stages) ... ok\ntest_disabled_native_route (test_aggregate_budget_v2.AggregateBudgetTests.test_disabled_native_route) ... ok\ntest_exact_complete_observation_never_admitted (test_aggregate_budget_v2.AggregateBudgetTests.test_exact_complete_observation_never_admitted) ... ok\ntest_final_cpu_accounted_after_last_stage (test_aggregate_budget_v2.AggregateBudgetTests.test_final_cpu_accounted_after_last_stage) ... ok\ntest_final_report_is_part_of_output_budget (test_aggregate_budget_v2.AggregateBudgetTests.test_final_report_is_part_of_output_budget) ... ok\ntest_invalid_integer_alias_and_negative_charges (test_aggregate_budget_v2.AggregateBudgetTests.test_invalid_integer_alias_and_negative_charges) ... ok\ntest_live_descendant_rejects_success_and_cancel (test_aggregate_budget_v2.AggregateBudgetTests.test_live_descendant_rejects_success_and_cancel) ... ok\ntest_no_partial_output_and_no_overwrite (test_aggregate_budget_v2.AggregateBudgetTests.test_no_partial_output_and_no_overwrite) ... ok\ntest_out_of_order_missing_and_unbound_stage (test_aggregate_budget_v2.AggregateBudgetTests.test_out_of_order_missing_and_unbound_stage) ... ok\ntest_provider_failure_never_value (test_aggregate_budget_v2.AggregateBudgetTests.test_provider_failure_never_value) ... ok\ntest_tampered_staged_evidence_not_published (test_aggregate_budget_v2.AggregateBudgetTests.test_tampered_staged_evidence_not_published) ... ok\ntest_task_memory_event_and_wall_limits (test_aggregate_budget_v2.AggregateBudgetTests.test_task_memory_event_and_wall_limits) ... ok\ntest_two_workers_jointly_exhaust_cpu (test_aggregate_budget_v2.AggregateBudgetTests.test_two_workers_jointly_exhaust_cpu) ... ok\ntest_actual_kernel_record_shape (test_provider_process_tree.ProcessTreeObservationTests.test_actual_kernel_record_shape) ... ok\ntest_cpu_rate_never_cumulative_claim (test_provider_process_tree.ProcessTreeObservationTests.test_cpu_rate_never_cumulative_claim) ... ok\ntest_mountinfo_read_only_and_non_cgroup (test_provider_process_tree.ProcessTreeObservationTests.test_mountinfo_read_only_and_non_cgroup) ... ok\ntest_regular_directory_not_kernel_observer (test_provider_process_tree.ProcessTreeObservationTests.test_regular_directory_not_kernel_observer) ... ok\ntest_shared_actual_platform_probe_is_never_admission (test_provider_process_tree.ProcessTreeObservationTests.test_shared_actual_platform_probe_is_never_admission) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.068s\n\nOK\n",
+    "log_sha256": "4435d57a1a0ae3dde019dbc22e4622ed47f38631b2dccb2569b0db7a5956596e",
+    "dependency_capsule": {
+      "apps/permansson/application-successor/src/permansson_app/errors.py": {
+        "blob": "4ad1889909303b2e4633a1176af7451d7eafa316"
+      }
+    },
+    "platform_observation": {
+      "format": "Permansson.App.AggregatePlatformProbe.v2",
+      "platform": "Linux",
+      "architecture": "x86_64",
+      "python": "3.13.5",
+      "details": {
+        "path": "/sys/fs/cgroup",
+        "mount": "/sys/fs/cgroup",
+        "read_only": true,
+        "available_controllers": [
+          "cpu",
+          "cpuset",
+          "hugetlb",
+          "io",
+          "memory",
+          "pids"
+        ],
+        "enabled_controllers": []
+      },
+      "readiness_blockers": [
+        "SHARED_MOUNT_ROOT_NOT_DEDICATED",
+        "NO_WRITABLE_DELEGATION",
+        "MISSING_ENABLED_CONTROLLERS",
+        "PARENT_NOT_EMPTY"
+      ],
+      "kernel_containment_qualified": false,
+      "resource_admitted": false,
+      "remaining_boundary_evidence": [
+        "fresh_exclusive_descendant_group",
+        "atomic_pre_execution_attachment",
+        "worker_cannot_move_or_expand_group",
+        "no_network_or_source_fetch",
+        "bounded_write_surface",
+        "cumulative_cpu_cancellation_and_final_check",
+        "cgroup_kill_and_quiescence",
+        "actual_platform_discriminator_replay"
+      ],
+      "native_execution": "DISABLED_PENDING_REAL_QUALIFICATION",
+      "measurement_scope": "ACTUAL_SHARED_CURRENT_GROUP_READ_ONLY_NOT_DEDICATED",
+      "shared_group_sample": {
+        "group": "24:148",
+        "monotonic_ns": 5655374719564,
+        "cpu_us": 173321667,
+        "peak_memory": 665665536,
+        "peak_tasks": 88,
+        "current_tasks": 78,
+        "populated": true,
+        "memory_max_events": 0,
+        "oom_events": 0,
+        "oom_kills": 0,
+        "pids_max_events": 0
+      },
+      "shared_group_limit_files": {
+        "memory.max": "4294967296\n",
+        "memory.swap.max": "max\n",
+        "memory.oom.group": "0\n",
+        "pids.max": "max\n",
+        "cpu.max": "400000 100000\n"
+      },
+      "descendant_execution_attempted": false
+    },
+    "platform_observation_sha256": "ff8f2c57c88287888c9961ab56a0560e0c965495c6b3596e34058aaa92606409",
+    "actual_descendant_boundary_executed": false,
+    "full_ci_executed": false
+  },
+  "dependency_git_blobs_checked_against_actual_tree": true,
+  "actual_descendant_boundary_executed": false,
+  "independent_acceptance": false,
+  "production_activation": false,
+  "publication_authorized": false
+}

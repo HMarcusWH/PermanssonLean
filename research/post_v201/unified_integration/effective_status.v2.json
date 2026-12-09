@@ -317,7 +317,7 @@
       "id": "I05",
       "prior_report": "REPORTED_PARTIAL_ENV_BLOCKED",
       "source_recovered": false,
-      "current_status": "NOT_RECONSTRUCTED",
+      "current_status": "PARTIAL_RECONSTRUCTION_20_ACCOUNTING_CONTROLS_PASS_ACTUAL_DESCENDANT_BACKEND_BLOCKED",
       "depends_on": [
         "I00",
         "I02"
@@ -326,40 +326,67 @@
       "controls": [
         {
           "id": "I05.D01",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_ACCOUNTING_OR_REFUSAL_CONTROL_PASS_ACTUAL_CONTAINMENT_NOT_QUALIFIED",
+          "test_ids": [
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_two_workers_jointly_exhaust_cpu",
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_final_cpu_accounted_after_last_stage",
+            "test_provider_process_tree.ProcessTreeObservationTests.test_cpu_rate_never_cumulative_claim"
+          ]
         },
         {
           "id": "I05.D02",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_ACCOUNTING_OR_REFUSAL_CONTROL_PASS_ACTUAL_CONTAINMENT_NOT_QUALIFIED",
+          "test_ids": [
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_live_descendant_rejects_success_and_cancel"
+          ]
         },
         {
           "id": "I05.D03",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_ACCOUNTING_OR_REFUSAL_CONTROL_PASS_ACTUAL_CONTAINMENT_NOT_QUALIFIED",
+          "test_ids": [
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_task_memory_event_and_wall_limits",
+            "test_provider_process_tree.ProcessTreeObservationTests.test_shared_actual_platform_probe_is_never_admission"
+          ]
         },
         {
           "id": "I05.D04",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_ACCOUNTING_OR_REFUSAL_CONTROL_PASS_ACTUAL_CONTAINMENT_NOT_QUALIFIED",
+          "test_ids": [
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_counter_reset_group_reuse_and_nested_stages",
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_out_of_order_missing_and_unbound_stage"
+          ]
         },
         {
           "id": "I05.D05",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_ACCOUNTING_OR_REFUSAL_CONTROL_PASS_ACTUAL_CONTAINMENT_NOT_QUALIFIED",
+          "test_ids": [
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_combined_output_and_work_no_reset",
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_final_report_is_part_of_output_budget",
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_atomic_staged_observation_and_actual_byte_total",
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_tampered_staged_evidence_not_published"
+          ]
         },
         {
           "id": "I05.D06",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_ACCOUNTING_OR_REFUSAL_CONTROL_PASS_ACTUAL_CONTAINMENT_NOT_QUALIFIED",
+          "test_ids": [
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_disabled_native_route",
+            "test_provider_process_tree.ProcessTreeObservationTests.test_shared_actual_platform_probe_is_never_admission",
+            "test_provider_process_tree.ProcessTreeObservationTests.test_regular_directory_not_kernel_observer",
+            "test_provider_process_tree.ProcessTreeObservationTests.test_mountinfo_read_only_and_non_cgroup"
+          ]
         },
         {
           "id": "I05.D07",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_ACCOUNTING_OR_REFUSAL_CONTROL_PASS_ACTUAL_CONTAINMENT_NOT_QUALIFIED",
+          "test_ids": [
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_provider_failure_never_value",
+            "test_aggregate_budget_v2.AggregateBudgetTests.test_no_partial_output_and_no_overwrite"
+          ]
         }
-      ]
+      ],
+      "new_source_reconstructed": true,
+      "evidence_path": "research/post_v201/unified_integration/i05_local_budget_controls.v2.json"
     },
     {
       "id": "I06",
