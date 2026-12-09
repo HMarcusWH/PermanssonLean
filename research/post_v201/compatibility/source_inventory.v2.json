@@ -1,0 +1,294 @@
+{
+  "format": "Permansson.Research.PinnedSourceInventory.v2",
+  "status": "REMOTE_TREE_OBSERVATIONS_LOCAL_RAW_REPLAY_PENDING",
+  "legacy_git_blobs": {
+    "source_inventory.v1.json": "53ad97ffcacdc3cd40ef72bde461eebe6f16ff8b",
+    "toolchain_matrix.v1.json": "1a1b8773ea0f884b1e68aaab9c26785afe3a8092",
+    "provider_replay_reference.v1.json": "7e413978c7d717317cf5a975c1df44ef370a8015"
+  },
+  "historical_observations": {
+    "P": {
+      "repository": "HMarcusWH/PermanssonLean",
+      "commit": "e10273a877ad54176a503ec3f4a37502f3b83d0d",
+      "tree": "b9069f8dad38bf35b195f1ddb531c13d955f6275",
+      "snapshot_role": "MERGED_R5B",
+      "tracked_leaves": 2589,
+      "source_records": 36,
+      "environment_records": 4,
+      "matched_records": 40,
+      "status": "REMOTE_TREE_AND_SELECTED_BLOB_IDS_MATCH",
+      "tree_truncated": false,
+      "raw_sha256_recomputed": false,
+      "provider_admitted": false
+    },
+    "PH": {
+      "repository": "HMarcusWH/PermanssonLean",
+      "commit": "15ac35bc0ba422e10e4827ec107b507e11723270",
+      "tree": "eecab995b5a0b4b7c1e7e3671fc6308d368c8907",
+      "snapshot_role": "PR151_6_OF_6_CI_PASS_NOT_MERGED",
+      "tracked_leaves": 2597,
+      "source_records": 4,
+      "environment_records": 4,
+      "matched_records": 8,
+      "status": "REMOTE_TREE_AND_SELECTED_BLOB_IDS_MATCH",
+      "tree_truncated": false,
+      "raw_sha256_recomputed": false,
+      "provider_admitted": false
+    },
+    "Z": {
+      "repository": "HMarcusWH/zeta-23-lean",
+      "commit": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+      "tree": "89aef9e06243f00bd8c904f26c28a6906a3539d9",
+      "snapshot_role": "OBSERVED_MAIN_NOT_NEW_PROVIDER_ADMISSION",
+      "tracked_leaves": 7399,
+      "source_records": 11,
+      "environment_records": 4,
+      "matched_records": 15,
+      "status": "REMOTE_TREE_AND_SELECTED_BLOB_IDS_MATCH",
+      "tree_truncated": false,
+      "raw_sha256_recomputed": false,
+      "provider_admitted": false
+    },
+    "ZP": {
+      "repository": "HMarcusWH/PermanssonLean",
+      "commit": "17c315f7df7abf457eb94d393bd526d46da6f6f4",
+      "tree": "1bd1c31a67d28c97b82d6234d6c013b31336a0fd",
+      "snapshot_role": "EXISTING_OPICA_SELECTED_PIN_RETAIN",
+      "tracked_leaves": 1529,
+      "source_records": 1,
+      "environment_records": 3,
+      "matched_records": 4,
+      "status": "REMOTE_TREE_AND_SELECTED_BLOB_IDS_MATCH",
+      "tree_truncated": false,
+      "raw_sha256_recomputed": false,
+      "provider_admitted": false
+    },
+    "E1": {
+      "repository": "HMarcusWH/Riemann-Encabulator",
+      "commit": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
+      "tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314",
+      "snapshot_role": "OBSERVED_PUBLISHED_RC_SOURCE_ARCHIVE_NOT_RECHECKED",
+      "tracked_leaves": 128,
+      "source_records": 5,
+      "environment_records": 4,
+      "matched_records": 9,
+      "status": "REMOTE_TREE_AND_SELECTED_BLOB_IDS_MATCH",
+      "tree_truncated": false,
+      "raw_sha256_recomputed": false,
+      "provider_admitted": false
+    },
+    "E2": {
+      "repository": "HMarcusWH/Riemann-Encabulator-2",
+      "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1",
+      "snapshot_role": "OBSERVED_ALPHA_RELEASE_SOURCE_ARCHIVES_NOT_RECHECKED",
+      "tracked_leaves": 981,
+      "source_records": 28,
+      "environment_records": 10,
+      "matched_records": 38,
+      "status": "REMOTE_TREE_AND_SELECTED_BLOB_IDS_MATCH",
+      "tree_truncated": false,
+      "raw_sha256_recomputed": false,
+      "provider_admitted": false
+    },
+    "F": {
+      "repository": "HMarcusWH/FFBBP",
+      "commit": "f6bd525dfb7c477fdbd7cd40738c2e1e48c86792",
+      "tree": "da22071caeaddb48346d16eb49cab775f2dd57ff",
+      "snapshot_role": "BATCH12_26_MERGED",
+      "tracked_leaves": 203,
+      "source_records": 21,
+      "environment_records": 3,
+      "matched_records": 24,
+      "status": "REMOTE_TREE_AND_SELECTED_BLOB_IDS_MATCH",
+      "tree_truncated": false,
+      "raw_sha256_recomputed": false,
+      "provider_admitted": false
+    },
+    "FH": {
+      "repository": "HMarcusWH/FFBBP",
+      "commit": "8242c16681582f8f76f98c0e09d38ffd4ac00dfd",
+      "tree": "de3b1147fab223527f10778482504beb2f1dd2dd",
+      "snapshot_role": "PR40_R1_CI_FAILURE_NOT_ADMITTED",
+      "tracked_leaves": 207,
+      "source_records": 0,
+      "environment_records": 3,
+      "matched_records": 3,
+      "status": "REMOTE_TREE_AND_SELECTED_BLOB_IDS_MATCH",
+      "tree_truncated": false,
+      "raw_sha256_recomputed": false,
+      "provider_admitted": false
+    },
+    "ZE": {
+      "repository": "HMarcusWH/zeta-23-lean",
+      "commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+      "tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2",
+      "snapshot_role": "HISTORICAL_ENCABULATOR_LEAN_ADAPTER_PIN_NOT_REQUALIFIED",
+      "tracked_leaves": 7077,
+      "source_records": 3,
+      "environment_records": 4,
+      "matched_records": 7,
+      "status": "REMOTE_TREE_AND_SELECTED_BLOB_IDS_MATCH",
+      "tree_truncated": false,
+      "raw_sha256_recomputed": false,
+      "provider_admitted": false
+    },
+    "ZG": {
+      "repository": "HMarcusWH/zeta-23-lean",
+      "commit": "a8f2c5930e79a26657fffeabb6833f68ba0d917b",
+      "tree": "9d20fb60fd48d0645dce3ba6ea985081c782ae8e",
+      "snapshot_role": "HISTORICAL_GRAM_SOURCE_REFERENCE_NOT_REPLAY_PIN",
+      "tracked_leaves": 7297,
+      "source_records": 1,
+      "environment_records": 4,
+      "matched_records": 5,
+      "status": "REMOTE_TREE_AND_SELECTED_BLOB_IDS_MATCH",
+      "tree_truncated": false,
+      "raw_sha256_recomputed": false,
+      "provider_admitted": false
+    }
+  },
+  "observed_mains": [
+    {
+      "repository": "HMarcusWH/PermanssonLean",
+      "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+      "tree": "b497c01599a45013812a6135de582a48da37556f",
+      "tracked_leaves": 2819,
+      "role": "OBSERVED_MAIN_NOT_PROVIDER_ADMISSION",
+      "tree_truncated": false,
+      "provider_admitted": false
+    },
+    {
+      "repository": "HMarcusWH/FFBBP",
+      "commit": "3b52923af4164030ba4257a07b8255183ef4a452",
+      "tree": "6aa4f677805115f4c4c75774f26e77c2239318ae",
+      "tracked_leaves": 277,
+      "role": "OBSERVED_MAIN_NOT_PROVIDER_ADMISSION",
+      "tree_truncated": false,
+      "provider_admitted": false
+    },
+    {
+      "repository": "HMarcusWH/zeta-23-lean",
+      "commit": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+      "tree": "89aef9e06243f00bd8c904f26c28a6906a3539d9",
+      "tracked_leaves": 7399,
+      "role": "OBSERVED_MAIN_NOT_PROVIDER_ADMISSION",
+      "tree_truncated": false,
+      "provider_admitted": false
+    },
+    {
+      "repository": "HMarcusWH/Riemann-Encabulator",
+      "commit": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
+      "tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314",
+      "tracked_leaves": 128,
+      "role": "OBSERVED_MAIN_NOT_PROVIDER_ADMISSION",
+      "tree_truncated": false,
+      "provider_admitted": false
+    },
+    {
+      "repository": "HMarcusWH/Riemann-Encabulator-2",
+      "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1",
+      "tracked_leaves": 981,
+      "role": "OBSERVED_MAIN_NOT_PROVIDER_ADMISSION",
+      "tree_truncated": false,
+      "provider_admitted": false
+    }
+  ],
+  "additional_observations": [
+    {
+      "repository": "HMarcusWH/FFBBP",
+      "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+      "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+      "tracked_leaves": 272,
+      "role": "PREVIOUS_OBSERVED_MAIN_PR45_NOT_REPLAY_PIN"
+    },
+    {
+      "role": "F_REPLAY40",
+      "repository": "HMarcusWH/FFBBP",
+      "commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
+      "tree": "5c0028f97585351d8604110c0b97fda9c2197f6d",
+      "tracked_leaves": 212,
+      "selected_paths": {
+        "FFBBP/Foundations/FiniteChannels.lean": "33c04b2179e69a7afe584d5df81e26d4d9cabf6b",
+        "FFBBP/Foundations/FiniteLaw.lean": "9f4f50d48362d373117a52d0f0904508e28a9995",
+        "FFBBP/Foundations/FiniteVariation.lean": "0e2ff25dafffde2106610a840d70583eef3a6d3b",
+        "lake-manifest.json": "d0d5afd6f802f8159255011089485e0806a64fc1",
+        "lakefile.toml": "327357be180e0cfa63b36fe6e78ad8b1f45f7eb5",
+        "lean-toolchain": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+      }
+    }
+  ],
+  "selected_replays": {
+    "ffbbp": [
+      {
+        "role": "F_REPLAY40",
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
+        "tree": "5c0028f97585351d8604110c0b97fda9c2197f6d"
+      }
+    ],
+    "opica": [
+      {
+        "role": "ZP",
+        "repository": "HMarcusWH/PermanssonLean",
+        "commit": "17c315f7df7abf457eb94d393bd526d46da6f6f4",
+        "tree": "1bd1c31a67d28c97b82d6234d6c013b31336a0fd"
+      },
+      {
+        "role": "Z",
+        "repository": "HMarcusWH/zeta-23-lean",
+        "commit": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+        "tree": "89aef9e06243f00bd8c904f26c28a6906a3539d9"
+      }
+    ],
+    "portable-linear": [
+      {
+        "role": "ZE",
+        "repository": "HMarcusWH/zeta-23-lean",
+        "commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+        "tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2"
+      },
+      {
+        "role": "E2",
+        "repository": "HMarcusWH/Riemann-Encabulator-2",
+        "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+        "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+      }
+    ],
+    "signed-gram": [
+      {
+        "role": "ZE",
+        "repository": "HMarcusWH/zeta-23-lean",
+        "commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+        "tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2"
+      },
+      {
+        "role": "E2",
+        "repository": "HMarcusWH/Riemann-Encabulator-2",
+        "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+        "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+      }
+    ],
+    "encabulator-native": [
+      {
+        "role": "E1",
+        "repository": "HMarcusWH/Riemann-Encabulator",
+        "commit": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
+        "tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314"
+      },
+      {
+        "role": "E2",
+        "repository": "HMarcusWH/Riemann-Encabulator-2",
+        "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+        "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+      }
+    ]
+  },
+  "limitations": [
+    "Actual GitHub commit/tree observations and selected path/blob equality only.",
+    "Original 110 source and 43 environment rows remain in immutable v1 inventory; raw SHA-256 values were not re-executed locally.",
+    "Latest main is not a native replay pin. FFBBP FH is the historical failed candidate, not the selected replay source.",
+    "No fresh compiler, binary, package archive, independent acceptance, rights clearance or production admission."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "Permansson.Research.ProviderOwnership.v2",
+  "scope": "Proposed stewardship; no ownership transfer, trust-store update or authorization.",
+  "repositories": [
+    {
+      "repository": "HMarcusWH/PermanssonLean",
+      "proposed_stewardship": "Typed strategic-world semantics and receiving regime correspondence",
+      "rights_status": "NO_NEW_RIGHTS_DETERMINATION",
+      "new_packaging_authorized": false,
+      "new_execution_authorized": false
+    },
+    {
+      "repository": "HMarcusWH/FFBBP",
+      "proposed_stewardship": "Public finite probability, statistical limitation and identifiability providers",
+      "rights_status": "NO_PROJECT_WIDE_LICENSE_SELECTED",
+      "new_packaging_authorized": false,
+      "new_execution_authorized": false,
+      "private_runtime_in_scope": false,
+      "strict_allowed_axioms": [],
+      "governance_source": {
+        "commit": "3b52923af4164030ba4257a07b8255183ef4a452",
+        "path": "governance/PUBLICATION_SCOPE.md",
+        "blob": "5fd535622ebded19e15612f4d46af5f988389145"
+      },
+      "rule": "Public visibility is not a license grant; operator-provided sources and independently authored receiving code only within permitted scope."
+    },
+    {
+      "repository": "HMarcusWH/zeta-23-lean",
+      "proposed_stewardship": "Selected historical provider and proof environment; no RH admission",
+      "rights_status": "HISTORICAL_LICENSE_REFERENCE_NOT_ARCHIVE_AUDIT",
+      "new_packaging_authorized": false,
+      "new_execution_authorized": false
+    },
+    {
+      "repository": "HMarcusWH/Riemann-Encabulator",
+      "proposed_stewardship": "Generation 1 checked arithmetic",
+      "rights_status": "SOURCE_APACHE_2_0_METADATA_ARCHIVE_RIGHTS_NOT_RECHECKED",
+      "new_packaging_authorized": false,
+      "new_execution_authorized": false
+    },
+    {
+      "repository": "HMarcusWH/Riemann-Encabulator-2",
+      "proposed_stewardship": "Generation 2 computational and proof-verification profiles",
+      "rights_status": "SOURCE_APACHE_2_0_METADATA_ARCHIVE_RIGHTS_NOT_RECHECKED",
+      "new_packaging_authorized": false,
+      "new_execution_authorized": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "Permansson.Research.ReleaseSources.v2",
+  "packages": [
+    {
+      "repository": "HMarcusWH/PermanssonLean",
+      "name": "permansson-application-successor-recovery",
+      "version": "0.2.0",
+      "observed_source_manifest": "apps/permansson/application-successor/pyproject.toml",
+      "manifest_blob": "725ff10c0cbfc5c515852d44533ca250632785be",
+      "observed_release_tag": "permansson-app-v0.2.0",
+      "release_tag_commit": "63a66c82a9ece4361f646ee13b6711192f831406",
+      "scope": "Historical published numeric release; not a new successor activation.",
+      "archive_verified_in_recovery": false,
+      "installed_in_recovery": false,
+      "qualified_in_recovery": false,
+      "new_release_authorized": false
+    },
+    {
+      "repository": "HMarcusWH/Riemann-Encabulator",
+      "name": "riemann-encabulator",
+      "version": "1.0.0-rc.1",
+      "observed_source_manifest": "Cargo.toml",
+      "manifest_blob": "7a29edb76cc4d40b97b6857cd79e885ccdb447cd",
+      "source_commit": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
+      "source_tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314",
+      "github_release_listing_empty": true,
+      "requested_v_tag_not_found": true,
+      "scope": "Source package metadata; crates.io archive not downloaded or requalified.",
+      "archive_verified_in_recovery": false,
+      "installed_in_recovery": false,
+      "qualified_in_recovery": false,
+      "new_release_authorized": false
+    },
+    {
+      "repository": "HMarcusWH/Riemann-Encabulator-2",
+      "name": "riemann-encabulator-2",
+      "version": "2.0.0-alpha.1",
+      "observed_source_manifest": "Cargo.toml",
+      "manifest_blob": "8af2906cf1e35338ea753b04993e08e765a2449b",
+      "source_commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "source_tree": "24cbf774bccb938875b2f7c09977b2480762d5e1",
+      "observed_release_tag": "v2.0.0-alpha.1",
+      "release_tag_commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "github_release_id": 468116370,
+      "github_release_prerelease": true,
+      "github_release_asset_count": 0,
+      "scope": "Source metadata and prerelease listing only; eight crate archives and profile-specific installs still require selected qualification.",
+      "archive_verified_in_recovery": false,
+      "installed_in_recovery": false,
+      "qualified_in_recovery": false,
+      "new_release_authorized": false
+    }
+  ],
+  "status": "OBSERVED_SOURCE_AND_RELEASE_METADATA_ONLY"
+}
