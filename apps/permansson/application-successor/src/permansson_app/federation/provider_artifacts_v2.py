@@ -153,7 +153,7 @@ def verify_installation(root, expected):
     require(root.is_dir() and root == root.resolve(), "provider installation is absent or linked")
     raw, _ = _read(root / MANIFEST, 1024 * 1024)
     require(sha256(raw).hexdigest() == expected.manifest_sha256, "provider manifest differs from receiver")
-    manifest = strict_loads(raw)
+    manifest = strict_loads(raw, max_bytes=1024 * 1024)
     require(type(manifest) is dict and set(manifest) == {"format", "sources", "rule_registries", "locks", "components", "files"}
             and manifest["format"] == FORMAT and manifest["sources"] == SOURCES
             and manifest["rule_registries"] == REGISTRY and manifest["locks"] == LOCKS,

@@ -38,3 +38,21 @@ The existing complete-continuation Bellman theorem bounds every legal continuati
 If the objective depends on hidden past information, that information must be part of the hidden filtering state. Two histories can have the same physical-state belief and different probabilities that a residence requirement has already been completed. A filter on the physical coordinate alone then loses information needed by the payoff. The correct construction augments the hidden state with the monitor before prediction and observation.
 
 For a common finite nonempty menu in a general measurable belief model, the finite maximum of measurable candidate functions permits a measurable tie-breaking selector. Extending to an infinite or belief-dependent menu requires measurable-selection, compactness, continuity and legality hypotheses appropriate to that theorem. The primary-source comparison records the difference between this bounded finite-menu argument and stronger POMDP results under weak or semi-uniform Feller assumptions \citep[Section~3, Theorems~3.1, 3.6 and 3.7]{Feinberg2014Draft}, \citep[Theorems~6.1 and 6.2]{Feinberg2022Draft}. Neither a type lookup nor an authenticated proof reference discharges those hypotheses for a submitted model.
+
+\subsection{Measurable positive-error selection from countable menus}
+A separate optional slice permits countably many action indices and a state-dependent feasible menu. The measurable structure is explicit: for every index $a\in\mathbb N$, the section $\{b:a\in A(b)\}$ is measurable, and $A(b)$ is nonempty at every declared state. This is a pointwise policy contract, including states that are null under a particular initial distribution.
+
+\begin{proposition}[Countable feasible selection]\label{prop:C35-countable}
+Let $B$ be a measurable space, let the feasible sections above be measurable, and let every $q_a:B\to\mathbb R$ be measurable with $|q_a(b)|\le D$ uniformly in $a,b$. Write $v(b)=\sup_{a\in A(b)}q_a(b)$. For every $\varepsilon>0$ there is a measurable $\pi_\varepsilon:B\to\mathbb N$ such that, for every $b$,
+\[
+ \pi_\varepsilon(b)\in A(b),\qquad
+ v(b)-\varepsilon<q_{\pi_\varepsilon(b)}(b)\le v(b).
+\]
+The construction makes no assertion that the supremum is attained.
+\end{proposition}
+\begin{proof}
+Choose the least feasible index as a measurable seed. Replace each infeasible index's score by the seed's score. Each resulting score is measurable, the countable supremum is measurable, and the boundedness and nonempty-menu assumptions give the stated finite supremum. The set on which a fixed index is feasible and within $\varepsilon$ of that supremum is measurable. These sets cover $B$. Taking their least index gives a measurable selector: each fiber is its qualifying set minus the finitely many earlier qualifying sets. The defining inequalities and feasibility hold pointwise.
+\end{proof}
+\SourceNote{See \candsrc{PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean}{measurable_choose}, \code{choose\_spec}, and \code{action\_le\_supremum}. The countable construction uses measurable sections and bounded scores; it does not infer a continuity property of a belief transition from disintegration.}
+
+For example, the scores $a/(a+1)$ approach supremum one without attaining it at any finite index. A request for zero error therefore requires a distinct attainment theorem. For an actual finite-horizon kernel model, measurable selection must also be joined to the original policy transition law and its bounded terminal reward; a pointwise score selector alone is not that value correspondence. The optional countable-control source supplies its own finite-horizon correspondence and accumulated positive-error bound under the declared kernel premises. General decentralized, continuous-time and unrestricted noncompact-action control remain outside this slice.

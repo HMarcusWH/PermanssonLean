@@ -17,24 +17,24 @@
   "local_tex_support_used": true,
   "tex_environment": {
     "TEXMF": "{/usr/share/texlive/texmf-dist,/usr/share/texmf}",
-    "TEXFORMATS": "/tmp/permansson-publication-v2",
-    "TEXFONTMAPS": "/tmp/permansson-publication-v2:"
+    "TEXFORMATS": "/workspace/scratch/33099d706912/publication-work/tex-support",
+    "TEXFONTMAPS": "/workspace/scratch/33099d706912/publication-work/tex-support:"
   },
   "local_support_files": [
     {
       "name": "pdflatex.fmt",
-      "sha256": "78acd1b42bbdb7cc60230a958ad173e5882b82e03aa9f4cd59ceba59e764a918",
-      "bytes": 1927142
+      "sha256": "4dc4f4052d75a4ce6fe2c53c6cc3078bdc8d6b8242516a35791da71492beba1e",
+      "bytes": 1927141
     },
     {
       "name": "xelatex.fmt",
-      "sha256": "5f5cf8d80f962e6ce6ecfa49bced15a8ea6974d5999309ad9e7fc1aef1827d95",
-      "bytes": 4095385
+      "sha256": "76d3b08d1701a631ce7843b26a3528c91ead89ab2b6447b16cea13577a88ef6e",
+      "bytes": 4095372
     },
     {
       "name": "pdftex.map",
-      "sha256": "a85e132e51f92e423a946c1882dba343f3c9c1a522d3976af6ab3beecf06d7fa",
-      "bytes": 72015
+      "sha256": "b6811df3666e9c7d68c3b7cdca7f2ac242b46b3a8a1be82b06dc0bf3e7725ac7",
+      "bytes": 97535
     }
   ],
   "support_reconstruction": {
@@ -45,7 +45,7 @@
     "format_environment": {
       "TEXMF": "{/usr/share/texlive/texmf-dist,/usr/share/texmf}"
     },
-    "font_map": "Local pdftex.map combines installed Latin Modern, AMS fonts and pdftex35 maps, retaining the first entry for each font key (1034 entries)."
+    "font_map": "Installed Latin Modern maps, installed AMS maps and pdftex35.map, first entry per font key (1270 entries)."
   },
   "final_tex_warning_count": 0,
   "build_wrapper_warnings": [

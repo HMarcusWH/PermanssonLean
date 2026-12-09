@@ -28,12 +28,13 @@ it does not infer a clocked path law from a discrete-time property.
 All 186 planned discriminator IDs remain in `control_crosswalk.v2.json`.
 Each implemented control identifies a real test area, module, class and method.
 Five real kernel-enforcement checks remain unexecuted where no qualified
-privilege-separated containment environment is available. A standalone static-ELF
-supervisor and native probe harness now make the selected worker-level controls
-executable on a properly provisioned host; their presence does not discharge
-the whole-run resource requirement or admit dynamic providers. The eight checks for
-the optional I28/I29 research extensions remain outside the selected theorem
-scope. Accounting tests do not fill those gaps.
+privilege-separated containment environment is available. The static probe
+harness, pinned dynamic-runtime supervisor and whole-run enclosing cgroup make
+these controls executable on a properly provisioned host. Source presence and
+accounting tests do not establish kernel enforcement or admit the backend.
+The eight I28/I29 discriminator mappings now select actual tests for the
+explicit deterministic-holding and countable-action subclasses. Their numerical
+examples do not replace native theorem compilation or independent review.
 
 ## Run a literal candidate
 
@@ -52,7 +53,12 @@ request, independently recomputed result, selected profile and generated source
 where requested. `receiving_source` emits a theorem instance for subsequent
 Lean execution. Its numerical result does not itself claim that Lean ran.
 The public application uses one worker with child-process creation disabled.
-The external multiprocess-provider launcher remains disabled.
+Production external-provider admission remains closed. The separate
+`federation.registered_pipeline_v2.observe_registered_pipeline` qualification
+entry can execute the fixed registered pipeline only with a provisioned
+privileged host, authentic cgroup delegation, immutable runtime closure and
+pinned provider installation. The public gate is not bypassed by selecting a
+profile or supplying a receipt.
 
 ## Refresh and freeze the source
 
@@ -110,7 +116,15 @@ For diagnosing installed artifacts before the full historical and receiving
 proof gates are available, `verification.research.unified_installed_observation`
 records separate source, build, installation and literal-replay outcomes. It
 keeps every observed failure and pins any corrected checker used to resume a
-phase. Its partial report cannot satisfy or replace the full qualifier below.
+phase. Logs are flushed while subprocesses execute; source-suite progress is
+checkpointed with an explicit incomplete state. A terminated run cannot be
+reported as a completed suite. Its partial report cannot satisfy or replace
+the full qualifier below.
+
+The preserved `observations/resumed_d760aa11/` record is an actual 1,001-test
+application source-suite pass at the preceding clean commit. It establishes
+that baseline result only; it neither diagnoses an earlier interrupted run nor
+qualifies later edits. New source needs a new committed identity and execution.
 
 ```bash
 python -B -m verification.research.unified_installed_qualification \
@@ -143,6 +157,15 @@ downstream and historical reverse consumers. Foreign native execution,
 receiving execution, installed-artifact qualification and independent
 acceptance remain separate evidence roles.
 
+The operational CLI accepts a frozen, receiver-owned execution plan with fixed
+adapters for generic receiving scopes, literal receiving subjects, historical
+source replay, registered native pipelines and independent checks. It verifies
+actual clean provider HEAD/tree/blob identities and freezes input bytes.
+A preparation pass discovers policies without qualifying a tuple; an accepting
+pass must use those frozen policies and rerun the computations. Failed jobs
+retain their reasons, and an incomplete required portfolio exits nonzero. See
+`research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md`.
+
 The cgroup controller provisions authentic CPU/memory/PID accounting and
 termination surfaces. The separate
 `federation.static_supervisor_candidate_v2` API provides a static-ELF-only worker
@@ -151,11 +174,22 @@ independent watchdog, cumulative retry/output accounting and atomic publication.
 Its executable harness is
 `verification/research/static_supervisor_kernel_qualification_v2.py`; the detailed
 receiver contract is in the application's `docs/STATIC_SUPERVISOR_CANDIDATE.md`.
-The cgroup accounts for workers and descendants. Trusted receiver/watchdog
-overhead has separate explicit bounds; whole-run kernel accounting and dynamic
-provider support remain open. Admitting any external launcher still requires
-actual privilege/lifetime/resource observations on the selected platform.
-The current public application does not invoke that lane.
+The dynamic-runtime candidate uses an exact finite runtime closure and read-only
+private root. Its fixed pipelines cover matrix arithmetic, rational LP and
+signed-Gram checks, closed/conditional native proofs, and validated-real scalar
+exponential enclosures. Native proof replay calls the pinned Rust CLI directly
+on read-only inputs; the independent reference runs separately, and conditional
+results retain the exact used antecedents. The scalar driver additionally binds
+the selected upstream source blobs and receiver adapter source.
+
+The enclosing whole-run domain accounts for the trusted receiver, guards and
+all worker descendants together. The host reader's CPU and conservative peak
+RSS are additionally charged. Completion requires descendant quiescence and a
+final resource sample; all stages share cumulative output/work limits. These
+are implementation claims to be checked on the actual kernel. This host has no
+usable cgroup-v2 delegation, so no successful whole-run execution or backend
+admission is inferred from the focused tests. The default application does not
+invoke this candidate lane.
 Provider distribution rights and FFBBP's constructive foundation policy retain
 their own recorded scope.
 
@@ -164,6 +198,21 @@ The historical-case dossier preserves all 45 original and 11 later cases and
 authorized reviewer to the exact source, case, theorem type, artifact and
 scope, including revocation and supersession. Self-produced source or compiler
 evidence does not create an independent decision.
+
+`verification.research.historical_case_execution_v2` supplies the native export
+runner. At a clean pinned source it freshly compiles all 137 owning modules,
+exports the 259 complete literal declaration types, universe contexts and
+transitive axioms twice, and compares actual imported object inventories. It
+writes detached local execution evidence with hosted, review and release
+claims false. A parser-only transcript has no export authority. Run it with:
+
+```bash
+python -B -m verification.research.historical_case_execution_v2 \
+  --head "$candidate_head" --tree "$candidate_tree" \
+  --compiler /absolute/path/to/pinned/lean \
+  --compiler-sha256 ACTUAL_COMPILER_SHA256 \
+  --output /absolute/external/path/historical-native-export
+```
 
 The complete manuscript and guide are under `paper2/next-edition-candidate/`
 and `docs/reference/next-edition-candidate/`. Their publication manifest records
@@ -181,7 +230,18 @@ head/synthetic/base identities, authentic run attempts and artifacts, all six
 required check contexts, and a real merged-main replay are required for later
 activation or release. No local catalogue sets those decisions to approved.
 
-Optional I28 requires a genuinely different-clock path theorem with its actual
-holding law and event semantics. Optional I29 requires a measurable selection
-and value/attainment theorem beyond the common finite menu. Both remain
-explicit research obligations; no placeholder capability is registered.
+I28 now selects positive, bounded deterministic state-dependent dwell times
+on an explicitly supplied embedded sequence law. It constructs renewal arrivals,
+a nonexplosive physical trajectory and its measurable pushforward law, with
+source-space through-time retention and first-exit/clock-comparison theorems.
+Embedded self-transitions are not treated as visible state jumps. General
+random holding laws and a controlled semi-Markov/PDMP solver are outside this
+selected subclass.
+
+I29 selects measurable, pointwise nonempty countable action menus and bounded
+terminal rewards. It supplies positive-epsilon measurable selection and a
+finite-horizon kernel-value construction with cumulative selection error.
+There is no assertion of exact attainment, compact-action generality or weak
+continuity from measurability. These optional theorem sources add no public
+solver capability; native source-bound qualification and independent semantic
+review retain their own gates.

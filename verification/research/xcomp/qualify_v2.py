@@ -86,11 +86,27 @@ def _read_json(path):
 
 
 def _git(root, *args):
-    result = subprocess.run(["git", "--no-replace-objects", "-C", str(root), *args], check=True,
+    # Do not let GIT_DIR, an inherited alternate object database or injected
+    # command-line configuration turn a local source check into another repo.
+    result = subprocess.run(["/usr/bin/git", "--no-replace-objects", "-c", "core.fsmonitor=false",
+                            "-c", "core.hooksPath=" + os.devnull, "-c", "protocol.allow=never",
+                            "-c", "gc.auto=0", "-C", str(root), *args], check=True,
                             capture_output=True, timeout=30,
-                            env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1",
-                                 "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"})
+                            env={"PATH": os.defpath, "LANG": "C.UTF-8", "GIT_NO_LAZY_FETCH": "1",
+                                 "GIT_NO_REPLACE_OBJECTS": "1", "GIT_TERMINAL_PROMPT": "0",
+                                 "GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_NOSYSTEM": "1",
+                                 "GIT_CONFIG_GLOBAL": os.devnull})
     return result.stdout
+
+
+def _source_config(root):
+    # Status can invoke clean filters even though it looks read-only. Check
+    # the receiver/operator's local config before querying working-tree state.
+    raw = _git(root, "config", "--local", "--no-includes", "--null", "--list")
+    keys = [row.split(b"\n", 1)[0].lower() for row in raw.split(b"\0") if row]
+    require(not any(key in {b"include.path", b"core.fsmonitor"} or key.startswith(b"includeif.")
+                    or (key.startswith(b"filter.") and key.endswith((b".clean", b".smudge", b".process")))
+                    for key in keys), "executable or included Git configuration is outside source freeze")
 
 
 def _plain(root, relative):
@@ -216,6 +232,7 @@ def _closure(rows, selected):
 def source_snapshot(root=ROOT):
     """Bind actual working bytes, index and locks, including untracked source."""
     root = Path(root).resolve()
+    _source_config(root)
     head = _git(root, "rev-parse", "HEAD").decode().strip()
     tree = _git(root, "rev-parse", "HEAD^{tree}").decode().strip()
     status = _git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all")
@@ -274,15 +291,56 @@ class ControlRun:
     source_unchanged: bool
 
 
-def freeze(root=ROOT, *, tuples=None, mode="python-controls", policies=None, provider_roots=None):
+def provider_snapshot(location, pin):
+    """Observe an exact clean checkout, not merely an available commit object.
+
+    The selected commit and tree authenticate source content. This does not
+    authenticate an account, confer redistribution rights or admit execution.
+    The full blob comparison also rejects clean-looking index/filter tricks.
+    """
+    from verification.research.unified_integration_qualification import source_inventory
+    root = Path(location).resolve(strict=True)
+    require(root.is_dir(), "provider source root is unavailable")
+    _source_config(root)
+    require(_git(root, "rev-parse", "HEAD").decode().strip() == pin["commit"] and
+            _git(root, "rev-parse", "HEAD^{tree}").decode().strip() == pin["tree"],
+            "provider checkout differs from selected commit/tree")
+    require(not _git(root, "status", "--porcelain=v1", "--untracked-files=all"),
+            "provider checkout is not clean")
+    require(all(line.startswith(b"H ") for line in _git(root, "ls-files", "-v", "-z").split(b"\0") if line),
+            "provider checkout has hidden index entries")
+    inventory = source_inventory(root, pin["commit"])
+    return {**pin, "root": str(root), "status": "EXACT_GIT_COMMIT_TREE_OBSERVED",
+            "tracked_source_sha256": digest(inventory)}
+
+
+def provider_sources_unchanged(data):
+    """Re-observe supplied sources before consuming any execution evidence."""
+    from verification.integrity.reports import HardeningError
+    changed = []
+    for role, expected in data["provider_sources"].items():
+        try:
+            current = provider_snapshot(expected["root"], data["catalog"]["matrix"]["selected_sources"][role])
+            if current != expected:
+                changed.append(role)
+        except (ValueError, KeyError, OSError, subprocess.SubprocessError, HardeningError):
+            changed.append(role)
+    return changed
+
+
+def freeze(root=ROOT, *, tuples=None, mode="python-controls", policies=None, provider_roots=None,
+           execution_plan=None):
     root = Path(root).resolve()
     require(mode in MODES, "unknown execution mode")
     catalog = load_catalog(root)
     selected = _closure(catalog["matrix"]["tuples"], tuples or catalog["release"]["tuple_ids"])
     source = source_snapshot(root)
     require(not source["hidden_index_paths"], "hidden index flags prevent a source freeze")
+    committed_source_sha256 = None
     if mode == "candidate":
         require(source["clean"], "candidate execution requires an exact clean committed receiver")
+        from verification.research.unified_integration_qualification import source_inventory
+        committed_source_sha256 = digest(source_inventory(root, source["commit"]))
     policies = {} if policies is None else policies
     require(type(policies) is dict, "receiver policies must be a role inventory")
     rows = {r["id"]: r for r in catalog["matrix"]["tuples"]}
@@ -298,16 +356,19 @@ def freeze(root=ROOT, *, tuples=None, mode="python-controls", policies=None, pro
     require(set(provider_roots) <= set(catalog["matrix"]["selected_sources"]), "unknown provider source role")
     for role, location in provider_roots.items():
         pin = catalog["matrix"]["selected_sources"][role]
-        actual = _git(Path(location), "rev-parse", pin["commit"] + "^{tree}").decode().strip()
-        require(actual == pin["tree"], "provider commit/tree differs: " + role)
-        # This observes Git objects only. It does not grant redistribution rights.
-        observations[role] = {**pin, "status": "EXACT_GIT_COMMIT_TREE_OBSERVED"}
+        observations[role] = provider_snapshot(location, pin)
     payload = {"format": "Permansson.XComp.FrozenSelection.v2", "attempt_id": uuid.uuid4().hex,
                "mode": mode, "selected_tuples": selected, "source": source,
                "catalog": catalog, "policies": checked, "provider_sources": observations,
+               "canonical_receiver_source_sha256": committed_source_sha256,
                "platform": {"system": platform.system(), "architecture": platform.machine(),
                             "implementation": platform.python_implementation(),
                             "python": f"{sys.version_info.major}.{sys.version_info.minor}"}}
+    if execution_plan is not None:
+        require(type(execution_plan) is dict and
+                set(execution_plan) == {"plan_sha256", "resolved_jobs_sha256", "inputs"},
+                "invalid frozen execution plan binding")
+        payload["execution_plan"] = execution_plan
     return FrozenSelection(encoded(payload), root)
 
 
@@ -464,6 +525,7 @@ def qualify(frozen, controls, *, evidence=None):
     outcomes = {r["test_id"]: r["status"] for r in controls.records}
     actual_platform = inspect_platform()
     unchanged = controls.source_unchanged and source_snapshot(frozen.root) == data["source"]
+    changed_providers = provider_sources_unchanged(data)
     results = {}
     # Topological order, independent of display order.
     pending = rows.copy()
@@ -483,6 +545,8 @@ def qualify(frozen, controls, *, evidence=None):
                 for role in row["source_roles"]:
                     if role not in data["provider_sources"]:
                         blockers["S0"].append("EXACT_PROVIDER_SOURCE_NOT_OBSERVED:" + role)
+                    elif role in changed_providers:
+                        blockers["S0"].append("PROVIDER_SOURCE_CHANGED_DURING_RUN:" + role)
             for name in row["mandatory_controls"]:
                 method = methods[name]
                 if outcomes[method] != "PASS":
@@ -539,6 +603,7 @@ def qualify(frozen, controls, *, evidence=None):
             "selected_tuples": data["selected_tuples"], "mode": data["mode"],
             "control_results": list(controls.records), "control_log_sha256": digest(controls.log),
             "platform": actual_platform, "tuples": results,
+            "changed_provider_sources": changed_providers,
             "portfolio_candidate_S3_qualified": all(r["candidate_S3_qualified"] for r in results.values()),
             "hosted_run_authenticated": False, "independent_acceptance": False, "release_authorized": False,
             "production_registry_changed": False}
@@ -548,22 +613,78 @@ def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--mode", choices=sorted(MODES), default="python-controls")
     cli.add_argument("--tuple", action="append", dest="tuples")
+    cli.add_argument("--provider-root", action="append", default=[], metavar="ROLE=PATH",
+                     help="explicit already provisioned exact clean provider checkout")
+    cli.add_argument("--policies", type=Path, help="receiver-owned expected role policy JSON; not an observation file")
+    cli.add_argument("--execution-plan", type=Path, help="fixed registered operational adapters and pinned local inputs")
+    cli.add_argument("--prepare-policies", action="store_true",
+                     help="perform a nonqualifying discovery pass; accepting replay is a subsequent invocation")
+    cli.add_argument("--invalidate", action="append", default=[], metavar="DEPENDENCY_KEY",
+                     help="also report exact forward/reverse invalidation for changed identities")
     cli.add_argument("--output", type=Path, required=True)
     args = cli.parse_args(argv)
-    require(not args.output.exists(), "fresh evidence directory required")
-    frozen = freeze(tuples=args.tuples, mode=args.mode)
-    run = execute_controls(frozen)
-    report = qualify(frozen, run)
-    args.output.mkdir(parents=True)
-    (args.output / "selection.json").write_bytes(frozen.payload + b"\n")
-    (args.output / "controls.log").write_bytes(run.log)
-    (args.output / "report.json").write_bytes(encoded(report) + b"\n")
-    print(json.dumps({"report": str(args.output / "report.json"), "tuples": len(report["tuples"]),
+    output = args.output.absolute()
+    require(not output.exists() and not output.is_symlink() and not output.resolve().is_relative_to(ROOT.resolve()),
+            "fresh evidence directory outside receiver source required")
+    roots = {}
+    for item in args.provider_root:
+        require("=" in item, "provider root must have ROLE=PATH form")
+        role, location = item.split("=", 1)
+        require(role and location and role not in roots, "duplicate or empty provider root")
+        roots[role] = Path(location)
+        require(not output.resolve().is_relative_to(roots[role].resolve()), "evidence must be outside provider source")
+    policies = None if args.policies is None else _read_json(args.policies)
+    plan = binding = None
+    if args.execution_plan is not None:
+        from .operational_v2 import load_plan, plan_binding
+        catalog = load_catalog()
+        selected = _closure(catalog["matrix"]["tuples"], args.tuples or catalog["release"]["tuple_ids"])
+        plan = load_plan(args.execution_plan, selected=selected, catalog=catalog)
+        binding = plan_binding(plan)
+    require(not args.prepare_policies or (plan is not None and args.policies is None),
+            "policy discovery requires an execution plan and no accepting policies")
+    require(plan is None or args.mode == "candidate", "operational execution requires clean candidate mode")
+    if plan is not None and not args.prepare_policies:
+        require(type(policies) is dict and set(plan.job_map()) <= set(policies),
+                "every accepting job needs an independently frozen expected policy")
+    frozen = freeze(tuples=args.tuples, mode=args.mode, policies=policies, provider_roots=roots,
+                    execution_plan=binding)
+    output.mkdir(parents=True)
+    (output / "selection.json").write_bytes(frozen.payload + b"\n")
+    evidence, operational = {}, None
+    if args.prepare_policies:
+        from .operational_v2 import execute_plan
+        _, operational = execute_plan(frozen, plan, output / "preparation", prepare=True)
+        print(json.dumps({"preparation": str(output / "preparation/execution.json"),
+                          "policies": str(output / "preparation/prepared_policies.json"),
+                          "candidate_qualified": False, "release_authorized": False}, sort_keys=True))
+        return 0 if all(row["status"] == "PREPARATION_ONLY" for row in operational["jobs"].values()) else 2
+    if plan is not None:
+        from .operational_v2 import controls_environment
+        with controls_environment(frozen, plan):
+            run = execute_controls(frozen)
+    else:
+        run = execute_controls(frozen)
+    (output / "controls.log").write_bytes(run.log)
+    if plan is not None:
+        from .operational_v2 import execute_plan
+        evidence, operational = execute_plan(frozen, plan, output / "execution")
+    report = qualify(frozen, run, evidence=evidence)
+    if operational is not None:
+        report["operational_execution"] = operational
+    if args.invalidate:
+        report["invalidation"] = invalidate(frozen.data()["catalog"], args.invalidate)
+    (output / "report.json").write_bytes(encoded(report) + b"\n")
+    print(json.dumps({"report": str(output / "report.json"), "tuples": len(report["tuples"]),
                       "controls_passed": sum(r["status"] == "PASS" for r in run.records),
                       "controls_not_passed": sum(r["status"] != "PASS" for r in run.records),
                       "portfolio_candidate_S3_qualified": report["portfolio_candidate_S3_qualified"],
                       "release_authorized": False}, sort_keys=True))
-    return 0 if all(r["status"] == "PASS" for r in run.records) else 2
+    # A candidate run with green unit controls and missing native/Lean/runtime
+    # evidence must be nonzero. Controls-only remains an explicitly narrower CLI.
+    succeeded = (report["portfolio_candidate_S3_qualified"] if args.mode == "candidate" else
+                 all(r["status"] == "PASS" for r in run.records))
+    return 0 if succeeded else 2
 
 
 if __name__ == "__main__":

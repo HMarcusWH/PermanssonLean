@@ -1,7 +1,7 @@
 {
   "format": "Permansson.NextGuide.SourceCatalog.v2",
   "guide_path": "docs/reference/next-edition-candidate/README.md",
-  "guide_sha256": "ad7b6cc99ad4afd565f720b4d590aec445831d57effc3ba1cc413f3aefa654e1",
+  "guide_sha256": "6cd1848485545d8a625cd7d80766bcacb3e6983f498072aad75b6a752df6a9b1",
   "historical_guide_sha256": "2ce83a40d69a9ab4122749dd47cc07546ded2882ceaaaeea24552d0380b7fd13",
   "retained_chapter_count": 46,
   "new_chapter_count": 8,
@@ -899,6 +899,16 @@
     {
       "path": "PermanssonResearch/ContinuousTime/ExitRouting.lean",
       "sha256": "982acf5ddb5c274422b1eb2b432930eda3929b72c9bb1b758762ee38cbfe44b9",
+      "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
+    },
+    {
+      "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+      "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+      "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
+    },
+    {
+      "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+      "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     },
     {
@@ -2532,8 +2542,18 @@
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     },
     {
+      "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+      "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+      "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
+    },
+    {
+      "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+      "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+      "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
+    },
+    {
       "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
-      "sha256": "38eefcdece4b45e37394bdb1dcb93b1f073d1d202b4b28c7957f00778c36ecc1",
+      "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     },
     {
@@ -4633,11 +4653,11 @@
     },
     {
       "path": "PermanssonResearch.lean",
-      "sha256": "63a7296dbdba932ffd4a766a108f8bc0a75a6efea2332d59d9f383792d4bea4b",
+      "sha256": "671e859f328b342d6a1372f74852114a9fec83788e86dd714c1a4c583811fdeb",
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     }
   ],
-  "manuscript_crosswalk_sha256": "178adb40f8fee58a605e3557f43a3bdd5e26aac7e2af2c1fd3b6142170070788",
+  "manuscript_crosswalk_sha256": "1c7059b48bbacae7e566eecc4c33e75e5839a0c1c2dec7cf23088bd95d83ee32",
   "case_keys": [
     "original_45/X-01",
     "original_45/X-02",

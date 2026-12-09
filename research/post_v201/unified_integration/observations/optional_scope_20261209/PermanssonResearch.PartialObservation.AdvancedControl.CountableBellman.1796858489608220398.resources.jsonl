@@ -1,0 +1,6 @@
+{"seconds": 30.001, "VmRSS": "746780 kB", "VmHWM": "1330480 kB", "VmSize": "7866272 kB", "Threads": "4", "io": {"rchar": 1856837, "wchar": 1, "syscr": 20900, "syscw": 1, "read_bytes": 14423527424, "write_bytes": 0, "cancelled_write_bytes": 0}, "MemAvailable": "3166836 kB"}
+{"seconds": 60.007, "VmRSS": "709544 kB", "VmHWM": "1330480 kB", "VmSize": "7866272 kB", "Threads": "4", "io": {"rchar": 1856837, "wchar": 1, "syscr": 20900, "syscw": 1, "read_bytes": 32386564096, "write_bytes": 0, "cancelled_write_bytes": 0}, "MemAvailable": "3060396 kB"}
+{"seconds": 90.015, "VmRSS": "567056 kB", "VmHWM": "1330480 kB", "VmSize": "7866272 kB", "Threads": "4", "io": {"rchar": 1856837, "wchar": 1, "syscr": 20900, "syscw": 1, "read_bytes": 51186331648, "write_bytes": 0, "cancelled_write_bytes": 0}, "MemAvailable": "2846524 kB"}
+{"seconds": 120.02, "VmRSS": "372920 kB", "VmHWM": "1330480 kB", "VmSize": "7866272 kB", "Threads": "4", "io": {"rchar": 1856837, "wchar": 1, "syscr": 20900, "syscw": 1, "read_bytes": 71040446464, "write_bytes": 0, "cancelled_write_bytes": 0}, "MemAvailable": "2947212 kB"}
+{"seconds": 150.034, "Threads": "2", "MemAvailable": "3521352 kB"}
+{"seconds": 150.1, "MemAvailable": "3608676 kB"}

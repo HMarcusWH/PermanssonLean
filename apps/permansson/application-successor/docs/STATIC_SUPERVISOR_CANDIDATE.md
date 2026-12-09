@@ -1,5 +1,11 @@
 # Static supervisor candidate
 
+The separately versioned [native pipeline candidate](NATIVE_PIPELINE_CANDIDATE.md)
+adds an enclosing receiver/guard domain, immutable dynamic runtime snapshots
+and registered mathematical provider stages. The static-only API described
+here retains its narrower qualification scope and remains available unchanged
+to the existing fixture harness.
+
 `federation.static_supervisor_candidate_v2` supplies a privileged local qualification API for Linux x86_64 static ELF fixtures. It is an executable candidate, not an admitted provider backend. `execute_registered_pipeline` still refuses external execution, and the admitted backend registry remains empty. Python, Lean, Node, dynamically linked ELF, user-selected commands, source fetching, and arbitrary filesystem artifacts are outside this slice.
 
 ## Receiver contract

@@ -1160,6 +1160,16 @@
     "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
   },
   {
+    "label": "prop:C34-holding",
+    "kind": "proposition",
+    "title": "Positive dwell, actual paths, and retention",
+    "file": "sections/C34.tex",
+    "line": 63,
+    "literal_statement_tex": "\\begin{proposition}[Positive dwell, actual paths, and retention]\\label{prop:C34-holding}\nPut $A_n(z)=\\sum_{k=0}^{n}d(z_k)$ and let $N_t(z)$ count arrivals at or before $t$. Then $A_n(z)\\ge(n+1)\\delta$, so only finitely many arrivals occur before each finite time. The physical trajectory is $X_z(t)=z_{N_t(z)}$, with the successor state used at an arrival time. For $t\\ge0$ and a measurable region $Q$,\n\\[\n \\{z:\\forall s\\in[0,t],\\ X_z(s)\\in Q\\}\n =\\{z:\\forall n\\le N_t(z),\\ z_n\\in Q\\}.\n\\]\nThis source-space event is measurable. The trajectory map is measurable for the coordinate product sigma algebra, and its pushforward of a probability source law is a probability law.\n\\end{proposition}",
+    "statement_sha256": "b62b03fb2096b4a6ba200a5f9cb84417af0147174c8d3764068e9d3289bf56b6",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
     "label": "prop:C35-filter",
     "kind": "proposition",
     "title": "Unnormalized endpoint identity",
@@ -1187,6 +1197,16 @@
     "line": 29,
     "literal_statement_tex": "\\begin{proposition}[Complete policy receipt guarantee]\\label{prop:C35-complete}\nFor the declared finite model, prior, horizon, state-dependent admissibility and terminal reward, suppose the complete-tree checks establish an exact option value $\\mathrm{some}(D)$ and a selected legal policy tree with terminal row $p$. Then the tree attains $D$, every admissible behavioral observation policy in the specified complete class has expected reward at most $D$, and $p$ is the actual terminal law of the selected chronological policy.\n\\end{proposition}",
     "statement_sha256": "eef1523b40b0f36afc367a3824aab61ac77846fa514dfde88003e5e6a6cfc082",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C35-countable",
+    "kind": "proposition",
+    "title": "Countable feasible selection",
+    "file": "sections/C35.tex",
+    "line": 45,
+    "literal_statement_tex": "\\begin{proposition}[Countable feasible selection]\\label{prop:C35-countable}\nLet $B$ be a measurable space, let the feasible sections above be measurable, and let every $q_a:B\\to\\mathbb R$ be measurable with $|q_a(b)|\\le D$ uniformly in $a,b$. Write $v(b)=\\sup_{a\\in A(b)}q_a(b)$. For every $\\varepsilon>0$ there is a measurable $\\pi_\\varepsilon:B\\to\\mathbb N$ such that, for every $b$,\n\\[\n \\pi_\\varepsilon(b)\\in A(b),\\qquad\n v(b)-\\varepsilon<q_{\\pi_\\varepsilon(b)}(b)\\le v(b).\n\\]\nThe construction makes no assertion that the supremum is attained.\n\\end{proposition}",
+    "statement_sha256": "29a5b6d90325d42fbf856e93d486a066db9394b29ed787f24ad37f411b3d6606",
     "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
   },
   {

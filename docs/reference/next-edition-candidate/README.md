@@ -4220,7 +4220,11 @@ For two intervention legs, if baseline and intervention value errors are at most
 
 Given a signed interval `[l,u]`, the absolute lower bound is `-u` if `u<0`, `l` if `l>0`, otherwise zero. The upper bound is `max(abs(l),abs(u))`. For effect intervals `[-3/5,-2/5]` and `[1/3,1/2]`, the uniform absolute lower bound is `1/3`, although the direction differs by start. An interval crossing zero gives no strict positive certificate. A strict threshold needs a lower endpoint strictly beyond that threshold.
 
-**Claim boundary.** Rate limiting is not cumulative CPU accounting, and a time-step estimate does not establish a common-clock process theorem. Non-common-clock, diffusion and general piecewise-deterministic models retain separate research gates. Calendar occupation weights elapsed durations, not just tick counts.
+The optional `ContinuousTime/ExtendedClock/` construction uses a measurable state-dependent dwell function with a strictly positive uniform lower bound and a finite upper bound. Its conditional holding law is the Dirac probability at that state's dwell. It constructs the actual physical path from a complete embedded sequence, derives nonexplosion, proves a measurable source-space through-time retention event, and identifies the first exit at the corresponding physical arrival. The source law on embedded sequences is declared separately; a causal or Markov interpretation of that source law needs its own justification.
+
+If the dwell functions differ by at most epsilon at every state, the first `n+1` holding times give an arrival discrepancy at most `(n+1)*epsilon`. If one clock's arrivals are all earlier, its retention event is contained in the slower clock's retention event under the same embedded trajectory. The exact boundary includes an embedded arrival occurring at the horizon. A self-transition need not be a visible state jump. These are different-clock statements with their own premises.
+
+**Claim boundary.** Rate limiting is not cumulative CPU accounting, and a time-step estimate does not establish a common-clock process theorem. The optional deterministic-holding construction is a separate mathematical slice; diffusion, general piecewise-deterministic dynamics and a general controlled semi-Markov solver remain outside it. Calendar occupation weights elapsed durations, not just tick counts.
 
 ## G06. Complete belief-policy laws
 
@@ -4234,7 +4238,11 @@ Given a signed interval `[l,u]`, the absolute lower bound is `-u` if `u<0`, `l` 
 
 If a residence flag is hidden, augment the hidden state with that monitor before filtering. The same physical belief can correspond to different probabilities that the requirement is already complete. A policy based on physical belief alone then lacks sufficient information for the reward.
 
-**Claim boundary.** Finite null-branch totalization does not establish a unique posterior at every point of a nonatomic observation space. General disintegration is relative to the observation marginal and is ordinarily almost everywhere. A common finite-menu maximizer does not prove measurable optimal control for every infinite or belief-dependent menu.
+The optional `PartialObservation/AdvancedControl/` construction handles countably indexed actions with measurable feasible sections and a nonempty menu at every declared state. It constructs a measurable least positive-error selector and proves its pointwise legality. With bounded measurable scores it approximates the countable supremum to any positive epsilon. The separate kernel theorem joins the policy to its actual finite-horizon return and accumulates the approximation error across the horizon.
+
+For scores `a/(a+1)`, the supremum is one and no finite action attains it. Positive-error selection still exists. A zero-error claim needs an attainment argument. Feasibility at a state of zero initial probability remains part of the declared pointwise policy contract. A measurable threshold transition can be discontinuous, so the countable result does not infer a weak-Feller property from the existence of a conditional distribution.
+
+**Claim boundary.** Finite null-branch totalization does not establish a unique posterior at every point of a nonatomic observation space. General disintegration is relative to the observation marginal and is ordinarily almost everywhere. The countable positive-error theorem retains its actual kernel and bounded-reward premises and makes no general decentralized or continuous-time POMDP claim.
 
 ## G07. Identified sets, count coverage, and real outer domains
 
@@ -4260,7 +4268,15 @@ A simultaneous count-law coverage claim requires actual sampling laws, a prospec
 
 **Source correspondence.** `verification/research/historical_case_dossier_v2.py` preserves 56 separately namespaced cases and the full 259-declaration target. `research/novelty/` holds literal statement and primary-literature inventories. The source catalog generated beside this guide binds the new chapters to actual source bytes. `research/post_v201/unified_integration/` holds effective status and package qualification.
 
+`verification.research.historical_case_execution_v2` executes that exact target. It selects a clean source commit and tree and an explicitly pinned compiler, freshly compiles all 137 owning modules, and runs the full type/axiom probe twice against the measured compiled closure. Its detached report keeps local execution distinct from authenticated hosted provenance and reviewer decisions. A failed or interrupted command retains its failure and cannot become a completed export.
+
 **Worked reproduction.** Run the preserved numerical example scripts and the new exact rational companion. Regenerate the literal catalogs after source freeze. Build the manuscript twice in clean output directories with a fixed document clock. Compare the PDF digests and inspect the rendered pages. For application qualification, separately install the exact wheel and sdist-derived wheel outside the checkout in actual Python 3.12 and 3.13 environments. An ambient `PYTHONPATH` success is not a standalone installed test.
+
+The installed qualification runner persists bounded command logs while commands run, together with a separate per-test progress file. A progress file marked incomplete remains diagnostic evidence. Only a completed outcome inventory with every required method passing satisfies the suite contract.
+
+The operational compatibility driver freezes actual provider checkouts, input bytes and policies, then executes only registered source, native, receiving and independent-check adapters. Preparation discovers future replay policies without qualifying a tuple. The accepting pass reruns the computations; incomplete required jobs leave the portfolio incomplete and produce a nonzero exit. Native conditional results retain the separate reference execution and exact used antecedents.
+
+The provider candidate seals an exact finite runtime closure into a read-only private root and accounts for the receiver, guards and worker descendants in one enclosing resource domain. It additionally charges the host reader's CPU and conservative peak resident memory. Real kernel, cancellation and descendant-lifetime observations are still required before admission. The public external-provider gate remains closed until those requirements are satisfied.
 
 Detached reviews are checked against a digest-pinned receiver-owned policy: current reviewer identity and role, case and source scope, run/attempt, expiry, revocation and supersession. Self-review cannot serve as independent acceptance. A mathematically relevant review must address the exact criterion and remaining historical objections.
 

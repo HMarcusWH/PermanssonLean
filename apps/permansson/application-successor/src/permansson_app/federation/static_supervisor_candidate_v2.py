@@ -112,7 +112,7 @@ def open_static_program(program: ReceiverProgram, charge_work=None):
         os.close(parent)
 
 
-def seccomp_instructions():
+def seccomp_instructions(*, dynamic_runtime=False):
     """A fixed allowlist, architecture check and restricted fork-style clone."""
     allow, deny, kill = 0x7FFF0000, 0x00050000 | errno.EPERM, 0x80000000
     # LD arch; JEQ x86_64; RET KILL; LD nr; reject x32; branch clone.
@@ -123,7 +123,12 @@ def seccomp_instructions():
     # HugeTLB may be outside the memory controller on some kernels. Reject it.
     rows += [(0x15, 0, 4, 9), (0x20, 0, 0, 40), (0x45, 0, 1, 0x40000),
              (0x06, 0, 0, deny), (0x06, 0, 0, allow)]
-    for number in sorted(SYSCALLS - {9}):
+    # Dynamic, read-only runtimes need directory enumeration, pipes and event
+    # polling. Network, mounts, ptrace, io_uring, memfd creation and chmod stay
+    # denied. The private root is mounted read-only before this filter applies.
+    extra = {22, 23, 137, 138, 217, 232, 233, 267, 269, 270, 271, 281, 284,
+             286, 287, 290, 291, 292, 293, 294, 295, 296, 332} if dynamic_runtime else set()
+    for number in sorted((SYSCALLS | extra) - {9}):
         rows += [(0x15, 0, 1, number), (0x06, 0, 0, allow)]
     # clone3 callers can fall back to the argument-filtered legacy clone.
     rows += [(0x15, 0, 1, 435), (0x06, 0, 0, 0x00050000 | errno.ENOSYS), (0x06, 0, 0, deny)]
@@ -143,12 +148,12 @@ def _prctl(option, arg=0):
     _checked(_libc().prctl(ctypes.c_int(option), ctypes.c_ulong(arg), 0, 0, 0), "prctl")
 
 
-def _install_seccomp():
+def _install_seccomp(*, dynamic_runtime=False):
     class Filter(ctypes.Structure):
         _fields_ = [("code", ctypes.c_ushort), ("jt", ctypes.c_ubyte), ("jf", ctypes.c_ubyte), ("k", ctypes.c_uint)]
     class Program(ctypes.Structure):
         _fields_ = [("length", ctypes.c_ushort), ("filters", ctypes.POINTER(Filter))]
-    rows = seccomp_instructions()
+    rows = seccomp_instructions(dynamic_runtime=dynamic_runtime)
     filters = (Filter * len(rows))(*(Filter(*row) for row in rows))
     program = Program(len(rows), filters)
     _checked(_libc().prctl(22, 2, ctypes.byref(program), 0, 0), "seccomp filter")
@@ -178,7 +183,7 @@ def _arm_parent_death(parent_pid):
     require(os.getppid() == parent_pid, "STATIC_LAUNCH", "receiver died before launcher setup")
 
 
-def _launch(image_fd, input_fd, outputs, root, uid, gid, argv, parent_pid):
+def _launch(image_fd, input_fd, outputs, root, uid, gid, argv, parent_pid, *, dynamic_runtime=False):
     """Trusted child setup. No untrusted instruction runs before SIGCONT."""
     try:
         _arm_parent_death(parent_pid)  # Covers setup and SIGSTOP before attachment.
@@ -205,7 +210,7 @@ def _launch(image_fd, input_fd, outputs, root, uid, gid, argv, parent_pid):
                 "STATIC_PRIVILEGE", "privilege drop did not persist")
         _arm_parent_death(parent_pid)  # setresuid clears PDEATHSIG; re-arm and recheck.
         _prctl(4, 0)  # DUMPABLE: same-UID ptrace is not part of this candidate.
-        _install_seccomp()
+        _install_seccomp(dynamic_runtime=dynamic_runtime)
         os.execve(4, argv, {"LANG": "C", "LC_ALL": "C", "PERMANSSON_ARTIFACT_FD": "3"})
     except BaseException:
         try: os.write(2, b"receiver static launcher setup failed\n")
@@ -367,14 +372,51 @@ class StaticSupervisorCandidate:
                 raise AppError("STATIC_WATCHDOG", "watchdog exhaustion counters did not agree")
             raise AppError("STATIC_WATCHDOG", "watchdog exited before run cleanup")
 
-    def attempt(self, role, program, arguments=(), *, input_bytes=b"", expected_artifact_sha256,
-                cancellation_fd=None):
+    def _open_program(self, program):
+        return open_static_program(program, self.domain.ledger.charge_work)
+
+    def _launch_worker(self, image, input_fd, outputs, argv, parent_pid):
+        _launch(image, input_fd, outputs, self.root, self.uid, self.gid, argv, parent_pid)
+
+    def receiver_step(self, role, operation):
+        """Run fixed trusted receiver logic under the same stage/work ledger.
+
+        The whole-pipeline wrapper must contain this receiver process when
+        kernel accounting for its CPU and memory is required. This method alone
+        makes no such claim, and never accepts code from a provider request.
+        """
+        require(not self.closed and callable(operation), "STATIC_REQUEST", "trusted receiver operation required")
+        self._watchdog_alive(); self.domain.sample()
+        self.domain.ledger.begin_attempt(role)
+        try:
+            value = operation()
+            require(type(value) is bytes, "STATIC_OUTPUT", "receiver step must return bounded literal bytes")
+            boundary = OutputBoundary(self.domain.ledger)
+            boundary.accept("artifact", value)
+            self.domain.sample()
+            self.domain.ledger.finish_attempt(exit_code=0, independent_check_passed=True)
+            self.last_outputs = boundary.result()
+            self.results.append({"role": role, "status": "RECEIVER_CHECK_OBSERVED_PASS",
+                                 "artifact_sha256": sha256(value).hexdigest(), **AUTHORITY})
+            return value
+        except BaseException:
+            self.domain.kill_and_wait()
+            if self.domain.ledger.snapshot()["status"] == "IN_PROGRESS": self.domain.ledger.cancel()
+            raise
+
+    def attempt(self, role, program, arguments=(), *, input_bytes=b"", expected_artifact_sha256=None,
+                cancellation_fd=None, output_checker=None, artifact_stream="artifact"):
         require(not self.closed and role in ROLES and type(arguments) is tuple and len(arguments) <= 16 and
                 all(type(arg) is str and "\0" not in arg and len(arg.encode()) <= 1024 for arg in arguments),
                 "STATIC_REQUEST", "invalid static qualification attempt")
-        require(type(input_bytes) is bytes and len(input_bytes) <= self.domain.limits.output_bytes and
-                type(expected_artifact_sha256) is str and len(expected_artifact_sha256) == 64 and
-                all(c in "0123456789abcdef" for c in expected_artifact_sha256), "STATIC_REQUEST", "bounded input and receiver hash required")
+        require(type(input_bytes) is bytes and len(input_bytes) <= self.domain.limits.output_bytes
+                and artifact_stream in ("artifact", "stdout"), "STATIC_REQUEST", "bounded input and explicit artifact stream required")
+        require((expected_artifact_sha256 is None) != (output_checker is None),
+                "STATIC_REQUEST", "choose one receiver hash or trusted semantic checker")
+        require((output_checker is None or callable(output_checker)) and
+                (expected_artifact_sha256 is None or type(expected_artifact_sha256) is str
+                 and len(expected_artifact_sha256) == 64 and all(c in "0123456789abcdef" for c in expected_artifact_sha256)),
+                "STATIC_REQUEST", "invalid receiver output obligation")
         self._watchdog_alive()
         image = None
         pipes = []; input_fd = None; pid = None; reaped = False; child_status = None
@@ -386,7 +428,7 @@ class StaticSupervisorCandidate:
         boundary = OutputBoundary(self.domain.ledger)
         try:
             self.domain.ledger.begin_attempt(role)
-            image, identity = open_static_program(program, self.domain.ledger.charge_work)
+            image, identity = self._open_program(program)
             self.domain.ledger.charge_work(len(input_bytes))
             input_fd = os.memfd_create("permansson-input", os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
             offset = 0
@@ -400,8 +442,8 @@ class StaticSupervisorCandidate:
             parent_pid = os.getpid()
             pid = os.fork()
             if pid == 0:
-                _launch(image, input_fd, [pair[1] for pair in pipes], self.root, self.uid, self.gid,
-                        (program.identifier, *arguments), parent_pid)
+                self._launch_worker(image, input_fd, [pair[1] for pair in pipes],
+                                    (program.identifier, *arguments), parent_pid)
             self.domain.set_owned_child_reaper(reap_owned_child)
             # Parent only; bounded stop handshake before cgroup attachment.
             end = time.monotonic() + 5
@@ -440,7 +482,12 @@ class StaticSupervisorCandidate:
                                 self.domain.kill_and_wait()
                 self.domain.sample()
             outputs = boundary.result()
-            accepted = exit_code == 0 and reason is None and sha256(outputs["artifact"]).hexdigest() == expected_artifact_sha256
+            accepted = False
+            if exit_code == 0 and reason is None:
+                selected = outputs[artifact_stream]
+                accepted = (sha256(selected).hexdigest() == expected_artifact_sha256 if output_checker is None
+                            else output_checker(selected) is True)
+                self.domain.sample()  # Receiver verification time remains inside the wall budget.
             passed = self.domain.ledger.finish_attempt(exit_code=exit_code, independent_check_passed=accepted)
             result = {"role": role, "status": "LITERAL_OBSERVED_PASS" if passed else "EXECUTION_FAILURE",
                       "exit_code": exit_code, "reason": reason, "program": identity,
@@ -448,6 +495,7 @@ class StaticSupervisorCandidate:
                       "output_bytes": {name: len(value) for name, value in outputs.items()},
                       "cgroup_empty": not self.domain.observe().populated, **AUTHORITY}
             self.results.append(result); self.last_outputs = outputs
+            self.last_artifact = outputs[artifact_stream]
             return result
         except BaseException:
             if self.domain is not None:
@@ -559,7 +607,7 @@ class StaticSupervisorCandidate:
         if self.watch_report is not None: os.close(self.watch_report); self.watch_report = None
         try:
             if self.domain is not None: self.domain.close()
-            if self.root is not None: os.rmdir(self.root.name, dir_fd=self.parent_fd)
+            if self.root is not None: self._remove_root()
         except BaseException as exc:
             if error is None: error = exc
         finally:
@@ -567,6 +615,9 @@ class StaticSupervisorCandidate:
                 if fd is not None: os.close(fd)
             self.uid_lock = self.parent_fd = None; self.closed = True
         if error is not None: raise error
+
+    def _remove_root(self):
+        os.rmdir(self.root.name, dir_fd=self.parent_fd)
 
     def __enter__(self): return self
     def __exit__(self, *_): self.close()

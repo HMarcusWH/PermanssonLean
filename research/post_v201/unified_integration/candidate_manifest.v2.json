@@ -10,15 +10,7 @@
     "I05.D02",
     "I05.D03",
     "I05.D04",
-    "I05.D05",
-    "I28.D01",
-    "I28.D02",
-    "I28.D03",
-    "I28.D04",
-    "I29.D01",
-    "I29.D02",
-    "I29.D03",
-    "I29.D04"
+    "I05.D05"
   ],
   "baseline": "5d15113348be61000e2bf764a3eaf1fd88c10099",
   "candidate_profiles_resource": "apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json",
@@ -232,8 +224,13 @@
     "PermanssonResearch.Compatibility.FiniteLawCorrespondenceV2",
     "PermanssonResearch.Compatibility.HistoryLawCorrespondenceV2",
     "PermanssonResearch.Composition.FiniteMarkedPathPortV2",
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingLaw",
+    "PermanssonResearch.ContinuousTime.ExtendedClock.Scope",
     "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2",
-    "PermanssonResearch.Identification.OuterSet.CertifiedBounds"
+    "PermanssonResearch.Identification.OuterSet.CertifiedBounds",
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableBellman",
+    "PermanssonResearch.PartialObservation.AdvancedControl.Scope",
+    "PermanssonResearch.PartialObservation.BeliefBellman"
   ],
   "packages": [
     "I00",
@@ -276,7 +273,7 @@
   },
   "status": "SOURCE_CANDIDATE_REQUIRES_DETACHED_EXACT_HEAD_QUALIFICATION",
   "test_method_counts": {
-    "application": 1001,
-    "research": 3064
+    "application": 1017,
+    "research": 3111
   }
 }

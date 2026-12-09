@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 import zipfile
@@ -14,6 +15,69 @@ from verification.research.successor_release_candidate import interpreter_identi
 
 
 class UnifiedInstalledControls(unittest.TestCase):
+    def test_expected_failure_is_never_a_completed_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            app = self.package(root)
+            (app / 'tests').mkdir()
+            (app / 'tests/test_expected.py').write_text(
+                'import unittest\nclass Case(unittest.TestCase):\n'
+                '    @unittest.expectedFailure\n'
+                '    def test_rejected(self): self.fail("synthetic expected failure")\n')
+            folder = root / 'execution'
+            with self.assertRaisesRegex(ValueError, 'command failed'):
+                q.run_suite(sys.executable, app, folder, root)
+            progress = json.loads((folder / 'suite.progress.json').read_bytes())
+            self.assertEqual(progress['status'], 'COMPLETED_NONPASS')
+            self.assertEqual(progress['outcomes'], {'test_expected.Case.test_rejected': 'FAIL'})
+
+    def test_partial_diagnostics_survive_while_command_is_running(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log, release = root / 'live.log', root / 'release'
+            failures = []
+            code = ("import os,time,pathlib;os.write(1,b'first diagnostic\\n');"
+                    "p=pathlib.Path('release');"
+                    "\nwhile not p.exists(): time.sleep(0.01)\n"
+                    "os.write(2,b'last diagnostic\\n')")
+            def execute():
+                try:
+                    q.run_bounded([sys.executable, '-I', '-c', code], cwd=root,
+                                  timeout=5, log=log)
+                except BaseException as exc:
+                    failures.append(exc)
+            thread = threading.Thread(target=execute)
+            thread.start()
+            try:
+                deadline = time.monotonic() + 3
+                while time.monotonic() < deadline:
+                    if log.exists() and b'first diagnostic\n' in log.read_bytes():
+                        break
+                    time.sleep(0.01)
+                self.assertEqual(log.read_bytes(), b'first diagnostic\n')
+                self.assertTrue(thread.is_alive())
+            finally:
+                release.touch()
+                thread.join(6)
+            self.assertFalse(thread.is_alive())
+            self.assertEqual(failures, [])
+            self.assertEqual(log.read_bytes(), b'first diagnostic\nlast diagnostic\n')
+
+    def test_failed_or_overbudget_command_retains_bounded_diagnostics(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log = root / 'failure.log'
+            with self.assertRaisesRegex(ValueError, 'command failed'):
+                q.run_bounded([sys.executable, '-I', '-c',
+                               "import os;os.write(2,b'failure reason');raise SystemExit(4)"],
+                              cwd=root, log=log)
+            self.assertEqual(log.read_bytes(), b'failure reason')
+            with self.assertRaisesRegex(ValueError, 'output budget'):
+                q.run_bounded([sys.executable, '-I', '-c',
+                               "import os;os.write(1,b'x'*100000)"],
+                              cwd=root, output_limit=1024, log=log)
+            self.assertEqual(log.read_bytes(), b'x'*1024)
+
     def test_artifact_scope_preserves_exact_historical_gate_and_metadata(self):
         scope = q.decode((q.ROOT / q.SCOPE).read_bytes())
         q.validate_scope(scope)

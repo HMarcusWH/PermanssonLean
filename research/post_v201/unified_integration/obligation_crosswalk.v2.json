@@ -3282,44 +3282,58 @@
       "proposed": "docs/operations/UNIFIED_INTEGRATION_HANDOFF.md"
     },
     {
-      "actual_paths": [],
-      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "actual_paths": [
+        "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
       "package": "I28",
       "proposed": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean"
     },
     {
-      "actual_paths": [],
-      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "actual_paths": [
+        "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
       "package": "I28",
       "proposed": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean"
     },
     {
-      "actual_paths": [],
-      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "actual_paths": [
+        "verification/research/test_extended_clock_scope.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
       "package": "I28",
       "proposed": "verification/research/test_extended_clock_scope.py"
     },
     {
-      "actual_paths": [],
-      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "actual_paths": [
+        "paper2/addenda/extended-clock-candidate/README.md"
+      ],
+      "disposition": "SOURCE_PRESENT",
       "package": "I28",
       "proposed": "paper2/addenda/extended-clock-candidate/README.md"
     },
     {
-      "actual_paths": [],
-      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "actual_paths": [
+        "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
       "package": "I29",
       "proposed": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean"
     },
     {
-      "actual_paths": [],
-      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "actual_paths": [
+        "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
       "package": "I29",
       "proposed": "PermanssonResearch/PartialObservation/AdvancedControl/CompactMenu.lean"
     },
     {
-      "actual_paths": [],
-      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "actual_paths": [
+        "verification/research/test_advanced_belief_scope.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
       "package": "I29",
       "proposed": "verification/research/test_advanced_belief_scope.py"
     },

@@ -62,8 +62,8 @@
     "paper_v2_0_1": 147,
     "core_interpretation_v1_1_1": 24,
     "case_claim": 56,
-    "paper_candidate": 16,
-    "candidate_source": 116
+    "paper_candidate": 18,
+    "candidate_source": 186
   },
   "paper_kind_counts": {
     "theorem": 51,
@@ -10032,7 +10032,7 @@
       "literal_label": "ex:C34-switcher",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C34.tex",
-        "sha256": "0ea7c34361d3b974d2c934cf54dcde08b3b3fe32dfe2c2332dfa6f7f033552a3",
+        "sha256": "ceb2b42cb8be5f091c7a4f045108ecd70fc9c6d35443d316e4b99d1e9530cddc",
         "line": 11
       },
       "literal_statement_tex": "\\begin{example}[An endpoint can hide an earlier exit]\\label{ex:C34-switcher}\nFor the two-state continuous-time chain with symmetric switching rate $a>0$, start in state zero. The probability of being in state zero at time $t$ is $(1+e^{-2at})/2$. The probability of remaining in state zero throughout $[0,t]$ is $e^{-at}$. The first expression includes paths with an even positive number of jumps; the second includes only paths with no jump.\n\\end{example}",
@@ -10051,11 +10051,30 @@
       "literal_label": "prop:C34-absolute",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C34.tex",
-        "sha256": "0ea7c34361d3b974d2c934cf54dcde08b3b3fe32dfe2c2332dfa6f7f033552a3",
+        "sha256": "ceb2b42cb8be5f091c7a4f045108ecd70fc9c6d35443d316e4b99d1e9530cddc",
         "line": 36
       },
       "literal_statement_tex": "\\begin{proposition}[Absolute interval and uniform margin]\\label{prop:C34-absolute}\nFor $l\\le v\\le u$, set\n\\[\n L(l,u)=\\begin{cases}-u&u<0,\\\\l&l>0,\\\\0&l\\le0\\le u,\\end{cases}\n \\qquad U(l,u)=\\max(|l|,|u|).\n\\]\nThen $L(l,u)\\le|v|\\le U(l,u)$. If these bounds hold at every start in a finite nonempty declared set $D$, then\n\\[\n \\min_{y\\in D}L_y\\ \\le\\ \\min_{y\\in D}|v_y|\\ \\le\\ \\min_{y\\in D}U_y.\n\\]\n\\end{proposition}",
       "literal_local_context_tex": "\\subsection{From value intervals to absolute effects}\nSuppose the baseline value lies in $[l_b,u_b]$ and the intervention value lies in $[l_j,u_j]$. Their signed difference belongs to $[l_j-u_b,u_j-l_b]$. A signed interval can straddle zero even if one of its endpoints is positive.\n\n",
+      "status": "WRITTEN_CANDIDATE_KERNEL_AND_SEMANTIC_REVIEW_SEPARATE",
+      "scope": "Read the whole chapter and exact referenced source contracts; a written proof is not an authenticated compiler record or a scholarly priority decision.",
+      "source_route_semantic_equivalence_certified": false,
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "paper_candidate/prop:C34-holding",
+      "namespace": "paper_candidate",
+      "kind": "proposition",
+      "title": "Positive dwell, actual paths, and retention",
+      "literal_label": "prop:C34-holding",
+      "source": {
+        "path": "paper2/next-edition-candidate/sections/C34.tex",
+        "sha256": "ceb2b42cb8be5f091c7a4f045108ecd70fc9c6d35443d316e4b99d1e9530cddc",
+        "line": 63
+      },
+      "literal_statement_tex": "\\begin{proposition}[Positive dwell, actual paths, and retention]\\label{prop:C34-holding}\nPut $A_n(z)=\\sum_{k=0}^{n}d(z_k)$ and let $N_t(z)$ count arrivals at or before $t$. Then $A_n(z)\\ge(n+1)\\delta$, so only finitely many arrivals occur before each finite time. The physical trajectory is $X_z(t)=z_{N_t(z)}$, with the successor state used at an arrival time. For $t\\ge0$ and a measurable region $Q$,\n\\[\n \\{z:\\forall s\\in[0,t],\\ X_z(s)\\in Q\\}\n =\\{z:\\forall n\\le N_t(z),\\ z_n\\in Q\\}.\n\\]\nThis source-space event is measurable. The trajectory map is measurable for the coordinate product sigma algebra, and its pushforward of a probability source law is a probability law.\n\\end{proposition}",
+      "literal_local_context_tex": "\\subsection{A separate state-dependent holding-time construction}\nThe optional extension selects a bounded deterministic-holding slice. Let $Y$ be a measurable state space, let $d:Y\\to\\mathbb R$ be measurable, and assume constants $0<\\delta\\le d(y)\\le M$ for every state. Give the complete embedded sequence $z=(z_0,z_1,\\ldots)$ its declared source law $\\mu$. The holding law at state $y$ is the Dirac probability at $d(y)$; the sequence itself may be random. Any Markov, causal or policy interpretation of $\\mu$ remains part of its separate source construction.\n\n",
       "status": "WRITTEN_CANDIDATE_KERNEL_AND_SEMANTIC_REVIEW_SEPARATE",
       "scope": "Read the whole chapter and exact referenced source contracts; a written proof is not an authenticated compiler record or a scholarly priority decision.",
       "source_route_semantic_equivalence_certified": false,
@@ -10070,7 +10089,7 @@
       "literal_label": "prop:C35-filter",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C35.tex",
-        "sha256": "f6900dd2963a2b587ea11246271c495f1c0d0a77d86487f1f251851f8dda4dba",
+        "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe",
         "line": 12
       },
       "literal_statement_tex": "\\begin{proposition}[Unnormalized endpoint identity]\\label{prop:C35-filter}\nFor a finite observation-action word $w$, let $F_w(z)$ be its recursively accumulated unnormalized endpoint mass. Let $\\ell(w)$ be the product of successive observation probabilities and $b_w$ the corresponding posterior, with the declared null-branch convention. Then $F_w(z)=\\ell(w)b_w(z)$ for every endpoint. Multiplying by the policy's probabilities of the successive chosen actions gives the actual joint law of the word and hidden endpoint.\n\\end{proposition}",
@@ -10089,7 +10108,7 @@
       "literal_label": "ex:C35-none-zero",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C35.tex",
-        "sha256": "f6900dd2963a2b587ea11246271c495f1c0d0a77d86487f1f251851f8dda4dba",
+        "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe",
         "line": 23
       },
       "literal_statement_tex": "\\begin{example}[Zero reward and no policy differ]\\label{ex:C35-none-zero}\nWith one legal action at every stage and terminal reward identically zero, a complete policy exists and its value is zero. Now let two hidden states have disjoint legal action sets and let the observation fail to distinguish them while both have positive posterior mass. No single blind root action is legal for that belief. Reporting zero for this second input would incorrectly turn infeasibility into an attainable optimum.\n\\end{example}",
@@ -10108,11 +10127,30 @@
       "literal_label": "prop:C35-complete",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C35.tex",
-        "sha256": "f6900dd2963a2b587ea11246271c495f1c0d0a77d86487f1f251851f8dda4dba",
+        "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe",
         "line": 29
       },
       "literal_statement_tex": "\\begin{proposition}[Complete policy receipt guarantee]\\label{prop:C35-complete}\nFor the declared finite model, prior, horizon, state-dependent admissibility and terminal reward, suppose the complete-tree checks establish an exact option value $\\mathrm{some}(D)$ and a selected legal policy tree with terminal row $p$. Then the tree attains $D$, every admissible behavioral observation policy in the specified complete class has expected reward at most $D$, and $p$ is the actual terminal law of the selected chronological policy.\n\\end{proposition}",
       "literal_local_context_tex": "\\subsection{Feasibility must include the continuation}\nA control can be legal at the current belief and still lead with positive probability to a future belief where no blind action is legal. A complete feasible policy must have legal continuations at every reachable observation branch. The candidate uses an option-valued result: absence of a complete policy and a complete policy with reward zero have different values.\n\n\\begin{example}[Zero reward and no policy differ]\\label{ex:C35-none-zero}\nWith one legal action at every stage and terminal reward identically zero, a complete policy exists and its value is zero. Now let two hidden states have disjoint legal action sets and let the observation fail to distinguish them while both have positive posterior mass. No single blind root action is legal for that belief. Reporting zero for this second input would incorrectly turn infeasibility into an attainable optimum.\n\\end{example}\n\nA policy tree records its action at each observation history and a continuation for every declared observation. A checker reconstructs the branch law, supported hidden states, available actions and continuation feasibility from the original primitives. It does not merely compare the root action or the reported optimal value. Negative rewards are allowed within the declared bounded score scope; an absent policy is not assigned the numerical default zero.\n\n",
+      "status": "WRITTEN_CANDIDATE_KERNEL_AND_SEMANTIC_REVIEW_SEPARATE",
+      "scope": "Read the whole chapter and exact referenced source contracts; a written proof is not an authenticated compiler record or a scholarly priority decision.",
+      "source_route_semantic_equivalence_certified": false,
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "paper_candidate/prop:C35-countable",
+      "namespace": "paper_candidate",
+      "kind": "proposition",
+      "title": "Countable feasible selection",
+      "literal_label": "prop:C35-countable",
+      "source": {
+        "path": "paper2/next-edition-candidate/sections/C35.tex",
+        "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe",
+        "line": 45
+      },
+      "literal_statement_tex": "\\begin{proposition}[Countable feasible selection]\\label{prop:C35-countable}\nLet $B$ be a measurable space, let the feasible sections above be measurable, and let every $q_a:B\\to\\mathbb R$ be measurable with $|q_a(b)|\\le D$ uniformly in $a,b$. Write $v(b)=\\sup_{a\\in A(b)}q_a(b)$. For every $\\varepsilon>0$ there is a measurable $\\pi_\\varepsilon:B\\to\\mathbb N$ such that, for every $b$,\n\\[\n \\pi_\\varepsilon(b)\\in A(b),\\qquad\n v(b)-\\varepsilon<q_{\\pi_\\varepsilon(b)}(b)\\le v(b).\n\\]\nThe construction makes no assertion that the supremum is attained.\n\\end{proposition}",
+      "literal_local_context_tex": "\\subsection{Measurable positive-error selection from countable menus}\nA separate optional slice permits countably many action indices and a state-dependent feasible menu. The measurable structure is explicit: for every index $a\\in\\mathbb N$, the section $\\{b:a\\in A(b)\\}$ is measurable, and $A(b)$ is nonempty at every declared state. This is a pointwise policy contract, including states that are null under a particular initial distribution.\n\n",
       "status": "WRITTEN_CANDIDATE_KERNEL_AND_SEMANTIC_REVIEW_SEPARATE",
       "scope": "Read the whole chapter and exact referenced source contracts; a written proof is not an authenticated compiler record or a scholarly priority decision.",
       "source_route_semantic_equivalence_certified": false,
@@ -10184,7 +10222,7 @@
       "literal_label": "def:C37-subject",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C37.tex",
-        "sha256": "b83b7630df2e0d819ccda3208bb6beb6705ef7fc5fadcf5da5acfb15a4be3147",
+        "sha256": "16cefbd343f02ad9a3ed41ebf0d9af173b61b44a710103b13ae2ac03fbd81bae",
         "line": 7
       },
       "literal_statement_tex": "\\begin{definition}[A receiving evidence subject]\\label{def:C37-subject}\nAn evidence subject binds the versioned request, its literal mathematical interpretation, the output or receipt, the generated proof when relevant, the selected source and dependency closure, the compiler or provider executable, the execution attempt, and the authority mode. Each transformation between these objects has a declared owner and an independently checked correspondence. Conditional hypotheses are retained until discharged by evidence of the required kind.\n\\end{definition}",
@@ -11830,6 +11868,538 @@
       "novelty_accepted": false
     },
     {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.holdingLaw",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.holdingLaw",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 18
+      },
+      "literal_declaration_opening": "noncomputable def holdingLaw (m : HoldingModel Y) (y : Y) : Measure ℝ :=",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.holdingLaw_interval",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.holdingLaw_interval",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 26
+      },
+      "literal_declaration_opening": "theorem holdingLaw_interval (m : HoldingModel Y) (y : Y) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.physicalLaw",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.physicalLaw",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 31
+      },
+      "literal_declaration_opening": "noncomputable def physicalLaw (m : HoldingModel Y) (μ : Measure (ℕ → Y)) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_path",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_path",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 34
+      },
+      "literal_declaration_opening": "theorem measurable_path (m : HoldingModel Y) (hd : Measurable m.dwell) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.physicalLaw_probability",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.physicalLaw_probability",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 38
+      },
+      "literal_declaration_opening": "theorem physicalLaw_probability (m : HoldingModel Y) (hd : Measurable m.dwell)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.physicalLaw_apply",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.physicalLaw_apply",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 44
+      },
+      "literal_declaration_opening": "theorem physicalLaw_apply (m : HoldingModel Y) (hd : Measurable m.dwell)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.retention",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.retention",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 51
+      },
+      "literal_declaration_opening": "noncomputable def retention (m : HoldingModel Y) (μ : Measure (ℕ → Y))",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.retention_eq_tick_event",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.retention_eq_tick_event",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 54
+      },
+      "literal_declaration_opening": "theorem retention_eq_tick_event (m : HoldingModel Y) (μ : Measure (ℕ → Y))",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.count_le_of_arrival_le",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.count_le_of_arrival_le",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 65
+      },
+      "literal_declaration_opening": "theorem count_le_of_arrival_le (fast slow : HoldingModel Y) (z : ℕ → Y)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.retention_antitone_clock",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.retention_antitone_clock",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 71
+      },
+      "literal_declaration_opening": "theorem retention_antitone_clock (fast slow : HoldingModel Y)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_error",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_error",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 83
+      },
+      "literal_declaration_opening": "theorem arrival_error (m₁ m₂ : HoldingModel Y) (z : ℕ → Y) (ε : ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.first_exit_retention",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.first_exit_retention",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+        "line": 97
+      },
+      "literal_declaration_opening": "theorem first_exit_retention (m : HoldingModel Y) (z : ℕ → Y) (B : Set Y)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel",
+      "namespace": "candidate_source",
+      "kind": "structure",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 21
+      },
+      "literal_declaration_opening": "structure HoldingModel (Y : Type*) where",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 31
+      },
+      "literal_declaration_opening": "def arrival (m : HoldingModel Y) (z : ℕ → Y) (n : ℕ) : ℝ :=",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_lower",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_lower",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 34
+      },
+      "literal_declaration_opening": "theorem arrival_lower (m : HoldingModel Y) (z : ℕ → Y) (n : ℕ) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_upper",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_upper",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 40
+      },
+      "literal_declaration_opening": "theorem arrival_upper (m : HoldingModel Y) (z : ℕ → Y) (n : ℕ) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_increasing",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_increasing",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 47
+      },
+      "literal_declaration_opening": "theorem arrival_increasing (m : HoldingModel Y) (z : ℕ → Y) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.nonexplosion",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.nonexplosion",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 57
+      },
+      "literal_declaration_opening": "theorem nonexplosion (m : HoldingModel Y) (z : ℕ → Y) (t : ℝ) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.clock",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.clock",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 64
+      },
+      "literal_declaration_opening": "noncomputable def clock (m : HoldingModel Y) (z : ℕ → Y) : ArrivalClock where",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.pathAt",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.pathAt",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 70
+      },
+      "literal_declaration_opening": "noncomputable def pathAt (m : HoldingModel Y) (z : ℕ → Y) (t : ℝ) : Y :=",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.through_iff",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.through_iff",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 74
+      },
+      "literal_declaration_opening": "theorem through_iff (m : HoldingModel Y) (z : ℕ → Y) (B : Set Y)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.at_zero",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.at_zero",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 80
+      },
+      "literal_declaration_opening": "@[simp] theorem at_zero (m : HoldingModel Y) (z : ℕ → Y) : m.pathAt z 0 = z 0 := by",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.at_arrival",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.at_arrival",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 83
+      },
+      "literal_declaration_opening": "@[simp] theorem at_arrival (m : HoldingModel Y) (z : ℕ → Y) (n : ℕ) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.first_arrival_distinguishes",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.first_arrival_distinguishes",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 90
+      },
+      "literal_declaration_opening": "theorem first_arrival_distinguishes (m₁ m₂ : HoldingModel Y) (z : ℕ → Y)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_arrival",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_arrival",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 97
+      },
+      "literal_declaration_opening": "theorem measurable_arrival (m : HoldingModel Y) (hd : Measurable m.dwell) (n : ℕ) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_clock",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_clock",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 102
+      },
+      "literal_declaration_opening": "theorem measurable_clock (m : HoldingModel Y) (hd : Measurable m.dwell) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_at",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_at",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 107
+      },
+      "literal_declaration_opening": "theorem measurable_at (m : HoldingModel Y) (hd : Measurable m.dwell) (t : ℝ) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean#PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_through",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_through",
+      "source": {
+        "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+        "line": 112
+      },
+      "literal_declaration_opening": "theorem measurable_through (m : HoldingModel Y) (hd : Measurable m.dwell)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
       "id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.endpointLaw",
       "namespace": "candidate_source",
       "kind": "def",
@@ -12391,6 +12961,804 @@
         "line": 107
       },
       "literal_declaration_opening": "theorem transfer_to_compatible_set",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean#PermanssonResearch.PartialObservation.AdvancedControl.value",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.value",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+        "line": 23
+      },
+      "literal_declaration_opening": "def value (T : Kernel (B × ℕ) B) (m : CountableMenu B) (terminal : B → ℝ) : ℕ → B → ℝ",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean#PermanssonResearch.PartialObservation.AdvancedControl.measurable_value",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.measurable_value",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+        "line": 27
+      },
+      "literal_declaration_opening": "theorem measurable_value (T : Kernel (B × ℕ) B) (m : CountableMenu B)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean#PermanssonResearch.PartialObservation.AdvancedControl.value_bounded",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.value_bounded",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+        "line": 34
+      },
+      "literal_declaration_opening": "theorem value_bounded (T : Kernel (B × ℕ) B) [IsMarkovKernel T] (m : CountableMenu B)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean#PermanssonResearch.PartialObservation.AdvancedControl.selectedAction",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.selectedAction",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+        "line": 45
+      },
+      "literal_declaration_opening": "def selectedAction (T : Kernel (B × ℕ) B) (m : CountableMenu B) (terminal : B → ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean#PermanssonResearch.PartialObservation.AdvancedControl.selectedAction_feasible",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.selectedAction_feasible",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+        "line": 49
+      },
+      "literal_declaration_opening": "theorem selectedAction_feasible (T : Kernel (B × ℕ) B) (m : CountableMenu B)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean#PermanssonResearch.PartialObservation.AdvancedControl.measurable_selectedAction",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.measurable_selectedAction",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+        "line": 54
+      },
+      "literal_declaration_opening": "theorem measurable_selectedAction (T : Kernel (B × ℕ) B) (m : CountableMenu B)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean#PermanssonResearch.PartialObservation.AdvancedControl.selectedKernel",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.selectedKernel",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+        "line": 59
+      },
+      "literal_declaration_opening": "def selectedKernel (T : Kernel (B × ℕ) B) (m : CountableMenu B)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean#PermanssonResearch.PartialObservation.AdvancedControl.policyReturn_le_value",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.policyReturn_le_value",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+        "line": 74
+      },
+      "literal_declaration_opening": "theorem policyReturn_le_value (T : Kernel (B × ℕ) B) [IsMarkovKernel T]",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean#PermanssonResearch.PartialObservation.AdvancedControl.selected_le_value",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.selected_le_value",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+        "line": 105
+      },
+      "literal_declaration_opening": "theorem selected_le_value (T : Kernel (B × ℕ) B) [IsMarkovKernel T]",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean#PermanssonResearch.PartialObservation.AdvancedControl.selected_near_value",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.selected_near_value",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+        "line": 119
+      },
+      "literal_declaration_opening": "theorem selected_near_value (T : Kernel (B × ℕ) B) [IsMarkovKernel T]",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu",
+      "namespace": "candidate_source",
+      "kind": "structure",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 22
+      },
+      "literal_declaration_opening": "structure CountableMenu (B : Type*) [MeasurableSpace B] where",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.seed",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.seed",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 29
+      },
+      "literal_declaration_opening": "def seed (m : CountableMenu B) (b : B) : ℕ := by",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.seed_feasible",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.seed_feasible",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 33
+      },
+      "literal_declaration_opening": "theorem seed_feasible (m : CountableMenu B) (b : B) : m.feasible b (m.seed b) := by",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_seed",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_seed",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 37
+      },
+      "literal_declaration_opening": "theorem measurable_seed (m : CountableMenu B) : Measurable m.seed := by",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.score",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.score",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 42
+      },
+      "literal_declaration_opening": "def score (m : CountableMenu B) (q : ℕ → B → ℝ) (a : ℕ) (b : B) : ℝ := by",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_score",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_score",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 46
+      },
+      "literal_declaration_opening": "theorem measurable_score (m : CountableMenu B) (q : ℕ → B → ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.supremum",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.supremum",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 54
+      },
+      "literal_declaration_opening": "def supremum (m : CountableMenu B) (q : ℕ → B → ℝ) (b : B) : ℝ :=",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_supremum",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_supremum",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 57
+      },
+      "literal_declaration_opening": "theorem measurable_supremum (m : CountableMenu B) (q : ℕ → B → ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.score_bounded",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.score_bounded",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 61
+      },
+      "literal_declaration_opening": "theorem score_bounded (m : CountableMenu B) (q : ℕ → B → ℝ) (D : ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.supremum_bounded",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.supremum_bounded",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 67
+      },
+      "literal_declaration_opening": "theorem supremum_bounded (m : CountableMenu B) (q : ℕ → B → ℝ) (D : ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.action_le_supremum",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.action_le_supremum",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 78
+      },
+      "literal_declaration_opening": "theorem action_le_supremum (m : CountableMenu B) (q : ℕ → B → ℝ) (D : ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.exists_near",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.exists_near",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 88
+      },
+      "literal_declaration_opening": "theorem exists_near (m : CountableMenu B) (q : ℕ → B → ℝ) (ε : ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.choose",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.choose",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 98
+      },
+      "literal_declaration_opening": "def choose (m : CountableMenu B) (q : ℕ → B → ℝ) (ε : ℝ) (hε : 0 < ε) (b : B) : ℕ := by",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.choose_spec",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.choose_spec",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 102
+      },
+      "literal_declaration_opening": "theorem choose_spec (m : CountableMenu B) (q : ℕ → B → ℝ) (ε : ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean#PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_choose",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_choose",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+        "line": 109
+      },
+      "literal_declaration_opening": "theorem measurable_choose (m : CountableMenu B) (q : ℕ → B → ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.best",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.best",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 14
+      },
+      "literal_declaration_opening": "def best (q : C → B → ℝ) (seed : C) : List C → B → ℝ × C",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.measurable_best",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.measurable_best",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 20
+      },
+      "literal_declaration_opening": "theorem measurable_best (q : C → B → ℝ) (hq : ∀ c, Measurable (q c)) (seed : C)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.best_attains",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.best_attains",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 28
+      },
+      "literal_declaration_opening": "theorem best_attains (q : C → B → ℝ) (seed : C) (menu : List C) (b : B) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.best_upper",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.best_upper",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 35
+      },
+      "literal_declaration_opening": "theorem best_upper (q : C → B → ℝ) (seed : C) (menu : List C) (b : B) (a : C)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.stage",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.stage",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 57
+      },
+      "literal_declaration_opening": "def stage (T : Kernel (B × C) B) (v : B → ℝ) (c : C) (b : B) :=",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.measurable_stage",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.measurable_stage",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 60
+      },
+      "literal_declaration_opening": "theorem measurable_stage (T : Kernel (B × C) B) {v : B → ℝ} (hv : Measurable v) (c : C) :",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.value",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.value",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 64
+      },
+      "literal_declaration_opening": "def value (T : Kernel (B × C) B) (terminal : B → ℝ) (seed : C) (menu : List C) : ℕ → B → ℝ",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.measurable_value",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.measurable_value",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 68
+      },
+      "literal_declaration_opening": "theorem measurable_value (T : Kernel (B × C) B) {terminal : B → ℝ} (h : Measurable terminal)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.value_bounded",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.value_bounded",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 74
+      },
+      "literal_declaration_opening": "theorem value_bounded (T : Kernel (B × C) B) [IsMarkovKernel T] (terminal : B → ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.greedy",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.greedy",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 87
+      },
+      "literal_declaration_opening": "def greedy (T : Kernel (B × C) B) (terminal : B → ℝ) (seed : C) (menu : List C) (n : ℕ) (b : B) :=",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.measurable_greedy",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.measurable_greedy",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 90
+      },
+      "literal_declaration_opening": "theorem measurable_greedy (T : Kernel (B × C) B) {terminal : B → ℝ} (h : Measurable terminal)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.policyReturn",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.policyReturn",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 97
+      },
+      "literal_declaration_opening": "def policyReturn (step : ℕ → Kernel H H) (payoff : H → ℝ) : ℕ → H → ℝ",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.measurable_return",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.measurable_return",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 101
+      },
+      "literal_declaration_opening": "theorem measurable_return (step : ℕ → Kernel H H) {payoff : H → ℝ} (hp : Measurable payoff)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.return_bounded",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.return_bounded",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 107
+      },
+      "literal_declaration_opening": "theorem return_bounded (step : ℕ → Kernel H H) [∀ n, IsMarkovKernel (step n)]",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.policyReturn_le_value",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.policyReturn_le_value",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 119
+      },
+      "literal_declaration_opening": "theorem policyReturn_le_value (T : Kernel (B × C) B) [IsMarkovKernel T] (terminal : B → ℝ)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.selectedKernel",
+      "namespace": "candidate_source",
+      "kind": "def",
+      "title": "PermanssonResearch.PartialObservation.selectedKernel",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 145
+      },
+      "literal_declaration_opening": "def selectedKernel (T : Kernel (B × C) B) {terminal : B → ℝ} (ht : Measurable terminal)",
+      "complete_source_is_authoritative": true,
+      "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
+      "full_elaborated_type": null,
+      "transitive_axiom_receipt": null,
+      "status": "SOURCE_INDEXED_KERNEL_AND_SEMANTIC_QUALIFICATION_SEPARATE",
+      "independent_scholarly_review": null,
+      "novelty_accepted": false
+    },
+    {
+      "id": "candidate_source/PermanssonResearch/PartialObservation/BeliefBellman.lean#PermanssonResearch.PartialObservation.selected_attains",
+      "namespace": "candidate_source",
+      "kind": "theorem",
+      "title": "PermanssonResearch.PartialObservation.selected_attains",
+      "source": {
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+        "line": 150
+      },
+      "literal_declaration_opening": "theorem selected_attains (T : Kernel (B × C) B) {terminal : B → ℝ} (ht : Measurable terminal)",
       "complete_source_is_authoritative": true,
       "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
       "full_elaborated_type": null,

@@ -1,6 +1,6 @@
-import PermanssonResearch.PartialObservation.ConditionalBelief
 import Mathlib.Probability.Kernel.MeasurableIntegral
-import PermanssonResearch.ReverseSolver.BeliefHistory
+import Mathlib.Probability.Kernel.Composition.MapComap
+import Mathlib.Tactic.Tauto
 
 /-! Finite common actions on a measurable belief state. Scores and terminal rewards may be
 negative. The displayed action ordering resolves ties measurably. -/

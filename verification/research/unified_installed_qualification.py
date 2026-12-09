@@ -12,6 +12,7 @@ qualification exists; passing Python accounting tests does not clear it.
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import email
 import hashlib
 import io
@@ -112,13 +113,18 @@ def run_bounded(command, *, cwd, env=None, timeout=600, output_limit=16_777_216,
          "unsupported command profile")
     need(type(output_limit) is int and 0 < output_limit <= 134_217_728, "invalid output budget")
     output = bytearray()
-    process = subprocess.Popen([str(x) for x in command], cwd=cwd,
-                               env=env or safe_environment(), stdout=subprocess.PIPE,
-                               stderr=subprocess.STDOUT, start_new_session=True, close_fds=True)
-    deadline = time.monotonic() + timeout
-    with selectors.DefaultSelector() as selector:
-        selector.register(process.stdout, selectors.EVENT_READ)
+    # Persist bounded diagnostics while the command is still alive.  In
+    # particular, a host interruption must not erase the only explanation of
+    # an already observed suite failure.  These bytes are an incomplete log
+    # until the caller records the command's actual exit status.
+    log_stream = Path(log).open("wb") if log is not None else nullcontext(None)
+    with log_stream as live_log, selectors.DefaultSelector() as selector:
+        process = subprocess.Popen([str(x) for x in command], cwd=cwd,
+                                   env=env or safe_environment(), stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, start_new_session=True, close_fds=True)
+        deadline = time.monotonic() + timeout
         try:
+            selector.register(process.stdout, selectors.EVENT_READ)
             while selector.get_map():
                 left = deadline - time.monotonic()
                 need(left > 0, "command exceeded wall budget")
@@ -129,6 +135,10 @@ def run_bounded(command, *, cwd, env=None, timeout=600, output_limit=16_777_216,
                         selector.unregister(key.fileobj)
                     else:
                         output.extend(chunk)
+                        if live_log is not None:
+                            remaining = max(0, output_limit - live_log.tell())
+                            live_log.write(chunk[:remaining])
+                            live_log.flush()
                         need(len(output) <= output_limit, "command exceeded combined output budget")
                 if process.poll() is not None:
                     # A completed leader may have left writers in the group.
@@ -144,8 +154,6 @@ def run_bounded(command, *, cwd, env=None, timeout=600, output_limit=16_777_216,
                 pass
             process.wait(timeout=10)
             process.stdout.close()
-            if log is not None:
-                Path(log).write_bytes(bytes(output[:output_limit]))
     need(code == 0, "receiver-owned command failed: " + bytes(output[-2000:]).decode(errors="replace"))
     return bytes(output)
 
@@ -443,7 +451,15 @@ all_tests=list(flatten(suite)); ids=[t.id() for t in all_tests]
 excluded={'test_packaging_metadata.PackagingMetadataTests.test_version_and_description_do_not_overstate'} if mode=='installed' else set()
 assert len(ids)==len(set(ids)) and excluded<=set(ids)
 outcomes={}
+def checkpoint(status):
+    path=Path(out).with_suffix('.progress.json')
+    temporary=path.with_suffix('.tmp')
+    temporary.write_text(json.dumps({'status':status,'discovered':ids,
+        'excluded':sorted(excluded),'outcomes':outcomes},sort_keys=True,indent=2)+'\n')
+    temporary.replace(path)
 class Recorder(unittest.TextTestResult):
+    def stopTest(self,test):
+        super().stopTest(test); checkpoint('RUNNING_INCOMPLETE')
     def addSuccess(self,test): super().addSuccess(test); outcomes[test.id()]='PASS'
     def addFailure(self,test,err): super().addFailure(test,err); outcomes[test.id()]='FAIL'
     def addError(self,test,err): super().addError(test,err); outcomes[test.id()]='ERROR'
@@ -454,6 +470,7 @@ class Recorder(unittest.TextTestResult):
         super().addSubTest(test,subtest,err)
         if err is not None: outcomes[test.id()]='FAIL'
 run=unittest.TestSuite(t for t in all_tests if t.id() not in excluded)
+checkpoint('RUNNING_INCOMPLETE')
 result=unittest.TextTestRunner(stream=sys.stderr,resultclass=Recorder,verbosity=0).run(run)
 origins={n:str(Path(m.__file__).resolve()) for n,m in list(sys.modules.items())
          if (n=='permansson_app' or n.startswith('permansson_app.')) and getattr(m,'__file__',None)}
@@ -461,8 +478,12 @@ assert all(Path(p).is_relative_to(Path(expected_prefix).resolve()) for p in orig
 data={'discovered':ids,'excluded':sorted(excluded),'ran':result.testsRun,
       'loader_errors':[str(e)[:400] for e in loader.errors],'outcomes':outcomes,'package_origins':origins}
 Path(out).write_text(json.dumps(data,sort_keys=True,indent=2)+'\n')
-assert not loader.errors and result.testsRun==len(ids)-len(excluded) and set(outcomes)==set(ids)-excluded
-assert result.wasSuccessful()
+complete=(not loader.errors and result.testsRun==len(ids)-len(excluded)
+          and set(outcomes)==set(ids)-excluded and result.wasSuccessful()
+          and all(status in {'PASS','SKIPPED'} for status in outcomes.values()))
+checkpoint(('COMPLETED_PASS' if all(status=='PASS' for status in outcomes.values())
+            else 'COMPLETED_WITH_SKIPS') if complete else 'COMPLETED_NONPASS')
+assert complete
 '''
 
 

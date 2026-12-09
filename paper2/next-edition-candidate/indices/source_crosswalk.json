@@ -296,11 +296,11 @@
   ],
   "manuscript_chapters": 37,
   "historical_numbered_items": 147,
-  "candidate_numbered_items": 16,
+  "candidate_numbered_items": 18,
   "numbered_item_kinds": {
     "lemma": 16,
     "theorem": 51,
-    "proposition": 49,
+    "proposition": 51,
     "definition": 17,
     "corollary": 6,
     "example": 21,
@@ -4053,12 +4053,48 @@
       "semantic_equivalence_certified": false
     },
     {
+      "source_path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+      "source_name": "nonexplosion",
+      "source_sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+      "manuscript_file": "sections/C34.tex",
+      "manuscript_line": 74,
+      "nearest_preceding_label": "prop:C34-holding",
+      "source_role": "CANDIDATE_SOURCE",
+      "literal_source_name_found": true,
+      "full_type_execution": "SEPARATE_KERNEL_RECEIPT_REQUIRED",
+      "semantic_equivalence_certified": false
+    },
+    {
+      "source_path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+      "source_name": "physicalLaw_probability",
+      "source_sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+      "manuscript_file": "sections/C34.tex",
+      "manuscript_line": 74,
+      "nearest_preceding_label": "prop:C34-holding",
+      "source_role": "CANDIDATE_SOURCE",
+      "literal_source_name_found": true,
+      "full_type_execution": "SEPARATE_KERNEL_RECEIPT_REQUIRED",
+      "semantic_equivalence_certified": false
+    },
+    {
       "source_path": "PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean",
       "source_name": "CompleteLawGuarantee",
       "source_sha256": "272d54877d7468db0a6ab5fc15b4555d17bb604d5fd1c0e7a86e4c7a93778550",
       "manuscript_file": "sections/C35.tex",
       "manuscript_line": 35,
       "nearest_preceding_label": "prop:C35-complete",
+      "source_role": "CANDIDATE_SOURCE",
+      "literal_source_name_found": true,
+      "full_type_execution": "SEPARATE_KERNEL_RECEIPT_REQUIRED",
+      "semantic_equivalence_certified": false
+    },
+    {
+      "source_path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+      "source_name": "measurable_choose",
+      "source_sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+      "manuscript_file": "sections/C35.tex",
+      "manuscript_line": 56,
+      "nearest_preceding_label": "prop:C35-countable",
       "source_role": "CANDIDATE_SOURCE",
       "literal_source_name_found": true,
       "full_type_execution": "SEPARATE_KERNEL_RECEIPT_REQUIRED",
@@ -7074,11 +7110,11 @@
     },
     {
       "path": "paper2/next-edition-candidate/sections/C34.tex",
-      "sha256": "0ea7c34361d3b974d2c934cf54dcde08b3b3fe32dfe2c2332dfa6f7f033552a3"
+      "sha256": "ceb2b42cb8be5f091c7a4f045108ecd70fc9c6d35443d316e4b99d1e9530cddc"
     },
     {
       "path": "paper2/next-edition-candidate/sections/C35.tex",
-      "sha256": "f6900dd2963a2b587ea11246271c495f1c0d0a77d86487f1f251851f8dda4dba"
+      "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe"
     },
     {
       "path": "paper2/next-edition-candidate/sections/C36.tex",
@@ -7086,7 +7122,7 @@
     },
     {
       "path": "paper2/next-edition-candidate/sections/C37.tex",
-      "sha256": "b83b7630df2e0d819ccda3208bb6beb6705ef7fc5fadcf5da5acfb15a4be3147"
+      "sha256": "16cefbd343f02ad9a3ed41ebf0d9af173b61b44a710103b13ae2ac03fbd81bae"
     },
     {
       "path": "paper2/next-edition-candidate/appendices/A_foundations.tex",
@@ -7168,7 +7204,7 @@
     },
     {
       "path": "paper2/next-edition-candidate/appendices/generated_statement_index.tex",
-      "sha256": "25af0b22f4886820b44cd74f3531073ad819aa584654ad2b3390989b8c719204"
+      "sha256": "3352a70ca9b1cfb5307457cea80780292ed0ef4c0b5e38d1449745c9ca7677f2"
     }
   ],
   "source_module_inventory": [
@@ -8055,6 +8091,16 @@
     {
       "path": "PermanssonResearch/ContinuousTime/ExitRouting.lean",
       "sha256": "982acf5ddb5c274422b1eb2b432930eda3929b72c9bb1b758762ee38cbfe44b9",
+      "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
+    },
+    {
+      "path": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+      "sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+      "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
+    },
+    {
+      "path": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+      "sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     },
     {
@@ -9688,8 +9734,18 @@
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     },
     {
+      "path": "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+      "sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+      "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
+    },
+    {
+      "path": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+      "sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+      "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
+    },
+    {
       "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
-      "sha256": "38eefcdece4b45e37394bdb1dcb93b1f073d1d202b4b28c7957f00778c36ecc1",
+      "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     },
     {
@@ -11789,7 +11845,7 @@
     },
     {
       "path": "PermanssonResearch.lean",
-      "sha256": "63a7296dbdba932ffd4a766a108f8bc0a75a6efea2332d59d9f383792d4bea4b",
+      "sha256": "671e859f328b342d6a1372f74852114a9fec83788e86dd714c1a4c583811fdeb",
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     }
   ],

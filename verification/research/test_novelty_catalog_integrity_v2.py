@@ -30,10 +30,11 @@ class NoveltyCatalogIntegrityV2(unittest.TestCase):
 
     def test_new_written_statements_are_not_lost_inside_lean_inventory(self):
         new = [r for r in self.catalog['rows'] if r['namespace']=='paper_candidate']
-        self.assertEqual(len(new),16)
-        self.assertEqual(self.catalog['inventory_counts']['paper_candidate'],16)
+        self.assertEqual(len(new),18)
+        self.assertEqual(self.catalog['inventory_counts']['paper_candidate'],18)
         self.assertTrue(all(r['literal_statement_tex'] and not r['novelty_accepted'] for r in new))
         self.assertIn('paper_candidate/ex:C33-state-mark',{r['id'] for r in new})
+        self.assertTrue({'paper_candidate/prop:C34-holding', 'paper_candidate/prop:C35-countable'} <= {r['id'] for r in new})
         self.assertEqual(self.catalog['inventory_counts']['paper_v2_0_1'],147)
 
     def test_duplicate_replacement_cannot_hide_missing_statement(self):

@@ -32,7 +32,7 @@ class UnifiedScopeCatalogTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 s.check_controls(self.work, changed, self.methods)
 
-    def test_unavailable_kernel_and_optional_theorems_keep_explicit_gaps(self):
+    def test_optional_discriminators_do_not_discharge_kernel_or_review_gates(self):
         rows = {r["id"]: r for r in self.crosswalk["rows"]}
         for ident in [f"I05.D{i:02d}" for i in range(1, 6)]:
             self.assertEqual(rows[ident]["actual_tests"], [])
@@ -40,8 +40,10 @@ class UnifiedScopeCatalogTests(unittest.TestCase):
         for package in ("I28", "I29"):
             for i in range(1, 5):
                 row = rows[f"{package}.D{i:02d}"]
-                self.assertEqual(row["actual_tests"], [])
-                self.assertEqual(row["status"], "OPTIONAL_RESEARCH_NOT_ADMITTED")
+                self.assertEqual(len(row["actual_tests"]), 1)
+                self.assertEqual(row["status"], "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED")
+                self.assertEqual(row["execution"], "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED")
+                self.assertFalse(row["independent_acceptance"])
         changed = deepcopy(self.crosswalk); changed["rows"][0]["independent_acceptance"] = True
         with self.assertRaises(ValueError): s.check_controls(self.work, changed, self.methods)
 

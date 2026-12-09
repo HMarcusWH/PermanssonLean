@@ -3439,99 +3439,147 @@
       "supporting_tests": []
     },
     {
-      "actual_tests": [],
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_extended_clock_scope.ExtendedClockScopeTests.test_changed_clock_is_not_common_clock",
+          "path": "verification/research/test_extended_clock_scope.py"
+        }
+      ],
       "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
       "id": "I28.D01",
       "independent_acceptance": false,
       "optional_research": true,
       "package": "I28",
       "requirement": "changed clock reused as common clock",
-      "scope": "No admitted different-clock path theorem: an actual bounded holding-law/semi-Markov path correspondence, nonexplosion and event semantics must be proved before selecting this optional slice.",
-      "status": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "scope": "Exact rational semantic discriminator for the selected deterministic state-dependent holding-law subclass; actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
       "supporting_tests": []
     },
     {
-      "actual_tests": [],
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_extended_clock_scope.ExtendedClockScopeTests.test_nonexplosion_requires_uniform_positive_dwell",
+          "path": "verification/research/test_extended_clock_scope.py"
+        }
+      ],
       "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
       "id": "I28.D02",
       "independent_acceptance": false,
       "optional_research": true,
       "package": "I28",
       "requirement": "nonexplosion assumed from finite sampled time",
-      "scope": "No admitted different-clock path theorem: an actual bounded holding-law/semi-Markov path correspondence, nonexplosion and event semantics must be proved before selecting this optional slice.",
-      "status": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "scope": "Exact rational semantic discriminator for the selected deterministic state-dependent holding-law subclass; actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
       "supporting_tests": []
     },
     {
-      "actual_tests": [],
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_extended_clock_scope.ExtendedClockScopeTests.test_sampled_endpoint_is_not_through_time",
+          "path": "verification/research/test_extended_clock_scope.py"
+        }
+      ],
       "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
       "id": "I28.D03",
       "independent_acceptance": false,
       "optional_research": true,
       "package": "I28",
       "requirement": "sampled membership claimed through-time",
-      "scope": "No admitted different-clock path theorem: an actual bounded holding-law/semi-Markov path correspondence, nonexplosion and event semantics must be proved before selecting this optional slice.",
-      "status": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "scope": "Exact rational semantic discriminator for the selected deterministic state-dependent holding-law subclass; actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
       "supporting_tests": []
     },
     {
-      "actual_tests": [],
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_extended_clock_scope.ExtendedClockScopeTests.test_state_dependent_dwell_law_is_not_tick_frequency",
+          "path": "verification/research/test_extended_clock_scope.py"
+        }
+      ],
       "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
       "id": "I28.D04",
       "independent_acceptance": false,
       "optional_research": true,
       "package": "I28",
       "requirement": "state-dependent dwell law replaced by tick frequency",
-      "scope": "No admitted different-clock path theorem: an actual bounded holding-law/semi-Markov path correspondence, nonexplosion and event semantics must be proved before selecting this optional slice.",
-      "status": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "scope": "Exact rational semantic discriminator for the selected deterministic state-dependent holding-law subclass; actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
       "supporting_tests": []
     },
     {
-      "actual_tests": [],
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_advanced_belief_scope.AdvancedBeliefScopeTests.test_measurable_selector_is_explicit_not_pointwise_choice",
+          "path": "verification/research/test_advanced_belief_scope.py"
+        }
+      ],
       "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
       "id": "I29.D01",
       "independent_acceptance": false,
       "optional_research": true,
       "package": "I29",
       "requirement": "measurable maximizer asserted from pointwise existence",
-      "scope": "No admitted beyond-common-finite-menu theorem: measurable admissible selection, actual value correspondence and attainment or epsilon-optimality remain to be proved for an explicitly selected compact/countable subclass.",
-      "status": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "scope": "Exact rational semantic discriminator for pointwise feasible countable menus and measurable positive-epsilon selection; this does not assert general compact selection or exact attainment. Actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
       "supporting_tests": []
     },
     {
-      "actual_tests": [],
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_advanced_belief_scope.AdvancedBeliefScopeTests.test_supremum_is_not_mislabeled_attained",
+          "path": "verification/research/test_advanced_belief_scope.py"
+        }
+      ],
       "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
       "id": "I29.D02",
       "independent_acceptance": false,
       "optional_research": true,
       "package": "I29",
       "requirement": "supremum mislabeled attained",
-      "scope": "No admitted beyond-common-finite-menu theorem: measurable admissible selection, actual value correspondence and attainment or epsilon-optimality remain to be proved for an explicitly selected compact/countable subclass.",
-      "status": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "scope": "Exact rational semantic discriminator for pointwise feasible countable menus and measurable positive-epsilon selection; this does not assert general compact selection or exact attainment. Actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
       "supporting_tests": []
     },
     {
-      "actual_tests": [],
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_advanced_belief_scope.AdvancedBeliefScopeTests.test_pointwise_feasibility_includes_null_observation_states",
+          "path": "verification/research/test_advanced_belief_scope.py"
+        }
+      ],
       "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
       "id": "I29.D03",
       "independent_acceptance": false,
       "optional_research": true,
       "package": "I29",
       "requirement": "hidden feasibility assumed from a.e. support",
-      "scope": "No admitted beyond-common-finite-menu theorem: measurable admissible selection, actual value correspondence and attainment or epsilon-optimality remain to be proved for an explicitly selected compact/countable subclass.",
-      "status": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "scope": "Exact rational semantic discriminator for pointwise feasible countable menus and measurable positive-epsilon selection; this does not assert general compact selection or exact attainment. Actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
       "supporting_tests": []
     },
     {
-      "actual_tests": [],
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_advanced_belief_scope.AdvancedBeliefScopeTests.test_measurability_does_not_assert_weak_continuity",
+          "path": "verification/research/test_advanced_belief_scope.py"
+        }
+      ],
       "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
       "id": "I29.D04",
       "independent_acceptance": false,
       "optional_research": true,
       "package": "I29",
       "requirement": "weak continuity inferred from disintegration",
-      "scope": "No admitted beyond-common-finite-menu theorem: measurable admissible selection, actual value correspondence and attainment or epsilon-optimality remain to be proved for an explicitly selected compact/countable subclass.",
-      "status": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "scope": "Exact rational semantic discriminator for pointwise feasible countable menus and measurable positive-epsilon selection; this does not assert general compact selection or exact attainment. Actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
       "supporting_tests": []
     },
     {

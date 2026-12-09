@@ -28,10 +28,28 @@ SUPPLEMENTAL_PATHS = {
         APP + "docs/STATIC_SUPERVISOR_CANDIDATE.md",
         "verification/research/static_supervisor_kernel_qualification_v2.py",
         "verification/research/fixtures/static_supervisor_probe_v2.c",
+        APP + "src/permansson_app/federation/runtime_closure_v2.py",
+        APP + "src/permansson_app/federation/runtime_supervisor_candidate_v2.py",
+        APP + "src/permansson_app/federation/whole_run_candidate_v2.py",
+        APP + "tests/test_registered_pipeline_v2.py",
+        APP + "docs/NATIVE_PIPELINE_CANDIDATE.md",
     ],
+    "I06": [
+        APP + "src/permansson_app/federation/registered_pipeline_v2.py",
+        APP + "src/permansson_app/federation/exp_driver_source_v2.py",
+        APP + "tests/test_registered_pipeline_v2.py",
+        APP + "docs/NATIVE_PIPELINE_CANDIDATE.md",
+    ],
+    "I22": ["verification/research/xcomp/operational_v2.py",
+            "verification/research/test_xcomp_operational_v2.py",
+            "research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md"],
+    "I24": ["verification/research/historical_case_execution_v2.py",
+            "verification/research/test_historical_case_execution_v2.py"],
+    "I29": ["paper2/addenda/countable-control-candidate/README.md"],
 }
 
 ALIASES = {
+    "PermanssonResearch/PartialObservation/AdvancedControl/CompactMenu.lean": ["PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean"],
     "verification/research/test_composition_receiving_v2.py": [APP + "tests/test_composition_graph_v2.py", APP + "tests/test_registered_graph_v2.py"],
     "PermanssonResearch/Composition/EquilibriumPropertyPortV2.lean": ["PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean"],
     APP + "src/permansson_app/proof/equilibrium_transport_v2.py": [APP + "src/permansson_app/proof/equilibrium_path_v2.py"],
@@ -52,8 +70,8 @@ PACKAGE_SCOPE = {
     "I02": "Strict typed wire values, canonical labels and explicit law/data distinctions implemented.",
     "I03": "Literal request/receipt/source proof binding, full declaration types and scoped authenticated-origin checks implemented.",
     "I04": "Separate pinned provider replay roots and loaded-closure checks implemented; foreign native execution requires actual observation.",
-    "I05": "Static-ELF worker supervisor, shared ledger, independent watchdog and standalone real-kernel probes implemented as a candidate. Worker-descendant accounting excludes trusted receiver overhead from the cgroup; broader whole-run and dynamic-provider qualification remain open. Production external execution remains unadmitted.",
-    "I06": "Pinned installed-artifact arithmetic intake and independent rational LP/Gram checks implemented; external runtime remains disabled.",
+    "I05": "Static and pinned dynamic-runtime supervisors, immutable runtime closure, whole-run enclosing cgroup, independent guards and cumulative ledger implemented as candidates. Trusted receiver and worker descendants share the enclosing domain; host-reader CPU and conservative peak RSS are additionally charged. Actual kernel/lifetime/resource qualification and independent admission remain required; production external execution remains unadmitted.",
+    "I06": "Pinned installed-artifact arithmetic intake, fixed native provider pipelines and separate exact rational/reference checks implemented, including validated-real scalar exponential and explicit conditional premises. The candidate can execute on a provisioned qualified host; public external execution remains gated pending actual whole-run qualification.",
     "I07": "Independent exact rational exponential enclosures and receiving correspondence source implemented.",
     "I08": "Finite count/mass/probability correspondence, half-L1 total variation and literal data preservation implemented.",
     "I09": "Complete observation-history laws, conditioning and hidden-monitor correspondence implemented.",
@@ -69,14 +87,14 @@ PACKAGE_SCOPE = {
     "I19": "Six source adapters and provenance/transform/coverage checks implemented as evidence-only intake.",
     "I20": "Twenty opt-in native profiles and forty-seven literal fixtures integrated; active legacy registry and version unchanged.",
     "I21": "Offline two-interpreter, wheel/sdist-route qualification and literal receiving proof runner implemented; full source-bound observation required.",
-    "I22": "Ten compatibility slices, thirteen exact tuples and S0-S6 evidence/reverse-consumer invalidation implemented; native/receiving/install/review observations kept separate.",
+    "I22": "Ten compatibility slices, thirteen exact tuples, S0-S6 evidence and reverse-consumer invalidation implemented. The operational driver freezes real provider roots, plans and policies, executes fixed native/receiving/reference adapters and records failures. A full thirteen-tuple execution, installed-artifact observations and independent review remain separate requirements.",
     "I23": "Inactive workflow/release transition policy and authenticated artifact binding implemented; no workflow activation.",
-    "I24": "Fifty-six historical dossiers and detached scoped-review verifier implemented; 259 declaration records still require actual export/review at their source.",
+    "I24": "Fifty-six historical dossiers, detached scoped-review verifier and native 259-declaration exporter implemented. The exporter freshly compiles all 137 owning modules, repeats literal type/axiom export and binds the actual loaded closure. Actual export at the selected source and independent case decisions remain execution/review gates.",
     "I25": "Complete statement/source crosswalk and targeted primary-text comparisons implemented; unreviewed literature rows remain open.",
     "I26": "Full next-edition manuscript and reference guide, concordance, numeric companions and separate candidate publication manifest implemented.",
     "I27": "Exact method/source/runtime/compiled-closure freeze and local observation runner implemented; hosted, historical, independent and merged-main gates remain distinct.",
-    "I28": "Optional different-clock extension not admitted. Actual finite holding-law or semi-Markov path correspondence, nonexplosion and event semantics remain theorem obligations.",
-    "I29": "Optional advanced measurable control not admitted. Measurable admissible selection, actual value correspondence and attainment or epsilon-optimality remain theorem obligations for a selected subclass.",
+    "I28": "Selected optional deterministic state-dependent holding-law subclass: positive uniform dwell bound, embedded renewal arrivals, nonexplosion, measurable physical path pushforward, source-space through-time retention, first exit and clock comparisons. Embedded self-transitions are not asserted to be visible jumps; no general semi-Markov or PDMP solver is claimed.",
+    "I29": "Selected optional countable-action subclass: measurable feasible sections, pointwise nonempty menus, measurable positive-epsilon selection, bounded finite-horizon kernel values and accumulated policy error. Exact attainment, weak continuity, compact-action generality and unrestricted POMDP identification are not inferred.",
     "I30": "Bounded real affine-polytope outer-set certificates and receiving proofs implemented; no claim that finite enumeration represents an arbitrary continuum.",
 }
 
@@ -130,8 +148,8 @@ def build(methods):
              "module_selection": "Every added or modified research Lean module versus baseline; complete roots are separately built.",
              "test_methods": methods, "external_gates": list(q.EXTERNAL_GATES),
              "control_crosswalk_sha256": q.digest(AREA / "control_crosswalk.v2.json"),
-             "control_ids": [r["id"] for r in controls], "optional_selected": ["I30"],
-             "optional_not_admitted": ["I28", "I29"], "authority": dict(q.AUTHORITY)}
+             "control_ids": [r["id"] for r in controls], "optional_selected": ["I28", "I29", "I30"],
+             "optional_not_admitted": [], "authority": dict(q.AUTHORITY)}
     packages, dispositions = [], []
     for package in work["work_packages"]:
         ident = package["id"]
@@ -152,8 +170,8 @@ def build(methods):
         actual_paths.extend(supplemental)
         packages.append({"id": ident, "title": package["title"], "depends_on": package["depends_on"],
                          "optional_research": package["optional_research"], "scope": PACKAGE_SCOPE[ident],
-                         "current_status": ("OPTIONAL_RESEARCH_NOT_ADMITTED" if ident in ("I28", "I29") else
-                                            "PARTIAL_STATIC_IMPLEMENTATION_WHOLE_RUN_AND_DYNAMIC_RUNTIME_GAPS" if ident == "I05" else
+                         "current_status": ("SCOPED_OPTIONAL_SOURCE_PENDING_DETACHED_QUALIFICATION" if ident in ("I28", "I29") else
+                                            "WHOLE_RUN_AND_RUNTIME_CANDIDATE_PENDING_KERNEL_QUALIFICATION" if ident == "I05" else
                                             "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE"),
                          "source_paths": sorted(set(actual_paths)), "control_ids": [r["id"] for r in rows],
                          "controls_without_executable_test": [r["id"] for r in rows if not r["actual_tests"]],

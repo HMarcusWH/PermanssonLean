@@ -162,7 +162,7 @@
         "I05.D04",
         "I05.D05"
       ],
-      "current_status": "PARTIAL_STATIC_IMPLEMENTATION_WHOLE_RUN_AND_DYNAMIC_RUNTIME_GAPS",
+      "current_status": "WHOLE_RUN_AND_RUNTIME_CANDIDATE_PENDING_KERNEL_QUALIFICATION",
       "depends_on": [
         "I00",
         "I02"
@@ -170,14 +170,19 @@
       "id": "I05",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Static-ELF worker supervisor, shared ledger, independent watchdog and standalone real-kernel probes implemented as a candidate. Worker-descendant accounting excludes trusted receiver overhead from the cgroup; broader whole-run and dynamic-provider qualification remain open. Production external execution remains unadmitted.",
+      "scope": "Static and pinned dynamic-runtime supervisors, immutable runtime closure, whole-run enclosing cgroup, independent guards and cumulative ledger implemented as candidates. Trusted receiver and worker descendants share the enclosing domain; host-reader CPU and conservative peak RSS are additionally charged. Actual kernel/lifetime/resource qualification and independent admission remain required; production external execution remains unadmitted.",
       "source_paths": [
+        "apps/permansson/application-successor/docs/NATIVE_PIPELINE_CANDIDATE.md",
         "apps/permansson/application-successor/docs/STATIC_SUPERVISOR_CANDIDATE.md",
         "apps/permansson/application-successor/src/permansson_app/federation/aggregate_budget_v2.py",
         "apps/permansson/application-successor/src/permansson_app/federation/platform_contract_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/runtime_closure_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/runtime_supervisor_candidate_v2.py",
         "apps/permansson/application-successor/src/permansson_app/federation/static_supervisor_candidate_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/whole_run_candidate_v2.py",
         "apps/permansson/application-successor/src/permansson_app/federation/worker_supervisor_v2.py",
         "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py",
+        "apps/permansson/application-successor/tests/test_registered_pipeline_v2.py",
         "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py",
         "verification/research/fixtures/static_supervisor_probe_v2.c",
         "verification/research/static_supervisor_kernel_qualification_v2.py",
@@ -207,11 +212,15 @@
       "id": "I06",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Pinned installed-artifact arithmetic intake and independent rational LP/Gram checks implemented; external runtime remains disabled.",
+      "scope": "Pinned installed-artifact arithmetic intake, fixed native provider pipelines and separate exact rational/reference checks implemented, including validated-real scalar exponential and explicit conditional premises. The candidate can execute on a provisioned qualified host; public external execution remains gated pending actual whole-run qualification.",
       "source_paths": [
+        "apps/permansson/application-successor/docs/NATIVE_PIPELINE_CANDIDATE.md",
         "apps/permansson/application-successor/src/permansson_app/data/schemas/external_arithmetic.v2.schema.json",
         "apps/permansson/application-successor/src/permansson_app/federation/encabulator_candidate_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/exp_driver_source_v2.py",
         "apps/permansson/application-successor/src/permansson_app/federation/provider_artifacts_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/registered_pipeline_v2.py",
+        "apps/permansson/application-successor/tests/test_registered_pipeline_v2.py",
         "research/post_v201/compatibility/encabulator_backend_profile.v2.json",
         "verification/research/test_external_certificate_scope_v2.py",
         "verification/research/test_installed_encabulator_candidate.py"
@@ -711,13 +720,16 @@
       "id": "I22",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Ten compatibility slices, thirteen exact tuples and S0-S6 evidence/reverse-consumer invalidation implemented; native/receiving/install/review observations kept separate.",
+      "scope": "Ten compatibility slices, thirteen exact tuples, S0-S6 evidence and reverse-consumer invalidation implemented. The operational driver freezes real provider roots, plans and policies, executes fixed native/receiving/reference adapters and records failures. A full thirteen-tuple execution, installed-artifact observations and independent review remain separate requirements.",
       "source_paths": [
         "research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md",
+        "research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md",
         "research/post_v201/compatibility/acceptance_matrix.v2.json",
         "research/post_v201/compatibility/fixture_manifest.v2.json",
         "research/post_v201/compatibility/release_compatibility.v2.json",
         "verification/research/test_xcomp_integration_v2.py",
+        "verification/research/test_xcomp_operational_v2.py",
+        "verification/research/xcomp/operational_v2.py",
         "verification/research/xcomp/qualify_v2.py"
       ],
       "title": "All ten interoperability slices and reverse-dependency regression"
@@ -771,13 +783,15 @@
       "id": "I24",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Fifty-six historical dossiers and detached scoped-review verifier implemented; 259 declaration records still require actual export/review at their source.",
+      "scope": "Fifty-six historical dossiers, detached scoped-review verifier and native 259-declaration exporter implemented. The exporter freshly compiles all 137 owning modules, repeats literal type/axiom export and binds the actual loaded closure. Actual export at the selected source and independent case decisions remain execution/review gates.",
       "source_paths": [
         "research/post_v201/unified_integration/case_evidence_crosswalk.v2.json",
         "research/post_v201/unified_integration/certification_target.v2.json",
         "research/post_v201/unified_integration/review_decision_schema.v2.json",
         "verification/research/historical_case_dossier_v2.py",
-        "verification/research/test_historical_case_dossier_v2.py"
+        "verification/research/historical_case_execution_v2.py",
+        "verification/research/test_historical_case_dossier_v2.py",
+        "verification/research/test_historical_case_execution_v2.py"
       ],
       "title": "Engineering dossier for all 45+11 historical criteria"
     },
@@ -894,13 +908,8 @@
         "I28.D03",
         "I28.D04"
       ],
-      "controls_without_executable_test": [
-        "I28.D01",
-        "I28.D02",
-        "I28.D03",
-        "I28.D04"
-      ],
-      "current_status": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "controls_without_executable_test": [],
+      "current_status": "SCOPED_OPTIONAL_SOURCE_PENDING_DETACHED_QUALIFICATION",
       "depends_on": [
         "I00",
         "I13"
@@ -908,8 +917,13 @@
       "id": "I28",
       "independent_acceptance": false,
       "optional_research": true,
-      "scope": "Optional different-clock extension not admitted. Actual finite holding-law or semi-Markov path correspondence, nonexplosion and event semantics remain theorem obligations.",
-      "source_paths": [],
+      "scope": "Selected optional deterministic state-dependent holding-law subclass: positive uniform dwell bound, embedded renewal arrivals, nonexplosion, measurable physical path pushforward, source-space through-time retention, first exit and clock comparisons. Embedded self-transitions are not asserted to be visible jumps; no general semi-Markov or PDMP solver is claimed.",
+      "source_paths": [
+        "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "paper2/addenda/extended-clock-candidate/README.md",
+        "verification/research/test_extended_clock_scope.py"
+      ],
       "title": "Conditional research extension: non-common-clock continuous time"
     },
     {
@@ -920,13 +934,8 @@
         "I29.D03",
         "I29.D04"
       ],
-      "controls_without_executable_test": [
-        "I29.D01",
-        "I29.D02",
-        "I29.D03",
-        "I29.D04"
-      ],
-      "current_status": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "controls_without_executable_test": [],
+      "current_status": "SCOPED_OPTIONAL_SOURCE_PENDING_DETACHED_QUALIFICATION",
       "depends_on": [
         "I00",
         "I15"
@@ -934,8 +943,13 @@
       "id": "I29",
       "independent_acceptance": false,
       "optional_research": true,
-      "scope": "Optional advanced measurable control not admitted. Measurable admissible selection, actual value correspondence and attainment or epsilon-optimality remain theorem obligations for a selected subclass.",
-      "source_paths": [],
+      "scope": "Selected optional countable-action subclass: measurable feasible sections, pointwise nonempty menus, measurable positive-epsilon selection, bounded finite-horizon kernel values and accumulated policy error. Exact attainment, weak continuity, compact-action generality and unrestricted POMDP identification are not inferred.",
+      "source_paths": [
+        "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "paper2/addenda/countable-control-candidate/README.md",
+        "verification/research/test_advanced_belief_scope.py"
+      ],
       "title": "Conditional research extension: measurable control beyond common finite menu"
     },
     {

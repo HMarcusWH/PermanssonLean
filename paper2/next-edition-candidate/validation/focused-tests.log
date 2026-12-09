@@ -27,6 +27,6 @@ test_review_and_active_support_cannot_be_invented_in_catalog (verification.resea
 test_source_name_must_exist_for_new_candidate_route (verification.research.test_next_edition_concordance.NextEditionConcordance.test_source_name_must_exist_for_new_candidate_route) ... ok
 
 ----------------------------------------------------------------------
-Ran 27 tests in 8.680s
+Ran 27 tests in 5.849s
 
 OK

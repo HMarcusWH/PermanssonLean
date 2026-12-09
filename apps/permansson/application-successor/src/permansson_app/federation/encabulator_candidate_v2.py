@@ -234,7 +234,8 @@ def check_candidate(request, candidate):
                           "permission_to_execute": False, "release_authorized": False}}
 
 
-def execute(request, *, dispatch, expectation, provider_root=None, limits=None):
+def execute(request, *, dispatch, expectation, provider_root=None, limits=None,
+            provision=None, cancellation_fd=None):
     """Explicit preprovisioned provider route; never fall back to local checking."""
     prepared = prepare_request(request)
     require(dispatch in ("installed", "provider_root"), "explicit provider dispatch required")
@@ -249,4 +250,5 @@ def execute(request, *, dispatch, expectation, provider_root=None, limits=None):
     profile = (request["profile"] if request["operation"] == "matrix_product" else request["operation"])
     data = canonical_bytes({"request": request, "prepared": prepared,
                             "installation_sha256": installation["inventory_sha256"]})
-    return execute_registered_pipeline("encabulator-v2-" + profile.replace("_", "-"), data, limits)
+    return execute_registered_pipeline("encabulator-v2-" + profile.replace("_", "-"), data, limits,
+                                       provision=provision, cancellation_fd=cancellation_fd)

@@ -116,7 +116,8 @@ def execution_failure(exit_code: int, reason: str) -> dict:
 
 
 def execute_registered_pipeline(profile_id: str, request: bytes,
-                                limits: AggregateLimits | None = None):
+                                limits: AggregateLimits | None = None, *, provision=None,
+                                cancellation_fd=None):
     """Refuse execution before opening a provider, spawning, or writing output.
 
     Registration of a real backend is intentionally a source change. Neither
@@ -131,6 +132,11 @@ def execute_registered_pipeline(profile_id: str, request: bytes,
     require(limits is None or type(limits) is AggregateLimits,
             "AGGREGATE_LIMITS", "typed aggregate limits required")
     require_aggregate_backend()
+    # This executable continuation is intentionally behind the source-owned
+    # admission gate. Local qualification uses the separate explicit candidate
+    # API; no request-controlled flag can skip the gate.
+    from .registered_pipeline_v2 import observe_registered_pipeline
+    return observe_registered_pipeline(profile_id, request, provision, limits, cancellation_fd)
 
 
 def platform_status() -> dict:

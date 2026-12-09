@@ -130,6 +130,9 @@ class AggregateLedger:
         self._active = None
         self._next_role = 0
         self._terminal = None
+        self._trusted_cpu_us = 0
+        self._trusted_memory_peak = 0
+        self._trusted_monotonic_ns = initial.monotonic_ns
 
     @staticmethod
     def new_run_id():
@@ -170,11 +173,11 @@ class AggregateLedger:
                 "AGGREGATE_RESET", "cumulative kernel counters moved backwards")
         self._last = sample
         self._peak_pids = max(self._peak_pids, sample.pids_current)
-        if sample.cpu_us > self.limits.cpu_us:
+        if sample.cpu_us + self._trusted_cpu_us > self.limits.cpu_us:
             self._exhaust("aggregate cumulative CPU budget exhausted")
         if sample.monotonic_ns - self._initial_ns > self.limits.wall_ns:
             self._exhaust("aggregate wall budget exhausted")
-        if sample.memory_peak_bytes > self.limits.memory_bytes:
+        if sample.memory_peak_bytes + self._trusted_memory_peak > self.limits.memory_bytes:
             self._exhaust("aggregate peak memory budget exhausted")
         if sample.pids_current > self.limits.pids:
             self._exhaust("aggregate task budget exhausted")
@@ -195,6 +198,32 @@ class AggregateLedger:
         self._work += units
         if self._work > self.limits.work_units:
             self._exhaust("aggregate receiver work budget exhausted")
+
+    def observe_trusted_overhead(self, *, cpu_us: int, memory_peak_bytes: int,
+                                 monotonic_ns: int | None = None):
+        """Include a host controller's cumulative CPU and conservative peak RSS.
+
+        These remain observations, distinct from kernel domain counters. The
+        whole-pipeline candidate puts its coordinator and watchdog *inside* the
+        parent cgroup; only the fixed host-side reader is charged here. Adding
+        the two peaks is conservative even when their maxima occur separately.
+        """
+        self._open()
+        natural(cpu_us, "trusted receiver CPU")
+        natural(memory_peak_bytes, "trusted receiver peak memory")
+        monotonic_ns = self._last.monotonic_ns if monotonic_ns is None else natural(monotonic_ns, "trusted receiver time")
+        require(cpu_us >= self._trusted_cpu_us and memory_peak_bytes >= self._trusted_memory_peak,
+                "AGGREGATE_RESET", "trusted receiver overhead moved backwards")
+        require(monotonic_ns >= self._trusted_monotonic_ns,
+                "AGGREGATE_RESET", "trusted receiver clock moved backwards")
+        self._trusted_cpu_us, self._trusted_memory_peak = cpu_us, memory_peak_bytes
+        self._trusted_monotonic_ns = monotonic_ns
+        if self._last.cpu_us + cpu_us > self.limits.cpu_us:
+            self._exhaust("whole-run CPU including trusted receiver exhausted")
+        if self._last.memory_peak_bytes + memory_peak_bytes > self.limits.memory_bytes:
+            self._exhaust("whole-run memory including trusted receiver exhausted")
+        if monotonic_ns - self._initial_ns > self.limits.wall_ns:
+            self._exhaust("whole-run wall budget including trusted finalization exhausted")
 
     def finish_attempt(self, *, exit_code: int, independent_check_passed: bool):
         self._open()
@@ -228,7 +257,7 @@ class AggregateLedger:
             "limits": asdict(self.limits),
             "status": self._terminal or "IN_PROGRESS",
             "cpu_us": self._last.cpu_us,
-            "wall_ns": self._last.monotonic_ns - self._initial_ns,
+            "wall_ns": max(self._last.monotonic_ns, self._trusted_monotonic_ns) - self._initial_ns,
             "memory_peak_bytes": self._last.memory_peak_bytes,
             "pids_peak_observed": self._peak_pids,
             "output_bytes": self._output, "receiver_work_units": self._work,
@@ -237,6 +266,10 @@ class AggregateLedger:
             "kernel_enforcement_verified": False,
             "descendant_cleanup_verified": False,
             "release_authorized": False,
+            "trusted_receiver_cpu_us": self._trusted_cpu_us,
+            "trusted_receiver_memory_peak_bytes": self._trusted_memory_peak,
+            "total_cpu_us": self._last.cpu_us + self._trusted_cpu_us,
+            "conservative_total_memory_peak_bytes": self._last.memory_peak_bytes + self._trusted_memory_peak,
         }
 
     def seal_observations(self):
