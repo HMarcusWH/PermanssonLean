@@ -1,0 +1,113 @@
+{
+  "format": "Permansson.Research.ProviderReplayMatrix.v2",
+  "operations": {
+    "ffbbp": {
+      "roots": {
+        "source": {
+          "role": "F_REPLAY40",
+          "repository": "HMarcusWH/FFBBP",
+          "commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
+          "tree": "5c0028f97585351d8604110c0b97fda9c2197f6d"
+        }
+      },
+      "environment": "ffbbp",
+      "historical_reference": "ffbbp",
+      "mode": "external_source_replay_candidate",
+      "receiver_proof_required_for_local_authority": true,
+      "new_replay_qualified": false
+    },
+    "opica": {
+      "roots": {
+        "source": {
+          "role": "ZP",
+          "repository": "HMarcusWH/PermanssonLean",
+          "commit": "17c315f7df7abf457eb94d393bd526d46da6f6f4",
+          "tree": "1bd1c31a67d28c97b82d6234d6c013b31336a0fd"
+        },
+        "host": {
+          "role": "Z",
+          "repository": "HMarcusWH/zeta-23-lean",
+          "commit": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+          "tree": "89aef9e06243f00bd8c904f26c28a6906a3539d9"
+        }
+      },
+      "environment": "opica",
+      "historical_reference": "opica",
+      "mode": "external_source_replay_candidate",
+      "receiver_proof_required_for_local_authority": true,
+      "new_replay_qualified": false
+    },
+    "portable-linear": {
+      "roots": {
+        "source": {
+          "role": "ZE",
+          "repository": "HMarcusWH/zeta-23-lean",
+          "commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+          "tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2"
+        },
+        "host": {
+          "role": "E2",
+          "repository": "HMarcusWH/Riemann-Encabulator-2",
+          "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+          "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+        }
+      },
+      "environment": "signed-gram",
+      "historical_reference": "portable-linear",
+      "mode": "external_source_replay_candidate",
+      "receiver_proof_required_for_local_authority": true,
+      "new_replay_qualified": false
+    },
+    "signed-gram": {
+      "roots": {
+        "source": {
+          "role": "ZE",
+          "repository": "HMarcusWH/zeta-23-lean",
+          "commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+          "tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2"
+        },
+        "host": {
+          "role": "E2",
+          "repository": "HMarcusWH/Riemann-Encabulator-2",
+          "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+          "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+        }
+      },
+      "environment": "signed-gram",
+      "historical_reference": "signed-gram",
+      "mode": "external_source_replay_candidate",
+      "receiver_proof_required_for_local_authority": true,
+      "new_replay_qualified": false
+    },
+    "encabulator-native": {
+      "roots": {
+        "v1": {
+          "role": "E1",
+          "repository": "HMarcusWH/Riemann-Encabulator",
+          "commit": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
+          "tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314"
+        },
+        "v2": {
+          "role": "E2",
+          "repository": "HMarcusWH/Riemann-Encabulator-2",
+          "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+          "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+        }
+      },
+      "environment": null,
+      "historical_reference": "encabulator-native",
+      "mode": "native_exact_candidate",
+      "receiver_proof_required_for_local_authority": true,
+      "new_replay_qualified": false
+    }
+  },
+  "receiving_count": {
+    "module": "PermanssonResearch.Compatibility.FFBBPSelectedCounts",
+    "probe": "verification/research/xcomp/ReceiverCountAudit.lean",
+    "authority": "SEPARATE_RECEIVING_PROOF_REQUIRED",
+    "qualified": false
+  },
+  "new_ffbbp_theorem_admission": false,
+  "redistribution_authorized": false,
+  "production_activation": false
+}

@@ -1,0 +1,43 @@
+{
+  "format": "Permansson.Research.IsolatedToolchainMatrix.v2",
+  "legacy_git_blobs": {
+    "source_inventory.v1.json": "53ad97ffcacdc3cd40ef72bde461eebe6f16ff8b",
+    "toolchain_matrix.v1.json": "1a1b8773ea0f884b1e68aaab9c26785afe3a8092",
+    "provider_replay_reference.v1.json": "7e413978c7d717317cf5a975c1df44ef370a8015",
+    "provider_assurance.v1.json": "dd94ec4488d1551a6ea5a9bf88fd2fadf75f30b7"
+  },
+  "runner_blobs": {
+    "verification/research/xcomp/provider_replay.py": "a0a75c980102ab54433b86b68d3f5e8026d8cf1c",
+    "verification/research/assurance_provider_run.py": "af713b27d50f2760013fe6add8c6b3385c67835b"
+  },
+  "profiles": {
+    "ffbbp": {
+      "legacy_profile": "ffbbp",
+      "lean": "leanprover/lean4:v4.35.0",
+      "allowed_axioms": []
+    },
+    "opica": {
+      "legacy_profile": "opica",
+      "lean": "leanprover/lean4:v4.34.0",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "signed-gram": {
+      "legacy_profile": "signed-gram",
+      "lean": "leanprover/lean4:v4.33.0-rc2",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "authority": {
+    "native_replay_qualified": false,
+    "foreign_olean_import_allowed": false,
+    "production_activation": false
+  }
+}

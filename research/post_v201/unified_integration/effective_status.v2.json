@@ -250,7 +250,7 @@
       "id": "I04",
       "prior_report": "REPORTED_PREPARATION",
       "source_recovered": false,
-      "current_status": "NOT_RECONSTRUCTED",
+      "current_status": "RECONSTRUCTED_OPERATOR_REPLAY_WRAPPER_12_CONTRACT_CONTROLS_PASS_NATIVE_AND_RECEIVING_REPLAY_PENDING",
       "depends_on": [
         "I01",
         "I02",
@@ -260,35 +260,58 @@
       "controls": [
         {
           "id": "I04.D01",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SYNTHETIC_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_provider_replay_v2.ReplayV2Tests.test_manifest_and_binary_exactness",
+            "test_provider_replay_v2.ReplayV2Tests.test_resolved_object_bytes_and_shadow"
+          ]
         },
         {
           "id": "I04.D02",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SYNTHETIC_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_provider_replay_v2.ReplayV2Tests.test_actual_inventory_and_duplicate_json",
+            "test_provider_replay_v2.ReplayV2Tests.test_resolved_object_bytes_and_shadow",
+            "test_provider_replay_v2.ReplayV2Tests.test_reject_symlink_and_nested_roots",
+            "test_provider_replay_v2.ReplayV2Tests.test_fresh_disjoint_roots"
+          ]
         },
         {
           "id": "I04.D03",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SYNTHETIC_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_provider_replay_v2.ReplayV2Tests.test_manifest_and_binary_exactness",
+            "test_provider_replay_v2.ReplayV2Tests.test_strict_ffbbp_and_version"
+          ]
         },
         {
           "id": "I04.D04",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SYNTHETIC_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_provider_replay_v2.ReplayV2Tests.test_raw_log_and_exit_binding",
+            "test_provider_replay_v2.ReplayV2Tests.test_manifest_and_binary_exactness"
+          ]
         },
         {
           "id": "I04.D05",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SYNTHETIC_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_provider_replay_v2.ReplayV2Tests.test_historical_roles_not_interchangeable",
+            "test_provider_replay_v2.ReplayV2Tests.test_selected_registry"
+          ]
         },
         {
           "id": "I04.D06",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SYNTHETIC_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_provider_replay_v2.ReplayV2Tests.test_strict_ffbbp_and_version",
+            "test_provider_replay_v2.ReplayV2Tests.test_exact_proposition_and_axioms",
+            "test_provider_replay_v2.ReplayV2Tests.test_no_new_authority"
+          ]
         }
-      ]
+      ],
+      "new_source_reconstructed": true,
+      "evidence_path": "research/post_v201/unified_integration/i04_local_replay_controls.v2.json"
     },
     {
       "id": "I05",
