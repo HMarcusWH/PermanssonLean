@@ -12,36 +12,55 @@
       "id": "I00",
       "prior_report": "REPORTED_PARTIAL",
       "source_recovered": false,
-      "current_status": "RECOVERY_BASELINE_OBSERVED_LOCAL_REPLAY_PENDING",
+      "current_status": "RECONSTRUCTED_SOURCE_SYNTHETIC_CONTROLS_PASS_CANONICAL_CHECKOUT_AND_REPLAYS_PENDING",
       "depends_on": [],
       "optional_research": false,
       "controls": [
         {
           "id": "I00.D01",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SYNTHETIC_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_unified_source_census.ContractTests.test_exact_identity",
+            "test_unified_source_census.ContractTests.test_stale_tree_or_head",
+            "test_unified_source_census.ContractTests.test_ordered_parents"
+          ]
         },
         {
           "id": "I00.D02",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SYNTHETIC_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_unified_source_census.ContractTests.test_protected_source_change_and_addition",
+            "test_unified_source_census.ContractTests.test_unapproved_source_edit_delete_mode",
+            "test_unified_source_census.ContractTests.test_root_append_binds_actual_module"
+          ]
         },
         {
           "id": "I00.D03",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SYNTHETIC_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_unified_source_census.ContractTests.test_historical_replay_rejects_enlarged_source"
+          ]
         },
         {
           "id": "I00.D04",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SYNTHETIC_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_unified_source_census.ContractTests.test_missing_mandatory_test_cannot_hide_behind_count",
+            "test_unified_source_census.ContractTests.test_plan_dependency_and_control_mutations"
+          ]
         },
         {
           "id": "I00.D05",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SYNTHETIC_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_unified_source_census.ContractTests.test_historical_claim_does_not_authorize_acceptance",
+            "test_unified_source_census.ContractTests.test_workflow_observation_not_independent_acceptance",
+            "test_unified_source_census.ContractTests.test_stale_or_wrong_run"
+          ]
         }
-      ]
+      ],
+      "new_source_reconstructed": true,
+      "evidence_path": "research/post_v201/unified_integration/i00_local_source_controls.v2.json"
     },
     {
       "id": "I01",
