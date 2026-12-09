@@ -1,0 +1,485 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:typed-exchange:v2",
+  "title": "Typed exact object, structural shape only",
+  "description": "The executable receiver checks canonical bytes, rational reduction, complete domains, exact mass and shape, finite-world validity, and profile intersection. Schema validity alone establishes none of these.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "boolean"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "rational"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 513,
+          "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "interval"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "lower": {
+          "type": "string",
+          "maxLength": 513,
+          "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+        },
+        "upper": {
+          "type": "string",
+          "maxLength": 513,
+          "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "lower",
+        "upper"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "matrix"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 513,
+              "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+            },
+            "maxItems": 24
+          },
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "shape",
+        "rows",
+        "columns",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "count_measure"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "atoms": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "string",
+                "maxLength": 513,
+                "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "maxItems": 131072
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "labels",
+        "atoms"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "finite_world"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "model": {
+          "type": "object",
+          "description": "Validated by the existing finite-world parser and canonical-data round trip."
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "model"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "reward"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 513,
+            "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+          },
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "labels",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "signed_score"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 513,
+            "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+          },
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "labels",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "raw_mass"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 513,
+            "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+          },
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "labels",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "subprobability"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 513,
+            "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+          },
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "labels",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "probability"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 513,
+            "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+          },
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "time",
+        "labels",
+        "values"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

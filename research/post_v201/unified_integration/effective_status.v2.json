@@ -118,7 +118,7 @@
       "id": "I02",
       "prior_report": "REPORTED_PARTIAL",
       "source_recovered": false,
-      "current_status": "NOT_RECONSTRUCTED",
+      "current_status": "RECONSTRUCTED_SOURCE_20_LOCAL_CONTROLS_PASS_INSTALLED_AND_PROVIDER_REPLAY_PENDING",
       "depends_on": [
         "I00",
         "I01"
@@ -127,35 +127,59 @@
       "controls": [
         {
           "id": "I02.D01",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_unified_wire_authority.WireTests.test_strict_json_duplicates",
+            "test_unified_wire_authority.WireTests.test_reduced_rational",
+            "test_unified_wire_authority.WireTests.test_exact_native_encoding"
+          ]
         },
         {
           "id": "I02.D02",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_unified_wire_authority.WireTests.test_utf16_codepoint_orders",
+            "test_unified_wire_authority.WireTests.test_unicode_and_shape_bounds"
+          ]
         },
         {
           "id": "I02.D03",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_unified_wire_authority.WireTests.test_matrix_permutations_independent",
+            "test_unified_wire_authority.WireTests.test_zero_dimensional_matrix",
+            "test_unified_wire_authority.WireTests.test_axes_and_shape_rejected"
+          ]
         },
         {
           "id": "I02.D04",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_unified_wire_authority.WireTests.test_boolean_null_absent_integer",
+            "test_unified_wire_authority.WireTests.test_no_fabricated_lean_or_authority_fields"
+          ]
         },
         {
           "id": "I02.D05",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_unified_wire_authority.WireTests.test_count_atom_order_and_scale_preserved",
+            "test_unified_wire_authority.WireTests.test_raw_not_normalized",
+            "test_unified_wire_authority.WireTests.test_complete_probabilities_and_signed_rewards"
+          ]
         },
         {
           "id": "I02.D06",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_unified_wire_authority.WireTests.test_modes_never_award_authority",
+            "test_unified_wire_authority.WireTests.test_conditional_and_discharge_references",
+            "test_unified_wire_authority.WireTests.test_axiom_policy_and_mode_separation"
+          ]
         }
-      ]
+      ],
+      "new_source_reconstructed": true,
+      "evidence_path": "research/post_v201/unified_integration/i02_local_wire_controls.v2.json"
     },
     {
       "id": "I03",

@@ -1,0 +1,64 @@
+{
+  "format": "Permansson.Research.FoundationalPolicy.v2",
+  "status": "INACTIVE_CONTRACT_CANDIDATE",
+  "legacy_profiles_unchanged": true,
+  "native_wire_profiles": [
+    "Permansson.App.TypedRationalJCS.v1",
+    "Encabulator2.ExactIndentedUTF8.v1"
+  ],
+  "mapping": "Permansson.App.ExactObject.v2",
+  "shared_kinds": [
+    "interval",
+    "matrix",
+    "reward",
+    "raw_mass",
+    "subprobability",
+    "probability",
+    "count_measure"
+  ],
+  "local_only_kinds": [
+    "boolean",
+    "rational",
+    "signed_score",
+    "finite_world"
+  ],
+  "modes": [
+    "native_numeric",
+    "native_closed",
+    "native_conditional",
+    "source_lean",
+    "receiving_lean",
+    "evidence_reference",
+    "unsupported"
+  ],
+  "receiver_owned": true,
+  "strict_axiom_sets": {
+    "HMarcusWH/FFBBP": [],
+    "HMarcusWH/PermanssonLean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "authority": {
+    "origin_authenticated": false,
+    "permission_to_execute": false,
+    "independent_acceptance": false,
+    "release_authorized": false,
+    "empirical_identification": false
+  },
+  "limits": {
+    "wire_bytes": 1048576,
+    "nodes": 131072,
+    "depth": 12,
+    "axis": 24,
+    "rational_digits_per_side": 256
+  },
+  "nonclaims": [
+    "Wire conversion is not source or receiving Lean proof.",
+    "Foreign native execution has not occurred.",
+    "Discharge references are not proven discharges.",
+    "Finite world is validated against its existing canonical parser, not inferred.",
+    "The foreign profile covers the documented shared pilot only."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "format": "Permansson.Research.I02LocalControls.v2",
+  "parent_checkpoint": "7c91aed80ed920ab700b8ecfbee5da211d1d1d55",
+  "scope": "isolated source-level CPython 3.13 tests with exact prior dependency bytes; not a genuine checkout, installed distribution, foreign execution or Lean replay",
+  "files": [
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py",
+      "size": 16006,
+      "sha256": "2df4ecee7cc652b1a8cf4df8ef9d0607fc3e1695b9d159587d0f1d08f82abbce",
+      "git_blob_sha1": "1f405a837139e31bca103178fa6437e58bb268e2"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/data/schemas/typed_exchange.v2.schema.json",
+      "size": 10799,
+      "sha256": "27892fa9d2b1e9718d5477177f05c4bb55e00e7f79cb0536983e25c4d155f3b9",
+      "git_blob_sha1": "14eee887bf8dd3ba7ce149c483468672bc293959"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/data/schemas/provider_execution.v2.schema.json",
+      "size": 16359,
+      "sha256": "5d1b01d3348c4dd5093421274abc59c5befee915b6575a4fc5c00294fb18c939",
+      "git_blob_sha1": "55226d9a813318b8f34ea1325a7c5697eea58900"
+    },
+    {
+      "path": "research/post_v201/compatibility/foundational_policy.v2.json",
+      "size": 1582,
+      "sha256": "82f84850f57c5ce49c5ad95c5f6ee927c30322216a73aa7040c2ad2a508dbdc4",
+      "git_blob_sha1": "00642d7327210c2f2e040e1d642367e2045a3646"
+    },
+    {
+      "path": "verification/research/test_unified_wire_authority.py",
+      "size": 12514,
+      "sha256": "4d8dc555985cc2920edbc6b3b9bbfb2faa4880c3ce9834032b5dbd2a53fe116e",
+      "git_blob_sha1": "b89b7352b5aa389d66c2d2bc27adf3260b9d3b36"
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_unified_wire_schema_v2.py",
+      "size": 1822,
+      "sha256": "eef5ea39e785247f4aee6a6187799559d5ce61bd44fa8edc7db95050905b9d3b",
+      "git_blob_sha1": "b7ba1585fd0d21c8db8c61ab2e76e152958296a9"
+    }
+  ],
+  "execution": {
+    "scope": "isolated source-level CPython 3.13 tests with exact prior dependency bytes; not a genuine checkout, installed distribution, foreign execution or Lean replay",
+    "test_ids": [
+      "test_unified_wire_authority.WireTests.test_actual_finite_world_canonical_parser",
+      "test_unified_wire_authority.WireTests.test_axes_and_shape_rejected",
+      "test_unified_wire_authority.WireTests.test_axiom_policy_and_mode_separation",
+      "test_unified_wire_authority.WireTests.test_boolean_null_absent_integer",
+      "test_unified_wire_authority.WireTests.test_complete_probabilities_and_signed_rewards",
+      "test_unified_wire_authority.WireTests.test_conditional_and_discharge_references",
+      "test_unified_wire_authority.WireTests.test_count_atom_order_and_scale_preserved",
+      "test_unified_wire_authority.WireTests.test_exact_native_encoding",
+      "test_unified_wire_authority.WireTests.test_matrix_permutations_independent",
+      "test_unified_wire_authority.WireTests.test_modes_never_award_authority",
+      "test_unified_wire_authority.WireTests.test_no_fabricated_lean_or_authority_fields",
+      "test_unified_wire_authority.WireTests.test_policy_inactive_and_source_limits",
+      "test_unified_wire_authority.WireTests.test_raw_not_normalized",
+      "test_unified_wire_authority.WireTests.test_reduced_rational",
+      "test_unified_wire_authority.WireTests.test_strict_json_duplicates",
+      "test_unified_wire_authority.WireTests.test_unicode_and_shape_bounds",
+      "test_unified_wire_authority.WireTests.test_utf16_codepoint_orders",
+      "test_unified_wire_authority.WireTests.test_witness_tamper_and_receiver_subject",
+      "test_unified_wire_authority.WireTests.test_zero_dimensional_matrix",
+      "test_unified_wire_schema_v2.WireSchemaTests.test_schema_structure_and_runtime_separate"
+    ],
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "log": "test_actual_finite_world_canonical_parser (test_unified_wire_authority.WireTests.test_actual_finite_world_canonical_parser) ... ok\ntest_axes_and_shape_rejected (test_unified_wire_authority.WireTests.test_axes_and_shape_rejected) ... ok\ntest_axiom_policy_and_mode_separation (test_unified_wire_authority.WireTests.test_axiom_policy_and_mode_separation) ... ok\ntest_boolean_null_absent_integer (test_unified_wire_authority.WireTests.test_boolean_null_absent_integer) ... ok\ntest_complete_probabilities_and_signed_rewards (test_unified_wire_authority.WireTests.test_complete_probabilities_and_signed_rewards) ... ok\ntest_conditional_and_discharge_references (test_unified_wire_authority.WireTests.test_conditional_and_discharge_references) ... ok\ntest_count_atom_order_and_scale_preserved (test_unified_wire_authority.WireTests.test_count_atom_order_and_scale_preserved) ... ok\ntest_exact_native_encoding (test_unified_wire_authority.WireTests.test_exact_native_encoding) ... ok\ntest_matrix_permutations_independent (test_unified_wire_authority.WireTests.test_matrix_permutations_independent) ... ok\ntest_modes_never_award_authority (test_unified_wire_authority.WireTests.test_modes_never_award_authority) ... ok\ntest_no_fabricated_lean_or_authority_fields (test_unified_wire_authority.WireTests.test_no_fabricated_lean_or_authority_fields) ... ok\ntest_policy_inactive_and_source_limits (test_unified_wire_authority.WireTests.test_policy_inactive_and_source_limits) ... ok\ntest_raw_not_normalized (test_unified_wire_authority.WireTests.test_raw_not_normalized) ... ok\ntest_reduced_rational (test_unified_wire_authority.WireTests.test_reduced_rational) ... ok\ntest_strict_json_duplicates (test_unified_wire_authority.WireTests.test_strict_json_duplicates) ... ok\ntest_unicode_and_shape_bounds (test_unified_wire_authority.WireTests.test_unicode_and_shape_bounds) ... ok\ntest_utf16_codepoint_orders (test_unified_wire_authority.WireTests.test_utf16_codepoint_orders) ... ok\ntest_witness_tamper_and_receiver_subject (test_unified_wire_authority.WireTests.test_witness_tamper_and_receiver_subject) ... ok\ntest_zero_dimensional_matrix (test_unified_wire_authority.WireTests.test_zero_dimensional_matrix) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.098s\n\nOK\ntest_schema_structure_and_runtime_separate (test_unified_wire_schema_v2.WireSchemaTests.test_schema_structure_and_runtime_separate) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.039s\n\nOK\n",
+    "log_sha256": "9f77c860799b39833ed3f6733ab6951f5282c71335cac1cfabceda35ad005278",
+    "dependency_capsule": {
+      "apps/permansson/application-successor/src/permansson_app/errors.py": {
+        "blob": "4ad1889909303b2e4633a1176af7451d7eafa316",
+        "sha256": "3451809364c06d3140f29518197cca069e055f27b9a7400d00eee34a99ffbd62"
+      },
+      "apps/permansson/application-successor/src/permansson_app/identity.py": {
+        "blob": "eaf0e4c2ce348df50c1b1b9cc46b30d08ac1b5d9",
+        "sha256": "21a59b8315256b78aafc654dff534b308607fcacc2f132e9c7a3397c59165cd4"
+      },
+      "apps/permansson/application-successor/src/permansson_app/strict_json.py": {
+        "blob": "9a43f7327cac218a9f858b40b2f731f028b9eb91",
+        "sha256": "a31e0623426c73c6380bf3aa8f61fefb553fe1f80f2f9e9b43b13b84e6100ad6"
+      },
+      "apps/permansson/application-successor/src/permansson_app/versioning.py": {
+        "blob": "018c9a126c7b9c2328deaf98c3777a6b67b6e614",
+        "sha256": "db6e57c4774b4becad946ed0eec90a8acf21dab16a1f3a1ca2a048ad74aa872f"
+      },
+      "apps/permansson/application-successor/src/permansson_app/finite_world.py": {
+        "blob": "aba8601c8290fa597106af6e50e634e0ba0b29b9",
+        "sha256": "6e823d6964de705d2e50ae8504e67a3da78bf8013a15a0c7462e3f27c9414030"
+      }
+    },
+    "full_ci_executed": false
+  },
+  "dependency_git_blobs_checked_against_actual_tree": true,
+  "independent_acceptance": false,
+  "production_activation": false,
+  "publication_authorized": false
+}
