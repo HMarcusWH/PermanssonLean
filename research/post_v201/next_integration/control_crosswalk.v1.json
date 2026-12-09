@@ -1,0 +1,858 @@
+[
+  {
+    "id": "N00.D01",
+    "frozen_method": "test_moved_head",
+    "discovered": [
+      "test_next_integration_inventory.BaselineTests.test_moved_head"
+    ]
+  },
+  {
+    "id": "N00.D02",
+    "frozen_method": "test_foreign_tree",
+    "discovered": [
+      "test_next_integration_inventory.BaselineTests.test_foreign_tree"
+    ]
+  },
+  {
+    "id": "N00.D03",
+    "frozen_method": "test_stale_ci_receipt",
+    "discovered": [
+      "test_next_integration_inventory.BaselineTests.test_stale_ci_receipt"
+    ]
+  },
+  {
+    "id": "N00.D04",
+    "frozen_method": "test_unresolved_provider_type",
+    "discovered": [
+      "test_next_integration_qualification.QualificationTests.test_unresolved_provider_type"
+    ]
+  },
+  {
+    "id": "N00.D05",
+    "frozen_method": "test_missing_discovered_test",
+    "discovered": [
+      "test_next_integration_qualification.QualificationTests.test_missing_discovered_test"
+    ]
+  },
+  {
+    "id": "N00.D06",
+    "frozen_method": "test_protected_source_changed",
+    "discovered": [
+      "test_next_integration_inventory.BaselineTests.test_protected_source_changed"
+    ]
+  },
+  {
+    "id": "N01.D01",
+    "frozen_method": "test_both_nonzero_budgets",
+    "discovered": [
+      "test_equilibrium_transport_generic.EquilibriumTransportTests.test_both_nonzero_budgets"
+    ]
+  },
+  {
+    "id": "N01.D02",
+    "frozen_method": "test_all_tied_versus_unverified_gap",
+    "discovered": [
+      "test_equilibrium_transport_generic.EquilibriumTransportTests.test_all_tied_versus_unverified_gap"
+    ]
+  },
+  {
+    "id": "N01.D03",
+    "frozen_method": "test_equal_marginals_with_different_correlated_joint_law",
+    "discovered": [
+      "test_equilibrium_transport_generic.EquilibriumTransportTests.test_equal_marginals_with_different_correlated_joint_law"
+    ]
+  },
+  {
+    "id": "N01.D04",
+    "frozen_method": "test_dropped_comparison_start",
+    "discovered": [
+      "test_equilibrium_transport_generic.EquilibriumTransportTests.test_dropped_comparison_start"
+    ]
+  },
+  {
+    "id": "N01.D05",
+    "frozen_method": "test_swapped_actor_order",
+    "discovered": [
+      "test_equilibrium_transport_generic.EquilibriumTransportTests.test_swapped_actor_order"
+    ]
+  },
+  {
+    "id": "N01.D06",
+    "frozen_method": "test_wrong_property_horizon",
+    "discovered": [
+      "test_equilibrium_transport_generic.EquilibriumTransportTests.test_wrong_property_horizon"
+    ]
+  },
+  {
+    "id": "N01.D07",
+    "frozen_method": "test_changed_p_disguised_as_strategic_intervention",
+    "discovered": [
+      "test_equilibrium_transport_generic.EquilibriumTransportTests.test_changed_p_disguised_as_strategic_intervention"
+    ]
+  },
+  {
+    "id": "N01.D08",
+    "frozen_method": "test_regret_without_verified_reference_distance",
+    "discovered": [
+      "test_equilibrium_transport_generic.EquilibriumTransportTests.test_regret_without_verified_reference_distance"
+    ]
+  },
+  {
+    "id": "N02.D01",
+    "frozen_method": "test_same_readout_and_baseline_future_but_different_intervention_future",
+    "discovered": [
+      "test_history_signature.Signatures.test_same_readout_and_baseline_future_but_different_intervention_future"
+    ]
+  },
+  {
+    "id": "N02.D02",
+    "frozen_method": "test_same_marginals_different_marked_law",
+    "discovered": [
+      "test_history_signature.Signatures.test_same_marginals_different_marked_law"
+    ]
+  },
+  {
+    "id": "N02.D03",
+    "frozen_method": "test_missing_label",
+    "discovered": [
+      "test_history_signature.Signatures.test_missing_label"
+    ]
+  },
+  {
+    "id": "N02.D04",
+    "frozen_method": "test_null_undefined_conditional_history",
+    "discovered": [
+      "test_history_signature.Signatures.test_null_undefined_conditional_history"
+    ]
+  },
+  {
+    "id": "N02.D05",
+    "frozen_method": "test_different_remaining_horizons",
+    "discovered": [
+      "test_history_signature.Signatures.test_different_remaining_horizons"
+    ]
+  },
+  {
+    "id": "N02.D06",
+    "frozen_method": "test_distinct_readouts_with_zero_future_law_distance",
+    "discovered": [
+      "test_history_signature.Signatures.test_distinct_readouts_with_zero_future_law_distance"
+    ]
+  },
+  {
+    "id": "N03.D01",
+    "frozen_method": "test_one_horizon_equality_fails_at_longer_horizon",
+    "discovered": [
+      "test_history_refinement.Refinement.test_one_horizon_equality_fails_at_longer_horizon"
+    ]
+  },
+  {
+    "id": "N03.D02",
+    "frozen_method": "test_missing_successor_label",
+    "discovered": [
+      "test_history_refinement.Refinement.test_missing_successor_label"
+    ]
+  },
+  {
+    "id": "N03.D03",
+    "frozen_method": "test_unstable_partition",
+    "discovered": [
+      "test_history_refinement.Refinement.test_unstable_partition"
+    ]
+  },
+  {
+    "id": "N03.D04",
+    "frozen_method": "test_wrong_quotient_class_masses",
+    "discovered": [
+      "test_history_refinement.Refinement.test_wrong_quotient_class_masses"
+    ]
+  },
+  {
+    "id": "N03.D05",
+    "frozen_method": "test_property_depends_on_a_hidden_mark",
+    "discovered": [
+      "test_history_refinement.Refinement.test_property_depends_on_a_hidden_mark"
+    ]
+  },
+  {
+    "id": "N03.D06",
+    "frozen_method": "test_incomplete_comparison_image",
+    "discovered": [
+      "test_history_refinement.Refinement.test_incomplete_comparison_image"
+    ]
+  },
+  {
+    "id": "N04.D01",
+    "frozen_method": "test_decorative_unreachable_variation",
+    "discovered": [
+      "test_descriptor_richness.RichnessControls.test_decorative_unreachable_variation"
+    ]
+  },
+  {
+    "id": "N04.D02",
+    "frozen_method": "test_time_zero_only_variation",
+    "discovered": [
+      "test_descriptor_richness.RichnessControls.test_time_zero_only_variation"
+    ]
+  },
+  {
+    "id": "N04.D03",
+    "frozen_method": "test_fair_reset_chain",
+    "discovered": [
+      "test_descriptor_richness.RichnessControls.test_fair_reset_chain"
+    ]
+  },
+  {
+    "id": "N04.D04",
+    "frozen_method": "test_mixed_absorbing_classes_vs_pathwise_richness",
+    "discovered": [
+      "test_descriptor_richness.RichnessControls.test_mixed_absorbing_classes_vs_pathwise_richness"
+    ]
+  },
+  {
+    "id": "N04.D05",
+    "frozen_method": "test_meaningful_constant_fixed_point",
+    "discovered": [
+      "test_descriptor_richness.RichnessControls.test_meaningful_constant_fixed_point"
+    ]
+  },
+  {
+    "id": "N04.D06",
+    "frozen_method": "test_missing_original_basin_start",
+    "discovered": [
+      "test_descriptor_richness.RichnessControls.test_missing_original_basin_start"
+    ]
+  },
+  {
+    "id": "N05.D01",
+    "frozen_method": "test_zero_negative_clock_rate_rejected",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_boundary_and_malformed_requests"
+    ]
+  },
+  {
+    "id": "N05.D02",
+    "frozen_method": "test_q_0_with_virtual_ticks",
+    "discovered": [
+      "test_uniform_clock_boundaries.ClockBoundaries.test_self_loop_ticks_are_not_state_jumps"
+    ]
+  },
+  {
+    "id": "N05.D03",
+    "frozen_method": "test_two_state_analytical_marginal",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_return_between_observations"
+    ]
+  },
+  {
+    "id": "N05.D04",
+    "frozen_method": "test_nonstochastic_kernel",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_boundary_and_malformed_requests"
+    ]
+  },
+  {
+    "id": "N05.D05",
+    "frozen_method": "test_invalid_dominating_rate",
+    "discovered": [
+      "test_uniform_clock_boundaries.ClockBoundaries.test_invalid_dominating_rate"
+    ]
+  },
+  {
+    "id": "N05.D06",
+    "frozen_method": "test_time_zero_and_semigroup_identities",
+    "discovered": [
+      "test_ct_interval_lean.TestCTReceiving.test_ct_marginal_path_and_signed_interval_receivers"
+    ]
+  },
+  {
+    "id": "N06.D01",
+    "frozen_method": "test_self_loop_ticks_are_not_state_jumps",
+    "discovered": [
+      "test_uniform_clock_boundaries.ClockBoundaries.test_self_loop_ticks_are_not_state_jumps"
+    ]
+  },
+  {
+    "id": "N06.D02",
+    "frozen_method": "test_invalid_dependence_of_kernel_on_arrival_times",
+    "discovered": [
+      "test_uniform_clock_boundaries.ClockBoundaries.test_invalid_dependence_of_kernel_on_arrival_times"
+    ]
+  },
+  {
+    "id": "N06.D03",
+    "frozen_method": "test_clock_dependent_policy_unsupported",
+    "discovered": [
+      "test_uniform_clock_boundaries.ClockBoundaries.test_invalid_dependence_of_kernel_on_arrival_times"
+    ]
+  },
+  {
+    "id": "N06.D04",
+    "frozen_method": "test_no_positive_finite_deterministic_tick_bound",
+    "discovered": [
+      "test_ct_interval_lean.TestCTReceiving.test_ct_marginal_path_and_signed_interval_receivers"
+    ]
+  },
+  {
+    "id": "N06.D05",
+    "frozen_method": "test_same_visible_path_different_marks",
+    "discovered": [
+      "test_ct_interval_lean.TestCTReceiving.test_ct_marginal_path_and_signed_interval_receivers"
+    ]
+  },
+  {
+    "id": "N07.D01",
+    "frozen_method": "test_outside_start_and_t_0",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_time_zero_and_mask",
+      "test_ct_killed_port.KilledPathReceiving.test_actual_retention_enclosure_and_false_upper_bound"
+    ]
+  },
+  {
+    "id": "N07.D02",
+    "frozen_method": "test_absorbing_region",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_absorbing_and_asymmetric"
+    ]
+  },
+  {
+    "id": "N07.D03",
+    "frozen_method": "test_return_between_sampled_times",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_return_between_observations"
+    ]
+  },
+  {
+    "id": "N07.D04",
+    "frozen_method": "test_tiny_positive_leakage",
+    "discovered": [
+      "test_uniform_clock_boundaries.ClockBoundaries.test_tiny_positive_leakage"
+    ]
+  },
+  {
+    "id": "N07.D05",
+    "frozen_method": "test_zero_exits_infinite_expectation",
+    "discovered": [
+      "test_ct_interval_lean.TestCTReceiving.test_ct_marginal_path_and_signed_interval_receivers"
+    ]
+  },
+  {
+    "id": "N07.D06",
+    "frozen_method": "test_renormalized_killed_mass",
+    "discovered": [
+      "test_ct_killed_port.KilledPathReceiving.test_actual_retention_enclosure_and_false_upper_bound",
+      "test_uniform_clock_boundaries.ClockBoundaries.test_unsampled_exit_is_not_a_renormalized_killed_row"
+    ]
+  },
+  {
+    "id": "N08.D01",
+    "frozen_method": "test_zero_time_error",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_error_and_role_specific_margin"
+    ]
+  },
+  {
+    "id": "N08.D02",
+    "frozen_method": "test_nonzero_initial_mismatch",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_error_and_role_specific_margin"
+    ]
+  },
+  {
+    "id": "N08.D03",
+    "frozen_method": "test_separate_nonzero_baseline_intervention_errors",
+    "discovered": [
+      "test_ct_budget_receiving.BudgetPort.test_literal_two_leg_window_receiver"
+    ]
+  },
+  {
+    "id": "N08.D04",
+    "frozen_method": "test_same_k_but_different_deterministic_action_marks",
+    "discovered": [
+      "test_ct_robustness_lean.RobustnessProofs.test_actual_stopped_laws"
+    ]
+  },
+  {
+    "id": "N08.D05",
+    "frozen_method": "test_changed_clock_rate",
+    "discovered": [
+      "test_uniform_clock_boundaries.ClockBoundaries.test_different_clocks"
+    ]
+  },
+  {
+    "id": "N08.D06",
+    "frozen_method": "test_wrong_normalized_score",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_boundary_and_malformed_requests"
+    ]
+  },
+  {
+    "id": "N08.D07",
+    "frozen_method": "test_finite_survival_used_as_infinite_invariance",
+    "discovered": [
+      "test_uniform_clock_boundaries.ClockBoundaries.test_finite_survival_used_as_infinite_invariance"
+    ]
+  },
+  {
+    "id": "N09.D01",
+    "frozen_method": "test_unequal_true_jump_holding_rates",
+    "discovered": [
+      "test_ct_occupation_lean.CalendarOccupationProofs.test_actual_class_occupations",
+      "test_uniform_clock_boundaries.ClockBoundaries.test_unequal_true_jump_holding_rates"
+    ]
+  },
+  {
+    "id": "N09.D02",
+    "frozen_method": "test_periodic_skeleton",
+    "discovered": [
+      "test_ct_occupation_lean.CalendarOccupationProofs.test_actual_class_occupations",
+      "test_uniform_clock_boundaries.ClockBoundaries.test_periodic_skeleton_and_multichain_mixture"
+    ]
+  },
+  {
+    "id": "N09.D03",
+    "frozen_method": "test_multichain_mixture",
+    "discovered": [
+      "test_ct_occupation_lean.CalendarOccupationProofs.test_actual_class_occupations",
+      "test_uniform_clock_boundaries.ClockBoundaries.test_periodic_skeleton_and_multichain_mixture"
+    ]
+  },
+  {
+    "id": "N09.D04",
+    "frozen_method": "test_different_clocks",
+    "discovered": [
+      "test_uniform_clock_boundaries.ClockBoundaries.test_different_clocks"
+    ]
+  },
+  {
+    "id": "N09.D05",
+    "frozen_method": "test_lost_marks",
+    "discovered": [
+      "test_ct_robustness_lean.RobustnessProofs.test_actual_stopped_laws"
+    ]
+  },
+  {
+    "id": "N09.D06",
+    "frozen_method": "test_tick_based_property_falsely_treated_as_time_based",
+    "discovered": [
+      "test_ct_occupation_lean.CalendarOccupationProofs.test_actual_class_occupations",
+      "test_uniform_clock_boundaries.ClockBoundaries.test_tick_based_property_falsely_treated_as_time_based"
+    ]
+  },
+  {
+    "id": "N10.D01",
+    "frozen_method": "test_t_0",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_time_zero_and_mask"
+    ]
+  },
+  {
+    "id": "N10.D02",
+    "frozen_method": "test_large_lambda_t_and_exhausted_truncation_budget",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_boundary_and_malformed_requests"
+    ]
+  },
+  {
+    "id": "N10.D03",
+    "frozen_method": "test_n_2_lambda_t",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_boundary_and_malformed_requests"
+    ]
+  },
+  {
+    "id": "N10.D04",
+    "frozen_method": "test_negative_exponential_reciprocal_coarse_bracket",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_scope_and_strict_threshold"
+    ]
+  },
+  {
+    "id": "N10.D05",
+    "frozen_method": "test_signed_score_outside_0_1",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_signed_score_and_tail"
+    ]
+  },
+  {
+    "id": "N10.D06",
+    "frozen_method": "test_straddling_strict_threshold",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_scope_and_strict_threshold"
+    ]
+  },
+  {
+    "id": "N10.D07",
+    "frozen_method": "test_invalid_tail",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_forgery_and_subject_rebinding",
+      "test_ct_killed_port.KilledPathReceiving.test_actual_retention_enclosure_and_false_upper_bound"
+    ]
+  },
+  {
+    "id": "N10.D08",
+    "frozen_method": "test_wrong_property_clock",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_receiving_subject"
+    ]
+  },
+  {
+    "id": "N10.D09",
+    "frozen_method": "test_unqualified_backend_or_overflow",
+    "discovered": [
+      "test_ct_interval.TestUniformization.test_boundary_and_malformed_requests"
+    ]
+  },
+  {
+    "id": "N11.D01",
+    "frozen_method": "test_future_hidden_information_read",
+    "discovered": [
+      "test_observable_information.InformationControls.test_future_hidden_information_read"
+    ]
+  },
+  {
+    "id": "N11.D02",
+    "frozen_method": "test_wrong_initial_observation_or_terminal_index",
+    "discovered": [
+      "test_observable_information.InformationControls.test_wrong_initial_observation_or_terminal_index"
+    ]
+  },
+  {
+    "id": "N11.D03",
+    "frozen_method": "test_hidden_menu_conflict",
+    "discovered": [
+      "test_composition_belief_feasibility.HiddenSupportTests.test_empty_common_menu_not_zero_reward"
+    ]
+  },
+  {
+    "id": "N11.D04",
+    "frozen_method": "test_zero_probability_branch",
+    "discovered": [
+      "test_composition_belief_feasibility.HiddenSupportTests.test_impossible_branches_are_not_policies"
+    ]
+  },
+  {
+    "id": "N11.D05",
+    "frozen_method": "test_no_blind_policy_vs_zero_value",
+    "discovered": [
+      "test_observable_information.InformationControls.test_no_blind_policy_vs_zero_value"
+    ]
+  },
+  {
+    "id": "N11.D06",
+    "frozen_method": "test_observation_enters_u_when_contract_says_held_fixed",
+    "discovered": [
+      "test_observable_information.InformationControls.test_observation_enters_u_when_contract_says_held_fixed"
+    ]
+  },
+  {
+    "id": "N12.D01",
+    "frozen_method": "test_impossible_finite_branch_not_normalized",
+    "discovered": [
+      "test_next06_reachable_completion_belief.ReachableCompletionBelief.test_no_false_zero_denominator"
+    ]
+  },
+  {
+    "id": "N12.D02",
+    "frozen_method": "test_nonatomic_zero_mass_singleton_not_discarded",
+    "discovered": [
+      "test_observable_information.InformationControls.test_null_singleton_exception_and_continuity"
+    ]
+  },
+  {
+    "id": "N12.D03",
+    "frozen_method": "test_changed_intervention_marginal_and_exceptional_sets",
+    "discovered": [
+      "test_observable_information.InformationControls.test_null_singleton_exception_and_continuity"
+    ]
+  },
+  {
+    "id": "N12.D04",
+    "frozen_method": "test_same_current_posterior_different_hidden_event_monitor",
+    "discovered": [
+      "test_observe_first_residence.ObserveFirstResidenceTests.test_hidden_retry_after_failed_first_entry"
+    ]
+  },
+  {
+    "id": "N12.D05",
+    "frozen_method": "test_nonnegative_unnormalized_forward_mass",
+    "discovered": [
+      "test_observable_information.InformationControls.test_nonnegative_unnormalized_forward_mass"
+    ]
+  },
+  {
+    "id": "N12.D06",
+    "frozen_method": "test_pointwise_uniform_claim_substituted_for_a_e_claim",
+    "discovered": [
+      "test_observable_information.InformationControls.test_null_singleton_exception_and_continuity"
+    ]
+  },
+  {
+    "id": "N13.D01",
+    "frozen_method": "test_negative_rewards",
+    "discovered": [
+      "test_composition_belief_feasibility.HiddenSupportTests.test_dead_continuation_does_not_win_signed_objective"
+    ]
+  },
+  {
+    "id": "N13.D02",
+    "frozen_method": "test_action_ties",
+    "discovered": [
+      "test_observable_information.InformationControls.test_action_ties"
+    ]
+  },
+  {
+    "id": "N13.D03",
+    "frozen_method": "test_no_admissible_continuation",
+    "discovered": [
+      "test_composition_belief_feasibility.HiddenSupportTests.test_empty_common_menu_not_zero_reward"
+    ]
+  },
+  {
+    "id": "N13.D04",
+    "frozen_method": "test_illegal_hidden_state_policy",
+    "discovered": [
+      "test_observable_information.InformationControls.test_future_hidden_information_read"
+    ]
+  },
+  {
+    "id": "N13.D05",
+    "frozen_method": "test_wrong_chronology",
+    "discovered": [
+      "test_observable_information.InformationControls.test_wrong_initial_observation_or_terminal_index"
+    ]
+  },
+  {
+    "id": "N13.D06",
+    "frozen_method": "test_unsupported_weak_feller_inference",
+    "discovered": [
+      "test_observable_information.InformationControls.test_null_singleton_exception_and_continuity"
+    ]
+  },
+  {
+    "id": "N13.D07",
+    "frozen_method": "test_blind_value_missing",
+    "discovered": [
+      "test_composition_belief_feasibility.HiddenSupportTests.test_observation_feasible_without_blind_sequence"
+    ]
+  },
+  {
+    "id": "N14.D01",
+    "frozen_method": "test_observationally_identical_different_intervention_effects",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_equal_observation_different_effect_and_full_start_domain"
+    ]
+  },
+  {
+    "id": "N14.D02",
+    "frozen_method": "test_opposite_signs_with_positive_absolute_gap",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_equal_observation_different_effect_and_full_start_domain"
+    ]
+  },
+  {
+    "id": "N14.D03",
+    "frozen_method": "test_arbitrarily_small_positive_effects",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_small_positive_and_zero"
+    ]
+  },
+  {
+    "id": "N14.D04",
+    "frozen_method": "test_empty_set",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_empty_incompatible_intersection"
+    ]
+  },
+  {
+    "id": "N14.D05",
+    "frozen_method": "test_missing_model_start",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_model_start_and_label_totality"
+    ]
+  },
+  {
+    "id": "N14.D06",
+    "frozen_method": "test_same_represented_law_different_raw_count_scale",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_raw_count_scale_and_multiplicity"
+    ]
+  },
+  {
+    "id": "N14.D07",
+    "frozen_method": "test_invalid_intervention_label",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_model_start_and_label_totality"
+    ]
+  },
+  {
+    "id": "N15.D01",
+    "frozen_method": "test_dependent_samples_mislabeled_iid",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_false_iid_missing_category_posterior_or_sample_size"
+    ]
+  },
+  {
+    "id": "N15.D02",
+    "frozen_method": "test_missing_row_category_or_unknown_label",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_false_iid_missing_category_posterior_or_sample_size"
+    ]
+  },
+  {
+    "id": "N15.D03",
+    "frozen_method": "test_empty_incompatible_intersection",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_empty_incompatible_intersection"
+    ]
+  },
+  {
+    "id": "N15.D04",
+    "frozen_method": "test_after_known_freeze",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_prospective_and_retrospective"
+    ]
+  },
+  {
+    "id": "N15.D05",
+    "frozen_method": "test_posterior_mistaken_for_confidence_set",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_false_iid_missing_category_posterior_or_sample_size"
+    ]
+  },
+  {
+    "id": "N15.D06",
+    "frozen_method": "test_coverage_without_identification",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_coverage_without_identification"
+    ]
+  },
+  {
+    "id": "N15.D07",
+    "frozen_method": "test_wrong_multiplicity_correction",
+    "discovered": [
+      "test_identification_coverage.IdentifiedSetTests.test_raw_count_scale_and_multiplicity"
+    ]
+  },
+  {
+    "id": "N16.D01",
+    "frozen_method": "test_unresolved_interval_promoted",
+    "discovered": [
+      "test_next_candidate_integration.CandidateIntegrationTests.test_unresolved_interval_promoted"
+    ]
+  },
+  {
+    "id": "N16.D02",
+    "frozen_method": "test_wrong_receipt_subject_premise",
+    "discovered": [
+      "test_next_candidate_integration.CandidateIntegrationTests.test_wrong_receipt_subject_premise"
+    ]
+  },
+  {
+    "id": "N16.D03",
+    "frozen_method": "test_missing_native_provider",
+    "discovered": [
+      "test_composition_complete_belief_emit.CompleteBeliefEmitTests.test_law_swap_and_missing_provider"
+    ]
+  },
+  {
+    "id": "N16.D04",
+    "frozen_method": "test_forged_signature_replay",
+    "discovered": [
+      "test_next_candidate_integration.CandidateIntegrationTests.test_forged_signature_replay"
+    ]
+  },
+  {
+    "id": "N16.D05",
+    "frozen_method": "test_unknown_capability",
+    "discovered": [
+      "test_next_candidate_integration.CandidateIntegrationTests.test_unknown_capability"
+    ]
+  },
+  {
+    "id": "N16.D06",
+    "frozen_method": "test_partial_dag_failure",
+    "discovered": [
+      "test_native_finite_graph.NativeGraphTests.test_reject_rehashed_parent_and_promoted_or_foreign_result",
+      "test_native_finite_graph.NativeWorkerTests.test_exhaustion_leaves_no_artifact",
+      "test_next_candidate_integration.CandidateIntegrationTests.test_partial_dag_failure"
+    ]
+  },
+  {
+    "id": "N16.D07",
+    "frozen_method": "test_aggregate_descendant_budget_bypass",
+    "discovered": [
+      "test_native_finite_graph.NativeWorkerTests.test_no_descendants_after_filter"
+    ]
+  },
+  {
+    "id": "N16.D08",
+    "frozen_method": "test_old_registry_changed",
+    "discovered": [
+      "test_next_integration_inventory.BaselineTests.test_protected_source_changed"
+    ]
+  },
+  {
+    "id": "N16.D09",
+    "frozen_method": "test_unqualified_os_architecture",
+    "discovered": [
+      "test_next_candidate_integration.CandidateIntegrationTests.test_unqualified_os_architecture"
+    ]
+  },
+  {
+    "id": "N16.D10",
+    "frozen_method": "test_changed_historical_source_timing",
+    "discovered": [
+      "test_domain_imports.ClockTests.test_cutoff_uses_known_at"
+    ]
+  },
+  {
+    "id": "N17.D01",
+    "frozen_method": "test_skipped_xfail_missing_mandatory_test",
+    "discovered": [
+      "test_next_integration_qualification.QualificationTests.test_skipped_xfail_missing_mandatory_test"
+    ]
+  },
+  {
+    "id": "N17.D02",
+    "frozen_method": "test_stale_synthetic_commit",
+    "discovered": [
+      "test_next_integration_qualification.QualificationTests.test_stale_synthetic_commit"
+    ]
+  },
+  {
+    "id": "N17.D03",
+    "frozen_method": "test_source_drift_after_qualification",
+    "discovered": [
+      "test_next_integration_qualification.QualificationTests.test_source_drift_after_qualification"
+    ]
+  },
+  {
+    "id": "N17.D04",
+    "frozen_method": "test_forged_review",
+    "discovered": [
+      "test_final_closure_case_receipts.DetachedCaseReceiptTests.test_borrowed_case_and_forged_review_rejected"
+    ]
+  },
+  {
+    "id": "N17.D05",
+    "frozen_method": "test_wrong_proof_type",
+    "discovered": [
+      "test_next_integration_qualification.QualificationTests.test_wrong_proof_type"
+    ]
+  },
+  {
+    "id": "N17.D06",
+    "frozen_method": "test_compiler_infrastructure_failure_mislabeled_semantic_rejection",
+    "discovered": [
+      "test_next_integration_qualification.QualificationTests.test_compiler_infrastructure_failure_mislabeled_semantic_rejection"
+    ]
+  },
+  {
+    "id": "N17.D07",
+    "frozen_method": "test_unqualified_publication_or_active_registry_status",
+    "discovered": [
+      "test_next_integration_inventory.BaselineTests.test_historical_review_and_release_are_independent"
+    ]
+  }
+]

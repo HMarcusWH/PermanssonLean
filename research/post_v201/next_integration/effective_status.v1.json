@@ -1,0 +1,301 @@
+{
+  "format": "Permansson.Research.GeneralizedEffectiveStatus.v1",
+  "target": "research_candidate",
+  "implementation": [
+    {
+      "id": "N00",
+      "parent_workorders": [
+        "P0",
+        "XCOMP-01",
+        "XCOMP-13",
+        "NOV"
+      ],
+      "implementation_scope": "The branch descends from the recorded merge and preserves the selected Git objects. Baseline workflow status is tracked separately.",
+      "source": "verification/research/next_integration_inventory.py",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N01",
+      "parent_workorders": [
+        "AE-01",
+        "AE-02",
+        "A-01/R6",
+        "A-04"
+      ],
+      "implementation_scope": "Two independently reflected primitive error budgets and the actual rational survival recursion feed the original constitutive margin.",
+      "source": "PermanssonResearch/Composition/EquilibriumSurvivalPort.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N02",
+      "parent_workorders": [
+        "PD-01",
+        "XCOMP-10"
+      ],
+      "implementation_scope": "Signatures include current readout, common-stage support and each labeled marked continuation law.",
+      "source": "PermanssonResearch/HistorySemantics/ReachableHistory.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N03",
+      "parent_workorders": [
+        "PD-02",
+        "XCOMP-10"
+      ],
+      "implementation_scope": "Stable refinement checks joint next-class and mark mass, exact quotient transport and complete transported starts.",
+      "source": "PermanssonResearch/HistorySemantics/RegimeTransport.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N04",
+      "parent_workorders": [
+        "NT-01",
+        "NT-02",
+        "NOV"
+      ],
+      "implementation_scope": "Optional forward and persistent descriptor richness use different scopes and explicit separation or basin premises.",
+      "source": "PermanssonResearch/Nontriviality/PersistentRichness.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N05",
+      "parent_workorders": [
+        "CT-00",
+        "CT-01"
+      ],
+      "implementation_scope": "Typed finite generator, stochastic semigroup and dominating-rate converse.",
+      "source": "PermanssonResearch/ContinuousTime/UniformizedSemigroup.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N06",
+      "parent_workorders": [
+        "CT-01"
+      ],
+      "implementation_scope": "Infinite exponential clock, finite counts, joint evaluation law, filtration and marked-path projection.",
+      "source": "PermanssonResearch/ContinuousTime/FiniteDimensional.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N07",
+      "parent_workorders": [
+        "CT-02"
+      ],
+      "implementation_scope": "Calendar survival, first-exit destination, lifetime, supported basin and exact invariance.",
+      "source": "PermanssonResearch/ContinuousTime/ExitLifetime.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N08",
+      "parent_workorders": [
+        "CT-03"
+      ],
+      "implementation_scope": "Same-clock stopped path variation, two-leg margin and normalized discounted output under the stated premises.",
+      "source": "PermanssonResearch/ContinuousTime/StoppedTrajectoryTV.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N09",
+      "parent_workorders": [
+        "CT-04"
+      ],
+      "implementation_scope": "Class selection, expected mixture, elapsed-time occupation, scoped regime and quotient correspondence.",
+      "source": "PermanssonResearch/ContinuousTime/CalendarRegime.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N10",
+      "parent_workorders": [
+        "CT-05",
+        "A-01/R7",
+        "XCOMP-03",
+        "XCOMP-06"
+      ],
+      "implementation_scope": "Independent rational enclosures for terminal, killed, signed and conditional quantities. Separate receiving ports bind an actual point-start killed path and model-specific error budgets.",
+      "source": "PermanssonResearch/ContinuousTime/KilledIntervalPort.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N11",
+      "parent_workorders": [
+        "PO-01",
+        "XCOMP-10"
+      ],
+      "implementation_scope": "Controlled observable chronology and both finite observation timings.",
+      "source": "PermanssonResearch/PartialObservation/ObservedChronologicalLaw.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N12",
+      "parent_workorders": [
+        "PO-02",
+        "PO-03",
+        "XCOMP-09",
+        "XCOMP-10"
+      ],
+      "implementation_scope": "Joint disintegration, marginal-specific versions, hidden reconstruction and hidden event monitors.",
+      "source": "PermanssonResearch/PartialObservation/BeliefPathCorrespondence.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N13",
+      "parent_workorders": [
+        "PO-04"
+      ],
+      "implementation_scope": "Finite-horizon upper bound and attained physical return over observable policies with a common finite action menu.",
+      "source": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N14",
+      "parent_workorders": [
+        "EI-01",
+        "EI-02",
+        "XCOMP-11"
+      ],
+      "implementation_scope": "Exact finite data-compatible model enumeration, signed and absolute effects on all registered starts.",
+      "source": "PermanssonResearch/Identification/CompatibleModelSet.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N15",
+      "parent_workorders": [
+        "EI-03",
+        "XCOMP-11"
+      ],
+      "implementation_scope": "Count-law conditional finite-sample confidence guarantee and transfer to the true model on the simultaneous coverage event.",
+      "source": "PermanssonResearch/Identification/FiniteCoverage.lean",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N16",
+      "parent_workorders": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "A-09",
+        "XCOMP-04",
+        "XCOMP-07",
+        "XCOMP-08"
+      ],
+      "implementation_scope": "Candidate numerical, interval, conditional, source-reference and observed receiving-proof entry points. Native providers use their original runners.",
+      "source": "apps/permansson/application-successor/src/permansson_app/generalized_candidate.py",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    },
+    {
+      "id": "N17",
+      "parent_workorders": [
+        "A-10",
+        "A-11",
+        "NOV",
+        "XCOMP-07",
+        "XCOMP-08"
+      ],
+      "implementation_scope": "Kernel declaration census, transitive axiom and test audit, distribution reproduction, cross-provider evidence and manuscript addendum.",
+      "source": "verification/research/next_integration_qualification.py",
+      "verification": "REQUIRES_MATCHING_EXECUTION_RECEIPT",
+      "independent_acceptance": false
+    }
+  ],
+  "controls": "control_crosswalk.v1.json",
+  "historical_cases": {
+    "reference": "docs/reference/CASE_SOURCE_CROSSWALK.md",
+    "git_blob": "dea0f58ac661919cb71bb89d2c73429f33d95a1d",
+    "dispositions": {
+      "original_45/X-01": "PENDING",
+      "original_45/X-02": "PARTIAL_SCOPE",
+      "original_45/X-03": "PARTIAL_SCOPE",
+      "original_45/X-04": "PENDING",
+      "original_45/X-05": "PARTIAL_SCOPE",
+      "original_45/X-06": "PARTIAL_SCOPE",
+      "original_45/S-01": "PARTIAL_SCOPE",
+      "original_45/S-02": "PARTIAL_SCOPE",
+      "original_45/M-01": "PARTIAL_SCOPE",
+      "original_45/M-02": "PENDING",
+      "original_45/F-01": "PENDING",
+      "original_45/F-02": "PARTIAL_SCOPE",
+      "original_45/F-03": "PARTIAL_SCOPE",
+      "original_45/F-04": "PARTIAL_SCOPE",
+      "original_45/F-05": "PENDING",
+      "original_45/Q-01": "PARTIAL_SCOPE",
+      "original_45/Q-02": "PENDING",
+      "original_45/Q-03": "PENDING",
+      "original_45/Q-04": "PENDING",
+      "original_45/Q-05": "PENDING",
+      "original_45/A-01": "PARTIAL_SCOPE",
+      "original_45/A-02": "PARTIAL_SCOPE",
+      "original_45/A-03": "PARTIAL_SCOPE",
+      "original_45/A-04": "PARTIAL_SCOPE",
+      "original_45/A-05": "PARTIAL_SCOPE",
+      "original_45/D-01": "PARTIAL_SCOPE",
+      "original_45/D-02": "PARTIAL_SCOPE",
+      "original_45/D-03": "PARTIAL_SCOPE",
+      "original_45/D-04": "PARTIAL_SCOPE",
+      "original_45/D-05": "PENDING",
+      "original_45/D-06": "PENDING",
+      "original_45/D-07": "PARTIAL_SCOPE",
+      "original_45/D-08": "PENDING",
+      "original_45/D-09": "PENDING",
+      "original_45/C11-01": "PARTIAL_SCOPE",
+      "original_45/C11-02": "PARTIAL_SCOPE",
+      "original_45/C-01": "PARTIAL_SCOPE",
+      "original_45/B-01": "PENDING",
+      "original_45/B-02": "PENDING",
+      "original_45/XPLUS-01": "PARTIAL_SCOPE",
+      "original_45/E-01": "PARTIAL_SCOPE",
+      "original_45/E-02": "PARTIAL_SCOPE",
+      "original_45/E-03": "PARTIAL_SCOPE",
+      "original_45/E-04": "PARTIAL_SCOPE",
+      "original_45/E-05": "PARTIAL_SCOPE",
+      "later_11/Q1": "SOURCE_PRESENT_REVIEW_PENDING",
+      "later_11/Q2": "SOURCE_PRESENT_REVIEW_PENDING",
+      "later_11/Q3": "SOURCE_PRESENT_REVIEW_PENDING",
+      "later_11/M1": "SOURCE_PRESENT_REVIEW_PENDING",
+      "later_11/M2": "SOURCE_PRESENT_REVIEW_PENDING",
+      "later_11/M3": "SOURCE_PRESENT_REVIEW_PENDING",
+      "later_11/N1": "SOURCE_PRESENT_REVIEW_PENDING",
+      "later_11/N2": "SOURCE_PRESENT_REVIEW_PENDING",
+      "later_11/N3": "SOURCE_PRESENT_REVIEW_PENDING",
+      "later_11/D8": "SOURCE_PRESENT_REVIEW_PENDING",
+      "later_11/D9": "SOURCE_PRESENT_REVIEW_PENDING"
+    }
+  },
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "external_gates": [
+    "qualified synthetic pull_request checkout and six hosted workflows",
+    "owner merge and merged-main replay",
+    "independent criterion decisions for the original 45 and the later 11",
+    "scholarly review and publication",
+    "production registry promotion",
+    "separate Rust repository"
+  ],
+  "analytical_limits": [
+    "finite-state fixed independent common clock",
+    "finite nonempty common menu and bounded measurable payoff for general belief attainment",
+    "finite enumerated compatible family and specified sampling count laws",
+    "unrestricted weak-Feller, general decentralized control, PDMP/SDE and causal identification outside registered designs remain open"
+  ]
+}

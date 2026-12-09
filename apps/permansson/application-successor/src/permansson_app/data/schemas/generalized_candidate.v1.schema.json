@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generalized dynamics candidate request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "capability",
+    "mode",
+    "subject"
+  ],
+  "properties": {
+    "format": {
+      "const": "Permansson.Research.GeneralizedCandidateRequest.v1"
+    },
+    "capability": {
+      "enum": [
+        "equilibrium_transport",
+        "history_quotient",
+        "ct_uniformization",
+        "identified_model_set",
+        "theorem_evidence"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "exact",
+        "interval",
+        "conditional",
+        "evidence_only"
+      ]
+    },
+    "subject": {
+      "type": "object"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "capability": {
+          "enum": [
+            "equilibrium_transport",
+            "history_quotient"
+          ]
+        },
+        "mode": {
+          "const": "exact"
+        }
+      }
+    },
+    {
+      "properties": {
+        "capability": {
+          "const": "ct_uniformization"
+        },
+        "mode": {
+          "const": "interval"
+        }
+      }
+    },
+    {
+      "properties": {
+        "capability": {
+          "const": "identified_model_set"
+        },
+        "mode": {
+          "enum": [
+            "exact",
+            "conditional"
+          ]
+        },
+        "subject": {
+          "required": [
+            "design",
+            "data",
+            "freeze"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "design": {
+              "type": "object"
+            },
+            "data": {
+              "type": "object"
+            },
+            "freeze": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "capability": {
+          "const": "theorem_evidence"
+        },
+        "mode": {
+          "const": "evidence_only"
+        }
+      }
+    }
+  ]
+}

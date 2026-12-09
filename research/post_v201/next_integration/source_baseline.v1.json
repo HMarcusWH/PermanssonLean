@@ -1,0 +1,40 @@
+{
+  "repository": "HMarcusWH/PermanssonLean",
+  "merged": "05f9d4896bb37397ac4515c65e75cf73fe148d44",
+  "merged_tree": "9bc726ad3d67689af08d5e160a509df19743de2f",
+  "merge_parents": [
+    "6828e74e38c0e09a4bdc5dc03bb0784662735742",
+    "2492d6780ccfef4232fdbdf80e76ea736dbbbea4"
+  ],
+  "pr153_hosted_test_context": {
+    "accepted_release": "d8a4ffb5b63eb9359a4c0af9134b4f9a3c529618",
+    "base_sha": "42ddcd0f34b3bd33aa36667036c569dd41239c9c",
+    "checked_sha": "e6c90c201987a23fb2d921f14a93cc537284ee73",
+    "checked_tree": "9bc726ad3d67689af08d5e160a509df19743de2f",
+    "event": "pull_request",
+    "event_sha256": "c1dae661faccfb952cebed9e29a41bec8dc0f0b76179bbcf61f27d923c1ee960",
+    "head_sha": "2492d6780ccfef4232fdbdf80e76ea736dbbbea4",
+    "pr_number": 153,
+    "repository": "HMarcusWH/PermanssonLean",
+    "run_attempt": 1,
+    "run_id": 48118850390,
+    "scope": "canonical_commit_objects"
+  },
+  "predecessor_root_imports": 780,
+  "research_source_modules": 780,
+  "protected": {
+    "PermanssonLean": "252cae4955bfb8f6440567a5186398bb1967a24c",
+    "PermanssonLean.lean": "507545944fc26b196b15292aa188438d4dba17a1",
+    ".github/workflows": "9b62d0d0127c6b31422360f367ea05142dbb1a7e",
+    "application": "fc992cd3ead74105959dd68d2741ac8e1f43037c",
+    "release": "1d1d6ee9419840b2bc8541308e8e54483f91a327",
+    "archival": "33b80004b8fc1a30473831cc74810d9222aee38f",
+    "paper": "0f258a52c962bda92fd9fb13726b52599dd97d7a",
+    "lake-manifest.json": "e98358df88565d8a4eaf5bd9b3237b102aa7159d",
+    "lean-toolchain": "12359f928f18e4a89ebd1444a0310b025931b17d",
+    "apps/permansson/application-successor/src/permansson_app/data/capabilities.json": "0121a46ec6ba09c03774eba859f8af8ce269b400",
+    "apps/permansson/application-successor/src/permansson_app/data/claim_registry.json": "340d733a8daff9edb6ce861ec798532703798c3f",
+    "research/post_v201/workorders.json": "a96da38f66886e008ebc9ba38cd0418a5f2cbb7f"
+  },
+  "workorder_sha256": "0a76c404e649815ba975ac548ef4dcf160f4fbcf740b8e7f4b6c60a06cb326f6"
+}

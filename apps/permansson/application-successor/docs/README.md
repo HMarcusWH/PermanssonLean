@@ -21,6 +21,9 @@ Lean candidate. Reviewers should read
 - [`SEMANTIC_DIGEST_PROFILE.md`](SEMANTIC_DIGEST_PROFILE.md) — request identity hashing
 - [`DOMAIN_IMPORTS.md`](DOMAIN_IMPORTS.md), [`FEDERATION_CONTRACT.md`](FEDERATION_CONTRACT.md) — envelopes for external data
 
+- [Staged finite and interval application modes](GENERALIZED_DYNAMICS_CANDIDATE.md)
+- [Finite model-set effects and simultaneous coverage](identified-model-set.md)
+
 ## Numeric profiles
 
 - [`NUMERIC_FOUNDATIONS.md`](NUMERIC_FOUNDATIONS.md) — kernels, LP certificates, survival, occupation, exit, menus, Bellman, safety, perturbation

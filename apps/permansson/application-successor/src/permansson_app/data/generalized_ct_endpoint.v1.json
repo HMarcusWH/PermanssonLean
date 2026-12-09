@@ -1,0 +1,31 @@
+{
+  "format": "Permansson.Research.GeneralizedCandidateRequest.v1",
+  "capability": "ct_uniformization",
+  "mode": "interval",
+  "subject": {
+    "profile": "finite.poisson_uniformization.interval.candidate.v1",
+    "quantity": "endpoint",
+    "clock_rate": "1",
+    "time": "1",
+    "order": 15,
+    "threshold": "1/2",
+    "kernel": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "initial": [
+      "1",
+      "0"
+    ],
+    "score": [
+      "1",
+      "0"
+    ]
+  }
+}

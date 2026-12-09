@@ -1,0 +1,217 @@
+{
+  "N00": {
+    "prior_source_paths": [
+      "PermanssonResearch.lean",
+      "research/post_v201/workorders.json",
+      "research/post_v201/composition/native_finite_scope.v1.json",
+      "research/post_v201/compatibility/provider_assurance.v1.json",
+      "research/post_v201/compatibility/PROVIDER_ASSURANCE.md"
+    ],
+    "receiving_paths": [
+      "verification/integrity/ci_context.py",
+      "verification/integrity/git_objects.py",
+      "verification/research/next_integration_inventory.py"
+    ]
+  },
+  "N01": {
+    "prior_source_paths": [
+      "PermanssonResearch/Games/EquilibriumRegimeTransport.lean",
+      "PermanssonResearch/ApplicationBridge/EquilibriumReceipt.lean",
+      "PermanssonResearch/Perturbation/ProductActionError.lean",
+      "PermanssonResearch/Composition/CapabilityContract.lean",
+      "PermanssonResearch/Composition/PipelineSoundness.lean",
+      "verification/research/approx_equilibrium",
+      "apps/permansson/application-successor/src/permansson_app/benchmark_candidate.py"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/Composition/EquilibriumSurvivalPort.lean"
+    ]
+  },
+  "N02": {
+    "prior_source_paths": [
+      "PermanssonLean/Intervention/Signature.lean",
+      "PermanssonResearch/ReverseSolver/AnchoredHistoryEquiv.lean",
+      "PermanssonResearch/Composition/CompleteBeliefValue.lean",
+      "PermanssonResearch/Compatibility/FFBBPFiniteLaw.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/HistorySemantics/Signature.lean",
+      "PermanssonResearch/HistorySemantics/ReachableHistory.lean"
+    ]
+  },
+  "N03": {
+    "prior_source_paths": [
+      "PermanssonResearch/Composition/ExactQuotientBinding.lean",
+      "PermanssonResearch/Composition/QuotientPropertyTransport.lean",
+      "PermanssonResearch/Composition/ApproxQuotientComposition.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/HistorySemantics/FiniteRefinement.lean",
+      "PermanssonResearch/HistorySemantics/RegimeTransport.lean"
+    ]
+  },
+  "N04": {
+    "prior_source_paths": [
+      "PermanssonLean/Regime/Occupation.lean",
+      "PermanssonLean/Regime/GroundedUniformPermansson.lean",
+      "PermanssonResearch/MultipleLimit/TypedObservedConfirmatory.lean",
+      "PermanssonResearch/MultipleLimit/FiniteObservedLimitUniqueness.lean",
+      "PermanssonResearch/Perturbation/ContractiveOccupation.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/Nontriviality/ForwardRichness.lean",
+      "docs/research/UNIQUENESS_CROSSWALK.md",
+      "PermanssonResearch/Nontriviality/PersistentRichness.lean"
+    ]
+  },
+  "N05": {
+    "prior_source_paths": [
+      "PermanssonResearch/ApplicationBridge/FiniteWorldInput.lean",
+      "PermanssonResearch/Probability/RegenerativePoisson.lean",
+      "PermanssonResearch/MultiAgent/EndogenousClock.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/ContinuousTime/UniformizedSemigroup.lean"
+    ]
+  },
+  "N06": {
+    "prior_source_paths": [
+      "PermanssonResearch/Probability/RegenerativePoisson.lean",
+      "PermanssonLean/StrategicWorld/PathLaw.lean",
+      "PermanssonResearch/StrategicWorld/ActionTrace.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/ContinuousTime/ActualClockPath.lean",
+      "PermanssonResearch/ContinuousTime/FiniteWindow.lean",
+      "PermanssonResearch/ContinuousTime/FiniteDimensional.lean"
+    ]
+  },
+  "N07": {
+    "prior_source_paths": [
+      "PermanssonResearch/RegimeExit/ExitRouting.lean",
+      "PermanssonResearch/RegimeExit/ExitConservation.lean",
+      "PermanssonResearch/ApplicationBridge/ExitReceipt.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/ContinuousTime/WindowExit.lean",
+      "PermanssonResearch/ContinuousTime/WindowRetention.lean",
+      "PermanssonResearch/ContinuousTime/ExitLifetime.lean"
+    ]
+  },
+  "N08": {
+    "prior_source_paths": [
+      "PermanssonResearch/Games/EquilibriumRegimeTransport.lean",
+      "PermanssonResearch/Composition/PrefixPropertyBudget.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/ContinuousTime/CommonClockTV.lean",
+      "PermanssonResearch/ContinuousTime/StoppedTrajectoryTV.lean"
+    ]
+  },
+  "N09": {
+    "prior_source_paths": [
+      "PermanssonResearch/Composition/QuotientPropertyTransport.lean",
+      "PermanssonLean/Regime/Occupation.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/ContinuousTime/Occupation.lean",
+      "PermanssonResearch/ContinuousTime/CalendarRegime.lean"
+    ]
+  },
+  "N10": {
+    "prior_source_paths": [
+      "PermanssonResearch/Compatibility/ExternalLPStandardForm.lean",
+      "research/post_v201/compatibility/encabulator_native.py",
+      "research/post_v201/compatibility/provider_assurance.v1.json",
+      "PermanssonResearch/Composition/PipelineSoundness.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/ContinuousTime/IntervalBounds.lean",
+      "apps/permansson/application-successor/src/permansson_app/receipts/ct_interval.py",
+      "PermanssonResearch/ContinuousTime/KilledIntervalPort.lean"
+    ]
+  },
+  "N11": {
+    "prior_source_paths": [
+      "PermanssonResearch/ReverseSolver/BeliefKernel.lean",
+      "PermanssonResearch/ReverseSolver/BeliefHistory.lean",
+      "PermanssonResearch/ReverseSolver/BeliefChronology.lean",
+      "PermanssonResearch/ApplicationBridge/BeliefTreeReceipt.lean",
+      "PermanssonResearch/Composition/CompleteBeliefValue.lean",
+      "PermanssonResearch/Composition/ObserveFirstResidence.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/PartialObservation/ObservedChronologicalLaw.lean"
+    ]
+  },
+  "N12": {
+    "prior_source_paths": [
+      "PermanssonResearch/ReverseSolver/BeliefFilter.lean",
+      "PermanssonResearch/ReverseSolver/BeliefMonitor.lean",
+      "PermanssonResearch/ReverseSolver/ReachableCompletionBeliefFixture.lean",
+      "PermanssonResearch/Compatibility/FFBBPFiniteLaw.lean",
+      "PermanssonResearch/Composition/CompleteBeliefValue.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/PartialObservation/ConditionalBelief.lean",
+      "PermanssonResearch/PartialObservation/BeliefPathCorrespondence.lean"
+    ]
+  },
+  "N13": {
+    "prior_source_paths": [
+      "PermanssonResearch/ReverseSolver/BeliefAlpha.lean",
+      "PermanssonResearch/Composition/CompleteBeliefValue.lean",
+      "PermanssonResearch/Composition/CompleteBlindValue.lean",
+      "PermanssonResearch/Composition/ObserveFirstResidence.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+      "PermanssonResearch/PartialObservation/BeliefPolicyLaw.lean"
+    ]
+  },
+  "N14": {
+    "prior_source_paths": [
+      "application/schemas/identified_set.schema.json",
+      "PermanssonResearch/Compatibility/FFBBPFiniteLaw.lean",
+      "PermanssonResearch/MultiAgent/FiniteMediation.lean",
+      "PermanssonResearch/MultiAgent/PositiveMediationWitness.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/Identification/CompatibleModelSet.lean"
+    ]
+  },
+  "N15": {
+    "prior_source_paths": [
+      "PermanssonResearch/Compatibility/FFBBPSelectedCounts.lean"
+    ],
+    "receiving_paths": [
+      "PermanssonResearch/Identification/FiniteCoverage.lean",
+      "apps/permansson/application-successor/src/permansson_app/identification/replay.py"
+    ]
+  },
+  "N16": {
+    "prior_source_paths": [
+      "apps/permansson/application-successor/src/permansson_app/proof/evidence_consumer.py",
+      "apps/permansson/application-successor/src/permansson_app/federation/origin.py",
+      "apps/permansson/application-successor/src/permansson_app/expert/nonfinite_contract.py",
+      "apps/permansson/application-successor/src/permansson_app/benchmark_candidate.py",
+      "apps/permansson/application-successor/src/permansson_app/single_worker.py",
+      "verification/research/composition/native_run.py",
+      "research/post_v201/compatibility/provider_assurance.v1.json"
+    ],
+    "receiving_paths": [
+      "apps/permansson/application-successor/src/permansson_app/generalized_candidate.py"
+    ]
+  },
+  "N17": {
+    "prior_source_paths": [
+      "PermanssonResearch.lean",
+      "research/post_v201/workorders.json",
+      "verification/research/assurance_qualification.py",
+      "verification/research/composition/native_qualification.py"
+    ],
+    "receiving_paths": [
+      "verification/research/next_integration_qualification.py"
+    ]
+  }
+}

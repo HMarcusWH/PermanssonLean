@@ -1,0 +1,8 @@
+{
+  "source": "05f9d4896bb37397ac4515c65e75cf73fe148d44",
+  "modules_including_root": 781,
+  "direct_research_root_imports": 780,
+  "lexical_declaration_candidates": 7577,
+  "normalized_census_sha256": "bce6856147ee016022393d401d8ab3bd4047d5fda864c1e36a3a91843dd38577",
+  "reproduce": "python verification/research/next_integration_inventory.py --head COMMIT --tree TREE --census"
+}

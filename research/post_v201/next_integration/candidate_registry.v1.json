@@ -1,0 +1,33 @@
+{
+  "format": "Permansson.Research.GeneralizedCandidateRegistry.v1",
+  "entry_point": "python -m permansson_app.generalized_candidate",
+  "schema_resource": "data/schemas/generalized_candidate.v1.schema.json",
+  "profiles": {
+    "equilibrium_transport": [
+      "exact"
+    ],
+    "history_quotient": [
+      "exact"
+    ],
+    "ct_uniformization": [
+      "interval"
+    ],
+    "identified_model_set": [
+      "exact",
+      "conditional"
+    ],
+    "theorem_evidence": [
+      "evidence_only"
+    ]
+  },
+  "worker": "Linux x86_64, pidfd, prlimit and libseccomp",
+  "proof_execution": {
+    "mode": "receiving_lean",
+    "generator": "python -m permansson_app.proof.generalized",
+    "receiver": "python verification/research/next_integration_replay.py",
+    "origin": "local_observed_compiler",
+    "release_authority": false
+  },
+  "active_registry_change": false,
+  "production_qualified": false
+}

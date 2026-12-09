@@ -1,0 +1,484 @@
+{
+  "format": "Permansson.Research.GeneralizedQualificationScope.v1",
+  "base": "05f9d4896bb37397ac4515c65e75cf73fe148d44",
+  "theorem_modules": [
+    "PermanssonResearch.ApplicationBridge.EquilibriumTransportReceipt",
+    "PermanssonResearch.Composition.EquilibriumSurvivalPort",
+    "PermanssonResearch.Composition.EquilibriumTransportBinding",
+    "PermanssonResearch.Composition.FinitePrimitiveSurvival",
+    "PermanssonResearch.ContinuousTime.ActualClockPath",
+    "PermanssonResearch.ContinuousTime.BudgetIntervalPort",
+    "PermanssonResearch.ContinuousTime.CalendarOccupation",
+    "PermanssonResearch.ContinuousTime.CalendarRegime",
+    "PermanssonResearch.ContinuousTime.ClockDiscriminators",
+    "PermanssonResearch.ContinuousTime.ClockEvaluation",
+    "PermanssonResearch.ContinuousTime.ClockNonexplosion",
+    "PermanssonResearch.ContinuousTime.ClockPathLaw",
+    "PermanssonResearch.ContinuousTime.ClockSubsequence",
+    "PermanssonResearch.ContinuousTime.CommonClockTV",
+    "PermanssonResearch.ContinuousTime.CompletedOccupation",
+    "PermanssonResearch.ContinuousTime.CountLaw",
+    "PermanssonResearch.ContinuousTime.DiscountedOutput",
+    "PermanssonResearch.ContinuousTime.ErgodicOccupation",
+    "PermanssonResearch.ContinuousTime.ExitLifetime",
+    "PermanssonResearch.ContinuousTime.ExitRouting",
+    "PermanssonResearch.ContinuousTime.FiniteCalendarRegime",
+    "PermanssonResearch.ContinuousTime.FiniteDimensional",
+    "PermanssonResearch.ContinuousTime.FiniteGenerator",
+    "PermanssonResearch.ContinuousTime.FiniteWindow",
+    "PermanssonResearch.ContinuousTime.FiniteWindowTV",
+    "PermanssonResearch.ContinuousTime.InfiniteEvaluation",
+    "PermanssonResearch.ContinuousTime.IntervalBounds",
+    "PermanssonResearch.ContinuousTime.KilledIntervalPort",
+    "PermanssonResearch.ContinuousTime.KilledSemigroup",
+    "PermanssonResearch.ContinuousTime.MarkedClockPath",
+    "PermanssonResearch.ContinuousTime.Occupation",
+    "PermanssonResearch.ContinuousTime.Persistence",
+    "PermanssonResearch.ContinuousTime.PoissonRenewal",
+    "PermanssonResearch.ContinuousTime.PoissonWeights",
+    "PermanssonResearch.ContinuousTime.RobustnessFixture",
+    "PermanssonResearch.ContinuousTime.ScoreEnclosure",
+    "PermanssonResearch.ContinuousTime.SelectedClassOccupation",
+    "PermanssonResearch.ContinuousTime.StoppedTrajectoryTV",
+    "PermanssonResearch.ContinuousTime.TimeOccupationCountermodels",
+    "PermanssonResearch.ContinuousTime.TimedPrefixTV",
+    "PermanssonResearch.ContinuousTime.TypedJumpProcess",
+    "PermanssonResearch.ContinuousTime.UniformizedSemigroup",
+    "PermanssonResearch.ContinuousTime.WindowExit",
+    "PermanssonResearch.ContinuousTime.WindowPerturbation",
+    "PermanssonResearch.ContinuousTime.WindowRetention",
+    "PermanssonResearch.ContinuousTime.WindowTransport",
+    "PermanssonResearch.HistorySemantics.Countermodels",
+    "PermanssonResearch.HistorySemantics.FiniteRefinement",
+    "PermanssonResearch.HistorySemantics.InterventionDiscrepancy",
+    "PermanssonResearch.HistorySemantics.LayeredRefinement",
+    "PermanssonResearch.HistorySemantics.ReachableHistory",
+    "PermanssonResearch.HistorySemantics.RegimeTransport",
+    "PermanssonResearch.HistorySemantics.Signature",
+    "PermanssonResearch.Identification.CompatibleModelSet",
+    "PermanssonResearch.Identification.FiniteCoverage",
+    "PermanssonResearch.Nontriviality.Countermodels",
+    "PermanssonResearch.Nontriviality.ForwardRichness",
+    "PermanssonResearch.Nontriviality.PersistentRichness",
+    "PermanssonResearch.Nontriviality.RichnessTransport",
+    "PermanssonResearch.PartialObservation.BeliefBellman",
+    "PermanssonResearch.PartialObservation.BeliefPathCorrespondence",
+    "PermanssonResearch.PartialObservation.BeliefPolicyLaw",
+    "PermanssonResearch.PartialObservation.ConditionalBelief",
+    "PermanssonResearch.PartialObservation.FiniteBeliefCorrespondence",
+    "PermanssonResearch.PartialObservation.ObservationExceptions",
+    "PermanssonResearch.PartialObservation.ObservationKernel",
+    "PermanssonResearch.PartialObservation.ObservedChronologicalLaw"
+  ],
+  "focused_tests": [
+    "test_application_belief_live_lean.BeliefLeanReplay.test_inadmissible_action_of_equal_value_rejected",
+    "test_application_release_gate.ReleaseGateTests.test_a_policy_that_claims_independent_review_is_refused",
+    "test_assurance_qualification.AssuranceQualification.test_registry_keeps_external_authorities_separate",
+    "test_assurance_qualification.AssuranceQualification.test_unknown_inventory_is_a_failure",
+    "test_composition_belief_feasibility.HiddenSupportTests.test_dead_continuation_does_not_win_signed_objective",
+    "test_composition_belief_feasibility.HiddenSupportTests.test_empty_common_menu_not_zero_reward",
+    "test_composition_belief_feasibility.HiddenSupportTests.test_impossible_branches_are_not_policies",
+    "test_composition_belief_feasibility.HiddenSupportTests.test_observation_feasible_without_blind_sequence",
+    "test_composition_complete_belief_emit.CompleteBeliefEmitTests.test_law_swap_and_missing_provider",
+    "test_ct_budget_receiving.BudgetPort.test_literal_two_leg_window_receiver",
+    "test_ct_interval.TestUniformization.test_absent_surviving_mass",
+    "test_ct_interval.TestUniformization.test_absorbing_and_asymmetric",
+    "test_ct_interval.TestUniformization.test_boundary_and_malformed_requests",
+    "test_ct_interval.TestUniformization.test_error_and_role_specific_margin",
+    "test_ct_interval.TestUniformization.test_forgery_and_subject_rebinding",
+    "test_ct_interval.TestUniformization.test_literal_receiving_theorem",
+    "test_ct_interval.TestUniformization.test_receiving_subject",
+    "test_ct_interval.TestUniformization.test_return_between_observations",
+    "test_ct_interval.TestUniformization.test_scope_and_strict_threshold",
+    "test_ct_interval.TestUniformization.test_signed_score_and_tail",
+    "test_ct_interval.TestUniformization.test_time_zero_and_mask",
+    "test_ct_interval_lean.TestCTReceiving.test_ct_marginal_path_and_signed_interval_receivers",
+    "test_ct_killed_port.KilledPathReceiving.test_actual_retention_enclosure_and_false_upper_bound",
+    "test_ct_killed_port.KilledPathReceiving.test_tail_binding_and_point_start",
+    "test_ct_occupation_lean.CalendarOccupationProofs.test_actual_class_occupations",
+    "test_ct_robustness_lean.RobustnessProofs.test_actual_stopped_laws",
+    "test_descriptor_richness.RichnessControls.test_decorative_unreachable_variation",
+    "test_descriptor_richness.RichnessControls.test_fair_reset_chain",
+    "test_descriptor_richness.RichnessControls.test_meaningful_constant_fixed_point",
+    "test_descriptor_richness.RichnessControls.test_missing_original_basin_start",
+    "test_descriptor_richness.RichnessControls.test_mixed_absorbing_classes_vs_pathwise_richness",
+    "test_descriptor_richness.RichnessControls.test_periodic_positive_time_separation",
+    "test_descriptor_richness.RichnessControls.test_time_zero_only_variation",
+    "test_descriptor_richness_lean.RichnessProofs.test_mean_richness_cannot_certify_absorbing_path",
+    "test_descriptor_richness_lean.RichnessProofs.test_point_start_limit_and_transport",
+    "test_descriptor_richness_lean.RichnessProofs.test_scoped_uniqueness_crosswalk_providers",
+    "test_domain_imports.ClockTests.test_cutoff_uses_known_at",
+    "test_equilibrium_transport_generic.EquilibriumTransportTests.test_all_tied_versus_unverified_gap",
+    "test_equilibrium_transport_generic.EquilibriumTransportTests.test_both_nonzero_budgets",
+    "test_equilibrium_transport_generic.EquilibriumTransportTests.test_changed_p_disguised_as_strategic_intervention",
+    "test_equilibrium_transport_generic.EquilibriumTransportTests.test_changed_physical_world_between_protocols_is_measured",
+    "test_equilibrium_transport_generic.EquilibriumTransportTests.test_dropped_comparison_start",
+    "test_equilibrium_transport_generic.EquilibriumTransportTests.test_equal_marginals_with_different_correlated_joint_law",
+    "test_equilibrium_transport_generic.EquilibriumTransportTests.test_regret_without_verified_reference_distance",
+    "test_equilibrium_transport_generic.EquilibriumTransportTests.test_swapped_actor_order",
+    "test_equilibrium_transport_generic.EquilibriumTransportTests.test_wrong_property_horizon",
+    "test_equilibrium_transport_generic_lean.EquilibriumPortReplay.test_receiving_port_with_both_budgets",
+    "test_equilibrium_transport_generic_lean.EquilibriumPortReplay.test_understated_treatment_tv_rejected",
+    "test_final_closure_case_receipts.DetachedCaseReceiptTests.test_borrowed_case_and_forged_review_rejected",
+    "test_generalized_evidence_reference.TheoremReferences.test_every_registered_module_matches_actual_source",
+    "test_history_refinement.Refinement.test_incomplete_comparison_image",
+    "test_history_refinement.Refinement.test_missing_successor_label",
+    "test_history_refinement.Refinement.test_one_horizon_equality_fails_at_longer_horizon",
+    "test_history_refinement.Refinement.test_property_depends_on_a_hidden_mark",
+    "test_history_refinement.Refinement.test_reject_stable_but_nonminimal_split",
+    "test_history_refinement.Refinement.test_unstable_partition",
+    "test_history_refinement.Refinement.test_wrong_quotient_class_masses",
+    "test_history_refinement_lean.QuotientProofs.test_stable_partition_and_marked_transport",
+    "test_history_signature.Signatures.test_different_remaining_horizons",
+    "test_history_signature.Signatures.test_distinct_readouts_with_zero_future_law_distance",
+    "test_history_signature.Signatures.test_empty_future_and_same_restart",
+    "test_history_signature.Signatures.test_invalid_probability_and_complete_alphabet_budget",
+    "test_history_signature.Signatures.test_missing_label",
+    "test_history_signature.Signatures.test_null_undefined_conditional_history",
+    "test_history_signature.Signatures.test_same_marginals_different_marked_law",
+    "test_history_signature.Signatures.test_same_readout_and_baseline_future_but_different_intervention_future",
+    "test_history_signature.Signatures.test_support_uses_baseline_history_before_treatment",
+    "test_history_signature_lean.SignatureProofs.test_false_intervention_invariance_rejected",
+    "test_history_signature_lean.SignatureProofs.test_literal_binary_receipt_replayed_from_input_rows",
+    "test_history_signature_lean.SignatureProofs.test_supported_marked_law_and_budget",
+    "test_identification_coverage.IdentifiedSetTests.test_coverage_without_identification",
+    "test_identification_coverage.IdentifiedSetTests.test_empty_incompatible_intersection",
+    "test_identification_coverage.IdentifiedSetTests.test_equal_observation_different_effect_and_full_start_domain",
+    "test_identification_coverage.IdentifiedSetTests.test_exact_familywise_exclusion_probability",
+    "test_identification_coverage.IdentifiedSetTests.test_false_iid_missing_category_posterior_or_sample_size",
+    "test_identification_coverage.IdentifiedSetTests.test_independent_receipt_replay_and_mutations",
+    "test_identification_coverage.IdentifiedSetTests.test_model_start_and_label_totality",
+    "test_identification_coverage.IdentifiedSetTests.test_prospective_and_retrospective",
+    "test_identification_coverage.IdentifiedSetTests.test_raw_count_scale_and_multiplicity",
+    "test_identification_coverage.IdentifiedSetTests.test_small_positive_and_zero",
+    "test_identification_coverage_lean.MathematicalReceiptTests.test_examples_and_transitive_axioms",
+    "test_native_finite_graph.NativeGraphTests.test_dag_end_to_end",
+    "test_native_finite_graph.NativeGraphTests.test_receiver_binds_role_and_own_inputs",
+    "test_native_finite_graph.NativeGraphTests.test_reject_rehashed_parent_and_promoted_or_foreign_result",
+    "test_native_finite_graph.NativeWorkerTests.test_exhaustion_leaves_no_artifact",
+    "test_native_finite_graph.NativeWorkerTests.test_no_descendants_after_filter",
+    "test_next06_reachable_completion_belief.ReachableCompletionBelief.test_no_false_zero_denominator",
+    "test_next06_reachable_completion_belief.ReachableCompletionBelief.test_same_physical_readout_does_not_identify_completion",
+    "test_next_candidate_integration.CandidateIntegrationTests.test_forged_signature_replay",
+    "test_next_candidate_integration.CandidateIntegrationTests.test_installed_selector_and_end_to_end_verification",
+    "test_next_candidate_integration.CandidateIntegrationTests.test_partial_dag_failure",
+    "test_next_candidate_integration.CandidateIntegrationTests.test_registered_source_reference_requires_literal_source",
+    "test_next_candidate_integration.CandidateIntegrationTests.test_unknown_capability",
+    "test_next_candidate_integration.CandidateIntegrationTests.test_unqualified_os_architecture",
+    "test_next_candidate_integration.CandidateIntegrationTests.test_unresolved_interval_promoted",
+    "test_next_candidate_integration.CandidateIntegrationTests.test_wrong_receipt_subject_premise",
+    "test_next_integration_inventory.BaselineTests.test_control_crosswalk_resolves_to_required_methods",
+    "test_next_integration_inventory.BaselineTests.test_foreign_tree",
+    "test_next_integration_inventory.BaselineTests.test_frozen_inputs_and_dependency_order",
+    "test_next_integration_inventory.BaselineTests.test_historical_review_and_release_are_independent",
+    "test_next_integration_inventory.BaselineTests.test_moved_head",
+    "test_next_integration_inventory.BaselineTests.test_protected_source_changed",
+    "test_next_integration_inventory.BaselineTests.test_stale_ci_receipt",
+    "test_next_integration_qualification.QualificationTests.test_compiler_infrastructure_failure_mislabeled_semantic_rejection",
+    "test_next_integration_qualification.QualificationTests.test_missing_discovered_test",
+    "test_next_integration_qualification.QualificationTests.test_skipped_xfail_missing_mandatory_test",
+    "test_next_integration_qualification.QualificationTests.test_source_drift_after_qualification",
+    "test_next_integration_qualification.QualificationTests.test_stale_synthetic_commit",
+    "test_next_integration_qualification.QualificationTests.test_unresolved_provider_type",
+    "test_next_integration_qualification.QualificationTests.test_wrong_proof_type",
+    "test_observable_information.InformationControls.test_action_ties",
+    "test_observable_information.InformationControls.test_future_hidden_information_read",
+    "test_observable_information.InformationControls.test_no_blind_policy_vs_zero_value",
+    "test_observable_information.InformationControls.test_nonnegative_unnormalized_forward_mass",
+    "test_observable_information.InformationControls.test_null_singleton_exception_and_continuity",
+    "test_observable_information.InformationControls.test_observation_enters_u_when_contract_says_held_fixed",
+    "test_observable_information.InformationControls.test_wrong_initial_observation_or_terminal_index",
+    "test_observe_first_residence.ObserveFirstResidenceTests.test_hidden_retry_after_failed_first_entry",
+    "test_release_scope.SuccessorPolicyTests.test_release_authority_is_owner_engineering_without_an_independent_review_claim",
+    "test_uniform_clock_boundaries.ClockBoundaries.test_different_clocks",
+    "test_uniform_clock_boundaries.ClockBoundaries.test_finite_survival_used_as_infinite_invariance",
+    "test_uniform_clock_boundaries.ClockBoundaries.test_invalid_dependence_of_kernel_on_arrival_times",
+    "test_uniform_clock_boundaries.ClockBoundaries.test_invalid_dominating_rate",
+    "test_uniform_clock_boundaries.ClockBoundaries.test_periodic_skeleton_and_multichain_mixture",
+    "test_uniform_clock_boundaries.ClockBoundaries.test_self_loop_ticks_are_not_state_jumps",
+    "test_uniform_clock_boundaries.ClockBoundaries.test_tick_based_property_falsely_treated_as_time_based",
+    "test_uniform_clock_boundaries.ClockBoundaries.test_tiny_positive_leakage",
+    "test_uniform_clock_boundaries.ClockBoundaries.test_unequal_true_jump_holding_rates",
+    "test_uniform_clock_boundaries.ClockBoundaries.test_unsampled_exit_is_not_a_renormalized_killed_row"
+  ],
+  "local_commands": [
+    "lake build",
+    "lake build PermanssonResearch",
+    "python -m unittest discover -s verification/research -v",
+    "python -m unittest discover -s apps/permansson/application-successor/tests -v",
+    "python verification/repository_gate.py",
+    "python verification/application_gate.py",
+    "python -m verification.integrity.preservation --repo . --candidate COMMIT --report OUTPUT",
+    "python verification/research/next_integration_installed.py --python PYTHON_312 --python PYTHON_313 --output NEW_DIRECTORY"
+  ],
+  "kernel_fingerprints": {
+    "PermanssonResearch.ApplicationBridge.EquilibriumTransportReceipt": {
+      "declarations": 29,
+      "sha256": "0a24cab1b9e1efef6282479e08f20f5c466523845b967edc43428f07724b833b"
+    },
+    "PermanssonResearch.Composition.EquilibriumSurvivalPort": {
+      "declarations": 23,
+      "sha256": "18a334574ff2c0ddd7fe5a0372f4943f8927c34a7cd55236b3184a0d296f8ab7"
+    },
+    "PermanssonResearch.Composition.EquilibriumTransportBinding": {
+      "declarations": 15,
+      "sha256": "8957a080790311627a5c38ef9a4cbcdbba7901cb0b31b3e0612e4297c3c7199b"
+    },
+    "PermanssonResearch.Composition.FinitePrimitiveSurvival": {
+      "declarations": 22,
+      "sha256": "ec0f4e303a9810f0ef54b4011fc775469d9b5e433546e42cdc7db95001f2d2e7"
+    },
+    "PermanssonResearch.ContinuousTime.ActualClockPath": {
+      "declarations": 18,
+      "sha256": "108fd9a5aee973af6f9b4738e1dbe7341348ec38485f7b6436becad380087bc8"
+    },
+    "PermanssonResearch.ContinuousTime.BudgetIntervalPort": {
+      "declarations": 3,
+      "sha256": "4d4b9ea55ce979b1ce81bf3709d8c6d37062f35764ac5a8c2eaffda7a3d28e4f"
+    },
+    "PermanssonResearch.ContinuousTime.CalendarOccupation": {
+      "declarations": 12,
+      "sha256": "656f4208707a513a1e1b50d237ff1404baabfcaae333fcaa8d5ef59a7e0e6d12"
+    },
+    "PermanssonResearch.ContinuousTime.CalendarRegime": {
+      "declarations": 8,
+      "sha256": "9b00d07e124e6bfd648b592326ce44270828f6b4c37979c3e121243224c9e0d6"
+    },
+    "PermanssonResearch.ContinuousTime.ClockDiscriminators": {
+      "declarations": 15,
+      "sha256": "f9edf5f8d8186aff90ab92713fae9c2abf7342673917f416b009b5918b65ecd3"
+    },
+    "PermanssonResearch.ContinuousTime.ClockEvaluation": {
+      "declarations": 3,
+      "sha256": "fc8f1b5b2c0ee7633d08c4dc6863fcf7bd907d9c9aaa653ed2ce7c378187d349"
+    },
+    "PermanssonResearch.ContinuousTime.ClockNonexplosion": {
+      "declarations": 4,
+      "sha256": "35bad0c7ca89788a82b965777fbaa5663681e6d6b7c6c16bcd2b3b7684c2c68a"
+    },
+    "PermanssonResearch.ContinuousTime.ClockPathLaw": {
+      "declarations": 13,
+      "sha256": "fc15bdace54628e9abd71d32d58b81451bcb06085e97b381f35b04fc54ca0ed4"
+    },
+    "PermanssonResearch.ContinuousTime.ClockSubsequence": {
+      "declarations": 13,
+      "sha256": "8a369b0845c258862374775d66bd6baf8a00b2c5ebd0eb19c1d9ef76ee9a28b2"
+    },
+    "PermanssonResearch.ContinuousTime.CommonClockTV": {
+      "declarations": 2,
+      "sha256": "905daef6bdc00d31514f16643cf7bcce6af880fd48f9d302cce83b8b45568b07"
+    },
+    "PermanssonResearch.ContinuousTime.CompletedOccupation": {
+      "declarations": 18,
+      "sha256": "80992208382df86b4168ed41982b25e2a38e09e49e1d757963d107ec3682a718"
+    },
+    "PermanssonResearch.ContinuousTime.CountLaw": {
+      "declarations": 21,
+      "sha256": "549a2d40d38c9bfb9dbe86a74ba2f17bcf5e26ff5c5eacf0e4ee0ba0c6f7d7e6"
+    },
+    "PermanssonResearch.ContinuousTime.DiscountedOutput": {
+      "declarations": 13,
+      "sha256": "5958c87c16007d2571b4bcadb8bcc7dc586fb3b5ddfcef7446b1ae2d7a3c7ac5"
+    },
+    "PermanssonResearch.ContinuousTime.ErgodicOccupation": {
+      "declarations": 5,
+      "sha256": "fd0fe5884ccefe3e52b4384809abe114314954f90014c93c5b3e32518ea053ba"
+    },
+    "PermanssonResearch.ContinuousTime.ExitLifetime": {
+      "declarations": 17,
+      "sha256": "be089de704def3875356cb57ff816175a1a27dd54d1ecfb7faaf143b2a9c1ccf"
+    },
+    "PermanssonResearch.ContinuousTime.ExitRouting": {
+      "declarations": 9,
+      "sha256": "bda9775a332e815e915e016e670867ab4dc90928c479e6e9ac93c78accdf34e4"
+    },
+    "PermanssonResearch.ContinuousTime.FiniteCalendarRegime": {
+      "declarations": 3,
+      "sha256": "14d7821abc30e7f23ac88a98d07715ff4158ee3013212e81756972cf2d15a7e4"
+    },
+    "PermanssonResearch.ContinuousTime.FiniteDimensional": {
+      "declarations": 9,
+      "sha256": "11d11d727a3054216a9f0c55c00784ce6f401d2fdafa8f51ba1ebc20307205ef"
+    },
+    "PermanssonResearch.ContinuousTime.FiniteGenerator": {
+      "declarations": 16,
+      "sha256": "439e3a0717cb95be33710ed628aaa4264e02783702c932e81407b7d3c2b8d1a2"
+    },
+    "PermanssonResearch.ContinuousTime.FiniteWindow": {
+      "declarations": 14,
+      "sha256": "ebcdbccc57ba89e08c4e89f9844d6d46a0b9918386164fcc3ffdb6c552e453e8"
+    },
+    "PermanssonResearch.ContinuousTime.FiniteWindowTV": {
+      "declarations": 3,
+      "sha256": "64c39df5eda7abc0454f4745dc67f1d1d04af0184de606addd3e1e146c8f5c9f"
+    },
+    "PermanssonResearch.ContinuousTime.InfiniteEvaluation": {
+      "declarations": 7,
+      "sha256": "7d5379ade0e7cb6de0633a8514eabee3626dd42eb52b8a1dd8a4bde885c4f4b9"
+    },
+    "PermanssonResearch.ContinuousTime.IntervalBounds": {
+      "declarations": 13,
+      "sha256": "769991ae806c6601726085b8e1319f69dc2119ab917f7a403c02d43cd526035c"
+    },
+    "PermanssonResearch.ContinuousTime.KilledIntervalPort": {
+      "declarations": 5,
+      "sha256": "ffb68b554b74d3f2e524ec352c913a668b49d5906560913d8b3d61533bfc71ac"
+    },
+    "PermanssonResearch.ContinuousTime.KilledSemigroup": {
+      "declarations": 6,
+      "sha256": "316960c00ce0c8ebfe81d03316a26c67a8a2e558bfadd8c0bf3ab72cdea4ffef"
+    },
+    "PermanssonResearch.ContinuousTime.MarkedClockPath": {
+      "declarations": 14,
+      "sha256": "ff346d26a17a50697be54fc6a5ecae270a8135f150d1f9740eae8ff69ab7cb21"
+    },
+    "PermanssonResearch.ContinuousTime.Occupation": {
+      "declarations": 13,
+      "sha256": "cd60750e1bdb7752f8235564661f544efc57559377dc05427c2c355297a1c600"
+    },
+    "PermanssonResearch.ContinuousTime.Persistence": {
+      "declarations": 4,
+      "sha256": "5c46518dffc80d502af7e8afd6fa142c29e4c22fd62799ef34b6441556e5c4ea"
+    },
+    "PermanssonResearch.ContinuousTime.PoissonRenewal": {
+      "declarations": 18,
+      "sha256": "4b46c6d39fd18c038704a2568b340e90fe57887a0d706997da0960cd8e48ebc0"
+    },
+    "PermanssonResearch.ContinuousTime.PoissonWeights": {
+      "declarations": 7,
+      "sha256": "f6d43698fa50b13c8e223f33a3aa66dbc0f41630c3863d76a60b8205ddeaf184"
+    },
+    "PermanssonResearch.ContinuousTime.RobustnessFixture": {
+      "declarations": 10,
+      "sha256": "26e8a3ab7259e5d7906170af3cf3148b7890db130b1c78405a70056f66a709f7"
+    },
+    "PermanssonResearch.ContinuousTime.ScoreEnclosure": {
+      "declarations": 10,
+      "sha256": "a38a6f929f3c1f6d0b7de14bec6854390fdd2dc181edcf8ab44e29920a79072a"
+    },
+    "PermanssonResearch.ContinuousTime.SelectedClassOccupation": {
+      "declarations": 5,
+      "sha256": "5b24b85561e1776bb4e261a55342a1630f9cb24f13eb5e4a1e4cb6c3dab9a6c7"
+    },
+    "PermanssonResearch.ContinuousTime.StoppedTrajectoryTV": {
+      "declarations": 6,
+      "sha256": "81ade1a305810ec24876943fe0af1f8638fcfac9bb4487d103cdf76433d0ad96"
+    },
+    "PermanssonResearch.ContinuousTime.TimeOccupationCountermodels": {
+      "declarations": 16,
+      "sha256": "5d453a035666c438aed995b40369612c70c2324439db3600f92c96bfbae576f3"
+    },
+    "PermanssonResearch.ContinuousTime.TimedPrefixTV": {
+      "declarations": 3,
+      "sha256": "4deb3aace5012ed76717ee850126697fc9716daad61af537bdea4e56435c2e5a"
+    },
+    "PermanssonResearch.ContinuousTime.TypedJumpProcess": {
+      "declarations": 10,
+      "sha256": "422da1911698375c808edc935a0709ecf7e91e76e70cb36c26eef5f4d3b59c7a"
+    },
+    "PermanssonResearch.ContinuousTime.UniformizedSemigroup": {
+      "declarations": 9,
+      "sha256": "1a531d902fa0caf29c8264010dc169c5a6fbb2db014463ad394c1c5f7158521b"
+    },
+    "PermanssonResearch.ContinuousTime.WindowExit": {
+      "declarations": 9,
+      "sha256": "c15882cbc7bcaf6488f1e92610b83c7de716e3cc183f3ceb17d8cbe9512ef764"
+    },
+    "PermanssonResearch.ContinuousTime.WindowPerturbation": {
+      "declarations": 22,
+      "sha256": "cf0abd401a3577bb84189be563ee07260b33ef3c1a6f8c0f2074e6fd919946d8"
+    },
+    "PermanssonResearch.ContinuousTime.WindowRetention": {
+      "declarations": 4,
+      "sha256": "02aa9e246c54c8ad4e65ba795b119c4e05152ee80cfd2057a48dd3c57a08be88"
+    },
+    "PermanssonResearch.ContinuousTime.WindowTransport": {
+      "declarations": 4,
+      "sha256": "0033d5fc5b922c07ae31df3ad0c3648a51c0af6c515ce210046f138e0f16618f"
+    },
+    "PermanssonResearch.HistorySemantics.Countermodels": {
+      "declarations": 9,
+      "sha256": "b4f7fcc1182de9c59e14f2621b0d1ab3e6b1f75d8f619dc3cda74b31b725d565"
+    },
+    "PermanssonResearch.HistorySemantics.FiniteRefinement": {
+      "declarations": 15,
+      "sha256": "356d42cbb5fddfa2425bcf7bf2455ba88ab966aaf9a3df6b8cb32909ed0d6cde"
+    },
+    "PermanssonResearch.HistorySemantics.InterventionDiscrepancy": {
+      "declarations": 5,
+      "sha256": "e28cae86fc221cdca3a341d8c5e0e5c027a3d5360233a5dbf50e7dc6949e122b"
+    },
+    "PermanssonResearch.HistorySemantics.LayeredRefinement": {
+      "declarations": 3,
+      "sha256": "4d219f027e979e8d7653971458619f9df56698a672949b5589b97e42ac71dd96"
+    },
+    "PermanssonResearch.HistorySemantics.ReachableHistory": {
+      "declarations": 1,
+      "sha256": "3887ac3c7ff98327abeed01e38aa498ea8208f22090b8ae39d77afdb36c379d6"
+    },
+    "PermanssonResearch.HistorySemantics.RegimeTransport": {
+      "declarations": 13,
+      "sha256": "7f9aa0e0cf82f376434a74b670a640d5800c308d27ed27c4b3e753da803dbe45"
+    },
+    "PermanssonResearch.HistorySemantics.Signature": {
+      "declarations": 13,
+      "sha256": "b302a38ef7fa026620ee49312fabe4d6ad687b291eb15d3650b83fd7c6e9b618"
+    },
+    "PermanssonResearch.Identification.CompatibleModelSet": {
+      "declarations": 5,
+      "sha256": "5a632fc5b7f38ce5dd87f42a1549c79c95641c9cee6a1c048e315b1e084622f0"
+    },
+    "PermanssonResearch.Identification.FiniteCoverage": {
+      "declarations": 3,
+      "sha256": "a87258062ff619bbc5de09aea9e2e833e7b32c3fb0f321e3af52617a24823576"
+    },
+    "PermanssonResearch.Nontriviality.Countermodels": {
+      "declarations": 5,
+      "sha256": "82e60b3a07f9f844f852c644003fd311d118139510ca567dd19ac1982d5d022a"
+    },
+    "PermanssonResearch.Nontriviality.ForwardRichness": {
+      "declarations": 3,
+      "sha256": "7c25be3502291d21f609b89718318b9cd6354539984fa360a8925e475a25abb2"
+    },
+    "PermanssonResearch.Nontriviality.PersistentRichness": {
+      "declarations": 6,
+      "sha256": "9e6e5e2bc970e99d8523ae783303c78b359bedfeebdb18eea8c442ff4162f944"
+    },
+    "PermanssonResearch.Nontriviality.RichnessTransport": {
+      "declarations": 2,
+      "sha256": "e3da342d05987a6c3399c03d7260c74aab7636ea6c8d95ad8fa15e0872f4e842"
+    },
+    "PermanssonResearch.PartialObservation.BeliefBellman": {
+      "declarations": 19,
+      "sha256": "cdccc1ef051ce2e3b3e47c04d0be608fdd4eb5a319107f2540c5f5cd9a2f904d"
+    },
+    "PermanssonResearch.PartialObservation.BeliefPathCorrespondence": {
+      "declarations": 39,
+      "sha256": "804bff0fff6e106942863a547c12c3813763107bb616ec236c2ccabadfb99ccf"
+    },
+    "PermanssonResearch.PartialObservation.BeliefPolicyLaw": {
+      "declarations": 13,
+      "sha256": "3be69898b6188e8d6529f0926524fe5540e3976bd589bb98ce2ebad7298cb0a5"
+    },
+    "PermanssonResearch.PartialObservation.ConditionalBelief": {
+      "declarations": 17,
+      "sha256": "e0889b7c06cf464ada829378e1c35965dad3b556d1331a8dbc997ab45a6e3e71"
+    },
+    "PermanssonResearch.PartialObservation.FiniteBeliefCorrespondence": {
+      "declarations": 15,
+      "sha256": "631b0bf871be09fce3c7da610868770fe8ff82bbc3f0b7d298515a92d1b4ef13"
+    },
+    "PermanssonResearch.PartialObservation.ObservationExceptions": {
+      "declarations": 10,
+      "sha256": "528718fd6cdd93dbe09d337a7428b18eb157870424796db9cef8365d900e5509"
+    },
+    "PermanssonResearch.PartialObservation.ObservationKernel": {
+      "declarations": 2,
+      "sha256": "478f0255047d910ea39225ab4183089cd5ddc18b1e46600faf44eefbd6f2018f"
+    },
+    "PermanssonResearch.PartialObservation.ObservedChronologicalLaw": {
+      "declarations": 15,
+      "sha256": "baf0234a65e754ee6df4b38325516483d8bd6dc64486cf89ddaac02242576afc"
+    }
+  }
+}
