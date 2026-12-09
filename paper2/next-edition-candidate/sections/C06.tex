@@ -1,0 +1,313 @@
+\section{The equilibrium predecessor: models, mechanisms and exact recovery}\label{sec:C06}
+
+The equilibrium-generated regime (EGR) framework is a substantive special case of the present theory. Its equilibrium selection, incentive diagnostics, growth model and institutional example remain part of the theory; an embedding theorem alone would not recover these contributions. We therefore present their mathematical content before proving the recovery maps. The game-theoretic assertions in this section belong to Paper~I and its supplements \cite{EGR2026}; the final subsection states the separately formalized semantic transport.
+
+\subsection{Selected stochastic games and their continuation problems}
+
+Let
+\[
+ \Gamma=(N,X,(A_i,u_i,\beta_i)_{i\in N},P)
+\]
+be a discounted stochastic game. The player set $N$ is finite, $X$ is a Polish state space with its Borel sigma algebra, and each player has a finite master action set with a nonempty feasible correspondence $A_i(x)$ of measurable graph. Stage payoffs $u_i(x,a)$ are bounded and measurable, $\beta_i\in(0,1)$, and $P(\dd x'\mid x,a)$ is a measurable stochastic kernel. A reference measure $m$ on $X$ supplies the positive-mass alternative in the regime nontriviality gate. We take a measurable pure stationary Markov-perfect equilibrium $\pi^*$ as selected input. These assumptions do not assert that every such game admits a pure stationary equilibrium.
+
+For a stationary profile $\pi$, write
+\begin{align}
+ P^\pi(D\mid x)&=P(D\mid x,\pi(x)),\nonumber\\
+ V_i^\pi(x)&=\E_x^\pi\sum_{t=0}^\infty\beta_i^t u_i(X_t,\pi(X_t)),\label{eq:C06-value}\\
+ Q_i^\pi(x,a_i)&=u_i(x,a_i,\pi_{-i}(x))
+  +\beta_i\int V_i^\pi(x')P(\dd x'\mid x,a_i,\pi_{-i}(x)).\nonumber
+\end{align}
+The finite action problem $\max_{a_i\in A_i(x)}Q_i^\pi(x,a_i)$ is a continuation-adjusted local problem. Its payoff already includes the selected continuation. It is not an independent replacement for the full continuation game.
+
+\begin{proposition}[One-shot verification]\label{prop:C06-one-shot}
+Under the preceding boundedness and discount assumptions, a measurable stationary profile $\pi$ is a Markov-perfect equilibrium if and only if, for every state $x$, player $i$ and feasible action $a_i$,
+\[
+ Q_i^\pi(x,\pi_i(x))\ge Q_i^\pi(x,a_i).
+\]
+The resulting best-response statement allows measurable history-dependent behavioral deviations.
+\end{proposition}
+\begin{proof}
+Necessity follows by deviating once and returning to $\pi$. For sufficiency, Bellman's identity gives $V_i^\pi(x)=Q_i^\pi(x,\pi_i(x))$. The assumed inequality, conditional on any history under an arbitrary deviation, yields
+\[
+ \E[u_i(X_t,A_t)+\beta_i V_i^\pi(X_{t+1})\mid\mathcal F_t]
+ \le V_i^\pi(X_t).
+\]
+Multiply by $\beta_i^t$, sum from $0$ to $T-1$ and take expectations. Intermediate continuation values cancel, leaving expected discounted reward through $T-1$ plus $\beta_i^T\E V_i^\pi(X_T)$ bounded by $V_i^\pi(x)$. The latter terminal term tends to zero because $V_i^\pi$ is bounded. The same argument starts at each state or history, proving subgame perfection in the Markov state representation.
+\end{proof}
+
+An EGR consists of the selected $\pi^*$ and a frozen $(B,B_0,h,\nu,c)$ satisfying the original nontriviality, invariance and all-initial-law occupation requirements for $P^{\pi^*}$. The state may contain material, institutional, belief, network, implementation and data coordinates; these are optional modeling components. An observed descriptor $h(X_t)$ need not itself be Markov. A descriptor kernel $P_h$ exists with
+\begin{equation}\label{eq:C06-lumping}
+ P^{\pi^*}(h^{-1}C\mid x)=P_h(C\mid h(x))
+\end{equation}
+only when the left side is constant on descriptor fibers and the resulting factor has the required measurable kernel structure. Equal descriptor values alone do not imply equal next-descriptor laws.
+
+\subsection{Incentive resistance, feedback and constitutive profiles}
+
+\begin{definition}[Policy and mechanism constitution in the EGR model]\label{def:C06-policy-PR}
+A policy intervention replaces a predeclared component of $\pi^*$ by a feasible measurable rule on declared dates or states, holding feasible action sets, payoffs and transition kernel fixed. The intervened rule need not be an equilibrium. For the same frozen descriptor and property map $\psi$, a policy component is constitutive on an admissible $B_1\subseteq B_0$ if
+\[
+ \psi(\Prob_x^{\pi^*})\ne\psi(\Prob_x^{J(\pi^*)})\quad(x\in B_1),
+\]
+where $B_1$ contains two distinct baseline path laws. Uniform constitution requires a positive lower bound on the corresponding output distance. A Paper-I PR is an EGR with at least one such constitutive policy component.
+
+A structural intervention instead changes a declared part of the transition kernel. An institutional intervention changes an admission rule, information structure or feasible-action correspondence. Its protocol specifies the primitives held fixed and supplies an admissible post-intervention behavior rule if the original policy becomes infeasible. The same output comparison defines constitution by that mechanism, without converting it into constitution by equilibrium action.
+\end{definition}
+
+Fix a measurable finite strategic-mode label $\kappa_i(x,a_i)$ on the graph of feasible actions. An EGR is policy-locked if there are labels $k_i^*$ with $\kappa_i(x,\pi_i^*(x))=k_i^*$ for every player and every $x\in B$. A policy-locked PR combines this condition with Definition~\ref{def:C06-policy-PR}; it can still have evolving states, payoffs and resistance levels. Whether or not mode locking holds, define the mode-changing actions and their substantive domain by
+\[
+ D_i(x)=\{a_i\in A_i(x):\kappa_i(x,a_i)\ne\kappa_i(x,\pi_i^*(x))\},\qquad
+ X_i^D=\{x\in X:D_i(x)\ne\varnothing\}.
+\]
+On $X_i^D$, the resistance to leaving the selected mode and the available continuation-payoff range are
+\begin{align}
+ m_i(x)&=Q_i^{\pi^*}(x,\pi_i^*(x))-\max_{a_i\in D_i(x)}Q_i^{\pi^*}(x,a_i),\label{eq:C06-resistance}\\
+ R_i(x)&=\max_{a_i\in A_i(x)}Q_i^{\pi^*}(x,a_i)
+            -\min_{a_i\in A_i(x)}Q_i^{\pi^*}(x,a_i),\nonumber\\
+ \bar m_i(x)&=\begin{cases}m_i(x)/R_i(x),&R_i(x)>0,\\0,&R_i(x)=0.\end{cases}\nonumber
+\end{align}
+A zero extension outside $X_i^D$ is bookkeeping, not evidence of a substantive deviation opportunity.
+
+\begin{proposition}[Scale-free resistance and stationary drift]\label{prop:C06-resistance}
+On $X_i^D$, $0\le\bar m_i\le1$. A positive affine transformation of player $i$'s continuation payoffs leaves $\bar m_i$ unchanged. If a bounded measurable resistance diagnostic $f$ is evaluated under an invariant law $\mu$, then
+\[
+ \E_\mu[f(X_{t+1})-f(X_t)]=0.
+\]
+In particular, an everywhere nonnegative conditional drift $P^{\pi^*}f-f$ is zero $\mu$-almost everywhere.
+\end{proposition}
+\begin{proof}
+Equilibrium makes the selected action a maximizer of $Q_i$, so $m_i\ge0$. A maximum over the subset $D_i$ is at least the full-set minimum, giving $m_i\le R_i$. If $R_i=0$, all available values coincide and $m_i=0$. Replacing $Q_i$ by $aQ_i+b$ with $a>0$ multiplies both differences by $a$. Finally, invariance gives $\int Pf\,\dd\mu=\int f\,\dd\mu$. A nonnegative integrable function of integral zero vanishes almost everywhere.
+\end{proof}
+
+Transient incentive reinforcement is a specified comparison such as
+\[
+ \E[\bar m_i(X_H)-\bar m_i(X_0)]>0,
+\]
+with a fixed initial law, horizon $H$ and support conditions ensuring the diagnostic is substantive at both dates. The stationary level $\int\bar m_i\,\dd\mu$ measures resistance, not positive stationary drift. Across parameter values, a comparative-static statement compares fully specified equilibrium selections, invariant laws, mode maps and feasible deviation sets. A derivative requires differentiability of these objects; it cannot be inferred merely from a derivative of one payoff parameter.
+
+For a declared one-period reference action $a_j^0$, followed by return to $\pi^*$, a cross-effect diagnostic is
+\begin{equation}\label{eq:C06-cross}
+ C_{ij}^{\varphi,H}(x)=\E_x^{\pi^*}\varphi_i(X_H)
+              -\E_x^{j\leftarrow a_j^0}\varphi_i(X_H).
+\end{equation}
+With a material-state diagnostic this is cross-generation of material capacity. With $\varphi_i=\bar m_i$ it is incentive reinforcement, provided both laws satisfy the diagnostic's domain conditions. These are different claims. A signed feedback graph records the chosen diagnostic, baseline law, comparison and horizon on each edge. Its cycle structure describes the specified model and does not itself identify causal effects from observations.
+
+A declared state perturbation $S_i^\varepsilon$ may increase a measure of actor $i$'s dominance while holding designated coordinates fixed. Restorative self-limitation at horizon $H$ means
+\[
+ L_i^{\varphi,H,\varepsilon}(x)
+ =\E_{S_i^\varepsilon x}^{\pi^*}\varphi_i(X_H)
+       -\E_x^{\pi^*}\varphi_i(X_H)<0.
+\]
+This compares initial states and is not automatically an intervention on the strategic generator. Antagonistic co-constitution additionally needs a declared criterion of objective opposition, constitution by each relevant action mechanism for the same regime property, and an interaction cycle. Co-stabilization further needs a specified stability or return property and structurally constitutive restorative feedback. Neither concept follows from positive cross-effects alone.
+
+In differentiable special models, the local version of self-limitation is the negative directional derivative at $\varepsilon=0$ of $\varepsilon\mapsto\E_{S_i^\varepsilon x}^{\pi^*}\varphi_i(X_H)$. Its existence and sign are additional assumptions or calculations. The finite-difference definition remains meaningful without differentiability. The graph can record a positive chain from an opponent-state diagnostic through pressure and participation to own material capacity, while recording a negative channel from own relative dominance to participation. Actors may have different limiting channels; no equality or symmetry of their feedback functions is imposed.
+
+These distinctions produce a regime profile: asymptotic behavior, strategic mode, constitution, incentive resistance and cross-effects are separate coordinates. They are not a new generator taxonomy. Payoff $u_i$ is the modeled player's objective, $x_i$ may be material capacity, and $\varphi_i$ is an analyst's chosen diagnostic. External stakeholder welfare requires its own function or path functional. None of these quantities is interchangeable solely because it increases along a trajectory.
+
+\subsection{Scale and balanced growth}
+
+Let $\zeta:X\to(0,\infty)$ be a measurable scale with the logarithmic integrability needed below. Define
+\begin{equation}\label{eq:C06-growth}
+ G_T(x)=\frac1T\E_x\log\frac{\zeta(X_T)}{\zeta(x)},\qquad
+ \underline G(x)=\liminf_T G_T(x),\quad
+ \overline G(x)=\limsup_T G_T(x).
+\end{equation}
+Uniform growth on $B$ means $\inf_{x\in B}\underline G(x)>0$; uniform contraction means $\sup_{x\in B}\overline G(x)<0$; neutrality means both limits are zero at every stated start. Multiplying $\zeta$ by a positive constant changes neither ratio nor classification. Balanced growth adds a normalized-composition limit to scale growth. A stationary law for a normalized descriptor is compatible with unbounded scale; it need not be a stationary law of the full state.
+
+\subsection{The threshold engagement game}
+
+There are two players, state $x=(x_1,x_2)\in\R_+^2$, and actions $E$ and $W$. For $i=1,2$, let $\ell_i:\R_+\to\R$ be bounded, continuous and nondecreasing; let $\sigma_i:\R_+\to[0,1)$ be continuous and strictly increasing with $\sigma_i(0)=0$ and $\lim_{z\to\infty}\sigma_i(z)=1$. Assume
+\[
+ b_i>c_i>0,\qquad 0<\delta_i<1,\qquad \alpha_i>0,\qquad0<\beta_i<1.
+\]
+Mutual engagement applies the matrix $M_E$ and every other action profile applies $M_W$:
+\begin{equation}\label{eq:C06-matrices}
+ M_E=\begin{pmatrix}1-\delta_1&\alpha_1\\\alpha_2&1-\delta_2\end{pmatrix},\qquad
+ M_W=\begin{pmatrix}1-\delta_1&0\\0&1-\delta_2\end{pmatrix}.
+\end{equation}
+Stage payoff is
+\begin{equation}\label{eq:C06-payoff}
+ u_i(x,a)=\ell_i(x_i)+\ind{a_i=E}
+       \bigl(\ind{a_j=E}b_i\sigma_i(x_j)-c_i\bigr),\quad j\ne i.
+\end{equation}
+Define positive thresholds and the selected profile by
+\begin{equation}\label{eq:C06-threshold}
+ \theta_1=\sigma_2^{-1}(c_2/b_2),\quad
+ \theta_2=\sigma_1^{-1}(c_1/b_1),\quad
+ B=[\theta_1,\infty)\times[\theta_2,\infty),\qquad
+ \pi^*(x)=\begin{cases}(E,E),&x\in B,\\(W,W),&x\notin B.\end{cases}
+\end{equation}
+
+\begin{theorem}[Equilibrium and exact region closure]\label{thm:C06-engagement}
+The profile in \eqref{eq:C06-threshold} is a measurable pure stationary Markov-perfect equilibrium for every admissible parameter vector. Separately, its engagement region is exactly invariant if and only if
+\begin{equation}\label{eq:C06-closure}
+ \alpha_1\theta_2\ge\delta_1\theta_1,\qquad
+ \alpha_2\theta_1\ge\delta_2\theta_2.
+\end{equation}
+Thus closure is not an assumption required for the equilibrium assertion.
+\end{theorem}
+\begin{proof}
+The equilibrium-controlled map $T$ equals $M_E x$ on $B$ and $M_Wx$ off $B$. It is coordinatewise order preserving. If $x\le y$ are in the same region, use nonnegative matrix entries. If $x\notin B$ and $y\in B$, then $M_Wx\le M_Wy\le M_Ey$. The remaining cross-region order is impossible because $B$ is an upper set. The induced stage reward is also order preserving: within each region this follows from monotonicity of $\ell_i,\sigma_i$, and crossing into $B$ adds a nonnegative engagement surplus. Bounded finite-horizon values generated from zero are consequently order preserving, and uniform convergence of the discounted series makes $V_i^{\pi^*}$ order preserving.
+
+At $x\in B$, player $i$'s current engagement surplus $b_i\sigma_i(x_j)-c_i$ is nonnegative. Engagement gives successor $M_Ex$, withdrawal gives $M_Wx$, and $M_Ex\ge M_Wx$. Monotonicity of the continuation value therefore proves the one-shot inequality. Outside $B$, the opponent withdraws; unilateral engagement costs $c_i$ and gives exactly the same successor as withdrawal. Proposition~\ref{prop:C06-one-shot} proves equilibrium at every state.
+
+For closure, both coordinates of $M_Ex$ are increasing in $x$, so the minimum over $B$ occurs at $\theta=(\theta_1,\theta_2)$. The inequalities $M_E\theta\ge\theta$ are precisely \eqref{eq:C06-closure}. They are sufficient by monotonicity and necessary by checking the corner.
+\end{proof}
+
+\begin{theorem}[Spectral growth and the EGR]\label{thm:C06-Perron}
+The dominant eigenvalue of $M_E$ is
+\begin{equation}\label{eq:C06-perron}
+ \lambda_+=1-\frac{\delta_1+\delta_2}{2}
+ +\sqrt{\left(\frac{\delta_1-\delta_2}{2}\right)^2+\alpha_1\alpha_2},
+\end{equation}
+and $\operatorname{sgn}(\lambda_+-1)=\operatorname{sgn}(\alpha_1\alpha_2-\delta_1\delta_2)$. For every $x\gg0$, normalized iterates of $M_E$ converge to the positive Perron vector's normalized ray. Their scale grows exponentially if $\lambda_+>1$, converges to a positive finite Perron-ray limit if $\lambda_+=1$, and tends to zero if $\lambda_+<1$.
+
+Under \eqref{eq:C06-closure}, $\lambda_+\ge1$, with equality exactly when both closure inequalities bind. With $B_0=B$ and descriptor $h(x)=x/(x_1+x_2)$ on $B$ (extended measurably outside), the selected equilibrium defines an EGR with target $\delta_{v_+/\norm{v_+}_1}$ and almost-sure weak occupation convergence. If at least one closure inequality is strict, the regime has balanced growth with exponent $\log\lambda_+>0$.
+\end{theorem}
+\begin{proof}
+Solving the characteristic quadratic gives \eqref{eq:C06-perron}; comparison of its square-root term with $(\delta_1+\delta_2)/2$ gives the sign claim. All entries of $M_E$ are strictly positive. Its two eigenvalues are distinct, its Perron right and left eigenvectors are positive, and $|\lambda_-|<\lambda_+$. Decomposing any $x\gg0$ in this eigenbasis gives
+\[
+ M_E^t x=\lambda_+^t c(x)v_++O(|\lambda_-|^t),\qquad c(x)>0.
+\]
+This proves all three scale statements and the normalized-composition limit. Under closure, multiply the two positive inequalities in \eqref{eq:C06-closure} to obtain $\alpha_1\alpha_2\ge\delta_1\delta_2$. Equality of the product forces equality in each factor inequality, and a strict inequality in either gives strict product inequality.
+
+Closure ensures every baseline trajectory from $B$ follows $M_E$ forever. Pointwise descriptor convergence gives weak convergence of its empirical laws to the same point mass by Ces\`aro averaging. It holds for every state in $B$, hence for every probability initial law supported there by mixture of path laws. The rectangle has nonempty interior and positive Lebesgue measure, its basin contains distinct states, and its ratio descriptor takes at least two values. The original nontriviality conditions follow, including distinct time-zero path laws. Thus this is an EGR for the frozen specification. On the positive quadrant, choosing $\zeta(x)=x_1+x_2$ makes the limit in \eqref{eq:C06-growth} equal to $\log\lambda_+$ at each start, uniformly bounded away from zero when $\lambda_+>1$.
+\end{proof}
+
+The hypothetical matrix case $\lambda_+<1$ remains a valid statement about $M_E$, but it cannot coexist with the stated invariant engagement rectangle. It must not be reported as a contracting instance of that same closed EGR. At the boundary $\lambda_+=1$, the regime is neutral in exponential scale and has the same composition target.
+
+\begin{proposition}[Constitutive growth and material cross-generation]\label{prop:C06-constitutive-growth}
+Assume \eqref{eq:C06-closure} and at least one strict inequality. Permanently replacing one player's policy by withdrawal, while keeping transition technology and payoffs fixed, changes the scale-growth exponent from $\log\lambda_+>0$ to
+\[
+ \log\max\{1-\delta_1,1-\delta_2\}<0
+\]
+for every start in $B$. The growth-sign property therefore has a uniform constitutive margin one under its discrete $0$--$1$ metric. Equivalently, the probability of a strictly positive asymptotic pathwise logarithmic growth rate falls from one to zero. For a one-period withdrawal comparison at $x\in B$, the one-period material cross-effect on player $i$'s coordinate is $\alpha_i x_j>0$.
+\end{proposition}
+\begin{proof}
+A permanent withdrawal excludes $(E,E)$ at every date, so the same primitive transition rule gives $X_t=M_W^t x$ regardless of the other player's response. Since both coordinates of $x\in B$ are positive, the larger diagonal factor determines the total scale exponent. The baseline exponent follows from Theorem~\ref{thm:C06-Perron}. Their growth signs differ at every stated start, giving the unit margin. Finally, the difference between coordinate $i$ of $M_Ex$ and $M_Wx$ is $\alpha_i x_j$.
+\end{proof}
+
+The last calculation concerns material capacity. No conclusion that $C_{ij}^{\bar m,H}>0$ follows without calculating continuation-payoff resistance. Nor does the construction by itself supply objective opposition, restorative self-limitation or external welfare improvement. Those require the separate criteria stated above.
+
+\subsection{A state-preserving nonlinear extension}
+
+Let the extended state be $(x,c)\in\R_+^2\times[0,1]^2$, where $c_i$ is a coupling or participation state. Define
+\begin{align}
+ x_i'&=[1-\delta_i-\gamma_i(1-c_i)]x_i+\alpha_i c_i x_j,\label{eq:C06-nonlinear}\\
+ c_i'&=(1-\rho_i)c_i+\rho_i F_i(p_i(x),d_i(x)),\nonumber
+\end{align}
+where $0<\delta_i<1$, $\gamma_i\ge0$, $\delta_i+\gamma_i\le1$, $\alpha_i>0$, $0<\rho_i\le1$, the maps $p_i:\R_+^2\to\R_+$ and $d_i:\R_+^2\to\R$ are Borel, and $F_i:\R_+\times\R\to[0,1]$ is Borel. Monotonicity of $F_i$ in a pressure or dominance argument is an additional modeling restriction, not needed for the following result.
+
+\begin{proposition}[State preservation and exact nesting]\label{prop:C06-nonlinear}
+Equation~\eqref{eq:C06-nonlinear} is a Borel self-map of $\R_+^2\times[0,1]^2$. If $c_1(0)=c_2(0)=1$ and $F_i\equiv1$, then $c_i(t)=1$ for all $t$ and the material recurrence is exactly $x(t+1)=M_Ex(t)$.
+\end{proposition}
+\begin{proof}
+The coefficient $1-\delta_i-\gamma_i(1-c_i)$ is at least $1-\delta_i-\gamma_i\ge0$, and every remaining contribution to $x_i'$ is nonnegative. The new $c_i'$ is a convex combination of two numbers in $[0,1]$. The stated compositions and products are Borel. Under the nesting assumptions, induction gives $c_i'=1$; substitution removes the $\gamma_i$ term and leaves the linear equation.
+\end{proof}
+
+State preservation and nesting are the conclusions. They do not establish equilibrium, recurrence, a limiting composition, or stability for arbitrary nonlinear $F_i,p_i,d_i$. Such conclusions require their own hypotheses and proofs.
+
+\subsection{Recognition, operative classification and the claim-or-wait game}
+
+The institutional extension separates belief, recognition, acts and operative state. Let $B_t$ denote belief variables, $\Lambda_t$ a latent recognition field, $T_t$ a submitted claim bundle and $H_t$ a procedural state. Observable acts satisfy a specified kernel
+\[
+ Y_{\ell,t}\sim M_\ell(\,\cdot\mid B_t,\Lambda_t,T_t,H_t),
+\qquad Z_{t+1}=\operatorname{Adm}(Z_t,Y_t,H_t).
+\]
+The latent field $\lambda_{i\ell d,t}$ indexes recognition by subject, observer and domain; introducing it is not an identification or estimation result. A declared true-onset rule $\tau_{\mathrm{orig}}^r$ and an admitted temporal anchor $\widehat\tau_t$ are distinct objects. A claim can alter the distribution of an admitted anchor or operative classification, and admission can alter future roles, feasibility or values, while the earlier event and its truth remain fixed. This is the precise state-transition content of the causal-origin-capture example.
+
+Consider now two simultaneous choices, claim $C$ or wait $W$. Let branch $z=0$ denote no successful claim and $z=i$ recognition of claimant $i$. Continuation values are $V_i^z$, costs are $K_i>0$, solo success probabilities are $q_i\in[0,1]$, and joint-claim branch probabilities satisfy $r_z\ge0$, $r_0+r_1+r_2=1$. Write $Q_i^j=q_jV_i^j+(1-q_j)V_i^0$ for player $i$'s expected continuation value when $j$ claims alone, and $R_i=\sum_zr_zV_i^z$ for the corresponding value when both claim. The complete payoff matrix is
+\begin{equation}\label{eq:C06-claim-matrix}
+\begin{array}{c|cc}
+ &W_2&C_2\\ \hline
+ W_1&(V_1^0,V_2^0)&(Q_1^2,\ -K_2+Q_2^2)\\[2pt]
+ C_1&(-K_1+Q_1^1,\ Q_2^1)&(-K_1+R_1,\ -K_2+R_2).
+\end{array}
+\end{equation}
+The entries are continuation values of a declared institutional transition, so a favorable branch can change the subsequent strategic environment.
+
+For each $i$, with $j\ne i$, define the two incremental incentives
+\begin{align}
+ g_i&=-K_i+q_i(V_i^i-V_i^0),\label{eq:C06-claim-increments}\\
+ h_i&=-K_i+\sum_zr_zV_i^z-[q_jV_i^j+(1-q_j)V_i^0].\nonumber
+\end{align}
+If the opponent claims with probability $p_j$, the gain from claiming is
+\begin{equation}\label{eq:C06-claim-response}
+ D_i(p_j)=(1-p_j)g_i+p_jh_i.
+\end{equation}
+
+\begin{theorem}[Complete claim-or-wait equilibrium correspondence]\label{thm:C06-claim-equilibrium}
+A mixed profile $(p_1,p_2)\in[0,1]^2$ is an equilibrium exactly when, for each $i$,
+\[
+ p_i\in\begin{cases}\{1\},&D_i(p_j)>0,\\\{0\},&D_i(p_j)<0,\\{[0,1]},&D_i(p_j)=0.\end{cases}
+\]
+The pure profiles obey
+\begin{align*}
+ (W,W)&\Longleftrightarrow g_1\le0,\ g_2\le0,&
+ (C,C)&\Longleftrightarrow h_1\ge0,\ h_2\ge0,\\
+ (C,W)&\Longleftrightarrow g_1\ge0,\ h_2\le0,&
+ (W,C)&\Longleftrightarrow h_1\le0,\ g_2\ge0.
+\end{align*}
+A fully interior equilibrium exists exactly when each player's pair $(g_i,h_i)$ has strictly opposite signs or equals $(0,0)$. If both pairs have strictly opposite signs, that interior equilibrium is unique and
+\[
+ p_2^*=\frac{g_1}{g_1-h_1},\qquad p_1^*=\frac{g_2}{g_2-h_2}.
+\]
+If one pair is $(0,0)$, the corresponding indifference condition imposes no restriction on the opponent's mixing probability; the displayed best-response rule includes all resulting boundary and continuum cases.
+\end{theorem}
+\begin{proof}
+Expected payoff is affine in one's own mixing probability, with slope $D_i(p_j)$, so its maximizers are exactly the displayed sets. Evaluating them at the four corners yields the four pure conditions. An interior best response requires $D_i(p_j)=0$ at an interior $p_j$. An affine function has such a zero exactly when its endpoint values are of strictly opposite signs or both are zero. In the strict case solving the equation gives the displayed fraction, which lies in $(0,1)$. If both endpoint values vanish it is identically zero. These cases exhaust all affine functions, including zero-at-one-endpoint degeneracies.
+\end{proof}
+
+For example, $g_i<0<h_i$ for both players gives the two coordination equilibria $(W,W)$ and $(C,C)$ and the interior mixing profile. Calling one a persistent trap requires a specified equilibrium-selection or adaptation mechanism, since a static payoff matrix alone supplies no selection dynamics.
+
+An order premium holds the factual event, evidence, types and institutional rule fixed while comparing continuation values associated with being first versus later in the declared classification protocol:
+\[
+ \Delta_i^F=V_i^{i,F}-V_i^{i,L}.
+\]
+If only the successful own-claim branch changes by this amount, then
+\begin{equation}\label{eq:C06-order-premium}
+ g_i=g_i^L+q_i\Delta_i^F,\qquad
+ h_i=h_i^L+r_i\Delta_i^F.
+\end{equation}
+Consequently a positive premium that crosses $g_i^L<0\le g_i$ or $h_i^L<0\le h_i$ introduces claiming into the respective best-response set; a strictly positive final gain makes claiming the unique best response there. The arithmetic follows by subtracting the unchanged wait payoff. A substantive first-state-transition advantage additionally requires that operative classification changes a modeled primitive or continuation value and that the relevant branch persists for the horizon being claimed. It is not an assertion that a temporal label can alter an earlier event or a universal advantage for moving first in a fixed game.
+
+\subsection{Exact embedding of EGR, recorded actions and constitution}
+
+The formal EGR layer begins after a measurable stationary policy has been selected. Its \code{PaperISelectedModel} stores the policy and transition kernel; it does not store a proof that the policy is an equilibrium of some game. Equilibrium verification above and semantic recovery below are therefore distinct proof obligations.
+
+Let $A$ be the selected joint action space and set
+\[
+ S_E=\N\times(\{\bot\}\sqcup A),\qquad
+ \iota_0(x)=((0,\bot),x).
+\]
+The embedded action kernel is $\alpha_E(\dd a\mid((t,\bar a),x))=\delta_{\pi^*(x)}(\dd a)$. The world kernel ignores the record and equals the original $P(\dd x'\mid x,a)$. The recording update is deterministic:
+\begin{equation}\label{eq:C06-record}
+ U_E(\dd(t',\bar a')\mid((t,\bar a),x),a,x')
+       =\delta_{(t+1,a)}(\dd(t',\bar a')).
+\end{equation}
+For the regime specification lift
+\[
+ \widetilde B=S_E\times B,\quad
+ \widetilde B_0=\{(0,\bot)\}\times B_0,\quad
+ \widetilde h((t,\bar a),x)=h(x),\quad
+ \widetilde m=(\iota_0)_\#m.
+\]
+The frozen convergence predicate is transported by world-path projection; it is not silently replaced by a different convergence mode. For canonical almost-sure weak convergence, equality of the empirical descriptor paths realizes this transport directly.
+
+\begin{theorem}[Exact EGR and property recovery]\label{thm:C06-embedding}
+For the canonical embedding, the world-path marginal from $(\iota_0)_\#\mu$ is the original selected-policy path law from $\mu$. The selected Paper-I object is an EGR if and only if its embedded object is an original exact GR for the lifted specification. Confirmatory descriptor nondegeneracy is preserved in both directions.
+
+A measurable date/state policy intervention $\rho_t^J(x)$ transports to the action-kernel replacement $\delta_{\rho_t^J(x)}$, leaving the world kernel and recording update fixed. World-path properties, and action-sensitive properties decoded from the recording path, have exactly the same baseline and treated values before and after transport. Hence pointwise constitution, uniform effects, margins, and the corresponding relative PR predicates are equal under the transported comparison set. With the stated world or world-and-record relevance map, the corresponding grounded confirmatory predicates are equivalent as well.
+\end{theorem}
+\begin{proof}
+Integrating \eqref{eq:C06-record} and projecting the next state onto its world coordinate gives $P(\dd x'\mid x,\pi^*(x))$. Repetition proves equality of every finite world cylinder, hence equality of path laws. Initial laws on $\widetilde B_0$ are exactly the lifts of their world marginals. Invariance of $\widetilde B$ is therefore equivalent to invariance of $B$, and every lifted empirical descriptor is literally the original one. The lifted reference measure has the same mass on the lifted region. For the alternative interior gate, the product topology gives $\operatorname{int}(S_E\times B)=S_E\times\operatorname{int}(B)$; since $S_E$ is nonempty, the original and lifted interiors are nonempty together. Descriptor nonconstancy and distinct basin path laws transfer by the initial embedding and projection; finite-date descriptor laws agree, which also transfers the confirmatory condition. These observations prove the EGR equivalence without modifying its gates.
+
+Under a policy intervention the same calculation uses $\rho_t^J(x)$ in place of $\pi^*(x)$. The clock stores the date so that the intervention is a state-indexed strategic replacement. The realized action at date $t$ is the action record at date $t+1$. A total decoder assigns any fixed default action to the $\bot$ symbol; under the canonical initialized paths the relevant next-date record is an actual action almost surely. Thus the decoded execution-law values of any fixed action-sensitive property agree with their transported definitions. Equal values imply equal pointwise distances and equal infima on the transported comparison set. Finally, world properties factor through the world-path projection, while recorded-action properties factor through the world-and-action-record relevance path. These factorizations are common to the baseline and transported intervention, as required by protocol-relative grounding.
+\end{proof}
+
+The world-path, recorded-action and grounded assertions have distinct source results, preserving their distinct hypotheses:
+\src{PermanssonLean/EGR/RegimeEmbedding.lean}{paperIEGR_iff_embeddedExactGR};
+\src{PermanssonLean/EGR/PermanssonTransport.lean}{paperIUniformPermansson_iff_embeddedRelativePR};
+\src{PermanssonLean/EGR/RecordedPropertyTransport.lean}{paperIRecordedUniformPermansson_iff_embeddedRelativePR};
+\src{PermanssonLean/EGR/GroundedTransport.lean}{paperIGroundedUniformPermansson_iff_embeddedGroundedUniformPR};
+\src{PermanssonLean/EGR/RecordedGroundedTransport.lean}{paperIRecordedGroundedUniformPermansson_iff_embeddedGroundedUniformPR}.
+The record supplies action information that a world-state path may fail to determine; it is not a license to infer unobserved actions from arbitrary world paths. The equilibrium-generated theory is thus recovered with its actual interventions and diagnostics, while the wider $\alpha$--$P$--$U$ framework remains available when no equilibrium selection is given.

@@ -1,72 +1,86 @@
-"""Receiver-selected proof profiles. A registry is not an execution admission.
+"""Closed receiving-proof profiles backed by existing receiver-owned emitters.
 
-The caller supplies an independently trusted registry. The producer may only
-name an existing tuple. There is deliberately no built-in enabled provider or
-mutable 'latest' selection, and no new key store.
+A registration selects generated source; it never grants provider trust,
+release authority, hosted execution authentication or empirical identification.
+Unsupported generalized candidates remain evidence-only.
 """
-from __future__ import annotations
+from copy import deepcopy
 
-from .typed_exchange_v2 import (FFBBP, RECEIVER, LEAN_MODES, STANDARD_AXIOMS,
-                                bounded, exact, names, require, source_pin, text)
-from ..identity import canonical_bytes
-from ..versioning import sha256 as digest
-import re
+from ..errors import AppError
 
-FORMAT = "Permansson.App.ReceiverProviderRegistry.v2"
-ENVIRONMENT_FIELDS = frozenset(("toolchain", "compiler_executable_sha256", "compiler_version_sha256",
-    "dependency_manifest_sha256", "closure_sha256", "rule_registry_sha256", "resource_profile_sha256"))
-TOOLCHAINS = {
-    RECEIVER: "leanprover/lean4:v4.34.0",
-    FFBBP: "leanprover/lean4:v4.35.0",
-    "HMarcusWH/zeta-23-lean": "leanprover/lean4:v4.33.0-rc2",
-    "HMarcusWH/Riemann-Encabulator-2": "leanprover/lean4:v4.33.0-rc2",
+PROFILES = {
+    "r6.finite_survival.v1": ("equilibrium_transport", "exact", None),
+    "history.deterministic_one_tick.v1": ("history_quotient", "exact", None),
+    "ct.endpoint.interval.v1": ("ct_uniformization", "interval", "endpoint"),
+    "ct.signed_endpoint.interval.v1": ("ct_uniformization", "interval", "signed_endpoint"),
+    "ct.killed.point_start.interval.v1": ("ct_uniformization", "interval", "killed"),
+    "ct.error_expression.interval.v1": ("ct_uniformization", "interval", "error"),
+    "ct.margin_expression.interval.v1": ("ct_uniformization", "interval", "margin"),
+    "expert.real_dirac_first_moment.v1": (None, "evidence_only", None),
+    "unified.receiving.v2": ("successor_candidate_v2", "receiving_source", None),
 }
 
 
-def identifier(value):
-    require(type(value) is str and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,119}", value),
-            "invalid provider/capability identity")
-    return value
+def registry():
+    return {key: {"capability": value[0], "mode": value[1], "quantity": value[2],
+                  "release_authorized": False, "hosted_run_authenticated": False}
+            for key, value in PROFILES.items()}
 
 
-def validate_profile(profile):
-    bounded(profile)
-    exact(profile, ("provider", "capability", "mode", "origin", "source", "environment", "allowed_axioms"), "receiver profile")
-    identifier(profile["provider"])
-    identifier(profile["capability"])
-    require(type(profile["mode"]) is str and profile["mode"] in LEAN_MODES,
-            "only explicitly selected Lean transcript profiles are supported")
-    require(profile["origin"] in ("local_observed", "signed_detached"), "unsupported observation boundary")
-    source = source_pin(profile["source"])
-    env = exact(profile["environment"], ENVIRONMENT_FIELDS, "build environment")
-    require(source["repository"] in TOOLCHAINS and env["toolchain"] == TOOLCHAINS[source["repository"]],
-            "source toolchain differs from the selected proof family")
-    for key in ENVIRONMENT_FIELDS - {"toolchain"}:
-        digest(env[key])
-    allowed = names(profile["allowed_axioms"])
-    require(set(allowed) <= STANDARD_AXIOMS, "unsupported receiver axiom policy")
-    if source["repository"] == FFBBP:
-        require(not allowed, "FFBBP strict empty-axiom policy")
-    if profile["mode"] == "receiving_lean":
-        require(source["repository"] == RECEIVER, "foreign proof cannot be a receiving proof")
-    return profile
+def generate(profile, request, receipt):
+    if type(profile) is not str or profile not in PROFILES:
+        raise AppError("PROOF_PROFILE_V2", "unregistered receiving-proof profile")
+    capability, mode, quantity = PROFILES[profile]
+    if profile == "unified.receiving.v2":
+        # Literal bytes are part of the proof subject: a semantic-equivalent
+        # reserialization cannot borrow another request's execution receipt.
+        if (type(request) is not dict or set(request) != {"raw_utf8"}
+                or type(request["raw_utf8"]) is not str):
+            raise AppError("PROOF_PROFILE_V2", "unified receiving requires literal UTF-8 request bytes")
+        from ..successor_candidate_v2 import compute
+        checked = compute(request["raw_utf8"].encode("utf-8", "strict"), deepcopy(receipt))
+        if checked["mode"] != "receiving_source" or "generated_source" not in checked:
+            raise AppError("PROOF_PROFILE_V2", "numeric or reference-only result has no receiving proof")
+        if checked["profile"] == "nonfinite_dirac":
+            from ..expert.nonfinite_contract import DECLARATION
+            declarations = (DECLARATION,)
+        else:
+            declarations = _declarations(checked["generated_source"])
+        return checked["generated_source"], declarations
+    if capability is None:
+        from ..expert.nonfinite_contract import DECLARATION, instance
+        if receipt is not None:
+            raise AppError("PROOF_PROFILE_V2", "Dirac theorem subject has no numeric receipt")
+        value = instance(deepcopy(request))
+        return value.source, (DECLARATION,)
+    if (type(request) is not dict or request.get("capability") != capability
+            or request.get("mode") != mode or type(request.get("subject")) is not dict
+            or (quantity is not None and request["subject"].get("quantity") != quantity)):
+        raise AppError("PROOF_PROFILE_V2", "request differs from selected capability, mode or quantity")
+    from ..proof.generalized import instance
+    # The existing emitter independently checks the literal numeric receipt.
+    source = instance(deepcopy(request), deepcopy(receipt))
+    return source, _declarations(source)
 
 
-def select(registry, *, provider, capability, mode):
-    """Resolve one exact receiver-owned profile. No implicit fallback."""
-    bounded(registry)
-    exact(registry, ("format", "profiles"), "receiver registry")
-    require(registry["format"] == FORMAT and type(registry["profiles"]) is list and
-            0 < len(registry["profiles"]) <= 128, "invalid registry")
-    result = {}
-    for profile in registry["profiles"]:
-        validate_profile(profile)
-        key = (profile["provider"], profile["capability"], profile["mode"])
-        require(key not in result, "duplicate receiver profile")
-        result[key] = profile
-    identifier(provider)
-    identifier(capability)
-    require(type(mode) is str and (provider, capability, mode) in result, "profile is not selected")
-    # Return an independent JSON copy, not a mutable registry alias.
-    import json
-    return json.loads(canonical_bytes(result[provider, capability, mode]))
+def _declarations(source):
+    """Inventory only declarations named by fixed receiver-owned emitters."""
+    import re
+    scopes, qualified = [], []
+    for line in source.splitlines():
+        opened = re.fullmatch(r"(namespace|section)(?: ([A-Za-z_][A-Za-z0-9_.]*))?", line)
+        closed = re.fullmatch(r"end(?: ([A-Za-z_][A-Za-z0-9_.]*))?", line)
+        printed = re.fullmatch(r"#print axioms ([A-Za-z_][A-Za-z0-9_.]*)", line)
+        if opened:
+            scopes.append(opened.groups())
+        elif closed:
+            if not scopes or (closed[1] is not None and closed[1] != scopes[-1][1]):
+                raise AppError("PROOF_PROFILE_V2", "receiver generator has unmatched scopes")
+            scopes.pop()
+        elif printed:
+            name = printed[1]
+            prefix = ".".join(n for kind, n in scopes if kind == "namespace")
+            qualified.append(name if "." in name or not prefix else prefix + "." + name)
+    if scopes or not qualified or len(qualified) != len(set(qualified)):
+        raise AppError("PROOF_PROFILE_V2", "receiving declaration occurs more than once")
+    return tuple(qualified)

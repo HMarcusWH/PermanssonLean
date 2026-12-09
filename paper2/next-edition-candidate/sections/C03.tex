@@ -1,0 +1,100 @@
+\section{Chronological strategic-world dynamics and canonical laws}\label{sec:C03}
+
+\subsection{The three typed mechanisms}
+Let $S$ be the strategic state space, $X$ the world state space, and $A$ the action space. The joint state is $Y=S\times X$. A strategic-world model is
+\[
+ M=(\alpha,P,U),\qquad
+ \alpha:Y\rightsquigarrow A,\quad
+ P:Y\times A\rightsquigarrow X,\quad
+ U:Y\times A\times X\rightsquigarrow S.
+\]
+Each mechanism is a measurable probability kernel. One chronological step is
+\begin{equation}\label{eq:C03-chronology}
+ (S_t,X_t)\ \xrightarrow{\alpha}\ A_t\
+ \xrightarrow{P}\ X_{t+1}\ \xrightarrow{U}\ S_{t+1}.
+\end{equation}
+Thus $U$ may use the old strategic and world states, the realized action, and the newly realized world state. It cannot use an unobserved future randomization unless that information is explicitly included in its input. The strategic generator is $\mathfrak G=(\alpha,U)$; the physical or institutional transition primitive $P$ is kept separate.
+
+For a state-dependent feasible set $\mathcal A(y)\subseteq A$, feasibility requires
+\begin{equation}\label{eq:C03-feasibility}
+ \alpha(y,\mathcal A(y))=1
+\end{equation}
+with the required measurable-graph assumptions. A normalized probability kernel can violate this support condition. Feasibility is therefore a model premise or certificate, not a consequence of the Markov normalization fields.
+
+\begin{theorem}[Typed composition]\label{thm:C03-composition}
+The formula
+\begin{equation}\label{eq:C03-induced}
+ K_M(y,D)=\int_A\int_X\int_S
+ \mathbf1_D(s',x')\,U(y,a,x',\dd s')\,
+ P(y,a,\dd x')\,\alpha(y,\dd a)
+\end{equation}
+defines a Markov kernel on $Y$. In particular, the action is discarded only after the update mechanism has consumed its realized value.
+\end{theorem}
+\begin{proof}
+First form the kernel from $y$ to $(a,x')$ by sampling from $\alpha$ and then from $P$ conditional on $(y,a)$. Next compose with the reindexed update kernel to retain $((a,x'),s')$. Kernel composition products preserve measurability and total mass one. Finally push forward by the measurable map $((a,x'),s')\mapsto(s',x')$. Applying the resulting measure to a measurable set gives~\eqref{eq:C03-induced} by the iterated-integral formula. The total mass is one because the innermost integral of $1$ is one, followed by the same normalization at the two preceding stages.
+\end{proof}
+\src{PermanssonLean/StrategicWorld/InducedKernel.lean}{inducedKernel_isMarkov};
+\src{PermanssonLean/StrategicWorld/InducedKernel.lean}{inducedKernel_apply_indicator}.
+
+\subsection{Canonical executions}
+Let $\Omega=Y^{\mathbb N}$ with its product sigma algebra and coordinate process $Y_t(w)=w_t$. For an initial probability $\mu$, the finite-prefix laws are specified recursively by
+\begin{equation}\label{eq:C03-cylinder}
+ \mathbb P^M_\mu(Y_0\in D_0,\ldots,Y_n\in D_n)
+ =\int_{D_0}\mu(\dd y_0)
+   \int_{D_1}K_M(y_0,\dd y_1)\cdots
+   \int_{D_n}K_M(y_{n-1},\dd y_n).
+\end{equation}
+
+\begin{theorem}[Existence, uniqueness, and Markov property]\label{thm:C03-path}
+For every initial probability $\mu$ there is a unique canonical probability $\mathbb P^M_\mu$ with the finite-prefix laws~\eqref{eq:C03-cylinder}. Its time-zero marginal is $\mu$, and, for every bounded measurable $f$,
+\[
+ \mathbb E^M_\mu[f(Y_{t+1})\mid\mathcal F_t]
+ =K_Mf(Y_t)\quad\text{almost surely},
+ \qquad \mathcal F_t=\sigma(Y_0,\ldots,Y_t).
+\]
+Its marginals are $\mu K_M^t$. For a probability-valued mixture of initial states,
+\begin{equation}\label{eq:C03-initial-mixture}
+ \mathbb P^M_\mu=\int\mathbb P^M_{\delta_y}\,\mu(\dd y),
+\end{equation}
+whenever the canonical state-to-future kernel is used.
+\end{theorem}
+\begin{proof}
+The sequential-kernel construction gives consistent finite-prefix laws: integrating out the last coordinate returns the preceding law since every row has mass one. The countable product kernel theorem produces the path measure. Two such measures agree on finite cylinders; the cylinder pi-system generates the product sigma algebra, so the probability-measure uniqueness theorem makes them equal. The conditional expectation identity is verified first against indicators of finite history cylinders using the iterated integrals, then extended by the monotone-class argument. The marginal formula follows by induction. The mixture identity holds on every finite cylinder by its first integral in~\eqref{eq:C03-cylinder}; uniqueness again extends it to the full path law.
+\end{proof}
+\src{PermanssonLean/StrategicWorld/WellPosedness.lean}{pathLaw_existsUnique};
+\src{PermanssonResearch/RegimeExit/RandomEntryOccupation.lean}{pathLaw_eq_bind}.
+
+The existence theorem concerns an already specified model. Enlarging a state by a sufficient memory variable can make a chosen update rule Markovian, but identifying such a sufficient state is additional work. In particular, the original declaration named \code{enlarged_state_reduction} establishes Markovness for the constructed kernel; it does not automatically compile an arbitrary history-dependent strategy into a finite or otherwise convenient state representation. Explicit history, monitor, belief and private-clock constructions appear in later sections.
+
+\subsection{The typed feedback graph}
+The chronological graph has arrows from $(S_t,X_t)$ into $A_t$, from $(S_t,X_t,A_t)$ into $X_{t+1}$, and from $(S_t,X_t,A_t,X_{t+1})$ into $S_{t+1}$. It records allowed dependence, not a claim that each arrow has a nonzero effect. For example, an action kernel may ignore $X_t$, or an update may ignore the action. A reduced dependence claim is meaningful only when a factorization through the corresponding input projection has been specified.
+
+This typed graph differs from the signed diagnostic feedback graph introduced for EGR. The first records input/output structure of mechanisms. The second records signs of specified comparisons of diagnostic expectations. Neither graph by itself identifies its arrows from observational data. The same $K_M$ can arise from different triples $(\alpha,P,U)$, and those triples can respond differently to a targeted intervention. Section~\ref{sec:C05} makes this non-identification precise.
+
+\subsection{Action-retaining paths and erasure}
+Properties of actions cannot in general be recovered from the state path alone. A richer execution space retains the chronology,
+\[
+ (y_0,a_0,x_1,s_1,a_1,x_2,s_2,\ldots).
+\]
+Finite-prefix probabilities are obtained by the same three-stage integrals, with indicators imposed on each retained coordinate. The compatible family defines the action-trace law. Its measurable erasure map $e$ drops the action coordinates and reassociates $(s_t,x_t)$.
+
+\begin{proposition}[Erasure and observable properties]\label{prop:C03-erasure}
+For a trace law constructed with the same initial law and the same chronological rows as $M$,
+\[
+ e_\#\mathbb P^{\mathrm{trace}}_\mu=\mathbb P^M_\mu.
+\]
+Therefore every property factoring through $e$ has the same value under the trace and original representations. A property of realized actions need not have that factorization.
+\end{proposition}
+\begin{proof}
+Integrating each retained action out of a finite trace cylinder gives the one-step kernel~\eqref{eq:C03-induced}. Induction identifies every erased finite-prefix marginal with~\eqref{eq:C03-cylinder}; uniqueness gives equality of complete state-path laws. Equality of the factored property then follows by substitution. For the last assertion, let two mechanisms produce the same state successor independently of action but choose distinct actions with probability one. Their state paths coincide, while the event that the first action equals a chosen label separates the trace laws.
+\end{proof}
+The finite full-history discounted verification in Section~\ref{sec:C23} supplies actual trace expectations, not merely a notation for formal reward series. Its row-identification hypotheses are the precise bridge to the original state law.
+
+\subsection{Initial information and equality of laws}
+If the measurable state space separates points and $y\ne z$, then
+\begin{equation}\label{eq:C03-timezero}
+ \mathbb P^M_{\delta_y}\ne\mathbb P^M_{\delta_z}.
+\end{equation}
+Indeed their time-zero marginals are different Dirac measures. Thus a requirement that two initial states produce different complete path laws is a genuine condition on the original object but does not demand different future dynamics after time zero. An interpretation in terms of continuing behavioral diversity requires an additional future-law or tail-observation condition. We preserve the original definition and state this limitation explicitly rather than strengthening it silently.
+
+The same caution applies to equality after projection. Full-law equality, a one-time marginal identity, equality of expected descriptors and equality of a single property are distinct assertions. A transfer proof identifies which of these objects is preserved. This discipline is used throughout the representation, quotient, multi-agent and computation results.

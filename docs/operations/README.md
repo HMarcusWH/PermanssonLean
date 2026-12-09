@@ -104,3 +104,9 @@ The [accepted research companion](../../release/v0.2.0/README.md),
 and [v2.0.1 manuscript publication package](../../paper2/v2.0.1/README.md)
 have their own identities and conditions. A successful current CI job does not
 change any of those records or establish empirical identification.
+
+## Unified integration candidate
+
+- [Inactive successor policy](unified_release_policy_candidate_v2.md) describes the separate candidate artifact version, exact source and execution gates, and review requirements.
+- [Staged workflow manifest](unified_workflow_candidate/manifest.json) records the inactive workflow and immutable action-source observations.
+- [Integration scope and work orders](../../research/post_v201/unified_integration/README.md) preserve the full plan and historical qualification anchors.

@@ -1,0 +1,40 @@
+\clearpage
+\section{Complete belief policies and chronological receiving evidence}\label{C35}
+\subsection{Filtering is tied to an order of events}
+A partially observed controller acts on information already available. In a transition-first convention it chooses $a_t$, the hidden state changes by $T_t^{a_t}$, and the next observation is drawn from $O_t^{a_t}$ at the successor state. An observe-first convention has a different first step and a separately declared initial sensor. An implementation must not silently shift the observation index or allow a decision to depend on a hidden successor that has not been observed.
+
+For transition-first data, the joint next-observation and hidden-state law from belief $b$ is
+\[
+ q_b^a(o,z')=O^a(z',o)\sum_z b(z)T^a(z,z').
+\]
+The observation probability is $q_b^a(o)=\sum_{z'}q_b^a(o,z')$. On a positive branch, the posterior is $q_b^a(o,z')/q_b^a(o)$. At a null branch any fixed totalizing posterior may be used, because that branch contributes zero to every actual-law expectation. A receipt must still keep the null status; it cannot report a data-supported conditional assertion there.
+
+\begin{proposition}[Unnormalized endpoint identity]\label{prop:C35-filter}
+For a finite observation-action word $w$, let $F_w(z)$ be its recursively accumulated unnormalized endpoint mass. Let $\ell(w)$ be the product of successive observation probabilities and $b_w$ the corresponding posterior, with the declared null-branch convention. Then $F_w(z)=\ell(w)b_w(z)$ for every endpoint. Multiplying by the policy's probabilities of the successive chosen actions gives the actual joint law of the word and hidden endpoint.
+\end{proposition}
+\begin{proof}
+The empty word gives the prior. At a positive-probability next observation the posterior definition factors the new unnormalized law into its branch mass and normalized row. At a zero-probability branch, nonnegativity forces every joint entry to be zero. Induction proves the identity in both cases. Policy action probabilities are functions of the observed prefix and multiply the same chronological factors.
+\end{proof}
+The finite singleton argument does not establish a uniquely chosen posterior on every observation in a nonatomic model. General standard-Borel disintegration gives versions with almost-everywhere equalities relative to the appropriate observation marginal. A changed control can change that marginal, so an almost-everywhere statement cannot be transported without its measure.
+
+\subsection{Feasibility must include the continuation}
+A control can be legal at the current belief and still lead with positive probability to a future belief where no blind action is legal. A complete feasible policy must have legal continuations at every reachable observation branch. The candidate uses an option-valued result: absence of a complete policy and a complete policy with reward zero have different values.
+
+\begin{example}[Zero reward and no policy differ]\label{ex:C35-none-zero}
+With one legal action at every stage and terminal reward identically zero, a complete policy exists and its value is zero. Now let two hidden states have disjoint legal action sets and let the observation fail to distinguish them while both have positive posterior mass. No single blind root action is legal for that belief. Reporting zero for this second input would incorrectly turn infeasibility into an attainable optimum.
+\end{example}
+
+A policy tree records its action at each observation history and a continuation for every declared observation. A checker reconstructs the branch law, supported hidden states, available actions and continuation feasibility from the original primitives. It does not merely compare the root action or the reported optimal value. Negative rewards are allowed within the declared bounded score scope; an absent policy is not assigned the numerical default zero.
+
+\begin{proposition}[Complete policy receipt guarantee]\label{prop:C35-complete}
+For the declared finite model, prior, horizon, state-dependent admissibility and terminal reward, suppose the complete-tree checks establish an exact option value $\mathrm{some}(D)$ and a selected legal policy tree with terminal row $p$. Then the tree attains $D$, every admissible behavioral observation policy in the specified complete class has expected reward at most $D$, and $p$ is the actual terminal law of the selected chronological policy.
+\end{proposition}
+\begin{proof}
+The existing complete-continuation Bellman theorem bounds every legal continuation at a reachable branch and identifies the attaining tree. Multiplying by the nonnegative branch probabilities preserves the bounds. Induction to the root gives the behavioral-policy bound and attainment. The separate chronological finite-law identity gives the terminal row, so equality of objective values is not used as a substitute for equality of laws.
+\end{proof}
+\SourceNote{The explicit conjunction is \candsrc{PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean}{CompleteLawGuarantee}; \code{checked_complete_law} reuses \code{CompleteBlindValue} and the finite belief correspondence. Its hypotheses include \code{AdmittedExactly} and the original complete-tree check. It is not a theorem about an unrestricted measurable action correspondence.}
+
+\subsection{Hidden monitors and general evidence}
+If the objective depends on hidden past information, that information must be part of the hidden filtering state. Two histories can have the same physical-state belief and different probabilities that a residence requirement has already been completed. A filter on the physical coordinate alone then loses information needed by the payoff. The correct construction augments the hidden state with the monitor before prediction and observation.
+
+For a common finite nonempty menu in a general measurable belief model, the finite maximum of measurable candidate functions permits a measurable tie-breaking selector. Extending to an infinite or belief-dependent menu requires measurable-selection, compactness, continuity and legality hypotheses appropriate to that theorem. The primary-source comparison records the difference between this bounded finite-menu argument and stronger POMDP results under weak or semi-uniform Feller assumptions \citep[Section~3, Theorems~3.1, 3.6 and 3.7]{Feinberg2014Draft}, \citep[Theorems~6.1 and 6.2]{Feinberg2022Draft}. Neither a type lookup nor an authenticated proof reference discharges those hypotheses for a submitted model.

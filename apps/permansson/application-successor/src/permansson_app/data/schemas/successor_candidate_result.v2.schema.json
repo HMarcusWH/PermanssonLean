@@ -1,0 +1,228 @@
+{
+  "$id": "https://permansson.local/schemas/successor_candidate_result.v2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "generated_source"
+              ]
+            },
+            {
+              "required": [
+                "generated_source_sha256"
+              ]
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "receiving_source"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "properties": {
+              "receiving_source": {
+                "const": "GENERATED_ONLY"
+              }
+            }
+          }
+        },
+        "required": [
+          "generated_source",
+          "generated_source_sha256"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "empirical_identification": {
+          "const": false
+        },
+        "independent_acceptance": {
+          "const": false
+        },
+        "origin_authenticated": {
+          "const": false
+        },
+        "production_qualified": {
+          "const": false
+        },
+        "release_authorized": {
+          "const": false
+        }
+      },
+      "required": [
+        "release_authorized",
+        "production_qualified",
+        "independent_acceptance",
+        "origin_authenticated",
+        "empirical_identification"
+      ],
+      "type": "object"
+    },
+    "format": {
+      "const": "Permansson.App.SuccessorCandidateReceipt.v2"
+    },
+    "generated_source": {
+      "maxLength": 2097152,
+      "type": "string"
+    },
+    "generated_source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "conditional_numeric",
+        "data_correspondence",
+        "evidence_only",
+        "exact_numeric",
+        "interval_numeric",
+        "receiving_source"
+      ]
+    },
+    "profile": {
+      "enum": [
+        "affine_outer_set",
+        "benchmark",
+        "ct_uniformization",
+        "equilibrium_transport",
+        "finite_belief",
+        "history_quotient",
+        "identified_model_set",
+        "native_r1_r5",
+        "scalar_exp",
+        "source_lineage",
+        "theorem_evidence",
+        "typed_exchange"
+      ]
+    },
+    "request_bytes_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "request_semantic_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "result": {
+      "type": "object"
+    },
+    "scope": {
+      "enum": [
+        "bounded_real_affine_polytope",
+        "declared_finite_model_family",
+        "exact_receiver_owned_wire_subject",
+        "finite_labeled_history",
+        "finite_observe_first_policy_tree",
+        "finite_prefix_survival",
+        "fixed_receiver_owned_finite_graph",
+        "fixed_x1_and_four_ae_operations",
+        "independent_validated_real_scalar_enclosure",
+        "read_only_declared_source_rows",
+        "selected_common_clock_quantity",
+        "versioned_theorem_source_lookup"
+      ]
+    },
+    "status": {
+      "additionalProperties": false,
+      "properties": {
+        "conditions": {
+          "enum": [
+            "RETAINED",
+            "SEE_DECLARED_SCOPE"
+          ]
+        },
+        "data": {
+          "enum": [
+            "CHECKED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "independent_review": {
+          "enum": [
+            "NOT_ESTABLISHED"
+          ]
+        },
+        "installed_qualification": {
+          "enum": [
+            "REQUIRES_DETACHED_EXECUTION_RECORD"
+          ]
+        },
+        "interval": {
+          "enum": [
+            "ENCLOSURE_ONLY",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "lean_execution": {
+          "enum": [
+            "NOT_EXECUTED"
+          ]
+        },
+        "numeric": {
+          "enum": [
+            "CHECKED_AT_DECLARED_SCOPE",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "NOT_AUTHENTICATED"
+          ]
+        },
+        "receiving_source": {
+          "enum": [
+            "GENERATED_ONLY",
+            "NOT_REQUESTED"
+          ]
+        },
+        "source_evidence": {
+          "enum": [
+            "REFERENCE_ONLY",
+            "IMPLEMENTATION_BOUND"
+          ]
+        }
+      },
+      "required": [
+        "data",
+        "numeric",
+        "interval",
+        "conditions",
+        "source_evidence",
+        "receiving_source",
+        "lean_execution",
+        "origin",
+        "independent_review",
+        "installed_qualification"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "format",
+    "profile",
+    "mode",
+    "scope",
+    "request_bytes_sha256",
+    "request_semantic_sha256",
+    "result",
+    "status",
+    "authority"
+  ],
+  "title": "Candidate result; no compiler/release authority",
+  "type": "object"
+}

@@ -1,0 +1,119 @@
+\section{Admitted grammars, interaction and minimality}\label{sec:C11}
+
+A constitutive intervention is evaluated relative to a declared family of replacements. This dependence remains when the replacements are implemented at the level of actual kernel rows. The grammar developed here separates three objects: the physical patches available to the modeller, the semantic grouping of those patches into named components, and the blocks that the application admits. These distinctions explain why a constitutive margin can be invariant under one change of description while minimality changes under another.
+
+\subsection{Physical patches and semantic blocks}\label{C11:patches}
+
+Fix a strategic-world model $M=(\alpha,P,U)$ on $Y=S\times X$. A row patch for a kernel from a measurable input space $I$ to an output space $O$ is a pair $(R,Q)$, where $R\subseteq I$ is measurable and $Q$ is a Markov kernel. Applied to a Markov kernel $K$, it gives
+\begin{equation}\label{eq:C11:rowpatch}
+ K^{(R,Q)}(i,\cdot)=
+ \begin{cases}Q(i,\cdot),&i\in R,\\K(i,\cdot),&i\notin R.\end{cases}
+\end{equation}
+The row is measurable because the defining cases have measurable domains; it is a probability measure because each selected row is one. Action patches live on $Y$, whereas update patches live on the larger input containing the current state, realized action and next world state. Two patches on different primitives do not compete for the same row. Within one primitive, disjoint masks give an immediate sufficient condition for compatibility.
+
+\begin{definition}[Frozen atomic bank and partition grammar]\label{def:C11:grammar}
+A finite atomic bank is a fixed collection of action and update patches with declared input masks and replacement kernels, with pairwise disjoint masks among distinct atoms of the same primitive. Compatible overlapping lists, introduced below, are a separate extension of this disjoint-bank interface. A partition grammar $\Gamma$ consists of a finite component set $C$, nonempty pairwise disjoint atom sets $A_c$ whose union is the bank, and a predicate $\operatorname{Allowed}_\Gamma(D)$ on finite blocks $D\subseteq C$. The empty block is allowed. No downward-closure assumption is imposed. The physical expansion of $D$ is
+\[
+ \operatorname{expand}_\Gamma(D)=\bigcup_{c\in D}A_c.
+\]
+An admitted block is a block together with its admission certificate.
+\end{definition}
+
+The bank is fixed before choosing $D$. In particular, component relabeling cannot silently change the replacement values. Expanding and applying a block yields actual action and update kernels and hence an actual model $M_D$; the world kernel remains $P$. The empty expansion recovers $M$. A nonempty label set whose patches reproduce the original rows can still have zero effect. The source construction distinguishes the set of selected atoms from its semantic labels and from the resulting kernel. \src{PermanssonResearch/GrammarRobust/AtomicBank.lean}{AtomicBank} \src{PermanssonResearch/GrammarRobust/PartitionGrammar.lean}{PartitionGrammar}.
+
+\subsection{Compatible overlap is sufficient for order independence}\label{C11:overlap}
+
+Disjointness is convenient but stronger than necessary. Two patches $p=(R_p,Q_p)$ and $q=(R_q,Q_q)$ are compatible when
+\begin{equation}\label{eq:C11:compatible}
+ Q_p(i,\cdot)=Q_q(i,\cdot)\qquad(i\in R_p\cap R_q).
+\end{equation}
+This condition refers to full probability rows on the actual input space. For an update patch, agreement on current states alone does not suffice: the action and next-world coordinates also belong to the input.
+
+\begin{proposition}[Assembly of overlapping patches]\label{prop:C11:assembly}
+Let $\mathcal L$ be a finite list of pairwise compatible row patches. The fold of these patches is a Markov kernel. At a row covered by a patch $p\in\mathcal L$, its value is $Q_p$; outside every mask, its value is the original kernel. Consequently, the assembled kernel depends only on membership in $\mathcal L$. It is unchanged by permutation, repeated copies, or reassociation of compatible unions. A single patch is idempotent without any assumption about other patches.
+\end{proposition}
+\begin{proof}
+Induct on the list. At an input $i$ in the first mask, the first patch selects its row. Every later active patch has the same row by compatibility. If the first patch is inactive, induction applies to the tail. If every patch is inactive, the original row is retained. These rowwise identities prove equality of kernels and all the stated invariances. Repeating one patch selects the same replacement twice on its mask and leaves the original row unchanged off the mask.
+\end{proof}
+
+A fold remains normalized even when compatibility fails, but normalization does not make the order immaterial. On a one-row space, let $p$ replace the row by $\delta_0$ and $q$ replace it by $\delta_1$. Both replacements are Markov kernels; whichever is applied last determines the row. This is an order-sensitive intervention implementation, not a contradictory probability model. The overlapping-menu constructions retain this distinction while supplying actual canonical-law and original-margin bridges. \src{PermanssonResearch/GrammarRobust/CompatibleOverlap.lean}{applyCompatiblePatches_eq_of_membership} \src{PermanssonResearch/GrammarRobust/OverlapKernelAssembly.lean}{overlapModel_pathLaw_eq_of_membership} \src{PermanssonResearch/GrammarRobust/OverlapCanonicalBridge.lean}{overlapIntervention_margin_eq}.
+
+\subsection{Block effects and their original-regime interpretation}\label{C11:blockeffects}
+
+Let $\psi$ be one frozen metric-valued path-law property with output space $(Z,d_Z)$, and let $B_1$ be the original nonempty comparison domain. Write
+\begin{equation}\label{eq:C11:blockmargin}
+ v_D(y)=\psi(\Prob_y^{M_D}),\qquad
+ e_D(y)=d_Z(v_\varnothing(y),v_D(y)),\qquad
+ \kappa_D=\inf_{y\in B_1}e_D(y).
+\end{equation}
+Pointwise positivity, positivity at some start and positivity of this infimum are different predicates. An original uniform-relative PR assertion additionally uses the original Exact-GR gate for the baseline. Grounded or confirmatory variants retain their further gates. The block model supplies a genuine admissible strategic intervention only through its proved original-intervention realization; the word ``block'' alone carries no semantic certificate.
+
+\begin{proposition}[Effect transport under exact realization]\label{prop:C11:effecttransport}
+Suppose two admitted descriptions $D$ and $D'$ induce the same baseline and intervened path-law outputs for $\psi$ at every $y\in B_1$. Then $e_D=e_{D'}$ on $B_1$ and $\kappa_D=\kappa_{D'}$. Thus pointwise constitution and uniform constitution are preserved. If the baseline regime and all additional predicate data are also matched, the corresponding original PR predicates are preserved.
+\end{proposition}
+\begin{proof}
+Substitute the matched outputs in the metric distance, then take the infimum over the same set. The PR conclusion follows by conjoining the transported constitutive predicate with the separately matched regime and grounding data.
+\end{proof}
+
+The same proof applies when the comparison domains are related by a surjective map and the effects agree after composition. Surjectivity matters because the infimum must range over exactly the represented starts. Enlarging the comparison set can lower the margin, and restricting it can raise it. The source developments provide empty-block, single-target and full-block realization bridges, followed by effect, constitution and PR-status transport. These stages prevent a syntactic map between component labels from being mistaken for equality of actual interventions. \src{PermanssonResearch/GrammarRobust/OriginalInterventionBridge.lean}{admittedBlockIntervention_apply} \src{PermanssonResearch/GrammarRobust/EffectTransport.lean}{Coarsening.blockMargin_lift_eq} \src{PermanssonResearch/GrammarRobust/PRStatusTransport.lean}{Coarsening.uniformRelativePR_lift_iff}.
+
+\subsection{Four corners, conditional effects and interaction}\label{C11:fourcorners}
+
+A four-corner protocol consists of separately admitted baseline, action-only, update-only and joint interventions. Denote their actual property values by $v_{00},v_{10},v_{01},v_{11}$. The single and joint effects are
+\[
+ e_\alpha=d_Z(v_{00},v_{10}),\quad
+ e_U=d_Z(v_{00},v_{01}),\quad
+ e_{\alpha U}=d_Z(v_{00},v_{11}).
+\]
+The conditional update and action effects are $e_{U\mid\alpha}=d_Z(v_{10},v_{11})$ and $e_{\alpha\mid U}=d_Z(v_{01},v_{11})$. Each formula is pointwise in the same initial state. A conditional leg changes the reference corner; it is not automatically constitution relative to the original baseline.
+
+\begin{proposition}[Conditional-margin inequalities]\label{prop:C11:conditional}
+If $e_\alpha(y)\le\varepsilon$ for every $y\in B_1$, then
+\[
+ \inf_{B_1}e_{U\mid\alpha}\ge\kappa_{\alpha U}-\varepsilon.
+\]
+The analogous inequality holds with action and update interchanged. If both single effects vanish pointwise on $B_1$, the two conditional margins equal the joint margin. A positive joint margin therefore gives two positive conditional margins under pointwise singleton nullity.
+\end{proposition}
+\begin{proof}
+The triangle inequality gives $e_{\alpha U}(y)\le e_\alpha(y)+e_{U\mid\alpha}(y)$. Since $e_{\alpha U}(y)\ge\kappa_{\alpha U}$, every conditional effect is at least $\kappa_{\alpha U}-\varepsilon$. Taking an infimum proves the bound. When $e_\alpha(y)=0$, metric separation implies $v_{10}(y)=v_{00}(y)$, so the conditional update effect equals the joint effect. The other equality is symmetric.
+\end{proof}
+
+Zero singleton \emph{infima} cannot replace pointwise singleton nullity: the action effect may vanish at one comparison start while the update effect vanishes at another. Uniform smallness of the former effect is the quantity used in the displayed proof. The exact conditional-margin source retains this distinction. \src{PermanssonResearch/GrammarRobust/ConditionalMargins.lean}{jointOnly_conditionalMargins_eq_jointMargin}.
+
+If $Z$ is a normed additive commutative group, define the interaction vector
+\begin{equation}\label{eq:C11:interaction}
+ I(y)=v_{11}(y)-v_{10}(y)-v_{01}(y)+v_{00}(y).
+\end{equation}
+Then
+\[
+ \norm{I(y)}\le e_{U\mid\alpha}(y)+e_U(y),\qquad
+ \norm{I(y)}\le e_{\alpha\mid U}(y)+e_\alpha(y).
+\]
+These follow by regrouping into two vector differences and applying the norm triangle inequality. A uniform interaction magnitude is a supremum over $B_1$, with boundedness of that image supplied. In a general metric output space, the additive expression is undefined. Even for real outputs, subtracting three nonnegative distances does not reconstruct the signed interaction vector. \src{PermanssonResearch/GrammarRobust/InteractionVector.lean}{interactionVector_norm_le_condUpdate_add_update}.
+
+\subsection{Minimality inside the admitted order}\label{C11:minimality}
+
+\begin{definition}[Admitted minimality]\label{def:C11:minimal}
+For a positivity predicate $\mathcal P(D)$, an admitted block $D$ is minimal positive if $\mathcal P(D)$ holds and no strictly smaller \emph{admitted} block $E\subsetneq D$ is positive. It is least positive if $\mathcal P(D)$ holds and $D$ is contained in every positive admitted block.
+\end{definition}
+
+\begin{theorem}[Existence and transport of minimal blocks]\label{thm:C11:minimality}
+Every positive admitted block in a finite grammar contains a minimal positive admitted subblock. No positivity monotonicity or downward closure of admission is needed. For admitted preorders $P,Q$, let $f:P\to Q$ and fix $a\in P$. Minimality at $a$ and $f(a)$ is equivalent if:
+\begin{enumerate}
+\item positivity agrees between $b$ and $f(b)$ for every $b\le a$;
+\item $b<a$ implies $f(b)<f(a)$;
+\item every $c<f(a)$ is $f(b)$ for some $b<a$.
+\end{enumerate}
+These hypotheses concern the strict lower sets of the two selected elements; a global order isomorphism is sufficient but unnecessary.
+\end{theorem}
+\begin{proof}
+Among positive admitted subsets of the given finite block, choose one of least cardinality. A proper admitted positive subset would have smaller cardinality. For transport, the first condition at $b=a$ matches positivity of the two selected elements. Suppose first that $a$ is minimal and that $c<f(a)$ is positive. Lift $c$ to $b<a$ by the third condition and transport positivity back, contradicting minimality. Conversely, if $f(a)$ is minimal and $b<a$ is positive, strict preservation and positivity matching produce a positive element below $f(a)$.
+\end{proof}
+
+Several incomparable minima can coexist. A least element requires more: a nonempty finite positive family closed under meets has a least element, obtained by iterated meet. That statement does not follow merely from the existence theorem. Refinement maps and relabelings likewise need the appropriate admitted-order and physical-realization conditions. A bijection of names need not preserve inclusion, and a map preserving one selected block's effect need not preserve every smaller alternative. The image-minimality, lower-set and original-margin theorems isolate these requirements. \src{PermanssonResearch/GrammarRobust/Minimality.lean}{exists_minimal_allowed_subblock} \src{PermanssonResearch/GrammarRobust/LowerSetTransport.lean}{minimalPositive_iff_of_lowerSet_lifting}.
+
+\subsection{Boundary examples and adaptive use}\label{C11:boundaries}
+
+The Boolean fixtures provide actual typed models for the following distinct patterns. The source OR observable has null single-component effects and a positive joint effect. Its AND observable has two incomparable positive singleton blocks and a positive, nonminimal joint block. The XOR observable has positive singleton effects but cancellation after applying both, disproving monotonicity in the number of selected components. These labels name observables of the actual state, whose baseline and intervention values are computed in Appendix~\ref{F:boolean}; they must not be assigned by a truth table for patch-selection indicators. Other admitted orders have incomparable minima or omit subblocks; the least-cardinality proof still works on the admitted carrier. Relabeling can preserve expanded atoms and all margins, while an arbitrary name bijection can fail to preserve the order. Different atomic banks with the same component vocabulary can yield different effects. Finally, local strict-lower-set transport can preserve a specific minimum even when the selected map is not a global order isomorphism. Appendix~\ref{app:F} supplies the elementary calculations and transport diagrams in algebraic form. \src{PermanssonResearch/GrammarRobust/B02ActualOriginalMarginFixture.lean}{actual_coarsening_does_not_preserve_minimality} \src{PermanssonResearch/GrammarRobust/B02LocalOriginalMarginClosure.lean}{original_local_minimality_without_global_isomorphism}.
+
+A history controller may also choose an admitted whole patch before each complete $\alpha$--$P$--$U$ stage. The resulting adaptive protocol belongs to the finite-history control theory of Section~\ref{sec:C17}. Its policy optimum is meaningful relative to the declared menu and information. A sequence of history-dependent patch choices is not one fixed strategic intervention in the original PR definition. The grammar supplies legal per-stage alternatives; the control theorem supplies the quantifiers over their selection.

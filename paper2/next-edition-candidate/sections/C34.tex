@@ -1,0 +1,58 @@
+\section{Common-clock dynamics and full-domain interval margins}\label{C34}
+\subsection{Clock, skeleton, and observation}
+Fix a stochastic matrix $K$ on a finite state set, a constant rate $\lambda>0$, and $t\ge0$. A Poisson clock independent of the discrete skeleton gives the endpoint transition
+\[
+ P_t=e^{-\lambda t}\sum_{n=0}^{\infty}\frac{(\lambda t)^n}{n!}K^n.
+\]
+This construction has generator $\lambda(K-I)$. A self-loop is a real clock tick even if the visible state is unchanged. State paths and tick-marked records consequently have different information. The construction here is homogeneous and uses a common clock where a comparison theorem requires one. It does not assert a general non-common-clock, diffusion, or piecewise-deterministic process theorem.
+
+For a region $Q$ containing the initial state, replace $K$ by its killed kernel for through-time survival. Its substochastic powers retain the mass of paths that have never left the region. The endpoint kernel instead permits a path to exit and return. Keeping these two objects separately typed is essential to the interpretation of the interval receipt.
+
+\begin{example}[An endpoint can hide an earlier exit]\label{ex:C34-switcher}
+For the two-state continuous-time chain with symmetric switching rate $a>0$, start in state zero. The probability of being in state zero at time $t$ is $(1+e^{-2at})/2$. The probability of remaining in state zero throughout $[0,t]$ is $e^{-at}$. The first expression includes paths with an even positive number of jumps; the second includes only paths with no jump.
+\end{example}
+
+\subsection{Exact rational truncation with signed scores}
+Put $x=\lambda t\ge0$ and choose $N$ with $N+2>x$. The exponential coefficients satisfy
+\[
+ a_{N+1}=\frac{x^{N+1}}{(N+1)!},\qquad
+ \sum_{k=N+1}^{\infty}\frac{x^k}{k!}
+ \le \frac{a_{N+1}}{1-x/(N+2)}.
+\]
+Indeed every successive ratio beyond the first omitted term is at most $x/(N+2)<1$, so a geometric series bounds the tail. Combining the positive partial sum with this tail bounds $e^x$, and reciprocal bounds enclose $e^{-x}$.
+
+A signed score $g$ needs lower and upper bounds $A\le g\le B$; bounding only its positive part is insufficient. Let $S_N$ be the unnormalized finite weighted score sum. If $[l_e,u_e]$ encloses $e^{-x}$ and $R$ bounds the omitted Poisson mass, a safe enclosure is
+\[
+ \left[\min(l_eS_N,u_eS_N)+\min(A,0)R,
+       \max(l_eS_N,u_eS_N)+\max(B,0)R\right],
+\]
+intersected with the known score range when applicable. Endpoint products are ordered explicitly because $S_N$ may be negative. A scalar exponential enclosure is only one part of this argument: the correspondence to the actual Poissonized law and the omitted score bound are separate requirements.
+
+\SourceNote{The existing clock and killed-law modules supply the stochastic construction. The new port \candsrc{PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean}{actual_endpoint_enclosure} uses that actual endpoint law. Its \code{mixture_integral} and \code{mixture_event} identities state the explicit finite-mixture extension. External exponential execution has its own source, provider and resource qualifications.}
+
+\subsection{From value intervals to absolute effects}
+Suppose the baseline value lies in $[l_b,u_b]$ and the intervention value lies in $[l_j,u_j]$. Their signed difference belongs to $[l_j-u_b,u_j-l_b]$. A signed interval can straddle zero even if one of its endpoints is positive.
+
+\begin{proposition}[Absolute interval and uniform margin]\label{prop:C34-absolute}
+For $l\le v\le u$, set
+\[
+ L(l,u)=\begin{cases}-u&u<0,\\l&l>0,\\0&l\le0\le u,\end{cases}
+ \qquad U(l,u)=\max(|l|,|u|).
+\]
+Then $L(l,u)\le|v|\le U(l,u)$. If these bounds hold at every start in a finite nonempty declared set $D$, then
+\[
+ \min_{y\in D}L_y\ \le\ \min_{y\in D}|v_y|\ \le\ \min_{y\in D}U_y.
+\]
+\end{proposition}
+\begin{proof}
+If the interval is negative, negate its endpoints. If it is positive, absolute value is the identity. Otherwise zero is the best universal lower bound. The upper bound follows from the maximum of the endpoint absolute values. Pointwise inequalities preserve the finite minimum; the right inequality may also be seen by evaluating at a start that minimizes $U_y$.
+\end{proof}
+
+\SourceNote{See \candsrc{PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean}{absolute_enclosure}, \code{difference_enclosure}, \code{minimum_bounds}, and \code{two_actual_legs}. A comparison-domain witness is part of the subject. Omitting a low-effect start changes the mathematical minimum and invalidates the original certificate.}
+
+For example, intervals $[-3/5,-2/5]$ and $[1/3,1/2]$ for two signed effects give a uniform absolute lower bound $1/3$, despite their opposite signs. An interval $[-1/10,1/5]$ gives lower bound zero. A strict constitutive threshold $\theta$ is certified only if the resulting lower bound is strictly greater than $\theta$. Equality or straddling leaves that strict assertion unresolved.
+
+A rational initial distribution can be handled as an explicit finite mixture of point-started laws. Nonnegative weights preserve interval inequalities, and weights summing to one preserve probability normalization. This permits a mixture claim for that exact declared distribution. It does not substitute a single mixture value for a requirement over every comparison start.
+
+\subsection{Calendar occupation and boundaries}
+Time occupation weights each segment by elapsed duration, including the final unfinished segment. In a true-jump chain alternating between rates $a$ and $b$, the embedded visit frequencies are equal, while stationary calendar weights are $b/(a+b)$ and $a/(a+b)$. Using tick counts as calendar time would therefore change the observable. Any extension beyond the present common-clock ports must first specify the holding law, independence or conditional dependence assumptions, event record, nonexplosion condition and occupation observable. Optional source files do not themselves enlarge the admitted application scope.

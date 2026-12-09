@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:finite-belief-law-evidence:v2",
+  "title": "Complete finite belief-law evidence candidate",
+  "description": "Runtime independently rechecks original complete policy and all terminal entries. Null optimum, blind and gain values remain absent. Finite singleton support supplies no nonatomic or marginal-independent a.e. assertion. This installed source adapter retains the exact fixed receiver entry limit of 128 bits and original 2 strategic / 3 world / 3 action / 3 observation / horizon 1..3 bounds.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "request_sha256",
+    "normalized_request_sha256",
+    "chronology",
+    "source_bundle_sha256",
+    "provider",
+    "one_step_provider",
+    "result",
+    "verification"
+  ],
+  "properties": {
+    "format": {
+      "const": "Permansson.App.FiniteBeliefLawEvidence.v2"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "normalized_request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "chronology": {
+      "const": {
+        "initial": "OBSERVE_CURRENT_STATE_BEFORE_FIRST_PHYSICAL_ACTION",
+        "successor": "ACT_THEN_PHYSICAL_P_THEN_STRATEGIC_U_THEN_OBSERVE",
+        "embedding": "IDENTITY_TRANSITION_AT_RESEARCH_TIME_ZERO",
+        "terminal": "AFTER_DECLARED_PHYSICAL_TRANSITION_COUNT"
+      }
+    },
+    "source_bundle_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "provider": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "format"
+          ],
+          "properties": {
+            "format": {
+              "const": "Permansson.App.FiniteBeliefTreeReceipt.v1"
+            }
+          }
+        }
+      ]
+    },
+    "one_step_provider": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "format"
+          ],
+          "properties": {
+            "format": {
+              "const": "Permansson.App.OneStepBeliefReceipt.v1"
+            }
+          }
+        }
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_model",
+        "request_sha256",
+        "provider_sha256",
+        "optimum",
+        "blind",
+        "gain",
+        "selected_terminal_law"
+      ],
+      "properties": {
+        "source_model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profile",
+            "sha256"
+          ],
+          "properties": {
+            "profile": {
+              "const": "Permansson.App.TypedRationalJCS.v1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "provider_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "optimum": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 10000,
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$"
+        },
+        "blind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 10000,
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$"
+        },
+        "gain": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 10000,
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$"
+        },
+        "selected_terminal_law": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "type": "string",
+                "maxLength": 10000,
+                "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "numeric_status",
+        "policy_status",
+        "blind_status",
+        "null_scope",
+        "conditional_scope",
+        "general_borel_evidence",
+        "lean_module",
+        "lean_status",
+        "empirical_identification",
+        "production_ready"
+      ],
+      "properties": {
+        "numeric_status": {
+          "const": "VERIFIED_EXACT_RATIONAL"
+        },
+        "policy_status": {
+          "enum": [
+            "ABSENT",
+            "COMPLETE_ADMITTED_SELECTED_TREE"
+          ]
+        },
+        "blind_status": {
+          "enum": [
+            "ABSENT",
+            "ATTAINED_COMPLETE_FIXED_SEQUENCE"
+          ]
+        },
+        "null_scope": {
+          "const": "FINITE_ZERO_MASS_BRANCHES_ONLY"
+        },
+        "conditional_scope": {
+          "const": "ACTUAL_CONSTRUCTED_FINITE_KERNEL_AND_ITS_OWN_MARGINAL"
+        },
+        "general_borel_evidence": {
+          "const": "REQUIRES_THEOREM_SPECIFIC_CONSTRUCTED_OBJECTS_AND_PREMISES"
+        },
+        "lean_module": {
+          "const": "PermanssonResearch.ApplicationBridge.BeliefLawReceiptV2"
+        },
+        "lean_status": {
+          "const": "NOT_EXECUTED"
+        },
+        "empirical_identification": {
+          "const": "NOT_IDENTIFIED"
+        },
+        "production_ready": {
+          "const": false
+        }
+      }
+    }
+  }
+}

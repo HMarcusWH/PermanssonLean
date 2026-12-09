@@ -1,0 +1,395 @@
+{
+  "format": "Permansson.Research.ObservationHistoryContract.v2",
+  "provider_source_role": "CURRENT_PUBLIC_SOURCE_ONLY_SEPARATE_FROM_HISTORICAL_NATIVE_REPLAY",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "entries": [
+    {
+      "declaration": "FFBBP.ConditionalHistory.historyJoint",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/ConditionalHistory.lean",
+        "blob": "eed4d3f2c75299a637b74a69b89a5fa576daeb24",
+        "sha256": "41234cec87188a7cbd0947d8c0481a0b541e4298d10bbea905824a255ea753fd"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.ConditionalMoments",
+        "namespace FFBBP.ConditionalHistory",
+        "open FiniteLaw",
+        "open FiniteLaw.Arithmetic",
+        "open ConditionalGroups",
+        "open ConditionalScales",
+        "open ConditionalMoments",
+        "universe u v w"
+      ],
+      "declaration_header": "def historyJoint {X : Type u} {G : Type v} (L : Law X)\n    (g : X → G) (z : X → Nat) (H : X → Bool) (hH : 0 < eventCount L.atoms H) :\n    Law (G × Nat)",
+      "header_sha256": "c7763ae101d6f495dca2fc5a558b60173e51e19cb15d9d7f91aca468be1849ce",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.ConditionalHistory.historyGroupProbability",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/ConditionalHistory.lean",
+        "blob": "eed4d3f2c75299a637b74a69b89a5fa576daeb24",
+        "sha256": "41234cec87188a7cbd0947d8c0481a0b541e4298d10bbea905824a255ea753fd"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.ConditionalMoments",
+        "namespace FFBBP.ConditionalHistory",
+        "open FiniteLaw",
+        "open FiniteLaw.Arithmetic",
+        "open ConditionalGroups",
+        "open ConditionalScales",
+        "open ConditionalMoments",
+        "universe u v w"
+      ],
+      "declaration_header": "theorem historyGroupProbability {X : Type u} {G : Type v} [DecidableEq G]\n    (L : Law X) (g : X → G) (z : X → Nat) (H : X → Bool)\n    (hH : 0 < eventCount L.atoms H) (k : G) :\n    RatioEq\n      (⟨totalMass (lookupRows k (jointGroups (historyJoint L g z H hH))),\n        totalMass (historyJoint L g z H hH).atoms,\n        (historyJoint L g z H hH).positive⟩ : Ratio)\n      (probability (condition L H hH) (fun x => decide (k = g x)))",
+      "header_sha256": "33c206f17298bf50ab8414f42408b88c8855fef0d426b7fccbe3dddfcb2c3220",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.ConditionalHistory.historyNullIntersectionRejected",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/ConditionalHistory.lean",
+        "blob": "eed4d3f2c75299a637b74a69b89a5fa576daeb24",
+        "sha256": "41234cec87188a7cbd0947d8c0481a0b541e4298d10bbea905824a255ea753fd"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.ConditionalMoments",
+        "namespace FFBBP.ConditionalHistory",
+        "open FiniteLaw",
+        "open FiniteLaw.Arithmetic",
+        "open ConditionalGroups",
+        "open ConditionalScales",
+        "open ConditionalMoments",
+        "universe u v w"
+      ],
+      "declaration_header": "theorem historyNullIntersectionRejected {X : Type u} {G : Type v} [DecidableEq G]\n    (L : Law X) (g : X → G) (z : X → Nat) (H : X → Bool)\n    (hH : 0 < eventCount L.atoms H) (k : G)\n    (hz : eventCount L.atoms (intersectionEvent g H k) = 0) :\n    ¬ ∃ K : Law Nat, K.atoms = lookupRows k (jointGroups (historyJoint L g z H hH))",
+      "header_sha256": "220b95945b2a8d81cec063d10f7faf8ef911390156105b24b41873d86ce4f47b",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.ConditionalHistory.nullHistoryRejected",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/ConditionalHistory.lean",
+        "blob": "eed4d3f2c75299a637b74a69b89a5fa576daeb24",
+        "sha256": "41234cec87188a7cbd0947d8c0481a0b541e4298d10bbea905824a255ea753fd"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.ConditionalMoments",
+        "namespace FFBBP.ConditionalHistory",
+        "open FiniteLaw",
+        "open FiniteLaw.Arithmetic",
+        "open ConditionalGroups",
+        "open ConditionalScales",
+        "open ConditionalMoments",
+        "universe u v w"
+      ],
+      "declaration_header": "theorem nullHistoryRejected {X : Type u} (L : Law X) (H : X → Bool)\n    (hz : eventCount L.atoms H = 0) :\n    ¬ ∃ K : Law X, K.atoms = restrictAtoms H L.atoms",
+      "header_sha256": "31fce0691119df180495155612c6e03ebc4ae9a474216ee9135029981c998a32",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.PrefixLaws.m02_prefixMarginalization",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/PrefixLaws.lean",
+        "blob": "eec550472181163872079f442816c8eb00048ebf",
+        "sha256": "aa06c67eac0bc87b0666cb24285b5ff981b855753414d0b6146e58f04f87678f"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.FiniteProbability",
+        "namespace FFBBP.PrefixLaws",
+        "universe u v w"
+      ],
+      "declaration_header": "theorem m02_prefixMarginalization {X : Type u} [DecidableEq X]\n    (P Q : List X → Nat) (words : List (List X))\n    (agree : ∀ word, P word = Q word) :\n    ∀ n prefixWord, prefixMass P words n prefixWord = prefixMass Q words n prefixWord",
+      "header_sha256": "acdd651a367d2df9d00f6b70388cde016f24b04331c8145c26c51579adc79add",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.PrefixLaws.m02_conditionalLawAgreement",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/PrefixLaws.lean",
+        "blob": "eec550472181163872079f442816c8eb00048ebf",
+        "sha256": "aa06c67eac0bc87b0666cb24285b5ff981b855753414d0b6146e58f04f87678f"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.FiniteProbability",
+        "namespace FFBBP.PrefixLaws",
+        "universe u v w"
+      ],
+      "declaration_header": "theorem m02_conditionalLawAgreement\n    {H : Type u} {F : Type v} (P Q : H → F → Nat) (future : List F)\n    (agree : ∀ h f, P h f = Q h f) :\n    ∀ h, historyMass P future h = historyMass Q future h ∧\n      (0 < historyMass P future h →\n        0 < historyMass Q future h ∧\n        ∀ f, conditionalCounts P future h f = conditionalCounts Q future h f)",
+      "header_sha256": "77b7d4c9d720b1b594f825619ee6ad0797b84f07e0ae60ebb106047e6f723907",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.FiniteChannels.channelOn",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/FiniteChannels.lean",
+        "blob": "e4bbc3b3181ca7959347246260ca93d22cbb9ff0",
+        "sha256": "f3a7dba3dbe6729bb1ede6047ebd7f48b99c476571329d6e4bf81ec471f4146d"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.VariationProperties",
+        "namespace FFBBP.FiniteChannels",
+        "open FiniteLaw",
+        "open FiniteLaw.Arithmetic",
+        "open FiniteSupport",
+        "open FiniteVariation",
+        "open ConditionalMoments (ratioByComponents)",
+        "universe u v"
+      ],
+      "declaration_header": "def channelOn {X : Type u} {Y : Type v} [DecidableEq X]\n    (L : Law X) (K : X → Law Y) (ks : List X) (h : covers ks L.atoms) : Law Y",
+      "header_sha256": "65d6fdacc874c67b3a1007d854c9f1df2d8cc43499d942f0b9654c7c0658e627",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.FiniteChannels.scaledRowAgreement",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/FiniteChannels.lean",
+        "blob": "e4bbc3b3181ca7959347246260ca93d22cbb9ff0",
+        "sha256": "f3a7dba3dbe6729bb1ede6047ebd7f48b99c476571329d6e4bf81ec471f4146d"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.VariationProperties",
+        "namespace FFBBP.FiniteChannels",
+        "open FiniteLaw",
+        "open FiniteLaw.Arithmetic",
+        "open FiniteSupport",
+        "open FiniteVariation",
+        "open ConditionalMoments (ratioByComponents)",
+        "universe u v"
+      ],
+      "declaration_header": "theorem scaledRowAgreement {X : Type u} {Y : Type v} [DecidableEq X]\n    (K : X → Law Y) (ks : List X) (x : X) :\n    LawAgree (scaledRow K ks x) (K x)",
+      "header_sha256": "51f974e45a7e5db6babc31e2ddc6264c7ac0f4ef12c0ae5a803cf75a8c16a647",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.ChannelVariation.channelOnVariation",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/ChannelVariation.lean",
+        "blob": "36909e002d2222496c2e921c46c3d83a892aaf49",
+        "sha256": "7927e3ea69b0c144a683be1a6ab94b72ca52c190316abb473a33fa55d1a01cf2"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.FiniteChannels",
+        "import FFBBP.Foundations.BernoulliVariation",
+        "namespace FFBBP.ChannelVariation",
+        "open FiniteLaw",
+        "open FiniteLaw.Arithmetic",
+        "open FiniteSupport",
+        "open FiniteVariation",
+        "open VariationProperties",
+        "open FiniteChannels",
+        "open BernoulliVariation (pointLaw)",
+        "open ConditionalMoments (ratioByComponents)",
+        "universe u v"
+      ],
+      "declaration_header": "theorem channelOnVariation {X : Type u} {Y : Type v}\n    [DecidableEq X] [DecidableEq Y] (L Q : Law X) (K : X → Law Y)\n    (ks : List X) (hs : distinct ks) (hl : covers ks L.atoms)\n    (hq : covers ks Q.atoms) :\n    RatioLE (totalVariation (channelOn L K ks hl) (channelOn Q K ks hq))\n      (totalVariation L Q)",
+      "header_sha256": "c0250a715a29e33c93e54a0afd241ebd703dd00a751d3ea153e42c6bfad57f68",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.ChannelVariation.channelVariationBound",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/ChannelVariation.lean",
+        "blob": "36909e002d2222496c2e921c46c3d83a892aaf49",
+        "sha256": "7927e3ea69b0c144a683be1a6ab94b72ca52c190316abb473a33fa55d1a01cf2"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.FiniteChannels",
+        "import FFBBP.Foundations.BernoulliVariation",
+        "namespace FFBBP.ChannelVariation",
+        "open FiniteLaw",
+        "open FiniteLaw.Arithmetic",
+        "open FiniteSupport",
+        "open FiniteVariation",
+        "open VariationProperties",
+        "open FiniteChannels",
+        "open BernoulliVariation (pointLaw)",
+        "open ConditionalMoments (ratioByComponents)",
+        "universe u v"
+      ],
+      "declaration_header": "theorem channelVariationBound {X : Type u} {Y : Type v}\n    [DecidableEq X] [DecidableEq Y] (L Q : Law X) (K : X → Law Y) :\n    RatioLE (totalVariation (channelLaw L K) (channelLaw Q K))\n      (totalVariation L Q)",
+      "header_sha256": "e908b79ad410772563fc280f1da82d2520c305e350f4a877d2f7450c9e1f355f",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.ProductVariation.productVariationBound",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/ProductVariation.lean",
+        "blob": "9c12f4b0b20c8237e83af33921cd0331f9f66520",
+        "sha256": "4e56e526d3dd342d4b34e538adb788897671670e3660cbc996626d54143c3fc9"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.VariationProperties",
+        "namespace FFBBP.ProductVariation",
+        "open FiniteLaw",
+        "open FiniteLaw.Arithmetic",
+        "open FiniteVariation",
+        "open VariationProperties",
+        "open ConditionalMoments (ratioByComponents)",
+        "open ConditionalHistory (ratioAddZeroRight)",
+        "universe u v"
+      ],
+      "declaration_header": "theorem productVariationBound {X : Type u} {Y : Type v}\n    [DecidableEq X] [DecidableEq Y] (L K : Law X) (R S : Law Y) :\n    RatioLE (totalVariation (product L R) (product K S))\n      (ratioAdd (totalVariation L K) (totalVariation R S))",
+      "header_sha256": "8226ef7cfc771ff72c386d3091eb8e08770c4abf72344193991400b02a744a5a",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.ProductVariation.productVariationUnit",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/ProductVariation.lean",
+        "blob": "9c12f4b0b20c8237e83af33921cd0331f9f66520",
+        "sha256": "4e56e526d3dd342d4b34e538adb788897671670e3660cbc996626d54143c3fc9"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.VariationProperties",
+        "namespace FFBBP.ProductVariation",
+        "open FiniteLaw",
+        "open FiniteLaw.Arithmetic",
+        "open FiniteVariation",
+        "open VariationProperties",
+        "open ConditionalMoments (ratioByComponents)",
+        "open ConditionalHistory (ratioAddZeroRight)",
+        "universe u v"
+      ],
+      "declaration_header": "theorem productVariationUnit {X : Type u} {Y : Type v}\n    [DecidableEq X] [DecidableEq Y] (L K : Law X) (R S : Law Y) :\n    RatioLE (totalVariation (product L R) (product K S)) oneRatio",
+      "header_sha256": "1461a934a59ad5b49c88fcd0969fdcf02ae4ca0fc88e73e3bd2dda386192e31e",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.WordVariation.iidWordVariationBound",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/WordVariation.lean",
+        "blob": "8b05c0616cefd2fd2556cbbdf3ee3ef88c712c04",
+        "sha256": "5f7ab419cff5e31b4357e2df30c40ac856128360f12f16830d1a6eea234148b6"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.ProductVariation",
+        "import FFBBP.Foundations.SamplingMoments",
+        "namespace FFBBP.WordVariation",
+        "open FiniteLaw",
+        "open FiniteLaw.Arithmetic",
+        "open FiniteVariation",
+        "open VariationProperties",
+        "open ProductVariation",
+        "open ConditionalMoments (ratioByComponents)",
+        "open ConditionalHistory (ratioAddZeroRight ratioAddZeroLeft)",
+        "universe u v"
+      ],
+      "declaration_header": "theorem iidWordVariationBound {X : Type u} [DecidableEq X] (L K : Law X) (n : Nat) :\n    RatioLE (totalVariation (iidWordLaw L n) (iidWordLaw K n))\n      (ratioTimes n (totalVariation L K))",
+      "header_sha256": "a2319433a30e23269ead91470cf8216b23aa84769e40b6da7fd6e6700aa7cf75",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    }
+  ],
+  "authority": {
+    "native_provider_replayed": false,
+    "receiving_lean_executed": false,
+    "licensed_source_vendored": false,
+    "scientific_exhaustiveness": false
+  },
+  "implemented_receiver": {
+    "module": "permansson_app.federation.observation_history_v2",
+    "chronology": "observe_current_then_action_then_P_then_U_then_monitor",
+    "domain": "complete finite I15 policy on the declared original model; hidden event monitor has <=4 states and is recording-only",
+    "paths": "all positive original hidden trajectories with every observation/action/monitor mark; <=40000 atoms, <=8192-bit rationals",
+    "initial": "identity hidden transition is required to embed observe-first in after-transition chronology",
+    "terminal": "exactly the declared physical horizon, without an extra final observation",
+    "support": "null finite observation cylinders have no posterior; no nonatomic singleton claim",
+    "continuation": "same full complete I15 legal tree and option-valued blind optimum",
+    "variation": "one common declared channel; literal independent-product construction only; dependent histories use their actual conditional rows",
+    "receiving_modules": [
+      "PermanssonResearch.Compatibility.FFBBPObservation",
+      "PermanssonResearch.Compatibility.HistoryLawCorrespondenceV2"
+    ]
+  }
+}

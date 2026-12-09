@@ -1,0 +1,224 @@
+{
+  "format": "Permansson.UnifiedReleasePolicyCandidate.v2",
+  "status": "INACTIVE_UNAPPROVED",
+  "candidate_qualification_requires_activation": false,
+  "activation_required_for_publication": true,
+  "owner_decision_reference": null,
+  "independent_scope_review_reference": null,
+  "legacy_exact_profile_ids": [
+    "finite.adaptive_block_control.numeric.v1",
+    "finite.almost_sure_safety_core.numeric.v1",
+    "finite.alpha_P_U.induced_kernel.numeric.v1",
+    "finite.cq1_certificate_transport.numeric.v1",
+    "finite.cq1_constitutive_certificate.numeric.v1",
+    "finite.first_exit_and_survival.numeric.v1",
+    "finite.frozen_menu.numeric.v1",
+    "finite.hitting_bellman.numeric.v1",
+    "finite.killed_kernel.survival.numeric.v1",
+    "finite.metric_contraction_perturbation.numeric.v1",
+    "finite.nonlinear_classwise_stationary.numeric.v1",
+    "finite.observation_history_tree.numeric.v1",
+    "finite.one_step_observation_belief.numeric.v1",
+    "finite.one_step_risk_infeasibility.numeric.v1",
+    "finite.one_step_risk_occupancy.numeric.v1",
+    "finite.patch_grammar.numeric.v1",
+    "finite.path_perturbation_tv.numeric.v1",
+    "finite.private_control_stage_saddle.numeric.v1",
+    "finite.random_occupation.numeric.v1",
+    "finite.rational_algebra_witness.numeric.v1",
+    "finite.rectangular_vs_committed_nature.numeric.v1",
+    "finite.residence_monitor.numeric.v1",
+    "finite.two_player_protocol.numeric.v1",
+    "finite.typed_quotient.numeric.v1",
+    "lp.exact_rational.independent_verification.v1",
+    "lp.exact_rational.optimality.numeric.v1"
+  ],
+  "candidate_profiles": {
+    "affine_outer_set": {
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "scope": "bounded_real_affine_polytope",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    },
+    "benchmark": {
+      "modes": [
+        "exact_numeric"
+      ],
+      "scope": "fixed_x1_and_four_ae_operations",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    },
+    "ct_uniformization": {
+      "modes": [
+        "interval_numeric",
+        "receiving_source"
+      ],
+      "scope": "selected_common_clock_quantity",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    },
+    "equilibrium_transport": {
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "scope": "finite_prefix_survival",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    },
+    "finite_belief": {
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "scope": "finite_observe_first_policy_tree",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    },
+    "history_quotient": {
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "scope": "finite_labeled_history",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    },
+    "identified_model_set": {
+      "modes": [
+        "exact_numeric",
+        "conditional_numeric"
+      ],
+      "scope": "declared_finite_model_family",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    },
+    "native_r1_r5": {
+      "modes": [
+        "exact_numeric"
+      ],
+      "scope": "fixed_receiver_owned_finite_graph",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    },
+    "scalar_exp": {
+      "modes": [
+        "interval_numeric"
+      ],
+      "scope": "independent_validated_real_scalar_enclosure",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    },
+    "source_lineage": {
+      "modes": [
+        "evidence_only"
+      ],
+      "scope": "read_only_declared_source_rows",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    },
+    "theorem_evidence": {
+      "modes": [
+        "evidence_only"
+      ],
+      "scope": "versioned_theorem_source_lookup",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    },
+    "typed_exchange": {
+      "modes": [
+        "data_correspondence"
+      ],
+      "scope": "exact_receiver_owned_wire_subject",
+      "provider": "permansson_native",
+      "enforcement": "single_worker_no_fork"
+    }
+  },
+  "request_format": "Permansson.App.SuccessorCandidateRequest.v2",
+  "receipt_format": "Permansson.App.SuccessorCandidateReceipt.v2",
+  "request_schema": "data/schemas/successor_candidate_request.v2.schema.json",
+  "receipt_schema": "data/schemas/successor_candidate_result.v2.schema.json",
+  "version_template": "0.3.0.dev20261209+g{source_commit}",
+  "platforms": [
+    "linux-x86_64-cpython-3.12",
+    "linux-x86_64-cpython-3.13"
+  ],
+  "scope_qualification": {
+    "selected_native": "Requires literal installed artifact/platform evidence; does not activate the old registry.",
+    "full_release": "BLOCKED_KERNEL_AGGREGATE_EXTERNAL_PROVIDER_AND_INDEPENDENT_SCOPE_GATES",
+    "receiving_lean": "Subject-specific local compiler observation only for explicitly registered adapters.",
+    "historical_numeric": "Original exact26+C10/C11 behavior and owner-engineering release policy preserved."
+  },
+  "workflow_manifest": "docs/operations/unified_workflow_candidate/manifest.json",
+  "workflow_activation_target": ".github/workflows/unified-qualification-v2.yml",
+  "required_historical_gate": {
+    "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+    "runner": "verification/research/successor_release_candidate.py",
+    "unchanged": true
+  },
+  "artifact_binding": [
+    "repository",
+    "event",
+    "source_commit",
+    "source_tree",
+    "workflow_sha256",
+    "run_id",
+    "run_attempt",
+    "successful_producer_job_id",
+    "artifact_id",
+    "artifact_sha256",
+    "complete_member_inventory",
+    "literal_request_receipt_goal_bytes"
+  ],
+  "review_roles": [
+    "engineering",
+    "mathematical",
+    "scholarly",
+    "empirical"
+  ],
+  "action_runtime_review": {
+    "status": "PENDING_SEPARATE_RUNTIME_MIGRATION_REVIEW",
+    "observation": "The three selected GitHub JavaScript actions declare node20 at these immutable source pins. Lean action is composite; its optional cache actions are disabled. Runtime support and migration are a separate activation review; no active pin is changed here.",
+    "sources": [
+      {
+        "action": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "source_url": "https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/action.yml",
+        "action_yaml_sha256": "6188f6991491ed38977347cdaad0b0cd921a6d6232892363c91f433c22954f4f",
+        "declared_runtime": "node20",
+        "review_status": "PINNED_SOURCE_OBSERVED_RUNTIME_MIGRATION_NOT_APPROVED"
+      },
+      {
+        "action": "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "source_url": "https://github.com/actions/setup-python/blob/a26af69be951a213d495a4c3e4e4022e16d87065/action.yml",
+        "action_yaml_sha256": "0acca40eee6f548ea8269ece66fd625fe9deb1f61f31f0b58562068fc083eb37",
+        "declared_runtime": "node20",
+        "review_status": "PINNED_SOURCE_OBSERVED_RUNTIME_MIGRATION_NOT_APPROVED"
+      },
+      {
+        "action": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "source_url": "https://github.com/actions/upload-artifact/blob/ea165f8d65b6e75b540449e92b4886f43607fa02/action.yml",
+        "action_yaml_sha256": "29b21270ff44638a165ea12abb4481796770c629e513217af7b4df1aa3821177",
+        "declared_runtime": "node20",
+        "review_status": "PINNED_SOURCE_OBSERVED_RUNTIME_MIGRATION_NOT_APPROVED"
+      },
+      {
+        "action": "leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6",
+        "source_url": "https://github.com/leanprover/lean-action/blob/24581d74d674803a25a81b10b059c5c0cdd344c6/action.yml",
+        "action_yaml_sha256": "2d7b3c6f245dc144fbb349d17b1b742595a51658b84fdec9fef3b789d26ebdb8",
+        "declared_runtime": "composite",
+        "review_status": "PINNED_SOURCE_OBSERVED_RUNTIME_MIGRATION_NOT_APPROVED"
+      }
+    ]
+  },
+  "authority": {
+    "release_authorized": false,
+    "production_qualified": false,
+    "active_registry_change": false,
+    "independent_acceptance": false,
+    "origin_authenticated": false,
+    "external_process_provider_admission": false
+  }
+}

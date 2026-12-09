@@ -1,47 +1,53 @@
-"""Signed detached proof intake using the existing receiver key/nonce store.
+"""Read-only v2 proof intake using the existing receiver-owned Ed25519 policy.
 
-The origin verifier authenticates an envelope and consumes its one-use
-challenge only after the fixed inspector succeeds. It does not certify Lean
-execution, mathematical review or authorization. No artifact code is run.
+No new key registry is introduced. policy.json, request.json, nonce consumption,
+expiry and revocation retain the existing origin verifier's semantics. The
+additional subject and expectation files are receiver-controlled and checked
+again before the origin verifier consumes the challenge.
 """
-from __future__ import annotations
-
 from pathlib import Path
+
 from ..bundle import _read
 from ..identity import canonical_bytes
 from ..strict_json import strict_read
+from ..proof.receiving_execution_v2 import FILES, REPOSITORY, assess, validate_expectation
+from ..proof.subject_binding_v2 import digest, require, subject
 from .origin import _read_verified
-from .typed_exchange_v2 import hash_bytes, require
-from ..proof.subject_binding_v2 import expected_scope, validate_policy
-from ..proof.receiving_execution_v2 import FILES, verify_transcript
 
 PURPOSE = "proof_execution_v2"
+SUBJECT_FILE = "proof_subject.v2.json"
+EXPECTATION_FILE = "proof_expectation.v2.json"
 
 
-def verify_signed_execution(receiver, root, manifest, envelope, policy):
-    # Freeze the receiver-owned policy before consulting the supplied artifact.
-    from json import loads
-    validate_policy(policy)
-    selected = loads(canonical_bytes(policy))
-    require(selected["profile"]["origin"] == "signed_detached", "signed detached mode was not selected")
-    scope = expected_scope(selected)
+def verify_execution(receiver, root, manifest, envelope):
     receiver = Path(receiver)
-    _, requested = strict_read(receiver / "request.json")
-    require(type(requested) is dict and requested.get("scope") == scope, "receiver challenge is for another selected proof")
+    subject_bytes, descriptor = strict_read(receiver / SUBJECT_FILE)
+    expected_bytes, expectation = strict_read(receiver / EXPECTATION_FILE, max_bytes=4 * 1024 * 1024)
+    selected = subject(descriptor)
+    frozen = validate_expectation(expectation, selected)
 
     def inspect(root, manifest, statement):
-        require(statement["scope"] == scope, "signed scope differs from receiver selection")
+        scope = statement["scope"]
+        source = frozen["source"]
+        require(scope["repository"] == REPOSITORY and scope["capability"] == selected.profile
+                and scope["subject_sha256"] == selected.subject_sha256
+                and scope["source_commit"] == source["source_commit"]
+                and scope["source_tree"] == source["source_tree"],
+                "signed proof is outside the receiver-selected subject or source")
         snapshot = {}
         for entry in manifest["files"]:
             name = entry["path"]
-            require(name in FILES and name not in snapshot, "unexpected signed proof artifact")
-            raw = _read(root, name)
-            require(len(raw) == entry["size_bytes"] and hash_bytes(raw) == entry["sha256"],
-                    "signed proof bytes changed during inspection")
+            require(name in FILES, "unexpected proof artifact")
+            raw = _read(Path(root), name)
+            require(digest(raw) == entry["sha256"], "proof artifact changed during intake")
             snapshot[name] = raw
-        assessed = verify_transcript(selected, snapshot)
-        # Do not let a nested consistency check overwrite the legacy origin result.
-        assessed.pop("origin_authenticated")
-        return {**assessed, "status": "SIGNED_TRANSCRIPT_MATCHED_REVIEW_REQUIRED"}
+        checked = assess(snapshot, selected, frozen)
+        require(strict_read(receiver / SUBJECT_FILE)[0] == subject_bytes
+                and strict_read(receiver / EXPECTATION_FILE, max_bytes=4 * 1024 * 1024)[0] == expected_bytes,
+                "receiver proof policy changed during intake")
+        # A detached signature authenticates the selected signer's statement,
+        # not GitHub's observation of a hosted run or independent mathematics.
+        checked["status"] = "SIGNED_RECEIVING_EVIDENCE_MATCHED_REVIEW_REQUIRED"
+        return checked
 
     return _read_verified(receiver, root, manifest, envelope, PURPOSE, inspect)

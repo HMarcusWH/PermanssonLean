@@ -1,194 +1,164 @@
-"""Pure recovery controls plus a canonical Git reader fixture.
-
-The pure controls can run on a source-only copy; the GitRepo fixture uses the
-repository's existing integrity module. Full anchor audit is a separate CLI.
-"""
-import copy
+"""Exact source and obligation identity controls for the unified candidate."""
+from copy import deepcopy
+from hashlib import sha256
 from pathlib import Path
-import subprocess
-import tempfile
-from types import SimpleNamespace
+import sys
+import types
 import unittest
+from unittest.mock import patch
 
-import unified_source_census as u
-
-
-A, B = "a" * 40, "b" * 40
-
-
-def row(oid=A):
-    return ("100644", "blob", oid)
-
-
-def observations():
-    return [dict(name=name, id=rid, head_sha=u.BASE, event="push", head_branch="main",
-                 status="completed", conclusion="success", run_attempt=1)
-            for name, rid in u.RUNS.items()]
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from verification.integrity.git_objects import GitRepo
+from verification.research.unified_source_census import (
+    AUTHORITY, BASE, HISTORICAL, PARENTS, SCOPE, TREE,
+    check_inventory_rows, inventory_rows, portable_path, source_report,
+    strict_load, validate_workorders, verify_baseline, verify_exact_methods,
+    verify_historical_anchor, verify_protection, verify_root_imports,
+)
 
 
-def plan_fixture():
-    packages = []
-    for i in range(31):
-        name = f"I{i:02}"
-        packages.append(dict(id=name, master_workorders=[name], depends_on=[] if i == 0 else ["I00"],
-                             optional_research=i >= 28, existing_provider_routes=[],
-                             proposed_paths=[f"research/{name}/f{j}" for j in range(6 if i < 4 else 5)],
-                             mandatory_discriminators=[dict(id=f"{name}.D{j:02}") for j in range(1, 7)]))
-    # Synthetic inventory with exact required cardinalities; not the historical plan.
-    plan = dict(baseline=dict(commit=u.BASE, tree=u.TREE), work_packages=packages,
-                xcomp_original_work_orders=[dict(id=f"XCOMP-{i:02}", successor_candidate_work_packages=["I00"]) for i in range(1, 14)],
-                n00_n17_original_work_orders=[dict(id=f"N{i:02}", successor_candidate_work_packages=["I00"]) for i in range(18)],
-                xcomp_original_qualification_slices=[dict(id=f"XC-T{i:02}", successor_packages=["I00"]) for i in range(1, 11)])
-    crosswalk = dict(packages=[u.plan_projection(p) for p in packages],
-                     inherited_xcomp=[dict(id=p["id"], packages=p["successor_candidate_work_packages"]) for p in plan["xcomp_original_work_orders"]],
-                     inherited_N=[dict(id=p["id"], packages=p["successor_candidate_work_packages"]) for p in plan["n00_n17_original_work_orders"]],
-                     inherited_slices=[dict(id=p["id"], packages=p["successor_packages"]) for p in plan["xcomp_original_qualification_slices"]])
-    ledger = dict(baseline=u.BASE, previous_reports_not_execution_evidence=True, old_workspace="SOURCE_NOT_RECOVERED",
-                  independent_acceptance=False, production_activation=False, publication_authorized=False,
-                  packages=[dict(id=p["id"], depends_on=p["depends_on"], optional_research=p["optional_research"],
-                                 controls=[dict(id=d["id"], status="NOT_EXECUTED") for d in p["mandatory_discriminators"]]) for p in packages])
-    return plan, crosswalk, ledger
+class UnifiedSourceCensusTests(unittest.TestCase):
+    def manifest(self):
+        return strict_load((SCOPE / "baseline.v2.json").read_bytes())
 
+    def workorders(self):
+        return strict_load((SCOPE / "workorders.v2.json").read_bytes())
 
-class ContractTests(unittest.TestCase):
-    def test_exact_identity(self):
-        c = SimpleNamespace(oid=u.BASE, tree=u.TREE, parents=u.PARENTS)
-        u.verify_identity(c, u.BASE, u.TREE, u.PARENTS)
+    def test_recovered_inputs_preserve_exact_original_bytes(self):
+        for name, length, digest in (
+            ("plan.v2.md", 99859, "ed76f10f9073840a1133a5bc4303f043bec3ae75a77ed80cfb1d41c108307102"),
+            ("workorders.v2.json", 218474, "6db3a947a65659140fd33bcb63c772eaf668209bcd7119d409ba3ab1c4beb031"),
+        ):
+            with self.subTest(name=name):
+                raw = (SCOPE / name).read_bytes()
+                self.assertEqual(len(raw), length)
+                self.assertEqual(sha256(raw).hexdigest(), digest)
 
-    def test_stale_tree_or_head(self):
-        c = SimpleNamespace(oid=u.BASE, tree=u.TREE, parents=u.PARENTS)
-        for head, tree in ((A, u.TREE), (u.BASE, A), (u.BASE[:8], u.TREE)):
-            with self.subTest(head=head, tree=tree), self.assertRaises(ValueError):
-                u.verify_identity(c, head, tree)
+    def test_baseline_and_protected_objects_match_canonical_repository(self):
+        repo = GitRepo(ROOT)
+        try:
+            head = repo.run("rev-parse", "HEAD").decode().strip()
+            self.assertEqual(len(verify_baseline(repo, self.manifest())), 2819)
+            verify_protection(repo, head, self.manifest())
+            self.assertGreaterEqual(verify_root_imports(repo, head), 847)
+        finally:
+            repo.close()
 
-    def test_ordered_parents(self):
-        c = SimpleNamespace(oid=u.BASE, tree=u.TREE, parents=u.PARENTS[::-1])
-        with self.assertRaisesRegex(ValueError, "parents"):
-            u.verify_identity(c, u.BASE, u.TREE, u.PARENTS)
+    def test_stale_commit_or_synthetic_tree_rejected(self):
+        for field, value in (("commit", "0" * 40), ("tree", "1" * 40),
+                             ("parents", list(reversed(PARENTS)))):
+            bad = self.manifest()
+            bad[field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "identity"):
+                verify_baseline(None, bad)
 
-    def test_inventory_duplicate_and_unsafe(self):
-        valid = ["research/a", "100644", "blob", A]
-        self.assertEqual(u.inventory([valid]), {"research/a": row()})
-        for bad in ([valid, valid], [["research/../x", *valid[1:]]],
-                    [["research/.git/x", *valid[1:]]], [["research/\nx", *valid[1:]]],
-                    [["research/x", "120000", "blob", A]], [["research/x", "100644", "blob", A[:7]]]):
-            with self.subTest(bad=bad), self.assertRaises(ValueError):
-                u.inventory(bad)
+    def test_deleted_protected_guard_rejected_before_git(self):
+        bad = self.manifest()
+        bad["protected"].pop("PermanssonLean")
+        with self.assertRaisesRegex(ValueError, "protected path set"):
+            verify_protection(None, BASE, bad)
 
-    def test_additive_delta(self):
-        before = {"PermanssonLean/F.lean": row(), "PermanssonResearch.lean": row()}
-        after = dict(before, **{"PermanssonResearch.lean": row(B), "PermanssonResearch/F.lean": row(B)})
-        self.assertEqual([x["status"] for x in u.compare_delta(before, after)], ["M", "A"])
+    def test_changed_protected_object_rejected(self):
+        manifest = self.manifest()
+        def entries():
+            return {
+                name.encode(): types.SimpleNamespace(oid=oid, mode="100644", object_type="blob")
+                for name, oid in manifest["protected"].items()
+            }
+        baseline, changed = entries(), entries()
+        changed[b"PermanssonLean"] = types.SimpleNamespace(
+            oid="0" * 40, mode="100644", object_type="blob")
+        repo = types.SimpleNamespace(
+            tree_entries=lambda head: baseline if head == BASE else changed,
+            run=lambda *args: b"",
+        )
+        with self.assertRaisesRegex(ValueError, "protected source changed"):
+            verify_protection(repo, "1" * 40, manifest)
 
-    def test_protected_source_change_and_addition(self):
-        before = {"PermanssonLean/F.lean": row(), ".github/workflows/lean.yml": row()}
-        for after in (dict(before, **{"PermanssonLean/F.lean": row(B)}),
-                      dict(before, **{".github/workflows/new.yml": row()}),
-                      dict(before, **{"paper2/v2.0.1/new.pdf": row()})):
-            with self.assertRaisesRegex(ValueError, "protected"):
-                u.compare_delta(before, after)
-
-    def test_unapproved_source_edit_delete_mode(self):
-        before = {"lean-toolchain": row(), "PermanssonResearch.lean": row()}
-        for after in ({"PermanssonResearch.lean": row()}, dict(before, **{"lean-toolchain": row(B)}),
-                      dict(before, **{"PermanssonResearch.lean": ("100755", "blob", B)}),
-                      dict(before, **{"README.md": row()})):
-            with self.assertRaises(ValueError):
-                u.compare_delta(before, after)
-
-    def test_root_append_binds_actual_module(self):
-        old = b"import PermanssonResearch.A\n"
-        new = old + b"import PermanssonResearch.B\n"
-        u.verify_research_append(old, new, {"PermanssonResearch/B.lean": row()})
-        for invalid, files in ((new, {}), (b"import PermanssonResearch.B\n", {}),
-                               (old + b"def x := 1\n", {}), (old + b"\n", {}), (old + old, {})):
-            with self.assertRaises(ValueError):
-                u.verify_research_append(old, invalid, files)
-
-    def test_historical_replay_rejects_enlarged_source(self):
-        for pr, (head, tree, path) in u.HISTORICAL.items():
-            self.assertEqual(u.historical_runner(pr, head, tree), path)
-            for h, t in ((A, tree), (head, A)):
-                with self.assertRaisesRegex(ValueError, "exact anchor"):
-                    u.historical_runner(pr, h, t)
+    def test_historical_gate_rejects_enlarged_or_wrong_source(self):
+        for label, (head, tree) in HISTORICAL.items():
+            verify_historical_anchor(label, head, tree)
+            for candidate, source_tree in (("0" * 40, tree), (head, "1" * 40)):
+                with self.subTest(label=label), self.assertRaisesRegex(ValueError, "exact original"):
+                    verify_historical_anchor(label, candidate, source_tree)
         with self.assertRaises(ValueError):
-            u.historical_runner(156, u.BASE, u.TREE)
+            verify_historical_anchor("successor", BASE, TREE)
 
-    def test_missing_mandatory_test_cannot_hide_behind_count(self):
-        u.require_test_identities(["A", "B"], ["B", "A"])
-        for observed in (["A"], ["A", "C"], ["A", "A"], ["A", "B", "C"]):
-            with self.assertRaisesRegex(ValueError, "identities"):
-                u.require_test_identities(["A", "B"], observed)
+    def test_same_test_count_different_method_rejected(self):
+        expected = ["controls.A.test_source", "controls.A.test_type"]
+        verify_exact_methods(expected, list(reversed(expected)))
+        for discovered in (
+            ["controls.A.test_source", "controls.A.test_count_only"],
+            ["controls.A.test_source"],
+            [expected[0], expected[0]],
+        ):
+            with self.subTest(discovered=discovered), self.assertRaises(ValueError):
+                verify_exact_methods(expected, discovered)
 
-    def test_workflow_observation_not_independent_acceptance(self):
-        result = u.verify_main_observations(observations())
-        self.assertFalse(result["authenticated_ci_receipt"])
-        self.assertFalse(result["independent_acceptance"])
-        self.assertEqual(result["status"], "REMOTE_OBSERVATION_ONLY")
+    def test_duplicate_keys_and_invalid_paths_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON"):
+            strict_load(b'{"commit":"one","commit":"two"}')
+        for raw in (b'{"x":NaN}', b'{"x":Infinity}', b'{"x":-Infinity}'):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                strict_load(raw)
+        for path in ("/root", "../root", "a//b", "a/./b", "C:/file", "a\\b", ""):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                portable_path(path)
 
-    def test_stale_or_wrong_run(self):
-        for patch in (dict(head_sha=A), dict(event="pull_request"), dict(head_branch="candidate"),
-                      dict(status="queued"), dict(conclusion="failure"), dict(run_attempt=True), dict(id=1)):
-            runs = observations()
-            runs[0].update(patch)
-            with self.assertRaises(ValueError):
-                u.verify_main_observations(runs)
-        runs = observations()
-        runs[-1] = runs[0]
-        with self.assertRaises(ValueError):
-            u.verify_main_observations(runs)
+    def test_complete_inventory_cannot_hide_duplicate_or_wrong_mode(self):
+        row = dict(path="file.py", mode="100644", type="blob", sha="a" * 40)
+        check_inventory_rows([row])
+        for rows in ([row, row], [{**row, "sha": "latest"}],
+                     [{**row, "mode": "160000"}],
+                     [{**row, "path": "../file.py"}]):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                check_inventory_rows(rows)
 
-    def test_plan_and_ledger_scope(self):
-        self.assertEqual(u.verify_plan(*plan_fixture()), dict(packages=31, planned_paths=159, controls=186))
+    def test_obligations_are_complete_and_dependency_order_is_acyclic(self):
+        result = validate_workorders(self.workorders())
+        self.assertEqual(result, dict(packages=31, mandatory=28, research_gated=3,
+                                      planned_controls=186, proposed_paths=159))
 
-    def test_plan_dependency_and_control_mutations(self):
-        for mutate in (lambda p, c, l: p["work_packages"][0]["depends_on"].append("I30"),
-                       lambda p, c, l: c["packages"][0]["mandatory_discriminators"].pop(),
-                       lambda p, c, l: l["packages"][1]["controls"].pop(),
-                       lambda p, c, l: c["inherited_xcomp"].pop(),
-                       lambda p, c, l: p["work_packages"][1]["proposed_paths"].pop()):
-            p, c, l = plan_fixture()
-            mutate(p, c, l)
-            with self.assertRaises(ValueError):
-                u.verify_plan(p, c, l)
+    def test_unknown_control_same_count_does_not_pass(self):
+        plan = self.workorders()
+        plan["work_packages"][0]["mandatory_discriminators"][0]["id"] = "I00.D99"
+        with self.assertRaisesRegex(ValueError, "discriminator"):
+            validate_workorders(plan)
 
-    def test_historical_claim_does_not_authorize_acceptance(self):
-        for flag in ("independent_acceptance", "production_activation", "publication_authorized",
-                     "previous_reports_not_execution_evidence"):
-            p, c, l = plan_fixture()
-            l[flag] = not l[flag]
-            with self.assertRaises(ValueError):
-                u.verify_plan(p, c, l)
+    def test_cycle_and_optional_dependency_rejected(self):
+        for ident in ("I01", "I28"):
+            plan = self.workorders()
+            plan["work_packages"][0]["depends_on"] = [ident]
+            with self.subTest(ident=ident), self.assertRaises(ValueError):
+                validate_workorders(plan)
 
+    def test_source_presence_cannot_become_execution_or_acceptance(self):
+        # Even a successfully verified census has no execution/review authority.
+        for value in AUTHORITY.values():
+            self.assertIs(value, False)
+        from verification.integrity.ci_context import CheckContext
+        ctx = CheckContext("HMarcusWH/PermanssonLean", "0" * 40, BASE, TREE, "local")
+        repo = types.SimpleNamespace(run=lambda *args: b"")
+        with patch("verification.research.unified_source_census.capture_context", return_value=ctx), \
+             patch("verification.research.unified_source_census.verify_baseline"), \
+             patch("verification.research.unified_source_census.verify_protection"), \
+             patch("verification.research.unified_source_census.verify_root_imports", return_value=847):
+            report = source_report(repo, BASE, TREE, self.manifest(), self.workorders())
+        self.assertEqual(report["authority"], AUTHORITY)
+        self.assertEqual(report["historical_execution"], "NOT_PERFORMED_BY_THIS_CENSUS")
 
-class CanonicalGitFixtureTests(unittest.TestCase):
-    def test_existing_canonical_git_reader_and_dirty_index(self):
-        from verification.integrity.git_objects import GitRepo
-        with tempfile.TemporaryDirectory() as td:
-            root = Path(td)
-            def git(*args):
-                return subprocess.check_output(["git", "-C", td, *args], stderr=subprocess.STDOUT).decode().strip()
-            git("init", "-q")
-            git("config", "user.name", "Fixture")
-            git("config", "user.email", "fixture@example.invalid")
-            (root / "a").write_bytes(b"first\n")
-            git("add", "a")
-            git("commit", "-qm", "fixture")
-            head, tree = git("rev-parse", "HEAD"), git("rev-parse", "HEAD^{tree}")
-            repo = GitRepo(root)
-            try:
-                u.clean_head(repo, head)
-                u.verify_identity(repo.commit(head), head, tree)
-                self.assertEqual(u.git_inventory(repo, head), {"a": row(git("rev-parse", "HEAD:a"))})
-                (root / "untracked").write_text("dirty")
-                with self.assertRaisesRegex(ValueError, "dirty"):
-                    u.clean_head(repo, head)
-                (root / "untracked").unlink()
-                git("update-index", "--assume-unchanged", "a")
-                with self.assertRaisesRegex(ValueError, "hidden"):
-                    u.clean_head(repo, head)
-            finally:
-                repo.close()
+    def test_same_count_missing_import_rejected(self):
+        class Repo:
+            def tree(self, _head):
+                entry = lambda oid: types.SimpleNamespace(oid=oid, object_type="blob")
+                return {b"PermanssonResearch.lean": entry("r"),
+                        b"PermanssonResearch/A.lean": entry("a"),
+                        b"PermanssonResearch/B.lean": entry("b")}
+            def blob(self, _oid):
+                return b"import PermanssonResearch.A\nimport PermanssonResearch.Wrong\n"
+        with self.assertRaisesRegex(ValueError, "exact research import coverage"):
+            verify_root_imports(Repo(), BASE)
 
 
 if __name__ == "__main__":

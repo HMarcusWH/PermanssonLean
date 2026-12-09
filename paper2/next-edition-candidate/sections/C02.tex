@@ -1,0 +1,78 @@
+\section{Probability, measurable structure, and convergence}\label{sec:C02}
+
+The regime layer concerns probability laws of complete executions. Its basic objects are therefore kernels and path measures, rather than a sequence of expected states. Throughout the discrete-time theory, a kernel $K:Y\rightsquigarrow Y$ assigns a probability $K(y,\cdot)$ to each state, with $y\mapsto K(y,D)$ measurable for every measurable $D$. We write
+\[
+ (\mu K)(D)=\int K(y,D)\,\mu(\dd y),\qquad
+ Kf(y)=\int f(z)K(y,\dd z).
+\]
+This row-oriented notation is used consistently in formulas; the Lean expression for the same measure composition places the kernel on the left. A subkernel has total mass at most one. Its missing mass can describe killing, an unobserved branch, or a deliberately restricted event; it must not silently be renormalized.
+
+\subsection{Spaces and probability-valued observations}
+The general paper-facing model uses nonempty Polish Borel strategic and world spaces, a standard-Borel action space, and measurable kernels. Several semantic constructions need less: kernel composition, finite-prefix measures, and the original formal path-law interface are formulated at their actual measurable-space boundary. Results involving regular conditional probabilities explicitly assume a standard-Borel target. Results involving weak convergence specify the topology on probability measures. Metric completeness is imposed when it is used to construct a limit, not inferred merely from the existence of a metric.
+
+For a topological Borel space $H$, $\mathcal P(H)$ denotes probability measures with the weak topology. A sequence $\nu_n$ converges weakly to $\nu$, written $\nu_n\Rightarrow\nu$, when its integrals against bounded continuous functions converge. On a Polish space this topology is metrizable. Compactness of $H$ is a sufficient convenience in the original EGR formulation; the later theory permits Polish descriptors without imposing compactness. The change concerns the descriptor space, not a general guarantee of tightness or occupation convergence for every process.
+
+Let $h:Y\to H$ be a fixed measurable descriptor. For a path $w\in Y^{\mathbb N}$ and $T\geq1$, define
+\begin{equation}\label{eq:C02-empirical}
+ \widehat\nu_T^h(w)=\frac1T\sum_{t=0}^{T-1}\delta_{h(w_t)}.
+\end{equation}
+This is a probability measure for every path. Formally it is the pushforward of the uniform probability on $\{0,\ldots,T-1\}$, so positivity and unit mass hold at the construction boundary. The same descriptor, with a declared extension outside a regime region when necessary, is used on baseline and intervened paths.
+
+\begin{lemma}[Empirical pushforward and finite-prefix deletion]\label{lem:C02-empirical}
+For measurable $h$, $\widehat\nu_T^h=h_\#\widehat\nu_T^{\mathrm{id}}$. For every fixed $r\in\mathbb N$ and bounded measurable $f:H\to\mathbb R$,
+\[
+ \left|\frac1T\sum_{t<T}f(h(w_t))-
+ \frac1T\sum_{t<T}f(h(w_{t+r}))\right|
+ \leq \frac{2r\|f\|_\infty}{T}.
+\]
+Consequently a finite shift preserves weak empirical convergence whenever the relevant probability-measure topology is determined by bounded continuous tests.
+\end{lemma}
+\begin{proof}
+Pushforward commutes with finite sums of Dirac measures. In the difference of the two averages, the common indices cancel; at most $r$ summands are removed and $r$ are added. Their total absolute contribution is at most $2r\|f\|_\infty$. Dividing by $T$ proves the bound and its limit. A finite random shift can be treated pathwise on the event on which that shift is finite; no uniform deterministic bound on its realized value is required for almost-sure convergence.
+\end{proof}
+\src{PermanssonLean/Regime/Occupation.lean}{empiricalOccupation};
+\src{PermanssonResearch/RegimeExit/OccupationPrefixDeletion.lean}{tendsto_empiricalOccupation_of_tailShift}.
+
+\subsection{Three different convergence statements}
+Fix an execution law $\mathbb P$ and a deterministic target $\nu\in\mathcal P(H)$. Almost-sure weak convergence means
+\[
+ \mathbb P\{w:\widehat\nu_T^h(w)\Rightarrow\nu\}=1.
+\]
+This event notation is literal when the convergence set is measurable, as in the standard metrizable cases used below. At the general formal boundary the statement is an almost-everywhere predicate, so no unnecessary global measurability of that convergence set is assumed.
+Convergence in probability in a specified weak metric $d$ means
+$\mathbb P\{d(\widehat\nu_T^h,\nu)>\varepsilon\}\to0$ for every $\varepsilon>0$. Convergence in distribution concerns the laws of the random measures themselves. These notions have different quantifier order and different limits. In particular, a law on $\mathcal P(H)$ describes a random occupation limit; its expectation is only a probability measure on $H$.
+
+The core \code{ConvergenceMode} interface stores a precisely declared predicate on the path law, occupation process, and target. This permits canonical and custom modes without claiming that every custom predicate has an asymptotic interpretation. All classification results below that refer to almost-sure occupation convergence require the literal canonical mode. A custom predicate that is always true does not supply such a result. The routed in-probability construction in Section~\ref{sec:C10} is a bounded-continuous-test statement on a restricted measure; its scope is stated there without relabeling it as an unspecified probability-measure-metric theorem.
+\src{PermanssonLean/Regime/ConvergenceMode.lean}{almostSureWeak}.
+
+\subsection{Event total variation and common mass}
+For probabilities $\mu,\nu$ on the same measurable space, set
+\begin{equation}\label{eq:C02-TV}
+ d_{\mathrm{TV}}(\mu,\nu)=\sup_D|\mu(D)-\nu(D)|.
+\end{equation}
+This is the event convention, taking values in $[0,1]$. The norm of a signed difference under the alternative total-variation convention is twice this quantity. For $0\leq f\leq1$, layer-cake integration gives
+\[
+ \left|\int f\,\dd\mu-\int f\,\dd\nu\right|\leq d_{\mathrm{TV}}(\mu,\nu).
+\]
+For $|f|\leq M$, centering and rescaling give the bound $2M d_{\mathrm{TV}}(\mu,\nu)$. Keeping the range explicit prevents factor-of-two ambiguity in the later margin calculations.
+
+\begin{lemma}[Common-mass estimate and measurable processing]\label{lem:C02-commonmass}
+If $\lambda\leq\mu$ and $\lambda\leq\nu$ are finite measures and $\mu,\nu$ are probabilities, then
+\[
+ d_{\mathrm{TV}}(\mu,\nu)\leq1-\lambda(Y).
+\]
+If $q$ is measurable, then $d_{\mathrm{TV}}(q_\#\mu,q_\#\nu)\leq d_{\mathrm{TV}}(\mu,\nu)$. The same contraction holds after applying a common Markov kernel.
+\end{lemma}
+\begin{proof}
+For each event $D$, write both probabilities as common mass plus nonnegative residual mass. The residuals have equal total mass $1-\lambda(Y)$, so their difference on $D$ is bounded by that number. For a measurable map, events pull back to measurable events. For a kernel $L$, $L(\cdot,D)$ is a measurable $[0,1]$-valued function, and the bounded-test inequality applies.
+\end{proof}
+The chronological common-subkernel constructions later apply this argument conditionally at each realized history. They do not assume independence of events across stages.
+\src{PermanssonLean/Probability/TotalVariation.lean}{eventTotalVariation};
+\src{PermanssonLean/Probability/CommonPartKernel.lean}{commonPartKernel}.
+
+\subsection{Conditioning and null sets}
+A conditional law is identified only almost everywhere under its conditioning measure. Whenever a kernel is used at states outside that support, an explicit extension or a separate pointwise premise is needed. This distinction is especially consequential for interventions: a state or history that has zero baseline probability can have positive probability after treatment. A baseline almost-everywhere equality then does not control the treatment law.
+
+Likewise, a statement proved separately for each bounded test function need not automatically hold on one common probability-one event for an uncountable family. The nonfinite proofs below first use a countable determining family and then a proved extension argument. This is why separability, standard-Borel structure, continuity, and integrable envelopes occur at specific stages of those proofs.
+
+The basic notation and the positive-horizon/exit-time conventions are collected in Appendix~\ref{app:A}. The metric theory of Section~\ref{sec:C14} develops first-moment probability spaces and coupling distances separately from weak convergence; weak convergence alone does not control an unbounded first moment.

@@ -1,0 +1,93 @@
+\section{Exact algorithms, reflection, and executable evidence}\label{sec:C29}
+
+The mathematical development has three distinct executable routes: a structural application-contract validator; a published finite numerical application with independently checked rational receipts; and native C10/C11 routes that can invoke Lean on literal reified instances. A theorem about an abstract checker, a generated source file, a successful compiler run and a scientifically adequate model are different objects. This section specifies what connects them.
+
+\subsection{The input and arithmetic contract}\label{sub:C29:01}
+For a finite typed model, the input gives nonempty finite sets, complete feasible-action data, and rational stochastic tables $\alpha(a\mid s,x)$, $P(x'\mid s,x,a)$ and $U(s'\mid s,x,a,x')$. The induced matrix is computed exactly by
+\begin{equation}
+ K((s,x),(s',x'))=
+ \sum_a\alpha(a\mid s,x)P(x'\mid s,x,a)U(s'\mid s,x,a,x').
+ \label{eq:exact-induced-algorithm}
+\end{equation}
+Input validation checks dimensions, nonnegativity, exact row sums, feasibility support, declared intervention targets and held-fixed tables. It does not infer that the supplied primitives are causally identified. Rational strings are parsed without first converting through floating-point values; duplicate JSON keys, unsupported numbers and malformed dimensions are rejected in the strict native routes.
+
+\begin{proposition}[Correctness of finite primitive evaluation]\label{prop:finite-kernel-algorithm}
+If the input tables satisfy the finite stochastic and feasibility conditions, Equation~\eqref{eq:exact-induced-algorithm} is a nonnegative row-stochastic matrix and equals the canonical induced kernel on every singleton. Its action-marked refinement equals the joint law of the realized action and next joint state.
+\end{proposition}
+\begin{proof}
+Nonnegativity is termwise. Summing first over $s'$, then $x'$, then $a$, reduces the row total to $\sum_a\alpha(a\mid s,x)=1$. Finite integration of the three typed kernels is exactly the displayed sum. Retaining the action index rather than summing it out gives the action-marked law.
+\end{proof}
+
+The remaining algorithms are organized by mathematical object. Killed survival uses repeated multiplication of the substochastic restricted matrix. Exit destinations solve the corresponding transient linear systems while retaining never-exit mass. Recurrent geometry uses the positive-support directed graph, strongly connected components and bottom classes. Rational stationary vectors solve a normalized linear system on each bottom class, and absorption probabilities solve the transient Dirichlet equations. Sections~\ref{sec:C07}, \ref{sec:C08} and \ref{sec:C20} prove why these quantities describe actual limiting occupation and constitutive comparisons.
+
+Dynamic programs evaluate the appropriate augmented state: remaining time for finite hitting; a monitor for path events; a belief for partial observation; or the declared robust game state and chronology. Linear programs represent admissible occupancy flows, with separate dual or infeasibility witnesses. Nonlinear stationary objectives are evaluated after recurrent-class decomposition, so the algorithm does not replace $\E F(L_\infty)$ by $F(\E L_\infty)$. Finite metric algorithms check primal couplings and dual Lipschitz potentials. Specialized algebra profiles check explicit identities, LDL or Schur witnesses, compatible preimages and Gram inequalities. The correctness arguments are in Sections~\ref{sec:C14}--\ref{sec:C26} and Appendices~\ref{app:H}--\ref{app:M}.
+
+\subsection{Producer, independent checker, and proof reflection}\label{sub:C29:02}
+\begin{definition}[A numerical receipt contract]\label{def:receipt-contract}
+A receipt binds an input identity to explicit mathematical output and a checkable witness. A producer may use any implemented search or solver. A checker accepts only when its independent equations and inequalities hold for the exact input. A successful arithmetic check certifies those equations, subject to the parser and arithmetic implementation; it does not certify the producer's entire search history or the empirical interpretation of the input.
+\end{definition}
+
+For example, a stationary-family receipt supplies the complete bottom-class list and one normalized invariant vector per class. The checker reconstructs the support graph and verifies bottomness, completeness, disjointness, nonnegative mass, normalization, and $\pi K=\pi$. Checking only the displayed vectors would miss an omitted recurrent class. An LP optimum receipt supplies a primal feasible vector and a dual feasible vector with equal objective values; weak duality then certifies optimality. A Farkas receipt instead supplies a separating linear functional and certifies infeasibility. Failure of a producer to find either receipt proves neither feasibility nor infeasibility.
+
+\begin{proposition}[Reflection requires literal-data equality]\label{prop:reflection-chain}
+Suppose a generic Lean theorem proves that a decidable checker's acceptance implies a mathematical predicate. Suppose generated Lean source defines literal data $D$, proves the checker accepts $D$, and identifies $D$ with the intended typed object. A successful kernel check certifies that predicate for $D$. To transfer the result to an external request, a separate binding must identify the parsed request with those literal data; a hash of the source alone does not prove that semantic identification.
+\end{proposition}
+\begin{proof}
+The generic soundness theorem and accepted literal check yield the predicate by implication elimination inside the kernel. Substitution along the proved object equality gives the typed predicate. The external request is outside that derivation unless it is itself represented and related by an additional proved or independently checked equality. A byte digest establishes only the byte relation for which it was computed.
+\end{proof}
+
+The distinction is particularly visible in generated snippets. A script containing Lean declaration text is a candidate producer, not itself a compiled declaration. A successful textual search for a theorem name likewise gives no elaborated type. The inventory therefore retains embedded candidate text, probes and comments separately from actual first-party Lean sources. Imported dependencies and standard proof axioms must also be recorded; rejecting \code{sorryAx} is necessary for the intended proof claim but does not establish that the theorem statement matches the application question.
+
+\subsection{The complete finite numerical profile family}\label{sub:C29:03}
+The published successor scope contains twenty-six profiles. Table~\ref{tab:profiles} retains all of them, including consumer commands that do not accept a model file directly. Its bounds are implementation-domain bounds; they do not restrict the more general theorems elsewhere in this paper. Every numerical profile retains its numerical evidence status separately from Lean execution and empirical identification.
+
+\begin{longtable}{L{.27\linewidth}L{.62\linewidth}}
+\caption{All twenty-six numerical profiles at the pinned source.}\label{tab:profiles}\\
+\toprule Registered command & Mathematical contract and supported scope\\\midrule\endfirsthead
+\toprule Registered command & Mathematical contract and supported scope\\\midrule\endhead
+\bottomrule\endfoot
+\code{finite-kernel} & Exact finite rational $\alpha/P/U$ composition, complete typed tables and held-fixed comparison data.\\
+\code{finite-survival} & Killed-kernel retention on the full declared region and comparison set; at most 12 joint states and horizon 32.\\
+\code{finite-exit} & First-exit destination subprobability with explicit never-exit mass; no renormalization of nonexit.\\
+\code{finite-occupation} & Bottom classes, absorption and the law of random limiting occupation for finite rational multichains.\\
+\code{finite-cq1} & One declared $\alpha$ or $U$ replacement with fixed $P$ and feasibility; all-region finite persistence and a comparison set of at least two states; at most 12 states and horizon 16.\\
+\code{finite-cq1-transport} & Exact baseline and treated row-TV budgets, geometric finite-path envelopes, transported persistence error and positive margin only when the two-sided budget permits it.\\
+\code{finite-perturbation} & Exact finite survival and path-event TV bounds; at most 12 states and horizon 32.\\
+\code{finite-metric} & Exact finite $W_1$ couplings and attaining Lipschitz potentials, row defects and invariant-law perturbation under strict contraction; at most 4 states.\\
+\code{finite-grammar} & Explicitly admitted $\alpha/U$ patch blocks, comparison effects, all inclusion-minimal positive blocks and four-corner interactions.\\
+\code{finite-quotient} & Strongly lumpable typed coordinate projection for baseline and every frozen replacement, complete fibers and finite-event transport; does not construct coarse primitives.\\
+\code{frozen-menu} & Exact finite-horizon maximum and all ties among 1--8 fully enumerated declared interventions.\\
+\code{finite-bellman} & Fully observed hitting Bellman recursion; at most 12 states and 24 transitions, with $P/U$ fixed.\\
+\code{finite-residence} & Explicit first-entry, retryable and avoid monitors; at most 8 states, deadline 8 and dwell 4; no through-horizon risk certificate.\\
+\code{finite-safety} & Greatest almost-sure controlled invariant core on at most 12 states; does not return survival probabilities outside the core.\\
+\code{nonlinear-stationary} & Complete enumeration of feasible deterministic stationary policies; at most 8 states and 64 policies; $F(p)=1-|p-2/3|$ applied classwise before expectation.\\
+\code{one-step-risk} & Fully observed one-transition randomized policy optimum with actual $P/U$ reconstruction and primal/dual certificate; at most 4 states and 5 occupancy variables.\\
+\code{one-step-risk-infeasibility} & Exact per-state risk floors and initial-law minimum risk; a Farkas certificate rejects a cap below that minimum.\\
+\code{lp-propose} & Bounded exact rational LP search with at most 6 variables; inability to locate a certificate is not an infeasibility result.\\
+\code{lp-check} & Separate consumer of an optimum or Farkas receipt; checks exact primal/dual or separating inequalities without asserting provider identity.\\
+\code{one-step-belief} & Observe-then-act with one strategic state and 1--3 hidden worlds, observations and actions; common action feasibility on observation support.\\
+\code{finite-belief-tree} & One to three transitions, at most 2 strategic states, 3 hidden worlds, 3 observations and 3 actions; observation before each action, then $P$ and $U$; exact tree enumeration and flow checking.\\
+\code{finite-private-stage} & One-stage private-control maximin with at most 4 controls and 4 nature parameters; exact controller/nature saddle mixtures and comparison with revealed-control value.\\
+\code{finite-robust-nature} & Rectangular nature selects a physical row after the observed control; at most 12 states, 6 nature models and 12 transitions; comparison with a committed model for the declared fixed controller.\\
+\code{finite-adaptive-grammar} & History-adaptive selection of one whole admitted block before each typed step; at most 8 blocks, 12 states and 8 transitions; full-history behavioral value and frozen-block comparisons.\\
+\code{finite-multiagent} & Two-player conditional-product actions with each private/common/action/world dimension at most 2 and symmetric private/action counts; baseline, closed-loop and anchored open-loop kernels.\\
+\code{finite-algebra} & Four exact rational real-algebra profiles on matrices/vectors of dimension at most 4: seams, LDL/Schur, singular compatibility and Gram witnesses.\\
+\end{longtable}
+\SourceNote{\src{apps/permansson/application-successor/src/permansson_app/data/capabilities.json}{exact_profiles}; \src{apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md}{successor-finite-numeric.v1}.}
+
+Several bounds prevent common extrapolations. The private-stage command is a one-stage game, not a multistage private-information solver. The belief-tree command exhausts its bounded tree class, not arbitrary POMDPs. The nonlinear command searches deterministic stationary policies, not history policies. The robust-nature comparison does not optimize the controller over the separate committed-model problem. The metric command produces finite attaining witnesses, whereas a general abstract dual-supremum theorem need not provide the same named witness interface. An algebra receipt does not identify its features with an empirical strategic source.
+
+\subsection{Native C10 and C11 replay}\label{sub:C29:04}
+The C10 CLI accepts exactly the frozen six-state typed model and the ordered menu \cmd{full, half, tiny, identity, u-only, b-only}, with the complete comparison set $[1,2]$. Arbitrary well-formed matrices are unsupported in that route. Its numerical checker verifies recurrent classes, Dirichlet equations and maximin output. Replay emits \code{C10ReifiedGolden.lean} and invokes \cmd{lake env lean} in the pinned repository environment. The generated statements cover literal equality to the six-state data, all six numeric and original full-comparison margins, the selected optimum and ties, and the original global finite-menu maximum. The axiom report also inspects the existing baseline Exact-GR provider. Eight named targets are expected.
+
+The C11 native CLI instead accepts any supported rational stochastic matrix with 1--6 states and a Boolean descriptor, including periodic and multichain matrices. The underlying numerical producer supports a larger twelve-state profile; that does not enlarge this CLI's six-state bound. Its checker reconstructs bottom classes independently of the producer's stationary solver, then verifies the full stationary family and descriptor shares. Replay emits \code{C11ReifiedStationary.lean}, with four targets per class plus one complete-family target. The constructed strategic intervention uses the same matrix as baseline and intervention for the bridge: it certifies the literal stationary-family object, not an externally identified strategic mechanism or original empirical PR.
+
+Both native routes require a genuine clean repository, a full commit identity, strict bounded JSON and a fresh output directory outside the repository. C10 pins its selected provider/specification blobs. C11 additionally pins nine source inputs covering toolchain, Lake configuration, Lean providers and Python producer/checker/emitter, and checks identity again after compilation. Both reject failed, unavailable or timed-out compiler runs; accepted axiom reports allow the declared standard Lean axioms and reject admitted proofs. The source checks and parser remain part of the external trust boundary. These native replay implementations are separately versioned and lie outside the published twenty-six-profile numerical scope.
+\SourceNote{\src{apps/permansson/closure-successor/cli.py}{replay}; \src{apps/permansson/closure-successor-c11/cli.py}{replay}; \src{verification/research/c10_emit_golden_bridge.py}{emit_golden_bridge}; \src{verification/research/c11_emit_stationary_lean.py}{emit_source}.}
+
+\subsection{Legacy contracts, release evidence, and negative controls}\label{sub:C29:05}
+The legacy \code{application/} standard validates the structure of a declared application packet. It is not an arithmetic engine. The successor's source-emission and source-binding operations can produce and bind candidate Lean files without executing Lean; their status remains distinct from native kernel replay. Published release acceptance concerns the specified package, platforms and finite numerical profiles. It does not imply acceptance of every research theorem or of an empirical application.
+
+Negative controls have equally narrow meanings. A rejected malformed row tests input validation. A rejected normalized but mathematically wrong row tests a substantive equation. A Lean source that fails because a premise is absent shows that the corresponding proof interface requires it; it is not automatically a countermodel showing that the conclusion is false without it. A concrete countermodel supplies that stronger semantic result. The chapter and appendix proofs identify which role each witness plays.
+
+The earlier upgrade maps and PR113 workorders are preserved as requirements and provenance. A proposed profile becomes an implemented mathematical contribution only through actual source, its literal contract and an evidence route. A release checklist, source manifest or green status field cannot itself establish implementation, correctness, independent acceptance or identification. The reproducibility record in Section~\ref{sec:C30} therefore carries these dimensions separately.

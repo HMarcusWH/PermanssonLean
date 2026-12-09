@@ -1,0 +1,45 @@
+{
+  "format": "Permansson.Research.FiniteLawContract.v2",
+  "scope": "complete finite carrier; exact nonnegative rational masses and natural repeated-label count atoms",
+  "consumer": "permansson_app.federation.finite_law_v2",
+  "source_core": "research/post_v201/compatibility/finite_law.py",
+  "preservation": "packaged _finite_law_core_v1.py must exactly match unchanged original source",
+  "carrier_contract": {
+    "labels": "nonempty, distinct, ordered, complete; explicit zero labels retained",
+    "atoms": "repeated labels aggregate; unknown labels rejected",
+    "probability": "unit total",
+    "subprobability": "total at most one; no implicit normalization",
+    "raw_mass": "original total retained",
+    "normalization": "requires explicit operation and strictly positive total",
+    "same_law": "cross-multiplied complete atom ratios; exactly equivalent to represented-measure equality when every singleton is measurable; does not establish same raw data",
+    "channel": "every source label has a complete positive count row with own normalizer, matching unit and chronology",
+    "tv": "half complete-domain L1",
+    "history": "only actual joint atoms/conditional rows; no IID inference from marginal equality"
+  },
+  "receiving_declarations": {
+    "sum": "PermanssonResearch.Compatibility.FiniteLaw.sum_atomCount",
+    "split": "PermanssonResearch.Compatibility.FiniteLaw.split_row",
+    "scale": "PermanssonResearch.Compatibility.FiniteLaw.scaled_row",
+    "event": "PermanssonResearch.Compatibility.FiniteLaw.event_probability",
+    "condition": "PermanssonResearch.Compatibility.FiniteLaw.conditioned_atom",
+    "pushforward": "PermanssonResearch.Compatibility.FiniteLaw.pushforward",
+    "channel": "PermanssonResearch.Compatibility.FiniteLaw.channel",
+    "tv": "PermanssonResearch.Compatibility.FiniteLaw.eventTV_halfL1",
+    "measure": "PermanssonResearch.Compatibility.FiniteLawV2.represented_measure_agreement",
+    "killed": "PermanssonResearch.Compatibility.FiniteLawV2.killed_total_le_one",
+    "channel_contraction": "PermanssonResearch.Compatibility.ObservationV2.common_channel_tv",
+    "measure_inverse": "PermanssonResearch.Compatibility.FiniteLawV2.represented_measure_iff_ratios"
+  },
+  "foreign_provider_policy": {
+    "no_source_vendoring": true,
+    "native_replay": "SEPARATE_PINNED_ENVIRONMENT_REQUIRED",
+    "strict_empty_axiom_policy": "NOT_RELAXED",
+    "receiver_proofs": "INDEPENDENT_NATIVE_CORRESPONDENCE"
+  },
+  "authority": {
+    "native_provider_replayed": false,
+    "receiving_lean_executed": false,
+    "empirical_identification": false,
+    "production_qualified": false
+  }
+}

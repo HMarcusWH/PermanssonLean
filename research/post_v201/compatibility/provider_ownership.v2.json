@@ -1,49 +1,87 @@
 {
+  "active": false,
   "format": "Permansson.Research.ProviderOwnership.v2",
-  "scope": "Proposed stewardship; no ownership transfer, trust-store update or authorization.",
-  "repositories": [
+  "non_implications": [
+    "public source availability is not a new rights decision",
+    "an observed license does not authenticate a published binary",
+    "owner authority and independent review are separate",
+    "receiving Lean policy does not alter FFBBP constructive policy"
+  ],
+  "owners": [
     {
-      "repository": "HMarcusWH/PermanssonLean",
-      "proposed_stewardship": "Typed strategic-world semantics and receiving regime correspondence",
-      "rights_status": "NO_NEW_RIGHTS_DETERMINATION",
-      "new_packaging_authorized": false,
-      "new_execution_authorized": false
-    },
-    {
+      "id": "finite-law",
+      "license_observation": "NO_LICENSE_FILE_IN_SELECTED_INVENTORY",
+      "new_current_observation": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+      "operations": [
+        "finite_count_law",
+        "channel",
+        "observation",
+        "structural_identification"
+      ],
+      "receiving_axioms": "INDEPENDENT_RECEIVER_POLICY",
       "repository": "HMarcusWH/FFBBP",
-      "proposed_stewardship": "Public finite probability, statistical limitation and identifiability providers",
-      "rights_status": "NO_PROJECT_WIDE_LICENSE_SELECTED",
-      "new_packaging_authorized": false,
-      "new_execution_authorized": false,
-      "private_runtime_in_scope": false,
-      "strict_allowed_axioms": [],
-      "governance_source": {
-        "commit": "3b52923af4164030ba4257a07b8255183ef4a452",
-        "path": "governance/PUBLICATION_SCOPE.md",
-        "blob": "5fd535622ebded19e15612f4d46af5f988389145"
-      },
-      "rule": "Public visibility is not a license grant; operator-provided sources and independently authored receiving code only within permitted scope."
+      "rights_status": "REFERENCE_ONLY_PENDING_EXPLICIT_DISTRIBUTION_PERMISSION",
+      "source_axioms": "EMPTY_TRANSITIVE_AXIOM_SET_REQUIRED",
+      "source_role": "F",
+      "source_vendoring": false
     },
     {
-      "repository": "HMarcusWH/zeta-23-lean",
-      "proposed_stewardship": "Selected historical provider and proof environment; no RH admission",
-      "rights_status": "HISTORICAL_LICENSE_REFERENCE_NOT_ARCHIVE_AUDIT",
-      "new_packaging_authorized": false,
-      "new_execution_authorized": false
-    },
-    {
-      "repository": "HMarcusWH/Riemann-Encabulator",
-      "proposed_stewardship": "Generation 1 checked arithmetic",
-      "rights_status": "SOURCE_APACHE_2_0_METADATA_ARCHIVE_RIGHTS_NOT_RECHECKED",
-      "new_packaging_authorized": false,
-      "new_execution_authorized": false
-    },
-    {
+      "id": "exact-arithmetic",
+      "license_observation": "Apache-2.0_FILES_OBSERVED",
+      "operations": [
+        "rational128_matrix",
+        "exact_lp",
+        "signed_gram",
+        "scalar_exp"
+      ],
       "repository": "HMarcusWH/Riemann-Encabulator-2",
-      "proposed_stewardship": "Generation 2 computational and proof-verification profiles",
-      "rights_status": "SOURCE_APACHE_2_0_METADATA_ARCHIVE_RIGHTS_NOT_RECHECKED",
-      "new_packaging_authorized": false,
-      "new_execution_authorized": false
+      "rights_status": "DECLARED_LICENSE_OBSERVED_PACKAGE_SCOPE_REVIEW_REQUIRED",
+      "source_axioms": "NATIVE_RULE_AND_USED_ASSUMPTION_POLICY",
+      "source_role": "E2",
+      "source_vendoring": false
+    },
+    {
+      "id": "legacy-arithmetic",
+      "license_observation": "Apache-2.0_FILE_OBSERVED",
+      "operations": [
+        "legacy_exact_arithmetic"
+      ],
+      "repository": "HMarcusWH/Riemann-Encabulator",
+      "rights_status": "DECLARED_LICENSE_OBSERVED_PACKAGE_SCOPE_REVIEW_REQUIRED",
+      "source_axioms": "NATIVE_RULE_POLICY",
+      "source_role": "E1",
+      "source_vendoring": false
+    },
+    {
+      "id": "foreign-gram",
+      "license_observation": "Apache-2.0_FILE_OBSERVED",
+      "operations": [
+        "pinned_gram_witness_reference_replay"
+      ],
+      "repository": "HMarcusWH/zeta-23-lean",
+      "rights_status": "DECLARED_LICENSE_OBSERVED_PACKAGE_SCOPE_REVIEW_REQUIRED",
+      "source_axioms": "PINNED_FOREIGN_LEAN_POLICY",
+      "source_role": "ZE",
+      "source_vendoring": false
+    },
+    {
+      "id": "native-consumer",
+      "license_observation": "EXISTING_REPOSITORY_SCOPE",
+      "operations": [
+        "strategic_models",
+        "complete_starts",
+        "native_r1_r5",
+        "regime_transport",
+        "history",
+        "belief",
+        "identification",
+        "candidate_acceptance"
+      ],
+      "repository": "HMarcusWH/PermanssonLean",
+      "rights_status": "USER_AUTHORIZED_REPOSITORY_IMPLEMENTATION",
+      "source_axioms": "PINNED_PERMANSSON_RECEIVER_POLICY",
+      "source_role": "P",
+      "source_vendoring": false
     }
   ]
 }

@@ -1,175 +1,305 @@
-"""Synthetic compiler transcript controls: no test fixture is a real Lean run."""
+"""Receiver-owned proof sources and literal transcript/attempt binding.
+
+Transcript fixtures here are synthetic contract tests and do not claim a Lean
+run. The local runner is exercised separately against a real clean checkout.
+"""
 from copy import deepcopy
+from importlib.resources import files
 import json
 from pathlib import Path
+import tempfile
 import sys
 import unittest
+from unittest.mock import patch
 
-APP = Path(__file__).resolve().parents[1] / "src"
-sys.path.insert(0,str(APP))
+import jsonschema
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
 from permansson_app.errors import AppError
-from permansson_app.identity import canonical_bytes as canon
-from permansson_app.federation.typed_exchange_v2 import hash_bytes as sha, EXECUTION
-from permansson_app.federation.provider_registry_v2 import FORMAT as REGISTRY, select
-from permansson_app.proof.subject_binding_v2 import (FORMAT as POLICY, ARTIFACTS, ENVIRONMENT_PINS,
-    SUBJECT_FILES, SOURCE_FILES, expected_scope, selection_digest, validate_policy)
-from permansson_app.proof.receiving_execution_v2 import (FORMAT as RECEIPT, ReceiverObservation,
-    compare_receiver_observation, verify_transcript)
-
-DECL = "Audit.target"
-TYPE = "∀ (n : Nat), n = n"
+from permansson_app.expert.nonfinite_contract import FORMAT, DUALITY, ATTAINMENT
+from permansson_app.federation.provider_registry_v2 import registry
+from permansson_app.generalized_candidate import compute
+from permansson_app.identity import canonical_bytes
+from permansson_app.proof import receiving_execution_v2 as execution
+from permansson_app.proof import subject_binding_v2 as binding
 
 
-def fixture(origin="local_observed", event="local", repo="HMarcusWH/PermanssonLean"):
-    # The bytes below intentionally model transcripts rather than run a compiler.
-    a = {"Request.json":canon({"request":"neutral fixture"}), "Subject.json":canon({"n":"1"}),
-         "Goal.txt":TYPE.encode(), "Result.json":canon({"result":"1"}),
-         "Instance.lean":b"theorem Audit.target (n : Nat) : n = n := rfl\n",
-         "Mutation.lean":b"example : False :=\n  exact Audit.target\n",
-         "Audit.lean":b"#print axioms Audit.target\n",
-         "DependencyManifest.json":canon({"packages":[]}),
-         "Closure.json":canon({"format":"Permansson.App.CompilerClosure.v2","entries":[dict(module="Init",source_path="lib/Init.lean",source_sha256="1"*64,object_path="lib/Init.olean",object_sha256="2"*64)]}),
-         "RuleRegistry.json":canon({"rules":["fixture"]}),"ResourceProfile.json":canon({"memory_bytes":1024}),
-         "compiler.log":b"Lean (version 4.34.0, synthetic fixture)\n",
-         "positive.log":b"","build.log":b"synthetic successful build fixture\n",
-         "audit.log":b"'Audit.target' does not depend on any axioms\n",
-         "negative.log":("Mutation.lean:2:9: error: Type mismatch\n  "+DECL+"\nhas type\n  "+TYPE+"\nbut is expected to have type\n  False\n").encode()}
-    used = {"p":sha(b"declared premise")}
-    info = dict(declaration=DECL,elaborated_type=TYPE,universes=[],axioms=[],used_antecedents=used)
-    a["Type.json"] = canon(info)
-    source=dict(repository=repo,commit="a"*40,tree="b"*40)
-    env=dict(toolchain="leanprover/lean4:v4.35.0" if repo.endswith("FFBBP") else "leanprover/lean4:v4.34.0",compiler_executable_sha256="c"*64)
-    for name,key in ENVIRONMENT_PINS.items():env[key]=sha(a[name])
-    p=dict(provider="fixture-provider",capability="neutral-proof.v2",mode="source_lean" if repo.endswith("FFBBP") else "receiving_lean",origin=origin,source=source,environment=env,allowed_axioms=[])
-    context=dict(event=event,checked_commit=source["commit"],checked_tree=source["tree"],head_sha=None,base_sha=None,run_id=None,job_id=None,run_attempt=None)
-    if event=="push":context.update(head_sha=source["commit"],run_id=12,job_id=23,run_attempt=1)
-    if event=="pull_request":context.update(head_sha="d"*40,base_sha="e"*40,run_id=12,job_id=23,run_attempt=1)
-    policy=dict(format=POLICY,profile=p,context=context,expected_files={name:sha(a[name]) for name in sorted(SUBJECT_FILES|SOURCE_FILES)},
-                expected_lean=dict(declaration=DECL,type_sha256=sha(TYPE.encode()),universes=[]),used_antecedents=used,
-                negative=dict(line=2,term=DECL,actual_type_sha256=sha(TYPE.encode()),expected_type="False"))
-    return policy, reseal(policy,a)
+MODEL = {"format": FORMAT, "theorem": DUALITY, "left_dirac_atom": -2, "right_dirac_atom": 3, "anchor": 0}
+DESCRIPTOR = {"format": binding.FORMAT, "profile": "expert.real_dirac_first_moment.v1",
+              "request": MODEL, "receipt": None}
 
 
-def reseal(policy,a):
-    # A hostile producer can recompute every digest of its own bundle. It still
-    # cannot change the receiver's selected input, type, premises or attempt.
-    a=dict(a); info=json.loads(a["Type.json"])
-    execution=dict(format=EXECUTION,mode=policy["profile"]["mode"],source=deepcopy(policy["profile"]["source"]),
-        subject_sha256=sha(a["Subject.json"]),goal_sha256=sha(a["Goal.txt"]),result_sha256=sha(a["Result.json"]),
-        used_antecedents=deepcopy(info["used_antecedents"]),discharged_antecedents={},
-        lean=dict(declaration=info["declaration"],type_sha256=sha(info["elaborated_type"].encode()),universes=info["universes"],axioms=sorted(info["axioms"])))
-    a["Execution.json"]=canon(dict(format=RECEIPT,selection_sha256=selection_digest(policy),execution=execution,
-        context=deepcopy(policy["context"]),environment=deepcopy(policy["profile"]["environment"]),
-        artifacts={name:sha(a[name]) for name in sorted(ARTIFACTS)},exit_codes=dict(build=0,compile=0,audit=0,mutation=1)))
-    return a
+def fixture(descriptor=DESCRIPTOR):
+    selected = binding.subject(deepcopy(descriptor))
+    declarations = [{"declaration": name, "elaborated_type": 'Expr.const "SyntheticExpectedType" []',
+                     "universes": [], "axioms": ["propext"]} for name in selected.declarations]
+    audit = b"".join(binding.PREFIX.encode() + canonical_bytes(row) + b"\n" for row in declarations)
+    version = b"Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit " + b"a" * 40 + b", Release)\n"
+    dependencies = canonical_bytes({"synthetic": {"commit": "a" * 40, "tree": "b" * 40}})
+    objects = canonical_bytes({"scope": "DIRECT_IMPORTS_ONLY", "objects": []})
+    source = {"repository": execution.REPOSITORY, "source_commit": "1" * 40, "source_tree": "2" * 40,
+              "toolchain": execution.TOOLCHAIN, "manifest_sha256": "3" * 64,
+              "dependencies_sha256": binding.digest(dependencies),
+              "direct_objects_sha256": binding.digest(objects),
+              "compiler_executable_sha256": "4" * 64,
+              "compiler_version_sha256": binding.digest(version)}
+    attempt = {"kind": "local", "id": "synthetic-attempt", "run_id": None, "run_attempt": 1,
+               "job_id": None, "checkout_commit": source["source_commit"]}
+    negative = (f"Mutation.lean:{selected.mutation_line}:8: error: Type mismatch\n"
+                f"  {selected.declarations[0]}\nhas type\n  SyntheticExpectedType\n"
+                "but is expected to have type\n  False\n").encode()
+    artifacts = {"Subject.json": selected.descriptor, "Instance.lean": selected.source,
+                 "Mutation.lean": selected.mutation, "Audit.lean": selected.audit,
+                 "positive.log": b"", "negative.log": negative, "audit.log": audit,
+                 "version.log": version, "dependencies.log": b"/synthetic/Module.olean\n",
+                 "dependencies.json": dependencies, "objects.json": objects}
+    commands = {role: {"exit_code": 1 if role == "negative" else 0, "wall_ns": 10,
+                       "argv_sha256": "5" * 64, "log_sha256": binding.digest(artifacts[role + ".log"])}
+                for role in ("positive", "negative", "audit")}
+    meta = {"format": execution.EXECUTION, "subject_sha256": selected.subject_sha256,
+            "goal_sha256": selected.goal_sha256, "source": source, "attempt": attempt,
+            "commands": commands, "enforcement": execution.ENFORCEMENT,
+            "declarations_sha256": binding.digest(canonical_bytes(declarations))}
+    artifacts["Execution.json"] = canonical_bytes(meta)
+    expected = execution.expectation(selected, source, attempt, declarations)
+    return selected, artifacts, expected
 
 
-def mutate_receipt(bundle,func):
-    a=dict(bundle);r=json.loads(a["Execution.json"]);func(r);a["Execution.json"]=canon(r);return a
+class SubjectBindingV2Tests(unittest.TestCase):
+    def test_receipt_schema_distinguishes_transcript_local_and_signed_origin(self):
+        schema = json.loads(files("permansson_app").joinpath(
+            "data/schemas/proof_execution_receipt.v2.schema.json").read_text())
+        jsonschema.Draft202012Validator.check_schema(schema)
+        validator = jsonschema.Draft202012Validator(schema)
+        selected, artifacts, expected = fixture()
+        report = execution.assess(artifacts, selected, expected)
+        validator.validate(report)
+        local = dict(report, status="LOCAL_COMPILER_OBSERVED_REVIEW_REQUIRED", origin_authenticated=False)
+        validator.validate(local)
+        signed = dict(report, status="SIGNED_RECEIVING_EVIDENCE_MATCHED_REVIEW_REQUIRED",
+                      origin_authenticated=True, key_id="test-key", manifest_sha256="1" * 64,
+                      files_checked=len(execution.FILES), scope={
+                          "provider": "test-provider", "repository": execution.REPOSITORY,
+                          "capability": selected.profile, "subject_sha256": selected.subject_sha256,
+                          "source_commit": expected["source"]["source_commit"],
+                          "source_tree": expected["source"]["source_tree"],
+                      })
+        validator.validate(signed)
+        for invalid in (dict(report, origin_authenticated=True), dict(local, origin_authenticated=True),
+                        dict(signed, hosted_run_authenticated=True), dict(signed, permission_to_execute=True),
+                        dict(signed, aggregate_enforcement_qualified=True),
+                        dict(signed, compiled_object_source_correspondence=True),
+                        dict(signed, files_checked=0)):
+            with self.subTest(invalid=invalid["status"]), self.assertRaises(jsonschema.ValidationError):
+                validator.validate(invalid)
+        for name, value in (("subject", DESCRIPTOR), ("expectation", expected),
+                            ("execution_metadata", json.loads(artifacts["Execution.json"]))):
+            target = {"$defs": schema["$defs"], "$ref": "#/$defs/" + name}
+            jsonschema.Draft202012Validator(target).validate(value)
+
+    def test_registered_source_and_conclusion_mutation_are_receiver_generated(self):
+        selected = binding.subject(DESCRIPTOR)
+        self.assertIn(b"firstMoment_couplingW1_eq_dual_supremum", selected.source)
+        self.assertEqual(selected.mutation.splitlines()[selected.mutation_line - 1],
+                         ("  exact " + selected.declarations[0]).encode())
+        self.assertIn(b"collectAxioms", selected.audit)
+        self.assertIn(b"reprStr info.type", selected.audit)
+        changed = deepcopy(DESCRIPTOR)
+        changed["request"]["left_dirac_atom"] = 9
+        other = binding.subject(changed)
+        self.assertNotEqual(other.source, selected.source)
+        self.assertNotEqual(other.subject_sha256, selected.subject_sha256)
+        self.assertNotEqual(other.goal_sha256, selected.goal_sha256)
+
+    def test_all_registered_profiles_have_real_fixed_generators(self):
+        data = files("permansson_app").joinpath("data")
+        for profile, name in (("r6.finite_survival.v1", "r6"), ("history.deterministic_one_tick.v1", "history"),
+                              ("ct.endpoint.interval.v1", "ct_endpoint")):
+            request = json.loads(data.joinpath("generalized_" + name + ".v1.json").read_text())
+            selected = binding.subject({"format": binding.FORMAT, "profile": profile,
+                                        "request": request, "receipt": compute(request)})
+            self.assertTrue(selected.declarations)
+            self.assertNotIn(b"sorry", selected.source)
+        for quantity, profile in (
+            ("signed_endpoint", "ct.signed_endpoint.interval.v1"),
+            ("killed", "ct.killed.point_start.interval.v1"),
+            ("error", "ct.error_expression.interval.v1"),
+            ("margin", "ct.margin_expression.interval.v1"),
+        ):
+            s = {"profile": "finite.poisson_uniformization.interval.candidate.v1",
+                 "quantity": quantity, "clock_rate": "1", "time": "0", "order": 0, "threshold": "0"}
+            if quantity in ("error", "margin"):
+                s["baseline"] = {"initial_tv": "0", "tick_tv": "0"}
+                if quantity == "margin":
+                    s.update(intervention={"initial_tv": "0", "tick_tv": "0"}, reference_margin="1/2")
+            else:
+                s.update(kernel=[["1"]], initial=["1"])
+                if quantity == "signed_endpoint":
+                    s.update(score=["-1"], score_bound="1")
+                else:
+                    s["region"] = [True]
+            request = {"format": "Permansson.Research.GeneralizedCandidateRequest.v1",
+                       "capability": "ct_uniformization", "mode": "interval", "subject": s}
+            with self.subTest(profile=profile):
+                selected = binding.subject({"format": binding.FORMAT, "profile": profile,
+                                            "request": request, "receipt": compute(request)})
+                self.assertTrue(selected.declarations)
+        for theorem in (DUALITY, ATTAINMENT):
+            value = deepcopy(DESCRIPTOR)
+            value["request"]["theorem"] = theorem
+            self.assertTrue(binding.subject(value).declarations)
+        from permansson_app.successor_candidate_v2 import compute as unified
+        requests = json.loads(data.joinpath("successor_candidate_examples.v2.json").read_bytes())["cases"]
+        for request in requests.values():
+            if request["mode"] != "receiving_source":
+                continue
+            raw = canonical_bytes(request) + b"\n"
+            receipt = unified(raw)
+            descriptor = {"format": binding.FORMAT, "profile": "unified.receiving.v2",
+                          "request": {"raw_utf8": raw.decode()}, "receipt": receipt}
+            selected = binding.subject(descriptor)
+            self.assertEqual(selected.source, receipt["generated_source"].encode())
+            self.assertTrue(selected.declarations)
+            changed = deepcopy(descriptor)
+            changed["request"]["raw_utf8"] = raw.decode().strip()
+            with self.assertRaises((AppError, ValueError)):
+                binding.subject(changed)
+        self.assertEqual(len(registry()), 9)
+
+    def test_catalogue_evidence_and_unregistered_source_cannot_execute(self):
+        for changed in (dict(DESCRIPTOR, profile="theorem_evidence"),
+                        dict(DESCRIPTOR, source="theorem fake : False := by sorry"),
+                        dict(DESCRIPTOR, receipt={}),
+                        dict(DESCRIPTOR, profile=["expert.real_dirac_first_moment.v1"])):
+            with self.subTest(changed=changed), self.assertRaises((AppError, ValueError)):
+                binding.subject(changed)
+
+    def test_transcript_consistency_is_not_observed_execution_or_independent_acceptance(self):
+        selected, artifacts, expected = fixture()
+        result = execution.assess(artifacts, selected, expected)
+        self.assertEqual(result["status"], "TRANSCRIPT_CONSISTENT_ONLY")
+        for field in ("hosted_run_authenticated", "permission_to_execute", "application_release_authorized",
+                      "independent_math_certification", "scientific_claims_verified",
+                      "aggregate_enforcement_qualified", "compiled_object_source_correspondence"):
+            self.assertIs(result[field], False)
+        self.assertNotIn("origin_authenticated", result)
+
+    def test_I03_D01_source_goal_receipt_and_generated_artifact_substitution(self):
+        selected, artifacts, expected = fixture()
+        for name in ("Subject.json", "Instance.lean", "Mutation.lean", "Audit.lean"):
+            with self.subTest(name=name), self.assertRaises(AppError):
+                execution.assess({**artifacts, name: b"other source"}, selected, expected)
+        wrong = deepcopy(expected)
+        wrong["goal_sha256"] = "0" * 64
+        with self.assertRaises(AppError):
+            execution.assess(artifacts, selected, wrong)
+
+    def test_I03_D02_equal_numeric_answer_cannot_substitute_goal(self):
+        # Both selected Dirac distances equal five. The proof subject still
+        # contains different measures, so literal numeric agreement is weaker.
+        other = deepcopy(DESCRIPTOR)
+        other["request"].update(left_dirac_atom=4, right_dirac_atom=9)
+        selected, _, expected = fixture()
+        replacement, artifacts, _ = fixture(other)
+        self.assertEqual(MODEL["right_dirac_atom"] - MODEL["left_dirac_atom"],
+                         other["request"]["right_dirac_atom"] - other["request"]["left_dirac_atom"])
+        self.assertNotEqual(selected.goal_sha256, replacement.goal_sha256)
+        with self.assertRaises(AppError):
+            execution.assess(artifacts, selected, expected)
+
+    def test_binary_identity_is_separate_from_version_output_and_source(self):
+        selected, artifacts, expected = fixture()
+        meta = json.loads(artifacts["Execution.json"])
+        for field in ("source_commit", "source_tree", "manifest_sha256", "compiler_executable_sha256"):
+            mutant = deepcopy(meta)
+            mutant["source"][field] = "9" * (40 if field in ("source_commit", "source_tree") else 64)
+            with self.subTest(field=field), self.assertRaises(AppError):
+                execution.assess({**artifacts, "Execution.json": canonical_bytes(mutant)}, selected, expected)
+        self.assertNotEqual(expected["source"]["compiler_executable_sha256"],
+                            expected["source"]["compiler_version_sha256"])
+        with self.assertRaises(AppError):
+            execution.assess({**artifacts, "version.log": artifacts["version.log"].replace(b"4.34.0", b"4.35.0")},
+                             selected, expected)
+
+    def test_wrong_attempt_job_checkout_and_stale_run(self):
+        selected, artifacts, expected = fixture()
+        original = json.loads(artifacts["Execution.json"])
+        for change in ({"id": "older-attempt"}, {"run_attempt": 2}, {"checkout_commit": "9" * 40},
+                       {"kind": "github_actions", "run_id": 1, "job_id": 2}):
+            meta = deepcopy(original)
+            meta["attempt"].update(change)
+            with self.subTest(change=change), self.assertRaises(AppError):
+                execution.assess({**artifacts, "Execution.json": canonical_bytes(meta)}, selected, expected)
+
+    def test_I03_D05_compiler_failure_cannot_be_a_semantic_negative(self):
+        selected, artifacts, expected = fixture()
+        for code, log in ((0, artifacts["negative.log"]), (-9, artifacts["negative.log"]),
+                          (1, b"unknown module"), (1, b"out of memory"),
+                          (1, artifacts["negative.log"].replace(b"False", b"True")),
+                          (1, artifacts["negative.log"].replace(b"Mutation.lean:", b"Other.lean:")),
+                          (1, b"Other.lean:5:4: error: invalid proof\n" + artifacts["negative.log"])):
+            with self.subTest(code=code, log=log), self.assertRaises(AppError):
+                binding.semantic_rejection(code, log, selected)
+        bad = deepcopy(artifacts)
+        meta = json.loads(bad["Execution.json"])
+        meta["commands"]["positive"]["exit_code"] = 1
+        bad["Execution.json"] = canonical_bytes(meta)
+        with self.assertRaises(AppError):
+            execution.assess(bad, selected, expected)
+        with tempfile.TemporaryDirectory() as work:
+            repo = Path(work) / "repo"
+            repo.mkdir()
+            output = Path(work) / "output"
+            with self.assertRaises(FileNotFoundError):
+                execution.run_local(DESCRIPTOR, repo, Path(work) / "missing/lean", output,
+                                    head="1" * 40, tree="2" * 40, compiler_sha256="3" * 64)
+            self.assertFalse(output.exists())
+
+    def test_I03_D04_dropped_premise_type_wrong_universe_and_axiom(self):
+        selected, artifacts, expected = fixture()
+        original = deepcopy(expected["declarations"])
+        for change in ({"elaborated_type": 'Expr.const "DifferentPremiseType" []'},
+                       {"universes": ["u"]}, {"axioms": ["sorryAx"]}):
+            changed = deepcopy(original)
+            changed[0].update(change)
+            audit = b"".join(binding.PREFIX.encode() + canonical_bytes(row) + b"\n" for row in changed)
+            meta = json.loads(artifacts["Execution.json"])
+            meta["commands"]["audit"]["log_sha256"] = binding.digest(audit)
+            meta["declarations_sha256"] = binding.digest(canonical_bytes(changed))
+            with self.subTest(change=change), self.assertRaises(AppError):
+                execution.assess({**artifacts, "audit.log": audit, "Execution.json": canonical_bytes(meta)},
+                                 selected, expected)
+
+    def test_missing_extra_duplicate_and_misreported_enforcement(self):
+        selected, artifacts, expected = fixture()
+        missing = dict(artifacts)
+        missing.pop("positive.log")
+        for invalid in (missing, dict(artifacts, **{"extra.lean": b"source"})):
+            with self.assertRaises(AppError):
+                execution.assess(invalid, selected, expected)
+        with self.assertRaises(AppError):
+            binding.records(artifacts["audit.log"] * 2, selected)
+        meta = json.loads(artifacts["Execution.json"])
+        meta["enforcement"] = "aggregate_cgroup_qualified"
+        with self.assertRaises(AppError):
+            execution.assess({**artifacts, "Execution.json": canonical_bytes(meta)}, selected, expected)
+
+    def test_atomic_publication_does_not_replace_existing_directory(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work)
+            staged, destination = folder / "stage", folder / "destination"
+            staged.mkdir()
+            destination.mkdir()
+            (staged / "new").write_text("new")
+            with self.assertRaises(FileExistsError):
+                execution._publish_directory(staged, destination)
+            self.assertTrue((staged / "new").exists())
+            self.assertEqual(list(destination.iterdir()), [])
+            destination.rmdir()
+            execution._publish_directory(staged, destination)
+            self.assertEqual((destination / "new").read_text(), "new")
 
 
-class SubjectTests(unittest.TestCase):
-    def test_selected_fixture_no_kernel_or_acceptance_claim(self):
-        policy,bundle=fixture();found=verify_transcript(policy,bundle)
-        self.assertEqual(found["status"],"TRANSCRIPT_CONSISTENT_ONLY")
-        self.assertEqual(found["execution"]["used_antecedents"],policy["used_antecedents"])
-        for k in ("compiler_executable_verified_by_this_check","kernel_checked_proof","origin_authenticated","hosted_run_authenticated","permission_to_execute","independent_acceptance","release_authorized","empirical_identification"):
-            self.assertIs(found[k],False)
-
-    def test_exact_receiver_registry(self):
-        p,_=fixture();reg=dict(format=REGISTRY,profiles=[p["profile"]])
-        profile=p["profile"]
-        found=select(reg,provider=profile["provider"],capability=profile["capability"],mode=profile["mode"])
-        self.assertEqual(found,profile);self.assertIsNot(found,profile)
-        for bad in (dict(reg,profiles=[profile,profile]),dict(reg,profiles=[dict(profile,source=dict(profile["source"],commit="main"))]),dict(reg,profiles=[dict(profile,release_authorized=True)])):
-            with self.assertRaises(AppError):select(bad,provider=profile["provider"],capability=profile["capability"],mode=profile["mode"])
-        with self.assertRaises(AppError):select(reg,provider="unknown",capability=profile["capability"],mode=profile["mode"])
-
-    def test_request_result_source_bindings(self):
-        policy,bundle=fixture()
-        for name in SUBJECT_FILES|SOURCE_FILES:
-            changed=dict(bundle);changed[name]+=b"changed"
-            with self.subTest(name=name),self.assertRaises(AppError):verify_transcript(policy,reseal(policy,changed))
-
-    def test_forged_bytes_and_artifact_inventory(self):
-        policy,bundle=fixture()
-        for name in ("positive.log","negative.log","build.log","Closure.json","Type.json","compiler.log"):
-            changed=dict(bundle);changed[name]+=b"changed"
-            with self.subTest(name=name),self.assertRaises(AppError):verify_transcript(policy,changed)
-        missing=dict(bundle);missing.pop("Audit.lean")
-        with self.assertRaises(AppError):verify_transcript(policy,missing)
-        with self.assertRaises(AppError):verify_transcript(policy,dict(bundle,**{"Unexpected.lean":b""}))
-
-    def test_wrong_proposition_equal_numeric_result(self):
-        policy,bundle=fixture();info=json.loads(bundle["Type.json"])
-        for diff in (dict(elaborated_type="∀ (n : Nat), n = 0"),dict(declaration="Audit.other"),dict(universes=["u"]),dict(used_antecedents={})): 
-            bad=dict(bundle,**{"Type.json":canon(dict(info,**diff))})
-            with self.assertRaises(AppError):verify_transcript(policy,reseal(policy,bad))
-
-    def test_unbound_discharge_not_accepted(self):
-        policy,bundle=fixture()
-        changed=mutate_receipt(bundle,lambda r:r["execution"]["discharged_antecedents"].update(p="0"*64))
-        with self.assertRaises(AppError):verify_transcript(policy,changed)
-
-    def test_stale_attempt_and_wrong_compiler(self):
-        policy,bundle=fixture(event="pull_request")
-        for key,value in (("run_attempt",2),("run_id",13),("job_id",24),("head_sha","0"*40),("checked_tree","0"*40)):
-            changed=mutate_receipt(bundle,lambda r:r["context"].update({key:value}))
-            with self.assertRaises(AppError):verify_transcript(policy,changed)
-        changed=mutate_receipt(bundle,lambda r:r["environment"].update(compiler_executable_sha256="0"*64))
-        with self.assertRaises(AppError):verify_transcript(policy,changed)
-        wrong=deepcopy(policy);wrong["context"]["run_attempt"]=True
-        with self.assertRaises(AppError):validate_policy(wrong)
-
-    def test_source_toolchain_and_axiom_policy(self):
-        policy,bundle=fixture(repo="HMarcusWH/FFBBP");verify_transcript(policy,bundle)
-        bad=deepcopy(policy);bad["profile"]["allowed_axioms"]=["propext"]
-        with self.assertRaises(AppError):validate_policy(bad)
-        bad=deepcopy(policy);bad["profile"]["environment"]["toolchain"]="leanprover/lean4:v4.34.0"
-        with self.assertRaises(AppError):validate_policy(bad)
-        info=json.loads(bundle["Type.json"]);info["axioms"]=["propext"]
-        changed=dict(bundle,**{"Type.json":canon(info),"audit.log":b"'Audit.target' depends on axioms: [propext]\n"})
-        with self.assertRaises(AppError):verify_transcript(policy,reseal(policy,changed))
-
-    def test_target_qualified_mutation_not_infrastructure_failure(self):
-        policy,bundle=fixture()
-        for raw in (b"lean: command not found\n",b"Mutation.lean:2:9: error: unknown identifier 'Audit.target'\n",bundle["negative.log"].replace(b"Mutation.lean:2:",b"Mutation.lean:3:"),bundle["negative.log"].replace(b"  False\n",b"  True\n"),bundle["negative.log"]+b"Other.lean:1:1: error: parse error\n",bundle["negative.log"].replace(b"Audit.target",b"Audit.other")):
-            with self.assertRaises(AppError):verify_transcript(policy,reseal(policy,dict(bundle,**{"negative.log":raw})))
-        for value in (True,127,0):
-            altered=mutate_receipt(bundle,lambda r:r["exit_codes"].update(mutation=value))
-            with self.assertRaises(AppError):verify_transcript(policy,altered)
-
-    def test_audit_wrong_declaration_and_missing_build(self):
-        policy,bundle=fixture()
-        for raw in (b"'Other.target' does not depend on any axioms\n",bundle["audit.log"]+bundle["audit.log"],b"'Audit.target' depends on axioms: [propext]\n"):
-            with self.assertRaises(AppError):verify_transcript(policy,reseal(policy,dict(bundle,**{"audit.log":raw})))
-        with self.assertRaises(AppError):verify_transcript(policy,reseal(policy,dict(bundle,**{"build.log":b""})))
-
-    def test_closure_paths_and_actual_selected_bytes(self):
-        policy,bundle=fixture()
-        for path in ("../Init.lean","/Init.lean","lib//Init.lean","lib\\Init.lean","lib/.git/Init.lean","lib/Init.txt"):
-            p=deepcopy(policy);cl=json.loads(bundle["Closure.json"]);cl["entries"][0]["source_path"]=path
-            changed=dict(bundle,**{"Closure.json":canon(cl)});p["profile"]["environment"]["closure_sha256"]=sha(changed["Closure.json"])
-            with self.assertRaises(AppError):verify_transcript(p,reseal(p,changed))
-
-    def test_independent_observation_boundary(self):
-        policy,bundle=fixture();obs=ReceiverObservation(dict(bundle),deepcopy(policy["profile"]["environment"]),deepcopy(policy["context"]))
-        found=compare_receiver_observation(policy,bundle,obs)
-        self.assertEqual(found["status"],"RECEIVER_OBSERVATION_MATCHED_NOT_QUALIFIED");self.assertFalse(found["kernel_checked_proof"])
-        for wrong in (ReceiverObservation(bundle,obs.measured_environment,obs.measured_context),ReceiverObservation(dict(bundle,**{"build.log":b"different"}),obs.measured_environment,obs.measured_context),ReceiverObservation(dict(bundle),dict(obs.measured_environment,compiler_executable_sha256="0"*64),obs.measured_context)):
-            with self.assertRaises(AppError):compare_receiver_observation(policy,bundle,wrong)
-
-    def test_scope_binds_policy_and_attempt(self):
-        policy,_=fixture(origin="signed_detached",event="pull_request");before=expected_scope(policy)
-        p=deepcopy(policy);p["context"]["run_attempt"]+=1
-        self.assertNotEqual(before["subject_sha256"],expected_scope(p)["subject_sha256"])
-        p=deepcopy(policy);p["expected_files"]["Request.json"]="f"*64
-        self.assertNotEqual(before["subject_sha256"],expected_scope(p)["subject_sha256"])
-
-    def test_receipt_schema(self):
-        from jsonschema import Draft202012Validator
-        _,bundle=fixture();r=json.loads(bundle["Execution.json"])
-        schema=json.loads((APP/"permansson_app/data/schemas/proof_execution_receipt.v2.schema.json").read_text())
-        Draft202012Validator.check_schema(schema);v=Draft202012Validator(schema);v.validate(r)
-        self.assertFalse(v.is_valid(dict(r,exit_codes=dict(r["exit_codes"],mutation=True))))
-        self.assertFalse(v.is_valid(dict(r,proof_verified=True)))
+if __name__ == "__main__":
+    unittest.main()

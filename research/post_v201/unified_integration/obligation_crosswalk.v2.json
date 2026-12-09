@@ -1,1489 +1,3351 @@
 {
-  "format": "Permansson.Research.UnifiedObligationCrosswalk.v2",
-  "source": "workorders.v2.library.json",
-  "status": "PLAN_MAPPING_NOT_EXECUTION",
-  "packages": [
-    {
-      "id": "I00",
-      "master_workorders": [
-        "P0",
-        "AE-00",
-        "M-01",
-        "M-02",
-        "M-03",
-        "M-04",
-        "M-05",
-        "M-06",
-        "M-07",
-        "M-08",
-        "A-01",
-        "R5c-06",
-        "XCOMP-01",
-        "XCOMP-13"
-      ],
-      "depends_on": [],
-      "proposed_paths": [
-        "research/post_v201/unified_integration/baseline.v2.json",
-        "research/post_v201/unified_integration/effective_status.v2.json",
-        "research/post_v201/unified_integration/obligation_crosswalk.v2.json",
-        "verification/research/unified_source_census.py",
-        "verification/research/test_unified_source_census.py"
-      ],
-      "mandatory_discriminators": [
-        "I00.D01",
-        "I00.D02",
-        "I00.D03",
-        "I00.D04",
-        "I00.D05"
-      ],
-      "prior_provider_paths": [
-        "research/post_v201/workorders.json",
-        "research/post_v201/next_integration/effective_status.v1.json",
-        "verification/research/next_integration_inventory.py",
-        "verification/research/next_integration_qualification.py",
-        "verification/research/successor_release_candidate.py",
-        "research/post_v201/next_integration/successor_release_candidate.v1.json"
-      ]
-    },
-    {
-      "id": "I01",
-      "master_workorders": [
-        "XCOMP-01",
-        "XCOMP-13",
-        "A-07",
-        "NOV"
-      ],
-      "depends_on": [
-        "I00"
-      ],
-      "proposed_paths": [
-        "research/post_v201/compatibility/source_inventory.v2.json",
-        "research/post_v201/compatibility/provider_ownership.v2.json",
-        "research/post_v201/compatibility/release_sources.v2.json",
-        "verification/research/test_unified_provider_census.py"
-      ],
-      "mandatory_discriminators": [
-        "I01.D01",
-        "I01.D02",
-        "I01.D03",
-        "I01.D04",
-        "I01.D05"
-      ],
-      "prior_provider_paths": [
-        "research/post_v201/compatibility/source_inventory.v1.json",
-        "research/post_v201/compatibility/census.py",
-        "research/post_v201/compatibility/toolchain_matrix.v1.json",
-        "research/post_v201/compatibility/provider_replay_reference.v1.json"
-      ]
-    },
-    {
-      "id": "I02",
-      "master_workorders": [
-        "XCOMP-02",
-        "XCOMP-12",
-        "XCOMP-04",
-        "A-01",
-        "A-02"
-      ],
-      "depends_on": [
-        "I00",
-        "I01"
-      ],
-      "proposed_paths": [
-        "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/typed_exchange.v2.schema.json",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/provider_execution.v2.schema.json",
-        "research/post_v201/compatibility/foundational_policy.v2.json",
-        "verification/research/test_unified_wire_authority.py"
-      ],
-      "mandatory_discriminators": [
-        "I02.D01",
-        "I02.D02",
-        "I02.D03",
-        "I02.D04",
-        "I02.D05",
-        "I02.D06"
-      ],
-      "prior_provider_paths": [
-        "research/post_v201/compatibility/wire.py",
-        "research/post_v201/compatibility/authority.py",
-        "research/post_v201/compatibility/schemas/typed_object.v1.schema.json",
-        "research/post_v201/compatibility/schemas/evidence.v1.schema.json",
-        "apps/permansson/application-successor/src/permansson_app/identity.py",
-        "apps/permansson/application-successor/src/permansson_app/federation/contracts.py"
-      ]
-    },
-    {
-      "id": "I03",
-      "master_workorders": [
-        "A-02",
-        "A-07",
-        "XCOMP-04",
-        "XCOMP-12"
-      ],
-      "depends_on": [
-        "I02"
-      ],
-      "proposed_paths": [
-        "apps/permansson/application-successor/src/permansson_app/proof/subject_binding_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/proof/receiving_execution_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/federation/trust_policy_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/federation/provider_registry_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/proof_execution_receipt.v2.schema.json",
-        "apps/permansson/application-successor/tests/test_subject_binding_v2.py",
-        "apps/permansson/application-successor/tests/test_provider_origin_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I03.D01",
-        "I03.D02",
-        "I03.D03",
-        "I03.D04",
-        "I03.D05",
-        "I03.D06"
-      ],
-      "prior_provider_paths": [
-        "apps/permansson/application-successor/src/permansson_app/proof/evidence_consumer.py",
-        "apps/permansson/application-successor/src/permansson_app/federation/origin.py",
-        "apps/permansson/application-successor/src/permansson_app/expert/nonfinite_contract.py",
-        "apps/permansson/application-successor/src/permansson_app/replay.py",
-        "apps/permansson/application-successor/src/permansson_app/evidence.py",
-        "verification/research/next_integration_replay.py"
-      ]
-    },
-    {
-      "id": "I04",
-      "master_workorders": [
-        "XCOMP-05",
-        "XCOMP-04",
-        "XCOMP-07",
-        "A-02",
-        "A-07"
-      ],
-      "depends_on": [
-        "I01",
-        "I02",
-        "I03"
-      ],
-      "proposed_paths": [
-        "research/post_v201/compatibility/toolchain_matrix.v2.json",
-        "research/post_v201/compatibility/provider_replay_matrix.v2.json",
-        "verification/research/xcomp/replay_v2.py",
-        "verification/research/xcomp/closure_audit_v2.py",
-        "verification/research/test_provider_replay_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I04.D01",
-        "I04.D02",
-        "I04.D03",
-        "I04.D04",
-        "I04.D05",
-        "I04.D06"
-      ],
-      "prior_provider_paths": [
-        "verification/research/xcomp/provider_replay.py",
-        "verification/research/assurance_provider_run.py",
-        "verification/research/assurance_qualification.py",
-        "research/post_v201/compatibility/PROVIDER_REPLAY.md"
-      ]
-    },
-    {
-      "id": "I05",
-      "master_workorders": [
-        "R5c-05",
-        "A-08",
-        "A-01",
-        "XCOMP-06",
-        "XCOMP-07"
-      ],
-      "depends_on": [
-        "I00",
-        "I02"
-      ],
-      "proposed_paths": [
-        "apps/permansson/application-successor/src/permansson_app/federation/aggregate_budget_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/federation/worker_supervisor_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/federation/platform_contract_v2.py",
-        "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py",
-        "verification/research/test_provider_process_tree.py"
-      ],
-      "mandatory_discriminators": [
-        "I05.D01",
-        "I05.D02",
-        "I05.D03",
-        "I05.D04",
-        "I05.D05",
-        "I05.D06",
-        "I05.D07"
-      ],
-      "prior_provider_paths": [
-        "apps/permansson/application-successor/src/permansson_app/single_worker.py",
-        "apps/permansson/application-successor/src/permansson_app/budget.py",
-        "verification/research/composition/native_run.py",
-        "research/post_v201/compatibility/encabulator_native.py"
-      ]
-    },
-    {
-      "id": "I06",
-      "master_workorders": [
-        "XCOMP-03",
-        "XCOMP-06",
-        "XC-T06",
-        "XC-T07",
-        "XC-T08",
-        "A-01",
-        "A-04"
-      ],
-      "depends_on": [
-        "I02",
-        "I03",
-        "I04",
-        "I05"
-      ],
-      "proposed_paths": [
-        "apps/permansson/application-successor/src/permansson_app/federation/encabulator_candidate_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/federation/provider_artifacts_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/external_arithmetic.v2.schema.json",
-        "research/post_v201/compatibility/encabulator_backend_profile.v2.json",
-        "verification/research/test_installed_encabulator_candidate.py",
-        "verification/research/test_external_certificate_scope_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I06.D01",
-        "I06.D02",
-        "I06.D03",
-        "I06.D04",
-        "I06.D05",
-        "I06.D06",
-        "I06.D07"
-      ],
-      "prior_provider_paths": [
-        "research/post_v201/compatibility/external_lp.py",
-        "research/post_v201/compatibility/encabulator_native.py",
-        "research/post_v201/compatibility/encabulator_qualification.py",
-        "PermanssonResearch/Compatibility/ExternalLPStandardForm.lean",
-        "PermanssonResearch/Compatibility/ExternalLPFixtures.lean",
-        "apps/permansson/application-successor/src/permansson_app/engines/lp.py"
-      ]
-    },
-    {
-      "id": "I07",
-      "master_workorders": [
-        "XCOMP-03",
-        "XCOMP-06",
-        "XC-T09",
-        "CT-05",
-        "R7"
-      ],
-      "depends_on": [
-        "I02",
-        "I04",
-        "I05"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/Compatibility/ExternalExpEnclosure.lean",
-        "apps/permansson/application-successor/src/permansson_app/federation/exp_enclosure_v2.py",
-        "research/post_v201/compatibility/exp_correspondence.v2.json",
-        "verification/research/test_external_exp_enclosure.py"
-      ],
-      "mandatory_discriminators": [
-        "I07.D01",
-        "I07.D02",
-        "I07.D03",
-        "I07.D04",
-        "I07.D05",
-        "I07.D06"
-      ],
-      "prior_provider_paths": [
-        "research/post_v201/compatibility/encabulator_native.py",
-        "PermanssonResearch/ContinuousTime/IntervalBounds.lean",
-        "PermanssonResearch/ContinuousTime/ScoreEnclosure.lean",
-        "apps/permansson/application-successor/src/permansson_app/engines/ct_interval.py",
-        "apps/permansson/application-successor/src/permansson_app/receipts/ct_interval.py"
-      ]
-    },
-    {
-      "id": "I08",
-      "master_workorders": [
-        "XCOMP-09",
-        "XC-T03",
-        "PO-01",
-        "PD-01",
-        "EI-01"
-      ],
-      "depends_on": [
-        "I02",
-        "I04"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/Compatibility/FiniteLawCorrespondenceV2.lean",
-        "research/post_v201/compatibility/finite_law_contract.v2.json",
-        "apps/permansson/application-successor/src/permansson_app/federation/finite_law_v2.py",
-        "verification/research/test_finite_law_correspondence_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I08.D01",
-        "I08.D02",
-        "I08.D03",
-        "I08.D04",
-        "I08.D05",
-        "I08.D06"
-      ],
-      "prior_provider_paths": [
-        "PermanssonResearch/Compatibility/FFBBPFiniteLaw.lean",
-        "PermanssonResearch/Compatibility/FFBBPSelectedCounts.lean",
-        "research/post_v201/compatibility/finite_law.py",
-        "research/post_v201/compatibility/count_receipt.py",
-        "research/post_v201/compatibility/repeated_counts.v1.json"
-      ]
-    },
-    {
-      "id": "I09",
-      "master_workorders": [
-        "XCOMP-10",
-        "XC-T04",
-        "PD-01",
-        "PD-02",
-        "PO-01",
-        "PO-02",
-        "PO-03",
-        "R5c-02",
-        "R5c-03"
-      ],
-      "depends_on": [
-        "I03",
-        "I04",
-        "I08"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/Compatibility/FFBBPObservation.lean",
-        "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "research/post_v201/compatibility/history_information_contract.v2.json",
-        "verification/research/test_xcomp_observation_history_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I09.D01",
-        "I09.D02",
-        "I09.D03",
-        "I09.D04",
-        "I09.D05",
-        "I09.D06",
-        "I09.D07"
-      ],
-      "prior_provider_paths": [
-        "PermanssonResearch/HistorySemantics/ReachableHistory.lean",
-        "PermanssonResearch/HistorySemantics/RegimeTransport.lean",
-        "PermanssonResearch/PartialObservation/FiniteBeliefCorrespondence.lean",
-        "PermanssonResearch/PartialObservation/BeliefPathCorrespondence.lean",
-        "PermanssonResearch/Composition/ObserveFirstResidence.lean"
-      ]
-    },
-    {
-      "id": "I10",
-      "master_workorders": [
-        "XCOMP-11",
-        "XC-T05",
-        "EI-01",
-        "EI-02",
-        "EI-03",
-        "NT-02"
-      ],
-      "depends_on": [
-        "I03",
-        "I04",
-        "I08",
-        "I09"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/Compatibility/FFBBPIdentification.lean",
-        "research/post_v201/compatibility/identification_assurance.v2.json",
-        "verification/research/test_xcomp_identification_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I10.D01",
-        "I10.D02",
-        "I10.D03",
-        "I10.D04",
-        "I10.D05",
-        "I10.D06",
-        "I10.D07"
-      ],
-      "prior_provider_paths": [
-        "PermanssonResearch/Identification/CompatibleModelSet.lean",
-        "PermanssonResearch/Identification/FiniteCoverage.lean",
-        "apps/permansson/application-successor/src/permansson_app/identification/checker.py",
-        "apps/permansson/application-successor/src/permansson_app/identification/coverage.py",
-        "research/post_v201/compatibility/PROVIDER_ASSURANCE.md"
-      ]
-    },
-    {
-      "id": "I11",
-      "master_workorders": [
-        "A-01",
-        "R1",
-        "R2",
-        "R3",
-        "R4",
-        "R5",
-        "R5c-04",
-        "R5c-05",
-        "R5c-06"
-      ],
-      "depends_on": [
-        "I02",
-        "I03",
-        "I05",
-        "I09"
-      ],
-      "proposed_paths": [
-        "apps/permansson/application-successor/src/permansson_app/composition_v2/__init__.py",
-        "apps/permansson/application-successor/src/permansson_app/composition_v2/graph.py",
-        "apps/permansson/application-successor/src/permansson_app/composition_v2/receivers.py",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/composition_graph.v2.schema.json",
-        "apps/permansson/application-successor/tests/test_composition_graph_v2.py",
-        "verification/research/test_composition_receiving_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I11.D01",
-        "I11.D02",
-        "I11.D03",
-        "I11.D04",
-        "I11.D05",
-        "I11.D06"
-      ],
-      "prior_provider_paths": [
-        "verification/research/composition/native_graph.py",
-        "verification/research/composition/native_run.py",
-        "PermanssonResearch/Composition/NativeFiniteGraph.lean",
-        "PermanssonResearch/Composition/PipelineSoundness.lean"
-      ]
-    },
-    {
-      "id": "I12",
-      "master_workorders": [
-        "AE-01",
-        "AE-02",
-        "A-04",
-        "A-01",
-        "R6"
-      ],
-      "depends_on": [
-        "I03",
-        "I05",
-        "I06",
-        "I11"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/Composition/EquilibriumPropertyPortV2.lean",
-        "apps/permansson/application-successor/src/permansson_app/composition_v2/r6.py",
-        "apps/permansson/application-successor/src/permansson_app/proof/equilibrium_transport_v2.py",
-        "apps/permansson/application-successor/tests/test_r6_composition_v2.py",
-        "verification/research/test_r6_actual_law_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I12.D01",
-        "I12.D02",
-        "I12.D03",
-        "I12.D04",
-        "I12.D05",
-        "I12.D06",
-        "I12.D07"
-      ],
-      "prior_provider_paths": [
-        "PermanssonResearch/Games/EquilibriumRegimeTransport.lean",
-        "PermanssonResearch/Composition/EquilibriumSurvivalPort.lean",
-        "PermanssonResearch/Composition/FinitePrimitiveSurvival.lean",
-        "PermanssonResearch/ApplicationBridge/EquilibriumTransportReceipt.lean",
-        "apps/permansson/application-successor/src/permansson_app/proof/equilibrium_transport.py",
-        "apps/permansson/application-successor/src/permansson_app/receipts/equilibrium_transport.py"
-      ]
-    },
-    {
-      "id": "I13",
-      "master_workorders": [
-        "CT-05",
-        "R7",
-        "A-01",
-        "XCOMP-06",
-        "XC-T10"
-      ],
-      "depends_on": [
-        "I07",
-        "I11",
-        "I12"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/Composition/ContinuousTimeIntervalPortV2.lean",
-        "apps/permansson/application-successor/src/permansson_app/composition_v2/r7.py",
-        "apps/permansson/application-successor/src/permansson_app/proof/ct_interval_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/ct_composition.v2.schema.json",
-        "apps/permansson/application-successor/tests/test_r7_composition_v2.py",
-        "verification/research/test_ct_actual_interval_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I13.D01",
-        "I13.D02",
-        "I13.D03",
-        "I13.D04",
-        "I13.D05",
-        "I13.D06"
-      ],
-      "prior_provider_paths": [
-        "PermanssonResearch/ContinuousTime/KilledIntervalPort.lean",
-        "PermanssonResearch/ContinuousTime/BudgetIntervalPort.lean",
-        "PermanssonResearch/ContinuousTime/StoppedTrajectoryTV.lean",
-        "apps/permansson/application-successor/src/permansson_app/ct_contract.py",
-        "apps/permansson/application-successor/src/permansson_app/engines/ct_interval.py",
-        "apps/permansson/application-successor/src/permansson_app/receipts/ct_interval.py",
-        "apps/permansson/application-successor/src/permansson_app/proof/ct_killed_emit.py"
-      ]
-    },
-    {
-      "id": "I14",
-      "master_workorders": [
-        "PD-01",
-        "PD-02",
-        "NT-01",
-        "NT-02",
-        "XCOMP-10"
-      ],
-      "depends_on": [
-        "I03",
-        "I09"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "apps/permansson/application-successor/src/permansson_app/proof/history_quotient_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/receipts/history_evidence_v2.py",
-        "apps/permansson/application-successor/tests/test_history_quotient_v2.py",
-        "verification/research/test_history_quotient_reflection_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I14.D01",
-        "I14.D02",
-        "I14.D03",
-        "I14.D04",
-        "I14.D05",
-        "I14.D06"
-      ],
-      "prior_provider_paths": [
-        "PermanssonResearch/HistorySemantics/Signature.lean",
-        "PermanssonResearch/HistorySemantics/FiniteRefinement.lean",
-        "PermanssonResearch/HistorySemantics/LayeredRefinement.lean",
-        "PermanssonResearch/Nontriviality/RichnessTransport.lean",
-        "apps/permansson/application-successor/src/permansson_app/engines/history_quotient.py",
-        "apps/permansson/application-successor/src/permansson_app/proof/generalized.py"
-      ]
-    },
-    {
-      "id": "I15",
-      "master_workorders": [
-        "PO-01",
-        "PO-02",
-        "PO-03",
-        "PO-04",
-        "XCOMP-10",
-        "A-05"
-      ],
-      "depends_on": [
-        "I03",
-        "I09",
-        "I11"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean",
-        "apps/permansson/application-successor/src/permansson_app/proof/belief_law_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/composition_v2/belief.py",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/belief_law_evidence.v2.schema.json",
-        "verification/research/test_belief_receiving_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I15.D01",
-        "I15.D02",
-        "I15.D03",
-        "I15.D04",
-        "I15.D05",
-        "I15.D06"
-      ],
-      "prior_provider_paths": [
-        "PermanssonResearch/PartialObservation/ConditionalBelief.lean",
-        "PermanssonResearch/PartialObservation/BeliefBellman.lean",
-        "PermanssonResearch/PartialObservation/BeliefPathCorrespondence.lean",
-        "PermanssonResearch/Composition/CompleteBeliefValue.lean",
-        "apps/permansson/application-successor/src/permansson_app/engines/belief_tree.py",
-        "apps/permansson/application-successor/src/permansson_app/proof/belief_emit.py"
-      ]
-    },
-    {
-      "id": "I16",
-      "master_workorders": [
-        "EI-01",
-        "EI-02",
-        "EI-03",
-        "XCOMP-11",
-        "A-01",
-        "A-05"
-      ],
-      "depends_on": [
-        "I03",
-        "I10"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/ApplicationBridge/IdentifiedSetReceiptV2.lean",
-        "apps/permansson/application-successor/src/permansson_app/proof/identified_set_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/composition_v2/identified_set.py",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/identified_set_evidence.v2.schema.json",
-        "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py",
-        "verification/research/test_coverage_correspondence_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I16.D01",
-        "I16.D02",
-        "I16.D03",
-        "I16.D04",
-        "I16.D05",
-        "I16.D06",
-        "I16.D07"
-      ],
-      "prior_provider_paths": [
-        "PermanssonResearch/Identification/CompatibleModelSet.lean",
-        "PermanssonResearch/Identification/FiniteCoverage.lean",
-        "apps/permansson/application-successor/src/permansson_app/identification/checker.py",
-        "apps/permansson/application-successor/src/permansson_app/identification/replay.py",
-        "apps/permansson/application-successor/src/permansson_app/identification/coverage.py"
-      ]
-    },
-    {
-      "id": "I17",
-      "master_workorders": [
-        "A-03",
-        "A-04",
-        "AE-01",
-        "AE-02"
-      ],
-      "depends_on": [
-        "I03",
-        "I05",
-        "I12"
-      ],
-      "proposed_paths": [
-        "apps/permansson/application-successor/src/permansson_app/benchmarks_v2/__init__.py",
-        "apps/permansson/application-successor/src/permansson_app/benchmarks_v2/source_contract.py",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/benchmark_candidate.v2.schema.json",
-        "apps/permansson/application-successor/tests/test_benchmark_installed_v2.py",
-        "verification/research/test_benchmark_receiving_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I17.D01",
-        "I17.D02",
-        "I17.D03",
-        "I17.D04",
-        "I17.D05",
-        "I17.D06"
-      ],
-      "prior_provider_paths": [
-        "apps/permansson/application-successor/src/permansson_app/benchmark_candidate.py",
-        "apps/permansson/application-successor/src/permansson_app/benchmark_sources.py",
-        "apps/permansson/application-successor/src/permansson_app/x1_candidate.py",
-        "verification/research/approx_equilibrium/",
-        "research/paper_closures/spec/certificates/x1_exact_tables.json"
-      ]
-    },
-    {
-      "id": "I18",
-      "master_workorders": [
-        "A-05",
-        "A-02",
-        "M-08",
-        "PO-02",
-        "PO-04"
-      ],
-      "depends_on": [
-        "I03",
-        "I15"
-      ],
-      "proposed_paths": [
-        "apps/permansson/application-successor/src/permansson_app/expert/theorem_evidence_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/expert/typed_premises_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/nonfinite_expert.v2.schema.json",
-        "apps/permansson/application-successor/src/permansson_app/data/nonfinite_evidence_catalog.v2.json",
-        "apps/permansson/application-successor/tests/test_nonfinite_evidence_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I18.D01",
-        "I18.D02",
-        "I18.D03",
-        "I18.D04",
-        "I18.D05",
-        "I18.D06"
-      ],
-      "prior_provider_paths": [
-        "apps/permansson/application-successor/src/permansson_app/expert/nonfinite_contract.py",
-        "apps/permansson/application-successor/src/permansson_app/proof/evidence_consumer.py",
-        "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
-        "PermanssonResearch/Probability/FirstMomentAttainment.lean"
-      ]
-    },
-    {
-      "id": "I19",
-      "master_workorders": [
-        "A-06",
-        "EI-01",
-        "EI-03"
-      ],
-      "depends_on": [
-        "I00",
-        "I02"
-      ],
-      "proposed_paths": [
-        "apps/permansson/application-successor/src/permansson_app/domain/lineage_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/domain/transform_manifest_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/domain/semantic_v2/__init__.py",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/source_lineage.v2.schema.json",
-        "apps/permansson/application-successor/tests/test_domain_lineage_v2.py",
-        "verification/research/test_neutral_source_provenance_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I19.D01",
-        "I19.D02",
-        "I19.D03",
-        "I19.D04",
-        "I19.D05",
-        "I19.D06"
-      ],
-      "prior_provider_paths": [
-        "apps/permansson/application-successor/src/permansson_app/domain/importer.py",
-        "apps/permansson/application-successor/src/permansson_app/domain/clock.py",
-        "apps/permansson/application-successor/src/permansson_app/domain/bundle.py",
-        "apps/permansson/application-successor/src/permansson_app/domain/roles.py",
-        "apps/permansson/application-successor/src/permansson_app/domain/adapters/",
-        "apps/permansson/application-successor/docs/DOMAIN_IMPORTS.md"
-      ]
-    },
-    {
-      "id": "I20",
-      "master_workorders": [
-        "A-01",
-        "A-02",
-        "A-03",
-        "A-04",
-        "A-05",
-        "A-06",
-        "A-07",
-        "A-09",
-        "XCOMP-08"
-      ],
-      "depends_on": [
-        "I03",
-        "I05",
-        "I06",
-        "I08",
+  "control_crosswalk": "control_crosswalk.v2.json",
+  "format": "Permansson.UnifiedObligationCrosswalk.v2",
+  "master_work_order_dispositions": {
+    "A-01": {
+      "disposition": "NATIVE_GRAPH_UNIFIED_R1_R7_INTEGRATION",
+      "packages": [
         "I11",
         "I12",
         "I13",
-        "I14",
-        "I15",
-        "I16",
-        "I17",
-        "I18",
-        "I19"
-      ],
-      "proposed_paths": [
-        "apps/permansson/application-successor/src/permansson_app/successor_candidate_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/candidate_registry_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/candidate_reports_v2.py",
-        "apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/successor_candidate_request.v2.schema.json",
-        "apps/permansson/application-successor/src/permansson_app/data/schemas/successor_candidate_result.v2.schema.json",
-        "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py",
-        "apps/permansson/application-successor/tests/test_candidate_legacy_regression_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I20.D01",
-        "I20.D02",
-        "I20.D03",
-        "I20.D04",
-        "I20.D05",
-        "I20.D06"
-      ],
-      "prior_provider_paths": [
-        "apps/permansson/application-successor/src/permansson_app/data/capabilities.json",
-        "apps/permansson/application-successor/src/permansson_app/data/claim_registry.json",
-        "apps/permansson/application-successor/src/permansson_app/generalized_candidate.py",
-        "apps/permansson/application-successor/src/permansson_app/benchmark_candidate.py",
-        "apps/permansson/application-successor/src/permansson_app/reports.py",
-        "apps/permansson/application-successor/src/permansson_app/acceptance.py",
-        "research/post_v201/next_integration/candidate_registry.v1.json"
-      ]
-    },
-    {
-      "id": "I21",
-      "master_workorders": [
-        "A-08",
-        "A-09",
-        "XCOMP-06",
-        "XCOMP-08"
-      ],
-      "depends_on": [
-        "I05",
         "I20"
-      ],
-      "proposed_paths": [
-        "verification/research/unified_installed_qualification.py",
-        "verification/research/test_unified_installed_qualification.py",
-        "research/post_v201/unified_integration/platform_matrix.v2.json",
-        "research/post_v201/unified_integration/artifact_scope.v2.json"
-      ],
-      "mandatory_discriminators": [
-        "I21.D01",
-        "I21.D02",
-        "I21.D03",
-        "I21.D04",
-        "I21.D05",
-        "I21.D06",
-        "I21.D07"
-      ],
-      "prior_provider_paths": [
-        "verification/research/successor_release_candidate.py",
-        "verification/research/next_integration_installed.py",
-        "verification/application_successor/check_installed_package.py",
-        "apps/permansson/application-successor/scripts/build_distributions.py",
-        "apps/permansson/application-successor/requirements-build.lock"
       ]
     },
-    {
-      "id": "I22",
-      "master_workorders": [
-        "XCOMP-07",
-        "XCOMP-08",
-        "XC-T01",
-        "XC-T02",
-        "XC-T03",
-        "XC-T04",
-        "XC-T05",
-        "XC-T06",
-        "XC-T07",
-        "XC-T08",
-        "XC-T09",
-        "XC-T10"
-      ],
-      "depends_on": [
-        "I04",
-        "I06",
-        "I07",
-        "I08",
-        "I09",
-        "I10",
-        "I12",
-        "I13",
-        "I20",
-        "I21"
-      ],
-      "proposed_paths": [
-        "research/post_v201/compatibility/acceptance_matrix.v2.json",
-        "research/post_v201/compatibility/fixture_manifest.v2.json",
-        "research/post_v201/compatibility/release_compatibility.v2.json",
-        "research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md",
-        "verification/research/xcomp/qualify_v2.py",
-        "verification/research/test_xcomp_integration_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I22.D01",
-        "I22.D02",
-        "I22.D03",
-        "I22.D04",
-        "I22.D05",
-        "I22.D06",
-        "I22.D07"
-      ],
-      "prior_provider_paths": [
-        "research/post_v201/compatibility/provider_assurance.v1.json",
-        "verification/research/assurance_qualification.py",
-        "research/post_v201/compatibility/provider_replay_reference.v1.json",
-        "research/post_v201/next_integration/observations/native_providers_baseline.v1.json"
-      ]
-    },
-    {
-      "id": "I23",
-      "master_workorders": [
-        "A-09",
-        "XCOMP-08",
-        "A-07"
-      ],
-      "depends_on": [
-        "I00",
-        "I20",
-        "I21"
-      ],
-      "proposed_paths": [
-        "docs/operations/unified_release_policy_candidate_v2.md",
-        "research/post_v201/unified_integration/release_policy_candidate.v2.json",
-        "docs/operations/unified_workflow_candidate/manifest.json",
-        "docs/operations/unified_workflow_candidate/qualification.yml",
-        "verification/research/test_unified_policy_transition_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I23.D01",
-        "I23.D02",
-        "I23.D03",
-        "I23.D04",
-        "I23.D05",
-        "I23.D06"
-      ],
-      "prior_provider_paths": [
-        "docs/operations/successor_release_candidate_v1.md",
-        "docs/operations/next_application_release_policy_candidate.md",
-        "verification/application_successor/release_gate.py",
-        "verification/integrity/policy.py",
-        "docs/operations/pr113_required_gate_replacement_unapproved/"
-      ]
-    },
-    {
-      "id": "I24",
-      "master_workorders": [
-        "A-10",
-        "NOV",
-        "M-01",
-        "M-02",
-        "M-03",
-        "M-04",
-        "M-05",
-        "M-06",
-        "M-07",
-        "M-08"
-      ],
-      "depends_on": [
-        "I00",
-        "I03"
-      ],
-      "proposed_paths": [
-        "research/post_v201/unified_integration/certification_target.v2.json",
-        "research/post_v201/unified_integration/case_evidence_crosswalk.v2.json",
-        "research/post_v201/unified_integration/review_decision_schema.v2.json",
-        "verification/research/historical_case_dossier_v2.py",
-        "verification/research/test_historical_case_dossier_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I24.D01",
-        "I24.D02",
-        "I24.D03",
-        "I24.D04",
-        "I24.D05",
-        "I24.D06"
-      ],
-      "prior_provider_paths": [
-        "docs/reference/CASE_SOURCE_CROSSWALK.md",
-        "research/post_v201/next_integration/effective_status.v1.json",
-        "verification/integrity/",
-        "docs/operations/PR113_MERGE_COMPLETION_2026-10-28.md"
-      ]
-    },
-    {
-      "id": "I25",
-      "master_workorders": [
-        "NOV",
-        "A-10",
-        "A-11"
-      ],
-      "depends_on": [
-        "I00",
-        "I01"
-      ],
-      "proposed_paths": [
-        "research/novelty/statement_catalog.v2.json",
-        "research/novelty/literature_register.v2.json",
-        "research/novelty/theorem_crosswalk.v2.json",
-        "research/novelty/prior_art_comparison.md",
-        "research/novelty/novelty_boundaries.md",
-        "verification/research/test_novelty_catalog_integrity_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I25.D01",
-        "I25.D02",
-        "I25.D03",
-        "I25.D04",
-        "I25.D05"
-      ],
-      "prior_provider_paths": [
-        "paper2/v2.0.1/indices/statement_index.json",
-        "docs/research/UNIQUENESS_CROSSWALK.md",
-        "docs/research/GENERALIZED_DYNAMICS_CROSSWALK.md",
-        "docs/reference/CASE_SOURCE_CROSSWALK.md"
-      ]
-    },
-    {
-      "id": "I26",
-      "master_workorders": [
-        "A-11",
-        "NOV"
-      ],
-      "depends_on": [
-        "I12",
-        "I13",
-        "I14",
-        "I15",
-        "I16",
-        "I18",
-        "I19",
-        "I20",
-        "I22",
-        "I24",
-        "I25"
-      ],
-      "proposed_paths": [
-        "paper2/next-edition-candidate/main.tex",
-        "paper2/next-edition-candidate/indices/statement_index.json",
-        "paper2/next-edition-candidate/indices/source_crosswalk.json",
-        "paper2/next-edition-candidate/appendices/compatibility.tex",
-        "docs/reference/next-edition-candidate/README.md",
-        "docs/reference/next-edition-candidate/source_catalog.json",
-        "research/post_v201/unified_integration/publication_candidate.v2.json",
-        "verification/research/test_next_edition_concordance.py"
-      ],
-      "mandatory_discriminators": [
-        "I26.D01",
-        "I26.D02",
-        "I26.D03",
-        "I26.D04",
-        "I26.D05",
-        "I26.D06"
-      ],
-      "prior_provider_paths": [
-        "paper2/v2.0.1/indices/statement_index.json",
-        "paper2/addenda/generalized-dynamics-candidate/README.md",
-        "docs/research/GENERALIZED_DYNAMICS_CROSSWALK.md",
-        "docs/reference/CASE_SOURCE_CROSSWALK.md"
-      ]
-    },
-    {
-      "id": "I27",
-      "master_workorders": [
-        "A-01",
-        "A-08",
-        "A-09",
-        "A-10",
-        "A-11",
-        "XCOMP-07",
-        "XCOMP-08",
-        "NOV"
-      ],
-      "depends_on": [
-        "I00",
-        "I21",
-        "I22",
-        "I23",
-        "I24",
-        "I25",
-        "I26"
-      ],
-      "proposed_paths": [
-        "research/post_v201/unified_integration/qualification_scope.v2.json",
-        "research/post_v201/unified_integration/control_crosswalk.v2.json",
-        "research/post_v201/unified_integration/candidate_manifest.v2.json",
-        "verification/research/unified_integration_qualification.py",
-        "verification/research/test_unified_qualification.py",
-        "docs/operations/UNIFIED_INTEGRATION_HANDOFF.md"
-      ],
-      "mandatory_discriminators": [
-        "I27.D01",
-        "I27.D02",
-        "I27.D03",
-        "I27.D04",
-        "I27.D05",
-        "I27.D06"
-      ],
-      "prior_provider_paths": [
-        "verification/research/next_integration_qualification.py",
-        "verification/research/assurance_qualification.py",
-        "verification/research/successor_release_candidate.py",
-        "verification/integrity/ci_context.py"
-      ]
-    },
-    {
-      "id": "I28",
-      "master_workorders": [
-        "CT-06"
-      ],
-      "depends_on": [
-        "I00",
-        "I13"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
-        "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
-        "verification/research/test_extended_clock_scope.py",
-        "paper2/addenda/extended-clock-candidate/README.md"
-      ],
-      "mandatory_discriminators": [
-        "I28.D01",
-        "I28.D02",
-        "I28.D03",
-        "I28.D04"
-      ],
-      "prior_provider_paths": [
-        "PermanssonResearch/ContinuousTime/UniformizedSemigroup.lean",
-        "PermanssonResearch/ContinuousTime/ActualClockPath.lean",
-        "PermanssonResearch/ContinuousTime/StoppedTrajectoryTV.lean"
-      ]
-    },
-    {
-      "id": "I29",
-      "master_workorders": [
-        "PO-04"
-      ],
-      "depends_on": [
-        "I00",
-        "I15"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
-        "PermanssonResearch/PartialObservation/AdvancedControl/CompactMenu.lean",
-        "verification/research/test_advanced_belief_scope.py"
-      ],
-      "mandatory_discriminators": [
-        "I29.D01",
-        "I29.D02",
-        "I29.D03",
-        "I29.D04"
-      ],
-      "prior_provider_paths": [
-        "PermanssonResearch/PartialObservation/BeliefBellman.lean",
-        "PermanssonResearch/PartialObservation/BeliefPathCorrespondence.lean"
-      ]
-    },
-    {
-      "id": "I30",
-      "master_workorders": [
-        "EI-02",
-        "EI-03"
-      ],
-      "depends_on": [
-        "I00",
-        "I16",
-        "I06"
-      ],
-      "proposed_paths": [
-        "PermanssonResearch/Identification/OuterSet/CertifiedBounds.lean",
-        "apps/permansson/application-successor/src/permansson_app/identification/outer_set_v2.py",
-        "verification/research/test_identified_outer_set_v2.py"
-      ],
-      "mandatory_discriminators": [
-        "I30.D01",
-        "I30.D02",
-        "I30.D03",
-        "I30.D04",
-        "I30.D05"
-      ],
-      "prior_provider_paths": [
-        "PermanssonResearch/Identification/CompatibleModelSet.lean",
-        "PermanssonResearch/Identification/FiniteCoverage.lean",
-        "PermanssonResearch/Compatibility/ExternalLPStandardForm.lean"
-      ]
-    }
-  ],
-  "inherited_xcomp": [
-    {
-      "id": "XCOMP-01",
+    "A-02": {
+      "disposition": "SCOPED_RECEIVER_GENERAL_AUTHENTICATION_RESIDUAL",
       "packages": [
-        "I00",
-        "I01"
-      ]
-    },
-    {
-      "id": "XCOMP-13",
-      "packages": [
-        "I00",
-        "I01"
-      ]
-    },
-    {
-      "id": "XCOMP-02",
-      "packages": [
-        "I02"
-      ]
-    },
-    {
-      "id": "XCOMP-12",
-      "packages": [
-        "I02",
-        "I03"
-      ]
-    },
-    {
-      "id": "XCOMP-04",
-      "packages": [
-        "I02",
         "I03",
         "I04"
       ]
     },
-    {
-      "id": "XCOMP-05",
+    "A-03": {
+      "disposition": "FIXED_X1_CANDIDATE_INSTALLED_REPLAY_RESIDUAL",
       "packages": [
-        "I04"
+        "I17"
       ]
     },
-    {
-      "id": "XCOMP-03",
-      "packages": [
-        "I06",
-        "I07"
-      ]
-    },
-    {
-      "id": "XCOMP-06",
-      "packages": [
-        "I05",
-        "I06",
-        "I07",
-        "I13",
-        "I21"
-      ]
-    },
-    {
-      "id": "XCOMP-09",
-      "packages": [
-        "I08"
-      ]
-    },
-    {
-      "id": "XCOMP-10",
-      "packages": [
-        "I09",
-        "I14",
-        "I15"
-      ]
-    },
-    {
-      "id": "XCOMP-11",
-      "packages": [
-        "I10",
-        "I16"
-      ]
-    },
-    {
-      "id": "XCOMP-07",
-      "packages": [
-        "I04",
-        "I05",
-        "I22",
-        "I27"
-      ]
-    },
-    {
-      "id": "XCOMP-08",
-      "packages": [
-        "I20",
-        "I21",
-        "I22",
-        "I23",
-        "I27"
-      ]
-    }
-  ],
-  "inherited_N": [
-    {
-      "id": "N00",
-      "packages": [
-        "I00",
-        "I01"
-      ]
-    },
-    {
-      "id": "N01",
+    "A-04": {
+      "disposition": "AE_CANDIDATE_PACKAGING_AND_PROOF_RESIDUAL",
       "packages": [
         "I12",
         "I17"
       ]
     },
-    {
-      "id": "N02",
+    "A-05": {
+      "disposition": "DIRAC_AND_LOOKUP_TYPED_EVIDENCE_RESIDUAL",
       "packages": [
-        "I09",
-        "I14"
+        "I18"
       ]
     },
-    {
-      "id": "N03",
+    "A-06": {
+      "disposition": "READ_ONLY_LINEAGE_ONLY",
       "packages": [
-        "I14"
+        "I19"
       ]
     },
-    {
-      "id": "N04",
+    "A-07": {
+      "disposition": "SCOPED_ED25519_PROVIDER_NEUTRAL_AUTHORITY_RESIDUAL",
       "packages": [
-        "I14",
-        "I25"
+        "I03",
+        "I04"
       ]
     },
-    {
-      "id": "N05",
+    "A-08": {
+      "disposition": "ACTUAL_INSTALLED_PLATFORM_AND_TREE_ENFORCEMENT_RESIDUAL",
+      "packages": [
+        "I05",
+        "I21"
+      ]
+    },
+    "A-09": {
+      "disposition": "STAGED_POLICY_V2_NO_ACTIVATION",
+      "packages": [
+        "I20",
+        "I21",
+        "I23",
+        "I27"
+      ]
+    },
+    "A-10": {
+      "disposition": "ENGINEERING_DOSSIER_EXTERNAL_REVIEW_BLOCKER",
+      "packages": [
+        "I24"
+      ]
+    },
+    "A-11": {
+      "disposition": "NEXT_EDITION_AND_REPRODUCTION_CANDIDATE",
+      "packages": [
+        "I25",
+        "I26",
+        "I27"
+      ]
+    },
+    "AE-00": {
+      "disposition": "PRESERVE_MERGED_TECHNICAL_SCOPE",
+      "packages": [
+        "I00"
+      ]
+    },
+    "AE-01": {
+      "disposition": "CANDIDATE_EXTEND_AND_QUALIFY",
+      "packages": [
+        "I12",
+        "I17"
+      ]
+    },
+    "AE-02": {
+      "disposition": "SURVIVAL_SCOPE_MERGED_GENERIC_PROPERTY_RESIDUAL",
+      "packages": [
+        "I12"
+      ]
+    },
+    "AE-03": {
+      "disposition": "OPTIONAL_SEPARATE_OWNER_SCOPING_NOT_REQUIRED",
+      "packages": []
+    },
+    "CT-00": {
+      "disposition": "PRESERVE_SOURCE_PREMISES",
+      "packages": [
+        "I00"
+      ]
+    },
+    "CT-01": {
+      "disposition": "MERGED_FINITE_COMMON_CLOCK_REPLAY",
       "packages": [
         "I00",
         "I13"
       ]
     },
-    {
-      "id": "N06",
-      "packages": [
-        "I00",
-        "I13"
-      ]
-    },
-    {
-      "id": "N07",
+    "CT-02": {
+      "disposition": "MERGED_ACTUAL_KILLED_LAW_RECEIPT_DOMAIN_RESIDUAL",
       "packages": [
         "I13"
       ]
     },
-    {
-      "id": "N08",
+    "CT-03": {
+      "disposition": "MERGED_COMMON_CLOCK_ERROR_APPLIED_RECEIPT_RESIDUAL",
       "packages": [
         "I13"
       ]
     },
-    {
-      "id": "N09",
+    "CT-04": {
+      "disposition": "MERGED_CALENDAR_OCCUPATION_EVIDENCE_INTEGRATION",
       "packages": [
         "I00",
         "I18"
       ]
     },
-    {
-      "id": "N10",
+    "CT-05": {
+      "disposition": "MERGED_INTERVAL_PORTS_EXP_AND_COMPOSITION_RESIDUAL",
       "packages": [
         "I07",
         "I13"
       ]
     },
-    {
-      "id": "N11",
+    "CT-06": {
+      "disposition": "OPTIONAL_RESEARCH_GATED",
       "packages": [
-        "I09",
-        "I15"
+        "I28"
       ]
     },
-    {
-      "id": "N12",
+    "EI-01": {
+      "disposition": "FINITE_MODEL_SET_LITERAL_OBSERVATION_AND_LINEAGE",
       "packages": [
-        "I15"
+        "I10",
+        "I16",
+        "I19"
       ]
     },
-    {
-      "id": "N13",
-      "packages": [
-        "I15",
-        "I29"
-      ]
-    },
-    {
-      "id": "N14",
+    "EI-02": {
+      "disposition": "FINITE_FIBER_AND_RECEIVING_PROOF_OPTIONAL_OUTER_SET",
       "packages": [
         "I16",
         "I30"
       ]
     },
-    {
-      "id": "N15",
+    "EI-03": {
+      "disposition": "CONDITIONAL_COVERAGE_LITERAL_SCOPE_AND_PROSPECTIVE_BOUNDARY",
       "packages": [
-        "I16"
+        "I16",
+        "I19",
+        "I30"
       ]
     },
-    {
-      "id": "N16",
+    "M-01": {
+      "disposition": "PRESERVE_MERGED_TECHNICAL_SCOPE_REVIEW_SEPARATE",
       "packages": [
+        "I00",
+        "I24",
+        "I25"
+      ]
+    },
+    "M-02": {
+      "disposition": "PRESERVE_MERGED_TECHNICAL_SCOPE_REVIEW_SEPARATE",
+      "packages": [
+        "I00",
+        "I24",
+        "I25"
+      ]
+    },
+    "M-03": {
+      "disposition": "PRESERVE_MERGED_TECHNICAL_SCOPE_REVIEW_SEPARATE",
+      "packages": [
+        "I00",
+        "I24",
+        "I25"
+      ]
+    },
+    "M-04": {
+      "disposition": "PRESERVE_MERGED_TECHNICAL_SCOPE_REVIEW_SEPARATE",
+      "packages": [
+        "I00",
+        "I24",
+        "I25"
+      ]
+    },
+    "M-05": {
+      "disposition": "PRESERVE_MERGED_TECHNICAL_SCOPE_REVIEW_SEPARATE",
+      "packages": [
+        "I00",
+        "I24",
+        "I25"
+      ]
+    },
+    "M-06": {
+      "disposition": "PRESERVE_MERGED_TECHNICAL_SCOPE_REVIEW_SEPARATE",
+      "packages": [
+        "I00",
+        "I24",
+        "I25"
+      ]
+    },
+    "M-07": {
+      "disposition": "PRESERVE_MERGED_TECHNICAL_SCOPE_REVIEW_SEPARATE",
+      "packages": [
+        "I00",
+        "I24",
+        "I25"
+      ]
+    },
+    "M-08": {
+      "disposition": "PRESERVE_MERGED_TECHNICAL_SCOPE_REVIEW_SEPARATE",
+      "packages": [
+        "I00",
+        "I24",
+        "I25"
+      ]
+    },
+    "NOV": {
+      "disposition": "THEOREM_LEVEL_REVIEW_PREPARATION",
+      "packages": [
+        "I25",
+        "I26"
+      ]
+    },
+    "NT-01": {
+      "disposition": "MERGED_SCOPED_RICHNESS_EVIDENCE_INTEGRATION",
+      "packages": [
+        "I14",
+        "I18"
+      ]
+    },
+    "NT-02": {
+      "disposition": "SCOPED_CROSSWALK_UPDATE",
+      "packages": [
+        "I10",
+        "I14",
+        "I25"
+      ]
+    },
+    "P0": {
+      "disposition": "REFRESH_AND_REPLAY",
+      "packages": [
+        "I00",
+        "I01"
+      ]
+    },
+    "PD-01": {
+      "disposition": "MERGED_FINITE_MATH_LITERAL_RECEIPT_RESIDUAL",
+      "packages": [
+        "I09",
+        "I14"
+      ]
+    },
+    "PD-02": {
+      "disposition": "MERGED_FINITE_REFINEMENT_INTEGRATION_RESIDUAL",
+      "packages": [
+        "I14"
+      ]
+    },
+    "PO-01": {
+      "disposition": "MERGED_CHRONOLOGY_FINITE_PORT_RESIDUAL",
+      "packages": [
+        "I09",
+        "I15"
+      ]
+    },
+    "PO-02": {
+      "disposition": "MERGED_PARAMETRIC_DISINTEGRATION_SCOPE_BINDING",
+      "packages": [
+        "I15",
+        "I18"
+      ]
+    },
+    "PO-03": {
+      "disposition": "MERGED_HIDDEN_LAW_RECEIVING_MONITOR_RESIDUAL",
+      "packages": [
+        "I15"
+      ]
+    },
+    "PO-04": {
+      "disposition": "MERGED_COMMON_FINITE_MENU_ADVANCED_OPTIONAL",
+      "packages": [
+        "I15",
+        "I29"
+      ]
+    }
+  },
+  "original_n00_n17": [
+    {
+      "depends_on": [],
+      "existing_provider_routes": [
+        "PermanssonResearch.lean",
+        "research/post_v201/workorders.json",
+        "research/post_v201/composition/native_finite_scope.v1.json",
+        "research/post_v201/compatibility/provider_assurance.v1.json",
+        "research/post_v201/compatibility/PROVIDER_ASSURANCE.md"
+      ],
+      "exit_gate": "Postmerge evidence observed and scoped providers resolved; do not mark a cancelled, skipped or unavailable check as pass.",
+      "id": "N00",
+      "mandatory_discriminators": [
+        "Moved HEAD",
+        "Foreign tree",
+        "Stale CI receipt",
+        "Unresolved provider type",
+        "Missing discovered test",
+        "Protected source changed"
+      ],
+      "master_workorders": [
+        "P0",
+        "XCOMP-01",
+        "XCOMP-13",
+        "NOV"
+      ],
+      "proposed_paths": [
+        "research/post_v201/next_integration/source_baseline.v1.json",
+        "research/post_v201/next_integration/obligations.v1.json",
+        "research/post_v201/next_integration/provider_crosswalk.v1.json",
+        "verification/research/test_next_integration_inventory.py"
+      ],
+      "required_results": [
+        "Exact B/H/S/M identities and actual source preservation baseline",
+        "Full import/declaration census; per-obligation reuse, missing proof or evidence-only disposition",
+        "Immutable scope graph and required test/method IDs"
+      ],
+      "scope": "Obtain a genuine clean checkout of merged #153, or explicitly rebaseline if main advanced. Wait for actual final-main workflow evidence before calling it qualified; preserve the cancelled #152 main runs as cancelled. Resolve elaborated provider propositions and dependencies, compare exact source paths and blobs, and freeze selected mandatory test IDs before implementation. Update only additive effective status records.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I00",
+        "I01"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Rebaseline, reconcile and freeze the selected obligation graph"
+    },
+    {
+      "depends_on": [
+        "N00"
+      ],
+      "existing_provider_routes": [
+        "PermanssonResearch/Games/EquilibriumRegimeTransport.lean",
+        "PermanssonResearch/ApplicationBridge/EquilibriumReceipt.lean",
+        "PermanssonResearch/Perturbation/ProductActionError.lean",
+        "PermanssonResearch/Composition/CapabilityContract.lean",
+        "PermanssonResearch/Composition/PipelineSoundness.lean",
+        "verification/research/approx_equilibrium/",
+        "apps/permansson/application-successor/src/permansson_app/benchmark_candidate.py"
+      ],
+      "exit_gate": "Generic non-fixture-only compiled correspondence, independent checker, and actual selected R6 DAG test. No global equilibrium existence or search assertion.",
+      "id": "N01",
+      "mandatory_discriminators": [
+        "Both nonzero budgets",
+        "All tied versus unverified gap",
+        "Equal marginals with different correlated joint law",
+        "Dropped comparison start",
+        "Swapped actor order",
+        "Wrong property/horizon",
+        "Changed P disguised as strategic intervention",
+        "Regret without verified reference distance"
+      ],
+      "master_workorders": [
+        "AE-01",
+        "AE-02",
+        "A-01/R6",
+        "A-04"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/ApplicationBridge/EquilibriumTransportReceipt.lean",
+        "PermanssonResearch/Composition/EquilibriumTransportBinding.lean",
+        "PermanssonResearch/Composition/EquilibriumTransportFixtures.lean",
+        "verification/research/test_equilibrium_transport_generic.py",
+        "verification/research/test_equilibrium_transport_generic_lean.py"
+      ],
+      "required_results": [
+        "Literal rational input to actual primitive-error bounds and original finite property",
+        "Checked full B1, matched intervention and held-fixed physical/update roles",
+        "Separate d0,dJ and E_T bounds; positive margin only after justified subtraction",
+        "R6 edge with exact subject/premise binding and receiving theorem"
+      ],
+      "scope": "Extend bounded external candidate receipt reflection, not a global equilibrium solver. Reuse actual typed finite alpha/P/U and full original comparison domain; a regret claim supplies no reference-policy TV by itself. Separate original units from affine-normalized scores, and reference/approximate baseline and intervention models.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I12",
+        "I17"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Generic typed equilibrium transport and R6"
+    },
+    {
+      "depends_on": [
+        "N00"
+      ],
+      "existing_provider_routes": [
+        "PermanssonLean/Intervention/Signature.lean",
+        "PermanssonResearch/ReverseSolver/AnchoredHistoryEquiv.lean",
+        "PermanssonResearch/Composition/CompleteBeliefValue.lean",
+        "PermanssonResearch/Compatibility/FFBBPFiniteLaw.lean"
+      ],
+      "exit_gate": "Exact finite signature and explicit separators; no inference of empirical causal identification.",
+      "id": "N02",
+      "mandatory_discriminators": [
+        "Same readout and baseline future but different intervention future",
+        "Same marginals different marked law",
+        "Missing label",
+        "Null/undefined conditional history",
+        "Different remaining horizons",
+        "Distinct readouts with zero future-law distance"
+      ],
+      "master_workorders": [
+        "PD-01",
+        "XCOMP-10"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/HistorySemantics/ReachableHistory.lean",
+        "PermanssonResearch/HistorySemantics/Signature.lean",
+        "PermanssonResearch/HistorySemantics/InterventionDiscrepancy.lean",
+        "PermanssonResearch/HistorySemantics/Countermodels.lean",
+        "verification/research/test_history_signature.py",
+        "verification/research/test_history_signature_lean.py"
+      ],
+      "required_results": [
+        "Actual conditional/restart future laws over all declared labels and full marks",
+        "Equivalence from current readout plus full signature equality",
+        "Pseudometric over common defined label domains; distinction from full signature equality",
+        "Finite law/TV binding with complete labeled support"
+      ],
+      "scope": "Finite reachable histories at a common stage with explicit observation/readout, label domain, chronology, horizon and continuation intervention semantics. Choose continuation restart law for the first profile; global historical-intervention conditioning is a separate profile with common-support premises.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I09",
+        "I14"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Intervention-relative predictive signatures"
+    },
+    {
+      "depends_on": [
+        "N02"
+      ],
+      "existing_provider_routes": [
+        "PermanssonResearch/Composition/ExactQuotientBinding.lean",
+        "PermanssonResearch/Composition/QuotientPropertyTransport.lean",
+        "PermanssonResearch/Composition/ApproxQuotientComposition.lean"
+      ],
+      "exit_gate": "Producer and independent partition checker agree; Lean actual intertwining/transport and relative minimality compile.",
+      "id": "N03",
+      "mandatory_discriminators": [
+        "One-horizon equality fails at longer horizon",
+        "Missing successor label",
+        "Unstable partition",
+        "Wrong quotient class masses",
+        "Property depends on a hidden mark",
+        "Incomplete comparison image"
+      ],
+      "master_workorders": [
+        "PD-02",
+        "XCOMP-10"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/HistorySemantics/FiniteRefinement.lean",
+        "PermanssonResearch/HistorySemantics/Minimality.lean",
+        "PermanssonResearch/HistorySemantics/RegimeTransport.lean",
+        "verification/research/test_history_refinement.py",
+        "verification/research/test_history_refinement_lean.py"
+      ],
+      "required_results": [
+        "Termination by strict finite refinement",
+        "Label-wise lumpability and descriptor/monitor factorization",
+        "Coarsest stable partition relative to declared deterministic maps; factorization and uniqueness up to bijection",
+        "Transport of only the path and property semantics that descend"
+      ],
+      "scope": "Finite deterministic representation class only. Backward refinement on a time-expanded DAG and stable labeled partition on a finite stationary representation, if actual transition closure is established.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I14"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Stable history quotient and predictive minimality"
+    },
+    {
+      "depends_on": [
+        "N00",
+        "N03"
+      ],
+      "existing_provider_routes": [
+        "PermanssonLean/Regime/Occupation.lean",
+        "PermanssonLean/Regime/GroundedUniformPermansson.lean",
+        "PermanssonResearch/MultipleLimit/TypedObservedConfirmatory.lean",
+        "PermanssonResearch/MultipleLimit/FiniteObservedLimitUniqueness.lean",
+        "PermanssonResearch/Perturbation/ContractiveOccupation.lean"
+      ],
+      "exit_gate": "Optional predicates proven without redefining original GR/PR; do not create duplicate grounded-uniform predicate.",
+      "id": "N04",
+      "mandatory_discriminators": [
+        "Decorative unreachable variation",
+        "Time-zero-only variation",
+        "Fair reset chain",
+        "Mixed absorbing classes vs pathwise richness",
+        "Meaningful constant fixed point",
+        "Missing original basin start"
+      ],
+      "master_workorders": [
+        "NT-01",
+        "NT-02",
+        "NOV"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/Nontriviality/ForwardRichness.lean",
+        "PermanssonResearch/Nontriviality/PersistentRichness.lean",
+        "PermanssonResearch/Nontriviality/RichnessTransport.lean",
+        "PermanssonResearch/Nontriviality/Countermodels.lean",
+        "docs/research/UNIQUENESS_CROSSWALK.md",
+        "verification/research/test_descriptor_richness_lean.py"
+      ],
+      "required_results": [
+        "Precisely scoped point-start implication from actual rich occupation limit to original nondegeneracy",
+        "Exact transport under descriptor factorization; approximate only with positive measured separation",
+        "Nonimplications and source-level uniqueness inventory (law, invariant measure, limit, quotient, decomposition, equilibrium)"
+      ],
+      "scope": "Add optional descriptor subclasses and retain frozen original GR/PR semantics. Separate time-zero, forward, uniform forward, pathwise persistent richness and richness of expected mixtures.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I14",
+        "I25"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Optional richness and uniqueness crosswalk"
+    },
+    {
+      "depends_on": [
+        "N00"
+      ],
+      "existing_provider_routes": [
+        "PermanssonResearch/ApplicationBridge/FiniteWorldInput.lean",
+        "PermanssonResearch/Probability/RegenerativePoisson.lean (discrete Poisson equation only; not a counting process)",
+        "PermanssonResearch/MultiAgent/EndogenousClock.lean (discrete clock only)"
+      ],
+      "exit_gate": "Actual pinned compiler proof of probability normalization and series algebra; record marginal-only authority until N06.",
+      "id": "N05",
+      "mandatory_discriminators": [
+        "Zero/negative clock rate rejected",
+        "Q=0 with virtual ticks",
+        "Two-state analytical marginal",
+        "Nonstochastic kernel",
+        "Invalid dominating rate",
+        "Time-zero and semigroup identities"
+      ],
+      "master_workorders": [
+        "CT-00",
+        "CT-01"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/ContinuousTime/FiniteGenerator.lean",
+        "PermanssonResearch/ContinuousTime/PoissonWeights.lean",
+        "PermanssonResearch/ContinuousTime/UniformizedSemigroup.lean",
+        "PermanssonResearch/ContinuousTime/DiscreteEmbedding.lean",
+        "verification/research/test_ct_semigroup_lean.py"
+      ],
+      "required_results": [
+        "Q=lambda(K-I) off-diagonal nonnegative and zero row sums",
+        "Poisson weights nonnegative and sum one",
+        "T_0=I and semigroup convolution T_(s+t)=T_s T_t",
+        "Finite bounded generator uniformization converse under dominating positive rate; no identified typed factorization inferred"
+      ],
+      "scope": "Fixed independent rate lambda>0, finite typed joint state, homogeneous tick kernel. Audit actual Lean 4.34.0 / locked Mathlib exponential, summability, probability and product-measure interfaces first. A one-time marginal theorem does not establish a path law.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I00",
+        "I13"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Finite continuous-time generator and uniformized semigroup"
+    },
+    {
+      "depends_on": [
+        "N05"
+      ],
+      "existing_provider_routes": [
+        "PermanssonResearch/Probability/RegenerativePoisson.lean (discrete substrate only)",
+        "Existing typed chronological path and marked history providers, resolve exact FQNs in N00"
+      ],
+      "exit_gate": "Constructed actual clock/path proof under pinned dependencies; if blocked report missing analytic lemma and do not claim dependent CT path results.",
+      "id": "N06",
+      "mandatory_discriminators": [
+        "Self-loop ticks are not state jumps",
+        "Invalid dependence of kernel on arrival times",
+        "Clock-dependent policy unsupported",
+        "No positive finite deterministic tick bound",
+        "Same visible path different marks"
+      ],
+      "master_workorders": [
+        "CT-01"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/ContinuousTime/ClockPathLaw.lean",
+        "PermanssonResearch/ContinuousTime/TypedJumpProcess.lean",
+        "PermanssonResearch/ContinuousTime/MarkedClockPath.lean",
+        "verification/research/test_ct_clock_path_lean.py"
+      ],
+      "required_results": [
+        "Independent clock law, finite arrivals on bounded interval almost surely and unbounded arrival times",
+        "Measurable evaluation and declared filtration, actual finite-dimensional law, nonexplosion",
+        "Actual evaluation law equals N05 semigroup",
+        "Explicit projection between full marked and visible paths"
+      ],
+      "scope": "Construct actual independent arrival and discrete typed path law at the selected finite-state scope. Clock mark/tick, state change and action mark remain distinct. Do not rely on an assumed external process or on semigroup algebra alone.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I00",
+        "I13"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Actual common-clock path measure"
+    },
+    {
+      "depends_on": [
+        "N06"
+      ],
+      "existing_provider_routes": [
+        "PermanssonResearch/RegimeExit/ExitRouting.lean",
+        "PermanssonResearch/RegimeExit/ExitConservation.lean",
+        "PermanssonResearch/ApplicationBridge/ExitReceipt.lean"
+      ],
+      "exit_gate": "Actual event equality and conservation, not just endpoint matrix exponential. QSD extension optional with its own hypotheses.",
+      "id": "N07",
+      "mandatory_discriminators": [
+        "Outside start and t=0",
+        "Absorbing region",
+        "Return between sampled times",
+        "Tiny positive leakage",
+        "Zero exits/infinite expectation",
+        "Renormalized killed mass"
+      ],
+      "master_workorders": [
+        "CT-02"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/ContinuousTime/KilledSemigroup.lean",
+        "PermanssonResearch/ContinuousTime/ExitRouting.lean",
+        "PermanssonResearch/ContinuousTime/Persistence.lean",
+        "PermanssonResearch/ContinuousTime/BetweenSampleCounterexample.lean",
+        "verification/research/test_ct_killed_lean.py"
+      ],
+      "required_results": [
+        "Actual through-time event equivalence to all visited ticks in B",
+        "Killed Poisson series and first-exit destination subprobability",
+        "Survival complement, never-exit mass, expected exit (possibly infinite)",
+        "Exact invariance for all B starts under row closure; separate supported-basin condition"
+      ],
+      "scope": "Continuous interval retention includes time zero; restrict killed kernel without renormalizing exit mass. Separate time horizon from tick horizon, endpoint event from never-left event and actual exit from observation loss.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I13"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Killed path, exit and persistence in real time"
+    },
+    {
+      "depends_on": [
+        "N06",
+        "N07"
+      ],
+      "existing_provider_routes": [
+        "PermanssonResearch/Games/EquilibriumRegimeTransport.lean",
+        "PermanssonResearch/Composition/PrefixPropertyBudget.lean",
+        "Merged M-06 canonical common-submeasure/discounted transport"
+      ],
+      "exit_gate": "Common-clock coupling/pushforward proof with correct object and error ledger; no general SDE or policy-rate claim.",
+      "id": "N08",
+      "mandatory_discriminators": [
+        "Zero time/error",
+        "Nonzero initial mismatch",
+        "Separate nonzero baseline/intervention errors",
+        "Same K but different deterministic action marks",
+        "Changed clock rate",
+        "Wrong normalized score",
+        "Finite survival used as infinite invariance"
+      ],
+      "master_workorders": [
+        "CT-03"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/ContinuousTime/CommonClockTV.lean",
+        "PermanssonResearch/ContinuousTime/PrimitiveError.lean",
+        "PermanssonResearch/ContinuousTime/ConstitutiveMargin.lean",
+        "PermanssonResearch/ContinuousTime/DiscountedOutput.lean",
+        "PermanssonResearch/ContinuousTime/RobustnessFixture.lean",
+        "verification/research/test_ct_robustness_lean.py"
+      ],
+      "required_results": [
+        "Actual path bound 1-(1-e0)*exp(-lambda*t*d)",
+        "Separate baseline and intervention budgets; common bounded property and full comparison domain",
+        "Normalized discounted bound if integral and uniform premises proved",
+        "Marked-law counterexample and sharp finite leakage fixture"
+      ],
+      "scope": "Full visible or marked path-law comparison under the same independent common-rate clock and time-homogeneous tick mechanism. Separate initial mismatch and one-tick error. Treat different clocks and different marks as distinct additional obligations.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I13"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Common-clock path perturbation and finite-time constitution"
+    },
+    {
+      "depends_on": [
+        "N06",
+        "N07"
+      ],
+      "existing_provider_routes": [
+        "Existing finite class/occupation and invariant-law providers; resolve exact imports in N00",
+        "PermanssonResearch/Composition/QuotientPropertyTransport.lean",
+        "PermanssonLean/Regime/Occupation.lean"
+      ],
+      "exit_gate": "Actual time-average proof required before CT GR/PR assertion; algebraic stationarity alone is insufficient.",
+      "id": "N09",
+      "mandatory_discriminators": [
+        "Unequal true-jump holding rates",
+        "Periodic skeleton",
+        "Multichain mixture",
+        "Different clocks",
+        "Lost marks",
+        "Tick-based property falsely treated as time-based"
+      ],
+      "master_workorders": [
+        "CT-04"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/ContinuousTime/Occupation.lean",
+        "PermanssonResearch/ContinuousTime/Regime.lean",
+        "PermanssonResearch/ContinuousTime/Interventions.lean",
+        "PermanssonResearch/ContinuousTime/Quotient.lean",
+        "PermanssonResearch/ContinuousTime/TimeOccupationCountermodels.lean",
+        "verification/research/test_ct_occupation_lean.py"
+      ],
+      "required_results": [
+        "Stationarity pi K=pi iff pi Q=0 and stationarity of T_t",
+        "Actual time occupation convergence for declared finite class/basin with last-interval control",
+        "Random limiting law versus expected mixture",
+        "Exact typed CT GR/PR and shared-clock quotient only for proved time-change/property correspondence"
+      ],
+      "scope": "Finite class selection and actual time-weighted occupation. Preserve old discrete definitions and distinguish physical time from jump counts. Do not require irreducibility where multichain result is stated.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I00",
+        "I18"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Continuous-time occupation and typed regime/quotient semantics"
+    },
+    {
+      "depends_on": [
+        "N05",
+        "N07",
+        "N08"
+      ],
+      "existing_provider_routes": [
+        "PermanssonResearch/Compatibility/ExternalLPStandardForm.lean (exact substrate pattern)",
+        "research/post_v201/compatibility/encabulator_native.py",
+        "research/post_v201/compatibility/provider_assurance.v1.json",
+        "PermanssonResearch/Composition/PipelineSoundness.lean"
+      ],
+      "exit_gate": "New interval-mode candidate; no exact-rational label for transcendental values. Foreign backend optional and admitted only for independently verified exact tuple and whole-process policy.",
+      "id": "N10",
+      "mandatory_discriminators": [
+        "t=0",
+        "Large lambda*t and exhausted truncation budget",
+        "N+2<=lambda*t",
+        "Negative exponential reciprocal/coarse bracket",
+        "Signed score outside [0,1]",
+        "Straddling strict threshold",
+        "Invalid tail",
+        "Wrong property/clock",
+        "Unqualified backend or overflow"
+      ],
+      "master_workorders": [
+        "CT-05",
+        "A-01/R7",
+        "XCOMP-03",
+        "XCOMP-06"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/ApplicationBridge/CTUniformizationReceipt.lean",
+        "PermanssonResearch/ApplicationBridge/CTKilledReceipt.lean",
+        "PermanssonResearch/Composition/CTIntervalBinding.lean",
+        "verification/research/continuous_time/contract.py",
+        "verification/research/continuous_time/uniformization.py",
+        "verification/research/continuous_time/checker.py",
+        "verification/research/continuous_time/lean_emit.py",
+        "verification/research/test_ct_interval_receipts.py",
+        "verification/research/test_ct_interval_lean.py"
+      ],
+      "required_results": [
+        "Exact rational scalar enclosure, outward rounding and validated Poisson weights",
+        "First omitted term times geometric bound with strict ratio; explicit score-tail bound",
+        "Independent certificate checker and actual theorem subject",
+        "R7 interval composition and threshold-specific decisions"
+      ],
+      "scope": "Rational outward enclosures for transient and killed probability and finite-time error/margin, with independently checked exponential and full Poisson truncation. N05 can support marginal-only development before N06/N07; R7 actual path/property composition requires N07/N08. Use neutral examples only.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I07",
+        "I13"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Certified rational interval engine and R7"
+    },
+    {
+      "depends_on": [
+        "N00"
+      ],
+      "existing_provider_routes": [
+        "PermanssonResearch/ReverseSolver/BeliefKernel.lean",
+        "PermanssonResearch/ReverseSolver/BeliefHistory.lean",
+        "PermanssonResearch/ReverseSolver/BeliefChronology.lean",
+        "PermanssonResearch/ApplicationBridge/BeliefTreeReceipt.lean",
+        "PermanssonResearch/Composition/CompleteBeliefValue.lean",
+        "PermanssonResearch/Composition/ObserveFirstResidence.lean"
+      ],
+      "exit_gate": "Actual joint-law and chronology correspondence; finite action menus and explicit premises retained.",
+      "id": "N11",
+      "mandatory_discriminators": [
+        "Future/hidden information read",
+        "Wrong initial observation or terminal index",
+        "Hidden menu conflict",
+        "Zero probability branch",
+        "No blind policy vs zero value",
+        "Observation enters U when contract says held fixed"
+      ],
+      "master_workorders": [
+        "PO-01",
+        "XCOMP-10"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/PartialObservation/ObservationKernel.lean",
+        "PermanssonResearch/PartialObservation/ObservedChronologicalLaw.lean",
+        "PermanssonResearch/PartialObservation/InformationAdmissibility.lean",
+        "PermanssonResearch/PartialObservation/FiniteBeliefCorrespondence.lean",
+        "verification/research/test_po_chronology_lean.py"
+      ],
+      "required_results": [
+        "Controlled typed hidden and marked observation law",
+        "Measurable observation-history policies with nonanticipation",
+        "Explicit common feasible set or proved measurable admissibility, pointwise vs almost-sure legality distinct",
+        "Actual finite specialization to current observe-first and existing after-transition providers"
+      ],
+      "scope": "Discrete time, standard-Borel hidden and observation spaces, finite common action set, one controller or fixed opponents. Preserve observe-first and after-transition conventions as explicit distinct contracts with supported reindexing only.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I09",
+        "I15"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Typed observation layer and actual chronological hidden law"
+    },
+    {
+      "depends_on": [
+        "N11"
+      ],
+      "existing_provider_routes": [
+        "PermanssonResearch/ReverseSolver/BeliefFilter.lean",
+        "PermanssonResearch/ReverseSolver/BeliefMonitor.lean",
+        "PermanssonResearch/ReverseSolver/ReachableCompletionBeliefFixture.lean",
+        "PermanssonResearch/Compatibility/FFBBPFiniteLaw.lean",
+        "PermanssonResearch/Composition/CompleteBeliefValue.lean"
+      ],
+      "exit_gate": "General measurable construction only where real theorem/premises compile. If pinned dependency cannot establish joint measurability, keep explicit conditional theorem and block any unqualified general belief construction.",
+      "id": "N12",
+      "mandatory_discriminators": [
+        "Impossible finite branch not normalized",
+        "Nonatomic zero-mass singleton not discarded",
+        "Changed intervention marginal and exceptional sets",
+        "Same current posterior different hidden event monitor",
+        "Nonnegative unnormalized forward mass",
+        "Pointwise uniform claim substituted for a.e. claim"
+      ],
+      "master_workorders": [
+        "PO-02",
+        "PO-03",
+        "XCOMP-09",
+        "XCOMP-10"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/PartialObservation/BeliefSpace.lean",
+        "PermanssonResearch/PartialObservation/ConditionalBelief.lean",
+        "PermanssonResearch/PartialObservation/BeliefTransition.lean",
+        "PermanssonResearch/PartialObservation/BeliefVersionInvariance.lean",
+        "PermanssonResearch/PartialObservation/BeliefPathCorrespondence.lean",
+        "PermanssonResearch/PartialObservation/HiddenEventMonitor.lean",
+        "PermanssonResearch/PartialObservation/BeliefIntervention.lean",
+        "verification/research/test_po_belief_lean.py"
+      ],
+      "required_results": [
+        "Actual joint R(b,c), observation marginal, jointly measurable posterior kernel and a.e. disintegration identity",
+        "Integrated belief transition independent of versions under same actual marginal",
+        "Inductive hidden conditional-law identity; actual belief-controlled chain for belief policies",
+        "Monitor-before-filter correspondence and distinct hidden/observed regime properties"
+      ],
+      "scope": "Parameterized joint kernel and measurable posterior over a standard-Borel measure space at supported scope. Audit pinned Mathlib StandardBorel disintegration types; individual conditional distributions chosen independently do not establish joint measurability.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I15"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Measurable belief and actual conditional-law correspondence"
+    },
+    {
+      "depends_on": [
+        "N12"
+      ],
+      "existing_provider_routes": [
+        "PermanssonResearch/ReverseSolver/BeliefAlpha.lean",
+        "PermanssonResearch/Composition/CompleteBeliefValue.lean",
+        "PermanssonResearch/Composition/CompleteBlindValue.lean",
+        "PermanssonResearch/Composition/ObserveFirstResidence.lean"
+      ],
+      "exit_gate": "Actual-law Bellman soundness, policy class and attainment proof; no arbitrary nonfinite numeric solver.",
+      "id": "N13",
+      "mandatory_discriminators": [
+        "Negative rewards",
+        "Action ties",
+        "No admissible continuation",
+        "Illegal hidden-state policy",
+        "Wrong chronology",
+        "Unsupported weak-Feller inference",
+        "Blind value missing"
+      ],
+      "master_workorders": [
+        "PO-04"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "PermanssonResearch/PartialObservation/BeliefOptimalityFixture.lean",
+        "verification/research/test_po_bellman_lean.py"
+      ],
+      "required_results": [
+        "Finite maximum and measurable tie-break",
+        "Backward recursion upper bound against declared observation-history policies and attainment",
+        "Finite policy-tree specialization with actual selected law",
+        "Explicit conditional status for stronger infinite-horizon or weak continuity research"
+      ],
+      "scope": "Finite horizon, bounded measurable objective, finite common actions and supported policy class. Extend discounted or continuity claims only with their exact proved assumptions. No general decentralized or continuous-time partially observed game solver.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I15",
+        "I29"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Belief control and attainment"
+    },
+    {
+      "depends_on": [
+        "N00",
+        "N02",
+        "N11"
+      ],
+      "existing_provider_routes": [
+        "application/schemas/identified_set.schema.json",
+        "PermanssonResearch/Compatibility/FFBBPFiniteLaw.lean",
+        "Existing FiniteMediation and PositiveMediationWitness; resolve FQNs",
+        "Original core representation/nonidentification providers"
+      ],
+      "exit_gate": "Conditional, model-set-relative claims only; no automatic empirical GR/PR or causal effect.",
+      "id": "N14",
+      "mandatory_discriminators": [
+        "Observationally identical different intervention effects",
+        "Opposite signs with positive absolute gap",
+        "Arbitrarily small positive effects",
+        "Empty set",
+        "Missing model/start",
+        "Same represented law different raw count scale",
+        "Invalid intervention label"
+      ],
+      "master_workorders": [
+        "EI-01",
+        "EI-02",
+        "XCOMP-11"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/Identification/ObservationModel.lean",
+        "PermanssonResearch/Identification/CompatibleModelSet.lean",
+        "PermanssonResearch/Identification/InterventionIdentifiability.lean",
+        "PermanssonResearch/Identification/UniformModelMargin.lean",
+        "PermanssonResearch/Identification/ZeroWitness.lean",
+        "PermanssonResearch/Identification/DirectionAndGap.lean",
+        "verification/research/test_identified_model_set_lean.py"
+      ],
+      "required_results": [
+        "Observation-law fiber and effect constancy/nonidentification at declared target",
+        "Explicit nonempty compatible set and complete transported comparison domain",
+        "Independent positive/negative/ambiguous direction, nonzero effect, uniform separation and zero witness",
+        "Exact finite enumeration coverage proof; finite samples not universal"
+      ],
+      "scope": "Neutral synthetic finite observation and intervention model. Separate data restrictions, typed model factorization, feasible interventions, full B1 and property. Reuse existing observational nonidentification/mediation countermodels, not another parallel theory.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I16",
+        "I30"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Finite compatible-model sets and robust effect bounds"
+    },
+    {
+      "depends_on": [
+        "N14"
+      ],
+      "existing_provider_routes": [
+        "FFBBP public selected finite law and structural foundations routes; rights and exact declarations must be resolved separately",
+        "PermanssonResearch/Compatibility/FFBBPSelectedCounts.lean",
+        "Existing identified-set report contracts"
+      ],
+      "exit_gate": "Coverage theorem or explicitly scoped conditional result, no universal statistical estimator; separate FFBBP strict policy and receiving proof.",
+      "id": "N15",
+      "mandatory_discriminators": [
+        "Dependent samples mislabeled IID",
+        "Missing row/category or unknown label",
+        "Empty incompatible intersection",
+        "After-known freeze",
+        "Posterior mistaken for confidence set",
+        "Coverage without identification",
+        "Wrong multiplicity correction"
+      ],
+      "master_workorders": [
+        "EI-03",
+        "XCOMP-11"
+      ],
+      "proposed_paths": [
+        "PermanssonResearch/Identification/SetCoverage.lean",
+        "PermanssonResearch/Identification/FiniteCoverage.lean",
+        "verification/research/identification/coverage.py",
+        "verification/research/identification/checker.py",
+        "verification/research/test_identification_coverage.py",
+        "verification/research/test_identification_coverage_lean.py"
+      ],
+      "required_results": [
+        "Actual finite simultaneous coverage event under stated sampling assumptions",
+        "Intersection with simplex/structural constraints; nonemptiness only on stated event",
+        "Uniform property bound conditional on coverage and model correctness",
+        "Provenance/freeze and prospective versus retrospective distinction"
+      ],
+      "scope": "Finite synthetic categorical row samples under predeclared independently sampled design and actually identified label semantics. Use a proved conservative simultaneous coverage construction; keep independence, coverage and selection hypotheses explicit. No arbitrary observational or dependent-history identification.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
+        "I16"
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Simultaneous coverage and statistical assurance"
+    },
+    {
+      "depends_on": [
+        "N01",
+        "N03",
+        "N04",
+        "N10",
+        "N13",
+        "N15"
+      ],
+      "existing_provider_routes": [
+        "apps/permansson/application-successor/src/permansson_app/proof/evidence_consumer.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/origin.py",
+        "apps/permansson/application-successor/src/permansson_app/expert/nonfinite_contract.py",
+        "apps/permansson/application-successor/src/permansson_app/benchmark_candidate.py",
+        "apps/permansson/application-successor/src/permansson_app/single_worker.py",
+        "verification/research/composition/native_run.py",
+        "research/post_v201/compatibility/provider_assurance.v1.json"
+      ],
+      "exit_gate": "Qualified staged candidate on actual supported Linux runtime(s). No production activation, new workflow, new keys or new platform claim without separate scope-specific authority and installed qualification.",
+      "id": "N16",
+      "mandatory_discriminators": [
+        "Unresolved interval promoted",
+        "Wrong receipt subject/premise",
+        "Missing native provider",
+        "Forged signature/replay",
+        "Unknown capability",
+        "Partial DAG failure",
+        "Aggregate descendant budget bypass",
+        "Old registry changed",
+        "Unqualified OS/architecture",
+        "Changed historical source timing"
+      ],
+      "master_workorders": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "A-09",
+        "XCOMP-04",
+        "XCOMP-07",
+        "XCOMP-08"
+      ],
+      "proposed_paths": [
+        "apps/permansson/application-successor/src/permansson_app/engines/history_quotient.py",
+        "apps/permansson/application-successor/src/permansson_app/receipts/history_quotient.py",
+        "apps/permansson/application-successor/src/permansson_app/engines/ct_interval.py",
+        "apps/permansson/application-successor/src/permansson_app/receipts/ct_interval.py",
+        "apps/permansson/application-successor/src/permansson_app/engines/identified_model_set.py",
+        "apps/permansson/application-successor/src/permansson_app/receipts/identified_model_set.py",
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/ (versioned new mode contracts)",
+        "research/post_v201/next_integration/candidate_registry.v1.json",
+        "docs/operations/next_application_release_policy_candidate.md",
+        "apps/permansson/application-successor/tests/test_next_candidate_integration.py"
+      ],
+      "required_results": [
+        "Actual new R6/R7 and native finite graph subject/premise binding",
+        "Staged numeric, interval, conditional, evidence-only, receiving-Lean modes as distinct",
+        "Selected X1/AE wrappers and external replay regression, no duplicate solver",
+        "Bounded execution, consumer-owned proofs and origin policy, package resources and installed verification",
+        "Historical source importer lineage contract only where exact original evidence and permission resolved"
+      ],
+      "scope": "Expose only genuinely qualified finite/evidence/interval routes. Reuse merged proof consumer, origin, benchmark and native graph. Preserve released exact26+2 registry and legacy bytes. Add candidate versioned capability/mode selector, independent checkers, source-bound proof replay and nine-dimensional reports. General nonfinite PO and CT regimes are theorem-evidence only unless a separate executable subclass is proved. Domain import scope remains descriptive evidence hygiene; no real-world operational optimization.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
         "I11",
         "I17",
         "I18",
         "I19",
         "I20",
         "I21"
-      ]
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Integrated application candidate and successor registry staging"
     },
     {
+      "depends_on": [
+        "N09",
+        "N16"
+      ],
+      "existing_provider_routes": [
+        "PermanssonResearch.lean",
+        "research/post_v201/workorders.json",
+        "verification/research/assurance_qualification.py",
+        "verification/research/composition/native_qualification.py",
+        "Existing historical acceptance and release gates"
+      ],
+      "exit_gate": "All selected obligations actually qualified at frozen exact head/synthetic tree, then explicit owner merge and actual merged-main replay. Independent 45+11 acceptance, scholarly review, production release and Rust remain separately controlled.",
       "id": "N17",
-      "packages": [
+      "mandatory_discriminators": [
+        "Skipped/xfail/missing mandatory test",
+        "Stale synthetic commit",
+        "Source drift after qualification",
+        "Forged review",
+        "Wrong proof type",
+        "Compiler infrastructure failure mislabeled semantic rejection",
+        "Unqualified publication or active registry status"
+      ],
+      "master_workorders": [
+        "A-10",
+        "A-11",
+        "NOV",
+        "XCOMP-07",
+        "XCOMP-08"
+      ],
+      "proposed_paths": [
+        "research/post_v201/next_integration/qualification_scope.v1.json",
+        "research/post_v201/next_integration/effective_status.v1.json",
+        "verification/research/test_next_integration_qualification.py",
+        "paper2/addenda/generalized-dynamics-candidate/README.md",
+        "docs/research/GENERALIZED_DYNAMICS_CROSSWALK.md",
+        "apps/permansson/application-successor/IMPLEMENTATION_MANIFEST.json (additive reconciliation only)"
+      ],
+      "required_results": [
+        "Actual selected positive and negative proofs, full elaborated types and axiom audits",
+        "Full required regression and default/research builds, import coverage, source preservation",
+        "Selected cross-repo provider replay and source-bound semantic/installed-artifact checks",
+        "Theorem-to-source-to-application-to-prose crosswalk; explicit outstanding independent decisions"
+      ],
+      "scope": "One consolidated integration PR with coherent commits. Reconcile selected workorders and historical 45+11 criteria separately; freeze exact proof types, tests, provider and artifact digests. Prepare new manuscript addenda and next edition outline, not independent review or publication. Keep unresolved analytic research explicit, not disguised as passing scope.",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "successor_candidate_work_packages": [
         "I00",
         "I22",
         "I24",
         "I25",
         "I26",
         "I27"
-      ]
+      ],
+      "successor_status": "MERGED_AT_DECLARED_CANDIDATE_SCOPE_RECONCILE_RESIDUALS_AND_REPLAY",
+      "title": "Integrated verification, effective ledger and manuscript addenda"
     }
   ],
-  "inherited_slices": [
+  "original_xcomp": [
     {
-      "id": "XC-T01",
-      "packages": [
-        "I01",
-        "I04",
-        "I22"
-      ]
+      "acceptance": [
+        "Clean isolated source checkouts and actual dependency closure for selected provider revisions; compare exact commit/tree, Git blob/raw SHA256, toolchain and lock identities; retain historical pins and source/asset rights decisions.",
+        "Index candidate vs qualified vs accepted independently; obtain compiler-elaborated declaration census for selected scope; record missing environment as blocked.",
+        "Keep current-main, candidate, synthetic merge, historical selected-provider and historical release-source snapshots distinct. Record archive digests only after acquiring and hashing actual approved artifacts; no inferred package-to-source equivalence."
+      ],
+      "applies_to": [
+        "P0",
+        "A-02",
+        "A-07",
+        "A-09",
+        "NOV"
+      ],
+      "depends_on": [],
+      "id": "XCOMP-01",
+      "negative_controls": [
+        "Floating branch or wrong tree",
+        "Unlicensed redistribution",
+        "Missing provider closure",
+        "Prior green run attached to new head",
+        "Historical reference substituted for actual replay pin"
+      ],
+      "proposed_outputs": [
+        "research/post_v201/compatibility/source_snapshots.v1.json",
+        "research/post_v201/compatibility/provider_inventory.v1.json",
+        "research/post_v201/compatibility/RIGHTS_AND_SCOPE.md"
+      ],
+      "source_refs": [
+        "P01",
+        "P02",
+        "P03",
+        "P22",
+        "P23",
+        "P24",
+        "P25",
+        "Z02",
+        "Z04",
+        "Z10",
+        "Z11",
+        "E101",
+        "E201",
+        "E202",
+        "F01",
+        "F02",
+        "F03",
+        "F16",
+        "F17",
+        "Z01",
+        "Z06",
+        "Z12",
+        "Z13",
+        "Z14",
+        "Z15",
+        "E217",
+        "E223",
+        "E226",
+        "F21"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
+        "I00",
+        "I01"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Source and release census"
     },
     {
-      "id": "XC-T02",
-      "packages": [
+      "acceptance": [
+        "Each new mathematical obligation gets a source owner, exact statement/premise mapping, source status, chosen reuse mode, allowed scope and reason for any genuinely new bridge.",
+        "Keep independent rechecks even when algorithms are shared; do not make a filename or lexical match a proof equivalence.",
+        "Before each native milestone, perform a scoped provider audit covering existing theorem types, hypotheses, data domains, rights and current consumer needs. Owner labels are proposed stewardship, not transfer of ownership or exclusive implementation authority. Do not block unrelated native work on completion of the full five-repository catalogue."
+      ],
+      "applies_to": [
+        "M-01\u201308",
+        "AE-01\u201302",
+        "PD-01\u201302",
+        "NT-01\u201302",
+        "CT-00\u201305",
+        "PO-01\u201304",
+        "A-01\u201311",
+        "EI-01\u201303",
+        "NOV"
+      ],
+      "depends_on": [
+        "XCOMP-01"
+      ],
+      "id": "XCOMP-13",
+      "negative_controls": [
+        "Same name different type",
+        "Shared implementation counted as independent",
+        "Frozen provider rewritten",
+        "Scope broadened by citing a related theorem"
+      ],
+      "proposed_outputs": [
+        "research/post_v201/compatibility/provider_crosswalk.v1.json",
+        "research/post_v201/compatibility/REUSE_DECISIONS.md"
+      ],
+      "source_refs": [
+        "P01",
+        "P08",
+        "P09",
+        "P14",
+        "P22",
+        "P27",
+        "P29",
+        "P31",
+        "P33",
+        "P36",
+        "P39",
+        "Z02",
+        "E204",
+        "E207",
+        "E212",
+        "F04",
+        "F05",
+        "F06",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "P40",
+        "P41",
+        "E103",
+        "E104",
+        "E105",
+        "E218",
+        "E221",
+        "E222",
+        "E223",
+        "F20",
+        "F19"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
+        "I00",
+        "I01"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Provider ownership and anti-duplication audit"
+    },
+    {
+      "acceptance": [
+        "Define finite mathematical rationals as reduced strings with positive denominators, explicit kind/dimension/order, label identity, normalization and unit/time metadata. Count measures, probability, subprobability, intervals, signed rewards and typed model objects remain distinct.",
+        "Retain each native canonical-byte profile; independently decode, validate and encode supported subsets; bind source native-byte digest, typed subject, mapping version, target native-byte digest and exact conversion evidence.",
+        "Round-trip and independent native checker tests pass on all approved common fields; unsupported values do not silently coerce.",
+        "Use separate semantic and native-byte digests plus a versioned conversion witness. Schema-owned rational normalization rejects noncanonical strings and duplicate keys before mapping. Test UTF-16 versus code-point ordering, invalid surrogates, large metadata, and legitimate typed Boolean mappings without casting Booleans into integers. Preserve dimensions for zero-row matrices and explicit labeled permutations."
+      ],
+      "applies_to": [
+        "A-01",
+        "A-02",
+        "A-07",
+        "R5c-04",
+        "CT-05",
+        "PO-01",
+        "EI-01"
+      ],
+      "depends_on": [
+        "XCOMP-01"
+      ],
+      "id": "XCOMP-02",
+      "negative_controls": [
+        "Unicode key-order difference",
+        "Whitespace digest mismatch",
+        "JSON boolean where exact integer required",
+        "Float/NaN",
+        "Duplicate keys",
+        "Reordered state/action axes",
+        "Zero denominator",
+        "Invalid interval",
+        "Lost scale or raw mass",
+        "Noncanonical rational spelling",
+        "Unpaired Unicode surrogate",
+        "Invalid metadata integer",
+        "Null substituted for absent field",
+        "Zero-row dimension lost"
+      ],
+      "proposed_outputs": [
+        "research/post_v201/compatibility/schemas/exact_object.v1.schema.json",
+        "research/post_v201/compatibility/schemas/semantic_link.v1.schema.json",
+        "research/post_v201/compatibility/wire_vectors.v1.json",
+        "verification/research/test_xcomp_wire.py"
+      ],
+      "source_refs": [
+        "P10",
+        "P11",
+        "P15",
+        "P16",
+        "P29",
+        "Z02",
+        "E210",
+        "E211",
+        "F04",
+        "F06",
+        "E225",
+        "F20"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
+        "I02"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Typed exact object and wire correspondence"
+    },
+    {
+      "acceptance": [
+        "Record transitive axiom set separately from explicit typed antecedents and actual discharge evidence; receiver-owned policy must accept the proof mode, toolchain and complete dependency closure.",
+        "FFBBP strict named acceptance requires empty dependencies at its own pin; conventional category remains documentary; external conventional theorem cannot become a strict discharged premise by serialization.",
+        "Keep native numeric verification, native proof replay, Lean checked proof, authentication, human acceptance and empirical status distinct.",
+        "Use discriminated native numeric, native closed proof, native conditional proof, source-replayed Lean and receiving-environment Lean evidence variants; authentication and review are separate orthogonal overlays. Require Lean type/axiom fields only when an actual Lean assertion is claimed. Verify receiver-owned exact premise/discharge inventory; external evidence may remain external or conditional without becoming a local proof."
+      ],
+      "applies_to": [
+        "A-01",
+        "A-02",
+        "A-07",
+        "A-09",
+        "A-10",
+        "PO-02",
+        "EI-02",
+        "NOV"
+      ],
+      "depends_on": [
+        "XCOMP-01",
+        "XCOMP-02"
+      ],
+      "id": "XCOMP-12",
+      "negative_controls": [
+        "propext receipt claimed empty",
+        "Explicit premise dropped",
+        "Conditional receipt claimed closed",
+        "Unapproved theorem/axiom mode",
+        "Candidate marks itself accepted",
+        "Discovery output promoted to theorem",
+        "Native certificate forged as Lean evidence",
+        "Origin authentication mistaken for execution permission"
+      ],
+      "proposed_outputs": [
+        "research/post_v201/compatibility/foundational_policy.v1.json",
+        "research/post_v201/compatibility/schemas/authority.v1.schema.json",
+        "verification/research/test_xcomp_authority.py"
+      ],
+      "source_refs": [
+        "P08",
+        "P09",
+        "P38",
+        "Z02",
+        "Z09",
+        "E209",
+        "F01",
+        "F12",
+        "E221",
+        "E222",
+        "E223",
+        "F21"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
         "I02",
-        "I22"
-      ]
+        "I03"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Foundation, premise and authority policy"
     },
     {
-      "id": "XC-T03",
-      "packages": [
-        "I08",
-        "I22"
-      ]
-    },
-    {
-      "id": "XC-T04",
-      "packages": [
-        "I09",
-        "I22"
-      ]
-    },
-    {
-      "id": "XC-T05",
-      "packages": [
-        "I10",
-        "I16",
-        "I22"
-      ]
-    },
-    {
-      "id": "XC-T06",
-      "packages": [
-        "I06",
-        "I22"
-      ]
-    },
-    {
-      "id": "XC-T07",
-      "packages": [
-        "I06",
-        "I22"
-      ]
-    },
-    {
-      "id": "XC-T08",
-      "packages": [
+      "acceptance": [
+        "Reuse A-02 for origin and exact subject verification and A-01 for semantic transport; no parallel trust store. Consumer supplies expected proposition, original request, premises and policy before candidate verification.",
+        "Record mode-appropriate exact native goal and proof/receipt bytes, actual used antecedent identities, exact source closure, verifier binary identity, raw execution, limits and result. For Lean claims also record the full actual elaborated type and universe parameters. Typed correspondence theorem required for cross-mathematical entailment.",
+        "Independent graph verifier re-derives edge links; unresolved or conditional nodes cannot yield an unconditional result.",
+        "Freeze contract/schema and consumer expected-goal inventory before XCOMP-05 replay. The full qualification of theorem-bearing edges additionally requires actual provider replay and receiving proof; a schema-ready stage is not a proof-ready stage. Preserve used dependencies, asserted versus discharged antecedents and the exact theorem or native atom variant."
+      ],
+      "applies_to": [
+        "A-01",
+        "A-02",
+        "A-07",
+        "R5c-04",
+        "R5c-06"
+      ],
+      "depends_on": [
+        "XCOMP-02",
+        "XCOMP-12",
+        "XCOMP-13"
+      ],
+      "id": "XCOMP-04",
+      "negative_controls": [
+        "Same numeric answer wrong proposition",
+        "Native receipt format/status mismatch",
+        "Unused premise invented",
+        "Foreign source/proof/goal/policy digest",
+        "Cycle",
+        "Valid provider result with missing mathematical bridge",
+        "Proof schema requires fabricated Lean fields for native numeric receipt",
+        "Native zero exit promoted to established unconditional fact",
+        "Candidate approval chooses its own trust root"
+      ],
+      "proposed_outputs": [
+        "research/post_v201/compatibility/schemas/provider_receipt.v1.schema.json",
+        "research/post_v201/compatibility/schemas/theorem_binding.v1.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/proof/cross_provider_binding.py",
+        "verification/research/test_xcomp_receipts.py"
+      ],
+      "source_refs": [
+        "P08",
+        "P09",
+        "P10",
+        "P15",
+        "P16",
+        "P17",
+        "P38",
+        "Z03",
+        "Z08",
+        "Z09",
+        "E209",
+        "E210",
+        "E211",
+        "E215",
+        "E221",
+        "E222",
+        "E223",
+        "E227"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
+        "I02",
         "I03",
+        "I04"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Proof receipts and semantic entailment"
+    },
+    {
+      "acceptance": [
+        "Reuse/adapt Zeta23 isolated provider-audit approach; separate checkouts, pinned Lean/Lake/dependency closures and fresh artifact roots for Lean 4.33.0-rc2, 4.34.0 and 4.35.0; identify Encabulator Lean evidence environment per actual selected operation.",
+        "Reconstruct independent expected-type consumer per provider environment and audit all selected FQNs and transitive axiom sets; actual theorem transport established by rechecked explicit bridge in receiving environment or remains external evidence.",
+        "Verify the actual loaded source/object paths and dependency closure; reject foreign oleans or ambient import substitution. Do not upgrade toolchains or alter locks to make a bridge pass.",
+        "The actual Encabulator signed-Gram adapter recipe pins ZE; source citation ZG and current main Z are different snapshots. Rebuild under exact native recipe/compiler/dependency identities. Verify actual import resolution and source/object paths rather than only regex-derived import closure. Require receiving proof of the exact proposition for local authority; external evidence alone remains external."
+      ],
+      "applies_to": [
+        "P0",
+        "A-02",
+        "A-07",
+        "A-10"
+      ],
+      "depends_on": [
+        "XCOMP-01",
+        "XCOMP-04",
+        "XCOMP-12"
+      ],
+      "id": "XCOMP-05",
+      "negative_controls": [
+        "Cross-version olean",
+        "Dirty/shadow import",
+        "Wrong Mathlib revision",
+        "Toolchain alias mismatch",
+        "Stale compile or fake stdout",
+        "Compiler unavailable treated as pass",
+        "Historical source reference used as replay pin",
+        "Ambient package resolution outside selected closure"
+      ],
+      "proposed_outputs": [
+        "research/post_v201/compatibility/toolchain_matrix.v1.json",
+        "verification/research/xcomp/provider_replay.py",
+        "verification/research/test_xcomp_provider_replay.py"
+      ],
+      "source_refs": [
+        "P23",
+        "P24",
+        "P25",
+        "Z02",
+        "Z03",
+        "Z04",
+        "Z05",
+        "Z10",
+        "Z11",
+        "F16",
+        "F17",
+        "F01",
+        "E207",
+        "E208",
+        "Z12",
+        "Z13",
+        "Z14",
+        "Z15",
+        "E224",
+        "E226"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
+        "I04"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Isolated cross-toolchain replay"
+    },
+    {
+      "acceptance": [
+        "Reflect exact affine-normalized max/inequality problem to min/equality/slack form; prove forward and inverse feasible mappings, objective sign/offset, dual and Farkas multiplier mapping, original variable identity. Reuse Permansson soundness and independent checker.",
+        "For matrix/Gram operations compare full object, row order, sign, norm, field and exact coordinate mapping. Preserve original proof scope, including zero-gap/masking and tied optima.",
+        "No native Encabulator LP unbounded result promoted into old Permansson optimal/Farkas envelope; new mode requires own proof and release contract.",
+        "Recompute every transformed row, slack column, offset, sign, original bound, state/variable label and inverse mapping from the consumer-owned original input in an independent checker; never trust producer-transformed A, b, c. Check both primal and dual directions and Farkas sign/strictness. For Node planner, reject if n+m>24 or row count>24; compute exact intersection with each other provider policy (do not assume their limits match). Preserve unsupported zero-row/empty-dimension behavior and source order.",
+        "Use actual PortableLinear generic predicates and soundness theorems at their pinned scope; distinguish these from native Rust implementation refinement. Keep separate E1 bounded arithmetic, E2 wide arithmetic, Node proposal, Rust replay and Lean consumer routes."
+      ],
+      "applies_to": [
+        "M-02",
+        "M-07\u201308",
+        "A-01",
+        "A-03\u201304",
+        "R3",
+        "R6",
+        "CT-05"
+      ],
+      "depends_on": [
+        "XCOMP-02",
+        "XCOMP-04",
+        "XCOMP-13"
+      ],
+      "id": "XCOMP-03",
+      "negative_controls": [
+        "Wrong sign or offset",
+        "Slack omission or row permutation",
+        "Foreign LP same objective",
+        "Tied optimum forced equal to local solver",
+        "False Farkas",
+        "Overflow or failed search claimed infeasible",
+        "Wrong Gram matrix or mask",
+        "Valid Permansson LP with expanded slack dimension exceeding Node cap",
+        "Equality split or upper bound omitted",
+        "Unverified transformed model digest",
+        "Signed Gram component mistaken for full operator",
+        "Valid zero-row problem with lost column dimension"
+      ],
+      "proposed_outputs": [
+        "PermanssonResearch/ApplicationBridge/ExternalLPStandardForm.lean",
+        "research/post_v201/compatibility/LP_AND_ALGEBRA_CORRESPONDENCE.md",
+        "verification/research/test_xcomp_lp.py",
+        "verification/research/test_xcomp_algebra.py"
+      ],
+      "source_refs": [
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P36",
+        "P37",
+        "E101",
+        "E102",
+        "E201",
+        "E204",
+        "E205",
+        "E206",
+        "E207",
+        "E208",
+        "E216",
+        "P40",
+        "P41",
+        "E103",
+        "E104",
+        "E105",
+        "E218",
+        "E219",
+        "E220",
+        "E221",
+        "E222",
+        "E223",
+        "E225",
+        "E227",
+        "Z12",
+        "Z15"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
         "I06",
-        "I22"
-      ]
+        "I07"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Arithmetic, matrix, LP and certificate correspondence"
     },
     {
-      "id": "XC-T09",
-      "packages": [
+      "acceptance": [
+        "Optional explicit local backend for bounded neutral finite computations; v1 compatibility/reference path and v2 selected provider are separately pinned, package aliases distinct; no silent overflow fallback or implicit source download.",
+        "Start exact LP witness verification and generic matrix arithmetic; validate fixed-width limits and proposed interval primitive (including exp) against independent exact/enclosure checker; CT-05 retains its own full series, tail and actual-law correspondence.",
+        "One outer budget across child processes and verifier; measure aggregate CPU/memory, work, bytes and process cleanup; do not treat package SDK timeout as whole-run isolation.",
+        "Installed wheel/sdist tests outside checkout; no new active registry until A-09.",
+        "Implement separate explicitly selected modes: E1 checked finite arithmetic/factors (no LP solve claim), E2 finite/wide or optional metered arithmetic, Node LP proposal and independently invoked Rust replay through pinned binary/SDK. Do not treat crate installation as supplying Node or Lean, and do not infer an SDK install from a crate release.",
+        "For Interval::exp qualify the zero input, <=-127 coarse bracket, negative reciprocal, positive tail ratio, endpoint monotonicity and representability; prove actual scalar enclosure in receiving contract. CT-05 retains independent normalized Poisson tail and signed score bounds. Coarse lower endpoint zero does not establish a strict positive numerical bound.",
+        "Aggregate CPU/memory enforcement must cover descendants (not per-process RLIMIT or SDK timeout alone). If a supported installed platform lacks enforceable aggregate accounting or bounded process creation, do not admit that backend. Require separate CPU/work, peak memory, combined outputs, process lifetime and cancellation evidence."
+      ],
+      "applies_to": [
+        "A-03",
+        "A-04",
+        "CT-05",
+        "R7",
+        "R5c-05",
+        "A-08"
+      ],
+      "depends_on": [
+        "XCOMP-03",
+        "XCOMP-05"
+      ],
+      "id": "XCOMP-06",
+      "negative_controls": [
+        "Invalid binary",
+        "Wrong package generation",
+        "Intermediate overflow",
+        "Unbounded witness unsupported",
+        "Resource exhaustion hidden as no solution",
+        "Interval straddles threshold",
+        "Nested budget reset",
+        "Unqualified platform",
+        "Two workers individually under limit but jointly over budget",
+        "Coarse exp lower bound zero used to certify strict positivity",
+        "Node planner unavailable but core crate installed",
+        "Child escapes process group or survives cancellation"
+      ],
+      "proposed_outputs": [
+        "apps/permansson/application-successor/src/permansson_app/federation/encabulator_candidate.py",
+        "research/post_v201/compatibility/encabulator_backend_profile.v1.json",
+        "verification/research/test_xcomp_backend.py"
+      ],
+      "source_refs": [
+        "P12",
+        "P13",
+        "P18",
+        "P19",
+        "P21",
+        "E101",
+        "E102",
+        "E201",
+        "E202",
+        "E203",
+        "E204",
+        "E210",
+        "E212",
+        "E213",
+        "E214",
+        "E103",
+        "E104",
+        "E105",
+        "E218",
+        "E219",
+        "E220",
+        "E225",
+        "E227"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
+        "I05",
+        "I06",
         "I07",
-        "I22"
-      ]
+        "I13",
+        "I21"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Encabulator backend candidate and interval reuse"
     },
     {
-      "id": "XC-T10",
-      "packages": [
-        "I13",
-        "I22"
-      ]
+      "acceptance": [
+        "Exact shared finite data: preserve atom labels, multiplicities, weights and positive total; normalized probability is aggregated weight divided by total, distinct from raw/subprobability mass.",
+        "Prove pointwise atom/event correspondence, pushforward, conditioning and normalized channel composition on supported finite domains. FFBBP RatioEq is cross-product equality, not structural equality; prove scaling/splitting invariance of represented law.",
+        "Do not encode zero forward vector or killed law as FFBBP normalized Law; use separate raw finite nonnegative mass type.",
+        "Without confirmed source-reuse rights, use independently authored mathematical correspondence and fixture exchange, not vendored FFBBP proof code.",
+        "Prove aggregation of repeated labels over an explicitly distinct complete finite label domain. Keep a separate raw-mass carrier; conversion to normalized FFBBP Law is permitted only at positive total, and inverse representation preserves probability equivalence not raw weights. Treat noncommensurate real weights, signed scores and zero mass as distinct unsupported/other types.",
+        "FFBBP FiniteVariation.variationHalfL1 is the exact normalized finite TV route; common support and actual aggregation must be checked before mapping to a Permansson real measure."
+      ],
+      "applies_to": [
+        "PO-01",
+        "PO-02",
+        "R5c-02",
+        "R5c-03",
+        "R3",
+        "PD-01",
+        "EI-01"
+      ],
+      "depends_on": [
+        "XCOMP-02",
+        "XCOMP-12",
+        "XCOMP-13"
+      ],
+      "id": "XCOMP-09",
+      "negative_controls": [
+        "All-zero counts normalized",
+        "Duplicate labels dropped",
+        "Zero mass default treated as posterior",
+        "Subprobability renormalized",
+        "Different normalizers",
+        "Missing support or index mapping",
+        "Independent-product theorem used on dependent law",
+        "Distinctness of input labels assumed despite repeated rows",
+        "Positive normalization used to discard raw survival mass",
+        "Full-L1 versus half-L1 confused"
+      ],
+      "proposed_outputs": [
+        "PermanssonResearch/Compatibility/FFBBPFiniteLaw.lean",
+        "research/post_v201/compatibility/FFBBP_FINITE_LAW_CORRESPONDENCE.md",
+        "verification/research/test_xcomp_finite_law.py"
+      ],
+      "source_refs": [
+        "F04",
+        "F05",
+        "F06",
+        "F09",
+        "F10",
+        "F11",
+        "F14",
+        "P06",
+        "P29",
+        "P31",
+        "P39",
+        "F20",
+        "F21"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
+        "I08"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "FFBBP finite probability-law correspondence"
+    },
+    {
+      "acceptance": [
+        "Bind actual observe-first vs after-transition chronology including initial observation, terminal reward and hidden monitor; exact finite Bayes update only for positive denominator.",
+        "Show finite conditional/history event correspondence and declared TV normalization; distinguish observation/readout equivalence, predictive signatures over admissible labels, and stable quotient intertwinement.",
+        "Preserve complete continuation legality, optional blind outcome, impossible finite observations, pointwise vs almost-sure feasibility. General standard-Borel disintegration remains PO-02 with actual joint measurability and a.e. versions.",
+        "FFBBP productVariationBound is additive and channelVariationBound compares a common channel. Use the independent product premise or actual conditional-kernel history law before invoking any sharper Permansson common-mass budget. For R5c actual-law optimality require nonnegative forward mass, exact source-admitted menus, correct root sum, attained feasible trees, and independently bound actual terminal/monitor law; signed values may be negative."
+      ],
+      "applies_to": [
+        "R5c-02",
+        "R5c-03",
+        "PD-01",
+        "PD-02",
+        "PO-01\u201304",
+        "NT-02"
+      ],
+      "depends_on": [
+        "XCOMP-09",
+        "XCOMP-04"
+      ],
+      "id": "XCOMP-10",
+      "negative_controls": [
+        "Same observation different hidden menu",
+        "Impossible branch normalized",
+        "Changed observation timing",
+        "Future/hidden information read",
+        "Same baseline different intervention labels",
+        "Same readout different monitor",
+        "IID bound applied to controlled dependent prefix",
+        "Nonatomic singleton discarded",
+        "Common-channel contraction applied to changing channels",
+        "Correct optimum value but wrong selected terminal law",
+        "Blind value subtraction with absent blind policy"
+      ],
+      "proposed_outputs": [
+        "PermanssonResearch/Compatibility/FFBBPObservation.lean",
+        "research/post_v201/compatibility/HISTORY_AND_INFORMATION_CONTRACT.md",
+        "verification/research/test_xcomp_observation_history.py"
+      ],
+      "source_refs": [
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P30",
+        "P31",
+        "P32",
+        "P33",
+        "P39",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F10",
+        "F11",
+        "F12",
+        "F20"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
+        "I09",
+        "I14",
+        "I15"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Observation/history/monitor correspondence"
+    },
+    {
+      "acceptance": [
+        "Map observation-law fibers and identified-set membership, coarsening inclusion, finite event bounds and statistical limitations to actual typed model/property semantics. Retain all quotient-soundness and support assumptions.",
+        "Identified set, posterior, confidence region, finite sample and declared model family are distinct. Coverage and selection require separate proof; empty domain is invalid/incompatible/unresolved, never vacuous positive margin.",
+        "Reuse public abstract FFBBP limits and OPICA assurance conventions only at literal scope; no private runtime, operational inference or new real-world model promotion.",
+        "Map actual FFBBP.StructuralFoundations theorem types and explicit hypotheses; observation-law identity must use represented law, not count-list bytes or a single readout. Preserve finite signed integer interval restrictions and prove separate coverage/selection claims; G-series planning descriptions are not theorem evidence."
+      ],
+      "applies_to": [
+        "PD-01\u201302",
+        "NT-02",
+        "A-06",
+        "EI-01\u201303",
+        "NOV"
+      ],
+      "depends_on": [
+        "XCOMP-09",
+        "XCOMP-10",
+        "XCOMP-04"
+      ],
+      "id": "XCOMP-11",
+      "negative_controls": [
+        "Equal baseline law implies causal identity",
+        "Missing quotient premise",
+        "Sample declared exhaustive",
+        "Opposite effects marked directional",
+        "Empty set certified",
+        "After-known selection",
+        "Fixed finite counterexample promoted to general statistical law",
+        "Same normalized probability with different count scaling treated as different observation law",
+        "Integer interval result promoted to unrestricted real minimax"
+      ],
+      "proposed_outputs": [
+        "PermanssonResearch/Compatibility/FFBBPIdentification.lean",
+        "research/post_v201/compatibility/IDENTIFICATION_ASSURANCE_CROSSWALK.md",
+        "verification/research/test_xcomp_identification.py"
+      ],
+      "source_refs": [
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F18",
+        "P33",
+        "P34",
+        "P35",
+        "Z07",
+        "Z08",
+        "Z09",
+        "F19",
+        "F20",
+        "F21"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
+        "I10",
+        "I16"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Identification, statistical uncertainty and assurance"
+    },
+    {
+      "acceptance": [
+        "Selected cross-provider test suite includes original baseline regression, two-generation exact arithmetic and normalized laws, finite LP with independently checked original solution, theorem/premise/status mutations, and shared resource policy.",
+        "Execute both producer and receiving consumer evidence under actual pin; absence/skips/failures are not PASS. One neutral finite mathematical integration pipeline only; no real-world operational optimization.",
+        "Run regression gates at PR and actual merged source for each changed repository, plus frozen integration consumer tests (Zeta OPICA provider unchanged or separately qualified successor).",
+        "The full portfolio dependency graph remains conservative. For a selected narrow tuple, freeze the consumer-owned applicable work orders, stage-specific tasks, mandatory test IDs, dependency closure and unsupported exclusions before execution; do not require unrelated future tracks or permit missing required controls to be waived. Record explicit blockers.",
+        "Use the separate tuple catalogue in U6.1 and new machine-readable register. Each candidate execution is separate from activation, actual merge replay, installed artifact and release admission. Include legacy provider compatibility and affected reverse-dependency regression."
+      ],
+      "applies_to": [
+        "R5c-04\u201306",
+        "R6",
+        "R7",
+        "A-02",
+        "A-07",
+        "A-08",
+        "A-09"
+      ],
+      "depends_on": [
+        "XCOMP-05",
+        "XCOMP-06",
+        "XCOMP-09",
+        "XCOMP-10",
+        "XCOMP-11"
+      ],
+      "id": "XCOMP-07",
+      "negative_controls": [
+        "Unmatched result digest",
+        "Lost explicit antecedent",
+        "Fake independent checker",
+        "Budget bypass",
+        "Historical release mutation",
+        "Failed dependency reused",
+        "Unexpected network or private input",
+        "All portfolio tasks forced as prerequisite to native R5",
+        "Missing mandatory edge test relabeled nonapplicable after failure",
+        "Selected scope changed after results"
+      ],
+      "proposed_outputs": [
+        "research/post_v201/compatibility/acceptance_matrix.v1.json",
+        "research/post_v201/compatibility/fixture_manifest.v1.json",
+        "verification/research/test_xcomp_integration.py"
+      ],
+      "source_refs": [
+        "P04",
+        "P06",
+        "P08",
+        "P09",
+        "P13",
+        "P18",
+        "P19",
+        "Z02",
+        "Z03",
+        "Z08",
+        "E209",
+        "E210",
+        "F01",
+        "F02",
+        "P28",
+        "E215",
+        "E221",
+        "E223",
+        "F20"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
+        "I04",
+        "I05",
+        "I22",
+        "I27"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Cross-repository integration and regression qualification"
+    },
+    {
+      "acceptance": [
+        "Per provider/version/capability/mode/platform/axiom policy support matrix with exact installed artifact, independent expected subject and source-bound test evidence. No claim all mathematical types are interchangeable.",
+        "Coordinate A-09 reviewed registry/release/workflow transition; stage source and tests without active changes, obtain required authority, then qualify actual merged artifact. Backward compatibility is tested on immutable legacy consumer fixtures.",
+        "Every later source/version change runs affected compatibility obligations or explicitly disables unsupported tuple. Preserve previous releases, accepted evidence and independent review separation.",
+        "Compatibility identity includes producer AND receiver repositories/commits/trees, selected provider binary/package/closure, both native wire profiles, bridge version, exact expected subject/goal, policy/axiom sets, declared domain, mode, platform/architecture and measured resource profile. On changed dependencies, requalify every affected tuple and reverse consumer; unknown impact is fail-closed.",
+        "Stage A-09 candidate policy and test it before activation. Only after separate authorization and actual integration/merged-source/installed-artifact replay is the tuple eligible for a release decision. A policy candidate pass is not approval."
+      ],
+      "applies_to": [
+        "A-07",
+        "A-08",
+        "A-09",
+        "A-10",
+        "A-11",
+        "NOV"
+      ],
+      "depends_on": [
+        "XCOMP-07"
+      ],
+      "id": "XCOMP-08",
+      "negative_controls": [
+        "Floating latest dependency",
+        "Deprecated provider silently upgraded",
+        "Old 26-profile allowlist relaxed",
+        "Cross-version receipt accepted without replay",
+        "Unreviewed workflow/pin/rights change",
+        "Unqualified successor promoted",
+        "Receiver source changed without requalification",
+        "Dependency lock changed under same package version",
+        "Candidate qualification made dependent on its own activation"
+      ],
+      "proposed_outputs": [
+        "research/post_v201/compatibility/release_compatibility.v1.json",
+        "research/post_v201/compatibility/COMPATIBILITY_POLICY.md",
+        "docs/operations/xcomp_release_policy_candidate.md"
+      ],
+      "source_refs": [
+        "P19",
+        "P20",
+        "P21",
+        "P26",
+        "P38",
+        "Z02",
+        "Z04",
+        "E202",
+        "E203",
+        "F01",
+        "F03",
+        "E223",
+        "E226",
+        "F21"
+      ],
+      "status": "PLANNED",
+      "successor_candidate_work_packages": [
+        "I20",
+        "I21",
+        "I22",
+        "I23",
+        "I27"
+      ],
+      "successor_status": "RECONCILE_EACH_ORIGINAL_OBLIGATION_AT_I00_NOT_AUTOMATICALLY_CLOSED",
+      "title": "Versioned qualification, releases and continuing compatibility"
     }
-  ]
+  ],
+  "path_dispositions": [
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/baseline.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I00",
+      "proposed": "research/post_v201/unified_integration/baseline.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/effective_status.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I00",
+      "proposed": "research/post_v201/unified_integration/effective_status.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/obligation_crosswalk.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I00",
+      "proposed": "research/post_v201/unified_integration/obligation_crosswalk.v2.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/unified_source_census.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I00",
+      "proposed": "verification/research/unified_source_census.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_unified_source_census.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I00",
+      "proposed": "verification/research/test_unified_source_census.py"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/source_inventory.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I01",
+      "proposed": "research/post_v201/compatibility/source_inventory.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/provider_ownership.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I01",
+      "proposed": "research/post_v201/compatibility/provider_ownership.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/release_sources.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I01",
+      "proposed": "research/post_v201/compatibility/release_sources.v2.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_unified_provider_census.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I01",
+      "proposed": "verification/research/test_unified_provider_census.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I02",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/typed_exchange.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I02",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/typed_exchange.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/provider_execution.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I02",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/provider_execution.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/foundational_policy.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I02",
+      "proposed": "research/post_v201/compatibility/foundational_policy.v2.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_unified_wire_authority.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I02",
+      "proposed": "verification/research/test_unified_wire_authority.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/proof/subject_binding_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I03",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/proof/subject_binding_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/proof/receiving_execution_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I03",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/proof/receiving_execution_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/federation/trust_policy_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I03",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/federation/trust_policy_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/federation/provider_registry_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I03",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/federation/provider_registry_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/proof_execution_receipt.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I03",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/proof_execution_receipt.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/tests/test_subject_binding_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I03",
+      "proposed": "apps/permansson/application-successor/tests/test_subject_binding_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/tests/test_provider_origin_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I03",
+      "proposed": "apps/permansson/application-successor/tests/test_provider_origin_v2.py"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/toolchain_matrix.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I04",
+      "proposed": "research/post_v201/compatibility/toolchain_matrix.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/provider_replay_matrix.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I04",
+      "proposed": "research/post_v201/compatibility/provider_replay_matrix.v2.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/xcomp/replay_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I04",
+      "proposed": "verification/research/xcomp/replay_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/xcomp/closure_audit_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I04",
+      "proposed": "verification/research/xcomp/closure_audit_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_provider_replay_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I04",
+      "proposed": "verification/research/test_provider_replay_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/federation/aggregate_budget_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I05",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/federation/aggregate_budget_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/federation/worker_supervisor_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I05",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/federation/worker_supervisor_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/federation/platform_contract_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I05",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/federation/platform_contract_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I05",
+      "proposed": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_provider_process_tree.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I05",
+      "proposed": "verification/research/test_provider_process_tree.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/federation/encabulator_candidate_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I06",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/federation/encabulator_candidate_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/federation/provider_artifacts_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I06",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/federation/provider_artifacts_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/external_arithmetic.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I06",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/external_arithmetic.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/encabulator_backend_profile.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I06",
+      "proposed": "research/post_v201/compatibility/encabulator_backend_profile.v2.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_installed_encabulator_candidate.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I06",
+      "proposed": "verification/research/test_installed_encabulator_candidate.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_external_certificate_scope_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I06",
+      "proposed": "verification/research/test_external_certificate_scope_v2.py"
+    },
+    {
+      "actual_paths": [
+        "PermanssonResearch/Compatibility/ExternalExpEnclosure.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I07",
+      "proposed": "PermanssonResearch/Compatibility/ExternalExpEnclosure.lean"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/federation/exp_enclosure_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I07",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/federation/exp_enclosure_v2.py"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/exp_correspondence.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I07",
+      "proposed": "research/post_v201/compatibility/exp_correspondence.v2.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_external_exp_enclosure.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I07",
+      "proposed": "verification/research/test_external_exp_enclosure.py"
+    },
+    {
+      "actual_paths": [
+        "PermanssonResearch/Compatibility/FiniteLawCorrespondenceV2.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I08",
+      "proposed": "PermanssonResearch/Compatibility/FiniteLawCorrespondenceV2.lean"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/finite_law_contract.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I08",
+      "proposed": "research/post_v201/compatibility/finite_law_contract.v2.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/federation/finite_law_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I08",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/federation/finite_law_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_finite_law_correspondence_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I08",
+      "proposed": "verification/research/test_finite_law_correspondence_v2.py"
+    },
+    {
+      "actual_paths": [
+        "PermanssonResearch/Compatibility/FFBBPObservation.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I09",
+      "proposed": "PermanssonResearch/Compatibility/FFBBPObservation.lean"
+    },
+    {
+      "actual_paths": [
+        "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I09",
+      "proposed": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/history_information_contract.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I09",
+      "proposed": "research/post_v201/compatibility/history_information_contract.v2.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_xcomp_observation_history_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I09",
+      "proposed": "verification/research/test_xcomp_observation_history_v2.py"
+    },
+    {
+      "actual_paths": [
+        "PermanssonResearch/Compatibility/FFBBPIdentification.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I10",
+      "proposed": "PermanssonResearch/Compatibility/FFBBPIdentification.lean"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/identification_assurance.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I10",
+      "proposed": "research/post_v201/compatibility/identification_assurance.v2.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_xcomp_identification_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I10",
+      "proposed": "verification/research/test_xcomp_identification_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/__init__.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I11",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/composition_v2/__init__.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/graph.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I11",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/composition_v2/graph.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/receivers.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I11",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/composition_v2/receivers.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/composition_graph.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I11",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/composition_graph.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/tests/test_composition_graph_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I11",
+      "proposed": "apps/permansson/application-successor/tests/test_composition_graph_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/tests/test_composition_graph_v2.py",
+        "apps/permansson/application-successor/tests/test_registered_graph_v2.py"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I11",
+      "proposed": "verification/research/test_composition_receiving_v2.py"
+    },
+    {
+      "actual_paths": [
+        "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I12",
+      "proposed": "PermanssonResearch/Composition/EquilibriumPropertyPortV2.lean"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/r6.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I12",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/composition_v2/r6.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/proof/equilibrium_path_v2.py"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I12",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/proof/equilibrium_transport_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_equilibrium_path_v2.py",
+        "apps/permansson/application-successor/tests/test_registered_graph_v2.py"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I12",
+      "proposed": "apps/permansson/application-successor/tests/test_r6_composition_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_equilibrium_path_v2.py",
+        "verification/research/unified_installed_qualification.py"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I12",
+      "proposed": "verification/research/test_r6_actual_law_v2.py"
+    },
+    {
+      "actual_paths": [
+        "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I13",
+      "proposed": "PermanssonResearch/Composition/ContinuousTimeIntervalPortV2.lean"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/r7.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I13",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/composition_v2/r7.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/proof/clock_margin_v2.py"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I13",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/proof/ct_interval_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/ct_composition.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I13",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/ct_composition.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/tests/test_r7_composition_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I13",
+      "proposed": "apps/permansson/application-successor/tests/test_r7_composition_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_clock_margin_v2.py",
+        "verification/research/unified_installed_qualification.py"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I13",
+      "proposed": "verification/research/test_ct_actual_interval_v2.py"
+    },
+    {
+      "actual_paths": [
+        "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I14",
+      "proposed": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/proof/history_quotient_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I14",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/proof/history_quotient_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/receipts/history_evidence_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I14",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/receipts/history_evidence_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_history_quotient_reflection_v2.py"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I14",
+      "proposed": "apps/permansson/application-successor/tests/test_history_quotient_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_history_quotient_reflection_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I14",
+      "proposed": "verification/research/test_history_quotient_reflection_v2.py"
+    },
+    {
+      "actual_paths": [
+        "PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I15",
+      "proposed": "PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/proof/belief_law_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I15",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/proof/belief_law_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/belief.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I15",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/composition_v2/belief.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/belief_law_evidence.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I15",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/belief_law_evidence.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_belief_receiving_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I15",
+      "proposed": "verification/research/test_belief_receiving_v2.py"
+    },
+    {
+      "actual_paths": [
+        "PermanssonResearch/ApplicationBridge/IdentifiedSetReceiptV2.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I16",
+      "proposed": "PermanssonResearch/ApplicationBridge/IdentifiedSetReceiptV2.lean"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/proof/identified_set_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I16",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/proof/identified_set_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/identified_set.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I16",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/composition_v2/identified_set.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/identified_set_evidence.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I16",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/identified_set_evidence.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I16",
+      "proposed": "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_coverage_correspondence_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I16",
+      "proposed": "verification/research/test_coverage_correspondence_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/benchmarks_v2/__init__.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I17",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/benchmarks_v2/__init__.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/benchmarks_v2/source_contract.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I17",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/benchmarks_v2/source_contract.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/benchmark_candidate.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I17",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/benchmark_candidate.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_benchmark_installed_v2.py"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I17",
+      "proposed": "apps/permansson/application-successor/tests/test_benchmark_installed_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_benchmark_installed_v2.py",
+        "verification/research/unified_installed_qualification.py"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I17",
+      "proposed": "verification/research/test_benchmark_receiving_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/expert/theorem_evidence_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I18",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/expert/theorem_evidence_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/expert/typed_premises_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I18",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/expert/typed_premises_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/nonfinite_expert.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I18",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/nonfinite_expert.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/nonfinite_evidence_catalog.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I18",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/nonfinite_evidence_catalog.v2.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/tests/test_nonfinite_evidence_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I18",
+      "proposed": "apps/permansson/application-successor/tests/test_nonfinite_evidence_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/domain/lineage_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I19",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/domain/lineage_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/domain/transform_manifest_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I19",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/domain/transform_manifest_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/domain/semantic_v2/__init__.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I19",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/domain/semantic_v2/__init__.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/source_lineage.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I19",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/source_lineage.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I19",
+      "proposed": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_neutral_source_provenance_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I19",
+      "proposed": "verification/research/test_neutral_source_provenance_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/successor_candidate_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I20",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/successor_candidate_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/candidate_registry_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I20",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/candidate_registry_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/candidate_reports_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I20",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/candidate_reports_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I20",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/successor_candidate_request.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I20",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/successor_candidate_request.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/successor_candidate_result.v2.schema.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I20",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/data/schemas/successor_candidate_result.v2.schema.json"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I20",
+      "proposed": "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py",
+        "apps/permansson/application-successor/tests/test_packaging_metadata.py",
+        "apps/permansson/application-successor/tests/test_inventory.py"
+      ],
+      "disposition": "IMPLEMENTED_AT_VERSIONED_PATHS",
+      "package": "I20",
+      "proposed": "apps/permansson/application-successor/tests/test_candidate_legacy_regression_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/unified_installed_qualification.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I21",
+      "proposed": "verification/research/unified_installed_qualification.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_unified_installed_qualification.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I21",
+      "proposed": "verification/research/test_unified_installed_qualification.py"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/platform_matrix.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I21",
+      "proposed": "research/post_v201/unified_integration/platform_matrix.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/artifact_scope.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I21",
+      "proposed": "research/post_v201/unified_integration/artifact_scope.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/acceptance_matrix.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I22",
+      "proposed": "research/post_v201/compatibility/acceptance_matrix.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/fixture_manifest.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I22",
+      "proposed": "research/post_v201/compatibility/fixture_manifest.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/release_compatibility.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I22",
+      "proposed": "research/post_v201/compatibility/release_compatibility.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I22",
+      "proposed": "research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md"
+    },
+    {
+      "actual_paths": [
+        "verification/research/xcomp/qualify_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I22",
+      "proposed": "verification/research/xcomp/qualify_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_xcomp_integration_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I22",
+      "proposed": "verification/research/test_xcomp_integration_v2.py"
+    },
+    {
+      "actual_paths": [
+        "docs/operations/unified_release_policy_candidate_v2.md"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I23",
+      "proposed": "docs/operations/unified_release_policy_candidate_v2.md"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/release_policy_candidate.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I23",
+      "proposed": "research/post_v201/unified_integration/release_policy_candidate.v2.json"
+    },
+    {
+      "actual_paths": [
+        "docs/operations/unified_workflow_candidate/manifest.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I23",
+      "proposed": "docs/operations/unified_workflow_candidate/manifest.json"
+    },
+    {
+      "actual_paths": [
+        "docs/operations/unified_workflow_candidate/qualification.yml"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I23",
+      "proposed": "docs/operations/unified_workflow_candidate/qualification.yml"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_unified_policy_transition_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I23",
+      "proposed": "verification/research/test_unified_policy_transition_v2.py"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/certification_target.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I24",
+      "proposed": "research/post_v201/unified_integration/certification_target.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/case_evidence_crosswalk.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I24",
+      "proposed": "research/post_v201/unified_integration/case_evidence_crosswalk.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/review_decision_schema.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I24",
+      "proposed": "research/post_v201/unified_integration/review_decision_schema.v2.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/historical_case_dossier_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I24",
+      "proposed": "verification/research/historical_case_dossier_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_historical_case_dossier_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I24",
+      "proposed": "verification/research/test_historical_case_dossier_v2.py"
+    },
+    {
+      "actual_paths": [
+        "research/novelty/statement_catalog.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I25",
+      "proposed": "research/novelty/statement_catalog.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/novelty/literature_register.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I25",
+      "proposed": "research/novelty/literature_register.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/novelty/theorem_crosswalk.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I25",
+      "proposed": "research/novelty/theorem_crosswalk.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/novelty/prior_art_comparison.md"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I25",
+      "proposed": "research/novelty/prior_art_comparison.md"
+    },
+    {
+      "actual_paths": [
+        "research/novelty/novelty_boundaries.md"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I25",
+      "proposed": "research/novelty/novelty_boundaries.md"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_novelty_catalog_integrity_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I25",
+      "proposed": "verification/research/test_novelty_catalog_integrity_v2.py"
+    },
+    {
+      "actual_paths": [
+        "paper2/next-edition-candidate/main.tex"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I26",
+      "proposed": "paper2/next-edition-candidate/main.tex"
+    },
+    {
+      "actual_paths": [
+        "paper2/next-edition-candidate/indices/statement_index.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I26",
+      "proposed": "paper2/next-edition-candidate/indices/statement_index.json"
+    },
+    {
+      "actual_paths": [
+        "paper2/next-edition-candidate/indices/source_crosswalk.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I26",
+      "proposed": "paper2/next-edition-candidate/indices/source_crosswalk.json"
+    },
+    {
+      "actual_paths": [
+        "paper2/next-edition-candidate/appendices/compatibility.tex"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I26",
+      "proposed": "paper2/next-edition-candidate/appendices/compatibility.tex"
+    },
+    {
+      "actual_paths": [
+        "docs/reference/next-edition-candidate/README.md"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I26",
+      "proposed": "docs/reference/next-edition-candidate/README.md"
+    },
+    {
+      "actual_paths": [
+        "docs/reference/next-edition-candidate/source_catalog.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I26",
+      "proposed": "docs/reference/next-edition-candidate/source_catalog.json"
+    },
+    {
+      "actual_paths": [],
+      "disposition": "SOURCE_PATH_PENDING",
+      "package": "I26",
+      "proposed": "research/post_v201/unified_integration/publication_candidate.v2.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_next_edition_concordance.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I26",
+      "proposed": "verification/research/test_next_edition_concordance.py"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/qualification_scope.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I27",
+      "proposed": "research/post_v201/unified_integration/qualification_scope.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/control_crosswalk.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I27",
+      "proposed": "research/post_v201/unified_integration/control_crosswalk.v2.json"
+    },
+    {
+      "actual_paths": [
+        "research/post_v201/unified_integration/candidate_manifest.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I27",
+      "proposed": "research/post_v201/unified_integration/candidate_manifest.v2.json"
+    },
+    {
+      "actual_paths": [
+        "verification/research/unified_integration_qualification.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I27",
+      "proposed": "verification/research/unified_integration_qualification.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_unified_qualification.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I27",
+      "proposed": "verification/research/test_unified_qualification.py"
+    },
+    {
+      "actual_paths": [
+        "docs/operations/UNIFIED_INTEGRATION_HANDOFF.md"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I27",
+      "proposed": "docs/operations/UNIFIED_INTEGRATION_HANDOFF.md"
+    },
+    {
+      "actual_paths": [],
+      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "package": "I28",
+      "proposed": "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean"
+    },
+    {
+      "actual_paths": [],
+      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "package": "I28",
+      "proposed": "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean"
+    },
+    {
+      "actual_paths": [],
+      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "package": "I28",
+      "proposed": "verification/research/test_extended_clock_scope.py"
+    },
+    {
+      "actual_paths": [],
+      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "package": "I28",
+      "proposed": "paper2/addenda/extended-clock-candidate/README.md"
+    },
+    {
+      "actual_paths": [],
+      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "package": "I29",
+      "proposed": "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean"
+    },
+    {
+      "actual_paths": [],
+      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "package": "I29",
+      "proposed": "PermanssonResearch/PartialObservation/AdvancedControl/CompactMenu.lean"
+    },
+    {
+      "actual_paths": [],
+      "disposition": "OPTIONAL_RESEARCH_NOT_ADMITTED",
+      "package": "I29",
+      "proposed": "verification/research/test_advanced_belief_scope.py"
+    },
+    {
+      "actual_paths": [
+        "PermanssonResearch/Identification/OuterSet/CertifiedBounds.lean"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I30",
+      "proposed": "PermanssonResearch/Identification/OuterSet/CertifiedBounds.lean"
+    },
+    {
+      "actual_paths": [
+        "apps/permansson/application-successor/src/permansson_app/identification/outer_set_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I30",
+      "proposed": "apps/permansson/application-successor/src/permansson_app/identification/outer_set_v2.py"
+    },
+    {
+      "actual_paths": [
+        "verification/research/test_identified_outer_set_v2.py"
+      ],
+      "disposition": "SOURCE_PRESENT",
+      "package": "I30",
+      "proposed": "verification/research/test_identified_outer_set_v2.py"
+    }
+  ],
+  "planning_source": "workorders.v2.json",
+  "status": "IMPLEMENTATION_SELECTION_WITH_EXPLICIT_EXECUTION_AND_RESEARCH_GAPS"
 }

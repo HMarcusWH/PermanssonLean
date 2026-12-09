@@ -1,43 +1,145 @@
 {
-  "format": "Permansson.Research.IsolatedToolchainMatrix.v2",
-  "legacy_git_blobs": {
-    "source_inventory.v1.json": "53ad97ffcacdc3cd40ef72bde461eebe6f16ff8b",
-    "toolchain_matrix.v1.json": "1a1b8773ea0f884b1e68aaab9c26785afe3a8092",
-    "provider_replay_reference.v1.json": "7e413978c7d717317cf5a975c1df44ef370a8015",
-    "provider_assurance.v1.json": "dd94ec4488d1551a6ea5a9bf88fd2fadf75f30b7"
-  },
-  "runner_blobs": {
-    "verification/research/xcomp/provider_replay.py": "a0a75c980102ab54433b86b68d3f5e8026d8cf1c",
-    "verification/research/assurance_provider_run.py": "af713b27d50f2760013fe6add8c6b3385c67835b"
-  },
+  "schema": "Permansson.SelectedProviderMatrix.v2",
+  "historical_matrix_sha256": "b23edacf45098b8704fbf17b4008d0ce8788c4cb6aeb8ad2c2c8b5858a4a8e41",
+  "scope": "Exact historical recipes only. New FFBBP theorem scopes require separate source and rights review. Data does not assert execution or installed capability.",
   "profiles": {
     "ffbbp": {
-      "legacy_profile": "ffbbp",
-      "lean": "leanprover/lean4:v4.35.0",
-      "allowed_axioms": []
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "linux_x86_64_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "linux_x86_64_binaries": {
+        "bin/lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+        "bin/lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+        "lib/lean/libInit_shared.so": "7831b707e868cee76c353d26649fbd8981b2f4d7e0329af55bbf4fa9e0c69350",
+        "lib/lean/libLake_shared.so": "d68867df340056b40726fde3939a9d2021901cc6944f971dd6a6a778bd9ea25b",
+        "lib/lean/libleanshared.so": "efef27df56f2197139afe12f1a2b63913a05f1aba81ce88824c44100431ed8c4",
+        "lib/lean/libleanshared_1.so": "691bf49d9e542a15808fad9d1f8c5df45860166f77efa57961b5335e65a3a0ed",
+        "lib/lean/libleanshared_2.so": "141cbfdb3bc2016cd68e0bebc2e5494818213b462ed985afa6d975d4872fb8ec"
+      },
+      "lock_sha256": "4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a",
+      "source": {
+        "commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
+        "tree": "5c0028f97585351d8604110c0b97fda9c2197f6d",
+        "repository": "HMarcusWH/FFBBP"
+      },
+      "exports": [
+        {
+          "declaration": "FFBBP.FiniteLaw.normalizationExists",
+          "consumer": "CountAudit.normalize",
+          "universes": [
+            "u"
+          ],
+          "type_sha256": "6e9ec653bdc8d48d38493456e53c120d3e03285409f73c445dcffb9d427b8194"
+        },
+        {
+          "declaration": "FFBBP.FiniteLaw.conditionProbability",
+          "consumer": "CountAudit.restrict",
+          "universes": [
+            "u"
+          ],
+          "type_sha256": "1f56389fd0f2f5037457a637b640e882f25854ca6fac93992a63482a310acf09"
+        },
+        {
+          "declaration": "FFBBP.FiniteLaw.nullConditionRejected",
+          "consumer": "CountAudit.nullEvent",
+          "universes": [
+            "u"
+          ],
+          "type_sha256": "ec336ce8fdea2cf142c2b9039e412a1fbe3f58ebf3dfa1e82aa2d2f408db3837"
+        },
+        {
+          "declaration": "FFBBP.FiniteChannels.channelOnEvent",
+          "consumer": "CountAudit.mix",
+          "universes": [
+            "u",
+            "v"
+          ],
+          "type_sha256": "5820626b7d52e7a4f66b59c0fd43f8001389cf633f903a63426d59378abd1482"
+        },
+        {
+          "declaration": "FFBBP.FiniteVariation.variationHalfL1",
+          "consumer": "CountAudit.tv",
+          "universes": [
+            "u"
+          ],
+          "type_sha256": "bbe1ceba55055e5f22ab07c049983723f81dd13799fe61bb47e39efbff3ffd58"
+        },
+        {
+          "declaration": "CountAudit.selected",
+          "consumer": "CountAudit.selected",
+          "universes": [],
+          "type_sha256": "087fc7ec615f745690f82c49bac20e27020afefe733f269b8c2e3c3819040e0a"
+        }
+      ],
+      "external_objects_sha256": "1739372e3e7291301668fdb0c57dc03fa64312138a9463204045c84a8a0fedc0",
+      "input_sha256": "ecf66cd5f353d38d3f5106d2d8c87bef9ed2f97e5e4cd5f270c573c1dac80f92"
     },
     "opica": {
-      "legacy_profile": "opica",
-      "lean": "leanprover/lean4:v4.34.0",
-      "allowed_axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "toolchain": "leanprover/lean4:v4.34.0",
+      "linux_x86_64_version": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+      "linux_x86_64_binaries": {
+        "bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+        "lib/lean/libInit_shared.so": "07f8c1156271ab6ec36c14c3031b5572329325d5f73dde3e89a1615d88f4e5cb",
+        "lib/lean/libLake_shared.so": "ef0eb8942cd68ffb61ae573850a7181f70860580959e296c6e1a0e31ec50a38a",
+        "lib/lean/libleanshared.so": "ab523f803d805db2c08eb755f0fa8189345bf6ae9b408664cdf3cf67fa0112d9",
+        "lib/lean/libleanshared_1.so": "69e900c025f40bf05c14f5b9ec48071b3130e34c96a7c45ee2eb5b6f307e19e6",
+        "lib/lean/libleanshared_2.so": "38d0a03750b2e8d51161885ad597a8b4f6d3b85215c5a52aecd2b3753273cf3f"
+      },
+      "lock_sha256": "974d255f7eced6a5f90a046ce6e5cdd5a49e86463caaca2453a6e40d9b26ea9a",
+      "source_role": "ZP",
+      "host_role": "Z"
     },
     "signed-gram": {
-      "legacy_profile": "signed-gram",
-      "lean": "leanprover/lean4:v4.33.0-rc2",
-      "allowed_axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "linux_x86_64_version": "Lean (version 4.33.0-rc2, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+      "linux_x86_64_binaries": {
+        "bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "bin/lake": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
+        "lib/lean/libLake_shared.so": "feb2914d056638438613284b1f98278579ff8d8d99d0567e9823167806d150c0",
+        "lib/lean/libleanshared.so": "0e2ffc1639d133cfccf1552c0d59772b77ed56e3e0c5a00e33d8c7c324a9470f",
+        "lib/lean/libleanshared_1.so": "2f96493ac9046f64ec7bcb78102a4c1e7cd9a7042487f246af45eda8a96667f5",
+        "lib/lean/libleanshared_2.so": "2f96493ac9046f64ec7bcb78102a4c1e7cd9a7042487f246af45eda8a96667f5"
+      },
+      "lock_sha256": "1847b362e15efd927e75aa8b5442e491f998e4a3f730f9dcaca9841f2957c448",
+      "source_role": "ZE",
+      "host_role": "E2"
     }
   },
-  "authority": {
-    "native_replay_qualified": false,
-    "foreign_olean_import_allowed": false,
-    "production_activation": false
-  }
+  "historical_roles": {
+    "F": "Audited plan baseline; retained in source_inventory.v1.json.",
+    "ZG": "Bibliographic Gram reference.",
+    "ZE": "Exact signed-Gram adapter recipe source.",
+    "Z": "Historical OPICA host.",
+    "ZP": "Historical selected OPICA provider."
+  },
+  "operations": {
+    "ffbbp": {
+      "environment": "ffbbp",
+      "source": "FFBBP #40",
+      "scope": "Finite boolean count fixture and selected generic theorem consumers."
+    },
+    "opica": {
+      "environment": "opica",
+      "source": "ZP",
+      "host": "Z",
+      "scope": "Three historical provider-side policy APIs.",
+      "external_objects_sha256": "80cb4b64157dd05db41400ceff036eaafb67d6ab0aebe99e7d7ce69734d09443"
+    },
+    "portable-linear": {
+      "environment": "signed-gram",
+      "source": "E2",
+      "environment_checkout": "ZE",
+      "scope": "Generic Farkas and optimality checker soundness plus four kernel evaluations.",
+      "external_objects_sha256": "250bf949e45b9b5e4a216722fb0d912e0385c08269251d52311daf86d57c8e8b"
+    },
+    "signed-gram": {
+      "environment": "signed-gram",
+      "source": "ZE",
+      "host": "E2",
+      "scope": "Negative quadratic-form checker and fixed signed Gram component.",
+      "external_objects_sha256": "ecf49b657ad661e5c888793b42e4d68a9eea485249345f5f38c28a1374b9f0f7"
+    }
+  },
+  "runtime_execution_admitted": false,
+  "aggregate_enforcement_qualified": false
 }

@@ -1,0 +1,110 @@
+name: Unified candidate v2 qualification
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: unified-candidate-v2-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  unified-candidate-v2:
+    name: unified candidate v2 qualification
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        id: py312
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        id: py313
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Provision both hash-locked dependency sets before offline qualification
+        env:
+          QUALIFY_PY312: ${{ steps.py312.outputs.python-path }}
+          QUALIFY_PY313: ${{ steps.py313.outputs.python-path }}
+        run: |
+          mkdir "$RUNNER_TEMP/unified-wheelhouse"
+          for interpreter in "$QUALIFY_PY312" "$QUALIFY_PY313"; do
+            "$interpreter" -I -m pip download --only-binary=:all: --require-hashes --dest "$RUNNER_TEMP/unified-wheelhouse" -r apps/permansson/application-successor/requirements-build.lock -r apps/permansson/application-successor/requirements-test.lock
+          done
+      - name: Build the selected pinned Lean research sources
+        uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          auto-config: false
+          build: true
+          build-args: PermanssonResearch
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          axiom-audit: true
+          axiom-audit-root: PermanssonResearch
+      - name: Prepare exact historical source with the same pinned dependency checkout
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/unified-historical" 5d15113348be61000e2bf764a3eaf1fd88c10099
+          mkdir "$RUNNER_TEMP/unified-historical/.lake"
+          ln -s "$GITHUB_WORKSPACE/.lake/packages" "$RUNNER_TEMP/unified-historical/.lake/packages"
+      - name: Run both historical and v2 installed distribution routes offline
+        env:
+          QUALIFY_PY312: ${{ steps.py312.outputs.python-path }}
+          QUALIFY_PY313: ${{ steps.py313.outputs.python-path }}
+          PIP_NO_INDEX: '1'
+          PIP_CONFIG_FILE: /dev/null
+          LEAN_NUM_THREADS: '2'
+        run: |
+          QUALIFY_HEAD=$(git rev-parse HEAD)
+          QUALIFY_TREE=$(git rev-parse 'HEAD^{tree}')
+          QUALIFY_COMPILER=$(elan which lean)
+          QUALIFY_COMPILER_SHA=$(sha256sum "$QUALIFY_COMPILER" | cut -d ' ' -f 1)
+          "$QUALIFY_PY312" -B -m verification.research.unified_installed_qualification --repo . --head "$QUALIFY_HEAD" --tree "$QUALIFY_TREE" --python "$QUALIFY_PY312" --python "$QUALIFY_PY313" --wheelhouse "$RUNNER_TEMP/unified-wheelhouse" --historical-checkout "$RUNNER_TEMP/unified-historical" --compiler "$QUALIFY_COMPILER" --compiler-sha256 "$QUALIFY_COMPILER_SHA" --output "$RUNNER_TEMP/unified-v2"
+      - name: Upload the exact successful evidence inventory
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unified-candidate-v2-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/unified-v2/delivery/
+          if-no-files-found: error
+          overwrite: false
+          retention-days: 30
+      - name: Upload literal failure diagnostics without a success inventory
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unified-candidate-v2-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/unified-v2/failure.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  unified-candidate-v2-artifact:
+    name: unified candidate v2 artifact check
+    needs: unified-candidate-v2
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Independently fetch exact run attempt artifact and verify every member
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python -B -m verification.research.unified_policy_transition_v2 --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --head "$GITHUB_SHA" --output "$RUNNER_TEMP/verified-unified-v2"

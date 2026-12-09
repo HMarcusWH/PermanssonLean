@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:scalar-exp-enclosure-request:v2",
+  "title": "Selected validated-real scalar exponential enclosure request",
+  "description": "Receiver-owned numeric checker only. Canonical reduction and signed 128-bit component bounds are enforced by the Python parser. No native execution, source authentication or Lean proof is asserted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "interval",
+    "terms",
+    "threshold"
+  ],
+  "properties": {
+    "format": {
+      "const": "Permansson.App.ScalarExpEnclosureRequest.v2"
+    },
+    "interval": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/rational"
+      }
+    },
+    "terms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64
+    },
+    "threshold": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/rational"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "rational": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+      "description": "Reduced exact rational text; denominator positive; numerator fits signed i128, denominator 1..i128::MAX; zero is '0'."
+    }
+  }
+}

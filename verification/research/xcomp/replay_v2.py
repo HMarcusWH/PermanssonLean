@@ -1,282 +1,219 @@
-"""Operator-only successor replay gate. Never imports foreign compiled proofs.
+"""Fresh local replay of exact historical provider recipes under v2 boundaries.
 
-The original PR153 runner owns fresh compilation in its selected environments.
-This wrapper freezes its source and reference, checks canonical checkouts and
-rechecks actual compiler inventories and raw artifacts before publishing an
-*external* candidate receipt. It is not a request-driven native backend.
+This operator tool does not admit a request-time external backend. It preserves
+the original provider worlds and compares fresh native types/axioms to the
+receiver's recorded selections. Receiving correspondence is a separate run;
+foreign .olean files never enter the Permansson receiver path.
 """
 from __future__ import annotations
 
 import argparse
-from hashlib import sha1, sha256
 import json
+import os
 from pathlib import Path
-import platform
-import re
+import subprocess
 import sys
+import uuid
 
-from .closure_audit_v2 import (STANDARD, hash_file, plain, read_json, require,
-                              parse_inventory, verify_command, verify_exports, verify_objects)
+from verification.research.assurance_provider_run import stage_evidence
+from . import provider_replay as legacy
+from .closure_audit_v2 import exact_exports, loaded_closure
 
-ROOT = Path(__file__).resolve().parents[3]
-DIR = ROOT / "research/post_v201/compatibility"
-PINNED = {"source_inventory.v1.json": "53ad97ffcacdc3cd40ef72bde461eebe6f16ff8b",
-          "toolchain_matrix.v1.json": "1a1b8773ea0f884b1e68aaab9c26785afe3a8092",
-          "provider_replay_reference.v1.json": "7e413978c7d717317cf5a975c1df44ef370a8015",
-          "provider_assurance.v1.json": "dd94ec4488d1551a6ea5a9bf88fd2fadf75f30b7"}
-RUNNERS = {"verification/research/xcomp/provider_replay.py": "a0a75c980102ab54433b86b68d3f5e8026d8cf1c",
-           "verification/research/assurance_provider_run.py": "af713b27d50f2760013fe6add8c6b3385c67835b"}
-SOURCE_INVENTORY_V2 = "fa4c2376f0411679b2792da5b9a14c0d5beda768"
-VERSIONS = {"ffbbp": "leanprover/lean4:v4.35.0", "opica": "leanprover/lean4:v4.34.0",
-            "signed-gram": "leanprover/lean4:v4.33.0-rc2"}
-OPS = {"ffbbp": (("source",), ("F_REPLAY40",), "ffbbp"),
-       "opica": (("source", "host"), ("ZP", "Z"), "opica"),
-       "signed-gram": (("source", "host"), ("ZE", "E2"), "signed-gram"),
-       "portable-linear": (("source", "host"), ("ZE", "E2"), "signed-gram"),
-       "encabulator-native": (("v1", "v2"), ("E1", "E2"), None)}
+ROOT = legacy.ROOT
+DIRECTORY = ROOT / "research/post_v201/compatibility"
+MATRIX = DIRECTORY / "toolchain_matrix.v2.json"
+REPLAYS = DIRECTORY / "provider_replay_matrix.v2.json"
+KINDS = frozenset({"ffbbp", "opica", "portable-linear", "signed-gram", "encabulator-native"})
 
 
-def blob_id(raw):
-    return sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+def native_tooling(rust_bin, node, reference):
+    """Require explicitly provisioned historical executables before spawning.
+
+    The historical recipe uses executable names internally. Its private PATH
+    therefore contains these selected directories, never an ambient search or
+    an installation step. Missing tools cannot fall back to old output files.
+    """
+    legacy.require(rust_bin is not None and node is not None,
+                   "native arithmetic needs explicit --rust-bin and --node")
+    rust_bin, node = Path(rust_bin).resolve(strict=True), Path(node).resolve(strict=True)
+    tools = {"rustc": rust_bin / "rustc", "cargo": rust_bin / "cargo", "node": node,
+             "python": Path(sys.executable).resolve(strict=True)}
+    legacy.require(node.name == "node" and all(path.is_file() and os.access(path, os.X_OK)
+                                              for path in tools.values()), "native runtime executable unavailable")
+    hashes = {key + "_sha256": legacy.sha(path.resolve(strict=True)) for key, path in tools.items()}
+    for key in ("rustc_sha256", "node_sha256", "python_sha256"):
+        legacy.require(hashes[key] == reference[key], "provisioned native runtime differs from historical pin: " + key)
+    return {"paths": {key: str(path) for key, path in tools.items()}, **hashes}
 
 
-def pinned(path, oid):
-    path = plain(path)
-    require(path.is_file() and path.stat().st_size <= 32*1024*1024, "missing pinned source")
-    raw = path.read_bytes()
-    require(blob_id(raw) == oid, "pinned predecessor bytes changed: " + str(path))
-    return raw
+def _native_arithmetic(paths, stage, runtime):
+    # Keep offline provisioning settings inside the new child environment;
+    # never change the ambient process environment or the historical recipe.
+    code = (
+        "import json,sys;from pathlib import Path;"
+        "root=Path(sys.argv[1]);sys.path[:0]=[str(root),str(root/'apps/permansson/application-successor/src')];"
+        "from research.post_v201.compatibility.encabulator_native import prepare;"
+        "from research.post_v201.compatibility.encabulator_qualification import qualify;"
+        "\nwith prepare(Path(sys.argv[2]),Path(sys.argv[3]),Path(sys.argv[4])/'build') as runtime:"
+        "\n result=qualify(runtime)"
+        "\n(Path(sys.argv[4])/'native.json').write_text(json.dumps(result,sort_keys=True)+'\\n')"
+    )
+    search = [str(Path(runtime["paths"]["rustc"]).parent), str(Path(runtime["paths"]["node"]).parent), os.defpath]
+    env = {"PATH": os.pathsep.join(search), "LANG": "C.UTF-8", "CARGO_NET_OFFLINE": "true",
+           "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0",
+           "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
+    # Explicit, pre-provisioned tool search is required. No package installation
+    # is inferred from finding a source tree. Runtime dispatch stays unadmitted.
+    for key in ("CARGO_HOME", "RUSTUP_HOME"):
+        if key in os.environ:
+            env[key] = os.environ[key]
+    legacy.invoke([sys.executable, "-I", "-B", "-c", code, ROOT, paths["v1"], paths["v2"], stage],
+                  stage, env, stage, "native-arithmetic", timeout=7200)
+    return json.loads((stage / "native.json").read_bytes())
 
 
-def validate_selection(matrix, tools, inventory, legacy=None):
-    require(matrix["format"] == "Permansson.Research.ProviderReplayMatrix.v2" and
-            tools["format"] == "Permansson.Research.IsolatedToolchainMatrix.v2", "wrong replay policy format")
-    require(tools["legacy_git_blobs"] == PINNED and tools["runner_blobs"] == RUNNERS, "historical replay pin changed")
-    require(tools["authority"] == {"native_replay_qualified":False, "foreign_olean_import_allowed":False,
-                                  "production_activation":False}, "toolchain policy promoted")
-    require(set(matrix["operations"]) == set(OPS) and set(tools["profiles"]) == set(VERSIONS), "wrong replay inventory")
-    for key in ("new_ffbbp_theorem_admission", "redistribution_authorized", "production_activation"):
-        require(matrix[key] is False, "unapproved authority change")
-    for op, (fields, roles, profile) in OPS.items():
-        entry = matrix["operations"][op]
-        pins = inventory["selected_replays"][op]
-        require(set(entry["roots"]) == set(fields) and tuple(p["role"] for p in pins) == roles and
-                entry["roots"] == dict(zip(fields, pins, strict=True)), "selected historical roles changed: " + op)
-        require(entry["environment"] == profile and entry["historical_reference"] == op and
-                entry["mode"] == ("external_source_replay_candidate" if profile else "native_exact_candidate") and
-                entry["receiver_proof_required_for_local_authority"] is True and entry["new_replay_qualified"] is False,
-                "replay scope promoted: " + op)
-    for name, version in VERSIONS.items():
-        p = tools["profiles"][name]
-        require(p == {"legacy_profile":name, "lean":version, "allowed_axioms":sorted(STANDARD) if name != "ffbbp" else []}, "toolchain/axiom scope changed")
-        if legacy is not None:
-            require(legacy["profiles"][name]["toolchain"] == version, "legacy compiler profile disagrees")
-    require(matrix["receiving_count"] == {"module":"PermanssonResearch.Compatibility.FFBBPSelectedCounts",
-              "probe":"verification/research/xcomp/ReceiverCountAudit.lean", "authority":"SEPARATE_RECEIVING_PROOF_REQUIRED",
-              "qualified":False}, "receiving proof scope promoted")
-    return matrix
+def policies():
+    matrix, replays = (json.loads(path.read_bytes()) for path in (MATRIX, REPLAYS))
+    old = json.loads(legacy.MATRIX.read_bytes())
+    reference = DIRECTORY / "provider_replay_reference.v1.json"
+    legacy.require(matrix["schema"] == "Permansson.SelectedProviderMatrix.v2"
+                   and matrix["historical_matrix_sha256"] == legacy.sha(legacy.MATRIX)
+                   and all(matrix[k] == old[k] for k in ("profiles", "operations", "historical_roles")),
+                   "historical compiler, source or role policy changed")
+    legacy.require(replays["schema"] == "Permansson.SelectedReplayMatrix.v2"
+                   and replays["reference_sha256"] == legacy.sha(reference)
+                   and replays["new_ffbbp_theorem_scopes_enabled"] is False
+                   and replays["RH"] == replays["Step4"] == "OPEN", "unreviewed theorem scope")
+    historical = json.loads(reference.read_bytes())["records"]
+    selected = {row["operation"]: row for row in replays["scenarios"]}
+    legacy.require(set(selected) == KINDS, "exact five native scenarios required")
+    for row in historical:
+        if row["operation"] in KINDS:
+            expected = {**row, "record_role": "EXPECTED_HISTORICAL_REFERENCE_NOT_FRESH_EXECUTION"}
+            legacy.require(selected[row["operation"]] == expected, "native selection differs from frozen history")
+    return matrix, selected
 
 
-def load_policy(root=ROOT):
-    from .closure_audit_v2 import strict_json
-    c = root / "research/post_v201/compatibility"
-    legacy = {name: strict_json(pinned(c / name, oid)) for name, oid in PINNED.items()}
-    for name, oid in RUNNERS.items():
-        pinned(root / name, oid)
-    inventory = strict_json(pinned(c / "source_inventory.v2.json", SOURCE_INVENTORY_V2))
-    matrix = read_json(c / "provider_replay_matrix.v2.json")
-    tools = read_json(c / "toolchain_matrix.v2.json")
-    validate_selection(matrix, tools, inventory, legacy["toolchain_matrix.v1.json"])
-    return matrix, tools, legacy
+def disjoint_roots(paths):
+    values = [legacy.plain(p) for p in paths]
+    legacy.require(all(not a.is_relative_to(b) and not b.is_relative_to(a)
+                       for i, a in enumerate(values) for b in values[i + 1:]),
+                   "source, receiver, compiler and evidence roots must be disjoint")
 
 
-def separate_roots(inputs, receiver, output):
-    result = {k: plain(v) for k, v in inputs.items()}
-    roots = [*result.values(), plain(receiver), plain(output)]
-    require(len(roots) == len(set(roots)), "aliased replay roots")
-    require(not any(a != b and a.is_relative_to(b) for a in roots for b in roots), "nested replay roots")
-    require(all(p.is_dir() for p in roots[:-1]) and not roots[-1].exists() and roots[-1].parent.is_dir(), "missing input or nonfresh output")
+def inspect_native(kind, native, prefix):
+    """Recheck fresh artifacts; this helper alone cannot assert a compiler ran."""
+    matrix, selections = policies()
+    legacy.require(kind in matrix["operations"], "unregistered Lean provider recipe")
+    payload = json.loads((native / "result.json").read_bytes())
+    reference = selections[kind]
+    profile = matrix["profiles"][matrix["operations"][kind]["environment"]]
+    legacy.require(payload["schema"] == "Permansson.SelectedProviderReplay.v1"
+                   and payload["operation"] == kind
+                   and payload["source_commit"] == reference["source_commit"]
+                   and payload["source_tree"] == reference["source_tree"]
+                   and payload["compiler"] == reference["compiler"]
+                   and payload["toolchain"] == profile["linux_x86_64_binaries"],
+                   "fresh provider source or compiler differs from selected native tuple")
+    evidence = payload["evidence"]
+    legacy.require(evidence["scope"] == reference["scope"], "provider evidence scope differs")
+    packages = {key: Path(path) for key, path in payload["package_roots"].items()}
+    roots = {"fresh": native / "objects", **packages, "sysroot": prefix / "lib/lean"}
+    universes = None
+    if kind == "ffbbp":
+        rows = evidence["proofs"]
+        prefixes = ("FFBBP.", "PermanssonResearch.")
+        universes = {r["declaration"]: r["universes"] for r in profile["exports"]}
+    elif kind == "opica":
+        verified = json.loads((native / "verify/result.json").read_bytes())
+        rows = verified["audits"]
+        roots["fresh"] = native / "verify/objects"
+        prefixes = ("PermanssonLean.", "PermanssonResearch.")
+        receipt = evidence["receipt"]
+        legacy.require(receipt["mode"] == "POLICY_ADAPTER_ONLY"
+                       and receipt["model_optimality"] == "NOT_ESTABLISHED"
+                       and receipt["RH"] == receipt["Step4"] == "OPEN"
+                       and receipt["host_theorem_authority"] is False,
+                       "OPICA policy-only boundary changed")
+    elif kind == "signed-gram":
+        rows = evidence["exports"]
+        roots["fresh"] = native / "producer/zeta"
+        roots["consumer"] = native / "checker"
+        prefixes = ("Zeta23.",)
+    else:
+        rows, prefixes = evidence["exports"], ("Encabulator", "Portable")
+    exports = exact_exports(rows, reference["exports"], strict=kind == "ffbbp", universes=universes)
+    closure = loaded_closure(list(evidence["imports"]), roots, prefixes, payload["compiler"],
+                             expected=evidence["imports"])
+    # Native fresh objects need not byte-match a historical build directory;
+    # external objects do match the independently frozen release inventory.
+    external = {m: v for m, v in evidence["imports"].items() if v["root"] not in {"fresh", "consumer"}}
+    expected_external = (profile["external_objects_sha256"] if kind == "ffbbp" else
+                         matrix["operations"][kind]["external_objects_sha256"])
+    legacy.require(legacy.digest_json(external) == expected_external, "foreign dependency object closure")
+    return {"scope": evidence["scope"], "exports": exports, "closure": closure,
+            "source_commit": payload["source_commit"], "source_tree": payload["source_tree"],
+            "native_execution_observed": False}
+
+
+def replay(kind, inputs, output, *, receiver_commit, receiver_tree, node=None, rust_bin=None):
+    """Execute a fixed local recipe; no network, source fetch, alias or callback input."""
+    _, selected = policies()
+    legacy.require(kind in KINDS, "unknown exact native scenario")
+    fields = ({"v1", "v2"} if kind == "encabulator-native" else
+              {"source", "toolchain"} if kind == "ffbbp" else {"source", "toolchain", "host"})
+    legacy.require(type(inputs) is dict and set(inputs) == fields, "wrong provisioned input roles")
+    output = legacy.plain(output)
+    paths = {key: legacy.plain(value) for key, value in inputs.items()}
+    disjoint_roots([ROOT, output, *paths.values()])
+    expected_receiver = {"commit": receiver_commit, "tree": receiver_tree}
+    legacy.checkout(ROOT, expected_receiver)
+    policy_hashes = {p.name: legacy.sha(p) for p in (MATRIX, REPLAYS, legacy.MATRIX)}
+    with stage_evidence(output) as stage:
+        if kind == "encabulator-native":
+            reference = selected[kind]["provenance"]
+            runtime = native_tooling(rust_bin, node, reference)
+            payload = _native_arithmetic(paths, stage, runtime)
+            legacy.require(all(payload["provenance"][field] == reference[field]
+                               for field in ("v1", "v2", "driver_lock_sha256", "verifier_lock_sha256",
+                                             "driver_sources", "rust", "rustc_sha256", "node", "node_sha256",
+                                             "python", "python_sha256")), "native source, lock or runtime differs")
+            legacy.require(native_tooling(rust_bin, node, reference) == runtime,
+                           "native executable changed during replay")
+            detail = {"scope": selected[kind]["scope"], "native_result_sha256": legacy.sha(stage / "native.json"),
+                      "provisioned_runtime": runtime}
+        else:
+            legacy.require(rust_bin is None, "Rust executable scope is only selected for native arithmetic")
+            legacy.replay(kind, paths["source"], paths["toolchain"], stage / "native",
+                          paths.get("host"), legacy.plain(node) if node is not None else None)
+            detail = inspect_native(kind, stage / "native", paths["toolchain"])
+        legacy.checkout(ROOT, expected_receiver)
+        legacy.require(policy_hashes == {p.name: legacy.sha(p) for p in (MATRIX, REPLAYS, legacy.MATRIX)},
+                       "receiving replay policy changed during execution")
+        result = {"format": "Permansson.SelectedProviderReplay.v2", "operation": kind,
+                  "status": "LOCAL_NATIVE_REPLAY_OBSERVED_REVIEW_REQUIRED",
+                  "attempt_id": uuid.uuid4().hex, "receiver": expected_receiver,
+                  "policy_sha256": policy_hashes, "native": detail,
+                  "native_execution_observed": True, "receiving_correspondence_executed": False,
+                  "aggregate_enforcement_qualified": False, "request_runtime_admitted": False,
+                  "hosted_run_authenticated": False, "independent_acceptance": False,
+                  "release_authorized": False, "RH": "OPEN", "Step4": "OPEN"}
+        legacy.write(stage / "result.v2.json", result)
     return result
 
 
-def checkout(root, pin, repo_factory=None):
-    # Use the repository's canonical object reader rather than trusting a Git
-    # string or the source paths reported by a foreign provider.
-    if repo_factory is None:
-        from verification.integrity.git_objects import GitRepo as repo_factory
-    require(re.fullmatch(r"[0-9a-f]{40}", pin["commit"]) and re.fullmatch(r"[0-9a-f]{40}", pin["tree"]), "mutable source pin")
-    repo = repo_factory(root)
-    try:
-        require(repo.run("rev-parse", "HEAD").decode().strip() == pin["commit"] and repo.commit(pin["commit"]).tree == pin["tree"], "wrong canonical provider checkout")
-        repo.tree(pin["commit"])
-        require(not repo.run("status", "--porcelain=v1", "--untracked-files=all") and
-                all(x.startswith(b"H ") for x in repo.run("ls-files", "-v", "-z").split(b"\0") if x), "dirty or hidden provider source")
-    finally:
-        repo.close()
-
-
-def validate_toolchain(prefix, source, profile):
-    require((plain(source / "lean-toolchain")).read_text().strip() == profile["toolchain"], "source toolchain alias differs")
-    require(hash_file(source / "lake-manifest.json") == profile["lock_sha256"], "dependency lock differs")
-    require({"bin/lean", "bin/lake"} <= set(profile["linux_x86_64_binaries"]), "incomplete executable policy")
-    for name, digest in profile["linux_x86_64_binaries"].items():
-        require(hash_file(prefix / name) == digest, "compiler or sysroot binary changed: " + name)
-    return profile["linux_x86_64_version"]
-
-
-def check_native_receipts(payload, expected):
-    for key in ("v1", "v2"):
-        require(payload["provenance"][key] == expected["provenance"][key], "native generation pin changed")
-    for label, ref in expected["typed_receipts"].items():
-        row = payload[label]
-        for field in ("format", "status", "goalSha256", "proofSha256", "registrySha256", "policySha256"):
-            require(row.get(field) == ref[field], "native receipt changed: " + label + ":" + field)
-        require(row.get("usedAntecedentIndices", []) == ref["used_antecedents"], "native dependencies changed")
-    require(payload["conditional_binding"]["used"] == expected["conditional_used"], "conditional premise bytes changed")
-    return {"scope":"NATIVE_EXACT_AND_CONDITIONAL_ONLY", "native_receipts":len(expected["typed_receipts"])}
-
-
-def audit_lean(op, inputs, directory, entry, tools, legacy, result):
-    profile = legacy["toolchain_matrix.v1.json"]["profiles"][entry["environment"]]
-    native = directory / "native"
-    prefix, source = inputs["toolchain"], inputs["source"]
-    version = validate_toolchain(prefix, source, profile)
-    expected_source = entry["roots"]["source"]
-    require(result["schema"] == "Permansson.SelectedProviderReplay.v1" and result["operation"] == op and
-            result["source_commit"] == expected_source["commit"] and result["source_tree"] == expected_source["tree"] and
-            result["compiler"] == version and result["toolchain"] == profile["linux_x86_64_binaries"] and
-            result["policy_sha256"] == hash_file(DIR / "toolchain_matrix.v1.json"), "wrong actual native replay identity")
-    require(result["host_commit"] == (entry["roots"]["host"]["commit"] if "host" in entry["roots"] else None), "wrong host replay identity")
-    for name in ("lean-version", "lean-prefix"):
-        verify_command(native, name, prefix / "bin/lean")
-    require((native / "lean-version.stdout").read_text().strip() == version and
-            Path((native / "lean-prefix.stdout").read_text().strip()) == prefix, "wrong compiler banner or prefix")
-    # The existing replay routine independently resolves locked package paths.
-    # Re-derive them from the selected source, rather than trust the receipt.
-    from .provider_replay import package_paths
-    packages = package_paths(source, profile["lock_sha256"])
-    require(result["package_roots"] == {k:str(v) for k,v in packages.items()}, "unexpected package roots")
-    evidence = result["evidence"]
-    expected = next(r for r in legacy["provider_replay_reference.v1.json"]["records"] if r["operation"] == op)
-    require(evidence["scope"] == expected["scope"], "native proof scope changed")
-    require(not set(packages) & {"sysroot","fresh","consumer"}, "reserved import-root role")
-    roots = {**packages, "sysroot":prefix/"lib/lean"}
-    if op == "opica":
-        observed = read_json(native / "verify/result.json")
-        acceptance = read_json(native / "verify/acceptance.json")
-        require(acceptance == evidence["receipt"] and hash_file(native / "verify/acceptance.json") == evidence["acceptance_sha256"], "OPICA acceptance bytes changed")
-        require(acceptance["status"] == "ADMITTED_SELECTED_APIS_ONLY" and acceptance["mode"] == "POLICY_ADAPTER_ONLY" and
-                acceptance["model_optimality"] == "NOT_ESTABLISHED" and acceptance["host_theorem_authority"] is False and
-                acceptance["RH"] == acceptance["Step4"] == "OPEN" and acceptance["selected_apis"] == expected["selected_apis"], "OPICA historical claim escalated")
-        # Original independently replayed report retains exact expressions. Check
-        # both provider and consumer axiom closures, not a purported local theorem.
-        rows = [dict(declaration=r["declaration"], type=r["type_expression"], proof=r["proof_value_expression"],
-                     axioms=r["axioms"]) for r in observed["audits"]]
-        require(all(set(r["consumer_axioms"]) <= STANDARD for r in observed["audits"]), "unapproved OPICA consumer axiom")
-        # Read the original independent compiler probe, not just its JSON projection.
-        from .closure_audit_v2 import strict_json
-        record = observed["commands"][-1]
-        require(record["stdout"] == "consumers.stdout.log" and record["stderr"] == "consumers.stderr.log" and
-                record["returncode"] == 0 and record["timeout"] is False and record["argv"][0] == str(prefix/"bin/lean"),
-                "OPICA independent compiler command differs")
-        for stream in ("stdout", "stderr"):
-            require(hash_file(native/"verify"/record[stream]) == record[stream+"_sha256"], "OPICA independent raw log changed")
-        log = (native/"verify"/record["stdout"]).read_text(encoding="utf-8")
-        raw_rows = [strict_json(x.split("\t",1)[1]) for x in log.splitlines() if x.startswith("OPICA_PROVIDER\t")]
-        inv = [strict_json(x.split("\t",1)[1]) for x in log.splitlines() if x.startswith("OPICA_PROVIDER_MODULES\t")]
-        require(raw_rows == observed["audits"] and len(inv) == 1 and set(inv[0]) == set(observed["imported_objects"]),
-                "OPICA raw compiler export differs")
-        names = inv[0]
-        roots["fresh"] = native / "verify/objects"
-        own = ("PermanssonLean.", "PermanssonResearch.")
-    else:
-        label = {"ffbbp":"audit", "signed-gram":"gram-audit", "portable-linear":"portable-audit"}[op]
-        verify_command(native, label, prefix/"bin/lean")
-        raw = (native / (label+".stdout")).read_text(encoding="utf-8")
-        names = parse_inventory(raw)
-        marker = {"ffbbp":"XCOMP_PROOF ", "signed-gram":"XCOMP_GRAM ", "portable-linear":"XCOMP_LINEAR "}[op]
-        from .closure_audit_v2 import strict_json
-        rows = [strict_json(line[len(marker):]) for line in raw.splitlines() if line.startswith(marker)]
-        require(rows == evidence["proofs" if op == "ffbbp" else "exports"], "raw compiler exports differ from receipt")
-        if op == "signed-gram":
-            roots.update(fresh=native/"producer/zeta", consumer=native/"checker"); own=("Zeta23.",)
-        else:
-            roots["fresh"] = native / "objects"
-            own = ("FFBBP.","PermanssonResearch.") if op == "ffbbp" else ("Encabulator", "Portable")
-    verified = verify_objects(names, evidence["imports"], roots, own)
-    if op == "ffbbp":
-        # The old runner freshly compiled the selected provider source modules.
-        for name, digest in evidence["source_modules"].items():
-            require(name in verified and verified[name]["root"] == "fresh" and
-                    hash_file(source/Path(*name.split(".")).with_suffix(".lean")) == digest,
-                    "fresh FFBBP source differs from compiler record")
-    if op == "portable-linear":
-        for name in ("EncabulatorLinearProgram", "EncabulatorLinearProgramBounds", "EncabulatorLinearSystem", "PortableLinearChecks"):
-            folder = "verification/formal" if name == "PortableLinearChecks" else "companions/proof-runtime/lean"
-            require(hash_file(roots["fresh"]/(name+".lean")) == hash_file(inputs["host"]/folder/(name+".lean")),
-                    "portable linear source copy differs")
-    exports = verify_exports(op, rows, expected["exports"], tools["profiles"][entry["environment"]]["allowed_axioms"])
-    return {"scope":evidence["scope"], "imported_module_count":len(verified), "exports":exports,
-            "local_receiving_proof":"NOT_ESTABLISHED_BY_EXTERNAL_REPLAY"}
-
-
-def execute(op, inputs, output, *, head, tree):
-    """Requires an authorized, preprovisioned, genuine checkout and toolchains.
-
-    This is a separate operator verification entry point. It is not a sandbox,
-    resource admission or network isolation mechanism for application requests.
-    """
-    require(platform.system() == "Linux" and platform.machine() == "x86_64", "unsupported selected native platform")
-    matrix, tools, legacy = load_policy()
-    require(op in OPS, "unselected native operation")
-    entry = matrix["operations"][op]
-    expected = set(entry["roots"]) | ({"toolchain"} if entry["environment"] else set())
-    require(set(inputs) == expected, "wrong provisioned role set")
-    output = plain(output)
-    inputs = separate_roots(inputs, ROOT, output)
-    checkout(ROOT, {"commit":head,"tree":tree})
-    for role, pin in entry["roots"].items():
-        checkout(inputs[role], pin)
-    if entry["environment"]:
-        validate_toolchain(inputs["toolchain"], inputs["source"], legacy["toolchain_matrix.v1.json"]["profiles"][entry["environment"]])
-    from verification.research.assurance_provider_run import execute as legacy_execute, stage_evidence
-    with stage_evidence(output) as staged:
-        child = staged / "historical"
-        qualification = legacy_execute(op, inputs, child)
-        require(qualification == read_json(child / "qualification.json") and qualification["kind"] == op and
-                qualification["context"]["checked_sha"] == head and qualification["context"]["checked_tree"] == tree and
-                qualification["independent_acceptance"] is False and qualification["release_authority"] is False,
-                "historical replay did not bind exact receiver")
-        raw = child / ("native.json" if op == "encabulator-native" else "native/result.json")
-        require(hash_file(raw) == qualification["native_result_sha256"], "raw replay receipt changed")
-        payload = read_json(raw)
-        if op == "encabulator-native":
-            ref = next(r for r in legacy["provider_replay_reference.v1.json"]["records"] if r["operation"] == op)
-            observed = check_native_receipts(payload, ref)
-        else:
-            observed = audit_lean(op, inputs, child, entry, tools, legacy, payload)
-        checkout(ROOT, {"commit":head,"tree":tree})
-        for role, pin in entry["roots"].items():
-            checkout(inputs[role], pin)
-        report = {"format":"Permansson.Research.ExternalReplayObservation.v2", "operation":op,
-                  "status":"OBSERVED_SELECTED_EXTERNAL_REPLAY_ONLY", "receiver":{"commit":head,"tree":tree},
-                  "provider_roots":entry["roots"], "historical_qualification_sha256":hash_file(child/"qualification.json"),
-                  "observed":observed, "receiving_proof_qualified":False, "resource_admitted":False,
-                  "independent_acceptance":False, "release_authorized":False, "production_activation":False}
-        with (staged / "replay.v2.json").open("x",encoding="utf-8") as out:
-            json.dump(report,out,sort_keys=True,indent=2); out.write("\n")
-    return report
-
-
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("operation", choices=OPS)
-    p.add_argument("output",type=Path)
-    p.add_argument("--head",required=True); p.add_argument("--tree",required=True)
-    for key in ("source","host","toolchain","v1","v2"):
-        p.add_argument("--"+key,type=Path)
-    args=vars(p.parse_args()); op=args.pop("operation"); out=args.pop("output"); head=args.pop("head"); tree=args.pop("tree")
-    print(json.dumps(execute(op,{k:v for k,v in args.items() if v is not None},out,head=head,tree=tree),sort_keys=True))
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("kind", choices=sorted(KINDS))
+    cli.add_argument("output", type=Path)
+    for name in ("source", "toolchain", "host", "v1", "v2", "node", "rust-bin"):
+        cli.add_argument("--" + name, type=Path)
+    cli.add_argument("--receiver-commit", required=True)
+    cli.add_argument("--receiver-tree", required=True)
+    args = vars(cli.parse_args())
+    inputs = {k: args[k] for k in ("source", "toolchain", "host", "v1", "v2") if args[k] is not None}
+    print(json.dumps(replay(args["kind"], inputs, args["output"], receiver_commit=args["receiver_commit"],
+                            receiver_tree=args["receiver_tree"], node=args["node"], rust_bin=args["rust_bin"]), sort_keys=True))
 
 
 if __name__ == "__main__":

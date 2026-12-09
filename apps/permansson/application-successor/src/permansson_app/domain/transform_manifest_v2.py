@@ -1,64 +1,157 @@
-"""Receiver-owned source and transform selection; no inferred scientific roles."""
+"""Receiver-selected, bounded manifests for read-only identity-cell lineage.
+
+A manifest describes selection and source-column correspondence. It never names
+an executable parser, Python object, expression, command, or arbitrary transform.
+Hashes prove byte consistency. They do not authenticate the source or its rights.
+"""
 from __future__ import annotations
 
+from copy import deepcopy
+from hashlib import sha256
+import json
 import re
 
+from ..errors import AppError
+from ..provenance import instant
+from ..strict_json import strict_loads
 from .bundle import safe_member
 from .roles import validate_role
-from ..federation.typed_exchange_v2 import bounded, exact, hash_bytes, require, text
-from ..identity import canonical_bytes
-from ..provenance import instant
-from ..versioning import sha256 as digest
 
-FORMAT = "Permansson.App.SourceLineageManifest.v2"
-FIELDS = ("row_id", "revision", "event_at", "known_at", "unit", "missingness", "value", "lower", "upper")
-TRANSFORMS = {"neutral-observations.v2", "member-metadata.v2"}
-LANES = {"retrospective", "hindcast", "prospective"}
-
-
-def clock(value, name):
-    if value is None:
-        return None
-    require(type(value) is str and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})", value),
-            name + " requires an explicit ISO 8601 offset")
-    return instant(value, name)
-
-
-def validate_manifest(manifest):
-    bounded(manifest)
-    exact(manifest, ("format", "transform", "source", "parser", "unit", "chronology", "duplicate_policy"), "source lineage manifest")
-    require(manifest["format"] == FORMAT and type(manifest["transform"]) is str and
-            manifest["transform"] in TRANSFORMS, "unsupported transform")
-    s = exact(manifest["source"], ("archive_sha256", "member", "member_sha256", "role", "scope", "rights"), "selected source")
-    digest(s["archive_sha256"]); digest(s["member_sha256"]); safe_member(s["member"]); validate_role(s["role"])
-    p = exact(manifest["parser"], ("format", "columns", "timezone"), "selected parser")
-    c = exact(manifest["chronology"], ("lane", "frozen_spec_at", "evaluation_start", "cutoff"), "chronology")
-    require(type(c["lane"]) is str and c["lane"] in LANES, "unknown chronology lane")
-    frozen, start, cutoff = (clock(c[k], k) for k in ("frozen_spec_at", "evaluation_start", "cutoff"))
-    if c["lane"] == "prospective":
-        require(frozen is not None and start is not None and cutoff is not None and frozen <= start <= cutoff,
-                "prospective lane requires ordered freeze, start and cutoff")
-    elif frozen is not None and start is not None:
-        require(frozen <= start, "declared freeze is after evaluation start")
-    if start is not None and cutoff is not None:
-        require(start <= cutoff, "cutoff precedes evaluation start")
-    if manifest["transform"] == "neutral-observations.v2":
-        require(s["scope"] == "neutral_synthetic" and s["rights"] == "RECEIVER_SELECTED_SYNTHETIC_FIXTURE" and
-                s["role"] in ("observation", "measurement"), "row transform is restricted to neutral declared evidence")
-        require(p["format"] in ("csv_utf8.v2", "json_rows.v2") and p["columns"] == list(FIELDS) and
-                p["timezone"] == "explicit-offset-v1", "unsupported row parser or chronology convention")
-        require(s["member"].endswith(".csv" if p["format"] == "csv_utf8.v2" else ".json"), "member and parser differ")
-        text(manifest["unit"])
-        require(manifest["duplicate_policy"] == "reject_duplicate_row_revision", "unsupported duplicate policy")
-    else:
-        require(s["scope"] == "historical_provenance" and s["rights"] in ("UNRESOLVED", "RECEIVER_CLAIMED_PERMISSION_NOT_VERIFIED"),
-                "historical metadata rights boundary differs")
-        require(p == {"format":"opaque_bytes.v2","columns":[],"timezone":None} and manifest["unit"] is None and
-                manifest["duplicate_policy"] is None and c == {"lane":"retrospective","frozen_spec_at":None,"evaluation_start":None,"cutoff":None},
-                "historical provenance may only retain artifact metadata")
-    return manifest
+FORMAT = "Permansson.App.SourceLineage.v2"
+ROW_DIGEST_PROFILE = "utf8-json-sorted-scalar-map.v1"
+MAX_MANIFEST_BYTES = 1_048_576
+MAX_SOURCES = 32
+MAX_SELECTED_ROWS = 10_000
+MAX_SOURCE_BYTES = 2_000_000
+MAX_TOTAL_SOURCE_BYTES = 8_000_000
+MAX_PARSED_ROWS = 10_000
+MAX_COLUMNS = 128
+MAX_CELL_CHARS = 4096
+PARSERS = frozenset(("csv_strings.v1", "json_scalar_rows.v1"))
+COLUMNS = frozenset(("record_id", "revision", "supersedes", "event_at",
+                     "known_at", "value", "unit", "censoring"))
+_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}\Z")
+_HEX = re.compile(r"[0-9a-f]{64}\Z")
 
 
-def manifest_identity(manifest):
-    validate_manifest(manifest)
-    return hash_bytes(canonical_bytes({"domain": FORMAT, "manifest": manifest}))
+def require(ok: bool, code: str, message: str) -> None:
+    if not ok:
+        raise AppError(code, message)
+
+
+def identifier(value: object, field: str) -> str:
+    require(type(value) is str and _ID.fullmatch(value) is not None,
+            "LINEAGE_ID", field + " must be a bounded canonical identifier")
+    return value
+
+
+def digest_value(value: object, field: str) -> str:
+    require(type(value) is str and _HEX.fullmatch(value) is not None,
+            "LINEAGE_DIGEST", field + " must be lowercase SHA-256")
+    return value
+
+
+def exact_keys(obj: object, keys: set[str] | frozenset[str], field: str) -> dict:
+    require(type(obj) is dict and set(obj) == keys,
+            "LINEAGE_SHAPE", field + " has missing or extra fields")
+    return obj
+
+
+def canonical_bytes(obj: object) -> bytes:
+    """Versioned JSON encoding of already validated scalar rows/manifests."""
+    try:
+        return json.dumps(obj, sort_keys=True, ensure_ascii=False,
+                          separators=(",", ":"), allow_nan=False).encode("utf-8")
+    except (ValueError, TypeError, UnicodeError, RecursionError) as exc:
+        raise AppError("LINEAGE_ENCODING", "cannot encode canonical lineage data") from exc
+
+
+def row_digest(row: dict) -> str:
+    return sha256(canonical_bytes(row)).hexdigest()
+
+
+def validate_manifest(obj: object) -> dict:
+    exact_keys(obj, {"format", "transform", "selection", "sources", "rows"}, "manifest")
+    require(obj["format"] == FORMAT, "LINEAGE_FORMAT", "unsupported lineage format")
+    transform = exact_keys(obj["transform"], {"name", "version"}, "transform")
+    require(transform["name"] == "select_identity_cells" and
+            type(transform["version"]) is int and transform["version"] == 1,
+            "LINEAGE_TRANSFORM", "only identity-cell selection version 1 is supported")
+    selection = exact_keys(obj["selection"],
+                           {"cutoff", "lane", "spec_frozen_at", "evaluation_start",
+                            "duplicate_policy"}, "selection")
+    instant(selection["cutoff"], "cutoff")
+    require(type(selection["lane"]) is str and
+            selection["lane"] in ("retrospective", "hindcast", "prospective"),
+            "LINEAGE_CLOCK", "unsupported chronology lane")
+    require(type(selection["duplicate_policy"]) is str and
+            selection["duplicate_policy"] in ("reject", "latest_available_revision"),
+            "LINEAGE_DUPLICATE", "unsupported duplicate policy")
+    freeze, start = selection["spec_frozen_at"], selection["evaluation_start"]
+    for field in ("spec_frozen_at", "evaluation_start"):
+        if selection[field] is not None:
+            instant(selection[field], field)
+    if selection["lane"] == "prospective":
+        require(freeze is not None and start is not None,
+                "LINEAGE_FREEZE", "prospective chronology needs both declared clocks")
+        require(instant(freeze, "spec_frozen_at") <= instant(start, "evaluation_start"),
+                "LINEAGE_FREEZE", "specification was frozen after evaluation began")
+    sources = obj["sources"]
+    require(type(sources) is list and 1 <= len(sources) <= MAX_SOURCES,
+            "LINEAGE_LIMIT", "bounded nonempty source list required")
+    ids, members = set(), set()
+    for source in sources:
+        exact_keys(source, {"id", "member", "sha256", "parser", "role",
+                            "rights", "columns"}, "source")
+        sid = identifier(source["id"], "source id")
+        require(sid not in ids, "LINEAGE_DUPLICATE", "duplicate source id")
+        ids.add(sid)
+        member = safe_member(source["member"])
+        require(member.casefold() not in members,
+                "LINEAGE_DUPLICATE", "source member selected more than once")
+        members.add(member.casefold())
+        digest_value(source["sha256"], "source sha256")
+        require(type(source["parser"]) is str and source["parser"] in PARSERS,
+                "LINEAGE_PARSER", "unsupported data parser")
+        validate_role(source["role"])
+        require(source["rights"] in ("REFERENCE_ONLY", "UNRESOLVED") and
+                type(source["rights"]) is str,
+                "LINEAGE_RIGHTS", "rights declaration cannot grant packaging authority")
+        columns = exact_keys(source["columns"], COLUMNS, "column map")
+        for field, column in columns.items():
+            require(column is None or (type(column) is str and 0 < len(column) <= 128 and
+                    all(ord(c) >= 32 and not 0xD800 <= ord(c) <= 0xDFFF for c in column)),
+                    "LINEAGE_COLUMNS", "invalid source column for " + field)
+        require(columns["record_id"] is not None and columns["value"] is not None,
+                "LINEAGE_COLUMNS", "record_id and value need actual source columns")
+        selected_columns = [c for c in columns.values() if c is not None]
+        require(len(selected_columns) == len(set(selected_columns)),
+                "LINEAGE_COLUMNS", "semantic fields cannot alias the same source column")
+    rows = obj["rows"]
+    require(type(rows) is list and 1 <= len(rows) <= MAX_SELECTED_ROWS,
+            "LINEAGE_LIMIT", "bounded nonempty selected-row list required")
+    seen, used = set(), set()
+    for row in rows:
+        exact_keys(row, {"source_id", "row_index", "row_sha256"}, "row selector")
+        sid = identifier(row["source_id"], "row source id")
+        require(sid in ids, "LINEAGE_SOURCE", "row refers to unknown source")
+        number = row["row_index"]
+        require(type(number) is int and 0 <= number < MAX_PARSED_ROWS,
+                "LINEAGE_ROW", "row_index must be a bounded zero-based integer")
+        require((sid, number) not in seen,
+                "LINEAGE_DUPLICATE", "same source row selected twice")
+        seen.add((sid, number))
+        used.add(sid)
+        digest_value(row["row_sha256"], "row sha256")
+    require(used == ids, "LINEAGE_SOURCE", "source without selected rows")
+    require(len(canonical_bytes(obj)) <= MAX_MANIFEST_BYTES,
+            "LINEAGE_LIMIT", "manifest exceeds byte budget")
+    return deepcopy(obj)
+
+
+def parse_manifest(raw: bytes) -> dict:
+    try:
+        obj = strict_loads(raw, max_bytes=MAX_MANIFEST_BYTES)
+    except RecursionError as exc:
+        raise AppError("LINEAGE_LIMIT", "manifest nesting exceeds parser limit") from exc
+    return validate_manifest(obj)

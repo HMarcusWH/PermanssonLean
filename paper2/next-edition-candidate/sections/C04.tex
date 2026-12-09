@@ -1,0 +1,127 @@
+\section{Generated regimes, persistence, and quasi-stationarity}\label{sec:C04}
+
+\subsection{Frozen regime data}
+A regime specification is an ex ante tuple
+\begin{equation}\label{eq:C04-spec}
+ \Sigma=(B,B_0,h,\nu,\mathfrak c),
+ \qquad B_0\subseteq B\subseteq Y,
+\end{equation}
+with measurable region and basin, a measurable descriptor $h:Y\to H$, a target $\nu\in\mathcal P(H)$, and a stated convergence mode. A reference measure $m$ is frozen alongside the model when region nontriviality uses positive mass. The admissible initial laws are
+\[
+ \mathcal D(B_0)=\{\mu\in\mathcal P(Y):\mu(B_0)=1\}.
+\]
+The descriptor is defined on the full space, so the same map can be evaluated after an intervention leaves $B$. A measurable extension is part of the declaration when the substantive descriptor was originally specified only on $B$.
+
+The original Assumption 4.1 requires a nonempty basin, nonempty interior of $B$ or $m(B)>0$, at least two descriptor values on $B$, and two basin starts with distinct baseline complete path laws. In a point-separating Borel state space, the last condition is equivalent to $B_0$ containing two distinct states, by~\eqref{eq:C03-timezero}. Ex ante chronology is represented by treating $\Sigma$ as fixed input. A theorem about that input cannot infer from its eventual values whether an analyst selected it before looking at the evaluated data.
+\src{PermanssonLean/Regime/Assumption41.lean}{Assumption41};
+\src{PermanssonLean/Regime/Assumption41.lean}{basinHasTwoStates_iff_pathLawNontrivial}.
+
+\begin{definition}[Exact generated regime]\label{def:C04-GR}
+The model $M$ satisfies $\GR(M,\Sigma;m)$ if its canonical process is well posed, Assumption 4.1 holds, the region is exactly invariant,
+\begin{equation}\label{eq:C04-inv}
+ K_M(y,B)=1\quad (y\in B),
+\end{equation}
+and the frozen occupation condition holds for every $\mu\in\mathcal D(B_0)$. Under the canonical almost-sure weak mode, the last condition is
+\begin{equation}\label{eq:C04-occ}
+ \widehat\nu_T^h\Rightarrow\nu\quad
+ \mathbb P^M_\mu\text{-almost surely for every }\mu\in\mathcal D(B_0).
+\end{equation}
+\end{definition}
+\src{PermanssonLean/Regime/GeneratedRegime.lean}{IsExactGeneratedRegime}.
+
+The region-wide quantifier in~\eqref{eq:C04-inv} and the basin-law quantifier in~\eqref{eq:C04-occ} are different. Occupation need not be prescribed from every state of $B$, while invariance is required at every such state. The target is also part of the question: convergence to some probability does not establish convergence to the declared $\nu$.
+
+\begin{definition}[Confirmatory subclass]\label{def:C04-confirmatory}
+A confirmatory GR is an exact GR whose basin-reachable descriptor laws include at least two distinct probabilities: there are $y_i\in B_0$ and $t_i\geq0$ such that
+\[
+ \Law^M_{\delta_{y_1}}(h(Y_{t_1}))\ne
+ \Law^M_{\delta_{y_2}}(h(Y_{t_2})).
+\]
+\end{definition}
+This excludes descriptor variation confined to unreachable decorative states. Because $t_i=0$ is allowed, variation between initial descriptor values can suffice; continuing future randomness is not implied. A stronger forward-richness condition, where needed, must be separately named. The source defines this subclass without silently adding that stronger gate.
+
+\subsection{Exit-time and killed-kernel conventions}
+Define
+\[
+ \tau_B(w)=\inf\{t\geq0:w_t\notin B\}\in\mathbb N\cup\{\infty\},
+ \qquad q_B(y,D)=K_M(y,D\cap B).
+\]
+For a start in $B$, $\tau_B>n$ means that the path stays in $B$ at dates $0,\ldots,n$, hence through $n$ transitions. Put $q_B^0(y,\cdot)=\delta_y$. For a probability $\mu$ supported on $B$, $\mu q_B^n$ is the surviving endpoint submeasure.
+
+\begin{theorem}[Killed-kernel calculus]\label{thm:C04-killed}
+For every $y\in B$, $n\geq0$, and measurable $D$,
+\begin{align}
+ \mathbb P_y^M(\tau_B>n,\,Y_n\in D)&=q_B^n(y,D),\label{eq:C04-endpoint}\\
+ \mathbb P_y^M(\tau_B>n)&=q_B^n\mathbf1(y),\label{eq:C04-survival}\\
+ \mathbb E_y^M[\tau_B]&=\sum_{n=0}^{\infty}q_B^n\mathbf1(y)\in[0,\infty].\label{eq:C04-Green}
+\end{align}
+For a region-supported $\mu$, the same identities hold after integration against $\mu$.
+\end{theorem}
+\begin{proof}
+The $n=0$ endpoint identity uses $y\in B$. If it holds at $n$, the Markov property and the indicator of $Y_{n+1}\in B$ give
+\[
+ \mathbb P_y^M(\tau_B>n+1,Y_{n+1}\in D)
+ =\int q_B(z,D)\,q_B^n(y,\dd z)=q_B^{n+1}(y,D).
+\]
+Taking $D=Y$ gives survival. For a nonnegative integer-valued extended random variable, $\tau=\sum_{n\geq0}\mathbf1_{\{\tau>n\}}$ pointwise, including the value $\infty$. Tonelli therefore proves~\eqref{eq:C04-Green} without assuming a finite mean. Integrating the point-start identities proves the initial-law form.
+\end{proof}
+\src{PermanssonLean/Regime/KilledKernel.lean}{killedKernel};
+\src{PermanssonLean/Regime/ExitTimeExpectation.lean}{expectedExitTime_eq_greenSeries};
+\src{PermanssonLean/Regime/SurvivalBridge.lean}{survivingEndpointMeasure_eq_killedPow}.
+
+\begin{corollary}[Equivalent exact-persistence statements]\label{cor:C04-exact}
+The following are equivalent: $B$ is exactly invariant; every start in $B$ has probability-one retention through every finite horizon; every start in $B$ has $\mathbb P_y^M(\tau_B=\infty)=1$.
+\end{corollary}
+\begin{proof}
+One-step invariance iterates by the preceding theorem. The decreasing intersection of the finite-horizon survival events is the infinite-survival event, so continuity from above proves the second implication. Infinite survival implies one-step survival, whose probability is $K_M(y,B)$ for $y\in B$.
+\end{proof}
+
+\begin{definition}[Finite persistence and quasi-regimes]\label{def:C04-quasi}
+For $H\in\mathbb N$ and $\eta\in[0,1]$, $(H,\eta)$-persistence means
+\[
+ \inf_{y\in B}\mathbb P_y^M(\tau_B>H)\geq1-\eta.
+\]
+A finite-persistence quasi-regime carries this certificate. A metastability claim additionally declares a disturbance family and an exit-time scale; the finite certificate alone does not provide them.
+\end{definition}
+If $0\leq\varepsilon\leq1$ and $K_M(y,B)\geq1-\varepsilon$ throughout $B$, induction gives $q_B^H\mathbf1(y)\geq(1-\varepsilon)^H$. Thus one may use $\eta=1-(1-\varepsilon)^H$. Positive leakage cannot be promoted to exact invariance. For the two-state chain with $a\in B$, absorbing $b\notin B$, and $K(a,a)=1-\varepsilon$, survival is exactly $(1-\varepsilon)^H$ and infinite survival is zero whenever $\varepsilon>0$.
+
+The earlier paper's minimal metastable extension \citep{PRT2026} fixes a family $\{K_\varepsilon\}_{0<\varepsilon\le\varepsilon_0}$, the same region and basin, and an integer-valued scale $r(\varepsilon)\to\infty$ as $\varepsilon\downarrow0$. Its requirement is
+\begin{equation}\label{eq:C04-metastability}
+ \lim_{\varepsilon\downarrow0}\inf_{y\in B_0}
+       \Prob_y^{K_\varepsilon}\{\tau_B>r(\varepsilon)\}=1.
+\end{equation}
+This is an additional asymptotic predicate, not a consequence of one chosen finite-persistence pair. For the leaking two-state example, any diverging integer scale with $\varepsilon r(\varepsilon)\to0$ satisfies \eqref{eq:C04-metastability}: Bernoulli's inequality bounds survival below by $1-\varepsilon r(\varepsilon)$. By contrast, if $\varepsilon r(\varepsilon)\to c>0$, then the same survival probability tends to $e^{-c}<1$. Thus the scale is mathematically consequential. The minimal definition does not assert a universal metastability theory, QSD convergence, or exact retention for any fixed positive disturbance.
+
+\subsection{Quasi-stationary certificates}
+\begin{definition}[Quasi-stationary distribution]\label{def:C04-QSD}
+A QSD for $q_B$ is a probability $\zeta$ supported on $B$ and a number $\theta\in(0,1]$ such that
+\begin{equation}\label{eq:C04-QSD}
+ \zeta q_B=\theta\zeta.
+\end{equation}
+A QSD-certified quasi-regime requires both a stated finite-persistence certificate and this eigenmeasure relation.
+\end{definition}
+
+\begin{theorem}[QSD survival and conditional stationarity]\label{thm:C04-QSD}
+Under~\eqref{eq:C04-QSD}, for every $n\geq0$,
+\[
+ \zeta q_B^n=\theta^n\zeta,\qquad
+ \mathbb P^M_\zeta(\tau_B>n)=\theta^n,\qquad
+ \Law^M_\zeta(Y_n\mid\tau_B>n)=\zeta.
+\]
+If $\theta<1$, $\mathbb E^M_\zeta\tau_B=(1-\theta)^{-1}$; if $\theta=1$, the extended mean is infinite and survival is permanent under this initial law.
+\end{theorem}
+\begin{proof}
+Induction in the eigenmeasure relation yields the first identity. The killed-endpoint theorem identifies its mass with survival; normalizing the nonzero submeasure gives the conditional law. The exit-time formula is the geometric series, with the divergent case retained as an extended value.
+\end{proof}
+\src{PermanssonLean/Regime/QuasiStationary.lean}{qsd_killedMeasureIterate_eq_smul};
+\src{PermanssonLean/Regime/QuasiStationary.lean}{qsd_survivalProbability}.
+
+QSD existence and uniqueness are additional questions. Even a QSD with $\theta=1$ need not imply uniform persistence across $B$. Take $B=\{a,b\}$, let $a$ be absorbing, and let $b$ move immediately to an outside absorbing state. Then $\delta_a$ is a QSD with unit eigenvalue, but survival from $b$ after one step is zero. Nor does a QSD impose the original deterministic occupation target from every basin law. These distinctions explain why the formal certificate is a conjunction rather than an identification of QSD and GR predicates.
+\src{PermanssonLean/Examples/QSDCounterexample.lean}{qsd_does_not_imply_uniform_finitePersistence}.
+
+\subsection{Regime loci and descriptors}
+The locus of a regime is separately declared. A world-locus regime has $B=S\times B_X$ and $h=h_X\circ\operatorname{pr}_X$; a strategic-locus regime has $B=B_S\times X$ and $h=h_S\circ\operatorname{pr}_S$. A coupled regime uses a genuinely joint region or descriptor. These are statements about the frozen subset of $Y$ and its observation, not about which primitive is allowed to change under an intervention. Likewise, a world descriptor $h(s,x)=h_X(x)$ may observe a joint region only partially; equality of descriptors does not establish equality of membership or of future dynamics. Declaring a relevance map later does not retroactively alter the region's locus.
+
+Several labels can describe the same exact regime. A physical trajectory may be periodic while its empirical descriptor law converges; a scale variable may diverge while normalized composition converges; distinct physical recurrent classes may share the same descriptor target. These are statements about different maps and different limiting objects. A regime profile records asymptotic form, strategic mode, constitutive findings, resistance and feedback diagnostics separately.
+
+Conversely, an equilibrium selection, a learning rule or an algorithmic policy belongs to the generator classification. A generated regime describes the induced execution under a frozen specification. The generator class does not determine a unique regime class without the transition primitive and the declared observation. This separation permits comparisons among equilibrium, learning and fixed-rule mechanisms while retaining precise persistence and occupation requirements.

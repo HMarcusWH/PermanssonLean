@@ -915,3 +915,19 @@ Research-only library root. New mathematical extensions belong in this separate
 import tree and require independently reviewed theorem and counterexample gates.
 Importing this library does not strengthen the frozen v0.1.8 core.
 -/
+
+import PermanssonResearch.ApplicationBridge.BeliefLawReceiptV2
+
+import PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2
+
+import PermanssonResearch.ApplicationBridge.IdentifiedSetReceiptV2
+
+import PermanssonResearch.Compatibility.FiniteLawCorrespondenceV2
+
+import PermanssonResearch.Identification.OuterSet.CertifiedBounds
+import PermanssonResearch.Compatibility.HistoryLawCorrespondenceV2
+import PermanssonResearch.Compatibility.ExternalExpEnclosure
+import PermanssonResearch.Compatibility.FFBBPIdentification
+import PermanssonResearch.Compatibility.FFBBPObservation
+import PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2
+import PermanssonResearch.Composition.FiniteMarkedPathPortV2

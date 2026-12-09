@@ -1,64 +1,137 @@
 {
-  "format": "Permansson.Research.FoundationalPolicy.v2",
-  "status": "INACTIVE_CONTRACT_CANDIDATE",
-  "legacy_profiles_unchanged": true,
-  "native_wire_profiles": [
-    "Permansson.App.TypedRationalJCS.v1",
-    "Encabulator2.ExactIndentedUTF8.v1"
+  "format": "Permansson.Research.FoundationPolicy.v2",
+  "status": "CONTRACT_IMPLEMENTED_QUALIFICATION_REQUIRED",
+  "receiver_repository": "HMarcusWH/PermanssonLean",
+  "repositories": [
+    "HMarcusWH/PermanssonLean",
+    "HMarcusWH/FFBBP",
+    "HMarcusWH/zeta-23-lean",
+    "HMarcusWH/Riemann-Encabulator",
+    "HMarcusWH/Riemann-Encabulator-2"
   ],
-  "mapping": "Permansson.App.ExactObject.v2",
-  "shared_kinds": [
-    "interval",
-    "matrix",
-    "reward",
-    "raw_mass",
-    "subprobability",
-    "probability",
-    "count_measure"
-  ],
-  "local_only_kinds": [
-    "boolean",
-    "rational",
-    "signed_score",
-    "finite_world"
-  ],
-  "modes": [
-    "native_numeric",
-    "native_closed",
-    "native_conditional",
-    "source_lean",
-    "receiving_lean",
-    "evidence_reference",
-    "unsupported"
-  ],
-  "receiver_owned": true,
-  "strict_axiom_sets": {
-    "HMarcusWH/FFBBP": [],
+  "modes": {
+    "native_numeric": {
+      "status": "NUMERIC_OBSERVATION_BOUND",
+      "executes_in_this_module": false,
+      "requires_receiver_observation": true,
+      "requires_lean_observation": false
+    },
+    "native_closed": {
+      "status": "CLOSED_NATIVE_OBSERVATION_BOUND",
+      "executes_in_this_module": false,
+      "requires_receiver_observation": true,
+      "requires_lean_observation": false
+    },
+    "native_conditional": {
+      "status": "CONDITIONAL_NATIVE_OBSERVATION_BOUND",
+      "executes_in_this_module": false,
+      "requires_receiver_observation": true,
+      "requires_lean_observation": false
+    },
+    "source_lean": {
+      "status": "SOURCE_LEAN_OBSERVATION_BOUND",
+      "executes_in_this_module": false,
+      "requires_receiver_observation": true,
+      "requires_lean_observation": true
+    },
+    "receiving_lean": {
+      "status": "RECEIVING_LEAN_OBSERVATION_BOUND",
+      "executes_in_this_module": false,
+      "requires_receiver_observation": true,
+      "requires_lean_observation": true
+    },
+    "evidence_reference": {
+      "status": "REFERENCE_BYTES_MATCH",
+      "executes_in_this_module": false,
+      "requires_receiver_observation": false,
+      "requires_lean_observation": false
+    },
+    "unsupported": {
+      "status": "UNSUPPORTED",
+      "executes_in_this_module": false,
+      "requires_receiver_observation": false,
+      "requires_lean_observation": false
+    }
+  },
+  "source_lean_axioms": {
     "HMarcusWH/PermanssonLean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HMarcusWH/FFBBP": [],
+    "HMarcusWH/zeta-23-lean": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ]
   },
-  "authority": {
+  "receiving_lean_repository": "HMarcusWH/PermanssonLean",
+  "authority_defaults": {
     "origin_authenticated": false,
-    "permission_to_execute": false,
-    "independent_acceptance": false,
+    "hosted_run_authenticated": false,
+    "independent_review": false,
     "release_authorized": false,
-    "empirical_identification": false
+    "empirical_identification": false,
+    "permission_to_execute": false,
+    "scientific_claims_verified": false
   },
-  "limits": {
-    "wire_bytes": 1048576,
-    "nodes": 131072,
-    "depth": 12,
-    "axis": 24,
-    "rational_digits_per_side": 256
+  "antecedent_policy": "Exact receiver-owned used-premise set; complete discharges require separately rebound closed receiving proofs and receiver-pinned receipt identities. Discharge never rewrites the original mode.",
+  "native_numeric_policy": "No expected_lean or allowed_axioms fields; no fabricated Lean observation.",
+  "origin_policy": "Binding does not authenticate origin or hosted execution. Existing receiver-owned Ed25519/challenge policy remains the sole detached-origin boundary.",
+  "wire": {
+    "object_format": "Permansson.App.TypedObject.v2",
+    "mapping_format": "Permansson.App.TypedExchange.v2",
+    "native_profiles": [
+      "Permansson.App.TypedRationalJCS.v1",
+      "Encabulator2.ExactIndentedUTF8.v1"
+    ],
+    "boolean_target_support": [
+      "Permansson.App.TypedRationalJCS.v1"
+    ],
+    "object_kinds": [
+      "rational",
+      "interval",
+      "matrix",
+      "count_measure",
+      "raw_mass",
+      "subprobability",
+      "probability",
+      "signed_score",
+      "boolean",
+      "model"
+    ],
+    "limits": {
+      "bytes": 1048576,
+      "nodes": 131072,
+      "depth": 16,
+      "axis": 24,
+      "count_atoms": 4096,
+      "label_characters": 256,
+      "rational_decimal_digits_per_component": 256
+    },
+    "model": {
+      "profile": "Permansson.App.FiniteStrategicWorld.v1",
+      "chronology": "action_world_update",
+      "max_axis": 6,
+      "canonical_complete_rows": true
+    },
+    "normalization": "None; exact rational reduction and canonical model rows are admission conditions. Raw mass and repeated count atoms are preserved.",
+    "conversion": "Receiver supplies expected source object and complete requested label bijections. Both native byte hashes, source/target semantic identities, forward/inverse permutations and recovered source bytes are checked."
   },
-  "nonclaims": [
-    "Wire conversion is not source or receiving Lean proof.",
-    "Foreign native execution has not occurred.",
-    "Discharge references are not proven discharges.",
-    "Finite world is validated against its existing canonical parser, not inferred.",
-    "The foreign profile covers the documented shared pilot only."
-  ]
+  "schemas": {
+    "typed_object": "urn:permansson:app:typed-exchange:v2",
+    "provider_execution": "urn:permansson:app:provider-execution:v2"
+  },
+  "implementation": {
+    "typed_exchange": "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py",
+    "authority": "apps/permansson/application-successor/src/permansson_app/federation/authority_v2.py"
+  },
+  "historical_contracts_preserved": [
+    "research/post_v201/compatibility/wire.py",
+    "research/post_v201/compatibility/authority.py",
+    "apps/permansson/application-successor/src/permansson_app/identity.py",
+    "apps/permansson/application-successor/src/permansson_app/federation/contracts.py"
+  ],
+  "activation": false
 }

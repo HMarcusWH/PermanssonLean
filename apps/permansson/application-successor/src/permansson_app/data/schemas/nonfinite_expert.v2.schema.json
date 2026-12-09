@@ -1,0 +1,827 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:app:nonfinite-expert:v2",
+  "title": "Nonfinite source evidence and typed premise contracts",
+  "$comment": "Schema validation does not authenticate source or execute a proof. Lexical catalogue signatures are not compiler kernel types. Only the two registered bounded real-Dirac profiles have generated receiving sources. typed_premises_v2 matches full types, models, source and fresh attempts against in-process evidence returned by real local compilation or existing Ed25519 verification. A complete premise record does not execute the target theorem application.",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "const": "HMarcusWH/PermanssonLean"
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "toolchain": {
+          "const": "leanprover/lean4:v4.34.0"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "dependencies_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "direct_objects_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "compiler_executable_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "compiler_version_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "repository",
+        "source_commit",
+        "source_tree",
+        "toolchain",
+        "manifest_sha256",
+        "dependencies_sha256",
+        "direct_objects_sha256",
+        "compiler_executable_sha256",
+        "compiler_version_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "attempt": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "local",
+            "github_actions"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,160}$"
+        },
+        "run_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "run_attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "job_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "checkout_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "run_id",
+        "run_attempt",
+        "job_id",
+        "checkout_commit"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "local"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "run_id": {
+                "type": "null"
+              },
+              "job_id": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "run_id": {
+                "type": "integer"
+              },
+              "job_id": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "catalog_source": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "const": "HMarcusWH/PermanssonLean"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(?:[A-Za-z0-9_]+/)+[A-Za-z0-9_]+\\.lean$"
+        },
+        "blob": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "repository",
+        "commit",
+        "tree",
+        "path",
+        "blob",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "universes": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "dirac_model": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.RealDiracFirstMoment.v1"
+        },
+        "theorem": {
+          "enum": [
+            "firstMoment_couplingW1_eq_dual_supremum",
+            "FirstMomentAttainment.firstMoment_exists_optimal_potential"
+          ]
+        },
+        "left_dirac_atom": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "right_dirac_atom": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "anchor": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "format",
+        "theorem",
+        "left_dirac_atom",
+        "right_dirac_atom",
+        "anchor"
+      ],
+      "additionalProperties": false
+    },
+    "source_model": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.NonfiniteSourceModel.v2"
+        },
+        "source": {
+          "$ref": "#/$defs/catalog_source"
+        },
+        "objects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+              },
+              "declaration": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+              },
+              "elaborated_type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 262144
+              },
+              "universes": {
+                "$ref": "#/$defs/universes"
+              }
+            },
+            "required": [
+              "role",
+              "declaration",
+              "elaborated_type",
+              "universes"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "format",
+        "source",
+        "objects"
+      ],
+      "additionalProperties": false
+    },
+    "model": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/dirac_model"
+        },
+        {
+          "$ref": "#/$defs/source_model"
+        }
+      ]
+    },
+    "lookup_request": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.NonfiniteSourceLookup.v2"
+        },
+        "entry": {
+          "enum": [
+            "first_moment_duality",
+            "first_moment_dual_attainment",
+            "optimal_coupling",
+            "dual_contraction",
+            "regenerative_occupation",
+            "compact_feller_family",
+            "general_belief_dominance"
+          ]
+        },
+        "catalog_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "format",
+        "entry",
+        "catalog_sha256",
+        "source_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "dirac_request": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.NonfiniteDiracRequest.v2"
+        },
+        "entry": {
+          "enum": [
+            "first_moment_duality",
+            "first_moment_dual_attainment",
+            "optimal_coupling",
+            "dual_contraction",
+            "regenerative_occupation",
+            "compact_feller_family",
+            "general_belief_dominance"
+          ]
+        },
+        "catalog_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "model": {
+          "$ref": "#/$defs/dirac_model"
+        }
+      },
+      "required": [
+        "format",
+        "entry",
+        "catalog_sha256",
+        "source_sha256",
+        "model"
+      ],
+      "additionalProperties": false
+    },
+    "catalog_entry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "enum": [
+            "first_moment_duality",
+            "first_moment_dual_attainment",
+            "optimal_coupling",
+            "dual_contraction",
+            "regenerative_occupation",
+            "compact_feller_family",
+            "general_belief_dominance"
+          ]
+        },
+        "declaration": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+        },
+        "source": {
+          "$ref": "#/$defs/catalog_source"
+        },
+        "source_context": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 262144
+          }
+        },
+        "source_signature": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 262144
+        },
+        "source_signature_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "required_premise_roles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+          }
+        },
+        "model_roles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+          }
+        },
+        "constructed_instance": {
+          "enum": [
+            "duality",
+            "attainment",
+            null
+          ]
+        },
+        "kernel_type": {
+          "type": "null"
+        },
+        "universe_context": {
+          "type": "null"
+        },
+        "compiled_export_observed": {
+          "const": false
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 262144
+        }
+      },
+      "required": [
+        "id",
+        "declaration",
+        "source",
+        "source_context",
+        "source_signature",
+        "source_signature_sha256",
+        "required_premise_roles",
+        "model_roles",
+        "constructed_instance",
+        "kernel_type",
+        "universe_context",
+        "compiled_export_observed",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "lookup_result": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.NonfiniteSourceEvidence.v2"
+        },
+        "status": {
+          "const": "SOURCE_LOOKUP_ONLY"
+        },
+        "catalog_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "entry": {
+          "$ref": "#/$defs/catalog_entry"
+        },
+        "compiled_proof": {
+          "const": false
+        },
+        "receiving_execution_observed": {
+          "const": false
+        },
+        "numeric_solver": {
+          "const": false
+        },
+        "release_authorized": {
+          "const": false
+        }
+      },
+      "required": [
+        "format",
+        "status",
+        "catalog_sha256",
+        "entry",
+        "compiled_proof",
+        "receiving_execution_observed",
+        "numeric_solver",
+        "release_authorized"
+      ],
+      "additionalProperties": false
+    },
+    "generated_result": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.NonfiniteGeneratedSubject.v2"
+        },
+        "status": {
+          "const": "GENERATED_SUBJECT_NOT_EXECUTED"
+        },
+        "entry": {
+          "enum": [
+            "first_moment_duality",
+            "first_moment_dual_attainment"
+          ]
+        },
+        "model": {
+          "$ref": "#/$defs/dirac_model"
+        },
+        "descriptor": {
+          "type": "object"
+        },
+        "subject_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "generated_source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 262144
+        },
+        "surface_goal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 262144
+        },
+        "elaborated_type": {
+          "type": "null"
+        },
+        "compiled_proof": {
+          "const": false
+        },
+        "receiving_execution_observed": {
+          "const": false
+        },
+        "numeric_solver": {
+          "const": false
+        },
+        "release_authorized": {
+          "const": false
+        }
+      },
+      "required": [
+        "format",
+        "status",
+        "entry",
+        "model",
+        "descriptor",
+        "subject_sha256",
+        "generated_source_sha256",
+        "source",
+        "surface_goal",
+        "elaborated_type",
+        "compiled_proof",
+        "receiving_execution_observed",
+        "numeric_solver",
+        "release_authorized"
+      ],
+      "additionalProperties": false
+    },
+    "premise": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+        },
+        "elaborated_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 262144
+        },
+        "universes": {
+          "$ref": "#/$defs/universes"
+        },
+        "allowed_axioms": {
+          "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "model_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "subject_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "declaration": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "attempt": {
+          "$ref": "#/$defs/attempt"
+        }
+      },
+      "required": [
+        "id",
+        "elaborated_type",
+        "universes",
+        "allowed_axioms",
+        "model_sha256",
+        "subject_sha256",
+        "declaration",
+        "source",
+        "attempt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.NonfinitePremiseContract.v2"
+        },
+        "catalog_entry": {
+          "enum": [
+            "first_moment_duality",
+            "first_moment_dual_attainment",
+            "optimal_coupling",
+            "dual_contraction",
+            "regenerative_occupation",
+            "compact_feller_family",
+            "general_belief_dominance"
+          ]
+        },
+        "catalog_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "theorem_source": {
+          "$ref": "#/$defs/catalog_source"
+        },
+        "expected_theorem_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 262144
+        },
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "premises": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/premise"
+          }
+        }
+      },
+      "required": [
+        "format",
+        "catalog_entry",
+        "catalog_sha256",
+        "theorem_source",
+        "expected_theorem_type",
+        "model",
+        "premises"
+      ],
+      "additionalProperties": false
+    },
+    "matched": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "local_execution_observed": {
+          "type": "boolean"
+        },
+        "signed_origin_authenticated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "evidence_sha256",
+        "local_execution_observed",
+        "signed_origin_authenticated"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "local_execution_observed": {
+              "const": true
+            },
+            "signed_origin_authenticated": {
+              "const": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "local_execution_observed": {
+              "const": false
+            },
+            "signed_origin_authenticated": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "premise_result": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.NonfinitePremiseMatch.v2"
+        },
+        "status": {
+          "enum": [
+            "CONDITIONAL_PREMISES_UNPROVED",
+            "PREMISE_EVIDENCE_MATCHED_APPLICATION_NOT_EXECUTED"
+          ]
+        },
+        "catalog_entry": {
+          "enum": [
+            "first_moment_duality",
+            "first_moment_dual_attainment",
+            "optimal_coupling",
+            "dual_contraction",
+            "regenerative_occupation",
+            "compact_feller_family",
+            "general_belief_dominance"
+          ]
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "model_scope": {
+          "enum": [
+            "CONSTRUCTED_REAL_DIRAC_MODEL",
+            "SOURCE_MODEL_TERMS_NOT_EXECUTED"
+          ]
+        },
+        "matched": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/matched"
+          }
+        },
+        "remaining_premises": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+          }
+        },
+        "all_premises_locally_observed": {
+          "type": "boolean"
+        },
+        "target_theorem_application_executed": {
+          "const": false
+        },
+        "compiled_proof": {
+          "const": false
+        },
+        "numeric_solver": {
+          "const": false
+        },
+        "release_authorized": {
+          "const": false
+        }
+      },
+      "required": [
+        "format",
+        "status",
+        "catalog_entry",
+        "contract_sha256",
+        "model_scope",
+        "matched",
+        "remaining_premises",
+        "all_premises_locally_observed",
+        "target_theorem_application_executed",
+        "compiled_proof",
+        "numeric_solver",
+        "release_authorized"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/lookup_request"
+    },
+    {
+      "$ref": "#/$defs/dirac_request"
+    },
+    {
+      "$ref": "#/$defs/lookup_result"
+    },
+    {
+      "$ref": "#/$defs/generated_result"
+    },
+    {
+      "$ref": "#/$defs/contract"
+    },
+    {
+      "$ref": "#/$defs/premise_result"
+    }
+  ]
+}

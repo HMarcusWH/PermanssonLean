@@ -1,351 +1,293 @@
-"""Installed, receiver-owned exact object interchange (I02).
+"""Versioned exact objects and receiver-owned, reversible wire conversions.
 
-The shared v1 wire profiles retain their byte conventions. This version adds
-strict scalar and finite-world envelopes on the local wire, and separates
-provider evidence modes. It checks interchange, not provider execution,
-origin, theorem applicability or empirical identification. No checkout or
-foreign executable is required for these checks.
+This installed adapter reuses the application's canonical encoder and finite
+model parser. The historic research wire remains unchanged. This module checks
+bytes and their declared mathematical types; it neither runs a provider nor
+authenticates its origin. All expected objects and axis orders belong to the
+receiver, never to an untrusted conversion witness.
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from fractions import Fraction
 from hashlib import sha256
 import json
 import re
 
 from ..errors import AppError
-from ..identity import PROFILE as PERMANSSON, canonical_bytes, rational_text
+from ..finite_world import exact_result, parse_finite_world
+from ..identity import PROFILE as PERMANSSON, canonical_bytes, semantic_identity
 from ..strict_json import strict_loads
-from ..versioning import sha40, sha256 as digest
 
 ENCABULATOR = "Encabulator2.ExactIndentedUTF8.v1"
-MAPPING = "Permansson.App.ExactObject.v2"
-EXECUTION = "Permansson.App.ProviderExecution.v2"
+OBJECT = "Permansson.App.TypedObject.v2"
+MAPPING = "Permansson.App.TypedExchange.v2"
 MAX_BYTES = 1_048_576
 MAX_ITEMS = 131_072
-MAX_DEPTH = 12
+MAX_DEPTH = 16
 MAX_DIM = 24
-SHARED = frozenset(("interval", "matrix", "reward", "raw_mass", "subprobability",
-                    "probability", "count_measure"))
-FIELDS = {
-    "boolean": {"value"}, "rational": {"value"}, "interval": {"lower", "upper"},
-    "matrix": {"shape", "rows", "columns", "values"}, "reward": {"labels", "values"},
-    "signed_score": {"labels", "values"}, "raw_mass": {"labels", "values"},
-    "subprobability": {"labels", "values"}, "probability": {"labels", "values"},
-    "count_measure": {"labels", "atoms"}, "finite_world": {"model"},
-}
-MODES = frozenset(("native_numeric", "native_closed", "native_conditional", "source_lean",
-                   "receiving_lean", "evidence_reference", "unsupported"))
-LEAN_MODES = frozenset(("source_lean", "receiving_lean"))
-RECEIVER = "HMarcusWH/PermanssonLean"
-FFBBP = "HMarcusWH/FFBBP"
-REPOSITORIES = frozenset((RECEIVER, FFBBP, "HMarcusWH/zeta-23-lean",
-                         "HMarcusWH/Riemann-Encabulator", "HMarcusWH/Riemann-Encabulator-2"))
-STANDARD_AXIOMS = frozenset(("Classical.choice", "Quot.sound", "propext"))
+MAX_ATOMS = 4096
+MAX_LABEL = 256
+KINDS = frozenset({
+    "rational", "interval", "matrix", "count_measure", "raw_mass",
+    "subprobability", "probability", "signed_score", "boolean", "model",
+})
+MODEL_PROFILE = "Permansson.App.FiniteStrategicWorld.v1"
+MODEL_CHRONOLOGY = "action_world_update"
+_RATIONAL = re.compile(r"-?(?:0|[1-9][0-9]{0,255})(?:/[1-9][0-9]{0,255})?")
 
 
-def require(ok, message):
-    if not ok:
+def require(condition, message):
+    if not condition:
         raise AppError("TYPED_EXCHANGE_V2", message)
 
 
-def hash_bytes(raw):
-    require(type(raw) is bytes, "expected literal bytes")
+def digest(raw):
+    require(type(raw) is bytes, "digest requires literal bytes")
     return sha256(raw).hexdigest()
 
 
-def exact(obj, fields, label):
-    require(type(obj) is dict and set(obj) == set(fields), "unexpected " + label + " fields")
-    return obj
-
-
-def text(value, *, max_length=256):
-    require(type(value) is str and 0 < len(value) <= max_length and
-            not any(0xD800 <= ord(c) <= 0xDFFF for c in value), "invalid bounded text")
-    return value
-
-
-def bounded(value, profile=PERMANSSON):
-    """Check the JSON tree before either encoder; reject bool/int aliasing and cycles."""
-    require(profile in (PERMANSSON, ENCABULATOR), "unknown wire profile")
-    stack = [(value, 0)]
-    nodes = 0
-    total_chars = 0
-    while stack:
-        item, depth = stack.pop()
-        nodes += 1
-        require(nodes <= MAX_ITEMS and depth <= MAX_DEPTH, "wire shape limit")
+def _json_shape(value, *, boolean=True):
+    """Bound work before calling the shared recursive canonical encoder."""
+    pending = [(value, 0)]
+    count = 0
+    while pending:
+        item, depth = pending.pop()
+        count += 1
+        require(depth <= MAX_DEPTH and count <= MAX_ITEMS, "JSON shape exceeds wire budget")
         kind = type(item)
         if item is None:
             continue
         if kind is bool:
-            require(profile == PERMANSSON, "foreign wire has no Boolean value")
+            require(boolean, "native Encabulator Boolean wire is unsupported")
         elif kind is int:
             require(abs(item) <= 2**53 - 1, "unsafe JSON integer")
         elif kind is str:
-            require(not any(0xD800 <= ord(c) <= 0xDFFF for c in item), "unpaired Unicode surrogate")
-            total_chars += len(item)
+            require(len(item) <= MAX_BYTES, "string exceeds wire budget")
+            try:
+                item.encode("utf-8", "strict")
+            except UnicodeError as exc:
+                raise AppError("TYPED_EXCHANGE_V2", "invalid Unicode scalar value") from exc
         elif kind is list:
-            require(len(item) <= MAX_ITEMS - nodes - len(stack), "wire item limit")
-            stack.extend((v, depth + 1) for v in item)
+            require(len(item) <= MAX_ITEMS, "array exceeds wire budget")
+            pending.extend((child, depth + 1) for child in item)
         elif kind is dict:
-            require(len(item) <= (MAX_ITEMS - nodes - len(stack)) // 2 and
-                    all(type(k) is str for k in item), "invalid JSON object")
-            stack.extend((v, depth + 1) for k, v in item.items())
-            stack.extend((k, depth + 1) for k in item)
+            require(len(item) <= MAX_ITEMS and all(type(k) is str for k in item),
+                    "JSON object requires bounded string keys")
+            pending.extend((child, depth + 1) for child in item.values())
+            pending.extend((key, depth + 1) for key in item)
         else:
-            raise AppError("TYPED_EXCHANGE_V2", "unsupported wire value")
-        require(total_chars <= MAX_BYTES, "wire character limit")
-    return value
+            require(False, "unsupported JSON value or implicit numeric conversion")
+        require(count + len(pending) <= MAX_ITEMS, "JSON shape exceeds wire budget")
 
 
 def native_bytes(profile, value):
-    bounded(value, profile)
+    """Encode the existing strict native profiles without changing their bytes."""
+    require(type(profile) is str and profile in (PERMANSSON, ENCABULATOR),
+            "unknown native wire")
+    _json_shape(value, boolean=profile == PERMANSSON)
     if profile == PERMANSSON:
-        # Reuse the installed app's existing typed-rational JCS subset.
         result = canonical_bytes(value)
     else:
-        # Mirrors the independent v1 research wire's code-point ordering and LF.
-        # This is a byte convention, not a claim that a native executable ran.
-        result = (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2,
-                             allow_nan=False) + "\n").encode("utf-8")
-    require(len(result) <= MAX_BYTES, "wire byte limit")
+        def ordered(item):
+            if type(item) is dict:
+                return {key: ordered(item[key]) for key in sorted(item)}
+            if type(item) is list:
+                return [ordered(child) for child in item]
+            return item
+        result = (json.dumps(ordered(value), indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    require(len(result) <= MAX_BYTES, "encoded bytes exceed wire budget")
     return result
 
 
-def load(raw):
-    require(type(raw) is bytes and len(raw) <= MAX_BYTES, "wire byte limit")
-    try:
-        return strict_loads(raw, max_bytes=MAX_BYTES)
-    except RecursionError as exc:
-        raise AppError("TYPED_EXCHANGE_V2", "wire nesting limit") from exc
-
-
 def decode(profile, raw):
-    obj = load(raw)
-    require(type(obj) is dict and native_bytes(profile, obj) == raw, "noncanonical native bytes")
-    return obj
+    require(type(raw) is bytes and len(raw) <= MAX_BYTES, "wire requires bounded bytes")
+    try:
+        value = strict_loads(raw, max_bytes=MAX_BYTES)
+    except RecursionError as exc:
+        raise AppError("TYPED_EXCHANGE_V2", "JSON nesting exceeds wire budget") from exc
+    require(type(value) is dict and native_bytes(profile, value) == raw,
+            "native input must be a canonical JSON object")
+    return value
 
 
-def rational(value):
-    require(type(value) is str and len(value) <= 513 and
-            re.fullmatch(r"-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?", value),
-            "canonical rational text required")
-    q = Fraction(value)
-    require(rational_text(q) == value, "rational must be reduced")
-    return q
+def rational(text):
+    """The pilot's 256-decimal-digit subset of the existing exact-result parser."""
+    require(type(text) is str and len(text) <= 513 and _RATIONAL.fullmatch(text) is not None,
+            "expected bounded canonical rational text")
+    return exact_result(text)
 
 
-def axis(value):
-    require(type(value) is list and len(value) <= MAX_DIM, "bounded label axis required")
+def _text(value, label):
+    require(type(value) is str and 0 < len(value) <= MAX_LABEL, "invalid " + label)
+    return value
+
+
+def _axis(value):
+    require(type(value) is list and len(value) <= MAX_DIM, "invalid axis dimensions")
     for label in value:
-        text(label)
-    require(len(value) == len(set(value)), "duplicate axis label")
+        _text(label, "axis label")
+    require(len(set(value)) == len(value), "duplicate axis label")
     return value
 
 
-def array(value):
-    require(type(value) is list, "JSON array required")
-    return value
+def _vector(value, length):
+    require(type(value) is list and len(value) == length, "vector dimension differs from axis")
+    return tuple(rational(entry) for entry in value)
 
 
-def validate_object(obj, profile=PERMANSSON):
-    bounded(obj, profile)
-    require(type(obj) is dict and type(obj.get("kind")) is str and obj["kind"] in FIELDS,
-            "unknown exact object")
-    kind = obj["kind"]
-    require(profile == PERMANSSON or kind in SHARED, "object not supported on foreign shared wire")
-    exact(obj, FIELDS[kind] | {"kind", "unit", "time"}, "typed object")
-    text(obj["unit"])
-    text(obj["time"])
+def exact_object(value):
+    """Return a detached, validated object; never normalize masses or rational text."""
+    # Also catches surrogates, floats, unsafe integers, cycles and exotic containers.
+    native_bytes(PERMANSSON, value)
+    require(type(value) is dict and type(value.get("kind")) is str and value["kind"] in KINDS,
+            "unsupported exact object")
+    kind = value["kind"]
+    variants = {
+        "rational": {"value"},
+        "boolean": {"value"},
+        "interval": {"lower", "upper"},
+        "matrix": {"shape", "rows", "columns", "values"},
+        "count_measure": {"labels", "atoms"},
+        "raw_mass": {"labels", "values"},
+        "subprobability": {"labels", "values"},
+        "probability": {"labels", "values"},
+        "signed_score": {"labels", "values", "absolute_bound"},
+        "model": {"model_profile", "chronology", "model"},
+    }
+    require(set(value) == {"format", "kind", "unit", "time"} | variants[kind]
+            and value["format"] == OBJECT, "unexpected versioned object fields")
+    _text(value["unit"], "unit")
+    _text(value["time"], "time convention")
     if kind == "boolean":
-        require(type(obj["value"]) is bool, "Boolean value required")
+        require(type(value["value"]) is bool, "Boolean is distinct from an integer")
     elif kind == "rational":
-        rational(obj["value"])
+        rational(value["value"])
     elif kind == "interval":
-        require(rational(obj["lower"]) <= rational(obj["upper"]), "reversed interval")
+        require(rational(value["lower"]) <= rational(value["upper"]), "reversed interval")
     elif kind == "matrix":
-        r, c = axis(obj["rows"]), axis(obj["columns"])
-        shape = array(obj["shape"])
-        require(len(shape) == 2 and all(type(n) is int for n in shape) and
-                shape == [len(r), len(c)], "shape differs from declared axes")
-        require(len(array(obj["values"])) == len(r), "matrix row count differs")
-        for row in obj["values"]:
-            require(len(array(row)) == len(c), "matrix column count differs")
-            for v in row:
-                rational(v)
-    elif kind == "finite_world":
-        from ..finite_world import parse_finite_world
-        model = parse_finite_world(obj["model"])
-        # No implicit normalization, reordering or factorization inference.
-        require(native_bytes(PERMANSSON, model.canonical_data()) ==
-                native_bytes(PERMANSSON, obj["model"]), "noncanonical finite-world model")
+        rows, columns = _axis(value["rows"]), _axis(value["columns"])
+        shape = value["shape"]
+        require(type(shape) is list and len(shape) == 2 and all(type(n) is int for n in shape)
+                and shape == [len(rows), len(columns)], "matrix shape differs from labeled axes")
+        entries = value["values"]
+        require(type(entries) is list and len(entries) == len(rows), "matrix row count differs")
+        for row in entries:
+            _vector(row, len(columns))
+    elif kind == "count_measure":
+        domain, atoms = _axis(value["labels"]), value["atoms"]
+        require(type(atoms) is list and len(atoms) <= MAX_ATOMS, "count-row budget exceeded")
+        for atom in atoms:
+            require(type(atom) is list and len(atom) == 2 and type(atom[0]) is str
+                    and atom[0] in domain, "count atom lies outside its declared domain")
+            number = rational(atom[1])
+            require(number >= 0 and number.denominator == 1, "count must be a natural number")
+        # Repeated labels and zero rows are literal data. Do not aggregate or drop them.
+    elif kind == "model":
+        require(value["model_profile"] == MODEL_PROFILE and value["chronology"] == MODEL_CHRONOLOGY,
+                "unsupported model type or chronology")
+        model = parse_finite_world(value["model"])
+        require(canonical_bytes(value["model"]) == canonical_bytes(model.canonical_data()),
+                "model must use reduced rationals and canonical complete row order")
     else:
-        domain = axis(obj["labels"])
-        if kind == "count_measure":
-            for row in array(obj["atoms"]):
-                require(type(row) is list and len(row) == 2 and type(row[0]) is str and
-                        row[0] in domain, "count atom outside complete domain")
-                count = rational(row[1])
-                require(count.denominator == 1 and count >= 0, "count must be a natural number")
+        domain = _axis(value["labels"])
+        entries = _vector(value["values"], len(domain))
+        if kind == "signed_score":
+            bound = rational(value["absolute_bound"])
+            require(bound >= 0 and all(abs(x) <= bound for x in entries),
+                    "signed score exceeds its absolute bound")
         else:
-            values = [rational(v) for v in array(obj["values"])]
-            require(len(values) == len(domain), "incomplete labeled values")
-            if kind in ("raw_mass", "subprobability", "probability"):
-                require(all(v >= 0 for v in values), "negative mass")
-                if kind == "subprobability":
-                    require(sum(values, Fraction()) <= 1, "subprobability exceeds one")
-                if kind == "probability":
-                    require(sum(values, Fraction()) == 1, "probability must sum to one")
-    return obj
+            require(all(x >= 0 for x in entries), "negative measure mass")
+            total = sum(entries, Fraction())
+            if kind == "probability":
+                require(total == 1, "probability total must be one")
+            elif kind == "subprobability":
+                require(total <= 1, "subprobability total exceeds one")
+    return deepcopy(value)
 
 
-def _axis_orders(obj, orders):
-    require(type(orders) is dict, "explicit axis map required")
-    allowed = {"rows", "columns"} if obj["kind"] == "matrix" else ({"labels"} if "labels" in obj else set())
-    require(set(orders) <= allowed, "unknown axis")
-    for k, value in orders.items():
-        require(set(axis(value)) == set(obj[k]), "axis must be a complete bijection")
-    return orders
+def _axes(value):
+    if value["kind"] == "matrix":
+        return {key: value[key] for key in ("rows", "columns")}
+    if value["kind"] == "model":
+        return value["model"]["states"]
+    return {"labels": value["labels"]} if "labels" in value else {}
 
 
-def reorder(obj, orders):
-    """Producer traversal by axes. Atom row order and raw mass are preserved."""
-    validate_object(obj)
-    _axis_orders(obj, orders)
-    result = dict(obj)
-    for name in ("rows", "columns", "labels"):
-        if name not in orders:
-            continue
-        labels = orders[name]
-        indices = [obj[name].index(label) for label in labels]
-        result[name] = list(labels)
-        if name == "rows" or (name == "labels" and "values" in result):
-            result["values"] = [result["values"][i] for i in indices]
-        elif name == "columns":
-            result["values"] = [[row[i] for i in indices] for row in result["values"]]
-    return validate_object(result)
+def _permutations(value, orders):
+    axes = _axes(value)
+    require(type(orders) is dict and set(orders).issubset(axes), "unknown target axis")
+    result = {}
+    for axis, target in orders.items():
+        target = _axis(target)
+        source = axes[axis]
+        require(len(target) == len(source) and set(target) == set(source),
+                "permutation must cover the entire original labeled axis")
+        forward = [source.index(label) for label in target]
+        inverse = [target.index(label) for label in source]
+        require(all(forward[inverse[i]] == i for i in range(len(source))), "noninvertible axis")
+        result[axis] = {"from": list(source), "to": list(target),
+                        "forward": forward, "inverse": inverse}
+    return result
 
 
-def _witness(source_raw, target_raw, expected, source, target, orders):
-    return {"format": MAPPING, "source_profile": source, "target_profile": target,
-            "target_orders": {k: list(v) for k, v in orders.items()},
-            "source_sha256": hash_bytes(source_raw), "target_sha256": hash_bytes(target_raw),
-            "semantic_sha256": hash_bytes(native_bytes(PERMANSSON, {"mapping": MAPPING, "subject": expected}))}
-
-
-def exchange(raw, source, target, expected, orders=None):
-    """Convert only the separately selected exact source object."""
-    orders = {} if orders is None else orders
-    obj = validate_object(decode(source, raw), source)
-    validate_object(expected, source)
-    require(native_bytes(PERMANSSON, obj) == native_bytes(PERMANSSON, expected), "receiver subject differs")
-    mapped = validate_object(reorder(obj, orders), target)
-    encoded = native_bytes(target, mapped)
-    return encoded, _witness(raw, encoded, expected, source, target, orders)
-
-
-def verify_exchange(source_raw, target_raw, witness, expected, source, target, orders=None):
-    """Independent label-index reconstruction from the expected object, not producer output."""
-    orders = {} if orders is None else orders
-    validate_object(expected, source)
-    _axis_orders(expected, orders)
-    validate_object(decode(source, source_raw), source)
-    require(source_raw == native_bytes(source, expected), "receiver source bytes differ")
-    found = validate_object(decode(target, target_raw), target)
-    derived = dict(expected)
-    if expected["kind"] == "matrix":
-        rows = orders.get("rows", expected["rows"])
-        cols = orders.get("columns", expected["columns"])
-        cells = {(r, c): v for r, line in zip(expected["rows"], expected["values"])
-                 for c, v in zip(expected["columns"], line)}
-        derived.update(rows=rows, columns=cols, values=[[cells[r, c] for c in cols] for r in rows])
-        inverse_values = {(r, c): v for r, line in zip(found["rows"], found["values"])
-                          for c, v in zip(found["columns"], line)}
-        require(cells == inverse_values, "matrix label mapping lost cells")
-    elif "labels" in expected:
-        labels = orders.get("labels", expected["labels"])
-        derived["labels"] = labels
-        if "values" in expected:
-            values = dict(zip(expected["labels"], expected["values"]))
-            derived["values"] = [values[k] for k in labels]
-            require(values == dict(zip(found["labels"], found["values"])), "labeled value mapping lost values")
-    validate_object(derived, target)
-    require(native_bytes(target, derived) == target_raw, "receiver-derived target bytes differ")
-    actual = _witness(source_raw, target_raw, expected, source, target, orders)
-    require(type(witness) is dict and native_bytes(PERMANSSON, witness) == native_bytes(PERMANSSON, actual),
-            "conversion witness differs")
-    return actual
-
-
-def source_pin(source):
-    exact(source, ("repository", "commit", "tree"), "source")
-    require(type(source["repository"]) is str and source["repository"] in REPOSITORIES, "unknown provider repository")
-    sha40(source["commit"])
-    sha40(source["tree"])
-    return source
-
-
-def names(items, *, limit=128):
-    require(type(items) is list and len(items) <= limit, "bounded name list required")
-    for item in items:
-        text(item)
-    require(len(items) == len(set(items)), "duplicate name")
-    return items
-
-
-def antecedents(items):
-    require(type(items) is dict and len(items) <= 128, "bounded antecedent map required")
-    for key, value in items.items():
-        text(key)
-        digest(value)
-    return items
-
-
-def validate_provider_execution(record, *, allowed_axioms):
-    """Validate modes and declared evidence only. No caller assertion grants authority.
-
-    Discharge digests are references, not verified proofs. A conditional native
-    record remains conditional even when every antecedent has a reference.
-    """
-    bounded(record)
-    exact(record, ("format", "mode", "source", "subject_sha256", "goal_sha256", "result_sha256",
-                   "used_antecedents", "discharged_antecedents", "lean"), "provider execution")
-    mode = record["mode"]
-    require(record["format"] == EXECUTION and type(mode) is str and mode in MODES, "unsupported execution format/mode")
-    source = source_pin(record["source"])
-    digest(record["subject_sha256"])
-    used, discharged = antecedents(record["used_antecedents"]), antecedents(record["discharged_antecedents"])
-    require(set(discharged) <= set(used), "foreign discharge reference")
-    require(type(allowed_axioms) is frozenset and allowed_axioms <= STANDARD_AXIOMS,
-            "receiver axiom policy must be explicit")
-    if mode == "unsupported":
-        require(record["goal_sha256"] is None and record["result_sha256"] is None, "unsupported mode cannot claim a result")
+def reorder(value, orders):
+    source = exact_object(value)
+    maps = _permutations(source, orders)
+    result = deepcopy(source)
+    if source["kind"] == "model":
+        raw = result["model"]
+        for axis, mapping in maps.items():
+            raw["states"][axis] = mapping["to"]
+        positions = {axis: {label: i for i, label in enumerate(domain)}
+                     for axis, domain in raw["states"].items()}
+        fields = {"s": "strategic", "x": "world", "a": "actions", "xp": "world"}
+        for collection, keys in (("feasible", ("s", "x")), ("alpha", ("s", "x")),
+                                 ("P", ("s", "x", "a")), ("U", ("s", "x", "a", "xp"))):
+            raw[collection].sort(key=lambda row: tuple(positions[fields[k]][row[k]] for k in keys))
+        for row in raw["feasible"]:
+            row["actions"].sort(key=positions["actions"].__getitem__)
+        # Reuse the original model parser to check the complete supports and feasibility.
+        result["model"] = parse_finite_world(raw).canonical_data()
     else:
-        digest(record["result_sha256"])
-        if mode in ("native_closed", "native_conditional") or mode in LEAN_MODES:
-            digest(record["goal_sha256"])
-        else:
-            require(record["goal_sha256"] is None, "nonproof mode cannot claim a proved goal")
-    if mode == "native_conditional":
-        require(bool(used), "conditional proof must retain its antecedents")
-    elif mode not in LEAN_MODES:
-        require(not used and not discharged, "mode cannot claim premises or discharges")
-    if mode in LEAN_MODES:
-        lean = exact(record["lean"], ("declaration", "type_sha256", "universes", "axioms"), "Lean evidence")
-        text(lean["declaration"], max_length=512)
-        digest(lean["type_sha256"])
-        names(lean["universes"])
-        axioms = names(lean["axioms"])
-        require(set(axioms) <= allowed_axioms, "axiom outside receiver policy")
-        if source["repository"] == FFBBP:
-            require(not allowed_axioms and not axioms, "FFBBP strict policy requires empty axiom set")
-        if mode == "receiving_lean":
-            require(source["repository"] == RECEIVER, "receiving proof must use local source")
-    else:
-        require(record["lean"] is None and not allowed_axioms, "non-Lean mode cannot carry Lean evidence")
-    return {"status": "CONTRACT_ONLY", "mode": mode, "used_antecedents": dict(used),
-            "unverified_discharge_references": dict(discharged), "proof_verified": False,
-            "origin_authenticated": False, "permission_to_execute": False,
-            "independent_acceptance": False, "release_authorized": False,
-            "empirical_identification": False}
+        for axis, mapping in maps.items():
+            result[axis] = mapping["to"]
+        if source["kind"] == "matrix":
+            rows = maps.get("rows", {}).get("forward", list(range(len(source["rows"]))))
+            columns = maps.get("columns", {}).get("forward", list(range(len(source["columns"]))))
+            result["values"] = [[source["values"][i][j] for j in columns] for i in rows]
+        elif "labels" in maps and "values" in source:
+            result["values"] = [source["values"][i] for i in maps["labels"]["forward"]]
+        # Count atom rows retain literal sequence and multiplicity, even when labels reorder.
+    return exact_object(result)
+
+
+def exchange(source_raw, source_profile, target_profile, expected, orders=None):
+    """Map only the exact independently held receiver subject and requested axes."""
+    desired = {} if orders is None else orders
+    received = exact_object(decode(source_profile, source_raw))
+    subject = exact_object(expected)
+    require(canonical_bytes(received) == canonical_bytes(subject), "receiver subject differs")
+    maps = _permutations(subject, desired)
+    target = reorder(subject, desired)
+    target_raw = native_bytes(target_profile, target)
+    inverse_orders = {axis: entry["from"] for axis, entry in maps.items()}
+    recovered = reorder(decode(target_profile, target_raw), inverse_orders)
+    require(native_bytes(source_profile, recovered) == source_raw, "conversion loses original bytes")
+    witness = {
+        "format": MAPPING, "source_profile": source_profile, "target_profile": target_profile,
+        "source_sha256": digest(source_raw), "target_sha256": digest(target_raw),
+        "semantic_sha256": semantic_identity(MAPPING, subject)["sha256"],
+        "target_semantic_sha256": semantic_identity(MAPPING, target)["sha256"],
+        "permutations": maps,
+    }
+    return target_raw, witness
+
+
+def verify_exchange(source_raw, target_raw, witness, expected, source_profile, target_profile, orders=None):
+    """Recompute the conversion using receiver parameters; no witness-selected routing."""
+    actual, derived = exchange(source_raw, source_profile, target_profile, expected, orders)
+    require(type(target_raw) is bytes and actual == target_raw, "target bytes differ")
+    require(type(witness) is dict and native_bytes(PERMANSSON, witness) == native_bytes(PERMANSSON, derived),
+            "conversion witness differs from the independent conversion")
+    return derived

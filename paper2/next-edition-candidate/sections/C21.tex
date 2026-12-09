@@ -1,0 +1,113 @@
+\section{Nonlinear occupation objectives and stationary policy optimization}\label{sec:C21}
+
+An empirical occupation limit is a random probability measure when different recurrent classes are possible. A nonlinear objective must be applied to that random measure before expectation is taken. The order cannot generally be reversed. This section connects exact class construction to that genuine pathwise objective, gives an attained optimization theorem over deterministic stationary policies, and uses a phase-sensitive model to exhibit the information available in the strategic coordinate.
+
+\subsection{Classwise evaluation of the actual random limit}
+
+Fix a descriptor $h:Y\to H$ and a bounded functional $F:\mathcal P(H)\to\R$. Both are declared before selecting a controlled policy. For a finite matrix $Q$, let $C_\infty$ denote the bottom class selected by the actual infinite path and let $\pi_C$ be its stationary probability. The finite occupation theorem gives
+\begin{equation}\label{eq:C21-random-limit}
+ \frac1N\sum_{t=0}^{N-1}\delta_{h(Y_t)}
+ \longrightarrow \nu_\infty=h_\#\pi_{C_\infty}
+ \qquad\text{almost surely}.
+\end{equation}
+For initial state $y$, the nonlinear objective is
+\begin{equation}\label{eq:C21-actual-objective}
+ J_F(Q,y)=\E_y^Q F(\nu_\infty)
+ =\sum_{C\in\mathcal C(Q)}a_C(y)F(h_\#\pi_C).
+\end{equation}
+The last expression retains one summand for every physical bottom class, even when several classes have the same observed stationary law. They may subsequently be combined as equal terms, but they are not deleted from the class-selection calculation.
+
+An exact class-functional interface consists of the fixed $h,F$, a uniform bound on $F$, and a rational evaluator $f(Q,C)$ with a proof that
+\[
+ F(h_\#\pi_C)=f(Q,C)
+\]
+for each bottom class of every admitted rational matrix. The proof concerns the actual constructed class probability, connected to the native typed stationary law by Section~\ref{sec:C20}. It is not merely an assertion that a numerical formula appears to approximate a functional.
+
+\begin{proposition}[Exact nonlinear expectation]\label{prop:C21-exact-objective}
+For an exact class-functional interface,
+\begin{equation}\label{eq:C21-rational-objective}
+ J_F(Q,y)=\sum_C a_C(y)f(Q,C),
+\end{equation}
+and the right-hand side is rational. The composed path random variable is integrable. No global measurability assumption on an otherwise arbitrary $F$ over the entire space $\mathcal P(H)$ is needed for this finite-class assertion.
+\end{proposition}
+
+\begin{proof}
+The selected-class map is measurable and takes values in a finite set. The composed variable is exactly
+\[
+ \sum_C\ind{C_\infty=C}\,f(Q,C).
+\]
+Each term is a measurable bounded simple function. Integration gives \eqref{eq:C21-rational-objective}, using the exact class-selection probabilities $a_C(y)$. This also proves integrability directly, including the convention used to define the selected class on an exceptional null set.
+\end{proof}
+
+The source endpoint is \src{PermanssonResearch/ReverseSolver/StationaryOccupationObjective.lean}{rationalObjective_eq_actual}; its separate integrability statement is \src{PermanssonResearch/ReverseSolver/StationaryOccupationObjective.lean}{occupation_functional_integrable}. The distinction between a globally arbitrary functional and its finite-range composition is part of the theorem's precise scope.
+
+\subsection{A total exact stationary optimizer}
+
+For a finite controlled system, let
+\[
+ \Pi_{\rm ds}=\prod_{y\in Y}C(y)
+\]
+be the finite nonempty set of legal deterministic stationary policies. Each $\pi\in\Pi_{\rm ds}$ induces its own matrix $Q^\pi$, its own bottom classes, and its own absorption and stationary laws. The graph cannot in general be computed once for the baseline and reused without checking it after a policy change.
+
+\begin{theorem}[Attained deterministic stationary optimum]\label{thm:C21-stationary-optimum}
+For a fixed starting state $y_0$ and an exact class-functional interface, the rational enumeration of $\Pi_{\rm ds}$ returns a policy $\pi^*$ satisfying
+\[
+ J_F(Q^{\pi^*},y_0)=\max_{\pi\in\Pi_{\rm ds}}J_F(Q^\pi,y_0).
+\]
+The maximum concerns the actual expected functional of the actual infinite-path occupation limit. It is attained by the selected policy, rather than only by a formal maximum of certificate fields.
+\end{theorem}
+
+\begin{proof}
+For every policy, the total constructors of Section~\ref{sec:C20} calculate its class probabilities. Proposition~\ref{prop:C21-exact-objective} identifies the resulting rational score with its actual objective. The policy set is finite and nonempty, so its rational scores have a maximum. Selecting the least maximizer in a fixed enumeration gives an explicit attainer, and the exact-objective identities transport every numerical comparison to the corresponding path-law objective.
+\end{proof}
+
+This is \src{PermanssonResearch/ReverseSolver/StationaryMenuOptimization.lean}{stationary_menu_actual_optimal_and_attained}, with the selected maximizer specified by \src{PermanssonResearch/ReverseSolver/StationaryMenuOptimization.lean}{computedStationaryChoice_attains}. The quantifier is over deterministic stationary policies. It does not include every stationary randomized policy or every history-dependent behavioral policy. Unlike finite terminal linear rewards, an arbitrary nonlinear occupation functional does not automatically admit the Markovization argument of Section~\ref{sec:C19}.
+
+\subsection{A discharged Boolean functional}
+
+For a Boolean observed law, consider
+\begin{equation}\label{eq:C21-boolean-score}
+ F(\nu)=1-\abs{\nu(\{1\})-\frac23}.
+\end{equation}
+The score lies in $[1/3,1]$ and is maximized exactly at true mass $2/3$. For a rational class stationary vector define
+\[
+ q_C=\sum_{y:h(y)=1}\pi_C(y),\qquad
+ f(Q,C)=1-\abs{q_C-\frac23}.
+\]
+This is an exact rational evaluator. Equality to \eqref{eq:C21-boolean-score} follows from the pushforward mass identity, and the uniform bound follows from $0\leq q_C\leq1$. These obligations are proved for every rational matrix and every checked bottom class in \src{PermanssonResearch/ReverseSolver/NonlinearBooleanClassEvaluator.lean}{certified_boolean_score_exact}. The resulting full actual-objective bridge is \src{PermanssonResearch/ReverseSolver/NonlinearBooleanClassEvaluator.lean}{boolean_rational_objective_eq_actual}. Thus the Boolean example instantiates the general optimization theorem with a discharged evaluator, rather than leaving exact evaluation as an external premise.
+
+\begin{example}[Expectation of a score is not score of an average law]\label{ex:C21-nonlinear-mixture}
+Consider two absorbing physical states with descriptor values $0$ and $1$, and start with probability $1/2$ at each. The actual occupation limit is $\delta_0$ or $\delta_1$, each with probability $1/2$. Therefore
+\[
+ \E F(\nu_\infty)=\tfrac12\cdot\tfrac13+\tfrac12\cdot\tfrac23=\tfrac12,
+\]
+while
+\[
+ F(\E\nu_\infty)=F(\tfrac12\delta_0+\tfrac12\delta_1)=\tfrac56.
+\]
+Both calculations are exact. The discrepancy is not a sampling error or a failure of occupation convergence; every path has a particularly simple limit. It is the nonlinear order of evaluation.
+\end{example}
+
+The repository proves the full path law's affine dependence on the initial mixture and then evaluates the original nonlinear path score, including \src{PermanssonResearch/ReverseSolver/NonlinearMultichainAggregationFixture.lean}{actual_two_absorbing_full_path_mixture}, \src{PermanssonResearch/ReverseSolver/NonlinearMultichainAggregationFixture.lean}{actual_equal_mixture_original_nonlinear_score}, and \src{PermanssonResearch/ReverseSolver/NonlinearMultichainAggregationFixture.lean}{actual_mixed_nonlinear_half_not_barycenter}. Physically distinct bottom classes can also share a constant descriptor; that case demonstrates why an observational collapse does not identify the underlying physical classes.
+
+\subsection{A native phase-sensitive strategic realization}
+
+Let strategic state be $S=\{0,1,2\}$, physical state and action be $X=A=\{0,1\}$, and let $p\in S$ denote phase. The world copies the realized action, $x'=a$, while the strategic update is $p'=p+1\pmod3$. A policy changes only action selection; both mechanisms remain fixed. Thus the original typed kernel under a deterministic policy $\pi$ is
+\begin{equation}\label{eq:C21-native-phase-row}
+ K^\pi((p,x),\cdot)=\delta_{(p+1\bmod3,\pi(p,x))}.
+\end{equation}
+Take starting state $(0,0)$, physical descriptor $h(p,x)=x$, and the score \eqref{eq:C21-boolean-score}. The phase-aware policy
+\[
+ \pi^*(p,x)=\ind{p\neq2}
+\]
+produces the cycle
+\[
+ (0,0)\longmapsto(1,1)\longmapsto(2,1)\longmapsto(0,0),
+\]
+with observed true frequency $2/3$ and score $1$.
+
+A deterministic stationary physical-only policy is a function $q:\{0,1\}\to\{0,1\}$; there are four. If $q(0)=0$, the physical state remains zero from the prescribed start and the score is $1/3$. If $q(0)=q(1)=1$, it is eventually always one and the score is $2/3$. The remaining policy toggles the physical state and has limiting true mass $1/2$, hence score $5/6$. Consequently the best physical-only deterministic stationary score is $5/6$, attained by the toggle, and the phase-aware policy strictly improves it.
+
+The actual typed-kernel identity, original physical descriptor, and fixed world and update mechanisms are constructed in \code{NonlinearPeriodThreeRealization}. The subsequent class-geometry development proves the actual-objective bounds \src{PermanssonResearch/ReverseSolver/NonlinearPhaseBlindClassGeometry.lean}{native_phase_blind_actual_le_five_sixths}, \src{PermanssonResearch/ReverseSolver/NonlinearPhaseBlindClassGeometry.lean}{native_phase_blind_actual_attained}, and \src{PermanssonResearch/ReverseSolver/NonlinearPhaseBlindClassGeometry.lean}{native_actual_phase_aware_strictly_beats_phase_blind}.
+
+The restriction on the comparison class is necessary. A physical-only stationary randomized rule that draws action one independently with probability $2/3$ produces observed occupation mass $2/3$ almost surely and attains score $1$ in this simple copying model. Thus the phase example establishes a strict advantage over deterministic stationary physical-only rules, not a universal advantage over every behavioral policy lacking phase. Appendix~\ref{app:K} records the deterministic comparison and the exact classwise computation separately so that the positive optimization theorem and its policy-class boundary remain visible.

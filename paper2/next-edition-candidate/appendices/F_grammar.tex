@@ -1,0 +1,124 @@
+\section{Grammar proofs and finite-certificate details}\label{app:F}
+
+\subsection{Rowwise assembly and original intervention realization}\label{F:assembly}
+
+The row-patch equation \eqref{eq:C11:rowpatch} supplies both measurability and exact locality. If a finite block does not select an action atom active at $y$, its action row at $y$ is unchanged. The analogous statement for updates is on the full input $((y,a),x')$. Thus disjoint masks yield selection identities without any assumption about the realized support of the baseline path. This global row semantics is useful under treatment: an intervention may reach inputs never visited by the baseline.
+
+For a bank of disjoint masks, a block's action and update replacements are normalized kernels obtained by finite measurable case distinctions. Their pair determines a strategic generator, with the same $P$. To realize the block within the original typed intervention API, assign the action, update or joint target according to which primitive replacements are used, and supply the frozen family's admission proof. The theorem establishing equality of the applied model then identifies the induced kernels. Uniqueness of canonical path laws identifies every initial-law path measure. Only after these equalities are established does substituting into $\psi$ prove equality of constitutive effects and margins.
+
+The proof does not require a semantic component to coincide with an entire primitive. A component can collect several disjoint action rows, several update rows, or both. Its interpretation is therefore a grouping convention on a fixed physical bank. Changing the bank changes the experiment; repartitioning the same bank changes the admitted vocabulary and may change the order on permissible alternatives. These operations are separate inputs in the source constructions \src{PermanssonResearch/GrammarRobust/AtomicLocality.lean}{patchedAction_unaffected}, \src{PermanssonResearch/GrammarRobust/BlockModels.lean}{blockModel_eq_of_expand_eq} and \src{PermanssonResearch/GrammarRobust/OriginalInterventionBridge.lean}{admittedBlockIntervention_apply}.
+
+\subsection{Exact Boolean calculations}\label{F:boolean}
+
+\begin{proposition}[An actual joint-only persistent PR]\label{prop:F:booleanPR}
+On $Y=\{0,1\}^2$, use baseline always-true action and update, world motion $x'=a$, and the two whole-input patches setting action or update to false. Let
+\[
+ B=Y\setminus\{(0,0)\},\qquad
+ B_0=B_1=\{(1,1),(1,0)\},\qquad h=\id,\qquad \nu=\delta_{(1,1)}.
+\]
+With counting reference measure and almost-sure weak occupation convergence, the baseline is an Exact GR. For the globally frozen survival-forever property, both singleton effects are zero and the joint original uniform margin is one. Thus the joint patch supplies an actual uniform-relative PR witness.
+\end{proposition}
+
+\begin{proof}
+The induced baseline row is $\delta_{q_0}$, $q_0=(1,1)$. The canonical path from $y$ is $(y,q_0,q_0,\ldots)$, by finite-prefix induction and uniqueness. Its empirical law is
+$(\delta_y+n\delta_{q_0})/(n+1)$ and converges weakly to $\delta_{q_0}$; for an arbitrary initial law the canonical law is the pushforward by this orbit map, so the assertion holds almost surely as well. The region contains $q_0$ and has positive counting mass; $B_0$ is nonempty; the identity descriptor distinguishes its two starts; and their path laws differ at time zero. These facts establish the original nontriviality, invariance and occupation gates.
+
+The singleton destinations are $(1,0)$ and $(0,1)$, both in $B$; their paths stay in $B$ from every start in $B$. The joint destination is $(0,0)$ outside $B$, so its infinite survival probability is zero after one transition. Baseline and singleton survival probabilities are one. Subtraction gives the claimed effects and, over the nonempty $B_1$, the joint margin one. Conjoining that actual uniform constitution with baseline Exact GR proves the stated PR.
+\end{proof}
+
+The limiting target is a point mass, but the source confirmatory descriptor gate concerns the family of finite-time descriptor laws reachable from basin starts. It holds here: at time zero the starts $q_0=(1,1)$ and $q_1=(1,0)$ give the distinct laws $\delta_{q_0}$ and $\delta_{q_1}$ because $h=\id$. Thus the baseline also satisfies that confirmatory gate. This does not assert a nondegenerate limiting target or permanent diversity. \src{PermanssonLean/Regime/Occupation.lean}{IsDescriptorNondegenerate}. The survival-forever property and the following one-step OR observable agree on these four model families, but they remain different globally defined path-law properties. \src{PermanssonResearch/GrammarRobust/BooleanOccupation.lean}{exactGR} \src{PermanssonResearch/GrammarRobust/BooleanPersistence.lean}{uniformRelativePR}.
+
+The source model starts, after its first complete stage, at the Boolean state $(1,1)$ in the baseline, $(1,0)$ under the action patch, $(0,1)$ under the update patch, and $(0,0)$ under the joint patch. Thus the source names OR, AND and XOR refer to observables of this resulting state, not to the Boolean operation on indicators of whether a patch was selected. The exact path-law evaluation tables are
+\[
+\begin{array}{c|rrrr}
+\text{selected block}&\varnothing&\{a\}&\{u\}&\{a,u\}\\\hline
+v_{\mathrm{OR}}&1&1&1&0\\
+v_{\mathrm{AND}}&1&0&0&0\\
+v_{\mathrm{XOR}}&0&1&1&0
+\end{array}
+\]
+for every comparison start. Taking distances from the baseline column gives
+\[
+\begin{array}{c|rrr}
+\text{observable}&e_\alpha&e_U&e_{\alpha U}\\\hline
+\mathrm{OR}&0&0&1\\
+\mathrm{AND}&1&1&1\\
+\mathrm{XOR}&1&1&0
+\end{array}
+\]
+The nonempty comparison domain makes each uniform infimum equal to the displayed constant. In the OR case the joint block is the only positive block and is minimal when all four blocks are admitted. In the AND case the two singletons are incomparable minimal positive blocks, and the joint block is positive but not minimal. In the XOR case both singletons are minimal positive blocks, while their union is not positive. Thus neither positivity nor effect is generally increasing under block inclusion. The distinctions are exact original-margin results, including the corrected OR-versus-AND interpretation. \src{PermanssonResearch/GrammarRobust/BooleanOneStepEvents.lean}{or_pathlaw_table} \src{PermanssonResearch/GrammarRobust/BooleanOneStepEvents.lean}{and_pathlaw_table} \src{PermanssonResearch/GrammarRobust/BooleanOneStepEvents.lean}{xor_pathlaw_table} \src{PermanssonResearch/GrammarRobust/JointOnlyCertifiedFixture.lean}{original_or_joint_only}.
+
+Coarsen the two physical atoms to one semantic component. The nonempty coarse block realizes exactly the same joint intervention. For AND, it is minimal in the two-element coarse admitted order, although its fine expansion is nonminimal. For XOR, neither coarse block is positive, although the fine singletons are positive. Equal actual joint interventions and equal margins therefore do not identify the order of alternative explanations. These are literal instances of failed minimality transport when the strict-lower-set lifting hypothesis is absent. \src{PermanssonResearch/GrammarRobust/BooleanMinimalityCases.lean}{B7_minimality_not_preserved_by_refinement} \src{PermanssonResearch/GrammarRobust/BooleanMinimalityCases.lean}{B8_coarse_hides_positive_fine_singleton}.
+
+The source occupation and persistence modules separately establish the baseline regime facts. The table alone proves the effects and admitted-order claims; original GR and confirmatory claims also require those path-law premises. This prevents an arithmetic Boolean table from being treated as a complete PR certificate.
+
+To see why vanishing singleton margins is weaker than pointwise nullity, take two starts $y_1,y_2$ with real outputs
+\[
+\begin{array}{c|rrrr}
+&v_{00}&v_{10}&v_{01}&v_{11}\\\hline
+y_1&0&0&1&1\\
+y_2&0&1&0&1.
+\end{array}
+\]
+Both singleton margins are zero and the joint margin is one. Yet $e_{U\mid\alpha}(y_2)=0$ and $e_{\alpha\mid U}(y_1)=0$, so both conditional margins are zero. This numerical construction isolates the precise quantifier failure. A typed implementation must still realize the four values through admitted interventions; it is not a substitute for the source's stronger canonical witnesses.
+
+The actual two-start conditional counterexample uses the cylinder event
+\[
+ E=\{\omega:Y_1(\omega)=(0,0)\}
+ \cup\{\omega:Y_0(\omega)=q_1,\ Y_1(\omega)=(1,0)\}.
+\]
+Here $q_1$ is the second declared comparison start and the four next-state destinations are the same Boolean destinations above. Its evaluations are $(0,0,0,1)$ at $q_0$ and $(0,1,0,1)$ at $q_1$. Thus both singleton margins are zero, the joint margin is one, the conditional-update margin is zero, and the conditional-action margin is one. The action effect at $q_1$ is one. Every entry follows by evaluating the cylinder under the appropriate deterministic canonical path law. This is the source-level counterpart of the simpler quantifier example, with its own asymmetric conditional conclusion. \src{PermanssonResearch/GrammarRobust/SequentialAdversaries.lean}{zeroInf_strong_false_promotion}.
+
+A different frozen real observable, assigning values $1,-1,2$ to the action, update and joint destinations and zero to the baseline destination, has four corners $(0,1,-1,2)$. Its additive interaction is $2-1-(-1)+0=2$, whereas subtraction of distances gives $2-1-1=0$. Its two conditional legs are $1$ and $3$. This realized example proves both that scalar distance subtraction loses the interaction sign and that the conditional legs need not coincide. \src{PermanssonResearch/GrammarRobust/SequentialAdversaries.lean}{vector_interaction_not_scalar_distance} \src{PermanssonResearch/GrammarRobust/SequentialAdversaries.lean}{vector_conditional_legs_unequal}.
+
+\subsection{Distinct admission, bank and ordering counterexamples}\label{F:grammarcounterexamples}
+
+\begin{example}[Admitted does not mean every syntactic subset]\label{ex:F:admission}
+Retain the two Boolean physical atoms. One admissibility predicate allows exactly $\varnothing,\{a\},\{u\}$ and rejects $\{a,u\}$. Both singleton interventions are available, but their joint intervention has no admission certificate. A second predicate allows exactly $\varnothing,\{a,u\}$ and rejects both singletons. The latter is not downward closed. Its positive OR joint block is minimal because its only proper admitted subblock is empty. Thus closure under unions and closure under subsets are independent extra assumptions; neither is built into a partition grammar.
+\end{example}
+
+The first assertion is a direct membership calculation, and the second follows from the original OR margin table. The restricted controlled menu can be instantiated nonvacuously on the native four-state Bool product. Its two rational matrices have constant Dirac rows at $(1,0)$ and $(0,1)$, respectively. The state indexing is a measurable bijection with $\operatorname{Fin}(4)$, and singleton-mass equality identifies those rational rows with the actual action-only and update-only induced kernels. Both controls are admitted at every state; the frozen naming predicate rejects the joint block. This realizes the adaptive grammar interface while preserving its exclusion. The older header saying that a concrete menu is a separate obligation is followed in the current file by this explicit construction. \src{PermanssonResearch/GrammarRobust/AdversarialAdmission.lean}{forbidden_block_has_no_certificate} \src{PermanssonResearch/GrammarRobust/B02LocalOriginalMarginClosure.lean}{fullOrEmptyFine_rejects_singleton_zero} \src{PermanssonResearch/ReverseSolver/AdaptiveGrammarAdmissionFixture.lean}{restrictedCertifiedMenu}.
+
+\begin{example}[Equal margin profiles under an invalid label bijection]\label{ex:F:invalidbijection}
+For the AND observable, the empty block has margin zero and each of the three nonempty blocks has margin one. Permute the four block labels by exchanging $\{a\}$ and $\{a,u\}$ and fixing the other two. The complete original margin profile is invariant under this bijection. Nevertheless $\{a\}$ is minimal positive while its image $\{a,u\}$ is not. Moreover $\{a\}\subsetneq\{a,u\}$ becomes the reversed pair. Hence even preservation of all scalar margins under a block-label bijection does not preserve minimality.
+\end{example}
+
+This map permutes whole blocks; it is not induced by a bijection of the underlying components. The latter preserves inclusion and, when it also preserves expanded atoms and admission, supplies the genuine relabeling theorem. The example proves the necessity of an order premise independently of the effect premise. \src{PermanssonResearch/GrammarRobust/InvalidBijectionWitness.lean}{AND_margin_invariant_under_invalid_swap} \src{PermanssonResearch/GrammarRobust/InvalidBijectionWitness.lean}{invalid_swap_does_not_preserve_proper_inclusion}.
+
+\begin{example}[A fixed baseline does not determine its replacement bank]\label{ex:F:banks}
+In the original Boolean bank, the joint patch sets both strategic replacements to false and produces next state $(0,0)$; its OR margin is one. In an alternative bank over the same baseline and the same world kernel, the action replacement is the original always-true action row, while the update replacement is always false. The joint block then produces $(0,1)$, whose OR value is one, equal to baseline. Its OR margin is zero. Thus the two frozen banks have identical baseline data and different actual intervention kernels and original margins.
+\end{example}
+
+The identity of the first bank's action label does not force its replacement value in the second bank. Applying the common world-copy row and the two specified update rows derives the destinations, after which the event evaluations give the stated margins. \src{PermanssonResearch/GrammarRobust/AlternativeBankWitness.lean}{B4_distinct_frozen_constitutive_margins}.
+
+For compatible overlap, take masks $\{\mathrm{true}\}$ and the whole Boolean input space, both replacing by $\delta_{\mathrm{false}}$. Their intersection is nonempty and the two list orders give exactly the same kernel. Replace the first mask's row instead by $\delta_{\mathrm{true}}$ while retaining the other replacement $\delta_{\mathrm{false}}$. The two active replacements disagree at true. In the source's right-fold convention the first listed patch is applied last, so the lists with the two conflicting selected patches in opposite order give different rows at true. Both rows remain normalized. The disjoint-bank type rejects two distinct whole-space masks even if their values happen to agree; the compatible-overlap type is the expressly larger construction that admits agreement on an intersection. \src{PermanssonResearch/GrammarRobust/BooleanOverlapFixture.lean}{compatible_order_independent} \src{PermanssonResearch/GrammarRobust/BooleanOverlapFixture.lean}{incompatible_order_changes_actual_kernel} \src{PermanssonResearch/GrammarRobust/AdversarialAdmission.lean}{overlapping_action_rows_rejected}.
+
+\subsection{Refinement, images and lower sets}\label{F:orders}
+
+Suppose $r:C'\to C$ assigns fine components to coarse components and the fine atom sets partition the same bank. A coarse block $D$ is represented by $r^{-1}(D)$ only when the expanded physical atom sets agree and admission of the relevant blocks is established. Exact expansion equality identifies models and effects. Inclusion preservation follows from inverse-image monotonicity. Strict inclusion requires the added labels to have nonempty fibers; surjectivity of $r$ is sufficient. Restricting to an incomplete admitted carrier causes a different possible failure: a lower alternative needed for the lifting argument may be absent. The original partition assumptions rule out empty physical components, while the admissibility predicate can still remove lower alternatives.
+
+For a map between admitted preorders, write
+\[
+ P_{<a}=\{b:b<a\},\qquad Q_{<f(a)}=\{c:c<f(a)\}.
+\]
+Theorem~\ref{thm:C11:minimality} uses a surjection $P_{<a}\to Q_{<f(a)}$ that preserves strict comparison to the chosen top and matches positivity. Injectivity inside the lower set is unnecessary: two fine descriptions may collapse to the same physical alternative without changing whether a smaller positive alternative exists. Conversely, surjectivity cannot be discarded. An unrepresented positive coarse subblock would refute coarse minimality while remaining invisible on the fine side. Strictness cannot be discarded either: a proper positive fine subblock could collapse to the selected coarse block and evade its minimality condition.
+
+These observations yield three useful transport levels. A full admitted-order isomorphism transports every minimality statement. Image minimality transports minimality within the represented image. Strict-lower-set lifting transports a selected statement in the full target carrier. The levels are different; the local theorem neither asserts nor requires a global isomorphism. Relabeling theorems additionally preserve atom assignments, admission and, where relevant, the state/property interpretation.
+
+A simple positive local map is $f(n)=\min\{n,2\}$ on $\N$, with the predeclared positivity predicate $n=2$. The map is the identity on the entire lower set of $2$ and covers its strict lower set, so minimality at $2$ transports. Yet $f(2)=f(3)$, and there is no global injectivity. Taking the codomain instead to be the three-element chain $\{0,1,2\}$ gives the same local argument between globally nonisomorphic carriers; their cardinalities already preclude an isomorphism. This finite-codomain variant is a direct consequence of the displayed proof, while the source fixture itself uses $\N$ on both sides. The actual-margin realization uses the full-or-empty fine grammar of Example~\ref{ex:F:admission} and the one-component coarse grammar. The component map collapses both fine labels to one; its coarse full block expands to the fine joint block. Both OR margins are one, each chosen block's only admitted proper subblock is empty, and the margin there is zero. Hence the local original constitutive-minimality statement holds without a global component-level grammar isomorphism. These examples distinguish a local theorem from an unjustified universal order equivalence. \src{PermanssonResearch/GrammarRobust/LocalOrderPositiveFixture.lean}{local_minimality_without_global_isomorphism} \src{PermanssonResearch/GrammarRobust/B02LocalOriginalMarginClosure.lean}{original_local_minimality_without_global_isomorphism}.
+
+\subsection{Uniform effects and finite certificates}\label{F:finite}
+
+Let $B_1$ be nonempty and let $e,\widetilde e:B_1\to[0,\infty)$ satisfy $|e(y)-\widetilde e(y)|\le E$. For every $y$,
+\[
+ \inf_{B_1}e-E\le e(y)-E\le\widetilde e(y).
+\]
+Taking the infimum gives $\inf e-E\le\inf\widetilde e$. Interchanging the functions proves the reverse inequality. No minimizing start is needed. This elementary infimum argument is the common final step in exact grammar transport, finite-certificate perturbation and approximate quotient margins. Attainment is a separate finite-state result when the comparison domain is finite.
+
+For a finite constitutive certificate with persistence failure bound $\eta\in[0,1]$, score margin floor $\kappa>0$ and baseline prefix error $E_0$, the transported persistence bound is
+\[
+ \widetilde\eta=\min\{1,\eta+E_0\}.
+\]
+Indeed $\widetilde p_y\ge p_y-E_0\ge1-\eta-E_0$, and probabilities are nonnegative. Taking the larger of the latter lower bound and zero gives $\widetilde p_y\ge1-\widetilde\eta$. The statement holds for every $y$ in the full regime region, not merely for $y\in B_1$ or in the basin. With a separate treatment prefix error $E_J$ and $E_0+E_J<\kappa$, the transported margin floor is $\widetilde\kappa=\kappa-E_0-E_J>0$.
+
+The comparison-set transport in the finite-certificate source preserves the underlying states. Its path-law nontriviality witness remains available because distinct point starts are distinguishable at time zero on a point-separating measurable state space. This technical fact establishes the same formal comparison domain; it does not establish persistent future behavioral diversity. The latter is not a conclusion of finite-certificate transport. \src{PermanssonResearch/ConstitutiveQuasi/ComparisonTransport.lean}{transportComparisonSet} \src{PermanssonResearch/ConstitutiveQuasi/PersistencePromotion.lean}{clampedPersistenceError}.

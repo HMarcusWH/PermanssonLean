@@ -1,0 +1,96 @@
+\section{Total rational construction and recovery of the original semantics}\label{sec:C20}
+
+Exact finite computation has three logically distinct stages. A graph calculation identifies recurrent classes; rational linear algebra constructs absorption and invariant probabilities; semantic transport identifies these numbers with the original typed trajectory law and constitutive margin. None of these stages can be replaced by the assertion that a numerical receipt passed a checker whose connection to the intended model has not been proved. The C10 and C11 developments supply total reference constructors and the corresponding connections.
+
+\subsection{The positive-support graph}
+
+Let $Q$ be an $n\times n$ rational stochastic matrix with $n>0$. Put an edge $y\to z$ precisely when $Q(y,z)>0$. Reachability is the reflexive transitive closure of this relation. If $z$ is reachable from $y$, removing repeated vertices from a witnessing walk gives a path with at most $n-1$ edges unless $y=z$, for which the empty path suffices. Thus finite bounded search decides reachability exactly. Mutual reachability partitions the state set into communicating classes; a class is bottom when no positive edge leaves it. Write $\mathcal C(Q)$ for the nonempty finite set of bottom classes and $R$ for their union.
+
+The executable Boolean reachability test and the mathematical relation agree in \src{PermanssonResearch/ReverseSolver/RationalGraphCompleteness.lean}{reachesB_iff_rationalReachable}. This is a support statement: small positive rational entries count as edges and zeros do not. Replacing exact positivity by an arbitrary numerical threshold changes the graph and therefore may change the theorem being computed.
+
+Every vertex reaches some bottom class. Let $p_*$ be the minimum positive entry of $Q$ and set $\delta=p_*^n>0$. From every state there is a path into $R$ within $n$ steps whose probability is at least $\delta$. The Markov property gives, for the entrance time $\tau_R$,
+\begin{equation}\label{eq:C20-stopping-tail}
+ \Prob_y(\tau_R>kn)\leq(1-\delta)^k,
+ \qquad \E_y\tau_R\leq\frac{n}{\delta}.
+\end{equation}
+The estimate is deliberately coarse, but supplies a uniform finite stopping bound and proves almost-sure entrance without an irreducibility assumption on the entire matrix. It also proves invertibility of the transient Dirichlet system.
+
+\subsection{Absorption weights as total Cramer solutions}
+
+For $C\in\mathcal C(Q)$ let $a_C(y)$ be the probability that the eventual bottom class is $C$. These weights solve
+\begin{equation}\label{eq:C20-dirichlet}
+ a_C(y)=\begin{cases}
+ 1,&y\in C,\\
+ 0,&y\in R\setminus C,\\
+ \displaystyle\sum_zQ(y,z)a_C(z),&y\notin R.
+ \end{cases}
+\end{equation}
+Let $T=Y\setminus R$. The transient block $Q_T$ satisfies $\norm{Q_T^n}_\infty\leq1-\delta$, so
+\[
+ (I-Q_T)^{-1}=\sum_{k\geq0}Q_T^k.
+\]
+In particular $I-Q_T$ is nonsingular. Its entries and right-hand sides are rational, hence Cramer's rule produces rational $a_C(y)$. This is a total construction for every valid nonempty rational stochastic input. The case $T=\varnothing$ has no transient unknowns and consists only of the class boundary values.
+
+\begin{theorem}[Total exact absorption certificate]\label{thm:C20-absorption}
+The Cramer construction satisfies every equation in \eqref{eq:C20-dirichlet}, has $0\leq a_C(y)\leq1$, and satisfies $\sum_Ca_C(y)=1$ for every state. Its complete independently defined Dirichlet checker accepts every valid nonempty rational stochastic matrix. The resulting weights equal the actual class-selection probabilities under the canonical and corresponding typed infinite path laws.
+\end{theorem}
+
+\begin{proof}
+Nonsingularity gives the equations and uniqueness. The actual entrance probabilities satisfy the same boundary equations by first-step conditioning; almost-sure entrance follows from \eqref{eq:C20-stopping-tail}. They are probabilities and partition eventual entrance, so they lie in $[0,1]$ and sum to one. Uniqueness identifies them with the Cramer values. Each Boolean checker clause is an exact rational encoding of one of these established algebraic assertions, which proves unconditional acceptance. The final typed identification additionally uses equality of the realized transition row with $Q$ and the induced full path-law correspondence.
+\end{proof}
+
+The unconditional acceptance theorem is \src{PermanssonResearch/ReverseSolver/RationalCramerCertification.lean}{referenceDirichlet_check_true}. Its algebraic statement alone is not the final path-law bridge; that bridge is developed separately in \code{TypedObservedCramerCorrespondence}. Appendix~\ref{app:K} supplies the uniqueness and stopping arguments in detail.
+
+\subsection{Constructing the stationary law of every bottom class}
+
+For $C\in\mathcal C(Q)$ restrict $Q$ to the actual class subtype. This restricted matrix $P_C$ is stochastic and irreducible. Define
+\begin{equation}\label{eq:C20-reference-matrix}
+ A_C=I-P_C^{\mathsf T}+\mathbf1\mathbf1^{\mathsf T}.
+\end{equation}
+The matrix is nonsingular. One proof studies $A_C^{\mathsf T}u=0$: its maximum and minimum coordinates force $\sum_yu(y)=0$, after which $u=P_Cu$. A harmonic function on a finite irreducible chain is constant, because a maximal value propagates along every positive edge. Its zero sum makes the constant zero. Thus the transpose kernel is trivial.
+
+Let $\pi_C$ be the Cramer solution of $A_C\pi_C=\mathbf1$, extended by zero off $C$. A finite invariant probability for $P_C$ exists independently, for example as a limit point of Ces\`aro averages. Such a probability solves this same nonsingular system. Hence the Cramer solution is nonnegative, normalized, and stationary; these properties are proved, rather than postulated in a receipt. Periodicity is allowed.
+
+\begin{theorem}[Total stationary family and native equality]\label{thm:C20-stationary}
+Every nonempty rational stochastic matrix has a canonically enumerated, duplicate-free list of all its bottom classes and a rational stationary probability $\pi_C$ for each class. The complete stationary-family checker accepts the constructed list. Each accepted reference class probability equals the independently defined native stationary probability of the corresponding communicating class of the typed model.
+\end{theorem}
+
+The construction and checker endpoint are \src{PermanssonResearch/ReverseSolver/C11ReferenceStationaryFamily.lean}{referenceStationaryFamily_check}. The final native correspondence is \src{PermanssonResearch/ReverseSolver/C11ReferenceTypedBridge.lean}{referenceClassCandidate_eq_native}. The proof of nonnegativity is explicitly separated from the determinant calculation in \src{PermanssonResearch/ReverseSolver/C11ReferenceProbability.lean}{referenceWeights_probability}. This distinction becomes useful for nonlinear functionals: one must evaluate the actual probability law of the selected class, not just a formal solution to stationary equations.
+
+\subsection{Boolean events, mixtures, and complete comparison sets}
+
+Fix a Boolean descriptor $h:Y\to\{0,1\}$ before selecting a model or intervention. Consider the fixed infinite-path event
+\[
+ E_h=\{\exists N\ \forall t\geq N:\ h(Y_t)=1\}.
+\]
+Within an irreducible finite bottom class every state is visited infinitely often almost surely. Therefore a class contributes probability one to $E_h$ exactly when every state in it has descriptor one, and otherwise contributes zero. The exact event value is
+\begin{equation}\label{eq:C20-event-value}
+ e_Q(y)=\sum_{C\in\mathcal C(Q)}a_C(y)\,
+                 \ind{h|_C\equiv1}.
+\end{equation}
+For an initial mixture $\mu$, $\Prob_\mu^Q(E_h)=\sum_y\mu(y)e_Q(y)$. This identity follows from affinity of the entire path law in the initial measure; it does not replace a nonlinear functional of a random occupation limit by a functional of its barycenter.
+
+Suppose the baseline and every member $Q^j$ of a finite nonempty frozen intervention menu are realized as original typed models with the same world and update mechanisms. Let $B_1$ be the complete declared constitutive comparison set, including its original path-law nontriviality requirement, represented exactly by a finite nonempty state set $B_1^{\rm fin}$. The original pointwise effect for the scalar property $\Prob(E_h)$ is its metric distance, hence
+\begin{equation}\label{eq:C20-original-margin}
+ \Delta_j(y)=\abs{e_Q(y)-e_{Q^j}(y)},\qquad
+ \gamma_j=\min_{y\in B_1^{\rm fin}}\Delta_j(y).
+\end{equation}
+The absolute value is essential: a constitutive effect is not a signed improvement objective. The original margin is an infimum over the original $B_1$; finiteness and the exact representation of that whole set identify it with the minimum in \eqref{eq:C20-original-margin}. Choosing a favorable subset after seeing the calculation would define a different comparison.
+
+\begin{theorem}[Computed frozen-menu margin equals the original margin]\label{thm:C20-original-margin}
+Assume the typed realization, the descriptor correspondence, and a bijective representation of the entire supplied original comparison set. Then the exact rational margin in \eqref{eq:C20-original-margin} equals the unmodified original constitutive margin of the corresponding listed intervention. A maximizing index selected from the finite menu attains a margin at least as large as that of every other listed intervention.
+\end{theorem}
+
+\begin{proof}
+The event-value theorem identifies both probabilities in every pointwise effect. The exact descriptor and state correspondence identifies the same event on both path spaces. Taking the minimum over exactly the corresponding states gives the original infimum. Finally a maximum of finitely many rational margins is attained, and any fixed tie-breaking order selects one maximizer.
+\end{proof}
+
+The two conclusions are \src{PermanssonResearch/ReverseSolver/TypedOriginalMenuMargin.lean}{typed_numericMargin_eq_original} and \src{PermanssonResearch/ReverseSolver/TypedOriginalMenuMargin.lean}{realized_numeric_menu_selected_dominates}. They optimize a declared finite frozen menu. They do not optimize all imaginable interventions, prove grammar minimality, or assert equivalence to the adaptive policy problem of Section~\ref{sec:C17}.
+
+\subsection{What the computation adds to a regime theorem}
+
+The numerical identity in Theorem~\ref{thm:C20-original-margin} does not require the baseline to be an exact generated regime. The implication from a positive margin to an original relative Permansson regime does. With an actual proof of the original Exact-GR predicate supplied, positive checked margin is equivalent to the original uniform relative PR predicate for that same listed intervention. With the further literal almost-sure weak convergence mode, the corresponding support-eligibility classification is recovered.
+
+These scoped equivalences are \src{PermanssonResearch/ReverseSolver/C10ReleaseRegimeEquivalences.lean}{checkedFullReceipt_positive_iff_original_uniformPR_of_exactGR} and \src{PermanssonResearch/ReverseSolver/C10ReleaseRegimeEquivalences.lean}{checkedFullReceipt_originalPR_iff_exactGR_and_support_of_literalMode}. The latter retains Exact GR as an explicit conjunct. A positive number, a Boolean status field, or a successful stationary calculation cannot supply a missing trapping or convergence proof. Conversely, under the specified mode, support ineligibility rules out the corresponding relative PR assertion even when one has not established the baseline gate; it does not by itself force the numerical margin to vanish.
+
+The generic mathematics in this section permits every finite nonempty dimension. Particular command-line runners have smaller declared input formats or bounded state ranges. Those engineering boundaries are discussed with the executable artifacts later in the manuscript and are not mathematical hypotheses of the total finite constructors.

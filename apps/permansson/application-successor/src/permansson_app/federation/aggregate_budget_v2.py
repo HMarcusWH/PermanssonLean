@@ -1,187 +1,249 @@
-"""One cumulative budget for a selected multi-process candidate (I05).
+"""Exact aggregate accounting for a single receiver-owned run.
 
-Counters are supplied by a receiver-owned observer of a fresh dedicated group.
-This is the accounting/acceptance layer, not a Linux sandbox. A CPU rate cap,
-RLIMIT_CPU on individual workers, or a supplied JSON record cannot qualify a
-process tree. An over-limit or failed attempt irreversibly rejects the session.
+This module is a ledger, not a process-containment backend. CPU is cumulative
+cpu.stat usage_usec, not cpu.max bandwidth. Failed attempts retain all charges.
+No report from this module claims kernel enforcement or authorizes execution.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, fields
+from dataclasses import asdict, dataclass, fields
+import re
+import secrets
+
 from ..errors import AppError
 
-STAGES = ("parse", "produce", "verify", "check", "finalize")
-MAX_COUNTER = (1 << 63) - 1
+_ROLES = ("producer", "provider", "native_verifier", "independent_checker", "finalize")
+_COUNTER = re.compile(r"(?:0|[1-9][0-9]{0,19})\Z")
 
 
-def require(ok, message, code="AGGREGATE_BUDGET_V2"):
+def require(ok, code, message):
     if not ok:
         raise AppError(code, message)
 
 
-def bounded_int(value, cap=MAX_COUNTER):
-    require(type(value) is int and 0 <= value <= cap, "counter outside bounded integer domain")
+def natural(value, name):
+    require(type(value) is int and 0 <= value <= 2**64 - 1,
+            "AGGREGATE_COUNTER", name + " must be a bounded nonnegative integer")
     return value
+
+
+def kernel_fields(raw: str, *, required: tuple[str, ...]) -> dict[str, int]:
+    """Parse a bounded kernel key/value counter file without duplicate collapse."""
+    require(type(raw) is str and len(raw) <= 8192,
+            "AGGREGATE_COUNTER", "counter file exceeds supported bound")
+    out = {}
+    for line in raw.splitlines():
+        fields = line.split()
+        require(len(fields) == 2 and fields[0] not in out and
+                re.fullmatch(r"[a-z_]+", fields[0]) is not None and
+                _COUNTER.fullmatch(fields[1]) is not None,
+                "AGGREGATE_COUNTER", "malformed or duplicate kernel counter")
+        out[fields[0]] = natural(int(fields[1]), fields[0])
+    require(set(required) <= set(out), "AGGREGATE_COUNTER", "missing kernel counter")
+    return out
 
 
 @dataclass(frozen=True)
 class AggregateLimits:
-    # These are candidate ceilings, not an activation of the old application.
-    wall_ns: int = 300_000_000_000
     cpu_us: int = 240_000_000
+    wall_ns: int = 300_000_000_000
     memory_bytes: int = 2 * 1024**3
-    tasks: int = 16
     output_bytes: int = 32 * 1024**2
-    stream_bytes: int = 1024**2
-    work_units: int = 10_000_000
+    pids: int = 32
+    work_units: int = 5_000_000
+    attempts: int = 16
 
     def __post_init__(self):
-        for f in fields(self):
-            value = getattr(self, f.name)
-            require(type(value) is int and 0 < value <= f.default, "candidate limit outside fixed ceiling: " + f.name)
-        require(self.stream_bytes <= self.output_bytes, "stream cap exceeds total output cap")
+        caps = {
+            "cpu_us": 240_000_000, "wall_ns": 300_000_000_000,
+            "memory_bytes": 2 * 1024**3, "output_bytes": 32 * 1024**2,
+            "pids": 32, "work_units": 5_000_000, "attempts": 16,
+        }
+        for field in fields(self):
+            value = getattr(self, field.name)
+            require(type(value) is int and 1 <= value <= caps[field.name],
+                    "AGGREGATE_LIMITS", "limits may only lower " + field.name)
 
-    def record(self):
-        return {f.name:getattr(self,f.name) for f in fields(self)}
+    @classmethod
+    def parse(cls, values: object):
+        names = {field.name for field in fields(cls)}
+        require(type(values) is dict and set(values) <= names,
+                "AGGREGATE_LIMITS", "unknown aggregate budget field")
+        return cls(**values)
 
 
 @dataclass(frozen=True)
-class KernelSample:
-    group: str
+class KernelObservation:
+    run_id: str
+    cgroup_identity: tuple[int, int]
     monotonic_ns: int
     cpu_us: int
-    peak_memory: int
-    peak_tasks: int
-    current_tasks: int
+    memory_peak_bytes: int
+    pids_current: int
     populated: bool
-    memory_max_events: int
-    oom_events: int
-    oom_kills: int
-    pids_max_events: int
+    memory_max_events: int = 0
+    oom_events: int = 0
+    oom_kill_events: int = 0
+    pids_max_events: int = 0
 
     def __post_init__(self):
-        require(type(self.group) is str and 0 < len(self.group) <= 256, "invalid group identity")
-        for f in fields(self):
-            if f.name not in ("group","populated"):
-                bounded_int(getattr(self,f.name))
-        require(type(self.populated) is bool and self.current_tasks <= self.peak_tasks, "inconsistent task sample")
+        require(type(self.run_id) is str and
+                re.fullmatch(r"[0-9a-f]{32}", self.run_id) is not None,
+                "AGGREGATE_ID", "invalid run identity")
+        require(type(self.cgroup_identity) is tuple and len(self.cgroup_identity) == 2,
+                "AGGREGATE_ID", "device/inode identity required")
+        for value in self.cgroup_identity:
+            natural(value, "cgroup identity")
+        for field in fields(self):
+            if field.name not in ("run_id", "cgroup_identity", "populated"):
+                natural(getattr(self, field.name), field.name)
+        require(type(self.populated) is bool,
+                "AGGREGATE_COUNTER", "populated must be a Boolean")
+        require(self.populated or self.pids_current == 0,
+                "AGGREGATE_COUNTER", "unpopulated cgroup cannot contain tasks")
 
 
 class AggregateLedger:
-    """Monotonic session state. No retry or nested stage resets the outer budget.
+    """One budget across all stages, retries, captured outputs and receiver work.
 
-    A caller must charge every emitted byte before writing it and account for
-    failed attempts. A future admitted backend must enforce the same limits on
-    filesystem writes and descendants, independently of this Python ledger.
+    Callers are trusted supervisor code. Observations must come from the same
+    sealed cgroup object. Their consistency cannot establish that the object
+    was sealed, the counters authentic, or descendants unable to escape.
     """
-    def __init__(self, limits: AggregateLimits, initial: KernelSample, *, stages=STAGES):
-        require(type(limits) is AggregateLimits and type(initial) is KernelSample, "typed budget and sample required")
-        require(tuple(stages) == STAGES, "unsupported or incomplete stage inventory")
-        require(not initial.populated and initial.current_tasks == initial.peak_tasks == initial.cpu_us == 0 and
-                not any((initial.memory_max_events,initial.oom_events,initial.oom_kills,initial.pids_max_events)),
-                "budget requires a fresh, empty group, not a reused baseline")
-        self._limits, self._initial, self._last = limits, initial, initial
-        self._stages = STAGES
-        self._index = 0
+    def __init__(self, limits: AggregateLimits, initial: KernelObservation):
+        require(type(limits) is AggregateLimits and type(initial) is KernelObservation,
+                "AGGREGATE_INPUT", "typed limits and initial observation required")
+        require(not initial.populated and initial.pids_current == 0 and
+                all(getattr(initial, field) == 0 for field in
+                    ("cpu_us", "memory_peak_bytes", "memory_max_events",
+                     "oom_events", "oom_kill_events", "pids_max_events")),
+                "AGGREGATE_INITIAL", "fresh empty counter domain required")
+        self.limits = limits
+        self.run_id = initial.run_id
+        self.cgroup_identity = initial.cgroup_identity
+        self._initial_ns = initial.monotonic_ns
+        self._last = initial
+        self._output = 0
+        self._work = 0
+        self._peak_pids = 0
+        self._attempts = []
         self._active = None
-        self._failure = None
-        self._complete = False
-        self._output = self._stream = self._work = 0
-        self._results = []
-        self._check_limits(initial)
+        self._next_role = 0
+        self._terminal = None
 
-    @property
-    def failure(self):
-        return self._failure
+    @staticmethod
+    def new_run_id():
+        return secrets.token_hex(16)
 
-    def _reject(self, message, code="AGGREGATE_BUDGET_V2"):
-        if self._failure is None:
-            self._failure = message
-        raise AppError(code, self._failure)
+    def _open(self):
+        require(self._terminal is None, "AGGREGATE_TERMINAL", "aggregate run is terminal")
 
-    def _live(self):
-        if self._failure is not None:
-            self._reject(self._failure)
-        if self._complete:
-            self._reject("session is already finalized")
+    def _exhaust(self, reason):
+        self._terminal = "BUDGET_EXHAUSTED"
+        if self._active is not None:
+            self._active["status"] = "BUDGET_EXHAUSTED"
+        raise AppError("AGGREGATE_EXHAUSTED", reason)
 
-    def _check_limits(self, sample):
-        l = self._limits
-        for actual, cap, code in ((sample.monotonic_ns-self._initial.monotonic_ns,l.wall_ns,"BUDGET_TIMEOUT"),
-                                  (sample.cpu_us,l.cpu_us,"BUDGET_CPU"),
-                                  (sample.peak_memory,l.memory_bytes,"BUDGET_MEMORY"),
-                                  (sample.peak_tasks,l.tasks,"BUDGET_TASKS"),
-                                  (self._output,l.output_bytes,"BUDGET_OUTPUT"),
-                                  (self._stream,l.stream_bytes,"BUDGET_STREAM"),
-                                  (self._work,l.work_units,"BUDGET_WORK")):
-            if actual > cap:
-                self._reject("aggregate limit exceeded: " + code,code)
-        if sample.oom_events or sample.oom_kills or sample.memory_max_events:
-            self._reject("kernel memory boundary hit", "BUDGET_MEMORY")
-        if sample.pids_max_events:
-            self._reject("kernel task boundary hit", "BUDGET_TASKS")
+    def begin_attempt(self, role: str):
+        self._open()
+        require(self._active is None and self._next_role < len(_ROLES) and
+                role == _ROLES[self._next_role],
+                "AGGREGATE_STAGE", "unexpected stage or nested budget attempt")
+        if len(self._attempts) >= self.limits.attempts:
+            self._exhaust("aggregate attempt budget exhausted")
+        attempt = {"number": len(self._attempts) + 1, "role": role,
+                   "cpu_start_us": self._last.cpu_us,
+                   "output_start_bytes": self._output, "status": "RUNNING"}
+        self._attempts.append(attempt)
+        self._active = attempt
+        return attempt["number"]
 
-    def observe(self, sample):
-        self._live()
-        if type(sample) is not KernelSample or sample.group != self._initial.group:
-            self._reject("group identity changed or reset")
-        previous = self._last
-        monotonic = ("monotonic_ns","cpu_us","peak_memory","peak_tasks","memory_max_events","oom_events","oom_kills","pids_max_events")
-        if sample.monotonic_ns <= previous.monotonic_ns or any(getattr(sample,k)<getattr(previous,k) for k in monotonic):
-            self._reject("nonmonotonic counters or observation clock")
+    def observe(self, sample: KernelObservation):
+        self._open()
+        require(type(sample) is KernelObservation and
+                sample.run_id == self.run_id and
+                sample.cgroup_identity == self.cgroup_identity,
+                "AGGREGATE_ID", "observation belongs to another run or cgroup")
+        monotone = ("monotonic_ns", "cpu_us", "memory_peak_bytes",
+                    "memory_max_events", "oom_events", "oom_kill_events", "pids_max_events")
+        require(all(getattr(sample, key) >= getattr(self._last, key) for key in monotone),
+                "AGGREGATE_RESET", "cumulative kernel counters moved backwards")
         self._last = sample
-        self._check_limits(sample)
+        self._peak_pids = max(self._peak_pids, sample.pids_current)
+        if sample.cpu_us > self.limits.cpu_us:
+            self._exhaust("aggregate cumulative CPU budget exhausted")
+        if sample.monotonic_ns - self._initial_ns > self.limits.wall_ns:
+            self._exhaust("aggregate wall budget exhausted")
+        if sample.memory_peak_bytes > self.limits.memory_bytes:
+            self._exhaust("aggregate peak memory budget exhausted")
+        if sample.pids_current > self.limits.pids:
+            self._exhaust("aggregate task budget exhausted")
+        if any(getattr(sample, field) for field in
+               ("memory_max_events", "oom_events", "oom_kill_events", "pids_max_events")):
+            self._exhaust("kernel resource exhaustion event observed")
 
-    def begin(self, name):
-        self._live()
-        if self._active is not None or self._index >= len(self._stages) or name != self._stages[self._index]:
-            self._reject("nested, repeated or out-of-order stage")
-        self._active = name
+    def charge_output(self, size: int):
+        self._open()
+        natural(size, "output byte charge")
+        self._output += size
+        if self._output > self.limits.output_bytes:
+            self._exhaust("combined outputs across attempts exceed budget")
 
-    def charge(self, *, emitted_bytes=0, stream_bytes=0, work_units=0):
-        self._live()
-        if self._active is None:
-            self._reject("charge outside selected stage")
-        try:
-            for v in (emitted_bytes,stream_bytes,work_units):
-                bounded_int(v)
-        except AppError:
-            self._reject("invalid charge")
-        # Stream bytes are counted once in total, separately in stream cap.
-        self._output += emitted_bytes + stream_bytes
-        self._stream += stream_bytes
-        self._work += work_units
-        self._check_limits(self._last)
+    def charge_work(self, units: int):
+        self._open()
+        natural(units, "receiver work charge")
+        self._work += units
+        if self._work > self.limits.work_units:
+            self._exhaust("aggregate receiver work budget exhausted")
 
-    def end(self, name, sample, *, exit_code):
-        self._live()
-        if self._active is None or self._active != name or type(exit_code) is not int:
-            self._reject("unbound stage completion")
-        self.observe(sample)
-        if exit_code != 0:
-            self._reject("provider or checker failed; no mathematical result", "PROVIDER_FAILED")
-        if sample.populated or sample.current_tasks:
-            self._reject("descendant still running at stage completion", "BUDGET_DESCENDANT")
-        self._results.append({"stage":name,"exit_code":exit_code,"cumulative_cpu_us":sample.cpu_us,
-                              "cumulative_output_bytes":self._output,"cumulative_work_units":self._work})
+    def finish_attempt(self, *, exit_code: int, independent_check_passed: bool):
+        self._open()
+        require(self._active is not None and type(exit_code) is int and
+                -255 <= exit_code <= 255 and type(independent_check_passed) is bool,
+                "AGGREGATE_ATTEMPT", "active attempt and literal outcome required")
+        require(not self._last.populated and self._last.pids_current == 0,
+                "AGGREGATE_DESCENDANTS", "attempt still has live descendants")
+        accepted = exit_code == 0 and independent_check_passed
+        self._active.update(
+            status="OBSERVED_PASS" if accepted else "EXECUTION_FAILURE",
+            exit_code=exit_code,
+            independent_check_passed=independent_check_passed,
+            cpu_end_us=self._last.cpu_us, output_end_bytes=self._output,
+        )
         self._active = None
-        self._index += 1
+        if accepted:
+            self._next_role += 1
+        return accepted
 
     def cancel(self):
-        self._reject("session cancelled; descendant cleanup still requires kernel observation", "BUDGET_CANCELLED")
+        self._open()
+        self._terminal = "CANCELLED_CLEANUP_UNVERIFIED"
+        if self._active is not None:
+            self._active["status"] = "CANCELLED_CLEANUP_UNVERIFIED"
 
-    def finish(self, sample):
-        self._live()
-        if self._active is not None or self._index != len(self._stages):
-            self._reject("missing stage completion")
-        self.observe(sample)
-        if sample.populated or sample.current_tasks:
-            self._reject("descendant survives final observation", "BUDGET_DESCENDANT")
-        self._complete = True
-        return {"format":"Permansson.App.AggregateBudgetObservation.v2","status":"OBSERVED_COUNTERS_WITHIN_LIMITS_NOT_ADMITTED",
-                "group":sample.group,"limits":self._limits.record(),"stages":[dict(r) for r in self._results],
-                "wall_ns":sample.monotonic_ns-self._initial.monotonic_ns,"cpu_us":sample.cpu_us,
-                "peak_memory_bytes":sample.peak_memory,"peak_tasks":sample.peak_tasks,
-                "output_bytes":self._output,"stream_bytes":self._stream,"work_units":self._work,
-                "kernel_containment_qualified":False,"strict_cumulative_cpu_enforced":False,
-                "resource_admitted":False,"permission_to_execute":False,"release_authorized":False}
+    def snapshot(self):
+        return {
+            "format": "Permansson.App.AggregateAccounting.v2",
+            "run_id": self.run_id, "cgroup_identity": list(self.cgroup_identity),
+            "limits": asdict(self.limits),
+            "status": self._terminal or "IN_PROGRESS",
+            "cpu_us": self._last.cpu_us,
+            "wall_ns": self._last.monotonic_ns - self._initial_ns,
+            "memory_peak_bytes": self._last.memory_peak_bytes,
+            "pids_peak_observed": self._peak_pids,
+            "output_bytes": self._output, "receiver_work_units": self._work,
+            "attempts": [dict(row) for row in self._attempts],
+            "scope": "OBSERVATION_ACCOUNTING_ONLY",
+            "kernel_enforcement_verified": False,
+            "descendant_cleanup_verified": False,
+            "release_authorized": False,
+        }
+
+    def seal_observations(self):
+        self._open()
+        require(self._active is None and self._next_role == len(_ROLES),
+                "AGGREGATE_INCOMPLETE", "not all registered stages passed")
+        require(not self._last.populated and self._last.pids_current == 0,
+                "AGGREGATE_DESCENDANTS", "observed descendants remain")
+        self._terminal = "OBSERVATIONS_COMPLETE_NOT_ENFORCEMENT"
+        return self.snapshot()

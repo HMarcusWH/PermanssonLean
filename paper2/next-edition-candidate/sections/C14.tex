@@ -1,0 +1,107 @@
+\section{Transport metrics, contraction and invariant-law construction}\label{sec:C14}
+
+The metric theory controls the size of changes in state or descriptor distributions. Its basic objects are actual probability measures and actual couplings. The distinction between a dual inequality, an attained coupling, an invariant law and a pathwise occupation limit remains visible throughout the construction.
+
+\subsection{Dual bounds and genuine transport}\label{C14:duality}
+
+Let $(Y,d)$ be a Borel pseudometric space. A bounded Kantorovich--Rubinstein test is a measurable bounded function $f:Y\to\R$ with $|f(x)-f(y)|\le d(x,y)$. Write $\mathsf D(\mu,\nu)\le c$ when
+\begin{equation}\label{eq:C14:dual}
+ \left|\int f\,\dd\mu-\int f\,\dd\nu\right|\le c
+ \quad\text{for every such }f.
+\end{equation}
+There is no common unit bound imposed on $\|f\|_\infty$; boundedness is required separately for each test. Thus this class encodes the transport cost on first-moment laws, rather than the bounded-Lipschitz distance with a jointly bounded test norm.
+
+A coupling of $\mu$ and $\nu$ is a probability measure $\gamma$ on $Y\times Y$ with the exact prescribed first and second marginals. An integrable coupling additionally satisfies $\int d(x,y)\,\gamma(\dd x,\dd y)<\infty$. Set
+\begin{equation}\label{eq:C14:primal}
+ \Wone(\mu,\nu)=\inf_{\gamma\in\Gamma(\mu,\nu)}
+ \int d(x,y)\,\gamma(\dd x,\dd y)
+\end{equation}
+on the finite-first-moment class. Integrating $|f(x)-f(y)|\le d(x,y)$ against any coupling proves the dual bound with that coupling's cost.
+
+\begin{theorem}[Finite and first-moment duality]\label{thm:C14:duality}
+On a finite nonempty pseudometric space with all subsets measurable, every bound \eqref{eq:C14:dual} with $c\ge0$ admits a genuine coupling of cost at most $c$. More generally, if $Y$ is separable Borel pseudometric and $\mu,\nu$ have finite first moments about a point $y_*$, then
+\begin{equation}\label{eq:C14:KR}
+ \Wone(\mu,\nu)
+ =\sup_{f\text{ bounded KR test}}
+ \left|\int f\,\dd\mu-\int f\,\dd\nu\right|.
+\end{equation}
+Completeness of $Y$ is not required for this equality. The general statement identifies an infimum with a supremum; it does not assert that either is attained.
+\end{theorem}
+
+The finite proof uses separation of the finite transport-feasibility cone and converts the resulting nonnegative transport matrix into a measure with exact marginals. The separable proof quantizes both laws on finite sets, applies the finite theorem, and lifts the finite plan back to the original space by the partition restrictions of the original measures. Quantization error tends to zero in mean by first-moment integrability. Appendix~\ref{app:H} gives the estimates and the reason the lift is a genuine coupling. \src{PermanssonResearch/Probability/FiniteKantorovichDuality.lean}{exists_plan_of_w1DualLE} \src{PermanssonResearch/Probability/FirstMomentKantorovichDuality.lean}{firstMoment_couplingW1_le_of_w1DualLE}.
+
+For a genuine metric, \eqref{eq:C14:KR} yields a metric on
+\[
+ \mathcal P_1(Y)=\left\{\mu:\int d(y,y_*)\,\mu(\dd y)<\infty\right\}.
+\]
+The class is independent of the anchor. If $Y$ is complete and separable, then $(\mathcal P_1(Y),\Wone)$ is complete. The repository proves this through countable coupling gluing: choose a subsequence of a Cauchy sequence with summable adjacent transport costs, construct a common sequence of random variables with those adjacent couplings, and take its almost-sure metric limit. Integrable tail costs give both a finite first moment of the limit law and convergence in actual transport distance. This is a construction of the required completion, rather than an assumption that weak limits retain first moments. \src{PermanssonResearch/Probability/FirstMomentCompleteness.lean}{cauchySeq_has_limit}.
+
+\subsection{From row estimates to contraction}\label{C14:contraction}
+
+For a Markov kernel $K$, the source's contraction predicate is an all-probability-law implication:
+\begin{equation}\label{eq:C14:alllaws}
+ \mathsf D(\mu,\nu)\le c
+ \quad\Longrightarrow\quad
+ \mathsf D(\mu K,\nu K)\le\rho c,
+ \qquad\rho\ge0.
+\end{equation}
+It quantifies over every probability pair and every finite bound $c$. Restricting to laws in $\mathcal P_1(Y)$ converts this to the usual $\Wone$ contraction by Theorem~\ref{thm:C14:duality}, but does not change the original predicate.
+
+One sufficient criterion is
+\begin{equation}\label{eq:C14:testimages}
+ |Kf(x)-Kf(y)|\le\rho d(x,y)
+ \quad\text{for every bounded KR test }f.
+\end{equation}
+For $\rho>0$, $Kf/\rho$ is again a bounded measurable KR test, and integrating it proves \eqref{eq:C14:alllaws}. For $\rho=0$, $Kf$ is constant and its integrals under probability measures coincide. Thus the zero-factor case is proved directly, with no division by zero. Actual row couplings with expected cost at most $\rho d(x,y)$ imply \eqref{eq:C14:testimages}. \src{PermanssonResearch/Perturbation/DirectDualContraction.lean}{isW1Contraction_of_test_images}.
+
+On a finite space with discrete metric, the Dobrushin coefficient
+\[
+ \delta(K)=\max_{x,y}\TV(K(x,\cdot),K(y,\cdot))
+\]
+supplies a contraction factor in $[0,1]$. A common minorization $K(x,\cdot)\ge\varepsilon\xi$ gives $\delta(K)\le1-\varepsilon$. Constant refresh kernels have factor zero; the identity kernel is nonexpansive with factor one and need not have a unique invariant law. \src{PermanssonResearch/Perturbation/DobrushinContraction.lean}{isW1Contraction_dobrushin} \src{PermanssonResearch/Perturbation/DobrushinContraction.lean}{isW1Contraction_doeblin}.
+
+The finite strategic-world model also admits a primitive criterion. Suppose its action, world and update rows have state-Lipschitz constants $A_S,P_S,U_S$ with respect to an incoming metric $d_{\rm in}$, and its world/action, update/action and update/next-world constants are $P_A,U_A,U_X$. The sequential-coupling calculation of Section~\ref{C12:metric} gives
+\begin{equation}\label{eq:C14:primitivefactor}
+ \rho_{a,b}=aU_S+(aU_X+b)P_S+
+ [aU_A+(aU_X+b)P_A]A_S.
+\end{equation}
+When $d_{\rm in}=d_{a,b}$, this is a contraction factor for that weighted metric. When $d_{\rm in}$ is the maximum product metric, the corresponding factor is $\rho_{a,b}/\min\{a,b\}$. Strict contraction is a separate inequality requiring this factor to be less than one. \src{PermanssonResearch/Perturbation/FiniteStateMetricContraction.lean}{StateMetricBounds.weighted_isW1Contraction}.
+
+\subsection{Constructed invariant laws}\label{C14:invariant}
+
+\begin{theorem}[Invariant law and geometric convergence]\label{thm:C14:invariant}
+Let $Y$ be a nonempty complete separable Borel metric space, and let $K$ preserve $\mathcal P_1(Y)$. If \eqref{eq:C14:alllaws} holds with $0\le\rho<1$, then $K$ has a unique invariant law $\pi$ in $\mathcal P_1(Y)$. For every $\mu\in\mathcal P_1(Y)$ and $n\ge0$,
+\begin{equation}\label{eq:C14:geometric}
+ \Wone(\mu K^n,\pi)\le\rho^n\Wone(\mu,\pi).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The map $T:\mu\mapsto\mu K$ is a self-map of the complete metric space $\mathcal P_1(Y)$ and has Lipschitz constant $\rho$. The contraction fixed-point theorem constructs its unique fixed point. Iterating the contraction bound against this fixed point proves \eqref{eq:C14:geometric}. The iterates are identified with the actual kernel powers, so the result concerns actual process marginals.
+\end{proof}
+
+A sufficient moment-preservation condition is that every row has a finite first moment and
+\[
+ \int d(z,y_*)K(y,\dd z)\le a\,d(y,y_*)+b
+\]
+for finite constants $a,b$; nonnegative constants are a convenient sufficient choice. Integrating this drift bound under any first-moment input proves preservation. The fixed-point theorem does not need a separate irreducibility assumption. Its uniqueness conclusion is within the stated first-moment class. \src{PermanssonResearch/Perturbation/FirstMomentKernel.lean}{preservesFirstMoment_of_drift} \src{PermanssonResearch/Perturbation/FirstMomentInvariant.lean}{automatic_invariant_and_convergence}.
+
+\subsection{Perturbing invariant laws}\label{C14:perturbation}
+
+Suppose $K,\widetilde K$ possess invariant first-moment laws $\pi,\widetilde\pi$, $K$ contracts with factor $\rho<1$, and
+\[
+ \mathsf D(K(y,\cdot),\widetilde K(y,\cdot))\le\delta
+ \quad\text{for every }y.
+\]
+Integrating the row bound, using invariance and contracting the reference kernel gives
+\[
+ \Wone(\pi,\widetilde\pi)
+ \le\rho\Wone(\pi,\widetilde\pi)+\delta.
+\]
+Therefore
+\begin{equation}\label{eq:C14:invariantperturb}
+ \Wone(\pi,\widetilde\pi)\le\frac{\delta}{1-\rho}.
+\end{equation}
+Only the reference kernel needs contraction when the two invariant laws are already supplied. In the automatic-construction theorem, both kernels preserve first moments and each has a strict contraction factor; these premises construct the two invariant laws before \eqref{eq:C14:invariantperturb} is applied. The approximate kernel's own contraction factor need not equal $\rho$. \src{PermanssonResearch/Perturbation/ContractiveOccupation.lean}{invariantLaw_wasserstein_le} \src{PermanssonResearch/Perturbation/GeneratedInvariantPerturbation.lean}{generated_coupling_bound}.
+
+For an $L_h$-Lipschitz descriptor and an $L_\Phi$-Lipschitz functional on descriptor laws, \eqref{eq:C14:invariantperturb} yields output error $L_\Phi L_h\delta/(1-\rho)$. Whether this output equals a fixed property of the original canonical path law is the occupation-factorization question addressed next. Moreover, small metric perturbations do not preserve exact region survival: replacing a constant law $\delta_0$ by $(1-\varepsilon)\delta_0+\varepsilon\delta_1$ changes the invariant law by $\varepsilon$ in the discrete metric, while survival forever in $\{0\}$ changes from one to zero for every $\varepsilon>0$. Both kernels have contraction factor zero. \src{PermanssonResearch/Perturbation/ContractiveAdversaries.lean}{contraction_does_not_transfer_survival}.

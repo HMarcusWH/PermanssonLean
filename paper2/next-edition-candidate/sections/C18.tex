@@ -1,0 +1,118 @@
+\section{Belief control and nonstationary dynamics}\label{sec:C18}
+
+The controller in Section~\ref{sec:C17} observes the full controlled state. When it observes only a readout, neither the physical state nor the monitor summary may be available. The correct replacement is a conditional law of the hidden augmented state. This section proves sufficiency of that belief for the specified finite-horizon problem, constructs an attaining observation policy, and identifies the scope of the reduction. It also treats genuinely time-dependent mechanisms without silently making them stationary on the original state space.
+
+\subsection{The order of a partially observed step}
+
+Let $Z,C,O$ be finite nonempty hidden-state, control, and observation sets. At chronological time $t$, a control $c$ is chosen from the observed history, the hidden state changes by $T_t^c(z,z')$, and an observation is sampled from $L_t^c(z',o)$. Thus observations in this convention concern the successor hidden state and may depend on the chosen control. Both $T_t^c$ and $L_t^c$ are stochastic rows. An observation history is a word
+\[
+ w_t=((c_0,o_1),\ldots,(c_{t-1},o_t)),
+\]
+and a behavioral observation policy assigns $\sigma_t(\cdot\mid w_t)$. It has no hidden-state argument and cannot condition on the unobserved successor before choosing $c_t$.
+
+For belief $b\in\mathcal P(Z)$ define prediction, branch probability, and posterior by
+\begin{align}
+ \bar b_t^c(z')&=\sum_z b(z)T_t^c(z,z'),\label{eq:C18-prediction}\\
+ p_t(o\mid b,c)&=\sum_{z'}\bar b_t^c(z')L_t^c(z',o),\label{eq:C18-branch}\\
+ \Phi_t(b,c,o)(z')&=
+ \frac{\bar b_t^c(z')L_t^c(z',o)}{p_t(o\mid b,c)}
+ \quad\text{if }p_t(o\mid b,c)>0.\label{eq:C18-posterior}
+\end{align}
+On a zero-probability branch choose a fixed default belief. This makes the filter total. Every expectation later multiplies that posterior by its zero branch probability, so the choice has no effect on values or laws.
+
+The unnormalized forward law is defined independently of division. For a word $w$, start with $f_0=b$ and repeatedly apply
+\begin{equation}\label{eq:C18-forward}
+ f'(z')=L_t^c(z',o)\sum_z f(z)T_t^c(z,z').
+\end{equation}
+Let $\ell_t(b,w)$ be the product of the successive branch probabilities, evaluated at the successive filtered beliefs, and let $b_w$ be the resulting posterior.
+
+\begin{proposition}[Filtering identity including null words]\label{prop:C18-filter}
+For every finite word $w$, the forward endpoint mass satisfies
+\[
+ f_w(z)=\ell_t(b,w)b_w(z).
+\]
+Under a behavioral observation policy, the joint probability of $w$ and endpoint $z$ is
+\[
+ \left[\prod_{j<|w|}\sigma_{t+j}(c_j\mid w_{<j})\right]
+ \ell_t(b,w)b_w(z).
+\]
+Consequently, whenever the observed word has positive probability, $b_w$ is its actual conditional hidden-state distribution. A zero-likelihood word has zero mass at every hidden endpoint.
+\end{proposition}
+
+\begin{proof}
+The one-step identity is the cancellation of the denominator in \eqref{eq:C18-posterior}; on a null branch the nonnegative numerators have sum zero and therefore vanish individually. Equation~\eqref{eq:C18-forward} is linear in the incoming mass, so induction gives the first identity. The action probabilities factor out at each step because they depend only on the observed word, not on the hidden state being summed over. This yields the second identity and both conditional-law conclusions.
+\end{proof}
+
+This proof is formalized by \src{PermanssonResearch/ReverseSolver/BeliefFilter.lean}{forward_belief}, \src{PermanssonResearch/ReverseSolver/BeliefFilter.lean}{observed_filter_law}, and \src{PermanssonResearch/ReverseSolver/BeliefFilter.lean}{zero_word_mass}. The factorization is precisely where the information restriction on the controller enters.
+
+\subsection{An attaining finite observation tree}
+
+Let $R:Z\to\R$ be a terminal reward. Define
+\begin{align}
+ W_{0,t}(b)&=\sum_zb(z)R(z),\label{eq:C18-value-base}\\
+ W_{k+1,t}(b)&=\max_{c\in C}\sum_o p_t(o\mid b,c)
+     W_{k,t+1}(\Phi_t(b,c,o)).\label{eq:C18-value}
+\end{align}
+A deterministic depth-$k$ observation tree consists of a root control and one depth-$(k-1)$ continuation for each possible observed outcome. The controller's continuation is allowed to depend on the observation; it does not depend on the hidden successor. Since $C$ and $O$ are finite, there are finitely many such trees for every fixed depth.
+
+For a tree $\tau$, define its $\alpha$-vector recursively:
+\begin{align}
+ \alpha_{0,t}^{\tau}(z)&=R(z),\\
+ \alpha_{k+1,t}^{(c,(\tau_o)_o)}(z)
+ &=\sum_{z',o}T_t^c(z,z')L_t^c(z',o)
+              \alpha_{k,t+1}^{\tau_o}(z').\label{eq:C18-alpha}
+\end{align}
+Its expected reward from $b$ is $b\cdot\alpha_{k,t}^\tau$. This is the familiar finite contingent-plan representation of a partially observed decision problem \cite{SmallwoodSondik1973}; here it is connected to the explicit chronological filter and to the original monitored dynamics.
+
+\begin{theorem}[Belief sufficiency and exact finite envelope]\label{thm:C18-alpha}
+For every belief $b$, time $t$, and finite horizon $k$,
+\begin{equation}\label{eq:C18-envelope}
+ W_{k,t}(b)=\max_{\tau}b\cdot\alpha_{k,t}^{\tau}.
+\end{equation}
+Every real behavioral observation policy has actual expected terminal reward at most this value. A deterministic observation tree attains it. As a function of $b$, $W_{k,t}$ is a finite maximum of linear functions and is therefore convex and linear on each tree's optimality cell.
+\end{theorem}
+
+\begin{proof}
+For each control $c$, the filtering identity gives
+\[
+ b\cdot\alpha^{(c,(\tau_o)_o)}_{k+1,t}
+ =\sum_o p_t(o\mid b,c)\,
+   \bigl[\Phi_t(b,c,o)\cdot\alpha^{\tau_o}_{k,t+1}\bigr].
+\]
+By induction, every continuation score is bounded by the corresponding belief value. This bounds every tree by \eqref{eq:C18-value}. Conversely choose a maximizing root control and, independently for every observation, an attaining continuation tree at the updated belief. Null branches may use any continuation. This gives equality. For behavioral policies, conditioning on the current observed word produces a convex combination of the same root-control scores; induction and normalization bound this combination by their maximum. Finally, for $0\leq\lambda\leq1$, each linear form evaluated at $(1-\lambda)b+\lambda d$ is bounded by $(1-\lambda)W(b)+\lambda W(d)$, and taking the finite maximum proves convexity.
+\end{proof}
+
+The exact tree envelope, construction, and convexity are \src{PermanssonResearch/ReverseSolver/BeliefAlpha.lean}{alpha_envelope}, \src{PermanssonResearch/ReverseSolver/BeliefAlpha.lean}{optimalTree_attains}, and \src{PermanssonResearch/ReverseSolver/BeliefAlpha.lean}{value_convex}. Piecewise linearity here is finite-horizon and finite-state. It is not a claim that an arbitrary infinite-horizon partially observed problem has a finite exact representation.
+
+\subsection{Hidden monitors and common feasible menus}
+
+For the monitored controlled system take $Z=Y\times M$, now with finite $M$, and
+\begin{equation}\label{eq:C18-augmented-transition}
+ T_t^d((y,m),(z,m'))=
+ Q^{s(d)}(y,z)\ind{m'=u_t(m,y,s(d),z)}.
+\end{equation}
+The initial belief is $b_0(y,m)=\mu(y)\ind{m=\iota(y)}$. A finite nonempty set $D$ of decision labels is equipped with a selection $s:D\to C$ such that
+\begin{equation}\label{eq:C18-common-menu}
+ s(d)\in C(y)\qquad\text{for every }d\in D\text{ and every }y\in Y.
+\end{equation}
+This common-menu condition guarantees that the observation controller's selected label is legal regardless of the hidden physical state. It is stronger than legality merely on the current posterior support. A support-dependent admissibility theory can be defined separately, but is not a premise silently supplied by the present theorem.
+
+Summing \eqref{eq:C18-augmented-transition} over the successor summary recovers the original controlled physical row. Summing over all hidden summaries in a finite-history atom therefore recovers the original physical history law with its declared observation channel. Taking $R(y,m)=r(y,m)$ transports Theorem~\ref{thm:C18-alpha} to the actual monitored problem. The resulting all-history domination and attaining-tree conclusions are \src{PermanssonResearch/ReverseSolver/BeliefMonitor.lean}{monitored_history_dominated} and \src{PermanssonResearch/ReverseSolver/BeliefMonitor.lean}{monitored_history_attained}.
+
+The posterior is sufficient for this specified problem because it retains the conditional hidden law relevant to future transitions and rewards. Sufficiency does not establish universal minimality of the posterior representation. Some models admit smaller sufficient quotients, while a current readout alone can lose necessary information. The repository supplies a single-prior reachable-history witness: two histories, each of probability $1/2$, have the same current readout but completion values $0$ and $1$. No function of that readout can equal both values. The reachability condition prevents the counterexample from relying on an impossible branch. See \src{verification/research/tranche9_d06_scope_receipt_addendum.lean}{one_prior_reachable_completion_values} and \src{verification/research/tranche9_d06_scope_receipt_addendum.lean}{no_readout_only_reachable_completion_value}.
+
+\subsection{Nonstationary kernels and literal hitting events}
+
+Suppose now that the controlled physical row is $Q_t^c(y,z)$ and the legal menu is $C_t(y)$. The chronological prefix atom becomes
+\begin{equation}\label{eq:C18-nonstationary-atom}
+ \mu(y_0)\prod_{t<N}\sigma_t(c_t\mid h_t)Q_t^{c_t}(y_t,y_{t+1}).
+\end{equation}
+For a deterministic schedule $\pi_t$, its forward law satisfies
+\[
+ \mu_{t+1}(z)=\sum_y\mu_t(y)Q_t^{\pi_t(y)}(y,z).
+\]
+This identity is a marginal consequence of the prefix law; marginal propagation alone does not identify every history-dependent event. Hitting is represented either by summing complete successful prefixes or by adding an absorbing hit bit. For a target $G$, the probability of hitting within $k$ further transitions obeys the boundary value $1$ on states already in $G$ and, outside $G$, the controlled expectation of the continuation. A maximizing schedule attains this value when the controller observes the required state and hit status.
+
+The nonstationary development proves agreement between forward enumeration, recursive evaluation, and actual prefix-event probability. Its endpoints include \src{PermanssonResearch/ReverseSolver/NonstationaryOptimality.lean}{successProbability_eq_policyValue}, \src{PermanssonResearch/ReverseSolver/NonstationaryOptimality.lean}{successProbability_le_bellman}, and \src{PermanssonResearch/ReverseSolver/NonstationaryOptimality.lean}{maximizingSchedule_actual_probability}. Typed transport is proved at prefix atoms and then at full finite prefix measures in \src{PermanssonResearch/ReverseSolver/NonstationaryTypedTransport.lean}{typed_prefix_atom_transport} and \src{PermanssonResearch/ReverseSolver/NonstationaryTypedTransport.lean}{typed_prefixLaw_map}.
+
+Time dependence can be encoded as stationarity on an enlarged clock state, but the enlarged state and its initial clock must be declared. The measurable clock construction in Section~\ref{sec:C24} provides that identification at the level of entire paths. It does not infer stationarity of the original projected state process. Appendix~\ref{app:J} gives the finite-law arguments shared by the belief and nonstationary constructions.

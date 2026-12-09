@@ -1,0 +1,166 @@
+"""Adversarial v2 artifact/platform controls; no synthetic full qualification."""
+import copy
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import zipfile
+
+from verification.research import unified_installed_qualification as q
+from verification.research.successor_release_candidate import interpreter_identity
+
+
+class UnifiedInstalledControls(unittest.TestCase):
+    def test_artifact_scope_preserves_exact_historical_gate_and_metadata(self):
+        scope = q.decode((q.ROOT / q.SCOPE).read_bytes())
+        q.validate_scope(scope)
+        for field in ("legacy_exact_profile_ids", "platforms", "distribution_routes"):
+            bad = copy.deepcopy(scope)
+            bad[field].pop()
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                q.validate_scope(bad)
+        bad = copy.deepcopy(scope)
+        bad["historical_preservation_sha256"].pop(q.PRESERVATION_PATHS[0])
+        with self.assertRaises(ValueError): q.validate_scope(bad)
+
+    def test_same_actual_python_minor_cannot_count_twice(self):  # I21.D01
+        actual = interpreter_identity(Path(sys.executable))
+        with self.assertRaises(ValueError): q.validate_matrix([actual, actual])
+        rows = [{"platform": platform, "version": platform.rsplit("-", 1)[1] + ".1", "path": "/synthetic/python"}
+                for platform in q.PLATFORMS]
+        self.assertEqual(set(q.validate_matrix(rows)), set(q.PLATFORMS))
+        rows[-1]["version"] = rows[0]["version"]
+        with self.assertRaises(ValueError): q.validate_matrix(rows)
+
+    def test_import_must_be_inside_actual_environment_not_checkout_or_prefix_collision(self):  # I21.D02
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            env, source, collision = root / "venv", root / "source", root / "venv-forged"
+            for path in (env, source, collision):
+                path.mkdir(); (path / "module.py").write_text("# neutral fixture\n")
+            q.verify_package_location(env / "module.py", env, source)
+            for path in (source, collision):
+                with self.assertRaises(ValueError): q.verify_package_location(path / "module.py", env, source)
+
+    def package(self, root):
+        app = root / "application"
+        (app / "src/permansson_app/data").mkdir(parents=True)
+        (app / "src/permansson_app/__init__.py").write_text('__version__ = "0.2.0"\n')
+        (app / "src/permansson_app/data/fixture.json").write_text('{"fixture":"neutral"}\n')
+        (app / "pyproject.toml").write_text('[project]\nname = "neutral-fixture"\nversion = "0.2.0"\nrequires-python = ">=3.12,<3.14"\n')
+        return app
+
+    def wheel(self, path, app, version, *, omit=False, tamper=False):
+        with zipfile.ZipFile(path, "w") as archive:
+            for item in (app / "src").rglob("*"):
+                if item.is_file() and not (omit and item.name == "fixture.json"):
+                    raw = item.read_bytes()
+                    if tamper and item.name == "fixture.json": raw += b" "
+                    archive.writestr(item.relative_to(app / "src").as_posix(), raw)
+            archive.writestr("neutral_fixture.dist-info/METADATA",
+                             "Metadata-Version: 2.4\nName: neutral-fixture\nVersion: " + version + "\nRequires-Python: >=3.12,<3.14\n")
+
+    def test_normalized_route_payload_substitution_and_missing_resource_fail(self):  # I21.D03/D04
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); app = self.package(root); version = q.candidate_version("a" * 40)
+            q.apply_version_overlay(app, "a" * 40)
+            for name, omit, tamper in (("good", False, False), ("missing", True, False), ("different", False, True)):
+                wheel = root / (name + ".whl"); self.wheel(wheel, app, version, omit=omit, tamper=tamper)
+                if name == "good": self.assertTrue(q.verify_payload(wheel, app, version))
+                else:
+                    with self.assertRaises(ValueError): q.verify_payload(wheel, app, version)
+
+    def test_candidate_metadata_cannot_reuse_release_version_or_change_source(self):  # I20.D06
+        self.assertNotEqual(q.candidate_version("a" * 40), q.candidate_version("b" * 40))
+        for version in ("0.2.0", "0.3.0", q.candidate_version("b" * 40)):
+            with self.assertRaises(ValueError): q.verify_version(version, "a" * 40)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); app = self.package(root)
+            before = {p.relative_to(app).as_posix(): q.digest(p) for p in app.rglob("*") if p.is_file()}
+            metadata = q.apply_version_overlay(app, "a" * 40)
+            q.verify_overlay_files(app, before, metadata)
+            self.assertEqual(set(metadata["files"]), set(q.OVERLAY_FILES))
+            (app / "src/permansson_app/data/fixture.json").write_text("{}")
+            with self.assertRaises(ValueError): q.verify_overlay_files(app, before, metadata)
+        with self.assertRaisesRegex(ValueError, "may not edit"):
+            q.apply_version_overlay(q.ROOT / q.APP_REL, "a" * 40)
+
+    def test_dirty_source_is_rejected_without_falling_back_to_head(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", root, *args], stderr=subprocess.DEVNULL).decode().strip()
+            git("init", "-q"); git("config", "user.name", "Synthetic Control"); git("config", "user.email", "fixture@example.invalid")
+            (root / "source").write_text("one"); git("add", "."); git("commit", "-qm", "neutral fixture")
+            head, tree = git("rev-parse", "HEAD"), git("rev-parse", "HEAD^{tree}")
+            (root / "source").write_text("two")
+            with self.assertRaisesRegex(ValueError, "whole candidate checkout must be clean"):
+                q.source_identity(root, head, tree)
+
+    def literal(self):
+        request = json.dumps({"format": "Permansson.App.SuccessorCandidateRequest.v2", "profile": "neutral", "mode": "receiving_source", "subject": {}}).encode()
+        receipt = {"format": "Permansson.App.SuccessorCandidateReceipt.v2", "profile": "neutral", "mode": "receiving_source",
+                   "request_bytes_sha256": q.sha(request), "generated_source": "-- synthetic source\n",
+                   "generated_source_sha256": q.sha(b"-- synthetic source\n"),
+                   "authority": {key: False for key in ("release_authorized", "production_qualified", "independent_acceptance", "origin_authenticated", "empirical_identification")},
+                   "status": {"lean_execution": "NOT_EXECUTED"}}
+        return request, receipt
+
+    def test_receipt_and_generated_proof_cannot_borrow_another_request(self):  # I21.D05
+        request, receipt = self.literal(); raw = json.dumps(receipt).encode()
+        literal = q.verify_literal_replay(request, raw, raw)
+        with self.assertRaises(ValueError): q.verify_literal_replay(request + b" ", raw, raw)
+        receipt["generated_source"] += "-- altered\n"; bad = json.dumps(receipt).encode()
+        with self.assertRaises(ValueError): q.verify_literal_replay(request, bad, bad)
+        report = {"status": "LOCAL_COMPILER_OBSERVED_REVIEW_REQUIRED", "subject_sha256": "a" * 64,
+                  "goal_sha256": literal["generated_source_sha256"],
+                  "source": {"source_commit": "b" * 40, "source_tree": "c" * 40, "compiler_executable_sha256": "d" * 64},
+                  "aggregate_enforcement_qualified": False, "hosted_run_authenticated": False,
+                  "application_release_authorized": False, "independent_math_certification": False}
+        q.verify_receiving_binding(report, literal, head="b" * 40, tree="c" * 40, subject_sha256="a" * 64, compiler_sha256="d" * 64)
+        report["goal_sha256"] = "e" * 64
+        with self.assertRaises(ValueError):
+            q.verify_receiving_binding(report, literal, head="b" * 40, tree="c" * 40, subject_sha256="a" * 64, compiler_sha256="d" * 64)
+
+    def test_combined_output_wall_and_original_group_children_are_bounded(self):  # I21.D06
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "output budget"):
+                q.run_bounded([sys.executable, "-I", "-c", "import os;os.write(1,b'x'*100000);os.write(2,b'y'*100000)"],
+                              cwd=root, output_limit=1024)
+            with self.assertRaisesRegex(ValueError, "wall budget"):
+                q.run_bounded([sys.executable, "-I", "-c", "import time;time.sleep(10)"], cwd=root, timeout=0.1)
+            code = "import subprocess,sys; p=subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(30)']); print(p.pid,flush=True)"
+            raw = q.run_bounded([sys.executable, "-I", "-c", code], cwd=root, timeout=3)
+            pid = int(raw.strip())
+            state = Path(f"/proc/{pid}/stat")
+            for _ in range(50):
+                if not state.exists() or state.read_text().split()[2] == "Z": break
+                time.sleep(0.01)
+            self.assertTrue(not state.exists() or state.read_text().split()[2] == "Z")
+        # This control deliberately does not claim containment of setsid escapes.
+
+    def test_unqualified_platform_or_aggregate_support_cannot_be_promoted(self):  # I21.D07
+        matrix = q.decode((q.ROOT / q.MATRIX).read_bytes()); q.validate_platform_matrix(matrix)
+        for key, value in (("id", "windows-x86_64-cpython-3.13"), ("status", "SUPPORTED"),
+                           ("aggregate_external_process_execution", True), ("production_qualified", True)):
+            bad = copy.deepcopy(matrix); bad["selected_platforms"][0][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError): q.validate_platform_matrix(bad)
+
+    def test_suite_cannot_hide_a_method_count_skip_or_version_change(self):
+        ids = [q.VERSION_TEST, "test_neutral.Control.test_one"]
+        source = {"discovered": ids, "excluded": [], "outcomes": dict.fromkeys(ids, "PASS"), "loader_errors": []}
+        installed = {"discovered": ids, "excluded": [q.VERSION_TEST], "outcomes": {ids[1]: "PASS"}, "loader_errors": []}
+        q.validate_suite(source, installed)
+        for change in ("same_count_different_method", "unknown_skip", "omit_version_contract"):
+            bad = copy.deepcopy(installed)
+            if change == "same_count_different_method": bad["outcomes"] = {"test_other.Control.test_two": "PASS"}
+            if change == "unknown_skip": bad["outcomes"][ids[1]] = "SKIPPED"
+            if change == "omit_version_contract": bad["excluded"] = []
+            with self.subTest(change=change), self.assertRaises(ValueError): q.validate_suite(source, bad)
+
+
+if __name__ == "__main__": unittest.main()

@@ -1,0 +1,357 @@
+{
+  "format": "Permansson.Novelty.LiteratureRegister.v2",
+  "scope": "All19 master prior-art pointers retained. Retrieval and targeted primary-text review are distinct from exhaustive proof comparison or independent scholarship.",
+  "sources": [
+    {
+      "id": "L01",
+      "authors": "D. A. Edwards",
+      "title": "On the Kantorovich-Rubinstein theorem",
+      "edition": "2011",
+      "primary_url": "https://doi.org/10.1016/j.exmath.2011.06.005",
+      "review_status": "PUBLISHER_METADATA_ONLY_FULL_TEXT_UNAVAILABLE",
+      "reviewed_scope": "Section8 comparison remains open. Publisher metadata does not establish a theorem-by-theorem attainment or complementarity comparison.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only."
+    },
+    {
+      "id": "L02",
+      "authors": "Christian Leonard",
+      "title": "A set of lecture notes on convex optimization with applications to optimal transport",
+      "edition": "author notes",
+      "primary_url": "https://leonard.perso.math.cnrs.fr/papers/Leonard-A%20set%20of%20lecture%20notes%20on%20convex%20optimization%20with%20applications%20to%20optimal%20transport.pdf",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Section4.6, Lemma4.31 and Theorem4.32: Polish underlying space, lower-semicontinuous metric cost and finite first moments; bounded one-Lipschitz dual tests and truncation.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://leonard.perso.math.cnrs.fr/papers/Leonard-A%20set%20of%20lecture%20notes%20on%20convex%20optimization%20with%20applications%20to%20optimal%20transport.pdf",
+        "sha256": "aa5f2416b3f97504253b79aae359ae41a9f7ad6b245b9a42b82c9aabb9e88d49",
+        "bytes": 400329,
+        "pdf_pages": 46
+      }
+    },
+    {
+      "id": "L03",
+      "authors": "mathlib contributors",
+      "title": "Pinned mathlib Lipschitz, Prokhorov and standard-Borel disintegration sources",
+      "edition": "5ed2965256430c3649e86755f9576b54eca72435",
+      "primary_url": "https://github.com/leanprover-community/mathlib4/tree/5ed2965256430c3649e86755f9576b54eca72435",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Literal variable blocks and declarations for real Lipschitz extension, tightness/compactness and conditional kernels; imported standard assumptions remain substantive.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "source_files": [
+        {
+          "path": "Mathlib/Topology/MetricSpace/Lipschitz.lean",
+          "sha256": "abdafde82be94189e4779892c3cb06e3b1afa387167f0d9292680ee66d2ed0c2"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/Measure/Prokhorov.lean",
+          "sha256": "3483d287bc201a96423e84b1dd90a1db828c4b3ae18cdcdb89c1d21107b6f25f"
+        },
+        {
+          "path": "Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean",
+          "sha256": "2ba362e3f5477b5019d559125e98e4e025217953a096b375db0a75b176c496f3"
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "authors": "Aditya Mahajan",
+      "title": "Continuous-time Markov chains teaching notes",
+      "edition": "web notes",
+      "primary_url": "https://adityam.github.io/probability-and-random-signals/continuous-time-markov-chains.html",
+      "review_status": "DISCOVERY_ONLY_NOT_A_PRIMARY_THEOREM_COMPARISON",
+      "reviewed_scope": "Retained as the master discovery pointer. No CTMC novelty assessment is grounded solely in this teaching page.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only."
+    },
+    {
+      "id": "L05",
+      "authors": "B. L. Fox and P. W. Glynn",
+      "title": "Computing Poisson Probabilities",
+      "edition": "1988",
+      "primary_url": "https://web.stanford.edu/~glynn/papers/1988/FG88.html",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Proposition1 and Sections1-5: bounded function truncation error and independently selected Poisson tail cutoffs; finite-precision conditions are distinct from exact rational arithmetic.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://web.stanford.edu/~glynn/papers/1988/FG88.pdf",
+        "sha256": "c24f491da9943246229e67840ecbafb02d3c6879627e1563fab9eab431110b00",
+        "bytes": 557663,
+        "pdf_pages": 6
+      }
+    },
+    {
+      "id": "L06",
+      "authors": "M. H. A. Davis",
+      "title": "Piecewise-Deterministic Markov Processes: A General Class of Non-Diffusion Stochastic Models",
+      "edition": "1984",
+      "primary_url": "https://doi.org/10.1111/j.2517-6161.1984.tb01308.x",
+      "review_status": "PUBLISHER_METADATA_ONLY_FULL_TEXT_UNAVAILABLE",
+      "reviewed_scope": "Publisher page requires subscription for the original full text. No claim to derive, supersede or newly invent the PDMP generator/control theory is made.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only."
+    },
+    {
+      "id": "L07",
+      "authors": "Cosma Rohilla Shalizi and James P. Crutchfield",
+      "title": "Computational Mechanics: Pattern and Prediction, Structure and Simplicity",
+      "edition": "2001 author PDF",
+      "primary_url": "https://www.its.caltech.edu/~theory/compmech.pdf",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "SectionsIV-V, causal-state equivalence, refinement lemma, minimality and uniqueness theorems; whole-future prediction and almost-everywhere caveats are retained.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://www.its.caltech.edu/~theory/compmech.pdf",
+        "sha256": "9b8b7f97e0beb466037d2c1cfaef466a4c4c4746cd06daf365eaaec4fe7b6279",
+        "bytes": 463206,
+        "pdf_pages": 29
+      }
+    },
+    {
+      "id": "L08",
+      "authors": "Michael L. Littman, Richard S. Sutton and Satinder Singh",
+      "title": "Predictive Representations of State",
+      "edition": "NIPS2001",
+      "primary_url": "https://pages.ucsd.edu/~rbelew/courses/readings/littmanSuttonSingh-nips01.pdf",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Definitions/equations1-4, Theorem1 and its constructive proof: finite POMDP, action-observation tests and linear sufficient predictive state.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://pages.ucsd.edu/~rbelew/courses/readings/littmanSuttonSingh-nips01.pdf",
+        "sha256": "cc11b9c1d1f6afb6b9ae2ff7c3bf7e35b57f91a5ee90e800e4b135dad5e861a1",
+        "bytes": 173233,
+        "pdf_pages": 7
+      }
+    },
+    {
+      "id": "L09",
+      "authors": "Paul K. Rubenstein and coauthors",
+      "title": "Causal Consistency of Structural Equation Models",
+      "edition": "UAI2017 PMLRR15",
+      "primary_url": "https://proceedings.mlr.press/r15/rubenstein-17a.html",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Section4.3 Definition3, Lemma5 and Theorem6: exact pushforward laws for every admitted intervention with a surjective order-preserving intervention map.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://raw.githubusercontent.com/mlresearch/r15/main/assets/rubenstein-17a/rubenstein-17a.pdf",
+        "sha256": "e2d85631f8e8df3f63d373c68229bea34744999a6b652d5196580fd2c02d7633",
+        "bytes": 279414,
+        "pdf_pages": 10
+      }
+    },
+    {
+      "id": "L10",
+      "authors": "Sander Beckers and Joseph Y. Halpern",
+      "title": "Abstracting Causal Models",
+      "edition": "arXiv1812.03789v4; AAAI2019",
+      "primary_url": "https://arxiv.org/abs/1812.03789v4",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Section3, Definitions3.5/3.7/3.13/3.15 and Theorems3.8/3.9: distribution-uniform compatibility, induced intervention maps and stronger abstraction requirements.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://arxiv.org/pdf/1812.03789",
+        "sha256": "4240b2be692f16d3c91d8d5d767192506b333c5dd6aa5fc86d719af25742e298",
+        "bytes": 175590,
+        "pdf_pages": 9
+      }
+    },
+    {
+      "id": "L11",
+      "authors": "Eugene A. Feinberg, Pavlo O. Kasyanov and Michael Z. Zgurovsky",
+      "title": "Partially Observable Total-Cost MDPs with Weakly Continuous Transition Probabilities",
+      "edition": "arXiv1401.2168v2 retrieved author draft; arXiv label1July2014, internal coverdate20July2018; journal-byte identity not asserted",
+      "primary_url": "https://arxiv.org/abs/1401.2168v2",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Section3, Assumptions W*/H and Theorems3.1/3.6/3.7: belief reduction, cost/continuity requirements and total-variation observation continuity; draft is not silently equated to journal bytes.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://arxiv.org/pdf/1401.2168v2",
+        "sha256": "e3a982499449b9207ed5b13241a3aedcd28a047b48615718fe9e8f950a167b87",
+        "bytes": 384683,
+        "pdf_pages": 37
+      }
+    },
+    {
+      "id": "L12",
+      "authors": "Eugene A. Feinberg, Pavlo O. Kasyanov and Michael Z. Zgurovsky",
+      "title": "MDPs with Incomplete Information and Semi-Uniform Feller Transition Probabilities",
+      "edition": "arXiv2108.09232v6; journal2022",
+      "primary_url": "https://arxiv.org/abs/2108.09232v6",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Sections4-6 and Theorems6.1/6.2: equivalent continuity conditions for the joint and reduced belief kernels; cost compactness and optimal-policy conditions remain explicit.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://arxiv.org/pdf/2108.09232v6",
+        "sha256": "f8f9e4dbe285f7a1a1082223c8c151c14b13acaf973cff934f694769f07f1a17",
+        "bytes": 466228,
+        "pdf_pages": 25
+      }
+    },
+    {
+      "id": "L13",
+      "authors": "Albert Benveniste and coauthors",
+      "title": "Contracts for System Design",
+      "edition": "2018 author manuscript",
+      "primary_url": "https://doi.org/10.1561/1000000053",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Section2.1 equation(2.1) conditional assumption/guarantee interpretation; retained prior record also covers Chapter4 Definition4.1, refinement, parallel composition, counterexample4.4 and Theorem4.6 on composition axioms.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://www.cpsschool.eu/wp-content/uploads/2018/09/main_contracts.pdf",
+        "sha256": "ccbc76ba8f4d2ea995b239dc9519a5b794acbc7b7610c989cc06b68a09748217",
+        "bytes": 2646251,
+        "pdf_pages": 278
+      }
+    },
+    {
+      "id": "L14",
+      "authors": "Lewis Hammond and coauthors",
+      "title": "Reasoning about Causality in Games",
+      "edition": "arXiv2301.02324; Artificial Intelligence2023",
+      "primary_url": "https://arxiv.org/abs/2301.02324",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Section4 Definitions20-23: rationality relations and pre-/post-policy intervention semantics; response sets need not be singletons.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://arxiv.org/pdf/2301.02324",
+        "sha256": "f911f3472adb85aed42cdef376e0918821ed6e64d0b7ecad56c96627864bf64a",
+        "bytes": 1224302,
+        "pdf_pages": 73
+      }
+    },
+    {
+      "id": "L15",
+      "authors": "Manuj Mishra, James Fox and Michael Wooldridge",
+      "title": "Characterising Interventions in Causal Games",
+      "edition": "UAI2024 PMLR244",
+      "primary_url": "https://proceedings.mlr.press/v244/mishra24a.html",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Theorems1/2 and AppendixA proofs: primitive intervention completeness and visibility-dependent ordered decomposition; compare its permitted primitives to a frozen Permansson grammar.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://raw.githubusercontent.com/mlresearch/v244/main/assets/mishra24a/mishra24a.pdf",
+        "sha256": "7c78bf3bc2a8975ec4ae700b23aad7b0460641ab2b02c842f4dad4e8aa5b6326",
+        "bytes": 793709,
+        "pdf_pages": 13
+      }
+    },
+    {
+      "id": "L16",
+      "authors": "Victor Chernozhukov, Han Hong and Elie Tamer",
+      "title": "Estimation and Confidence Regions for Parameter Sets in Econometric Models",
+      "edition": "Econometrica2007; separate MIT2006 draft",
+      "primary_url": "https://doi.org/10.1111/j.1468-0262.2007.00794.x",
+      "review_status": "FULL_TEXT_RETRIEVAL_BLOCKED_COMPARISON_OPEN",
+      "reviewed_scope": "Publisher metadata verified. MIT2006 author-draft download returned HTTP405; no theorem-specific statistical coverage assessment is claimed from abstracts.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only."
+    },
+    {
+      "id": "L17",
+      "authors": "Patrick Bajari, C. Lanier Benkard and Jonathan Levin",
+      "title": "Estimating Dynamic Models of Imperfect Competition",
+      "edition": "Econometrica2007 75(5):1331-1370",
+      "primary_url": "https://web.stanford.edu/~jdlevin/Papers/Dynamic.pdf",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "Introduction and Section2 model/inference setup: first-stage policy/law estimation plus equilibrium restrictions and partial-identification qualification; supplied kernels do not estimate their own primitives.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://web.stanford.edu/~jdlevin/Papers/Dynamic.pdf",
+        "sha256": "56fe60ffc4a0fea2dfc9ff715c30e2f691b83386d6ea86ce9f0d8ca9de174ceb",
+        "bytes": 401100,
+        "pdf_pages": 40
+      }
+    },
+    {
+      "id": "L18",
+      "authors": "Hassan Jaleel and Jeff S. Shamma",
+      "title": "Path to Stochastic Stability: Comparative Analysis of Stochastic Learning Dynamics in Games",
+      "edition": "arXiv1804.02693v1; DOI10.1109/TAC.2020.3039485",
+      "primary_url": "https://arxiv.org/abs/1804.02693v1",
+      "review_status": "FULL_TEXT_TARGETED_SECTIONS_READ",
+      "reviewed_scope": "SectionsII/III/VII: LLL and ML use different transition matrices yet share stochastically stable states; the comparison is not equality of complete baseline transition laws.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "retrieved_full_text": {
+        "url": "https://arxiv.org/pdf/1804.02693",
+        "sha256": "b3731e1721c468aed1d80b95c4deabb2921c2316af68370d6faa2f7dc83e59b6",
+        "bytes": 480376,
+        "pdf_pages": 16
+      }
+    },
+    {
+      "id": "L19",
+      "authors": "Local historical Cogentic audit",
+      "title": "Independent partial formal-arithmetic audit of MaximinKiteNE",
+      "edition": "PR132 historical audit",
+      "primary_url": "https://github.com/HMarcusWH/PermanssonLean/tree/18c4464cdd9a79cca4a55d13cf04bb247551588a/verification/external/cogentic/2026-11-25",
+      "review_status": "HISTORICAL_LOCAL_RECORD_READ_NOT_EXTERNAL_PAPER_REVIEW",
+      "reviewed_scope": "The local README and stored verification output were read. They certify neither the entire external algorithm, a Lean analytic reduction, bit complexity nor a fresh execution in this task.",
+      "review_date": "2026-12-09",
+      "independent_scholarly_review": null,
+      "priority_assessment": false,
+      "redistribution": "External full texts are not copied into this repository; URLs, identities and short paraphrases only.",
+      "source_files": [
+        {
+          "path": "verification/external/cogentic/2026-11-25/README.md",
+          "sha256": "3d901f21530a4e44742896016c27409a7a28e9cbb118833375f8c6afe534eeb9"
+        },
+        {
+          "path": "verification/external/cogentic/2026-11-25/verification.txt",
+          "sha256": "2bdbed6ba64ceb8ea14604d65293d5483741cec93f0fb93f8ff7056f68c519fa"
+        }
+      ]
+    }
+  ],
+  "independent_review": null,
+  "novelty_accepted": false
+}

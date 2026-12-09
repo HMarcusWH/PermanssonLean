@@ -1,0 +1,127 @@
+\section{Finite constitutive certificates and primitive error budgets}\label{sec:C12}
+
+Finite observation can support a positive constitutive effect without establishing an infinite-time regime. This distinction is useful mathematically: a certificate can combine finite survival and a positive original margin, and both parts can be transported through controlled approximation. The data remain the typed baseline model, an admitted intervention, the frozen region and comparison starts, and one declared property of the actual path law.
+
+\subsection{The finite certificate}\label{C12:certificate}
+
+Write $p_L:Y^{\N}\to Y^{\{0,\ldots,L\}}$ for the prefix containing $L$ transitions. Let $f:Y^{\{0,\ldots,L\}}\to[0,1]$ be measurable and define
+\begin{equation}\label{eq:C12:finiteproperty}
+ \psi_f(\Lambda)=\int f(p_Lw)\,\Lambda(\dd w).
+\end{equation}
+The finite constitutive margin is the original margin
+\[
+ \kappa_{f,J}=\inf_{y\in B_1}
+ \abs{\psi_f(\Prob_y^M)-\psi_f(\Prob_y^{M^J})}.
+\]
+The comparison set $B_1$ retains its original admissibility and nontriviality conditions. A finite constitutive certificate with parameters $(L,\eta,\kappa)$ consists of
+\begin{equation}\label{eq:C12:certificate}
+ \Prob_y^M(Y_0,\ldots,Y_L\in B)\ge1-\eta\quad(y\in B),
+ \qquad 0<\kappa\le\kappa_{f,J}.
+\end{equation}
+Here $0\le\eta\le1$ is the useful normalized range; the formal survival predicate also permits extended nonnegative error bounds. The survival requirement is quantified over the entire region $B$. Restricting it to $B_0$ or $B_1$ changes the certificate. The second requirement implies uniform strategic constitution for $\psi_f$, but supplies neither exact invariance nor an occupation limit nor a quasi-stationary distribution. \src{PermanssonResearch/ConstitutiveQuasi/Certificate.lean}{FiniteConstitutiveCertificate.uniformConstitution}.
+
+\begin{theorem}[Transport of a finite certificate]\label{thm:C12:finitecertificate}
+Suppose $M,M^J$ and $\widetilde M,\widetilde M^{\widetilde J}$ are two typed baseline--intervention pairs on the same state space. Each intervention is admitted in its own frozen family. Use the same $B,B_1,L,f$ and matching starts. Suppose their actual prefix laws satisfy, uniformly over the required starts,
+\[
+ \TV(p_{L\push}\Prob_y^M,p_{L\push}\Prob_y^{\widetilde M})\le E_0,
+ \qquad
+ \TV(p_{L\push}\Prob_y^{M^J},p_{L\push}\Prob_y^{\widetilde M^{\widetilde J}})\le E_J.
+\]
+The first inequality is required for every $y\in B$ for survival, and both are required for every $y\in B_1$ for the margin. If \eqref{eq:C12:certificate} holds and $E_0+E_J<\kappa$, then the approximate pair has a finite certificate with
+\begin{equation}\label{eq:C12:transport}
+ \widetilde\eta=\min\{1,\eta+E_0\},\qquad
+ \widetilde\kappa=\kappa-E_0-E_J>0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+An event probability changes by at most event total variation. Apply this to the prefix survival event. Since probabilities are nonnegative, its approximate probability is at least $\max\{0,1-\eta-E_0\}=1-\widetilde\eta$. A measurable score in $[0,1]$ also has expectation error at most event total variation. The reverse triangle inequality therefore gives
+\[
+ \big|\,|v_0(y)-v_J(y)|-|\widetilde v_0(y)-\widetilde v_J(y)|\,\big|
+ \le E_0+E_J.
+\]
+Taking infima over the same nonempty $B_1$ proves the margin bound and strict positivity. Appendix~\ref{app:F} gives the infimum argument without assuming that a minimizing start exists.
+\end{proof}
+
+The direct approximation-pair theorem fixes the same physical kernel $P$ across the comparison. Its primitive-error extension permits $P$ to differ between $M$ and $\widetilde M$, while the intervention within either model continues to hold that model's own $P$ fixed. These are distinct typed statements. \src{PermanssonResearch/ConstitutiveQuasi/CertificateTransport.lean}{transportFiniteConstitutiveCertificate} \src{PermanssonResearch/Perturbation/PrimitiveMargin.lean}{transportPrimitiveFiniteConstitutiveCertificate}.
+
+\subsection{Two valid primitive total-variation budgets}\label{C12:primitiveTV}
+
+For two strategic-world models $M,N$, assume uniform event-TV bounds on every input row of their three primitives:
+\[
+ \TV(\alpha_M(y),\alpha_N(y))\le\delta_\alpha,\quad
+ \TV(P_M(z),P_N(z))\le\delta_P,\quad
+ \TV(U_M(u),U_N(u))\le\delta_U,
+\]
+where $\delta_\alpha,\delta_P,\delta_U\in[0,1]$. The world input $z$ and update input $u$ are the full typed inputs, including the action and, for the update, the newly sampled world state. Bounds only on rows visited by one baseline process are not these uniform premises.
+
+\begin{proposition}[Additive and product primitive bounds]\label{prop:C12:primitiveTV}
+Assume the source common-kernel measurability condition \code{CountableOrCountablyGenerated} for each input/output pair $(Y,A)$, $(Y\times A,X)$ and $((Y\times A)\times X,S)$. In particular, countably generated sigma-algebras on all three output spaces suffice. Then the actual induced kernels satisfy both
+\begin{align}
+ \TV(K_M(y),K_N(y))&\le b_{\rm add}
+ :=\min\{1,\delta_\alpha+\delta_P+\delta_U\},\label{eq:C12:add}\\
+ \TV(K_M(y),K_N(y))&\le b_{\rm prod}
+ :=1-(1-\delta_\alpha)(1-\delta_P)(1-\delta_U).
+ \label{eq:C12:prod}
+\end{align}
+Consequently either bound $b$ yields the actual $L$-transition prefix estimate
+\begin{equation}\label{eq:C12:prefixbudget}
+ E(L,b)=1-(1-b)^L\le \min\{1,Lb\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Replace the action, world and update kernels one at a time. Composition and measurable pushforward cannot increase event-TV distance; the triangle inequality proves \eqref{eq:C12:add}. For the stronger estimate, take a measurable common subkernel at each ordered stage. Their row masses are at least $1-\delta_\alpha$, $1-\delta_P$ and $1-\delta_U$. Compose these subkernels in the actual action--world--update order and push forward to $(s',x')$. The result is dominated by both induced rows and has mass at least the product of the three lower bounds. Removing this common mass leaves at most $b_{\rm prod}$ unmatched probability. This multiplication is an iterated conditional mass estimate, with no independence assumption on primitive errors. Repeating the common-row construction through $L$ transitions proves \eqref{eq:C12:prefixbudget}.
+\end{proof}
+
+The bundled finite-prefix source interface also requests \code{CountableOrCountablyGenerated} for $(Y,Y)$; countably generated primitive output sigma-algebras imply this joint-state instance. The repository's bundled \code{PrimitiveErrorBounds.kernelBudget} is specifically $b_{\rm add}$. The product theorem is a separate provider and can be inserted into a theorem that accepts a row-TV bound; it does not redefine that bundled field. The distinction matters when reconstructing a numerical certificate from its source. \src{PermanssonResearch/Perturbation/PrimitiveMargin.lean}{PrimitiveErrorBounds.kernelBudget} \src{PermanssonResearch/Perturbation/PrimitiveProductTV.lean}{inducedKernel_tv_le_primitive_product}.
+
+Apply Proposition~\ref{prop:C12:primitiveTV} separately to $(M,\widetilde M)$ and $(M^J,\widetilde M^{\widetilde J})$. There are two triples of primitive errors and therefore two budgets $b_0,b_J$. A replacement row can have a different approximation error from the original row. Substitution of $E_0=E(L,b_0)$ and $E_J=E(L,b_J)$ in Theorem~\ref{thm:C12:finitecertificate} gives an actual finite constitutive certificate.
+
+More general finite-prefix properties $F$ may take values in a metric space $Z$. If
+\[
+ d_Z(F(\mu),F(\nu))\le C_F\TV(\mu,\nu),\qquad C_F\ge0,
+\]
+the original constitutive margins for the corresponding path-law property obey
+\begin{equation}\label{eq:C12:lipschitzmargin}
+ |\kappa_F-\widetilde\kappa_F|
+ \le C_F\{E(L,b_0)+E(L,b_J)\}.
+\end{equation}
+This includes nonlinear law functionals, not only expectations. Separate numerical reporting errors $r_0,r_J$ add to the right side when comparing a reported margin to an actual one. They do not become model errors by definition. \src{PermanssonResearch/Perturbation/PrimitiveLipschitz.lean}{primitiveLipschitz_constitutiveMargin_abs_le} \src{PermanssonResearch/Perturbation/PrimitiveMargin.lean}{reportedPrimitiveMargin_abs_le}.
+
+\subsection{Metric primitive errors}\label{C12:metric}
+
+Total variation is insensitive to how close unmatched states are. On finite metric primitive spaces, a sequential coupling gives a different useful estimate. Let the action, world and update errors at matching full inputs be at most $\delta_\alpha,\delta_P,\delta_U$ in $\Wone$. Suppose the reference world rows are $c_P$-Lipschitz in the action and the reference update rows are respectively $c_{Ua}$- and $c_{Ux}$-Lipschitz in action and next-world state. All constants are nonnegative. The source uses the chosen comparison model $N$ for these Lipschitz premises. They concern every row needed in the coupling, including rows off the original model's realized graph.
+
+\begin{proposition}[Weighted sequential metric budget]\label{prop:C12:metric}
+For $a,b>0$, equip $S\times X$ with $d_{a,b}((s,x),(s',x'))=a\,d_S(s,s')+b\,d_X(x,x')$. There is a genuine coupling of the induced rows with expected cost at most
+\begin{equation}\label{eq:C12:metricbudget}
+ a\delta_U+(ac_{Ux}+b)\delta_P+
+ \{ac_{Ua}+(ac_{Ux}+b)c_P\}\delta_\alpha.
+\end{equation}
+For the usual maximum product metric, divide this bound by $\min\{a,b\}$.
+\end{proposition}
+
+\begin{proof}
+Couple actions with expected distance at most $\delta_\alpha$. Conditional on a pair of actions, couple the world outputs by first accounting for the matching-input model error and then the reference model's action dependence. Thus the expected next-world distance is at most $\delta_P+c_P\delta_\alpha$. Conditional on both preceding pairs, the corresponding update distance is at most
+$\delta_U+c_{Ua}\delta_\alpha+c_{Ux}(\delta_P+c_P\delta_\alpha)$.
+The finite coupling construction has the exact two primitive marginals at every stage, so its final projection is a coupling of the actual induced rows. Weight and add the last two estimates. Finally $\max\{d_S,d_X\}\le d_{a,b}/\min\{a,b\}$ pointwise.
+\end{proof}
+
+\src{PermanssonResearch/Perturbation/FinitePrimitiveMetric.lean}{PrimitiveMetricBounds.exists_weighted_coupling}. This result supplies a primitive-to-kernel error for the metric theory in Section~\ref{sec:C14}. It does not supply a contraction factor or an invariant law; those require additional hypotheses.
+
+\subsection{Exact finite witnesses and non-implications}\label{C12:boundaries}
+
+\begin{proposition}[Zero horizon and a positive one-step certificate]\label{prop:C12:horizons}
+At a common point start, a zero-transition finite score is independent of the transition kernel. Consequently no positive finite constitutive certificate exists at $L=0$. A one-transition certificate can nevertheless have full margin one and baseline persistence error zero.
+\end{proposition}
+
+\begin{proof}
+At $L=0$ the prefix law is the Dirac mass at the one-coordinate history containing the initial state. Baseline and intervention therefore have the same score value at every comparison start. The original margin is zero, contradicting any positive margin floor. For the second assertion, use the source model whose baseline preserves the region $x=\mathrm{false}$ and whose admitted action-selection replacement makes $x'=\mathrm{true}$ from every state in that region while keeping the same world mechanism. The score is the indicator of staying in the region at times zero and one. It is one for the baseline and zero for the treatment at every original comparison start; the baseline's region-wide one-step survival is one. This gives $(L,\eta,\kappa)=(1,0,1)$.
+\end{proof}
+
+\src{PermanssonResearch/ConstitutiveQuasi/AdversarialExamples.lean}{noZeroHorizonFiniteConstitutiveCertificate} \src{PermanssonResearch/ConstitutiveQuasi/CertificateExamples.lean}{positiveFiniteCertificate}.
+
+The source also constructs a genuinely randomized approximate action kernel that chooses the baseline-preserving action with probability $3/4$ and its alternative with probability $1/4$, together with a typed admitted replacement and the same physical kernel. This supplies a nonzero-error model pair; its construction alone is not a proof of every uniform row estimate or of a transported certificate. Those quantities must be calculated or supplied to Theorem~\ref{thm:C12:finitecertificate}. Conversely, a model with a different physical kernel cannot inhabit the direct same-$P$ approximation interface, regardless of whether its induced joint rows happen to be close. The primitive model-pair interface explicitly accommodates that different comparison problem. \src{PermanssonResearch/ConstitutiveQuasi/NonzeroErrorExample.lean}{randomizedPair} \src{PermanssonResearch/ConstitutiveQuasi/AdversarialExamples.lean}{noStrategicApproximationPair_of_world_ne}.
+
+A quasi-stationary law is likewise insufficient for the certificate's uniform region-wide persistence condition: it controls survival after averaging under one specially chosen conditional law, whereas \eqref{eq:C12:certificate} quantifies over every region state. The original finite QSD counterexample in Section~\ref{sec:C27} is exported again as this precise non-implication. \src{PermanssonResearch/Perturbation/PrimitiveAdversaries.lean}{qsd_is_not_uniform_persistence_witness}.

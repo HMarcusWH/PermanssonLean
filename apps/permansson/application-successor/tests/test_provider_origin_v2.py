@@ -1,90 +1,135 @@
-"""Actual ephemeral Ed25519 signatures over synthetic proof transcripts.
+"""Actual Ed25519 verification around synthetic v2 transcript fixtures.
 
-No fixture represents compiled Lean evidence, and no production key is used.
+The signature tests authenticate ephemeral test-key statements; the fixtures do
+not represent actual compiler events or independently certified mathematics.
 """
 from copy import deepcopy
-import json
 from pathlib import Path
-import subprocess
 import tempfile
-import time
 import unittest
+from unittest.mock import patch
 
-from test_subject_binding_v2 import fixture, reseal
+from test_candidate_evidence_routes import Receiver
+from test_subject_binding_v2 import DESCRIPTOR, fixture
+
 from permansson_app.bundle import create_detached_manifest
 from permansson_app.errors import AppError
-from permansson_app.federation.trust_policy_v2 import PURPOSE, verify_signed_execution
-from permansson_app.federation.typed_exchange_v2 import hash_bytes as sha
-from permansson_app.identity import canonical_bytes as canon
-from permansson_app.proof.subject_binding_v2 import expected_scope
+from permansson_app.federation.trust_policy_v2 import PURPOSE, verify_execution
+from permansson_app.identity import canonical_bytes
+from permansson_app.proof.receiving_execution_v2 import assess
 
 
-def openssl(*args):
-    return subprocess.run(["/usr/bin/openssl",*map(str,args)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10).stdout
-
-
-class OriginTests(unittest.TestCase):
+class ProviderOriginV2Tests(unittest.TestCase):
     def setUp(self):
-        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
-        root=Path(self.temp.name);self.receiver=root/"receiver";self.receiver.mkdir();self.artifact=root/"bundle";self.artifact.mkdir()
-        self.private=root/"ephemeral.pem";openssl("genpkey","-algorithm","Ed25519","-out",self.private)
-        der=openssl("pkey","-in",self.private,"-pubout","-outform","DER");self.public=der[-32:].hex()
-        self.p,self.a=fixture(origin="signed_detached",event="pull_request");self.scope=expected_scope(self.p)
-        self.now=int(time.time());self.nonce="a"*64
-        self.key=dict(public_key=self.public,provider=self.scope["provider"],repository=self.scope["repository"],capability=self.scope["capability"],purpose=PURPOSE,valid_from=self.now-60,valid_until=self.now+3600,revoked=False)
-        self.policy=dict(format="Permansson.App.OriginPolicy.v1",audience="fixture-receiver",keys={"ephemeral":self.key},max_age_seconds=300,revoked_manifests=[])
-        self.write_policy();(self.receiver/"request.json").write_bytes(canon(dict(scope=self.scope,nonce=self.nonce)))
-        self.bundle(self.a)
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        parent = Path(self.temp.name)
+        self.selected, self.artifacts, self.expected = fixture()
+        self.root = parent / "bundle"
+        self.root.mkdir()
+        for name, raw in self.artifacts.items():
+            (self.root / name).write_bytes(raw)
+        self.receiver = Receiver(parent, PURPOSE, self.expected["source"])
+        self.receiver.scope.update(capability=self.selected.profile, subject_sha256=self.selected.subject_sha256)
+        self.receiver.policy["keys"]["key1"]["capability"] = self.selected.profile
+        self.receiver.write("policy", self.receiver.policy)
+        self.receiver.write("request", self.receiver.request)
+        self.receiver.write("proof_subject.v2", DESCRIPTOR)
+        self.receiver.write("proof_expectation.v2", self.expected)
 
-    def write_policy(self): (self.receiver/"policy.json").write_bytes(canon(self.policy))
+    def manifest(self):
+        return create_detached_manifest(self.root, scope=self.selected.profile,
+                                        source_commit=self.expected["source"]["source_commit"],
+                                        source_tree=self.expected["source"]["source_tree"])
 
-    def bundle(self,a):
-        for old in self.artifact.iterdir():old.unlink()
-        for name,raw in a.items():(self.artifact/name).write_bytes(raw)
-        self.manifest=create_detached_manifest(self.artifact,scope=self.scope["capability"],source_commit=self.scope["source_commit"],source_tree=self.scope["source_tree"])
+    def verify(self, manifest=None, envelope=None):
+        manifest = self.manifest() if manifest is None else manifest
+        envelope = self.receiver.envelope(manifest) if envelope is None else envelope
+        return verify_execution(self.receiver.receiver, self.root, manifest, envelope)
 
-    def signed(self,**changes):
-        s=dict(format="Permansson.App.DetachedAttestation.v1",algorithm="Ed25519",key_id="ephemeral",purpose=PURPOSE,audience=self.policy["audience"],nonce=self.nonce,issued_at=self.now-1,expires_at=self.now+60,scope=self.scope,manifest_sha256=sha(canon(self.manifest)),**{})
-        s.update(changes);m=self.private.parent/"statement";m.write_bytes(canon(s));signature=openssl("pkeyutl","-sign","-inkey",self.private,"-rawin","-in",m).hex();return dict(statement=s,signature=signature)
+    def test_I03_D06_signed_intake_is_read_only_and_consumes_nonce_once(self):
+        manifest = self.manifest()
+        envelope = self.receiver.envelope(manifest)
+        with patch("permansson_app.proof.receiving_execution_v2.run_local",
+                   side_effect=AssertionError("intake attempted to execute source")):
+            result = self.verify(manifest, envelope)
+        self.assertTrue(result["origin_authenticated"])
+        self.assertEqual(result["status"], "SIGNED_RECEIVING_EVIDENCE_MATCHED_REVIEW_REQUIRED")
+        self.assertFalse(result["hosted_run_authenticated"])
+        self.assertFalse(result["permission_to_execute"])
+        self.assertFalse(result["independent_math_certification"])
+        self.assertFalse(result["application_release_authorized"])
+        with self.assertRaisesRegex(AppError, "already consumed"):
+            self.verify(manifest, envelope)
 
-    def verify(self,envelope=None,p=None):
-        return verify_signed_execution(self.receiver,self.artifact,self.manifest,self.signed() if envelope is None else envelope,self.p if p is None else p)
+    def test_valid_signature_does_not_fix_wrong_goal_source(self):
+        (self.root / "Instance.lean").write_text("theorem unrelated : True := trivial\n")
+        with self.assertRaises(AppError):
+            self.verify()
+        self.assertFalse((self.receiver.receiver / "seen.sqlite3").exists())
 
-    def test_real_signature_not_kernel_or_execution_authority(self):
-        found=self.verify();self.assertEqual(found["status"],"SIGNED_TRANSCRIPT_MATCHED_REVIEW_REQUIRED");self.assertTrue(found["origin_authenticated"])
-        for k in ("kernel_checked_proof","compiler_executable_verified_by_this_check","hosted_run_authenticated","permission_to_execute","independent_acceptance","application_release_authorized","release_authorized","scientific_claims_verified"):
-            self.assertIs(found[k],False)
+    def test_valid_signature_does_not_fix_stale_attempt_or_executable(self):
+        import json
+        meta = json.loads(self.artifacts["Execution.json"])
+        for field in ("attempt", "binary"):
+            wrong = deepcopy(meta)
+            if field == "attempt":
+                wrong["attempt"]["run_attempt"] += 1
+            else:
+                wrong["source"]["compiler_executable_sha256"] = "9" * 64
+            (self.root / "Execution.json").write_bytes(canonical_bytes(wrong))
+            with self.subTest(field=field), self.assertRaises(AppError):
+                self.verify()
+        self.assertFalse((self.receiver.receiver / "seen.sqlite3").exists())
 
-    def test_nonce_reuse_rejected_by_existing_store(self):
-        env=self.signed();self.verify(env)
-        with self.assertRaises(AppError) as caught:self.verify(env)
-        self.assertEqual(caught.exception.code,"ATTESTATION_REPLAY")
+    def test_I03_D03_expired_revoked_wrong_nonce_and_wrong_purpose_are_rejected(self):
+        manifest = self.manifest()
+        for changed in ({"expires_at": self.receiver.now - 1}, {"nonce": "7" * 64},
+                        {"purpose": "detached_data"}, {"purpose": "proof_execution"},
+                        {"audience": "foreign"}):
+            with self.subTest(changed=changed), self.assertRaises(AppError):
+                self.verify(manifest, self.receiver.envelope(manifest, **changed))
+        signed = self.receiver.envelope(manifest)
+        bad = deepcopy(self.receiver.policy)
+        bad["keys"]["key1"]["revoked"] = True
+        self.receiver.write("policy", bad)
+        with self.assertRaises(AppError):
+            self.verify(manifest, signed)
+        self.receiver.write("policy", self.receiver.policy)
+        bad = deepcopy(self.receiver.policy)
+        bad["revoked_manifests"] = [signed["statement"]["manifest_sha256"]]
+        self.receiver.write("policy", bad)
+        with self.assertRaises(AppError):
+            self.verify(manifest, signed)
 
-    def test_expired_revoked_key_and_manifest(self):
-        with self.assertRaises(AppError):self.verify(self.signed(issued_at=self.now-20,expires_at=self.now-1))
-        self.key["revoked"]=True;self.write_policy()
-        with self.assertRaises(AppError):self.verify()
-        self.key["revoked"]=False;self.policy["revoked_manifests"]=[sha(canon(self.manifest))];self.write_policy()
-        with self.assertRaises(AppError):self.verify()
-        self.policy["revoked_manifests"]=[];self.write_policy();self.verify()
+    def test_receiver_expected_types_cannot_change_during_intake(self):
+        def changed(*args):
+            result = assess(*args)
+            other = deepcopy(self.expected)
+            other["declarations"][0]["elaborated_type"] = "changed expected type"
+            self.receiver.write("proof_expectation.v2", other)
+            return result
+        with patch("permansson_app.federation.trust_policy_v2.assess", side_effect=changed):
+            with self.assertRaisesRegex(AppError, "changed"):
+                self.verify()
+        self.assertFalse((self.receiver.receiver / "seen.sqlite3").exists())
 
-    def test_forged_signature_foreign_scope_purpose_and_audience(self):
-        bad=self.signed();bad["signature"]="0"*128
-        with self.assertRaises(AppError):self.verify(bad)
-        for changes in (dict(purpose="detached_data"),dict(audience="foreign"),dict(scope=dict(self.scope,subject_sha256="0"*64)),dict(nonce="b"*64)):
-            with self.assertRaises(AppError):self.verify(self.signed(**changes))
+    def test_hosted_identifiers_in_signed_statement_do_not_authenticate_github(self):
+        import json
+        attempt = {"kind": "github_actions", "id": "test-provider-job", "run_id": 123,
+                   "run_attempt": 2, "job_id": 456,
+                   "checkout_commit": self.expected["source"]["source_commit"]}
+        expected = deepcopy(self.expected)
+        expected["attempt"] = attempt
+        meta = json.loads(self.artifacts["Execution.json"])
+        meta["attempt"] = attempt
+        (self.root / "Execution.json").write_bytes(canonical_bytes(meta))
+        self.receiver.write("proof_expectation.v2", expected)
+        result = self.verify()
+        self.assertTrue(result["origin_authenticated"])
+        self.assertEqual(result["attempt"]["run_attempt"], 2)
+        self.assertFalse(result["hosted_run_authenticated"])
 
-    def test_bad_signed_transcript_does_not_consume_nonce(self):
-        bad=dict(self.a,**{"negative.log":b"lean: command not found\n"});self.bundle(reseal(self.p,bad))
-        with self.assertRaises(AppError):self.verify()
-        self.bundle(self.a);self.verify()
 
-    def test_signed_provider_cannot_select_new_receiver_policy(self):
-        p=deepcopy(self.p);p["context"]["run_attempt"]=2
-        with self.assertRaises(AppError):self.verify(p=p)
-        p=deepcopy(self.p);p["profile"]["origin"]="local_observed"
-        with self.assertRaises(AppError):self.verify(p=p)
-
-    def test_literal_artifact_tamper(self):
-        env=self.signed();(self.artifact/"Request.json").write_bytes(b"{}")
-        with self.assertRaises(AppError):self.verify(env)
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,451 @@
+{
+  "$defs": {
+    "model": {
+      "$id": "https://hmwh.se/schemas/permansson/application-successor/1/finite_world.v1.schema.json",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "P": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "a": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              },
+              "s": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              },
+              "weights": {
+                "additionalProperties": {
+                  "maxLength": 160,
+                  "minLength": 1,
+                  "pattern": "^(?:0|[1-9][0-9]*|-?[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                  "type": "string"
+                },
+                "maxProperties": 6,
+                "minProperties": 1,
+                "propertyNames": {
+                  "maxLength": 32,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "x": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "s",
+              "x",
+              "a",
+              "weights"
+            ],
+            "type": "object"
+          },
+          "maxItems": 216,
+          "minItems": 1,
+          "type": "array"
+        },
+        "U": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "a": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              },
+              "s": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              },
+              "weights": {
+                "additionalProperties": {
+                  "maxLength": 160,
+                  "minLength": 1,
+                  "pattern": "^(?:0|[1-9][0-9]*|-?[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                  "type": "string"
+                },
+                "maxProperties": 6,
+                "minProperties": 1,
+                "propertyNames": {
+                  "maxLength": 32,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "x": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              },
+              "xp": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "s",
+              "x",
+              "a",
+              "xp",
+              "weights"
+            ],
+            "type": "object"
+          },
+          "maxItems": 1296,
+          "minItems": 1,
+          "type": "array"
+        },
+        "alpha": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "s": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              },
+              "weights": {
+                "additionalProperties": {
+                  "maxLength": 160,
+                  "minLength": 1,
+                  "pattern": "^(?:0|[1-9][0-9]*|-?[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                  "type": "string"
+                },
+                "maxProperties": 6,
+                "minProperties": 1,
+                "propertyNames": {
+                  "maxLength": 32,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "x": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "s",
+              "x",
+              "weights"
+            ],
+            "type": "object"
+          },
+          "maxItems": 36,
+          "minItems": 1,
+          "type": "array"
+        },
+        "feasible": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "items": {
+                  "maxLength": 32,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                  "type": "string"
+                },
+                "maxItems": 6,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "s": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              },
+              "x": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "s",
+              "x",
+              "actions"
+            ],
+            "type": "object"
+          },
+          "maxItems": 36,
+          "minItems": 1,
+          "type": "array"
+        },
+        "format": {
+          "const": "Permansson.App.FiniteStrategicWorld.v1"
+        },
+        "states": {
+          "additionalProperties": false,
+          "properties": {
+            "actions": {
+              "items": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              },
+              "maxItems": 6,
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "strategic": {
+              "items": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              },
+              "maxItems": 6,
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "world": {
+              "items": {
+                "maxLength": 32,
+                "minLength": 1,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+                "type": "string"
+              },
+              "maxItems": 6,
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "strategic",
+            "world",
+            "actions"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "format",
+        "states",
+        "feasible",
+        "alpha",
+        "P",
+        "U"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://permansson.local/schemas/ct_composition.v2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Structural contract. The exact receiver additionally checks canonical reduced fractions, probabilities, all four model labels and roles, complete state coordinates, initial normalization, score bounds and strict Poisson tail ratio. This schema does not establish those arithmetic premises.",
+  "properties": {
+    "approximate": {
+      "$ref": "#/$defs/model"
+    },
+    "approximate_intervention": {
+      "$ref": "#/$defs/model"
+    },
+    "clock_rate": {
+      "maxLength": 4096,
+      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+      "type": "string"
+    },
+    "comparison": {
+      "items": {
+        "items": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+          "type": "string"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "maxItems": 8,
+      "minItems": 2,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "format": {
+      "const": "Permansson.App.FullDomainClockMarginRequest.v2"
+    },
+    "initial_laws": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9]+$",
+            "type": "string"
+          },
+          "weights": {
+            "items": {
+              "maxLength": 4096,
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "weights"
+        ],
+        "type": "object"
+      },
+      "maxItems": 8,
+      "type": "array"
+    },
+    "intervention": {
+      "$ref": "#/$defs/model"
+    },
+    "order": {
+      "maximum": 64,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "property": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "endpoint"
+            },
+            "score": {
+              "items": {
+                "maxLength": 4096,
+                "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "score"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "signed_endpoint"
+            },
+            "score": {
+              "items": {
+                "maxLength": 4096,
+                "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 2,
+              "type": "array"
+            },
+            "score_bound": {
+              "maxLength": 4096,
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "score",
+            "score_bound"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "killed"
+            },
+            "region": {
+              "items": {
+                "type": "boolean"
+              },
+              "maxItems": 8,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "region"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "reference": {
+      "$ref": "#/$defs/model"
+    },
+    "target": {
+      "const": "alpha"
+    },
+    "threshold": {
+      "maxLength": 4096,
+      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+      "type": "string"
+    },
+    "time": {
+      "maxLength": 4096,
+      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "reference",
+    "intervention",
+    "approximate",
+    "approximate_intervention",
+    "target",
+    "comparison",
+    "initial_laws",
+    "property",
+    "clock_rate",
+    "time",
+    "order",
+    "threshold"
+  ],
+  "title": "Complete finite common-clock margin subject",
+  "type": "object"
+}

@@ -1,0 +1,324 @@
+{
+  "format": "Permansson.App.NonfiniteEvidenceCatalog.v2",
+  "scope": "Pinned theorem-source lookup only. Exact kernel types require a separately observed receiving execution; no generic nonfinite solver is supplied.",
+  "source_baseline": {
+    "repository": "HMarcusWH/PermanssonLean",
+    "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+    "tree": "b497c01599a45013812a6135de582a48da37556f"
+  },
+  "entries": [
+    {
+      "id": "first_moment_duality",
+      "declaration": "PermanssonResearch.Probability.firstMoment_couplingW1_eq_dual_supremum",
+      "source": {
+        "repository": "HMarcusWH/PermanssonLean",
+        "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+        "tree": "b497c01599a45013812a6135de582a48da37556f",
+        "path": "PermanssonResearch/Probability/FirstMomentKantorovichDuality.lean",
+        "blob": "e6b3fafd0fd9c195b3cb62c5344e8b188aed2038",
+        "sha256": "0fe9b650f209f09d6cdf040d5f8cede580bd15ce3d4478bf4d8811b73593da0e"
+      },
+      "source_context": [
+        "{Y : Type*}",
+        "[PseudoMetricSpace Y]",
+        "[MeasurableSpace Y]",
+        "[BorelSpace Y]",
+        "[SeparableSpace Y]"
+      ],
+      "source_signature": "theorem firstMoment_couplingW1_eq_dual_supremum (μ ν : Measure Y) [IsProbabilityMeasure μ]\n    [IsProbabilityMeasure ν] (y₀ : Y)\n    (hμ : Integrable (fun y => dist y y₀) μ) (hν : Integrable (fun y => dist y y₀) ν) :\n    couplingW1 μ ν = sSup (krDualValues μ ν)",
+      "source_signature_sha256": "eb09e95f877b4112b8abeda4c25b2d7b2f5e5c5b38514c1b78a821d8f322367b",
+      "required_premise_roles": [
+        "pseudometric_space",
+        "measurable_space",
+        "borel_space",
+        "separable_space",
+        "left_probability",
+        "right_probability",
+        "left_first_moment",
+        "right_first_moment"
+      ],
+      "model_roles": [
+        "left_measure",
+        "right_measure",
+        "anchor"
+      ],
+      "constructed_instance": "duality",
+      "kernel_type": null,
+      "universe_context": null,
+      "compiled_export_observed": false,
+      "scope": "SOURCE_DECLARATION_ONLY; context and signature are lexical source, not a fully elaborated compiler export"
+    },
+    {
+      "id": "first_moment_dual_attainment",
+      "declaration": "PermanssonResearch.Probability.FirstMomentAttainment.firstMoment_exists_optimal_potential",
+      "source": {
+        "repository": "HMarcusWH/PermanssonLean",
+        "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+        "tree": "b497c01599a45013812a6135de582a48da37556f",
+        "path": "PermanssonResearch/Probability/FirstMomentDualAttainment.lean",
+        "blob": "edf1668ee1f7d4a653ca5c418711a033c359bd13",
+        "sha256": "eb21ddb159dc0839d03f85953091627c64b02189bbb7069a38684c49af8bee72"
+      },
+      "source_context": [
+        "{Y : Type*}",
+        "[PseudoMetricSpace Y]",
+        "[MeasurableSpace Y]",
+        "[BorelSpace Y]",
+        "[SeparableSpace Y]"
+      ],
+      "source_signature": "theorem firstMoment_exists_optimal_potential (μ ν : Measure Y)\n    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (y0 : Y)\n    (hμ : Integrable (fun y => dist y y0) μ) (hν : Integrable (fun y => dist y y0) ν) :\n    ∃ f : Y → ℝ, f ∈ normalizedPotentials y0 ∧ Integrable f μ ∧ Integrable f ν ∧\n      signedDual μ ν f = couplingW1 μ ν",
+      "source_signature_sha256": "0f9d954d4ed27dbca374c1c7b98a5b86d41dce8cbbcd75be3a554e3b000aad38",
+      "required_premise_roles": [
+        "pseudometric_space",
+        "measurable_space",
+        "borel_space",
+        "separable_space",
+        "left_probability",
+        "right_probability",
+        "left_first_moment",
+        "right_first_moment"
+      ],
+      "model_roles": [
+        "left_measure",
+        "right_measure",
+        "anchor"
+      ],
+      "constructed_instance": "attainment",
+      "kernel_type": null,
+      "universe_context": null,
+      "compiled_export_observed": false,
+      "scope": "SOURCE_DECLARATION_ONLY; context and signature are lexical source, not a fully elaborated compiler export"
+    },
+    {
+      "id": "optimal_coupling",
+      "declaration": "PermanssonResearch.Probability.FirstMomentAttainment.firstMoment_exists_optimal_coupling",
+      "source": {
+        "repository": "HMarcusWH/PermanssonLean",
+        "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+        "tree": "b497c01599a45013812a6135de582a48da37556f",
+        "path": "PermanssonResearch/Probability/OptimalCouplingAttainment.lean",
+        "blob": "d3f8b3844d824d2a016d2d40e699bdff3d7b609b",
+        "sha256": "8367fe92b07a3c6774091a2c0e259bb5306530a98a8fa052f9afd5938e143859"
+      },
+      "source_context": [
+        "{Y : Type*}",
+        "[MetricSpace Y]",
+        "[MeasurableSpace Y]",
+        "[BorelSpace Y]",
+        "[SecondCountableTopology Y]",
+        "[CompleteSpace Y]"
+      ],
+      "source_signature": "theorem firstMoment_exists_optimal_coupling (μ ν : Measure Y)\n    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (y0 : Y)\n    (hμ : Integrable (fun y => dist y y0) μ)\n    (hν : Integrable (fun y => dist y y0) ν) :\n    ∃ γ : IntegrableCoupling μ ν, γ.cost = couplingW1 μ ν",
+      "source_signature_sha256": "d66f980b988852662c867353e26140e789ef3ee83b69f1b7abd9f085015cf8fd",
+      "required_premise_roles": [
+        "metric_space",
+        "measurable_space",
+        "borel_space",
+        "left_probability",
+        "right_probability",
+        "left_first_moment",
+        "right_first_moment",
+        "complete_space",
+        "second_countable"
+      ],
+      "model_roles": [
+        "left_measure",
+        "right_measure",
+        "anchor"
+      ],
+      "constructed_instance": null,
+      "kernel_type": null,
+      "universe_context": null,
+      "compiled_export_observed": false,
+      "scope": "SOURCE_DECLARATION_ONLY; context and signature are lexical source, not a fully elaborated compiler export"
+    },
+    {
+      "id": "dual_contraction",
+      "declaration": "PermanssonResearch.Perturbation.isW1Contraction_of_test_images",
+      "source": {
+        "repository": "HMarcusWH/PermanssonLean",
+        "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+        "tree": "b497c01599a45013812a6135de582a48da37556f",
+        "path": "PermanssonResearch/Perturbation/DirectDualContraction.lean",
+        "blob": "f401fbd5c2f3cb3b4b475dba86856ed3ab1190ad",
+        "sha256": "93bb9b180a2061ac2d9f3989fa9e11aeabd64ad94607e6309bbaec7ba40709b7"
+      },
+      "source_context": [
+        "{Y : Type*}",
+        "[PseudoMetricSpace Y]",
+        "[MeasurableSpace Y]"
+      ],
+      "source_signature": "theorem isW1Contraction_of_test_images\n    (K : Kernel Y Y) [IsMarkovKernel K] {ρ : ℝ} (hρ : 0 ≤ ρ)\n    (hrows : ∀ f : Y → ℝ, IsKRTest f → ∀ x y,\n      |∫ z, f z ∂K x - ∫ z, f z ∂K y| ≤ ρ * dist x y) :\n    IsW1Contraction K ρ",
+      "source_signature_sha256": "c0716e991ce4ea33626d74faecb2e1933bd3b3cdb6376966c2fcbacabd009d72",
+      "required_premise_roles": [
+        "pseudometric_space",
+        "measurable_space",
+        "markov_kernel",
+        "nonnegative_factor",
+        "all_test_row_contraction"
+      ],
+      "model_roles": [
+        "kernel",
+        "factor"
+      ],
+      "constructed_instance": null,
+      "kernel_type": null,
+      "universe_context": null,
+      "compiled_export_observed": false,
+      "scope": "SOURCE_DECLARATION_ONLY; context and signature are lexical source, not a fully elaborated compiler export"
+    },
+    {
+      "id": "regenerative_occupation",
+      "declaration": "PermanssonResearch.MultipleLimit.RegenerativeFirstMoment.occupationLimit_ae",
+      "source": {
+        "repository": "HMarcusWH/PermanssonLean",
+        "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+        "tree": "b497c01599a45013812a6135de582a48da37556f",
+        "path": "PermanssonResearch/MultipleLimit/RegenerativeFirstMomentOccupation.lean",
+        "blob": "bebbb6df4a1d344210d59690bfa5f2454ba8b551",
+        "sha256": "1b667d393432bc8bb019648b9d6aa049d9d582dc0c0759e0388e93ded4de8b24"
+      },
+      "source_context": [
+        "{Y V : Type*}",
+        "[MeasurableSpace Y]",
+        "[StandardBorelSpace Y]",
+        "[Nonempty Y]",
+        "[MetricSpace V]",
+        "[MeasurableSpace V]",
+        "[BorelSpace V]",
+        "[SeparableSpace V]",
+        "[Nonempty V]",
+        "[CompleteSpace V]"
+      ],
+      "source_signature": "theorem occupationLimit_ae (R K : Kernel Y Y) [IsMarkovKernel R] [IsMarkovKernel K]\n    (ξ μ : ProbabilityMeasure Y) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1)\n    (hmix : IsMixture R K ξ r) (h : Y → V) (hh : Measurable h) (v₀ : V)\n    (hbudget : RegenerativeMoment.RewardCondition R ξ r (fun y => dist (h y) v₀))\n    (fallback : FirstMomentProbability v₀) :\n    ∀ᵐ w ∂canonicalPathLaw K μ.toMeasure,\n      FirstMomentOccupation.occupationLimit v₀ h fallback w = target R ξ hr hr1 h hh v₀ hbudget",
+      "source_signature_sha256": "36117fd6f1c62fbe11049b2b7bfe2567311a0c06ce8dd94b416da433300973c8",
+      "required_premise_roles": [
+        "state_measurable_space",
+        "standard_borel_state",
+        "nonempty_state",
+        "descriptor_metric_space",
+        "descriptor_measurable_space",
+        "descriptor_borel_space",
+        "descriptor_separable_space",
+        "nonempty_descriptor",
+        "residual_markov",
+        "mixture_markov",
+        "nonnegative_ratio",
+        "ratio_lt_one",
+        "actual_mixture",
+        "descriptor_measurable",
+        "regenerative_reward_moment",
+        "complete_descriptor_space"
+      ],
+      "model_roles": [
+        "residual_kernel",
+        "mixture_kernel",
+        "refresh_law",
+        "initial_law",
+        "descriptor",
+        "anchor",
+        "fallback"
+      ],
+      "constructed_instance": null,
+      "kernel_type": null,
+      "universe_context": null,
+      "compiled_export_observed": false,
+      "scope": "SOURCE_DECLARATION_ONLY; context and signature are lexical source, not a fully elaborated compiler export"
+    },
+    {
+      "id": "compact_feller_family",
+      "declaration": "PermanssonResearch.MultipleLimit.CompactFeller.empirical_invariant_family_ae",
+      "source": {
+        "repository": "HMarcusWH/PermanssonLean",
+        "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+        "tree": "b497c01599a45013812a6135de582a48da37556f",
+        "path": "PermanssonResearch/MultipleLimit/CompactFellerEmpirical.lean",
+        "blob": "ce5d70a0e9ba93bf999d362e98c6ffc748ad09c4",
+        "sha256": "d05ed52a0f3dc947dec318a08a71b2647bea3a9ab34eea0ffac91fc717243039"
+      },
+      "source_context": [
+        "{Y : Type*}",
+        "[MetricSpace Y]",
+        "[CompactSpace Y]",
+        "[MeasurableSpace Y]",
+        "[BorelSpace Y]",
+        "[Nonempty Y]",
+        "(K : Kernel Y Y)",
+        "[IsMarkovKernel K]"
+      ],
+      "source_signature": "theorem empirical_invariant_family_ae (hF : IsFeller K) (μ : ProbabilityMeasure Y) :\n    ∀ᵐ w ∂canonicalPathLaw K μ.toMeasure,\n      Tendsto (fun n => empiricalOccupation w (n+1) (Nat.succ_pos n)) atTop\n        (𝓝ˢ {π | Invariant K π})",
+      "source_signature_sha256": "27ba6225a27facc332d962e368da56531c3e3aac1f6e64c9ea02a2463dbd0f1a",
+      "required_premise_roles": [
+        "metric_space",
+        "measurable_space",
+        "nonempty_space",
+        "compact_space",
+        "borel_space",
+        "markov_kernel",
+        "feller_continuity"
+      ],
+      "model_roles": [
+        "kernel",
+        "initial_law"
+      ],
+      "constructed_instance": null,
+      "kernel_type": null,
+      "universe_context": null,
+      "compiled_export_observed": false,
+      "scope": "SOURCE_DECLARATION_ONLY; context and signature are lexical source, not a fully elaborated compiler export"
+    },
+    {
+      "id": "general_belief_dominance",
+      "declaration": "PermanssonResearch.PartialObservation.policyReturn_le_value",
+      "source": {
+        "repository": "HMarcusWH/PermanssonLean",
+        "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+        "tree": "b497c01599a45013812a6135de582a48da37556f",
+        "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
+        "blob": "8d735000d75015c9efb7bf454bbac4c734a8105a",
+        "sha256": "38eefcdece4b45e37394bdb1dcb93b1f073d1d202b4b28c7957f00778c36ecc1"
+      },
+      "source_context": [
+        "{B C H : Type*}",
+        "[MeasurableSpace B]",
+        "[MeasurableSpace C]",
+        "[MeasurableSpace H]"
+      ],
+      "source_signature": "theorem policyReturn_le_value (T : Kernel (B × C) B) [IsMarkovKernel T] (terminal : B → ℝ)\n    (ht : Measurable terminal) (seed : C) (menu : List C) (D : ℝ) (hD : ∀ b, ‖terminal b‖ ≤ D)\n    (β : H → B) (hβ : Measurable β) (step : ℕ → Kernel H H) [∀ n, IsMarkovKernel (step n)]\n    (choose : ℕ → H → C) (legal : ∀ n h, choose n h = seed ∨ choose n h ∈ menu)\n    (law : ∀ n h, (step n h).map β = T (β h,choose n h)) (n : ℕ) :\n    ∀ h, policyReturn step (terminal ∘ β) n h ≤ value T terminal seed menu n (β h)",
+      "source_signature_sha256": "23b2d9e525b3dc268931d893be4620304b07c80495e1ebf8e39bca34d5ae45fa",
+      "required_premise_roles": [
+        "belief_measurable_space",
+        "control_measurable_space",
+        "history_measurable_space",
+        "controlled_markov",
+        "terminal_measurable",
+        "terminal_uniform_bound",
+        "belief_measurable",
+        "history_markov",
+        "legal_actions",
+        "actual_pushforward_law"
+      ],
+      "model_roles": [
+        "controlled_belief_kernel",
+        "terminal",
+        "seed",
+        "ordered_menu",
+        "belief_map",
+        "history_step",
+        "policy",
+        "horizon"
+      ],
+      "constructed_instance": null,
+      "kernel_type": null,
+      "universe_context": null,
+      "compiled_export_observed": false,
+      "scope": "SOURCE_DECLARATION_ONLY; context and signature are lexical source, not a fully elaborated compiler export"
+    }
+  ],
+  "authority": {
+    "compiled_proof": false,
+    "native_execution_observed": false,
+    "release_authorized": false,
+    "scientific_claims_verified": false
+  }
+}

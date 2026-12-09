@@ -1,0 +1,55 @@
+\section{Equilibrium approximations and the law of the measured record}\label{C33}
+\subsection{A finite path property must name its carrier}
+A path property may depend on the joint strategic-world states, on a readout of those states, or on realized action and update marks. These are different measurable records. Marginalizing a richer record can only remove distinctions. A discrepancy estimate for the marginal state law cannot be reversed to bound the richer record.
+
+For a finite world input $w$, let $K_w$ be the induced stochastic matrix on $Y=S\times X$. For $T\ge0$, a state prefix is $z=(z_0,\ldots,z_T)$. From a point start $y$, its mass is
+\[
+ p_{w,y,T}(z)=\ind{z_0=y}\prod_{t=0}^{T-1}K_w(z_t,z_{t+1}).
+\]
+A rational score $f:Y^{T+1}\to\Q$ has exact value
+\[
+ V_w(y)=\sum_{z\in Y^{T+1}}p_{w,y,T}(z)f(z).
+\]
+This formula includes time zero. If the score concerns a derived mark $m(z_t)$, it remains a state-prefix property. A realized action which is not reconstructible from the state needs an augmented model or a separately proved marked-law construction.
+
+\begin{proposition}[Finite atom reflection]\label{prop:C33-atom-reflection}
+For the canonical Markov process induced by $K_w$, the probability of every finite state prefix is $p_{w,y,T}$. Hence $V_w(y)$ equals the integral of the corresponding prefix score against the actual canonical path law.
+\end{proposition}
+\begin{proof}
+The horizon-zero prefix is a Dirac mass at the start. Conditioning the next state on a prefix multiplies its mass by the last-state transition probability. Induction therefore gives the displayed product. Summing a finite score over the prefix atoms gives its integral. The result requires the same model, start, horizon and score in the receipt and in the canonical process.
+\end{proof}
+\SourceNote{The receiving source \candsrc{PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean}{actual_value} provides the state-prefix identity; \code{actual_effect} binds the comparison of two models with the same feasibility data. The module name does not authorize arbitrary hidden action marks. Its explicit scope restricts the marks to functions of the declared state.}
+
+\begin{counterexample}[State equality does not identify action marks]\label{ex:C33-state-mark}
+Take a one-state world with two actions. The physical and strategic updates always return to the sole state. In one model the action is always $a$; in another it is always $b$. Every state-prefix law is identical, so state-law total variation is zero. At a positive horizon, the event ``the first action is $a$'' has probabilities one and zero. The marked-law total variation is therefore one. A state-only comparison cannot certify this marked event.
+\end{counterexample}
+
+\subsection{Two-leg margin transport}
+A constitutive comparison has a baseline leg and an intervention leg. Both are changed by an approximation. Let their exact property values at start $y$ be $b(y),j(y)$, and their approximations $\widetilde b(y),\widetilde j(y)$. On a common nonempty comparison domain $D$, define
+\[
+ e(y)=|j(y)-b(y)|,\qquad
+ \kappa=\inf_{y\in D}e(y).
+\]
+The same property, admissibility interpretation and starts must be used for all four values.
+
+\begin{proposition}[Two-sided constitutive error]\label{prop:C33-two-leg}
+If $|b(y)-\widetilde b(y)|\le\epsilon_b$ and $|j(y)-\widetilde j(y)|\le\epsilon_j$ for every $y\in D$, then
+\[
+ |\widetilde j(y)-\widetilde b(y)|\ge e(y)-\epsilon_b-\epsilon_j,
+ \qquad \widetilde\kappa\ge\kappa-\epsilon_b-\epsilon_j.
+\]
+\end{proposition}
+\begin{proof}
+Apply the triangle inequality to $j-b=(j-\widetilde j)+(\widetilde j-\widetilde b)+(\widetilde b-b)$ and rearrange. Taking a lower bound uniformly over the same nonempty set proves the infimum bound. A finite receiver must include every declared comparison start, including the actual minimizer.
+\end{proof}
+
+For a $[0,1]$-valued score, a total variation bound on its actual record law is a value-error bound. Under the established primitive common-mass hypotheses, one-step discrepancy can be bounded by
+\[
+ d=1-(1-a)(1-p)(1-u),
+\]
+where the terms concern the action, physical-transition and strategic-update stages in their correct chronology. The corresponding prefix bound is $1-(1-d)^T$ when the hypotheses hold for all relevant conditional rows. Each leg contributes its own error. The calculation does not replace a proof that the measured record is the one controlled by these bounds.
+
+In the neutral three-step illustration with $a=1/10$, $p=u=0$ on both legs, each error is $271/1000$. A reference margin of one therefore gives the transported lower bound $229/500$. This is a lower bound rather than an assertion that the true margin equals it. A regret number from an approximate equilibrium has its original payoff units and its own quantifier over deviations. It is not automatically a total variation error, a regime predicate, or an empirical guarantee.
+
+\subsection{Composing the result}
+The R6 edge records the exact producer subject and checks the receiving premises: primitive rows, feasible actions, the score's full carrier, horizon, all starts, the two legs and the accepted arithmetic. Its guarantee is introduced only after those premises are checked or explicitly retained as conditions. A conditional result may remain useful, but a graph may not delete its antecedents when passing it to a downstream node. A digest identifies bytes; mathematical correspondence establishes what those bytes mean.

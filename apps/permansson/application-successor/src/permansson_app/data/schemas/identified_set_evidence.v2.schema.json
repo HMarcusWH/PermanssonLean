@@ -1,0 +1,145 @@
+{
+  "$id": "https://permansson.local/schemas/identified_set_evidence.v2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "absolute_minimum_witness": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "empirical_identification": {
+          "const": false
+        },
+        "production_qualified": {
+          "const": false
+        },
+        "receiving_lean_executed": {
+          "const": false
+        },
+        "scientific_exhaustiveness": {
+          "const": false
+        }
+      },
+      "required": [
+        "scientific_exhaustiveness",
+        "empirical_identification",
+        "receiving_lean_executed",
+        "production_qualified"
+      ],
+      "type": "object"
+    },
+    "chronology": {
+      "const": "prior_action_transition_observation"
+    },
+    "coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "actual_sampling_law": {
+          "const": "NOT_ESTABLISHED"
+        },
+        "claim": {
+          "enum": [
+            "CONDITIONAL_ON_ACTUAL_REGISTERED_COUNT_LAWS",
+            "NOT_CLAIMED"
+          ]
+        },
+        "freeze_authentication": {
+          "const": "NOT_ESTABLISHED"
+        },
+        "posterior": {
+          "const": "NOT_A_POSTERIOR"
+        }
+      },
+      "required": [
+        "claim",
+        "actual_sampling_law",
+        "freeze_authentication",
+        "posterior"
+      ],
+      "type": "object"
+    },
+    "domain": {
+      "const": "DECLARED_ENUMERATED_FAMILY_CROSS_ALL_TRANSPORTED_STARTS"
+    },
+    "format": {
+      "const": "Permansson.App.IdentifiedSetEvidence.v2"
+    },
+    "model_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "numeric": {
+      "type": "object"
+    },
+    "starts": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "subject_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "table": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          },
+          "effects": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "model_id": {
+            "type": "string"
+          },
+          "observed": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "model_id",
+          "observed",
+          "effects",
+          "accepted"
+        ],
+        "type": "object"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "subject_sha256",
+    "model_ids",
+    "starts",
+    "chronology",
+    "table",
+    "numeric",
+    "absolute_minimum_witness",
+    "domain",
+    "coverage",
+    "authority"
+  ],
+  "title": "Complete declared finite family, with explicit unresolved external hypotheses",
+  "type": "object"
+}

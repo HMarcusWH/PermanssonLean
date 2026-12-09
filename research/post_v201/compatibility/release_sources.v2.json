@@ -1,55 +1,115 @@
 {
-  "format": "Permansson.Research.ReleaseSources.v2",
-  "packages": [
+  "active": false,
+  "ffbbp_distribution": "DISABLED_PENDING_EXACT_PERMISSION",
+  "format": "Permansson.Research.ReleaseSourceIdentities.v2",
+  "historical_role_rules": {
+    "F": "original selected finite source pin",
+    "FFBBP_MAIN_45": "additional observation only; originalF/FH unchanged",
+    "FH": "PR40 failed observation is not admission",
+    "ZE": "selected historical Gram replay environment",
+    "ZG": "source reference only; same file bytes do not equal ZE closure",
+    "ZP": "retained OPICA selected provider pin"
+  },
+  "release_authorized": false,
+  "releases": [
     {
-      "repository": "HMarcusWH/PermanssonLean",
-      "name": "permansson-application-successor-recovery",
-      "version": "0.2.0",
-      "observed_source_manifest": "apps/permansson/application-successor/pyproject.toml",
-      "manifest_blob": "725ff10c0cbfc5c515852d44533ca250632785be",
-      "observed_release_tag": "permansson-app-v0.2.0",
-      "release_tag_commit": "63a66c82a9ece4361f646ee13b6711192f831406",
-      "scope": "Historical published numeric release; not a new successor activation.",
-      "archive_verified_in_recovery": false,
-      "installed_in_recovery": false,
-      "qualified_in_recovery": false,
-      "new_release_authorized": false
-    },
-    {
+      "archive_matches_source": "NOT_EXECUTED",
+      "archive_sha256": null,
+      "binary_sha256": null,
+      "installed_native_qualification": "NOT_EXECUTED",
+      "package_version_observed": "1.0.0-rc.1",
+      "previous_native_observation_counts_as_package_qualification": false,
       "repository": "HMarcusWH/Riemann-Encabulator",
-      "name": "riemann-encabulator",
-      "version": "1.0.0-rc.1",
-      "observed_source_manifest": "Cargo.toml",
-      "manifest_blob": "7a29edb76cc4d40b97b6857cd79e885ccdb447cd",
+      "role": "E1",
       "source_commit": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
-      "source_tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314",
-      "github_release_listing_empty": true,
-      "requested_v_tag_not_found": true,
-      "scope": "Source package metadata; crates.io archive not downloaded or requalified.",
-      "archive_verified_in_recovery": false,
-      "installed_in_recovery": false,
-      "qualified_in_recovery": false,
-      "new_release_authorized": false
+      "source_environment": [
+        {
+          "blob": "6f39f4e53d74f72c27a09f544de9221707cd791f",
+          "path": "Cargo.lock",
+          "sha256": "8c9ac188230765eceb9b74fa7f8d5026da260a999363aa72d403ded2b35ee4dd"
+        },
+        {
+          "blob": "7a29edb76cc4d40b97b6857cd79e885ccdb447cd",
+          "path": "Cargo.toml",
+          "sha256": "c0675f6e5ced18d1f2977545c0463ef3e6ebbff3d63dcb4bba91c7c9c1651d93"
+        },
+        {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "blob": "b8a736cea6165501dec29fc8cc9d3b5c1fc02337",
+          "path": "rust-toolchain.toml",
+          "sha256": "b323b19900e4b811af0a8facce5ec11249ed135ae5a46ff5c0be90067521e11f"
+        }
+      ],
+      "source_tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314"
     },
     {
+      "archive_matches_source": "NOT_EXECUTED",
+      "archive_sha256": null,
+      "binary_sha256": null,
+      "installed_native_qualification": "NOT_EXECUTED",
+      "package_version_observed": "2.0.0-alpha.1",
+      "previous_native_observation_counts_as_package_qualification": false,
       "repository": "HMarcusWH/Riemann-Encabulator-2",
-      "name": "riemann-encabulator-2",
-      "version": "2.0.0-alpha.1",
-      "observed_source_manifest": "Cargo.toml",
-      "manifest_blob": "8af2906cf1e35338ea753b04993e08e765a2449b",
+      "role": "E2",
       "source_commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
-      "source_tree": "24cbf774bccb938875b2f7c09977b2480762d5e1",
-      "observed_release_tag": "v2.0.0-alpha.1",
-      "release_tag_commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
-      "github_release_id": 468116370,
-      "github_release_prerelease": true,
-      "github_release_asset_count": 0,
-      "scope": "Source metadata and prerelease listing only; eight crate archives and profile-specific installs still require selected qualification.",
-      "archive_verified_in_recovery": false,
-      "installed_in_recovery": false,
-      "qualified_in_recovery": false,
-      "new_release_authorized": false
+      "source_environment": [
+        {
+          "blob": "85bda66b52c6bec8695d87abf09c0b0049940b2e",
+          "path": "Cargo.lock",
+          "sha256": "18a0daa64ba5cbacd0f7504d60e22b3436cb144c603fe2732fc1262c6679da63"
+        },
+        {
+          "blob": "8af2906cf1e35338ea753b04993e08e765a2449b",
+          "path": "Cargo.toml",
+          "sha256": "2edf4caca808831698ce65f7c39d97c037479cd43a22ceb0c6cebf52f94cd1cd"
+        },
+        {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "blob": "c0790428da8eff0c0d71a965a9a5366fcae2ec56",
+          "path": "companions/proof-runtime/package.json",
+          "sha256": "b3f4adba19c4bef468cfffc8a50f39bd64547b29fcb36fd6f6d8910476b336d1"
+        },
+        {
+          "blob": "b4396e2ce14e49f9dc9c074159645c28cd004d77",
+          "path": "companions/proof-verifier/Cargo.lock",
+          "sha256": "8ee9884d9bc0afb80e73cdf91402641434fae0eede7da65c2142da414f87ee34"
+        },
+        {
+          "blob": "e17b33010cc10cd34c6733ab6870dabb7dfd14fd",
+          "path": "companions/proof-verifier/Cargo.toml",
+          "sha256": "0f98bf3e3c98097255108b826b0d5cb8c343ff5959e1c1d96fbf590bddb5d132"
+        },
+        {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "path": "companions/proof-verifier/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "path": "companions/python-sdk/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "blob": "0ea48762fd6ebe609d14d105017570f7b87f7ae1",
+          "path": "companions/python-sdk/pyproject.toml",
+          "sha256": "721fdaaf5b193c0acbce49c807a1b59cae9c10bfe590122110551b89b3676708"
+        },
+        {
+          "blob": "b8a736cea6165501dec29fc8cc9d3b5c1fc02337",
+          "path": "rust-toolchain.toml",
+          "sha256": "b323b19900e4b811af0a8facce5ec11249ed135ae5a46ff5c0be90067521e11f"
+        }
+      ],
+      "source_tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
     }
   ],
-  "status": "OBSERVED_SOURCE_AND_RELEASE_METADATA_ONLY"
+  "source_observation_report": "historical_pointer_verification.v2.json"
 }

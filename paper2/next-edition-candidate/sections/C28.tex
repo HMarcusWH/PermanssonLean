@@ -1,0 +1,220 @@
+\section{Measurement, earlier applications, and confirmatory inference}\label{sec:C28}
+
+The application lineage is an essential part of the theory because it reveals where a mathematically valid statement can acquire an invalid empirical interpretation. It contains a finite constructed pricing game, measurement systems, retrospective case reconstructions, conditional simulations, and proposed geometric research designs. These objects have different sampling units, clocks, and identification requirements. We retain their mathematics and their reported status rather than treating them as interchangeable demonstrations of an empirically established PR.
+
+\subsection{Three layers of a confirmatory claim}\label{sub:C28:01}
+\begin{definition}[A frozen confirmatory pipeline]\label{def:confirmatory-pipeline}
+A confirmatory regime claim consists of three linked layers:
+\begin{enumerate}
+\item the mathematical process and predicate: typed primitives, canonical path law, regime specification and constitutive comparison;
+\item frozen substantive semantics: state sufficiency, relevance, region, descriptor, property, comparison set, component grammar, intervention, and any transport map;
+\item empirical justification: evidence provenance, observation model, intervention support, identifying restrictions, model set, statistical uncertainty, and selection and stopping rules.
+\end{enumerate}
+The complete choice is assigned one pipeline identity. Changing a semantic choice after seeing the result changes the pipeline, even when the implementation and numerical data remain identical.
+\end{definition}
+
+Layer one can be correct when layer three is unresolved. A measurement ablation, for example, can be a perfectly reproducible transformation of a coded history while failing to represent a world-fixed strategic intervention. Similarly, a fitted kernel on observed states does not identify its behavior at states reached only after the intervention. A certificate must justify the latter support explicitly.
+
+Evidence provenance is a directed graph whose leaves are source observations, declared identities or axioms, or independently justified upstream results. A valid support graph must be rooted and acyclic after citation aliases are collapsed. Two reports that derive a claim from each other do not provide two independent roots. The graph also records whether a premise is observed, estimated, assumed, or mathematically implied. Hashing that graph fixes its identity; hashing alone does not validate its premises.
+
+\begin{definition}[Identified-set constitution]\label{def:identified-constitution}
+Let $\mathcal M$ be nonempty and contain every model admitted by the frozen evidence and identifying restrictions, and let the comparison set $B_1$ be nonempty. Each $m\in\mathcal M$ must interpret the same property, intervention labels, relevance and comparison domain, directly or through predeclared compatible maps. Write
+\[
+ \Delta_m(y)=d_\psi\bigl(\psi(\Prob_y^{K_m}),
+                              \psi(\Prob_y^{K_m^J})\bigr),\qquad
+ \kappa_{\mathcal M}=\inf_{m\in\mathcal M}\inf_{y\in B_1}\Delta_m(y).
+\]
+Robust pointwise constitution requires $\Delta_m(y)>0$ for every $m,y$. Uniform identified-set constitution requires $\kappa_{\mathcal M}>0$. When $\psi$ is real-valued, robust direction is a separate claim about the sign of $\psi(\Prob_y^{K_m^J})-\psi(\Prob_y^{K_m})$.
+\end{definition}
+
+\begin{proposition}[Three distinct model-set conclusions]\label{prop:modelset-distinction}
+Robust pointwise constitution does not imply a uniform positive gap. Nonzero effects throughout an identified set do not imply a common direction. If a model in the set gives zero effect at one admitted comparison state, robust pointwise constitution for that fixed protocol fails.
+\end{proposition}
+\begin{proof}
+For the first claim, let the set consist of models with constant effect $1/n$, $n\ge1$. Every effect is positive, while the infimum is zero. For the second, take two models with signed differences $c$ and $-c$, where $c>0$; both metric effects equal $c$. The third claim is the direct negation of the universal quantifier in Definition~\ref{def:identified-constitution}.
+\end{proof}
+
+The last statement is protocol-scoped. It does not establish that every other admissible intervention is nonconstitutive. A global negative claim requires the appropriate quantifier over the entire frozen intervention family, and cannot be obtained by selecting one unsuccessful intervention.
+
+\begin{theorem}[A simultaneous outer-set certificate]\label{thm:outer-certificate}
+Let $0\le\alpha\le1$, and suppose a nonempty random set $\mathcal C_n$ jointly contains the true structural and statistical object with probability at least $1-\alpha$. The object includes any selected model, comparison state, intervention, endpoint and stopping rule actually used. Suppose the coverage event is measurable and every element of $\mathcal C_n$ satisfies the independently required regime and admissibility gates. If a measurable reported lower bound $L_n$ obeys
+\[
+ L_n\le\inf_{c\in\mathcal C_n}\Delta_c,
+\]
+then the procedure that reports a positive constitutive gap only when $L_n>0$ makes a false positive gap claim with probability at most $\alpha$. If the valid outer set contains an admissible zero-effect element, it cannot yield a strictly positive lower bound by this rule.
+\end{theorem}
+\begin{proof}
+On the joint coverage event, the true object belongs to $\mathcal C_n$, so its effect is at least $L_n$. A false positive therefore implies failure of coverage and has probability at most $\alpha$. If an element has effect zero, the infimum is at most zero, precluding $L_n>0$.
+\end{proof}
+
+For a claim uniform over the model family and comparison set, the coverage event must contain the complete relevant collection over all admitted models and comparison starts; coverage of one representative is insufficient. This theorem deliberately puts validity in the premise. Separate confidence intervals for selected inputs do not automatically form a valid simultaneous set for an adaptively selected output. A multiplicity adjustment cannot repair a base interval that fails its own coverage assumptions. Nor does inclusion of a zero model in an outer set prove that the true effect is zero: the appropriate empirical status is unresolved. Conversely, robust exclusion of zero can be compatible with an unresolved sign. These distinctions prevent a single scalar score from concealing the claim's actual epistemic state.
+
+The application certificate therefore has nine distinct coordinates: mathematical validity; epistemic mode; selection status; identification status; statistical status; provenance status; substantive protocol-relative PR status; direction; and uniform-gap status. For example, an exact model theorem can be valid, exploratory, only partially identified, statistically unresolved, and unsupported as an empirical PR. Appendix~\ref{app:N} preserves the complete eighteen-step workflow linking these coordinates.
+\SourceNote{\citet{PRT2026}, Sections 10.4--10.7 and Appendix C; the notation here makes the model-set and simultaneous-set quantifiers explicit.}
+
+\subsection{Evidence clocks, missingness, and state measurement}\label{sub:C28:02}
+Let an observation have effective time $t_e$, public availability $t_k$, acquisition time $t_a$, and recording time $t_r$. A live analysis admits the observation no earlier than $\max(t_k,t_a)$ and applies its state contribution no earlier than its effective time. A retrospective reconstruction may use a different declared convention, but it must retain that identity. A current-vintage historical series is not thereby a reconstruction of what was known historically.
+
+The GSCRD lineage formalizes this distinction in a prospective branch, v0.3b-r5, and a retrospective branch, v0.5 R14.1. Its observation ontology separates facts, actor claims and institutional classifications, and separates stress, control and contextual roles. An official statement can remain a claim about an underlying fact. A control observation is not automatically added to stress arithmetic. Corrections are appended with their own admission times and an acyclic, nonbranching correction relation; repeated reporting of the same underlying event does not create an additional shock. These are semantic requirements on the observation mechanism, not consequences of a Markov theorem. \citep{GSCRD2026}
+
+Write $C(x)=\min(1,\max(0,x))$. The registered normalizers are
+\begin{align}
+ A_\uparrow(x;L,U)&=C\!\left(\frac{x-L}{U-L}\right),&
+ A_\downarrow(x;L,U)&=C\!\left(\frac{U-x}{U-L}\right),\label{eq:normalizers}\\
+ Q_\uparrow(x)&=C\!\left(\frac{x-Q_{50}}{Q_{95}-Q_{50}}\right),&
+ Q_\downarrow(x)&=C\!\left(\frac{Q_{50}-x}{Q_{50}-Q_{05}}\right),\\
+ D(x,b,\delta)&=C\!\left(\frac{1-x/b}{\delta}\right).&&
+\end{align}
+Their denominators must be well defined and positive. Quantile normalizers require the specified frozen baseline. If the raw observable, denominator, threshold, vintage or registered transform is missing, the result is unscored rather than assigned an improvised value.
+
+The five registered state semantics are mathematically different. A pulse decays as $z_e(t)=z_e(0)2^{-\operatorname{age}/h}$ and expires below its registered cutoff; independent active pulses are combined by $1-\prod_e(1-z_e)$. A flow uses the latest effective valid measurement, with admission time only breaking ties. A stock persists according to its declared validity. A policy is a step state until revocation, expiry or supersession, with concurrent policies combined by the registered maximum rule. A cumulative state applies additions and reversals in effective chronology and then clips. The saturating-union formula is an aggregation convention unless the independence needed for a literal probability interpretation has separately been justified.
+
+For a complete $H$-day window with $H\in\{7,28,30,90\}$, let $q_{c,t}\in[0,1]$ be declared coverage and let $R_{c,t}\in[0,1]$ be the normalized observed channel value wherever $q_{c,t}>0$. Set the product $q_{c,t}R_{c,t}$ to zero when $q_{c,t}=0$, without imputing a value to the missing observation. Define
+\[
+ Q_c=\frac1H\sum_{t=1}^Hq_{c,t},\qquad
+ R_c=\frac{\sum_tq_{c,t}R_{c,t}}{\sum_tq_{c,t}}
+\]
+when the denominator is positive; when $Q_c=0$, define the weighted contribution $Q_cR_c=0$ without assigning an observed value to $R_c$. Channel evaluability requires $Q_c\ge0.80$; an incomplete warm-up window is unevaluable. For a vector with $n$ registered stress channels,
+\begin{equation}
+ q_i=\frac1n\sum_cQ_c,\quad
+ S_i^-=\frac1n\sum_cQ_cR_c,\quad
+ S_i^+=S_i^-+\frac1n\sum_c(1-Q_c).
+ \label{eq:missingness-interval}
+\end{equation}
+The observed weighted mean is $\sum_cQ_cR_c/\sum_cQ_c$, but classification uses the completion interval. The vector is evaluable at $q_i\ge2/3$. At threshold $0.60$ it is definitely active if $S_i^-\ge0.60$, definitely inactive if $S_i^+<0.60$, and otherwise unknown.
+
+\begin{proposition}[Sharp completion bounds]\label{prop:completion-bounds}
+For every completion $u_c\in[0,1]$ of the missing mass, the completed equal-weight state
+\[
+ S_i(u)=\frac1n\sum_c\{Q_cR_c+(1-Q_c)u_c\}
+\]
+lies in $[S_i^-,S_i^+]$. Both endpoints are attainable. The interval width is $1-q_i$.
+\end{proposition}
+\begin{proof}
+Each unknown term lies between zero and $1-Q_c$. Summing gives the bounds. Taking all $u_c=0$ or all $u_c=1$ attains the endpoints. Subtracting the bounds gives $1-n^{-1}\sum_cQ_c$.
+\end{proof}
+Coverage measures observed scope; it is not a confidence probability. Thus these deterministic completion bounds do not, by themselves, form a statistical confidence interval for a latent state.
+
+\subsection{Signed networks and the GSCRD classifier}\label{sub:C28:03}
+Adaptive family $k$ has activation $A_k$, remaining capacity $C_k$ and deployed control $D_k=A_kC_k$, all in $[0,1]$. For nonnegative interval endpoints, multiplication gives $D_k^- =A_k^-C_k^-$ and $D_k^+=A_k^+C_k^+$. Comparable normalized load $L_k$ and regeneration $R_k$ give flow strain
+\[
+ F_k=\frac{L_k-R_k}{L_k+R_k+\eps},\qquad \eps>0,
+\]
+so $-1<F_k<1$ for nonnegative finite inputs. The comparison requires common normalized units within a family.
+
+For a target $j$ with positive denominator $d_j=\sum_i|W_{ij}|$, define signed pressure and gross load by
+\begin{equation}
+ g_j=\frac{\sum_iW_{ij}z_i}{d_j},\qquad
+ \ell_j=\frac{\sum_i|W_{ij}|z_i}{d_j},\qquad
+ \Gamma=\operatorname{mean}_jg_j,\quad
+ \Lambda=\operatorname{mean}_j\ell_j.
+ \label{eq:signed-network}
+\end{equation}
+Then $g_j\in[-1,1]$, $\ell_j\in[0,1]$, and common positive rescaling of the incoming weights changes neither quantity. With interval inputs, the exact lower signed numerator uses lower endpoints on positive edges and upper endpoints on negative edges; the upper bound reverses these choices. Denominators remain fixed when inputs are missing. Appendix~\ref{app:N} gives the resulting formulas and registry concordance. A large gross load and a small signed pressure can coexist because positive and damping contributions can cancel. The registered ordinal weights do not define an estimated causal transition matrix.
+
+The classifier is a nested three-valued conjunction. Predicate $P_1$ requires at least twelve of fourteen vectors to be evaluable and at least $\lceil0.60N_{\rm eval}\rceil$ active vectors, interpreted using definite and possible counts. Predicate $P_2$ requires two registered positive paths with active endpoints. Predicate $P_3$ compares the lower or upper bound of $\Gamma_{28}$ with both frozen monthly and weekly historical $95$th-percentile null thresholds: true requires the lower bound to exceed both; false requires the upper bound to be at or below both; other cases remain unknown. This registered consensus rule keeps disagreement between the two calibration thresholds unknown. Predicate $P_4$ concerns multiple-family adaptive exhaustion, but remains unknown while its candidate rule and required source-grounded inputs are not frozen. The proposed thresholds $A\ge0.80$, $C\le0.45$ and positive strain in at least two families were explicitly provisional in the source.
+
+The levels G1--G4 successively add these predicates; G0 means the broad configuration was not detected, without implying safety. If unknown inputs leave several levels possible, the output is a candidate set or indeterminate status. Historical nulls remain separate by resolution and horizon: month-end samples for 2011--2020, Friday samples for 2021--2025, and 2026 excluded from threshold fitting in the frozen design. R28's calibration role does not transfer automatically to the R30 dashboard. The R14.1 guide reports only five of fourteen vectors individually evaluable on any supported historical span, so it does not establish a resolved global G3 or G4 history. These are properties of the archived system and its evidence, not current measurements made for this edition.
+
+\subsection{An exact finite pricing construction}\label{sub:C28:04}
+The Brown--MacKay workpack defines a particular turn-based discretization, BM-FG-TURN-0.005-v0.4, drawing on the January 2026 revision of \citet{BrownMacKay2025}. The certification claim belongs to that frozen model. Its relation to the underlying continuous-action paper is a model comparison, not an identity. Let
+\[
+ P_{\rm grid}=\{i/200:0\le i\le600\},\qquad
+ \pi_i(p_i,p_j)=p_i\left(1-\frac34p_i+\frac12p_j\right).
+\]
+For each pair $(\rho,q)$, player $a$ can choose a trigger rule that posts $\rho$ when $b$ chooses $q$, and otherwise posts a lowest-price static best response to $b$'s price. Player $b$ maximizes its induced profit, choosing $q$ when that target is among its maximizers and otherwise choosing the lowest maximizer. A root state records a settled price pair and pays the current profits. Player $a$ selects the next trigger rule. At the ensuing response state there is zero current payoff and player $b$ selects its price; the next state is the resulting settled root. Both discounts are $19/20$.
+
+\begin{proposition}[Exact arithmetic and equilibrium of the frozen grid]\label{prop:bm-exact}
+The uniquely optimal trigger pair is
+\[
+ (\rho^*,q^*)=\left(\frac{387}{200},\frac{43}{20}\right).
+\]
+Its settled profits are $193113/160000$ and $3053/4000$. The target-compliance gap for player $b$ is $63/160000$. The gap between the best and second-best induced profit for player $a$ is $53/160000$, giving a root one-shot discounted gap of $19133/64000000$. The stationary profile that chooses this trigger at every root and the declared maximizing response at every response state is a Markov-perfect equilibrium of the finite model.
+\end{proposition}
+\begin{proof}
+For grid indices $i,j$, the profit numerator is the integer
+\[
+ f(i,j)=i(800-3i+2j),\qquad \pi(i/200,j/200)=f(i,j)/160000.
+\]
+Concavity implies that a best response is one of the clipped floor and ceiling of $(800+2j)/6$, with the smaller maximizer selected. For every trigger pair, compare the compliance numerator $f(q,r)$ with the largest off-target numerator $f(j,\operatorname{BR}(j))$, $j\ne q$. The prescribed tie rule then determines a unique settled pair. Exhaustive integer evaluation of the $601^2$ pairs yields the stated values; the complete short algorithm and its output certificate accompany this edition and are described in Appendix~\ref{app:N}.
+
+At a root, current payoff is fixed. A one-shot change affects the next settled-root payoff at discount $\beta^2$; after that root, the stationary policy returns to the same chosen trigger, so the remaining continuation is common. At a response state, a deviation affects the next-root payoff at discount $\beta$, followed again by common continuation. The enumerated maximizing actions therefore satisfy every one-shot inequality. Bounded rewards and $\beta<1$ imply that an arbitrary profitable history deviation would yield a profitable finite deviation after truncation, and backward removal of its final deviation would contradict a one-shot inequality. This proves the equilibrium claim for the specified finite game.
+\end{proof}
+
+For threshold $\tau=3/2$, let $B$ contain roots where both prices are at least $\tau$, together with response states whose frozen maximizing response settles at such a root. Let $B_0=B_1$ be the high-price roots. Define the global descriptor of a root to be its price pair and that of a response state to be its frozen settled pair. From every basin root, under the equilibrium, this descriptor is always $(\rho^*,q^*)$ from the first transition onward. The region is exactly invariant; all basin-supported initial laws have the same Dirac limiting occupation target. The basin contains $90{,}601$ roots, the region contains $54{,}304$ response states in addition, and counting measure supplies the nontriviality gate.
+
+Replace only player $a$'s action-selection rule by the constant trigger $(1,1)$. The same frozen $b$ response settles at $(21/20,229/200)$, and the first response state lies outside $B$. Forever-survival therefore changes from one to zero at every $B_1$ start: the uniform constitutive margin is exactly one. This classification persists for thresholds in $(21/20,387/200]$, with each threshold defining its corresponding frozen region. The limiting descriptor laws have total-variation distance one. This is a concrete EGR/PR construction, with a degenerate descriptor limit; it also satisfies the repository's confirmatory descriptor gate because distinct basin starts have distinct time-zero descriptor laws. It has no persistent forward descriptor variation, which is a stronger requirement. The independent exact integer calculation in this edition confirms the archived arithmetic without turning the archived floating-point tolerance into a proof premise. \citep{BrownMacKayCertification2026}
+
+\paragraph{The v0.3--v0.4 certification repair.}\label{par:C28:bm-repair}
+The historical v0.3 equilibrium and intervention reproduced; its frozen certification record was incomplete. The v0.4 specification explicitly added counting measure, $B_1=B_0$, and the property maps with codomain $[0,1]$ and absolute-difference metric, while freezing the same descriptor, region and intervention on both comparison laws. Its single executable also regenerated the previously separate price-upper-bound sensitivity and solved the continuous source benchmark from its defining equations instead of inserting its solution coordinates. Source-PDF hashes were added. These repairs changed the declaration and reproduction contract, not the primary equilibrium or intervention. The archived robustness checks cover six grid steps from $0.05$ to $0.001$, all four discrete tie conventions, six upper price bounds from $2.3$ to $4.0$, thresholds $1.1$ through $1.9$, and four discount pairs. The continuous benchmark is approximately $(1.9343730691,2.1505335242)$; its proximity to the finite-grid solution is a comparison between specified models. The reported clean-directory rerun used only the frozen specification and executable and reproduced every generated computational output byte for byte. A separate checker, without importing that executable, reproduced the equilibrium, intervention, region response count and continuous benchmark. The archive preserves a locally recorded pre-run freeze; it does not supply an independent third-party timestamp. These are historical audit results, separate from this edition's fresh exact integer check. \citep{BrownMacKayCertification2026}
+
+\subsection{Dependency networks and finite-horizon properties}\label{sub:C28:05}
+The MIDR lineage models strategic and world variables separately in a dependency network. Its abstract world coordinates include dependency $D$, number of qualified nodes $N$, embeddedness $E$, friction $F$ and availability $\omega$. A global descriptor and finite-horizon property used in that refinement have the forms
+\begin{align}
+ h&=(D,N/6,E,F/(1+F),\omega),\\
+ \psi_H(P)&=\left(P(\tau_B>H),\E_P\overline D_H,
+ \E_P\overline{N/6}_H,\E_P\overline{F/(1+F)}_H,
+ \E_P\overline\omega_H\right).
+ \label{eq:midr-property}
+\end{align}
+The bars denote the declared finite-window averages. Thresholds, averaging convention and the world locus $B_X$ must be frozen, with $B=S\times B_X$. Action-selection, strategic-update and physical-availability interventions are different typed operations.
+
+For a physical perturbation $J_i^P(\delta)$ and positive regularizer $\eps$, a diagnostic finite-horizon response matrix may be defined by
+\[
+ \Gamma^{P,H}_{j\leftarrow i}(y;\delta)=
+ \frac{\E_y^{J_i^P(\delta)}\log(z_{j,H}+\eps)
+             -\E_y\log(z_{j,H}+\eps)}{\delta}.
+\]
+A specified policy replacement gives the corresponding difference without division by an artificial amplitude. Positive-part edge products along simple paths, the spectral radius of $\Gamma_H^+$, and the resolvent
+\[
+ (I-\lambda\Gamma_H^+)^{-1}z_0
+      =\sum_{k\ge0}\lambda^k(\Gamma_H^+)^kz_0,
+ \qquad 0\le\lambda,\quad\lambda\rho(\Gamma_H^+)<1,
+\]
+are different mathematical summaries. Simple-path products exclude repeated vertices, whereas the resolvent counts repeated walks. Neither is an empirically identified causal effect merely because the matrix is computable. The MIDR report expressly leaves node-level causal elasticities, uniform full-basin persistence, exact invariance and occupation, and strategic constitution unestablished. Its forward-validation protocol is a proposed frozen evidence test, not a retrospective proof that those gates were met. \citep{MIDR2026}
+
+\paragraph{MIDR evidence and forward-test identity.}\label{par:C28:midr-lineage}
+The v1.0 archive separates supplied quantitative and mathematical sources, official policy or administrative sources, studies with explicit counterfactual designs, and current descriptive industry reports. Its categories distinguish causal support, documentary support and a structurally proposed edge without an identified coefficient. In particular, the old v0.3/v0.4 matrix is retained as a support/gain prior and is explicitly no longer interpreted as a transition probability $P(j\mid i)$. A proposed causal panel requires dated product-level observations, adequate concordance and pretrend checks; absent those inputs, no node-level point estimate is asserted. Discovery ends on 22 August 2026 and the held-out stream begins on 23 August. That stream tests the frozen region, descriptor, topology and intervention semantics. Declared failures include repeated movement outside the proposed topology, reproduction of the same pattern by matched unrelated categories, an identified admitted intervention leaving the property unchanged, or failure of invariance or occupation. The archive preserves a v0.4 freeze, v0.5 causal design, v0.6 mathematical specification and v1.0 canonical release, together with the embedded v0.1.0 generalized paper and EGR predecessor. These identities explain the transition away from requiring an unestablished equilibrium certificate; they do not establish the replacement GR/PR gates empirically. \citep{MIDR2026}
+
+\subsection{Historical case reconstructions and conditional simulations}\label{sub:C28:06}
+The Russia--Ukraine and Hormuz papers apply a common measurement architecture to different historical records. They distinguish an event ledger from a weekly state path, direct moves from attributed or third-party events, explicit response links from temporal association, and unknown weeks from outside-region weeks. Event time, information time and legacy reproduction modes remain separate. Their reported occupancy is a descriptive fraction among evaluable observations:
+\[
+ \widehat o_B=\frac{\sum_t\ind{E_t=1}\ind{\widehat Y_t\in B}}
+                   {\sum_t\ind{E_t=1}},
+\]
+where $E_t$ is evaluability. It is not an estimate of an all-start survival probability. Episode duration, first exit, endpoint membership and re-entry are separately defined statistics.
+
+The Russia--Ukraine v0.2.1 report records $328$ distinct strategic events, $24$ observability-only samples, $67$ deduplicated direct-move episodes and two explicit sourced response links. Across its $234$ post-onset weekly as-of evaluations, reported broad, central and strict occupancies are $44.9\%$, $32.1\%$ and $17.9\%$. Expansion of the evidence ledger changes central occupancy from $26.5\%$ to $32.1\%$; a kinetic-family measurement ablation reduces it to $6.8\%$. Its first-entry boundary is classification-sensitive. These are archived report outputs; this edition does not rerun the underlying historical reconstruction or infer a causal effect from the ablation. The report labels the case \emph{not certified}, with equilibrium and policy constitution unidentified and a separate claims layer incomplete. \citep{RussiaUkraine2026}
+
+The Hormuz v1.1.1 report records $220$ events, $58$ claims, $815$ weekly states, $67$ deduplicated strategic episodes and $20$ explicit response links. It reports recurrent high coupling rather than continuous observed regime membership. A retrospective $22$-day lead is a hindcast result, while a separately frozen prospective Test 2 has its own later evaluation obligation. The paper reports scope-sensitive co-clustering without establishing a directional retaliation law; its event-family omissions are measurement diagnostics. The same \emph{not certified} boundary applies. The numbers identify the archived analysis and are not fresh claims about current events. \citep{Hormuz2026}
+
+\paragraph{Missingness, censoring and the two Hormuz freezes.}\label{par:C28:hormuz-repair}
+The v0.4 episode constructor treated an unevaluable week as a break equivalent to an observed exit, although the stated observation model rejected that interpretation. The corrected v0.5 constructor uses three values, \texttt{IN\_B}, \texttt{OUTSIDE\_B} and \texttt{UNEVALUABLE}. Only observed \texttt{OUTSIDE\_B} confirms exit; observation loss censors the run. The historical input cutoff was 2026-08-12 12:00:00Z. The corrected retrospective specification was frozen at 18:38:49Z, and the separate prospective protocol at 20:09:55Z that day. The full 220-row audit retained 211 rows unchanged and documented nine corrections or clarifications, with no remaining hard classification-rule failure reported. Test 1 applies an after-the-outcome-designed detector to earlier information cutoffs and remains a hindcast. Test 2 freezes state rules, eligibility, memory, thresholds, deduplication, three-valued episode semantics, seven- and twenty-eight-day horizons, and outcome classes before later evaluation. Its \texttt{known\_at} and anti-refresh rules prevent late information and repeated descriptions of an unchanged state from being treated as fresh prior signals. Expiring observation windows can end evaluability without establishing physical exit from the candidate region. \citep{Hormuz2026}
+
+\paragraph{Directional response and shared calendar phases.}\label{par:C28:case-diagnostics}
+The two case studies apply distinct diagnostics to three-day-deduplicated episodes. A directional placebo compares whether a counterpart episode occurs in equal windows after and before each focal episode. A circular shift preserves each series' internal ordering while disrupting its calendar alignment with the other series; it tests co-clustering under the declared phase-randomization null. Neither test alone identifies a causal response rule. For the Russia--Ukraine full-scale-period twenty-eight-day comparison, in the order Russia-to-Ukraine and Ukraine-to-Russia, the directional after/before percentages are $45.8/29.2$ and $29.2/50.0$, with paired exact $p$-values $0.388$ and $0.332$. The corresponding circular-shift risk ratios are $1.38$ and $0.89$, with $p=0.172$ and $0.711$; other scopes and horizons yield different clustering results. For Hormuz, in the order U.S.-to-Iran and Iran-to-U.S., the after/before percentages are $48.4/38.7$ and $30.6/41.7$, with $p=0.5078$ and $0.2891$, while the shift risk ratios are $3.27$ and $2.72$, with $p=0.0070$ and $0.0126$. Thus the latter archive supports shared intense calendar phases while neither archive establishes an aggregate directional response law. Explicitly sourced response links are a separate evidentiary object. \citep{RussiaUkraine2026,Hormuz2026}
+
+\paragraph{Sensitivity to the measurement memory.}\label{par:C28:case-memory}
+The Russia--Ukraine broad, central and strict occupancy percentages are respectively $(20.9,13.2,7.3)$ under short memory, $(44.9,32.1,17.9)$ under central memory, and $(77.4,60.3,38.9)$ under long memory. Central occupancy under effect-weight multipliers $0.85$ and $1.15$ is $25.6$ and $36.8$ percent. The Hormuz war-period occupancy triples are $(92,76,52)$, $(100,100,88)$ and $(100,100,100)$ under the corresponding memory profiles; its short-memory longest observed central run is about seventy days. Effect-weight scaling leaves its broad and central occupancy at $100$ percent while strict occupancy ranges from $76$ to $92$ percent. These are archived sensitivity calculations. They support recurring candidate configurations within each declared measurement model while showing that duration, strict boundaries and prevalence depend on memory and weighting. An observed occupancy fraction is therefore not a model-free estimate of a latent regime's frequency. \citep{RussiaUkraine2026,Hormuz2026}
+
+The January counterfactual and subsequent \emph{Breaking the Persistence Loop} paper add a different object: deterministic nonlinear recursions conditional on a parameter vector drawn once and retained throughout a path. Their correct path law is
+\[
+ P(\dd x_{0:T})=\int P_\theta(\dd x_{0:T})\,\mu(\dd\theta),
+\]
+which generally differs from repeatedly resampling $\theta$ or using a history-free marginal kernel on $X$ alone. A clock, static parameter and adaptive memory can be included in $S$ to recover a valid typed Markov description. Clipped world updates and convex memory updates preserve their declared cubes, but this gives neither invariance of a smaller diagnostic region nor identification of the parameter distribution. Appendix~\ref{app:N} states and proves the well-posedness, observation-thinning, inactive-channel, reserve-lag, projected-null and exact exit results that carry the mathematical content of this lineage.
+
+\paragraph{The January model's measurement status.}\label{par:C28:january-measurement}
+The January counterfactual report is a proofread v0.1.1 revision dated 22 August 2026, with the v0.1 calculations unchanged. Its inputs combine supplied theoretical material, a later contextual memorandum, archived discussion and public January--February sources; the result is a retrospective constructed analysis. The normalized latent coordinates are not numerical estimates of measured states. Broad parameter draws are retained when their trajectories satisfy declared qualitative acceptance bands. Those bands are modeling conventions and the accepted-draw fraction is conditional on the chosen sampling and selection rules. It is neither an identified parameter posterior nor an empirical probability of a future outcome. A projection of the simulated state preserves only the information carried by that projection; unmeasured latent channels and parameter-selection uncertainty remain part of the identified-model question. \citep{IranCounterfactual2026}
+
+The later report reproduces $56{,}752$ accepted parameterizations from $100{,}000$ draws and reports that an equal-follow-up correction changes a fitted delay half-life from $1.6674$ to $1.7955$ days. It also records $1{,}440{,}000$ paired trajectory runs in the successor experiment. Those runs reuse parameters, starts and horizons; they are not that many independent empirical observations. A positive sampled minimum is not a lower bound on an unsearched model family. The projected null forces the infimum gap to zero whenever that null model is admitted, and the rational exit witness refutes invariance for its saved model. The historical simulator discovery trace and one adaptive switch rule were not fully recovered, so the source distinguishes reproduced calculations from unrecovered search history. \citep{IranCounterfactual2026,BreakingPersistence2026}
+
+\subsection{Cross-case geometry and the research programme}\label{sub:C28:07}
+The cross-case workpack compares increments only on a common observable coordinate grid and jointly evaluable windows. If $d_t^A$ and $d_t^B$ are normalized nonzero increments on that grid, contemporaneous directional similarity is
+\[
+ c_t=\frac{\langle d_t^A,d_t^B\rangle}{\|d_t^A\|\,\|d_t^B\|}.
+\]
+Zero increments require a declared handling rule; missing coordinates cannot be silently replaced by zeros. Lag comparisons use the same frozen rule after shifting one series. A circular-shift null preserves each series' internal order while breaking their alignment. If a best lag is selected, the null statistic must repeat that selection or an appropriate simultaneous correction is required. The archived summary gives mean contemporaneous cosine $0.103$, median $0.026$ and circular-shift $p=0.425$. Those outputs are historical calculations, not evidence of a universal common trajectory law. \citep{CrossGeometry2026}
+
+The geometry programme proposes five linked objects: trajectories in a declared descriptor space; event contexts attached to trajectory positions; recurring local motifs; ordered motif sequences; and candidate drivers whose effects require independent identification. A region is a subset of the state or descriptor space. A regime is a process-relative classification with the gates of this paper. A manifold is an additional geometric hypothesis, requiring evidence for local dimension, regularity and approximation error. None follows from naming another. Candidate research designs include held-out motif recognition, context-matched comparisons, time-shift and block-resampling nulls, sensitivity to scale and missingness, and tests of whether proposed drivers improve predictions under a frozen observation rule. A proposed motif dictionary should fail when its out-of-sample performance is no better than those nulls. \citep{GeometryProgramme2026}
+
+The earlier interpretive essays supply motivation and vocabulary, not additional identified transition laws. Their abstract distinction between conditions of choice, generated persistence and attributed causal history survives here as a research question. Decision-maker payoff, material system state and stakeholder welfare remain different functions. No welfare conclusion follows from equilibrium, recurrence, constitutive dependence or a geometrically compact representation without a separately justified welfare map. \citep{HistoricalFraming2026}

@@ -1,0 +1,555 @@
+{
+  "format": "Permansson.XComp.FixtureManifest.v2",
+  "scope": "Mandatory method inventory; no execution claims.",
+  "controls": [
+    {
+      "id": "XC-T01:historical_pin_and_expected_type_replay",
+      "test_id": "test_provider_replay_v2.ProviderReplayV2Tests.test_I04_D03_fixed_historical_manifest_and_toolchain_matrix",
+      "path": "verification/research/test_provider_replay_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T01:foreign_olean_rejected",
+      "test_id": "test_provider_replay_v2.ProviderReplayV2Tests.test_I04_D01_cross_version_or_build_object",
+      "path": "verification/research/test_provider_replay_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T01:changed_transitive_lock_rejected",
+      "test_id": "test_xcomp_provider_replay.ProviderReplayTests.test_compiler_and_lock_substitution",
+      "path": "verification/research/test_xcomp_provider_replay.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T01:policy_adapter_only_preserved",
+      "test_id": "test_provider_replay_v2.ProviderReplayV2Tests.test_I04_D05_ZE_ZG_ZP_roles_cannot_be_substituted",
+      "path": "verification/research/test_provider_replay_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T02:native_wire_roundtrip",
+      "test_id": "test_xcomp_foundations.WireTest.test_native_wire_roundtrip",
+      "path": "verification/research/test_xcomp_foundations.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T02:unicode_key_order",
+      "test_id": "test_xcomp_foundations.WireTest.test_unicode_key_order",
+      "path": "verification/research/test_xcomp_foundations.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T02:duplicate_key_rejected",
+      "test_id": "test_xcomp_foundations.WireTest.test_duplicate_key_rejected",
+      "path": "verification/research/test_xcomp_foundations.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T02:typed_bool_and_int_distinct",
+      "test_id": "test_xcomp_foundations.WireTest.test_typed_bool_and_int_distinct",
+      "path": "verification/research/test_xcomp_foundations.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T02:native_hash_and_semantic_hash_distinct",
+      "test_id": "test_xcomp_foundations.WireTest.test_native_hash_and_semantic_hash_distinct",
+      "path": "verification/research/test_xcomp_foundations.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T02:zero_row_shape_preserved",
+      "test_id": "test_xcomp_foundations.WireTest.test_zero_row_shape_preserved",
+      "path": "verification/research/test_xcomp_foundations.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T03:repeated_atom_aggregation",
+      "test_id": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_duplicate_raw_atoms_and_complete_zero_labels_preserved",
+      "path": "verification/research/test_finite_law_correspondence_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T03:positive_scale_and_split_law_equality",
+      "test_id": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_scaled_and_split_counts_agree_as_laws_but_not_data",
+      "path": "verification/research/test_finite_law_correspondence_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T03:zero_mass_not_normalized",
+      "test_id": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_zero_measure_cannot_be_normalized",
+      "path": "verification/research/test_finite_law_correspondence_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T03:subprobability_mass_preserved",
+      "test_id": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_survival_mass_remains_subprobability",
+      "path": "verification/research/test_finite_law_correspondence_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T03:complete_support_and_half_l1",
+      "test_id": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_full_l1_is_not_event_total_variation",
+      "path": "verification/research/test_finite_law_correspondence_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T04:observe_first_exact_history_law",
+      "test_id": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_literal_path_normalization_hidden_monitor_and_terminal_law",
+      "path": "verification/research/test_xcomp_observation_history_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T04:impossible_atomic_branch",
+      "test_id": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d04_null_default_is_not_a_posterior",
+      "path": "verification/research/test_xcomp_observation_history_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T04:signed_reward_complete_feasibility",
+      "test_id": "test_belief_receiving_v2.BeliefReceivingV2.test_dead_continuation_does_not_replace_negative_optimum",
+      "path": "verification/research/test_belief_receiving_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T04:blind_none_not_zero",
+      "test_id": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d06_absent_blind_value_is_none",
+      "path": "verification/research/test_xcomp_observation_history_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T04:selected_terminal_law",
+      "test_id": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d07_correct_optimum_does_not_validate_wrong_terminal_law",
+      "path": "verification/research/test_xcomp_observation_history_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T04:same_channel_vs_changed_channel",
+      "test_id": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_common_channel_requires_all_rows_and_product_bound_is_additive",
+      "path": "verification/research/test_xcomp_observation_history_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T04:iid_vs_dependent_history",
+      "test_id": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_dependent_joint_law_not_replaced_by_marginals",
+      "path": "verification/research/test_finite_law_correspondence_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T04:future_information_rejected",
+      "test_id": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d03_hidden_or_future_read_cannot_enter_policy",
+      "path": "verification/research/test_xcomp_observation_history_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T05:actual_observation_fiber",
+      "test_id": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d01_same_observation_law_does_not_identify_effect",
+      "path": "verification/research/test_xcomp_identification_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T05:missing_explicit_quotient_premise",
+      "test_id": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d03_primitive_quotient_premises_are_not_silently_supplied",
+      "path": "verification/research/test_xcomp_identification_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T05:empty_compatible_set",
+      "test_id": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d06_empty_fiber_has_no_extrema_or_positive_gap",
+      "path": "verification/research/test_xcomp_identification_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T05:opposite_signed_effects",
+      "test_id": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d05_opposite_signs_with_positive_gap_have_no_direction",
+      "path": "verification/research/test_xcomp_identification_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T05:sample_not_exhaustive",
+      "test_id": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d04_finite_samples_do_not_establish_exhaustiveness",
+      "path": "verification/research/test_xcomp_identification_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T05:coverage_and_selection_separate",
+      "test_id": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d07_postselection_cannot_claim_prospective_coverage",
+      "path": "verification/research/test_xcomp_identification_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T06:original_max_min_offset",
+      "test_id": "test_external_lp_native.ExternalLPTests.test_original_max_min_offset",
+      "path": "verification/research/test_external_lp_native.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T06:unique_slack_inverse",
+      "test_id": "test_external_lp_native.ExternalLPTests.test_slack_and_signed_dual",
+      "path": "verification/research/test_external_lp_native.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T06:tied_fractional_optimum",
+      "test_id": "test_external_lp_native.ExternalLPTests.test_tied_fractional_optimum_and_equality_row_order",
+      "path": "verification/research/test_external_lp_native.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T06:strict_farkas",
+      "test_id": "test_external_lp_native.ExternalLPTests.test_strict_farkas",
+      "path": "verification/research/test_external_lp_native.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T06:foreign_equal_objective",
+      "test_id": "test_external_lp_native.ExternalLPTests.test_foreign_equal_objective_dropped_row_and_changed_rhs",
+      "path": "verification/research/test_external_lp_native.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T06:normalized_shape_cap",
+      "test_id": "test_external_lp_native.ExternalLPTests.test_normalized_dimension_cap_and_empty_system",
+      "path": "verification/research/test_external_lp_native.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T06:unbounded_status_not_old_receipt",
+      "test_id": "test_external_lp_native.ExternalLPTests.test_unbounded_result_keeps_its_native_type",
+      "path": "verification/research/test_external_lp_native.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T07:common_domain_exact_rational_and_matrix",
+      "test_id": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_independent_matrix_profiles_and_schema_do_not_claim_native_execution",
+      "path": "verification/research/test_external_certificate_scope_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T07:row_column_order",
+      "test_id": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D06_Gram_coordinates_mask_norm_and_zero_gap",
+      "path": "verification/research/test_external_certificate_scope_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T07:checked_overflow_not_value",
+      "test_id": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D05_overflow_or_timeout_never_means_infeasible",
+      "path": "verification/research/test_external_certificate_scope_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T07:unsupported_narrowing",
+      "test_id": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_narrowing_is_checked_separately_and_cancellation_does_not_prove_native_success",
+      "path": "verification/research/test_external_certificate_scope_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T07:generation_identity_and_independent_checker",
+      "test_id": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D07_missing_planner_or_runtime_has_no_fallback",
+      "path": "verification/research/test_external_certificate_scope_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T08:independent_native_goal_policy",
+      "test_id": "test_typed_exchange_v2.AuthorityV2Tests.test_exact_goal_subject_result_and_environment_binding",
+      "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T08:conditional_used_antecedents",
+      "test_id": "test_typed_exchange_v2.AuthorityV2Tests.test_missing_or_changed_used_premise_rejected",
+      "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T08:closed_vs_conditional_status",
+      "test_id": "test_typed_exchange_v2.AuthorityV2Tests.test_conditional_cannot_be_relabelled_closed",
+      "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T08:missing_discharge_rejected",
+      "test_id": "test_typed_exchange_v2.AuthorityV2Tests.test_wrong_partial_unobserved_or_conditional_discharges_fail",
+      "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T08:wrong_rule_registry",
+      "test_id": "test_typed_exchange_v2.AuthorityV2Tests.test_logs_evidence_and_policy_flags_are_actual_bytes",
+      "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T08:aggregate_resource_limit",
+      "test_id": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_two_workers_joint_cpu_is_cumulative_not_per_process",
+      "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T09:exp_zero",
+      "test_id": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_zero_is_exact_for_selected_term_extremes",
+      "path": "verification/research/test_external_exp_enclosure.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T09:exp_strict_ratio_boundary",
+      "test_id": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_tail_ratio_must_be_strict",
+      "path": "verification/research/test_external_exp_enclosure.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T09:negative_reciprocal_order",
+      "test_id": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_negative_reciprocal_reverses_endpoints",
+      "path": "verification/research/test_external_exp_enclosure.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T09:coarse_negative_interval",
+      "test_id": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_coarse_negative_branch_keeps_zero_lower",
+      "path": "verification/research/test_external_exp_enclosure.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T09:capacity_failure",
+      "test_id": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_unrepresentable_final_bracket_is_capacity_failure",
+      "path": "verification/research/test_external_exp_enclosure.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T09:threshold_straddle_unresolved",
+      "test_id": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_threshold_straddling_remains_unresolved",
+      "path": "verification/research/test_external_exp_enclosure.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T10:ct_actual_path_law_bound",
+      "test_id": "test_ct_killed_port.KilledPathReceiving.test_actual_retention_enclosure_and_false_upper_bound",
+      "path": "verification/research/test_ct_killed_port.py",
+      "kind": "receiving_lean",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T10:normalization_and_omitted_mass",
+      "test_id": "test_ct_killed_port.KilledPathReceiving.test_tail_binding_and_point_start",
+      "path": "verification/research/test_ct_killed_port.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T10:signed_score_tail",
+      "test_id": "test_ct_interval.TestUniformization.test_signed_score_and_tail",
+      "path": "apps/permansson/application-successor/tests/test_ct_interval.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T10:endpoint_not_retention",
+      "test_id": "test_ct_interval.TestUniformization.test_return_between_observations",
+      "path": "apps/permansson/application-successor/tests/test_ct_interval.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T10:independent_interval_check",
+      "test_id": "test_ct_interval.TestUniformization.test_forgery_and_subject_rebinding",
+      "path": "apps/permansson/application-successor/tests/test_ct_interval.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T10:no_partial_pipeline_pass",
+      "test_id": "test_composition_graph_v2.CompositionGraphV2Tests.test_rehashed_parent_and_promoted_result_cannot_replay",
+      "path": "apps/permansson/application-successor/tests/test_composition_graph_v2.py",
+      "kind": "python",
+      "claim": "This method is a receiving boundary/fixture control. Fresh native replay and exact goal-bound receiving evidence are separate required roles."
+    },
+    {
+      "id": "XC-T01:additional_1",
+      "test_id": "test_provider_replay_v2.ProviderReplayV2Tests.test_I04_D04_missing_runtime_cannot_use_stale_stdout",
+      "path": "verification/research/test_provider_replay_v2.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T02:additional_1",
+      "test_id": "test_typed_exchange_v2.TypedExchangeTests.test_all_declared_types_roundtrip_without_normalization",
+      "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T02:additional_2",
+      "test_id": "test_typed_exchange_v2.TypedExchangeTests.test_receiver_units_time_labels_and_values_cannot_be_substituted",
+      "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T03:additional_1",
+      "test_id": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_wrong_denominator_and_missing_label_cannot_replay",
+      "path": "verification/research/test_finite_law_correspondence_v2.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T03:additional_2",
+      "test_id": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_null_condition_has_no_default_posterior",
+      "path": "verification/research/test_finite_law_correspondence_v2.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T04:additional_1",
+      "test_id": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d01_changed_observation_timing_fails",
+      "path": "verification/research/test_xcomp_observation_history_v2.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T04:additional_2",
+      "test_id": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d02_same_readout_does_not_erase_hidden_menu_or_monitor",
+      "path": "verification/research/test_xcomp_observation_history_v2.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T05:additional_1",
+      "test_id": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_missing_transported_start_cannot_reuse_fiber_evidence",
+      "path": "verification/research/test_xcomp_identification_v2.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T06:additional_1",
+      "test_id": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D01_expanded_variables_are_bounded_after_slack_addition",
+      "path": "verification/research/test_external_certificate_scope_v2.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T06:additional_2",
+      "test_id": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D04_false_Farkas_and_nonimproving_ray",
+      "path": "verification/research/test_external_certificate_scope_v2.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T07:additional_1",
+      "test_id": "test_installed_encabulator_candidate.ProviderArtifactsV2Tests.test_changed_binary_missing_component_extra_asset_and_wrong_lock_rejected",
+      "path": "verification/research/test_installed_encabulator_candidate.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T08:additional_1",
+      "test_id": "test_provider_process_tree.ProviderProcessTreeAdmissionTests.test_no_environment_switch_can_enable_unsupported_process_execution",
+      "path": "verification/research/test_provider_process_tree.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T09:additional_1",
+      "test_id": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_receipt_rejects_source_or_authority_promotion",
+      "path": "verification/research/test_external_exp_enclosure.py",
+      "kind": "python",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    },
+    {
+      "id": "XC-T10:additional_1",
+      "test_id": "test_ct_budget_receiving.BudgetPort.test_literal_two_leg_window_receiver",
+      "path": "verification/research/test_ct_budget_receiving.py",
+      "kind": "receiving_lean",
+      "claim": "Additional mandatory receiving/source control; separate execution roles are retained."
+    }
+  ],
+  "reverse_consumers": [
+    {
+      "id": "zeta-opica-legacy",
+      "slices": [
+        "XC-T01"
+      ],
+      "dependency_keys": [
+        "source:ZP",
+        "source:Z",
+        "receiver:lock"
+      ],
+      "required_control_ids": [
+        "XC-T01:historical_pin_and_expected_type_replay",
+        "XC-T01:foreign_olean_rejected",
+        "XC-T01:changed_transitive_lock_rejected",
+        "XC-T01:policy_adapter_only_preserved"
+      ],
+      "native_evidence_required": "opica-historical:legacy_consumer",
+      "native_evidence_role": "legacy_consumer"
+    },
+    {
+      "id": "zeta-signed-gram-legacy",
+      "slices": [
+        "XC-T07",
+        "XC-T08"
+      ],
+      "dependency_keys": [
+        "source:ZE",
+        "source:E2",
+        "runtime:encabulator"
+      ],
+      "required_test_ids": [
+        "test_xcomp_provider_replay.ProviderReplayTests.test_gram_recipe_retains_distinct_historical_roles"
+      ],
+      "native_evidence_required": "Exact signed-Gram recipe ZE source replay; current-main or same-file bytes do not replace it.",
+      "native_evidence_role": "legacy_consumer"
+    }
+  ]
+}

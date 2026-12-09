@@ -1,0 +1,189 @@
+\section{Finite occupation proofs and exact absorbing and recurrent witnesses}\label{app:D}
+
+\subsection{The bounded-innovation strong law used by the finite chain}
+
+\begin{lemma}[Orthogonality, square times and interpolation]\label{lem:D-innovation}
+Let $(\mathcal F_t)$ be a filtration and let $D_t$ be a real $\mathcal F_{t+1}$-measurable random variable with $\E[D_t\mid\mathcal F_t]=0$, and suppose $|D_t|\le C$ almost surely for every $t$. For $S_n=\sum_{t<n}D_t$,
+\[
+ \E S_n=0,\qquad \E S_n^2=\sum_{t<n}\E D_t^2\le nC^2,
+ \qquad \frac{S_n}{n}\longrightarrow0\quad\text{almost surely}.
+\]
+\end{lemma}
+\begin{proof}
+For $i<j$, $D_i$ is measurable before $D_j$ is realized, so
+$\E[D_iD_j]=\E[D_i\E(D_j\mid\mathcal F_j)]=0$.
+Expanding the square proves the second-moment identity. Chebyshev's inequality at $n=k^2$ gives
+\[
+ \Prob(|S_{k^2}|>\varepsilon k^2)\le C^2/(\varepsilon^2k^2).
+\]
+The sum over $k$ is finite, so Borel--Cantelli gives convergence to zero along squares, first for rational $\varepsilon>0$ and then in the usual limit form. If $k^2\le n<(k+1)^2$, then
+$|S_n-S_{k^2}|\le C(2k+1)$.
+Divide by $n\ge k^2$ to fill every gap between square times. No independence of the increments is required.
+\end{proof}
+\src{PermanssonResearch/MultipleLimit/FiniteMarkovMartingaleOrthogonality.lean}{increment_pairwise_orthogonal};
+\src{PermanssonResearch/MultipleLimit/FiniteMarkovMartingaleVariance.lean}{canonical_martingale_second_moment_le_time};
+\src{PermanssonResearch/MultipleLimit/FiniteMarkovMartingaleSquareLaw.lean}{square_normalized_ae_tendsto_zero};
+\src{PermanssonResearch/MultipleLimit/FiniteMarkovInterpolation.lean}{partialSum_time_lipschitz}.
+
+For an actual canonical finite Markov path and a function $f$ with $|f|\le M$, the increment
+$D_t=f(Y_{t+1})-Kf(Y_t)$ has bound $2M$ and conditional mean zero. These facts follow from the canonical conditional transition, rather than an assumption that the observed states are independent. Summing gives the empirical stationarity residual
+\begin{equation}\label{eq:D-residual}
+ L_n(Kf-f)=\frac{f(Y_n)-f(Y_0)}n-\frac{S_n}n\longrightarrow0.
+\end{equation}
+On a finite state space it suffices to use all singleton indicators, so there is one probability-one event for every coordinate residual. If $L_{n_k}$ converges in the finite simplex to $\lambda$, \eqref{eq:D-residual} gives $\lambda K=\lambda$. On a closed irreducible class, uniqueness of its stationary law then forces every cluster point, and hence the entire empirical sequence, to equal that law. This is an alternative proof of the classwise step in Theorem~\ref{thm:C07-random-limit} that matches the source's coordinate and residual construction.
+\src{PermanssonResearch/MultipleLimit/FiniteOccupationTelescoping.lean}{occupationDrift_telescope};
+\src{PermanssonResearch/MultipleLimit/FiniteOccupationLimitFromResidual.lean}{tendsto_unique_stationary_of_residual};
+\src{PermanssonResearch/MultipleLimit/FiniteOccupationMeasureBridge.lean}{canonical_physical_occupation_ae_limit}.
+
+\subsection{Actual block hitting and absorbing endpoint laws}
+
+\begin{lemma}[Uniform block hitting]\label{lem:D-block}
+Let $K$ be a Markov kernel on a nonempty standard Borel state space, let $C$ be a measurable $K$-invariant set, and put $T_C=\inf\{t\ge0:Y_t\in C\}$. Assume that from every state under consideration, the probability of hitting $C$ within $m\ge1$ steps is at least $0<p\le1$. Assume this collection of states contains all states attainable before the hit. Then, for every such starting state $y$,
+\[
+ \Prob_y(T_C>km)\le(1-p)^k.
+\]
+In particular $T_C<\infty$ almost surely. If each point of $C$ is absorbing, the whole path is eventually constant at a measurable random endpoint $Z$, with $Z\in C$ almost surely.
+\end{lemma}
+\begin{proof}
+Condition on the realized history at date $km$ on the event of no previous hit. The stipulated lower bound applies to its last state, giving conditional probability at most $1-p$ of surviving another block outside $C$. Induction proves the bound. Its limit is zero. Once a pointwise absorbing state is reached, the canonical transition is its Dirac law at every subsequent step; intersecting the countably many resulting probability-one events gives permanent residence.
+\end{proof}
+The existence of an absorbing set alone does not imply this hitting premise: another closed class could remain outside it. The source's generic absorbing-family object therefore records eventual absorption as a separate proof obligation.
+\src{PermanssonResearch/MultipleLimit/AbsorbingFamily.lean}{HasAlmostSureAbsorption};
+\src{PermanssonResearch/MultipleLimit/KernelBlockSurvival.lean}{geometric_endpoint_power_of_absorbing_block};
+\src{PermanssonResearch/MultipleLimit/TypedAlmostSureAbsorption.lean}{canonical_almostSureAbsorption}.
+
+On every eventually constant path with endpoint $Z$, finite-prefix deletion gives $L_T\Rightarrow\delta_Z$. The endpoint is unique: two eventually constant values coincide after the maximum of their two stabilization dates. For the absorbing chain, choose a fixed $z_*\in Y$ and define $Z=Y_{T_C}$ on $\{T_C<\infty\}$, with $Z=z_*$ otherwise. This is measurable: for every measurable $D$, its inverse image is $\bigcup_{n\ge0}(\{T_C=n\}\cap\{Y_n\in D\})$, together with $\{T_C=\infty\}$ when $z_*\in D$. On the probability-one event of finite hitting and permanent absorption, this stopped coordinate is exactly the eventual endpoint. The argument remains valid for an uncountable endpoint set; pointwise measurability of the individual eventual-constancy events alone would not establish measurability of that selector. If its law is $\lambda$, then $\lambda(C)=1$ and
+\begin{equation}\label{eq:D-dirac-law}
+ \Law(\delta_Z)=(z\mapsto\delta_z)_\#\lambda.
+\end{equation}
+For a finite endpoint set this is $\sum_z\lambda(z)\delta_{\delta_z}$, and a descriptor sends it to $\sum_z\lambda(z)\delta_{\delta_{h(z)}}$. Distinct endpoints can have identical descriptors. Neither expression should be replaced by the averaged state law $\sum_z\lambda(z)\delta_z$ before evaluating a nonlinear occupation property.
+
+\subsection{Four Boolean states with two genuine random stages}
+
+\begin{proposition}[Typed four-state absorption]\label{prop:D-fourstate}
+Let $S=X=A=\{0,1\}$ and name the joint states
+\[
+ t=(0,0),\qquad u=(0,1),\qquad a=(1,0),\qquad b=(1,1).
+\]
+Let $\alpha$ choose each Boolean action with probability $1/2$. At $(u,0)$ the world transition chooses $x'=0$ with probability $1/3$ and $x'=1$ with probability $2/3$. At any other state-action input the world sets $x'=1$ if the current joint state is $t$, and otherwise preserves its current world bit. The update sets $s'=0$ at $t$, sets $s'=0$ at $(u,1)$, and sets $s'=1$ otherwise. The actual induced matrix, in the order $(t,u,a,b)$, is
+\begin{equation}\label{eq:D-four-matrix}
+ K=\begin{pmatrix}
+ 0&1&0&0\\
+ 0&1/2&1/6&1/3\\
+ 0&0&1&0\\
+ 0&0&0&1
+ \end{pmatrix}.
+\end{equation}
+From $u$, absorption by date $T$ has probability $1-2^{-T}$, with endpoint masses
+\begin{equation}\label{eq:D-endpoints}
+ \Prob_u(Y_T=a)=\tfrac13(1-2^{-T}),\qquad
+ \Prob_u(Y_T=b)=\tfrac23(1-2^{-T}).
+\end{equation}
+From $t$, these formulas hold at date $T+1$. Eventual absorption occurs almost surely, with endpoint probabilities $1/3$ and $2/3$ from either transient start. The empirical occupation limit has law
+\[
+ \tfrac13\delta_{\delta_a}+\tfrac23\delta_{\delta_b}.
+\]
+\end{proposition}
+\begin{proof}
+At $u$, action one keeps both state bits at $(0,1)$, contributing $1/2$ to the self-loop. Action zero changes the strategic bit to one and invokes the second world draw, contributing $(1/2)(1/3)=1/6$ to $a$ and $(1/2)(2/3)=1/3$ to $b$. At $t$ both actions give $u$; at $a,b$ both actions preserve the same absorbing joint state. This proves the matrix from the actual three-stage primitive, including its conditional dependence.
+
+If $s_T$ is the probability of still being at $u$, then $s_0=1$ and $s_{T+1}=s_T/2$, hence $s_T=2^{-T}$. The cumulative endpoint increments are $s_T/6$ and $s_T/3$. Their finite geometric sums give \eqref{eq:D-endpoints}. The initial deterministic step gives the $t$ formulas. Continuity from below turns the finite-horizon hitting probabilities into eventual hitting probabilities; absorbing continuation then proves the almost-sure terminal-state conclusion. Finally \eqref{eq:D-dirac-law} and finite-prefix deletion give the stated whole law of actual empirical limits.
+\end{proof}
+
+For example, hitting $\{a,b\}$ within two transitions has probability $1/2$ from $t$ and $3/4$ from $u$, while a start at $a$ or $b$ has hit already at time zero. Every finite-prefix rational recurrence is linked to the typed canonical law by an explicit encoding and equality of all induced singleton atoms. The arithmetic alone is not used as a substitute for that link.
+\src{PermanssonResearch/MultipleLimit/TypedStrategicWitness.lean}{inducedKernel_atom_entry};
+\src{PermanssonResearch/MultipleLimit/TypedStrategicWitness.lean}{inducedKernel_eq_rational_transport};
+\src{PermanssonResearch/MultipleLimit/ExactRationalAbsorption.lean}{hitting_u_closed};
+\src{PermanssonResearch/MultipleLimit/ExactRationalAbsorption.lean}{hitting_t_closed};
+\src{PermanssonResearch/MultipleLimit/TypedRandomLimitDistribution.lean}{complete_random_limit_law_closed}.
+
+The same construction also illustrates the initial-law mixture rule. If $\mu$ is any law on the four states, its eventual $a$ mass is
+$\mu(a)+[\mu(t)+\mu(u)]/3$, and its $b$ mass is
+$\mu(b)+2[\mu(t)+\mu(u)]/3$.
+This follows by conditioning on $Y_0$ and makes the full random-limit distribution explicit for all initial laws. A descriptor collapsing $a,b$ has a deterministic observed limit despite the random physical endpoint; an identity descriptor cannot have one common target on a basin reaching both endpoints.
+
+\subsection{Six states with a periodic and an aperiodic recurrent class}
+
+\begin{proposition}[The exact six-state integration]\label{prop:D-sixstate}
+In the order $(t,u,a_0,a_1,b_0,b_1)$, consider
+\begin{equation}\label{eq:D-six-matrix}
+ K=\begin{pmatrix}
+ 0&1&0&0&0&0\\
+ 0&1/2&1/6&0&1/3&0\\
+ 0&0&0&1&0&0\\
+ 0&0&1&0&0&0\\
+ 0&0&0&0&1/2&1/2\\
+ 0&0&0&0&1/4&3/4
+ \end{pmatrix}.
+\end{equation}
+Its recurrent classes are $A=\{a_0,a_1\}$ and $C=\{b_0,b_1\}$, with unique stationary laws
+\begin{equation}\label{eq:D-six-stationary}
+ \pi_A=\tfrac12\delta_{a_0}+\tfrac12\delta_{a_1},\qquad
+ \pi_C=\tfrac13\delta_{b_0}+\tfrac23\delta_{b_1}.
+\end{equation}
+From $t$ or $u$, the actual empirical limit is random with full law
+\begin{equation}\label{eq:D-six-random}
+ \Law(\Lambda)=\tfrac13\delta_{\pi_A}+\tfrac23\delta_{\pi_C}.
+\end{equation}
+From $a_0$, its one-time marginal at date $2n$ is $\delta_{a_0}$ and at date $2n+1$ is $\delta_{a_1}$, so these marginals have no weak limit, while its empirical law converges almost surely to $\pi_A$.
+
+Let the proper region be $B=Y\setminus\{t\}$, the basin $B_0=\{u,a_0\}$, and $h$ be false at $t,u$ and true on $A\cup C$. With counting reference measure and target $\delta_{\mathrm{true}}$, this is an original exact GR. Its sharp observed family is the singleton $\{\delta_{\mathrm{true}}\}$, whereas its physical sharp family on that basin is $\{\pi_A,\pi_C\}$. An identity descriptor on that same basin admits no single prescribed occupation target.
+\end{proposition}
+\begin{proof}
+The two bottom blocks are closed and irreducible. Class $A$ is a deterministic period-two cycle. Class $C$ has positive self-loops, and solving its stationarity equations gives $p=(1/2)p+(1/4)(1-p)$, hence $p=1/3$. Class $A$ gives equal masses. The states $t,u$ are transient; their first-entry probabilities into the two classes obey exactly the recurrence in Proposition~\ref{prop:D-fourstate}. Thus the actual class-selection weights are $1/3$ and $2/3$, after first deriving the finite-horizon event probabilities and taking their increasing limits. Theorem~\ref{thm:C07-random-limit} gives \eqref{eq:D-six-random}. The deterministic two-cycle proves the even/odd marginal formulas by induction. Two distinct constant subsequential limits exclude a full marginal limit.
+
+No transition from $B$ reaches $t$, so $B$ is invariant. Every basin path reaches one of the two recurrent classes almost surely and then has descriptor true forever. Consequently every admissible initial law has descriptor occupation target $\delta_{\mathrm{true}}$. The proper region has positive counting mass, $h$ takes both values on it, and the two basin starts have distinct complete path laws at time zero. These facts verify every original exact-GR gate. Both physical classes are reachable from $u$, so their two distinct stationary laws are in the physical sharp family. Their common Boolean pushforward gives its observed singleton. The necessity direction of Theorem~\ref{thm:C08-exactGR} rules out any identity-observed single target because it would have to equal both distinct probabilities in \eqref{eq:D-six-stationary}.
+\end{proof}
+
+The model is realized with singleton strategic memory and an action for each next state; the action row is the rational row of \eqref{eq:D-six-matrix}, while the world transition implements that action and the update preserves the singleton state. The equality with the induced typed kernel is proved on every atom. The relevant source endpoints are
+\src{PermanssonResearch/MultipleLimit/ExactSixStateFullRandomLaw.lean}{full_random_occupation_law_u};
+\src{PermanssonResearch/MultipleLimit/ExactSixStateFullRandomLaw.lean}{full_random_occupation_law_t};
+\src{PermanssonResearch/MultipleLimit/ExactSixStateObservedGR.lean}{observedExactGeneratedRegime};
+\src{PermanssonResearch/MultipleLimit/ExactSixStateC3Witness.lean}{identity_no_exactGR_for_any_target};
+\src{PermanssonResearch/MultipleLimit/ExactSixStateMarginalOscillation.lean}{a0_empirical_converges_piA}.
+
+The class quotient $q:Y\to\{t,u,A,C\}$ maps each recurrent block to its class label and leaves $t,u$ separate. Each row sum into a quotient fiber equals the row of the four-state matrix \eqref{eq:D-four-matrix}. Hence this is exact row lumping, and the generic kernel/path transport gives the quotient process. It makes $A,C$ absorbing even though neither underlying class is a singleton. The stationary laws push to $\delta_A,\delta_C$. The Boolean descriptor that further merges $t,u$ is not globally lumpable: from $t$ its next descriptor is false with probability one, whereas from $u$ it is false with probability $1/2$. This does not obstruct the asserted descriptor occupation limit.
+
+Closedness also proves that $A$ cannot graph-reach $C$ and $C$ cannot graph-reach $A$. The region or basin determines which classes matter: restricting a basin to states of $A$ removes $C$ as a possible selected class, while starting from $u$ retains both. A class outside the reachable family has exactly zero canonical selection mass for every initial law supported on that frozen basin, by the initial mixture identity.
+\src{PermanssonResearch/MultipleLimit/ExactSixStateQuotient.lean}{class_quotient_exact};
+\src{PermanssonResearch/MultipleLimit/ExactSixStateUnreachable.lean}{A_cannot_reach_B};
+\src{PermanssonResearch/MultipleLimit/FiniteBasinClassification.lean}{unreachable_class_mass_zero}.
+
+\subsection{Sparse target disruption, exact response and grounding}
+
+\begin{proposition}[Full and soft six-state constitutive responses]\label{prop:D-response}
+Keep the baseline, region, basin, descriptor and property $\psi(Q)=Q(A_h)$ of Proposition~\ref{prop:D-sixstate}. Change only the action rows at $u,a_0$ so that each points deterministically to $u$. The actual treated kernel has $u$ absorbing, its observed occupation limit from both comparison starts is $\delta_{\mathrm{false}}$, and its sharp observed family is precisely that singleton. The original relative uniform PR margin is one on $B_1=\{u,a_0\}$.
+
+For $0<\varepsilon<1$, instead make $u$ absorbing and replace only the row at $a_0$ by
+\begin{equation}\label{eq:D-soft}
+ \varepsilon\delta_u+(1-\varepsilon)\delta_{b_0}.
+\end{equation}
+Then the effects are one at $u$ and $\varepsilon$ at $a_0$, so the original uniform margin is exactly $\varepsilon$. Every such soft kernel has the same positive support, although its selection weights, path laws and margins vary with $\varepsilon$.
+\end{proposition}
+\begin{proof}
+In the full disruption, both starts are at $u$ after one transition and stay there forever. Since $h(u)$ is false, eventual permanent truth has treated probability zero and empirical descriptor target $\delta_{\mathrm{false}}$. Its baseline probability is one. Thus the effects and their minimum are one. The original proper region remains closed, but its former target is disrupted; the treated class selector is computed for the treated kernel, which now has the new closed singleton $\{u\}$.
+
+For \eqref{eq:D-soft}, starting at $u$ still gives treated property zero. Starting at $a_0$, the first transition reaches false absorbing $u$ with probability $\varepsilon$ or the all-true closed class $C$ with probability $1-\varepsilon$. Thus its treated property is $1-\varepsilon$, its effect is $\varepsilon$, and the two-point minimum is $\varepsilon$. The supports are identical for all $\varepsilon\in(0,1)$ because exactly those two probabilities are positive. The realized action changes leave the same world and update kernels fixed.
+\end{proof}
+
+The source has separately established original uniform PR for the rational values $\varepsilon=1/2$ and $\varepsilon=1/1000$, equality of their actual positive supports, and inequality of their actual $a_0$-to-$u$ atoms. The exact numerical margins follow from the displayed one-step proof; the named support theorem alone does not claim them.
+\src{PermanssonResearch/MultipleLimit/ExactSixStateTargetDisruption.lean}{intervention_world_fixed};
+\src{PermanssonResearch/MultipleLimit/SharpFamilyResponseWitness.lean}{disrupted_sharp_eq_false};
+\src{PermanssonResearch/MultipleLimit/ExactSixStateC8SupportWitness.lean}{same_intervened_positive_support};
+\src{PermanssonResearch/MultipleLimit/FiniteSupportCounterexamples.lean}{support_equal_but_actual_kernels_distinct}.
+
+For grounding, $h$ alone does not recover $B$: it labels the excluded state $t$ and included state $u$ identically. Freeze instead
+\[
+ g(y)=(\ind{y\in B},h(y))\in\{0,1\}^2.
+\]
+The first coordinate recovers region membership and the second recovers the descriptor. The event $A_h$ is exactly the inverse image under the coordinatewise relevance-path map of eventual permanent truth of the second coordinate. Therefore its probability factors through the same relevant-path functional for every probability law, and in particular for both baseline and actual interventions. This gives the original grounded relative PR theorem. The cited source concludes that predicate and does not obtain a confirmatory subclass by silently omitting its additional check. In this explicit example that check can also be verified directly: the two basin descriptors at time zero differ, so their descriptor Dirac laws differ. This is the original time-zero-allowing confirmatory criterion, not a forward-richness conclusion.
+\src{PermanssonResearch/MultipleLimit/GroundedC6Response.lean}{frozen_event_factors};
+\src{PermanssonResearch/MultipleLimit/GroundedC6Response.lean}{groundedRelativePR}.
+
+Finally, change the descriptor on the period-two class so that $h(a_0)\ne h(a_1)$. The class occupation still converges, now to a mixed Boolean probability, but neither eventual permanent truth nor eventual permanent falsehood occurs from that class. This validates the all-true-class test in Section~\ref{sec:C08}; a convergent empirical average or a positive frequency of truth is not the same property as eventual permanent truth.
+
+\subsection{Two elementary original-gate obstructions}
+
+A singleton joint state space has a stationary empirical law, but every descriptor is constant, so original Assumption~4.1 fails. Two distinct absorbing states instead have different terminal Dirac laws, excluding a common identity-observed target; a noninjective descriptor can merge their observed targets. The two obstructions concern different gates.
+\src{PermanssonResearch/MultipleLimit/RecurrentCounterexamples.lean}{no_original_assumption41_of_subsingleton};
+\src{PermanssonResearch/MultipleLimit/Counterexamples.lean}{no_universal_terminal_limit}.

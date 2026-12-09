@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:app:external-arithmetic:v2",
+  "title": "Independent exact external arithmetic candidate checks",
+  "$comment": "Structural schema only. encabulator_candidate_v2 enforces canonical rationals, exact domain intersection, original LP identity and coordinates, strict signed Gram mask/norm and all mathematical predicates. A checked candidate does not imply provider execution or receiving proof. Missing runtimes, overflow and timeouts never imply infeasibility.",
+  "$defs": {
+    "request": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ExternalArithmeticRequest.v2"
+            },
+            "operation": {
+              "const": "matrix_product"
+            },
+            "profile": {
+              "enum": [
+                "i64",
+                "i128",
+                "i128-to-i64",
+                "metered"
+              ]
+            },
+            "left": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 24,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 24,
+                "items": {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+                }
+              }
+            },
+            "right": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 24,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 24,
+                "items": {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "operation",
+            "profile",
+            "left",
+            "right"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ExternalArithmeticRequest.v2"
+            },
+            "operation": {
+              "const": "linear_program"
+            },
+            "original": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "format",
+            "operation",
+            "original"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ExternalArithmeticRequest.v2"
+            },
+            "operation": {
+              "const": "signed_gram"
+            },
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 24,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "left": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 24,
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+              }
+            },
+            "right": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 24,
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+              }
+            },
+            "coefficient": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]{0,255})(/[1-9][0-9]{0,255})?$"
+            },
+            "mask": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 24,
+              "items": {
+                "type": "boolean"
+              },
+              "contains": {
+                "const": true
+              }
+            },
+            "norm": {
+              "const": "euclidean_squared"
+            }
+          },
+          "required": [
+            "format",
+            "operation",
+            "labels",
+            "left",
+            "right",
+            "coefficient",
+            "mask",
+            "norm"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.ExternalArithmeticCheck.v2"
+        },
+        "status": {
+          "const": "INDEPENDENT_CANDIDATE_CHECKED"
+        },
+        "operation": {
+          "enum": [
+            "matrix_product",
+            "linear_program",
+            "signed_gram"
+          ]
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "candidate_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "result": {
+          "type": "object"
+        },
+        "authority": {
+          "type": "object",
+          "properties": {
+            "native_execution_observed": {
+              "const": false
+            },
+            "native_proof_verified": {
+              "const": false
+            },
+            "receiving_lean_executed": {
+              "const": false
+            },
+            "origin_authenticated": {
+              "const": false
+            },
+            "independent_math_certification": {
+              "const": false
+            },
+            "aggregate_enforcement_qualified": {
+              "const": false
+            },
+            "permission_to_execute": {
+              "const": false
+            },
+            "release_authorized": {
+              "const": false
+            }
+          },
+          "required": [
+            "native_execution_observed",
+            "native_proof_verified",
+            "receiving_lean_executed",
+            "origin_authenticated",
+            "independent_math_certification",
+            "aggregate_enforcement_qualified",
+            "permission_to_execute",
+            "release_authorized"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "format",
+        "status",
+        "operation",
+        "request_sha256",
+        "candidate_sha256",
+        "result",
+        "authority"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/receipt"
+    }
+  ]
+}

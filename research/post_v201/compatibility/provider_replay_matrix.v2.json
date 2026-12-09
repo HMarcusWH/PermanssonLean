@@ -1,113 +1,317 @@
 {
-  "format": "Permansson.Research.ProviderReplayMatrix.v2",
-  "operations": {
-    "ffbbp": {
-      "roots": {
-        "source": {
-          "role": "F_REPLAY40",
-          "repository": "HMarcusWH/FFBBP",
-          "commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
-          "tree": "5c0028f97585351d8604110c0b97fda9c2197f6d"
-        }
-      },
-      "environment": "ffbbp",
-      "historical_reference": "ffbbp",
-      "mode": "external_source_replay_candidate",
-      "receiver_proof_required_for_local_authority": true,
-      "new_replay_qualified": false
-    },
-    "opica": {
-      "roots": {
-        "source": {
-          "role": "ZP",
-          "repository": "HMarcusWH/PermanssonLean",
-          "commit": "17c315f7df7abf457eb94d393bd526d46da6f6f4",
-          "tree": "1bd1c31a67d28c97b82d6234d6c013b31336a0fd"
+  "schema": "Permansson.SelectedReplayMatrix.v2",
+  "reference_sha256": "3be97ecfd9b1e0f7d4587165cae399f34060da9d42290f93910be5dd254ee9ed",
+  "scenarios": [
+    {
+      "operation": "ffbbp",
+      "source_commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
+      "source_tree": "5c0028f97585351d8604110c0b97fda9c2197f6d",
+      "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "scope": "SELECTED_FFBBP_SOURCE_PROOFS",
+      "imported_modules": 1483,
+      "imported_objects_sha256": "d8a3b2036e0be624811839114d8b1d71442ecd3757e04973552dcb53afc06c3b",
+      "fresh_source_count": 15,
+      "common_input_sha256": "ecf66cd5f353d38d3f5106d2d8c87bef9ed2f97e5e4cd5f270c573c1dac80f92",
+      "template_sha256": "e5d88d92e8b5389fa98f44c6eb722779a70987a0d248454c30a833f1b3705349",
+      "audit_stdout_sha256": "7572be7e4ad6814c4bec03d72d35594dff9eef3177bef9ed99304398825d3dc7",
+      "exports": [
+        {
+          "declaration": "FFBBP.FiniteLaw.normalizationExists",
+          "type_sha256": "6e9ec653bdc8d48d38493456e53c120d3e03285409f73c445dcffb9d427b8194",
+          "proof_sha256": "d0da1ffeb2a3cf9aeb04b99333713515977aea474bc048db8cd13d6e216a1852",
+          "axioms": []
         },
-        "host": {
-          "role": "Z",
-          "repository": "HMarcusWH/zeta-23-lean",
-          "commit": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
-          "tree": "89aef9e06243f00bd8c904f26c28a6906a3539d9"
-        }
-      },
-      "environment": "opica",
-      "historical_reference": "opica",
-      "mode": "external_source_replay_candidate",
-      "receiver_proof_required_for_local_authority": true,
-      "new_replay_qualified": false
-    },
-    "portable-linear": {
-      "roots": {
-        "source": {
-          "role": "ZE",
-          "repository": "HMarcusWH/zeta-23-lean",
-          "commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
-          "tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2"
+        {
+          "declaration": "FFBBP.FiniteLaw.conditionProbability",
+          "type_sha256": "1f56389fd0f2f5037457a637b640e882f25854ca6fac93992a63482a310acf09",
+          "proof_sha256": "9745493fc9883b2f1123b5fefe3c7c65f965c1bc6026e39c2ed8f5938938a598",
+          "axioms": []
         },
-        "host": {
-          "role": "E2",
-          "repository": "HMarcusWH/Riemann-Encabulator-2",
-          "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
-          "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
-        }
-      },
-      "environment": "signed-gram",
-      "historical_reference": "portable-linear",
-      "mode": "external_source_replay_candidate",
-      "receiver_proof_required_for_local_authority": true,
-      "new_replay_qualified": false
-    },
-    "signed-gram": {
-      "roots": {
-        "source": {
-          "role": "ZE",
-          "repository": "HMarcusWH/zeta-23-lean",
-          "commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
-          "tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2"
+        {
+          "declaration": "FFBBP.FiniteLaw.nullConditionRejected",
+          "type_sha256": "ec336ce8fdea2cf142c2b9039e412a1fbe3f58ebf3dfa1e82aa2d2f408db3837",
+          "proof_sha256": "b74cd56b460e49d409829724bf6cb95c5e9fa408fa85778732e2340be4cc63b8",
+          "axioms": []
         },
-        "host": {
-          "role": "E2",
-          "repository": "HMarcusWH/Riemann-Encabulator-2",
-          "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
-          "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+        {
+          "declaration": "FFBBP.FiniteChannels.channelOnEvent",
+          "type_sha256": "5820626b7d52e7a4f66b59c0fd43f8001389cf633f903a63426d59378abd1482",
+          "proof_sha256": "7bf4058cfcab42331620782338a77b1200fa506539d24517a42b83a87a528042",
+          "axioms": []
+        },
+        {
+          "declaration": "FFBBP.FiniteVariation.variationHalfL1",
+          "type_sha256": "bbe1ceba55055e5f22ab07c049983723f81dd13799fe61bb47e39efbff3ffd58",
+          "proof_sha256": "e20a66e17f5d8575a5851e8e50d403e22385145b6bf39350eee6273fa6a65799",
+          "axioms": []
+        },
+        {
+          "declaration": "CountAudit.selected",
+          "type_sha256": "087fc7ec615f745690f82c49bac20e27020afefe733f269b8c2e3c3819040e0a",
+          "proof_sha256": "e125086ce183ea3df499948fe16caf0ec59d160566e8f6ed4a09168fb4c8de6c",
+          "axioms": []
         }
-      },
-      "environment": "signed-gram",
-      "historical_reference": "signed-gram",
-      "mode": "external_source_replay_candidate",
-      "receiver_proof_required_for_local_authority": true,
-      "new_replay_qualified": false
+      ],
+      "record_role": "EXPECTED_HISTORICAL_REFERENCE_NOT_FRESH_EXECUTION"
     },
-    "encabulator-native": {
-      "roots": {
+    {
+      "operation": "portable-linear",
+      "source_commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+      "source_tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2",
+      "compiler": "Lean (version 4.33.0-rc2, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+      "scope": "PORTABLE_LINEAR_TYPED_PREDICATES",
+      "host_commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "imported_modules": 2506,
+      "imported_objects_sha256": "02968ea68633adf1bab5d53352c985426ca97f3abfda74750ac2433471e47299",
+      "template_sha256": "1fbf50114be85f62ed4d62cbe7f3f58cccf4198138169839e495410c9214f7a0",
+      "audit_stdout_sha256": "c7f09e8cb4800161d4bd914f3c5bfddbb247ff36585266fd85c6c1c623878a6e",
+      "exports": [
+        {
+          "declaration": "Encabulator.PortableLinear.optimal_sound",
+          "type_sha256": "258795963593018c366d20ac2adb625c81746dd0c8afc4eaaa1cd9890b99f414",
+          "proof_sha256": "ee31de205a9ab71343af4ac1a912afe80b8bbd37b7298fc6a552116de5b33493",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Encabulator.PortableLinear.farkas_sound",
+          "type_sha256": "954ec61a1f1a826ee231363b730da2e51ca8ec631407682bb695a5e7d7e0010f",
+          "proof_sha256": "d629807f8582c219b2df48c9622c6bdcd250573df295a240462e994249e7e9e0",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "LinearAudit.exampleChecks",
+          "type_sha256": "8e9c04ea0969c2e54d0794e291aa330cc41dceebca9407c3acdf1d648a924435",
+          "proof_sha256": "9ea638296a8ffc2c2e09b9ecf50799d0d9728796040bce9303fa53586b1ed3e6",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "record_role": "EXPECTED_HISTORICAL_REFERENCE_NOT_FRESH_EXECUTION"
+    },
+    {
+      "operation": "signed-gram",
+      "source_commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+      "source_tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2",
+      "compiler": "Lean (version 4.33.0-rc2, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+      "scope": "SELECTED_SIGNED_GRAM_COMPONENT",
+      "host_commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "imported_modules": 4640,
+      "imported_objects_sha256": "46cedf5f4841ea6a9a8fe541830e2108ae52b6062aea0bb7cbbb336d53935886",
+      "audit_stdout_sha256": "b042ec8e3d8dd1f0ce94c1f77976afcf755181b1de0c89b6449320d49a6140c3",
+      "exports": [
+        {
+          "declaration": "Encabulator.SignedGram.check_sound",
+          "type_sha256": "e9129f77d7e6bb6f0edf184d657aac2207a515f302a417bf8a6179c6e701a922",
+          "proof_sha256": "d0c1a3b81670ceca83b54691a74a6cc0000a0fa5d3205fad3b6681fddd16dcf1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "EncabulatorConsumer.premiseAccepted",
+          "type_sha256": "68603007648eab43d6a708f57f4773df1388d902901f5bb0b974d65e1fbc2a26",
+          "proof_sha256": "6f01f2dfb446e3c2d44819adfeb370a0912c1fb9ae732be42f512d9117dd9b75",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "EncabulatorConsumer.checked",
+          "type_sha256": "b683a78cfca48944f26c27949524b6227329694cf7d9ecf8c8828e33d2ee226e",
+          "proof_sha256": "2c04f3beb31151747111c193afe9d56d111ae0fe3be59868f9bdc19fd53b8b10",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "frozen_goal_sha256": "7d43c0f804aff0a4d23d4c86b7174dc27f267b8f4ac7b4bc33f1d2b7ef2d4d23",
+      "frozen_proof_sha256": "565b6f1a2e6f46fbcfdd01617287cc96540952e941c45b8fc69d2abbdf5134b3",
+      "original_recipe_trust": 0,
+      "original_checker_source_sha256": "47446839b4c32d7f44e603a9f535afa2b00c09af0956f4a595e27332e36bbe3d",
+      "node_sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+      "fresh_zeta_source_count": 15,
+      "record_role": "EXPECTED_HISTORICAL_REFERENCE_NOT_FRESH_EXECUTION"
+    },
+    {
+      "operation": "opica",
+      "source_commit": "17c315f7df7abf457eb94d393bd526d46da6f6f4",
+      "source_tree": "1bd1c31a67d28c97b82d6234d6c013b31336a0fd",
+      "compiler": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+      "scope": "HISTORICAL_OPICA_POLICY_ADAPTER",
+      "imported_objects_sha256": "971e0c95732a9a49c67b12c580e2645691095a528f5e37f0dc51e23a22c58ce5",
+      "host_commit": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+      "fresh_source_count": 47,
+      "imported_modules": 5233,
+      "selected_apis": [
+        "PermanssonResearch.ReverseSolver.FiniteMonitor.computedValue_eq_value",
+        "PermanssonResearch.ReverseSolver.FiniteMonitor.leastMaximizingControl_spec",
+        "PermanssonResearch.ReverseSolver.FiniteMonitor.computedMaximizer_attains"
+      ],
+      "audit_stdout_sha256": "549fae8dd657f37bd35c643bf0b07fdaacb38484c7a21bc351e3d34cd5906ace",
+      "template_sha256": "1bb0ecd41edf0090fe55acd1fd8249299834b7a5453ad48c39a20ab68786f647",
+      "exports": [
+        {
+          "declaration": "PermanssonResearch.ReverseSolver.FiniteMonitor.computedValue_eq_value",
+          "type_sha256": "1bc92bdcd7486083006c93bad1b606a9bffb1a6a9c121042c359324b4713713f",
+          "proof_sha256": "fe14269fa6ad3c9eb265e46d2acc3b0145ade47fd26009f35ec06225e5c334c0",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "PermanssonResearch.ReverseSolver.FiniteMonitor.leastMaximizingControl_spec",
+          "type_sha256": "80cdd3c15bbace4d304dc58818acb0aa5200bf303c652a492af1b33a74b2f50a",
+          "proof_sha256": "c98de45a5e758bd573a8a402fa605eeb09d7dd0f861d3ef3a7febfdecb7cd0fb",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "PermanssonResearch.ReverseSolver.FiniteMonitor.computedMaximizer_attains",
+          "type_sha256": "d77bca11d75f13790b7d04bc7f667248915b0679a31579f03896f2f69b2b533a",
+          "proof_sha256": "1f18dfb92db7905d32520daa664c7745f5f627eea53f90be0779d4453b170374",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "inspection": "The historical producer and independent verifier ran first. The final wrapper then rechecked their emitted objects, source scope, status and authority.",
+      "historical_native_status": "ADMITTED_SELECTED_APIS_ONLY",
+      "record_role": "EXPECTED_HISTORICAL_REFERENCE_NOT_FRESH_EXECUTION"
+    },
+    {
+      "operation": "encabulator-native",
+      "scope": "NATIVE_ARITHMETIC_AND_CONDITIONAL",
+      "measured_receiver": {
+        "accepted_release": "d8a4ffb5b63eb9359a4c0af9134b4f9a3c529618",
+        "base_sha": null,
+        "checked_sha": "1c3439d14492db0e918819a6d514c711810d17e7",
+        "checked_tree": "01107487e262d6ebacb0bf07b5e9c70ee9ea0a65",
+        "event": "local",
+        "event_sha256": null,
+        "head_sha": null,
+        "pr_number": null,
+        "repository": "HMarcusWH/PermanssonLean",
+        "run_attempt": null,
+        "run_id": null,
+        "scope": "canonical_commit_objects"
+      },
+      "qualification_sha256": "89f1c8332c076305afe87e8cea4588521c5cddc8f4141f7785011252101c18bd",
+      "native_result_sha256": "0c573278dfd2df272b06de6cbef5ea71cf26ab8303932cae6434ba81bf80eb68",
+      "scope_sha256": "0dd7891545035dfa5a4f157bf7b0fc13b51c9f1ff36627fcb7f4b2f4e64cbad9",
+      "provenance": {
         "v1": {
-          "role": "E1",
-          "repository": "HMarcusWH/Riemann-Encabulator",
           "commit": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
           "tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314"
         },
         "v2": {
-          "role": "E2",
-          "repository": "HMarcusWH/Riemann-Encabulator-2",
           "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
           "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+        },
+        "driver_lock_sha256": "8efd1416cdc08893ece074582dac82d1ca589a574c16b9f1be1ab2a0abfd358c",
+        "driver_sha256": "aaa72abaad77d9f2f23ac8aefcfaf4131131d15117e1b1acfe8ced88632baea5",
+        "driver_sources": {
+          "Cargo.toml": "bec2297ef05e8651cf4ba1db2a1073afecd6140dbab5c3b5ea8694d2ef17b136",
+          "certify.mjs": "83d62cf4b6915730d3be74bfc3f1e6dcef036cbda355b73e7eebda16e1aa964a",
+          "matrix.rs": "9864e4c0493043aa2eff401b86dd7386244822185c7d849b4c845a8a0d4fd548",
+          "sdk.py": "19399f7e92d7e17bdd3345d9fc7f074638a17ba54529f50018437d14f618abc1"
+        },
+        "node": "v24.22.3",
+        "node_sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "python_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+        "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "rustc_sha256": "f8d033fd72e878ec60493788c8bffec2e6c154dcab6f0cb4c145af8ada26a7ed",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "verifier_sha256": "d8266a5d79ff06b9beed48133ee0b60f370c98e825abd68db107de9697f1292c",
+        "verifier_lock_sha256": "8ee9884d9bc0afb80e73cdf91402641434fae0eede7da65c2142da414f87ee34"
+      },
+      "typed_receipts": {
+        "gram_closed": {
+          "mode": "native_closed",
+          "format": "riemann-encabulator/verification-receipt-v1",
+          "status": "established",
+          "goalSha256": "7d43c0f804aff0a4d23d4c86b7174dc27f267b8f4ac7b4bc33f1d2b7ef2d4d23",
+          "proofSha256": "565b6f1a2e6f46fbcfdd01617287cc96540952e941c45b8fc69d2abbdf5134b3",
+          "registrySha256": "4734797b430cff70c3afdaa909b995d2fff2060d1bdf0d8bda492e51fa21b811",
+          "policySha256": "e91144fe3d78b527135af6a86240f4c44422dd3be979e752dbdaa7f2f01720be",
+          "used_antecedents": []
+        },
+        "closed_replay": {
+          "mode": "native_closed",
+          "format": "riemann-encabulator/conditional-receipt-v1",
+          "status": "established",
+          "goalSha256": "6d60256343ad4aad8cb5b6d8c90fe2022c030a36bffb89371707f5837610436e",
+          "proofSha256": "3f988152653d004ed52afe6e647f15202b9c82c545978d93c9ea7bc7165c9c7b",
+          "registrySha256": "070eb520e32bd5016e8922afbdd6fb72318427b17b046837296955916b3a7e3b",
+          "policySha256": "0436e5c566df091964be7e843a40d83230a0cc056c41bb2512d0531028bd0df5",
+          "used_antecedents": []
+        },
+        "conditional": {
+          "mode": "native_conditional",
+          "format": "riemann-encabulator/conditional-receipt-v1",
+          "status": "conditional",
+          "goalSha256": "7873ee4a2f16d6fe2273c8b8bb101fbbf99613e92f833eeb1a3447ec67158c96",
+          "proofSha256": "842947d3ddee72c0f86890085fca0e993c2bde1b538e40f80cc0a184c31afd73",
+          "registrySha256": "070eb520e32bd5016e8922afbdd6fb72318427b17b046837296955916b3a7e3b",
+          "policySha256": "eb1584d9b9821e2ded966ff601f6e34927569f0a297ed8d3d5015c0da7bc7f8c",
+          "used_antecedents": [
+            0,
+            1
+          ]
         }
       },
-      "environment": null,
-      "historical_reference": "encabulator-native",
-      "mode": "native_exact_candidate",
-      "receiver_proof_required_for_local_authority": true,
-      "new_replay_qualified": false
+      "conditional_used": {
+        "antecedent_0": "d8cdf4d415b7141cc10799392db5635793fd8e18aadae2bff3d7d8c457221c13",
+        "antecedent_1": "60978ad911a7e1d861808424427f9c393060abcad549b1c97fb7c475f3f924dc"
+      },
+      "release_authority": false,
+      "independent_acceptance": false,
+      "record_role": "EXPECTED_HISTORICAL_REFERENCE_NOT_FRESH_EXECUTION"
     }
+  ],
+  "receiver_correspondence": {
+    "operation": "receiver-counts",
+    "declaration": "PermanssonResearch.Compatibility.SelectedCounts.selected",
+    "actual_module_sha256": "51ea070fd12da0d2c4552f0eb32c625dd01133e38851ccb1d781376d8d3a66d4",
+    "common_input_sha256": "ecf66cd5f353d38d3f5106d2d8c87bef9ed2f97e5e4cd5f270c573c1dac80f92",
+    "compiled_object_sha256": "d5c2dfde1038c85f0ef3bf24a1d5e7dfa4d94d3cfe64b208559dc8efc0d6e181",
+    "audit_stdout_sha256": "d46c7fbff550f6597a24a3603458a3038eb935824dc0e33c987854bc298c6940",
+    "type_sha256": "93e703998118f7ff83e51133428c451f6d71e037d6b0e4efbc8c8a14d29d2800",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "universes": []
   },
-  "receiving_count": {
-    "module": "PermanssonResearch.Compatibility.FFBBPSelectedCounts",
-    "probe": "verification/research/xcomp/ReceiverCountAudit.lean",
-    "authority": "SEPARATE_RECEIVING_PROOF_REQUIRED",
-    "qualified": false
-  },
-  "new_ffbbp_theorem_admission": false,
-  "redistribution_authorized": false,
-  "production_activation": false
+  "receiving_theorem_separate": true,
+  "RH": "OPEN",
+  "Step4": "OPEN",
+  "no_foreign_objects_in_receiver": true,
+  "new_ffbbp_theorem_scopes_enabled": false,
+  "release_authorized": false
 }
