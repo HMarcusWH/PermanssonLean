@@ -1,0 +1,73 @@
+{
+  "format": "Permansson.Research.GeneralizedCandidateRequest.v1",
+  "capability": "history_quotient",
+  "mode": "exact",
+  "subject": {
+    "profile": "finite.intervention_history_quotient.numeric.candidate.v1",
+    "states": [
+      "a",
+      "b"
+    ],
+    "marks": [
+      "0",
+      "1"
+    ],
+    "labels": [
+      "baseline",
+      "treat"
+    ],
+    "baseline": "baseline",
+    "initial": {
+      "a": "1/2",
+      "b": "1/2"
+    },
+    "readouts": {
+      "a": "r",
+      "b": "r"
+    },
+    "stage": 0,
+    "horizon": 1,
+    "pair": [
+      "a",
+      "b"
+    ],
+    "comparison": [
+      "a",
+      "b"
+    ],
+    "rows": {
+      "baseline": {
+        "a": [
+          [
+            "0",
+            "a",
+            "1"
+          ]
+        ],
+        "b": [
+          [
+            "0",
+            "b",
+            "1"
+          ]
+        ]
+      },
+      "treat": {
+        "a": [
+          [
+            "0",
+            "a",
+            "1"
+          ]
+        ],
+        "b": [
+          [
+            "1",
+            "b",
+            "1"
+          ]
+        ]
+      }
+    }
+  }
+}
