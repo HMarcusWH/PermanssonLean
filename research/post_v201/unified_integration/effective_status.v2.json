@@ -1,0 +1,1389 @@
+{
+  "format": "Permansson.Research.UnifiedEffectiveStatus.v2",
+  "baseline": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+  "old_workspace": "SOURCE_NOT_RECOVERED",
+  "planning_source": "workorders.v2.library.json",
+  "previous_reports_not_execution_evidence": true,
+  "independent_acceptance": false,
+  "production_activation": false,
+  "publication_authorized": false,
+  "packages": [
+    {
+      "id": "I00",
+      "prior_report": "REPORTED_PARTIAL",
+      "source_recovered": false,
+      "current_status": "RECOVERY_BASELINE_OBSERVED_LOCAL_REPLAY_PENDING",
+      "depends_on": [],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I00.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I00.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I00.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I00.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I00.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I01",
+      "prior_report": "REPORTED_PARTIAL",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I00"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I01.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I01.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I01.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I01.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I01.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "prior_report": "REPORTED_PARTIAL",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I00",
+        "I01"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I02.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I02.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I02.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I02.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I02.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I02.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I03",
+      "prior_report": "REPORTED_PARTIAL",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I02"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I03.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I03.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I03.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I03.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I03.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I03.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "prior_report": "REPORTED_PREPARATION",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I01",
+        "I02",
+        "I03"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I04.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I04.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I04.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I04.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I04.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I04.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I05",
+      "prior_report": "REPORTED_PARTIAL_ENV_BLOCKED",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I00",
+        "I02"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I05.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I05.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I05.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I05.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I05.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I05.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I05.D07",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I06",
+      "prior_report": "REPORTED_PREPARATION",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I02",
+        "I03",
+        "I04",
+        "I05"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I06.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I06.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I06.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I06.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I06.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I06.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I06.D07",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I07",
+      "prior_report": "REPORTED_PARTIAL",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I02",
+        "I04",
+        "I05"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I07.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I07.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I07.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I07.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I07.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I07.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I08",
+      "prior_report": "REPORTED_PARTIAL",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I02",
+        "I04"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I08.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I08.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I08.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I08.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I08.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I08.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I09",
+      "prior_report": "REPORTED_PREPARATION",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I03",
+        "I04",
+        "I08"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I09.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I09.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I09.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I09.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I09.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I09.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I09.D07",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I10",
+      "prior_report": "REPORTED_PREPARATION",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I03",
+        "I04",
+        "I08",
+        "I09"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I10.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I10.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I10.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I10.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I10.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I10.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I10.D07",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I11",
+      "prior_report": "REPORTED_PARTIAL",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I02",
+        "I03",
+        "I05",
+        "I09"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I11.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I11.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I11.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I11.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I11.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I11.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I12",
+      "prior_report": "RECEIVING_PROOF_OUTSTANDING",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I03",
+        "I05",
+        "I06",
+        "I11"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I12.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I12.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I12.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I12.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I12.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I12.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I12.D07",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I13",
+      "prior_report": "RECEIVING_PROOF_OUTSTANDING",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I07",
+        "I11",
+        "I12"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I13.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I13.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I13.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I13.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I13.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I13.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I14",
+      "prior_report": "REPORTED_PREPARATION",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I03",
+        "I09"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I14.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I14.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I14.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I14.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I14.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I14.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I15",
+      "prior_report": "RECEIVING_PROOF_OUTSTANDING",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I03",
+        "I09",
+        "I11"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I15.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I15.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I15.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I15.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I15.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I15.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I16",
+      "prior_report": "RECEIVING_PROOF_OUTSTANDING",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I03",
+        "I10"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I16.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I16.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I16.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I16.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I16.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I16.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I16.D07",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I17",
+      "prior_report": "REPORTED_PARTIAL",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I03",
+        "I05",
+        "I12"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I17.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I17.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I17.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I17.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I17.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I17.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I18",
+      "prior_report": "REPORTED_PREPARATION",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I03",
+        "I15"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I18.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I18.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I18.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I18.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I18.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I18.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I19",
+      "prior_report": "REPORTED_PARTIAL",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I00",
+        "I02"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I19.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I19.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I19.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I19.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I19.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I19.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I20",
+      "prior_report": "REPORTED_PARTIAL",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I03",
+        "I05",
+        "I06",
+        "I08",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I17",
+        "I18",
+        "I19"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I20.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I20.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I20.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I20.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I20.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I20.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I21",
+      "prior_report": "REPORTED_PREPARATION",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I05",
+        "I20"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I21.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I21.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I21.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I21.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I21.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I21.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I21.D07",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I22",
+      "prior_report": "NO_COMPLETION_EVIDENCE",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I04",
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "I10",
+        "I12",
+        "I13",
+        "I20",
+        "I21"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I22.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I22.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I22.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I22.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I22.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I22.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I22.D07",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I23",
+      "prior_report": "NO_COMPLETION_EVIDENCE",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I00",
+        "I20",
+        "I21"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I23.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I23.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I23.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I23.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I23.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I23.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I24",
+      "prior_report": "NO_COMPLETION_EVIDENCE",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I00",
+        "I03"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I24.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I24.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I24.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I24.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I24.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I24.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I25",
+      "prior_report": "NO_COMPLETION_EVIDENCE",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I00",
+        "I01"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I25.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I25.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I25.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I25.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I25.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I26",
+      "prior_report": "REPORTED_PREPARATION",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I18",
+        "I19",
+        "I20",
+        "I22",
+        "I24",
+        "I25"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I26.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I26.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I26.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I26.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I26.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I26.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I27",
+      "prior_report": "NO_COMPLETION_EVIDENCE",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I00",
+        "I21",
+        "I22",
+        "I23",
+        "I24",
+        "I25",
+        "I26"
+      ],
+      "optional_research": false,
+      "controls": [
+        {
+          "id": "I27.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I27.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I27.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I27.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I27.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I27.D06",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I28",
+      "prior_report": "RESEARCH_GATED",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I00",
+        "I13"
+      ],
+      "optional_research": true,
+      "controls": [
+        {
+          "id": "I28.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I28.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I28.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I28.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I29",
+      "prior_report": "RESEARCH_GATED",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I00",
+        "I15"
+      ],
+      "optional_research": true,
+      "controls": [
+        {
+          "id": "I29.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I29.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I29.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I29.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    },
+    {
+      "id": "I30",
+      "prior_report": "RESEARCH_GATED",
+      "source_recovered": false,
+      "current_status": "NOT_RECONSTRUCTED",
+      "depends_on": [
+        "I00",
+        "I16",
+        "I06"
+      ],
+      "optional_research": true,
+      "controls": [
+        {
+          "id": "I30.D01",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I30.D02",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I30.D03",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I30.D04",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        },
+        {
+          "id": "I30.D05",
+          "status": "NOT_EXECUTED",
+          "test_ids": []
+        }
+      ]
+    }
+  ]
+}
