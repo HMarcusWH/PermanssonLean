@@ -5,6 +5,7 @@ from copy import deepcopy
 from hashlib import sha256
 from importlib.resources import files
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -81,7 +82,7 @@ class NonfiniteEvidenceV2Tests(unittest.TestCase):
 
     def test_literal_source_paths_and_source_contexts_are_recorded(self):
         data, _ = evidence.catalog()
-        root = Path(__file__).resolve().parents[4]
+        root = Path(os.environ.get("PERMANSSON_SOURCE_ROOT", Path(__file__).resolve().parents[4])).resolve()
         for row in data["entries"]:
             raw = (root / row["source"]["path"]).read_bytes()
             self.assertEqual(sha256(raw).hexdigest(), row["source"]["sha256"])

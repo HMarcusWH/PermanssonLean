@@ -1,0 +1,479 @@
+{
+  "format": "Permansson.XComp.PinnedNodeObservation.v2",
+  "observer": {
+    "path": "verification/research/xcomp/node_observe_v2.py",
+    "sha256": "e5b0bf30edc9f35aed2d6f231ba8c089884841b28902b43f45234ad4677a04f8"
+  },
+  "receiver_working_files": {
+    "research/post_v201/compatibility/finite_law.py": "5b603ae57bb8bd4b7c0c29e25cc831f85cbf68de3f798756e068740c57a8b022",
+    "research/post_v201/compatibility/wire.py": "680af3841e0d721a3eea869817fee05a66c5e9b58b3617399e2e954aed26dec2",
+    "research/post_v201/compatibility/authority.py": "be23a788c0596f5839d7b76e7705ca3512d98c19bd7f303b48cb03e65232c234",
+    "apps/permansson/application-successor/src/permansson_app/__init__.py": "71c4ca36f2835e22cefb09df6717d6d51fac5892bbd5af99f67b896e7183301c",
+    "apps/permansson/application-successor/src/permansson_app/engines/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "apps/permansson/application-successor/src/permansson_app/errors.py": "3451809364c06d3140f29518197cca069e055f27b9a7400d00eee34a99ffbd62",
+    "apps/permansson/application-successor/src/permansson_app/identity.py": "21a59b8315256b78aafc654dff534b308607fcacc2f132e9c7a3397c59165cd4",
+    "apps/permansson/application-successor/src/permansson_app/finite_world.py": "6e823d6964de705d2e50ae8504e67a3da78bf8013a15a0c7462e3f27c9414030",
+    "apps/permansson/application-successor/src/permansson_app/engines/lp_types.py": "e80ff5d9977038859559addddd6ad1159ab014c11fd7ec655787451ee1fae823",
+    "apps/permansson/application-successor/src/permansson_app/receipts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "apps/permansson/application-successor/src/permansson_app/receipts/lp.py": "9fbd4d3c2784873a408e49e91634e2f61c4f66179f8983725e3e105623929064",
+    "research/post_v201/compatibility/external_lp.py": "97ee6f9e97098b836ac8644fcc68ca8377fa2e976fd2b6849f7432be5fa4bef0",
+    "research/post_v201/compatibility/encabulator_native.py": "b28e7531fec72a65f1854cfe15e4ac9c0a5b9b0c39bb64e2fb33d1bb1750ebef",
+    "research/post_v201/compatibility/encabulator_qualification.py": "8ec16ab78f0634d10174db12a4bade2228b467fb5fc564cdced0a36d31a07a33",
+    "apps/permansson/application-successor/src/permansson_app/federation/__init__.py": "4d03bfe268f6b678f86e9e8aa31d7b6f531fc199d86e3de55c0593ffa4272f8c",
+    "apps/permansson/application-successor/src/permansson_app/strict_json.py": "a31e0623426c73c6380bf3aa8f61fefb553fe1f80f2f9e9b43b13b84e6100ad6",
+    "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py": "596ba4ed6a7a3988db8ab86853ce3a8659dc0dcde96aaa4be548da9dcf01800e",
+    "apps/permansson/application-successor/src/permansson_app/federation/encabulator_candidate_v2.py": "9878804530d24dba0a8edd9bd2d66d73a6a151274d06f117782ee02604c7119f",
+    "research/post_v201/compatibility/native/certify.mjs": "83d62cf4b6915730d3be74bfc3f1e6dcef036cbda355b73e7eebda16e1aa964a"
+  },
+  "python": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+  },
+  "scope": "NODE_PLANNER_NODE_VERIFIER_PYTHON_REFERENCE_AND_RECEIVER_NUMERIC_ONLY",
+  "provider": {
+    "repository": "HMarcusWH/Riemann-Encabulator-2",
+    "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+    "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+  },
+  "node": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "version": "v24.22.3",
+    "sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa"
+  },
+  "source_inventory_sha256": "5388173d3c6fdce38e902d992c1daafce74d68abf7c7631efd2581aa79a18a58",
+  "receiver_head": "4ca5308dbd9f8749dee6391de19542b58425f8ad",
+  "receiver_clean": false,
+  "results": [
+    {
+      "id": "maximize",
+      "status": "NATIVE_NODE_AND_REFERENCE_VERIFIED",
+      "original_objective": "2",
+      "proof_sha256": "73368db46159bb60ffba2751f2a72f6772d1a4385b7de09aae8949f2a2e8a44a",
+      "goal_sha256": "4780af0e7f403fb53062054e37244e96c399871b1791ebb13dfcd8a64dca56f2",
+      "node_verifier_result_sha256": "bfd2ba3123acf5af6e4e2d3396f61a7901647bea6d58724d81bcd591b804ce7e",
+      "reference_result_sha256": "4780af0e7f403fb53062054e37244e96c399871b1791ebb13dfcd8a64dca56f2"
+    },
+    {
+      "id": "minimize",
+      "status": "NATIVE_NODE_AND_REFERENCE_VERIFIED",
+      "original_objective": "-1",
+      "proof_sha256": "0584d9eb3f3a99d3b7e7560384b225e8de9b9a45a9c532ee1cd791b85064140b",
+      "goal_sha256": "224c4914ec30681b3593d04035dc65d8893a9f7941abded90bcdf25d95303980",
+      "node_verifier_result_sha256": "62d9631b1fe9aa87b25cfce79770481a4db3a85f56ad9feb51adc1d1a98ce9db",
+      "reference_result_sha256": "224c4914ec30681b3593d04035dc65d8893a9f7941abded90bcdf25d95303980"
+    },
+    {
+      "id": "infeasible",
+      "status": "NATIVE_NODE_AND_REFERENCE_VERIFIED",
+      "legacy_receipt_present": true,
+      "proof_sha256": "1a3aa1a0f4cbeb2473973a83f5d286c07e1abce2cf60c8730445d5cee8e1bcea",
+      "goal_sha256": "3e9320007e5ec9223100830fcad55c1f05a1ddfd057302d524e81deb0ff37b17",
+      "node_verifier_result_sha256": "5964c5834a9c0ef9846e6549b40f87839bd562e7466bd4bfeaf8cce56e4a0401",
+      "reference_result_sha256": "3e9320007e5ec9223100830fcad55c1f05a1ddfd057302d524e81deb0ff37b17"
+    },
+    {
+      "id": "unbounded",
+      "status": "NATIVE_NODE_AND_REFERENCE_VERIFIED",
+      "legacy_receipt_present": false,
+      "proof_sha256": "22288bf49c89d30d44097262c747e1a43d9c7103ffc51b31e6dfbb213979e958",
+      "goal_sha256": "5078f0f4043c919f009db69a3ff99c6592d742eb97970908ea193df8f58ae178",
+      "node_verifier_result_sha256": "a10e4e6af192cb8185266ececc430b8330a4ee72de98db83be70fc8cd399b6ca",
+      "reference_result_sha256": "5078f0f4043c919f009db69a3ff99c6592d742eb97970908ea193df8f58ae178"
+    },
+    {
+      "id": "signed_gram_masked",
+      "status": "NATIVE_NODE_AND_REFERENCE_VERIFIED",
+      "original_witness": [
+        "0",
+        "1",
+        "0"
+      ],
+      "original_quadratic_value": "-2",
+      "proof_sha256": "565b6f1a2e6f46fbcfdd01617287cc96540952e941c45b8fc69d2abbdf5134b3",
+      "goal_sha256": "7d43c0f804aff0a4d23d4c86b7174dc27f267b8f4ac7b4bc33f1d2b7ef2d4d23",
+      "node_verifier_result_sha256": "96dd9427a509011bd8f62057024a34b83add2f0e8dd8078b33b0d2fbd3426b94",
+      "reference_result_sha256": "7d43c0f804aff0a4d23d4c86b7174dc27f267b8f4ac7b4bc33f1d2b7ef2d4d23"
+    }
+  ],
+  "commands": [
+    {
+      "label": "maximize.plan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime/cli.mjs",
+        "plan",
+        "linear-program",
+        "/tmp/permansson-node-portable-observation-final-20261209/maximize.input.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<PROVIDER>/companions/proof-runtime/cli.mjs",
+        "plan",
+        "linear-program",
+        "<EVIDENCE>/maximize.input.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "73368db46159bb60ffba2751f2a72f6772d1a4385b7de09aae8949f2a2e8a44a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.09525885000039125
+    },
+    {
+      "label": "maximize.node_verify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime/cli.mjs",
+        "verify",
+        "/tmp/permansson-node-portable-observation-final-20261209/maximize.proof.json",
+        "/tmp/permansson-node-portable-observation-final-20261209/maximize.goal.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<PROVIDER>/companions/proof-runtime/cli.mjs",
+        "verify",
+        "<EVIDENCE>/maximize.proof.json",
+        "<EVIDENCE>/maximize.goal.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bfd2ba3123acf5af6e4e2d3396f61a7901647bea6d58724d81bcd591b804ce7e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.08401432000027853
+    },
+    {
+      "label": "maximize.reference",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "-B",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/verification/check_proof_v1.py",
+        "/tmp/permansson-node-portable-observation-final-20261209/maximize.proof.json",
+        "/tmp/permansson-node-portable-observation-final-20261209/maximize.goal.json"
+      ],
+      "portable_argv": [
+        "<PYTHON>",
+        "-I",
+        "-B",
+        "<PROVIDER>/verification/check_proof_v1.py",
+        "<EVIDENCE>/maximize.proof.json",
+        "<EVIDENCE>/maximize.goal.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4780af0e7f403fb53062054e37244e96c399871b1791ebb13dfcd8a64dca56f2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.18574029599949426
+    },
+    {
+      "label": "minimize.plan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime/cli.mjs",
+        "plan",
+        "linear-program",
+        "/tmp/permansson-node-portable-observation-final-20261209/minimize.input.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<PROVIDER>/companions/proof-runtime/cli.mjs",
+        "plan",
+        "linear-program",
+        "<EVIDENCE>/minimize.input.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "0584d9eb3f3a99d3b7e7560384b225e8de9b9a45a9c532ee1cd791b85064140b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.0920607240004756
+    },
+    {
+      "label": "minimize.node_verify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime/cli.mjs",
+        "verify",
+        "/tmp/permansson-node-portable-observation-final-20261209/minimize.proof.json",
+        "/tmp/permansson-node-portable-observation-final-20261209/minimize.goal.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<PROVIDER>/companions/proof-runtime/cli.mjs",
+        "verify",
+        "<EVIDENCE>/minimize.proof.json",
+        "<EVIDENCE>/minimize.goal.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "62d9631b1fe9aa87b25cfce79770481a4db3a85f56ad9feb51adc1d1a98ce9db",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.08064288400055375
+    },
+    {
+      "label": "minimize.reference",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "-B",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/verification/check_proof_v1.py",
+        "/tmp/permansson-node-portable-observation-final-20261209/minimize.proof.json",
+        "/tmp/permansson-node-portable-observation-final-20261209/minimize.goal.json"
+      ],
+      "portable_argv": [
+        "<PYTHON>",
+        "-I",
+        "-B",
+        "<PROVIDER>/verification/check_proof_v1.py",
+        "<EVIDENCE>/minimize.proof.json",
+        "<EVIDENCE>/minimize.goal.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "224c4914ec30681b3593d04035dc65d8893a9f7941abded90bcdf25d95303980",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.08427159699931508
+    },
+    {
+      "label": "infeasible.certify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/a09d0a56eafd/PermanssonLean/research/post_v201/compatibility/native/certify.mjs",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime",
+        "/tmp/permansson-node-portable-observation-final-20261209/infeasible.input.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<RECEIVER>/research/post_v201/compatibility/native/certify.mjs",
+        "<PROVIDER>/companions/proof-runtime",
+        "<EVIDENCE>/infeasible.input.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1a3aa1a0f4cbeb2473973a83f5d286c07e1abce2cf60c8730445d5cee8e1bcea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.07894583899906138
+    },
+    {
+      "label": "infeasible.node_verify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime/cli.mjs",
+        "verify",
+        "/tmp/permansson-node-portable-observation-final-20261209/infeasible.proof.json",
+        "/tmp/permansson-node-portable-observation-final-20261209/infeasible.goal.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<PROVIDER>/companions/proof-runtime/cli.mjs",
+        "verify",
+        "<EVIDENCE>/infeasible.proof.json",
+        "<EVIDENCE>/infeasible.goal.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5964c5834a9c0ef9846e6549b40f87839bd562e7466bd4bfeaf8cce56e4a0401",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.0746592170016811
+    },
+    {
+      "label": "infeasible.reference",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "-B",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/verification/check_proof_v1.py",
+        "/tmp/permansson-node-portable-observation-final-20261209/infeasible.proof.json",
+        "/tmp/permansson-node-portable-observation-final-20261209/infeasible.goal.json"
+      ],
+      "portable_argv": [
+        "<PYTHON>",
+        "-I",
+        "-B",
+        "<PROVIDER>/verification/check_proof_v1.py",
+        "<EVIDENCE>/infeasible.proof.json",
+        "<EVIDENCE>/infeasible.goal.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3e9320007e5ec9223100830fcad55c1f05a1ddfd057302d524e81deb0ff37b17",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.09144932799972594
+    },
+    {
+      "label": "unbounded.certify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/a09d0a56eafd/PermanssonLean/research/post_v201/compatibility/native/certify.mjs",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime",
+        "/tmp/permansson-node-portable-observation-final-20261209/unbounded.input.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<RECEIVER>/research/post_v201/compatibility/native/certify.mjs",
+        "<PROVIDER>/companions/proof-runtime",
+        "<EVIDENCE>/unbounded.input.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "22288bf49c89d30d44097262c747e1a43d9c7103ffc51b31e6dfbb213979e958",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.07223873199836817
+    },
+    {
+      "label": "unbounded.node_verify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime/cli.mjs",
+        "verify",
+        "/tmp/permansson-node-portable-observation-final-20261209/unbounded.proof.json",
+        "/tmp/permansson-node-portable-observation-final-20261209/unbounded.goal.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<PROVIDER>/companions/proof-runtime/cli.mjs",
+        "verify",
+        "<EVIDENCE>/unbounded.proof.json",
+        "<EVIDENCE>/unbounded.goal.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a10e4e6af192cb8185266ececc430b8330a4ee72de98db83be70fc8cd399b6ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.07877723399906245
+    },
+    {
+      "label": "unbounded.reference",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "-B",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/verification/check_proof_v1.py",
+        "/tmp/permansson-node-portable-observation-final-20261209/unbounded.proof.json",
+        "/tmp/permansson-node-portable-observation-final-20261209/unbounded.goal.json"
+      ],
+      "portable_argv": [
+        "<PYTHON>",
+        "-I",
+        "-B",
+        "<PROVIDER>/verification/check_proof_v1.py",
+        "<EVIDENCE>/unbounded.proof.json",
+        "<EVIDENCE>/unbounded.goal.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5078f0f4043c919f009db69a3ff99c6592d742eb97970908ea193df8f58ae178",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.09089449000020977
+    },
+    {
+      "label": "gram.plan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime/cli.mjs",
+        "plan",
+        "signed-gram",
+        "/tmp/permansson-node-portable-observation-final-20261209/gram.input.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<PROVIDER>/companions/proof-runtime/cli.mjs",
+        "plan",
+        "signed-gram",
+        "<EVIDENCE>/gram.input.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "565b6f1a2e6f46fbcfdd01617287cc96540952e941c45b8fc69d2abbdf5134b3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.1675530409993371
+    },
+    {
+      "label": "gram.node_verify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime/cli.mjs",
+        "verify",
+        "/tmp/permansson-node-portable-observation-final-20261209/gram.proof.json",
+        "/tmp/permansson-node-portable-observation-final-20261209/gram.goal.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<PROVIDER>/companions/proof-runtime/cli.mjs",
+        "verify",
+        "<EVIDENCE>/gram.proof.json",
+        "<EVIDENCE>/gram.goal.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "96dd9427a509011bd8f62057024a34b83add2f0e8dd8078b33b0d2fbd3426b94",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.08262702799947874
+    },
+    {
+      "label": "gram.reference",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "-B",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/verification/check_proof_v1.py",
+        "/tmp/permansson-node-portable-observation-final-20261209/gram.proof.json",
+        "/tmp/permansson-node-portable-observation-final-20261209/gram.goal.json"
+      ],
+      "portable_argv": [
+        "<PYTHON>",
+        "-I",
+        "-B",
+        "<PROVIDER>/verification/check_proof_v1.py",
+        "<EVIDENCE>/gram.proof.json",
+        "<EVIDENCE>/gram.goal.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "7d43c0f804aff0a4d23d4c86b7174dc27f267b8f4ac7b4bc33f1d2b7ef2d4d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.10012834100052714
+    },
+    {
+      "label": "expanded_26_cap_24",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime/cli.mjs",
+        "plan",
+        "linear-program",
+        "/tmp/permansson-node-portable-observation-final-20261209/overcap.input.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<PROVIDER>/companions/proof-runtime/cli.mjs",
+        "plan",
+        "linear-program",
+        "<EVIDENCE>/overcap.input.json"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "cbb0545c06b6fd88d40ac83972b32f053f13b07acd5d4f0f589e56b4a6c92330",
+      "seconds": 0.0862913179989846
+    },
+    {
+      "label": "wrong_goal",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/permansson-node-portable-observation-final-20261209/source/companions/proof-runtime/cli.mjs",
+        "verify",
+        "/tmp/permansson-node-portable-observation-final-20261209/gram.proof.json",
+        "/tmp/permansson-node-portable-observation-final-20261209/gram.wrong_goal.json"
+      ],
+      "portable_argv": [
+        "<NODE>",
+        "<PROVIDER>/companions/proof-runtime/cli.mjs",
+        "verify",
+        "<EVIDENCE>/gram.proof.json",
+        "<EVIDENCE>/gram.wrong_goal.json"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e08860489c6851847fcfc36727399f82b8086d6783424c700dbd625a1b6a1911",
+      "seconds": 0.36566137800036813
+    }
+  ],
+  "native_node_execution_observed": true,
+  "native_node_verifier_observed": true,
+  "native_rust_verifier_observed": false,
+  "native_matrix_or_exp_observed": false,
+  "receiving_lean_executed": false,
+  "aggregate_enforcement_qualified": false,
+  "request_runtime_admitted": false,
+  "full_xcomp_tuple_qualified": false,
+  "release_authorized": false,
+  "blockers": [
+    "Rust1.85.1 unavailable; selected Rust numeric/verifier worlds not executed",
+    "Receiver source qualification is separate from this provider observation",
+    "No aggregate request-runtime backend admitted",
+    "Historical signed-Gram Lean replay is a distinct obligation"
+  ]
+}

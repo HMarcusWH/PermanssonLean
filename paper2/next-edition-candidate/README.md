@@ -30,3 +30,15 @@ The source crosswalk identifies every manuscript source route and all source mod
 ## Review boundaries
 
 The manuscript explains actual finite-law correspondence, checked history refinement, state-prefix properties and their marked-record limit, full-domain common-clock interval margins, complete belief-policy laws, finite compatible-model bounds, and the optional affine real-polytope scope. Native external execution remains disabled on a platform lacking the required aggregate enforcement. Original case status, provider rights, publication authority and scholarly novelty are not inferred from parser or build success.
+## Frozen candidate artifacts and evidence
+
+The complete rendered manuscript and guide are included beside their sources. `research/post_v201/unified_integration/publication_candidate.v2.json` binds both PDFs, the exact source inputs, two clean builds per document, preserved originals, generated catalogs, page/font/link checks, layout inspection scope, and four neutral numerical replays. The `validation/` directory retains the build receipts, compressed logs, page hashes, numerical outputs and focused-test log.
+
+After a source-only correction outside the rendered document inputs, regenerate both catalogs with the commands above, then refresh and validate their publication bindings:
+
+```bash
+python3 paper2/next-edition-candidate/update_manifest.py --write
+python3 paper2/next-edition-candidate/update_manifest.py
+```
+
+This command rejects a changed rendered input or mismatched PDF. A document-body change requires new clean builds and page inspection. The recorded byte identity applies to the actual build environment; it does not assert identical bytes on every TeX version or operating system. All publication and independent-acceptance flags remain false.

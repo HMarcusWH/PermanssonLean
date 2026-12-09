@@ -1,0 +1,28 @@
+{
+  "problem": {
+    "constraints": [
+      [
+        "-1",
+        "1"
+      ]
+    ],
+    "objective": [
+      "-1",
+      "0"
+    ],
+    "rhs": [
+      "0"
+    ]
+  },
+  "witness": {
+    "kind": "unbounded",
+    "primal": [
+      "0",
+      "0"
+    ],
+    "ray": [
+      "1",
+      "1"
+    ]
+  }
+}

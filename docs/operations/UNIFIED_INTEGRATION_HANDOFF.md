@@ -64,10 +64,14 @@ python -B -m verification.research.novelty_catalog_v2 --write
 python -B -m verification.research.next_edition_concordance --write
 python -B -m verification.research.unified_scope_catalog_v2 --write
 python -B -m verification.research.unified_scope_catalog_v2
+python -B paper2/next-edition-candidate/update_manifest.py --write
+python -B paper2/next-edition-candidate/update_manifest.py
 ```
 
-Rebuild both documents after a source-concordance change. Commit the complete
-source before producing a qualification freeze. The new qualifier rejects a
+Rebuild both documents when their rendered inputs change. Code-only changes
+require a refreshed publication source inventory; the manifest updater checks
+that the previously inspected rendered inputs and PDF bytes still agree.
+Commit the complete source before producing a qualification freeze. The new qualifier rejects a
 dirty checkout, hidden index flags, stale source/tree identity, missing methods
 and altered compiled dependencies. Supply the actual pinned Lean executable:
 
@@ -98,6 +102,12 @@ candidate distribution metadata. It tests Python 3.12 and 3.13, both the direct
 wheel and normalized-sdist wheel, installed resource completeness, the full
 application suite, all literal examples and exact emitted receiving subjects.
 All dependencies come from an explicitly provisioned hash-locked wheelhouse.
+
+For diagnosing installed artifacts before the full historical and receiving
+proof gates are available, `verification.research.unified_installed_observation`
+records separate source, build, installation and literal-replay outcomes. It
+keeps every observed failure and pins any corrected checker used to resume a
+phase. Its partial report cannot satisfy or replace the full qualifier below.
 
 ```bash
 python -B -m verification.research.unified_installed_qualification \

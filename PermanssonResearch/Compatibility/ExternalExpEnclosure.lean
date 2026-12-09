@@ -12,28 +12,28 @@ namespace PermanssonResearch.Compatibility.ExternalExpEnclosure
 
 open PermanssonResearch.ContinuousTime
 
-noncomputable def partial (x : ℝ) (N : ℕ) : ℝ :=
+noncomputable def taylorPartial (x : ℝ) (N : ℕ) : ℝ :=
   ∑ k ∈ Finset.range (N + 1), coefficient x k
 
-noncomputable def upper (x : ℝ) (N : ℕ) : ℝ :=
-  partial x N + coefficient x (N + 1) / (1 - x / (N + 2))
+noncomputable def taylorUpper (x : ℝ) (N : ℕ) : ℝ :=
+  taylorPartial x N + coefficient x (N + 1) / (1 - x / (N + 2))
 
 /-- The constant term guarantees a positive denominator for reciprocal bounds. -/
-theorem partial_ge_one {x : ℝ} (hx : 0 ≤ x) (N : ℕ) : 1 ≤ partial x N := by
+theorem partial_ge_one {x : ℝ} (hx : 0 ≤ x) (N : ℕ) : 1 ≤ taylorPartial x N := by
   have h := Finset.single_le_sum (fun k _ => coefficient_nonneg hx k)
     (Finset.mem_range.mpr (Nat.zero_lt_succ N))
-  simpa [partial, coefficient] using h
+  simpa [taylorPartial, coefficient] using h
 
 /-- Exact Taylor bracket with the first omitted coefficient at N+1. -/
 theorem positive_bracket {x : ℝ} (hx : 0 ≤ x) (N : ℕ) (h : x < N + 2) :
-    partial x N ≤ Real.exp x ∧ Real.exp x ≤ upper x N := by
-  simpa [partial, upper] using scalar_exp_bracket hx N h
+    taylorPartial x N ≤ Real.exp x ∧ Real.exp x ≤ taylorUpper x N := by
+  simpa [taylorPartial, taylorUpper] using scalar_exp_bracket hx N h
 
 /-- Negative arguments reverse reciprocal endpoints; positivity is proved. -/
 theorem negative_bracket {x : ℝ} (hx : 0 ≤ x) (N : ℕ) (h : x < N + 2) :
-    1 / upper x N ≤ Real.exp (-x) ∧ Real.exp (-x) ≤ 1 / partial x N := by
+    1 / taylorUpper x N ≤ Real.exp (-x) ∧ Real.exp (-x) ≤ 1 / taylorPartial x N := by
   obtain ⟨lo, hi⟩ := positive_bracket hx N h
-  have hp : 0 < partial x N := lt_of_lt_of_le zero_lt_one (partial_ge_one hx N)
+  have hp : 0 < taylorPartial x N := lt_of_lt_of_le zero_lt_one (partial_ge_one hx N)
   rw [Real.exp_neg, ← one_div]
   exact ⟨one_div_le_one_div_of_le (Real.exp_pos x) hi,
     one_div_le_one_div_of_le hp lo⟩

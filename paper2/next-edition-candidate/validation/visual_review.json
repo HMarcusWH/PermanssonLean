@@ -1,0 +1,649 @@
+{
+  "format": "Permansson.CandidateLayoutInspection.v2",
+  "reviewer_kind": "ASSISTANT_LAYOUT_REVIEW_NOT_INDEPENDENT_ACCEPTANCE",
+  "manuscript": {
+    "pdf_sha256": "f03c53b3efd54a1cdb03cfff6f0b20cdd0a61a661b9f486c5800d1cdc581aa9a",
+    "all_pages_contact_sheet_inspected": true,
+    "pages": 233,
+    "preliminary_pdf_sha256": "64fc7aca47bcad24b730985f44abf009ebefc2eb1f00c1b86d67e31358c03e8e",
+    "final_unchanged_raster_pages": 223,
+    "changed_pages_inspected_full_size": [
+      8,
+      138,
+      139,
+      140,
+      142,
+      143,
+      144,
+      231,
+      232,
+      233
+    ],
+    "new_chapter_pages_inspected_full_size": [
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144
+    ],
+    "method": "All preliminary contact sheets inspected; all final changed pages inspected individually; remaining final pages have identical raster hashes.",
+    "contact_sheets_inspected": [
+      {
+        "sha256": "36507df1d76b98b972be7f5f50f1a25e2a4889f6381dbb0a31d7dc9e19a46917",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      {
+        "sha256": "ffc5b43bf6c747efeb39a788733abee47ad2f7dd86049b24864d7b39f4489cec",
+        "pages": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "sha256": "7f2d4c26f46df2cf8d18182e1c0090dc0a95ef53f77872ec2daca67da1581492",
+        "pages": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "sha256": "a607b6f36dc219bd25d1515f994363135da726a9a34ac40387e693b8c444bb7c",
+        "pages": [
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      },
+      {
+        "sha256": "661307e72f479d82a22f52e503b747486d3d3ab6137679d55ca975990448a6f0",
+        "pages": [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ]
+      },
+      {
+        "sha256": "af9c6ae9718921621e154acf1365f1b3496d9a4638e041be613859517bec6387",
+        "pages": [
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96
+        ]
+      },
+      {
+        "sha256": "b45e7969bdf1c66f0347352e5d287299b1b9cc614e4e4c6d32c4b09dd4715ad3",
+        "pages": [
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112
+        ]
+      },
+      {
+        "sha256": "48c76b33b77c397811d8700cfa37f035ae2558f76cb8105ac9ac438722555a67",
+        "pages": [
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128
+        ]
+      },
+      {
+        "sha256": "ebc4ba712ccec1c316f5c91df1cd0909b4ef61dfcef29cc04050c04c0d816c72",
+        "pages": [
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144
+        ]
+      },
+      {
+        "sha256": "e9b23398072327bca3123c668330cf601a9ee3e5a33a73ca3f9b76f8dd04c87e",
+        "pages": [
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160
+        ]
+      },
+      {
+        "sha256": "e7591d16196ea19ba639a606a3ef28f66cf089d87e77fa1bfcdae3bbd72cf0c6",
+        "pages": [
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176
+        ]
+      },
+      {
+        "sha256": "999d09cfc43a6accd7e4cb4151520f942e1ecfcd394eb8ccac37e45a27ab41e1",
+        "pages": [
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192
+        ]
+      },
+      {
+        "sha256": "7a931ac97c45ecb92e73015823242bc5b72a38bc340fd46ea57068259047569e",
+        "pages": [
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208
+        ]
+      },
+      {
+        "sha256": "17176c53c35e205d66689ace609b8e13920e72a765f4436c5f3cfc552f6e8391",
+        "pages": [
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224
+        ]
+      },
+      {
+        "sha256": "6cadb5bad8dfa821846f78e95b2f70174cb8158b13119934b1cc390ca3bbb075",
+        "pages": [
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233
+        ]
+      }
+    ]
+  },
+  "guide": {
+    "pdf_sha256": "10033f3329cdfb732eeca806a9cd74c61780217bb398de0262e0d722f83b6778",
+    "all_pages_contact_sheet_inspected": true,
+    "pages": 203,
+    "preview_pdf_sha256": "fffdbc4406fc4c1904cb595ffe4df3bb536d96b171535fed844b05f3523821f2",
+    "final_raster_identical_to_inspected_preview": true,
+    "selected_full_size_pages": [
+      185,
+      199,
+      200,
+      201,
+      202,
+      203
+    ],
+    "method": "All 13 preview contact sheets inspected; every final raster is identical after hyperref destination repair; source table and all new volume pages inspected individually.",
+    "contact_sheets_inspected": [
+      {
+        "sha256": "4cca3dfc6337877c8386e4594458639af400e021bad4ac2ca6583ab42467b87c",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      {
+        "sha256": "55387f32228e04c3ad32103c9ac7999b07dd6bdf86a95dd49d375db487e5dcc4",
+        "pages": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "sha256": "c0334f955c4bd6f3f02d2cf5292aeda88825ee946d62ed5126528f5cae8db36c",
+        "pages": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "sha256": "c4ca5e6531ab072287fc84587d425be294fd129b064e0757998b240a44ed5cb7",
+        "pages": [
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      },
+      {
+        "sha256": "5d29c4727d26f83fd58750b03849269c35de879e6bfc9c1cc285039c0c5eed28",
+        "pages": [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ]
+      },
+      {
+        "sha256": "bce6054fa4674704094ec4a64e4dcd09adb557828dc430ffcd01ef9dc0cd2344",
+        "pages": [
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96
+        ]
+      },
+      {
+        "sha256": "bffea957e418ba03758daaecb4c043e932710f937ed9cc672f84c04310d0534e",
+        "pages": [
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112
+        ]
+      },
+      {
+        "sha256": "96aefe6377ed0713f653b560bcf2e1e2bf51a9e43a8bbc1bf6e418fa2de3400c",
+        "pages": [
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128
+        ]
+      },
+      {
+        "sha256": "5f0509ba5fec271c33e221d162c05dc8f9614a745050b37d2cff9d811abdb6ad",
+        "pages": [
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144
+        ]
+      },
+      {
+        "sha256": "d42a9ae2b6f350fcda97dcea68c8fed95f50b2a6de14d6cc3a80471819c76566",
+        "pages": [
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160
+        ]
+      },
+      {
+        "sha256": "668423a3bb3093b7fd3063bc5d3d77dfd4502346f602a90dd75aa657dbf5c122",
+        "pages": [
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176
+        ]
+      },
+      {
+        "sha256": "a1a71bd95c0576767533382ba5c89e16acf6381fd0d6f23318150174d4cf6996",
+        "pages": [
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192
+        ]
+      },
+      {
+        "sha256": "c3bda8be15dcf912e7554a339f025f3b70130f7e7c3e35987ce4af59c78589f3",
+        "pages": [
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203
+        ]
+      }
+    ]
+  },
+  "observed_layout_defects_corrected": [
+    "isolated new manuscript chapter heading",
+    "long guide source paths and inline code overrunning table margins",
+    "guide Greek and mathematical glyph coverage",
+    "duplicate guide page destination"
+  ],
+  "remaining_observed_layout_defects": [],
+  "limits": [
+    "Contact sheets are a layout overview, not independent checking of every equation.",
+    "URI syntax and internal destination checks do not verify remote source contents.",
+    "Retained historical source claims keep their dated scope."
+  ],
+  "independent_review": null,
+  "mathematical_correctness_certified": false,
+  "publication_approved": false
+}

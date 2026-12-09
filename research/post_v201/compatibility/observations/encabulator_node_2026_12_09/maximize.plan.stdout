@@ -1,0 +1,66 @@
+{
+  "conclusion": "certificate",
+  "format": "riemann-encabulator/proof-v1",
+  "statement": {
+    "point": [
+      "3",
+      "0"
+    ],
+    "problem": {
+      "constraints": [
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "objective": [
+        "-1",
+        "0"
+      ],
+      "rhs": [
+        "3"
+      ]
+    },
+    "type": "linearProgramOptimal",
+    "value": "-3"
+  },
+  "steps": [
+    {
+      "id": "problem",
+      "premises": [],
+      "rule": "linearProgramProblem",
+      "witness": {
+        "constraints": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "objective": [
+          "-1",
+          "0"
+        ],
+        "rhs": [
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "certificate",
+      "premises": [
+        "problem"
+      ],
+      "rule": "linearProgramCertificate",
+      "witness": {
+        "dual": [
+          "-1"
+        ],
+        "kind": "optimal",
+        "primal": [
+          "3",
+          "0"
+        ]
+      }
+    }
+  ]
+}

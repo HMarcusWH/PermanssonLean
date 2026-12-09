@@ -1,0 +1,58 @@
+{
+  "format": "Permansson.DocumentBuildEnvironment.v2",
+  "recorded_date": "2026-12-09",
+  "tools": {
+    "pandoc": "pandoc 3.1.11.1",
+    "latexmk": "Latexmk, John Collins, 11 Dec. 2024. Version 4.86",
+    "pdflatex": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+    "xelatex": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
+    "python": "3.12.16",
+    "pymupdf": "1.26.6",
+    "pillow": "13.0.0"
+  },
+  "system": "Linux",
+  "machine": "x86_64",
+  "source_date_epoch": "1796817600",
+  "force_source_date": "1",
+  "local_tex_support_used": true,
+  "tex_environment": {
+    "TEXMF": "{/usr/share/texlive/texmf-dist,/usr/share/texmf}",
+    "TEXFORMATS": "/tmp/permansson-publication-v2",
+    "TEXFONTMAPS": "/tmp/permansson-publication-v2:"
+  },
+  "local_support_files": [
+    {
+      "name": "pdflatex.fmt",
+      "sha256": "78acd1b42bbdb7cc60230a958ad173e5882b82e03aa9f4cd59ceba59e764a918",
+      "bytes": 1927142
+    },
+    {
+      "name": "xelatex.fmt",
+      "sha256": "5f5cf8d80f962e6ce6ecfa49bced15a8ea6974d5999309ad9e7fc1aef1827d95",
+      "bytes": 4095385
+    },
+    {
+      "name": "pdftex.map",
+      "sha256": "a85e132e51f92e423a946c1882dba343f3c9c1a522d3976af6ab3beecf06d7fa",
+      "bytes": 72015
+    }
+  ],
+  "support_reconstruction": {
+    "format_commands": [
+      "pdftex -ini -etex -interaction=nonstopmode -halt-on-error -jobname=pdflatex '\\input pdftexconfig.tex \\input latex.ltx'",
+      "xetex -ini -etex -interaction=nonstopmode -halt-on-error -jobname=xelatex '\\input latex.ltx'"
+    ],
+    "format_environment": {
+      "TEXMF": "{/usr/share/texlive/texmf-dist,/usr/share/texmf}"
+    },
+    "font_map": "Local pdftex.map combines installed Latin Modern, AMS fonts and pdftex35 maps, retaining the first entry for each font key (1034 entries)."
+  },
+  "final_tex_warning_count": 0,
+  "build_wrapper_warnings": [
+    "The first TeX passes requested normal reference and table-width reruns; final TeX logs have no warnings.",
+    "xdvipdfmx ignored unused Bookman/Courier map entries and reported missing kanjix.map. All fonts used by the final PDFs are embedded; no missing-glyph or page-overflow finding remains."
+  ],
+  "reproducibility_scope": "Two clean builds per document in the recorded environment. Cross-platform or cross-tool-version byte identity is not asserted.",
+  "mathematical_acceptance_inferred": false,
+  "publication_approved": false
+}

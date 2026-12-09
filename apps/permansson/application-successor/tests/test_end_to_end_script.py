@@ -29,6 +29,9 @@ from permansson_app.capabilities import registry
 from permansson_app.proof.lean_candidates import families
 
 REPO=end_to_end.find_repository()
+# Keep default walkthrough discovery separate from the explicitly pinned harness.
+HARNESS_REPO=(Path(os.environ["PERMANSSON_SOURCE_ROOT"]).resolve()
+              if os.environ.get("PERMANSSON_SOURCE_ROOT") else REPO)
 # The installed-distribution test runs this suite in a copy of the application
 # whose package code is removed, so `permansson_app` then comes from the wheel.
 IMPORTED=Path(permansson_app.__file__).resolve().parent
@@ -168,12 +171,12 @@ class EndToEndScriptTests(unittest.TestCase):
         p=_walk('--only','no-such-profile')
         self.assertEqual(p.returncode,2)
 
-    @unittest.skipUnless(REPO,'needs the repository checkout for the Research replay harness')
+    @unittest.skipUnless(HARNESS_REPO,'needs the repository checkout for the Research replay harness')
     def test_axiom_audit_rejects_untrusted_records(self):
         """E2E-02: the walkthrough uses the harness parser and its whole-log checks."""
         good=("'M.a' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
               "'M.b' does not depend on any axioms\n")
-        self.assertEqual(end_to_end.audit_log(REPO,good,['M.a','M.b']),2)
+        self.assertEqual(end_to_end.audit_log(HARNESS_REPO,good,['M.a','M.b']),2)
         bad={'duplicate record':good+"'M.a' depends on axioms: [propext]\n",
              'unknown axiom':"'M.a' depends on axioms: [propext, myAxiom]\n'M.b' does not depend on any axioms\n",
              'sorry':"'M.a' depends on axioms: [sorryAx]\n'M.b' does not depend on any axioms\n",
@@ -183,16 +186,16 @@ class EndToEndScriptTests(unittest.TestCase):
              'malformed list':"'M.a' depends on axioms: [propext Quot.sound]\n'M.b' does not depend on any axioms\n"}
         for label,log in bad.items():
             with self.subTest(label=label),self.assertRaises(end_to_end.Failure):
-                end_to_end.audit_log(REPO,log,['M.a','M.b'])
+                end_to_end.audit_log(HARNESS_REPO,log,['M.a','M.b'])
 
-    @unittest.skipUnless(REPO and os.name=='posix','process groups need a POSIX checkout')
+    @unittest.skipUnless(HARNESS_REPO and os.name=='posix','process groups need a POSIX checkout')
     def test_timeout_kills_the_whole_process_group(self):
         """E2E-03: a grandchild that outlives its launcher is killed with it."""
         with tempfile.TemporaryDirectory() as td:
             pidfile=Path(td)/'pid'
             start=time.monotonic()
             with self.assertRaises(end_to_end.Failure):
-                end_to_end.run_bounded(REPO,['sh','-c',f'sleep 300 & echo $! > {pidfile}; wait'],Path(td),2)
+                end_to_end.run_bounded(HARNESS_REPO,['sh','-c',f'sleep 300 & echo $! > {pidfile}; wait'],Path(td),2)
             self.assertLess(time.monotonic()-start,60)
             pid=int(pidfile.read_text())
             for _ in range(50):

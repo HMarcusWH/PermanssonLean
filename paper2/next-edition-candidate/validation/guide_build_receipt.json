@@ -1,0 +1,174 @@
+{
+  "format": "Permansson.PublicationBuildReceipt.v2",
+  "source_date_epoch": "1796817600",
+  "results": [
+    {
+      "document": "guide",
+      "attempt": 1,
+      "clean_directory": true,
+      "pdf": "/tmp/permansson-publication-v2/guide-ready/guide-1/guide.pdf",
+      "pdf_sha256": "10033f3329cdfb732eeca806a9cd74c61780217bb398de0262e0d722f83b6778",
+      "bytes": 712602,
+      "commands": [
+        {
+          "command": [
+            "pandoc",
+            "README.md",
+            "--from=markdown",
+            "--standalone",
+            "--table-of-contents",
+            "--toc-depth=2",
+            "-V",
+            "documentclass=report",
+            "-V",
+            "fontsize=10pt",
+            "-V",
+            "papersize=a4",
+            "-V",
+            "geometry:margin=23mm",
+            "-V",
+            "mainfont=DejaVu Serif",
+            "-V",
+            "monofont=DejaVu Sans Mono",
+            "-V",
+            "monofontoptions=Scale=0.82",
+            "-V",
+            "colorlinks=true",
+            "-V",
+            "urlcolor=blue",
+            "--include-in-header=pdf_header.tex",
+            "--lua-filter=breakable_code.lua",
+            "-o",
+            "/tmp/permansson-publication-v2/guide-ready/guide-1/guide.tex"
+          ],
+          "cwd": "/workspace/scratch/a09d0a56eafd/PermanssonLean/docs/reference/next-edition-candidate",
+          "exit_code": 0,
+          "log": "/tmp/permansson-publication-v2/guide-ready/guide-1/pandoc.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "latexmk",
+            "-xelatex",
+            "-interaction=nonstopmode",
+            "-halt-on-error",
+            "-outdir=/tmp/permansson-publication-v2/guide-ready/guide-1",
+            "guide.tex"
+          ],
+          "cwd": "/tmp/permansson-publication-v2/guide-ready/guide-1",
+          "exit_code": 0,
+          "log": "/tmp/permansson-publication-v2/guide-ready/guide-1/build.log",
+          "log_sha256": "0cb61593cc716220684e7ffd461642ea878f1ad7aa12a9030fa0f4521c91a682"
+        }
+      ],
+      "layout_warning_lines": [],
+      "tex_log_sha256": "0d8cd8848d22f3e81acd63f3934c7c718b3bf266344d8866a227b892ead6fbfb",
+      "source_inventory": [
+        {
+          "path": "docs/reference/next-edition-candidate/README.md",
+          "sha256": "ad7b6cc99ad4afd565f720b4d590aec445831d57effc3ba1cc413f3aefa654e1"
+        },
+        {
+          "path": "docs/reference/next-edition-candidate/pdf_header.tex",
+          "sha256": "f32fa04bccb4fd85efa77c0f4971e8ba4b3d89017a26c5443e869f900229cca1"
+        },
+        {
+          "path": "docs/reference/next-edition-candidate/breakable_code.lua",
+          "sha256": "174d3ac7eb52b467829e232be78a4bb109203f7c12c5639164740633173a7d4c"
+        }
+      ],
+      "source_unchanged_during_build": true
+    },
+    {
+      "document": "guide",
+      "attempt": 2,
+      "clean_directory": true,
+      "pdf": "/tmp/permansson-publication-v2/guide-ready/guide-2/guide.pdf",
+      "pdf_sha256": "10033f3329cdfb732eeca806a9cd74c61780217bb398de0262e0d722f83b6778",
+      "bytes": 712602,
+      "commands": [
+        {
+          "command": [
+            "pandoc",
+            "README.md",
+            "--from=markdown",
+            "--standalone",
+            "--table-of-contents",
+            "--toc-depth=2",
+            "-V",
+            "documentclass=report",
+            "-V",
+            "fontsize=10pt",
+            "-V",
+            "papersize=a4",
+            "-V",
+            "geometry:margin=23mm",
+            "-V",
+            "mainfont=DejaVu Serif",
+            "-V",
+            "monofont=DejaVu Sans Mono",
+            "-V",
+            "monofontoptions=Scale=0.82",
+            "-V",
+            "colorlinks=true",
+            "-V",
+            "urlcolor=blue",
+            "--include-in-header=pdf_header.tex",
+            "--lua-filter=breakable_code.lua",
+            "-o",
+            "/tmp/permansson-publication-v2/guide-ready/guide-2/guide.tex"
+          ],
+          "cwd": "/workspace/scratch/a09d0a56eafd/PermanssonLean/docs/reference/next-edition-candidate",
+          "exit_code": 0,
+          "log": "/tmp/permansson-publication-v2/guide-ready/guide-2/pandoc.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "latexmk",
+            "-xelatex",
+            "-interaction=nonstopmode",
+            "-halt-on-error",
+            "-outdir=/tmp/permansson-publication-v2/guide-ready/guide-2",
+            "guide.tex"
+          ],
+          "cwd": "/tmp/permansson-publication-v2/guide-ready/guide-2",
+          "exit_code": 0,
+          "log": "/tmp/permansson-publication-v2/guide-ready/guide-2/build.log",
+          "log_sha256": "0cb61593cc716220684e7ffd461642ea878f1ad7aa12a9030fa0f4521c91a682"
+        }
+      ],
+      "layout_warning_lines": [],
+      "tex_log_sha256": "0d8cd8848d22f3e81acd63f3934c7c718b3bf266344d8866a227b892ead6fbfb",
+      "source_inventory": [
+        {
+          "path": "docs/reference/next-edition-candidate/README.md",
+          "sha256": "ad7b6cc99ad4afd565f720b4d590aec445831d57effc3ba1cc413f3aefa654e1"
+        },
+        {
+          "path": "docs/reference/next-edition-candidate/pdf_header.tex",
+          "sha256": "f32fa04bccb4fd85efa77c0f4971e8ba4b3d89017a26c5443e869f900229cca1"
+        },
+        {
+          "path": "docs/reference/next-edition-candidate/breakable_code.lua",
+          "sha256": "174d3ac7eb52b467829e232be78a4bb109203f7c12c5639164740633173a7d4c"
+        }
+      ],
+      "source_unchanged_during_build": true
+    }
+  ],
+  "comparisons": {
+    "guide": {
+      "pdf_bytes_identical": true,
+      "sha256": [
+        "10033f3329cdfb732eeca806a9cd74c61780217bb398de0262e0d722f83b6778",
+        "10033f3329cdfb732eeca806a9cd74c61780217bb398de0262e0d722f83b6778"
+      ]
+    }
+  },
+  "build_script_sha256": "04aed80f2a5580d0f5df98de0c2417f3048809784fb82fac5479161f7f700b59",
+  "visual_review_performed": false,
+  "mathematical_acceptance_inferred": false,
+  "independent_review": null,
+  "publication_approved": false
+}

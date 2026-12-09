@@ -841,6 +841,7 @@
         "paper2/next-edition-candidate/indices/source_crosswalk.json",
         "paper2/next-edition-candidate/indices/statement_index.json",
         "paper2/next-edition-candidate/main.tex",
+        "research/post_v201/unified_integration/publication_candidate.v2.json",
         "verification/research/test_next_edition_concordance.py"
       ],
       "title": "New full manuscript and reference guide candidate"

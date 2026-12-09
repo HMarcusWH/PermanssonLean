@@ -1,0 +1,92 @@
+{
+  "conclusion": "negative",
+  "format": "riemann-encabulator/proof-v1",
+  "statement": {
+    "matrix": [
+      [
+        "0",
+        "-2"
+      ],
+      [
+        "-2",
+        "-2"
+      ]
+    ],
+    "quadraticValue": "-2",
+    "type": "notPositiveSemidefinite",
+    "witness": [
+      "0",
+      "1"
+    ]
+  },
+  "steps": [
+    {
+      "id": "left",
+      "premises": [],
+      "rule": "rationalVector",
+      "witness": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "right",
+      "premises": [],
+      "rule": "rationalVector",
+      "witness": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "id": "coefficient",
+      "premises": [],
+      "rule": "rationalScalar",
+      "witness": "2"
+    },
+    {
+      "id": "block",
+      "premises": [
+        "left",
+        "right",
+        "coefficient"
+      ],
+      "rule": "signedGramBlock",
+      "witness": {
+        "matrix": [
+          [
+            "0",
+            "-2"
+          ],
+          [
+            "-2",
+            "-2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "witness",
+      "premises": [
+        "block"
+      ],
+      "rule": "explicitGramWitness",
+      "witness": {
+        "gramDeterminant": "1",
+        "vector": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "negative",
+      "premises": [
+        "block",
+        "witness"
+      ],
+      "rule": "negativeQuadraticForm",
+      "witness": null
+    }
+  ]
+}

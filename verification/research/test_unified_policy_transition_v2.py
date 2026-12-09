@@ -23,6 +23,8 @@ class UnifiedPolicyTransition(unittest.TestCase):
         self.assertEqual(len(result["manifest"]["active_workflows_preserved_sha256"]), 26)
         policy = self.policy(); policy["legacy_exact_profile_ids"].pop()
         with self.assertRaises(ValueError): p.validate_policy(policy, self.scope())
+        policy = self.policy(); policy["candidate_profiles"].pop("composition_graph")
+        with self.assertRaises(ValueError): p.validate_policy(policy, self.scope())
         policy = self.policy(); policy["required_historical_gate"]["unchanged"] = False
         with self.assertRaises(ValueError): p.validate_policy(policy, self.scope())
 

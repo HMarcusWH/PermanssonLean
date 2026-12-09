@@ -58,14 +58,14 @@ theorem actual_endpoint_enclosure (w : FiniteWorldInput ns nx na) (r : PositiveR
   have at (K : Matrix (State ns nx) (State ns nx) ℝ) :
       expectation (fun i => if i = y then 1 else 0) K g = K.mulVec g y := by
     simp [expectation, Matrix.mulVec, dotProduct]
-  have partial : scorePartial (r.val*t) N (fun i => if i = y then 1 else 0)
+  have hpartial : scorePartial (r.val*t) N (fun i => if i = y then 1 else 0)
       (typedMatrix w) g = endpointPartial w g y (r.val*t) N := by
     simp [scorePartial, endpointPartial, at]
   rw [endpointValue_eq w r ht g y]
   have bounds := finite_score_enclosure (mul_nonneg r.pos.le ht) ha hb N h
     (fun i => if i = y then 1 else 0) (typedMatrix w) g (typed_stochastic w)
     (by intro i; split <;> norm_num) (by simp) hga hgb
-    (by simpa only [partial] using hlo) (by simpa only [partial] using hhi)
+    (by simpa only [hpartial] using hlo) (by simpa only [hpartial] using hhi)
   simpa only [at] using bounds
 
 noncomputable def killedValue (w : FiniteWorldInput ns nx na) (r : PositiveRate) (t : ℝ)
@@ -87,8 +87,9 @@ theorem mixture_probability {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]
   simp only [mixture, Measure.finsetSum_apply, Measure.smul_apply, measure_univ,
     smul_eq_mul, mul_one]
   rw [← ENNReal.ofReal_sum_of_nonneg (fun i _ => by exact_mod_cast hp i)]
-  norm_cast
-  simp [hp1]
+  have hsum : (∑ i, (p i : ℝ)) = 1 := by exact_mod_cast hp1
+  rw [hsum]
+  norm_num
 
 theorem mixture_integral {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]
     (p : ι → ℚ) (hp : ∀ i, 0 ≤ p i) (law : ι → Measure Ω)
@@ -105,7 +106,7 @@ theorem mixture_event {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]
     [∀ i, IsFiniteMeasure (law i)] {E : Set Ω} (hE : MeasurableSet E) :
     (mixture p law).real E = ∑ i, (p i : ℝ) * (law i).real E := by
   classical
-  simp only [Measure.real, mixture, Measure.finsetSum_apply _ hE, Measure.smul_apply, smul_eq_mul]
+  simp only [Measure.real, mixture, Measure.finsetSum_apply, Measure.smul_apply, smul_eq_mul]
   rw [ENNReal.toReal_sum (fun i _ => by finiteness)]
   apply Finset.sum_congr rfl
   intro i _

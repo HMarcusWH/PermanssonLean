@@ -1,7 +1,7 @@
 {
   "format": "Permansson.Novelty.TheoremCrosswalk.v2",
   "status": "COMPLETE_INVENTORY_TARGETED_COMPARISONS_WITH_EXPLICIT_OPEN_ROWS",
-  "catalog_sha256": "b18e3250fa0e261288fc8feab2d8bb6180beeb289139f1e2d9389453322fc0f9",
+  "catalog_sha256": "882c7cafbc6a2ec1cb80eab14d09dccbcfd1aee07e21b39422997bafc4064763",
   "literature_sha256": "96b27ff5023816dc886f37ec8067ba5daa0e182e9fa75db52a2b688341476d36",
   "comparisons": {
     "intervention_transport": {
@@ -3393,33 +3393,33 @@
       "independent_review": null
     },
     {
-      "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.partial",
+      "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.taylorPartial",
       "literal_kind": "def",
-      "literal_statement_sha256": "03f5b89298bce5cfd2105a12b7476b9f261411e42c801db272a653a2cfde5ca7",
+      "literal_statement_sha256": "7c8a4ec489ebc16ecc1cf7498d52e831602827f89ff84402f52e6de9f9c26104",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
       "comparison_status": "OPEN_STATEMENT_SPECIFIC_COMPARISON",
-      "boundary": "The source opening for PermanssonResearch.Compatibility.ExternalExpEnclosure.partial is inventoried with its full source digest. A lexical declaration does not supply an elaborated type, semantic-equivalence judgment or a completed primary-literature comparison.",
+      "boundary": "The source opening for PermanssonResearch.Compatibility.ExternalExpEnclosure.taylorPartial is inventoried with its full source digest. A lexical declaration does not supply an elaborated type, semantic-equivalence judgment or a completed primary-literature comparison.",
       "priority_accepted": false,
       "independent_review": null
     },
     {
-      "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.upper",
+      "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.taylorUpper",
       "literal_kind": "def",
-      "literal_statement_sha256": "9288ae3f0a53c13a823523100163ab766a028c33f5cefb9bdcbee45f012eae5e",
+      "literal_statement_sha256": "7e26f3f67550d65597ca8abd2c097844da96033c7b45eba912d5244d4d4f1539",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
       "comparison_status": "OPEN_STATEMENT_SPECIFIC_COMPARISON",
-      "boundary": "The source opening for PermanssonResearch.Compatibility.ExternalExpEnclosure.upper is inventoried with its full source digest. A lexical declaration does not supply an elaborated type, semantic-equivalence judgment or a completed primary-literature comparison.",
+      "boundary": "The source opening for PermanssonResearch.Compatibility.ExternalExpEnclosure.taylorUpper is inventoried with its full source digest. A lexical declaration does not supply an elaborated type, semantic-equivalence judgment or a completed primary-literature comparison.",
       "priority_accepted": false,
       "independent_review": null
     },
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.partial_ge_one",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "524059f5874efb885f4e793f36c040c3839b6c65285ff583f6df3be1cb03131f",
+      "literal_statement_sha256": "bc93f02d995feea43e5cc4ac5a6042399749f827602d8bdb590a16eb68413782",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3431,7 +3431,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.positive_bracket",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "c89fb63736bb4c01c9b3e65031d52a7db25ace7eaa086c68579e8276b8b0c777",
+      "literal_statement_sha256": "633d50a9f8e0eb2e6f40d932fb8b67fce3c8c97fc6f25462bcad54b427b2fae9",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3443,7 +3443,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.negative_bracket",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "f184ef286343bb7097fcf35f36db6176fb1720b577c98f16c918b1886289fda4",
+      "literal_statement_sha256": "dd6a35e4ac5bd72b54e8bcb68ce0898c6f37d87c2ad5f8473d1b34116741c306",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3455,7 +3455,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.zero_exact",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "eb6cdb16291333f330a7e2b27affb935901b3ab24055663d035530a552851562",
+      "literal_statement_sha256": "64af069ba1ad5993744044a122e4bdff9de3cc04a4d40616b35657329994d45b",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3467,7 +3467,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.coarse_negative_bracket",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "02bb020b28d88470bb8eed18c4c544c823c99d4edc55f4e1c261b9a85dd4b148",
+      "literal_statement_sha256": "f61052672658d6638d63dd6aa87f5d75ab8c62e6f0f1fb0838dac0439dd16e0c",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3479,7 +3479,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.interval_bracket",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "05f67325a4d91483dae758a4c4135049f7b69d304590be75ee9322c7e3dc108b",
+      "literal_statement_sha256": "0566d607fe2e63522fdb74287beada5ed15e5896614becf379bc4f70d04fecb1",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3491,7 +3491,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.strict_lower",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "2cf6efcc1a7370308fca722ede2a12ac3498bda9f59989e47bdf36673a88f687",
+      "literal_statement_sha256": "357f56bf47021319a344509c07ca5fb5e798def703d74718c1ff7f600deb6a64",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3503,7 +3503,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.strict_upper",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "bf54204f79f8ae261854c2f9acf736f55d62b6bc1263b0c088c51f0393bfba68",
+      "literal_statement_sha256": "d0054a98e4dce958f144bfa41508eb5efd91de26255427c5c136d9964d4e2ebb",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3515,7 +3515,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/ExternalExpEnclosure.lean#PermanssonResearch.Compatibility.ExternalExpEnclosure.coarse_lower_not_strict",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "4bdecaecfb9148e57242dca5933549a3a1ab55c07d99344d49026f4f89fd1871",
+      "literal_statement_sha256": "f4625ef51acfd9910e82821284cde92cd9cb818991c0ddc896f475436b857909",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4019,7 +4019,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.endpointLaw",
       "literal_kind": "def",
-      "literal_statement_sha256": "3caf67de2ec6818e1e0de8e114461655f33086c78b8ef5b2568017e9cc887eae",
+      "literal_statement_sha256": "631887d83fbee66e7982cf9ac227f9ba89af312e38bc812392e067760840fea0",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4031,7 +4031,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.endpointValue",
       "literal_kind": "def",
-      "literal_statement_sha256": "41baebca4469adb64b74415ad202fa65dcb363f39eabcd3e685ec7fbe7c24b1a",
+      "literal_statement_sha256": "92578502418f764e6d5fcf6e12861be6719001717966e63256efe0033927f26c",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4043,7 +4043,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.endpointValue_eq",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "6a79b0eaa2672df329cdd6aaa7f3d97b446c7b1cabebf05066e3c2dfc3e26059",
+      "literal_statement_sha256": "bd162c552449f7686cc41c073e61ecbe6db12baa62e8140414c42aeec93650f0",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4055,7 +4055,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.endpointPartial",
       "literal_kind": "def",
-      "literal_statement_sha256": "e846729420a2adf784c04a36bbf45a236ddc4427dd572df5232a6f8800229153",
+      "literal_statement_sha256": "ad6b3bd45b8473495ab18518349136a47b905262342e6279d329f71dcd1263a6",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4067,7 +4067,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.actual_endpoint_enclosure",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "f0b79497a5be62664f41d70290206dcfa6adb999f867fa9aa36ca826759f42d4",
+      "literal_statement_sha256": "c5a81fcfb34608b4bac2efe0d824cd52313f6d8abf5370892cb3d4b9aae7863d",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4079,7 +4079,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.killedValue",
       "literal_kind": "def",
-      "literal_statement_sha256": "5497dabacf0602784d0b22984cc8d6a329cfc60f09e139da395fa3f86a83e3ce",
+      "literal_statement_sha256": "00e42f75a9d86a45bb9c5406a44b15d4303c1f4b6f75e494b6594fb3aba5cc83",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4091,7 +4091,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.mixture",
       "literal_kind": "def",
-      "literal_statement_sha256": "79143b836bced99c7d094c675c59afd35f2333e7bc2800547ffb66ee7251bd57",
+      "literal_statement_sha256": "5eba3a4cac61fba3576d49f96eb93d76d23b4e8036474c82e7de052aa28985f0",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4103,7 +4103,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.mixture_probability",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "1be566a65034cc6a538555e959d6a102a4c0847349681283f1712efdf2991003",
+      "literal_statement_sha256": "1a87e45e4e08da2dde247f84178d103692bb05e48a372bd3b5bdb40a8af81588",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4115,7 +4115,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.mixture_integral",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "a384c4969932a02d7d1c5cfd5b21d7ca1307c07da88be084e57ae2d283771ef6",
+      "literal_statement_sha256": "57790b6f611b5efa3186aa04e7233209b1dde4fdfb6c7eb55c5b7a287afe46f8",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4127,7 +4127,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.mixture_event",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "2553df304014c737bc031cdaddb7c79773d5e43fc8b9640e63ca835082081af9",
+      "literal_statement_sha256": "fdcb419bb48c1a2532373334e46165ccf31cb07a3bb1fd79845863511d935338",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4139,7 +4139,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.weighted_enclosure",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "1eedf91837492115e30dc062c9d8de99cd9d1a2d54c1edcad19a561c65c1710c",
+      "literal_statement_sha256": "bc2353854b5921db07bdad3747544b72ef85f5be126bbfe08606a7c2df4d1852",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4151,7 +4151,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.absLower",
       "literal_kind": "def",
-      "literal_statement_sha256": "d98e38a1d8c18e2fae21358efdb7b9bfcc41fc6b35481487215d531691f37fae",
+      "literal_statement_sha256": "32f9c95c3ba78452579169fc0f33d62e9e4d28a8c1926aabc4d53a7d4e817ef5",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4163,7 +4163,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.absUpper",
       "literal_kind": "def",
-      "literal_statement_sha256": "2b72b5f85f19fd1ce6fed5a3c6e27703890123e20b455a48180f26ca50a5d07e",
+      "literal_statement_sha256": "a07c597ea33bf6414b5d8f4fea3c761d17320e5a0571713aa2ebdb4c27bf02dd",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4175,7 +4175,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.absolute_enclosure",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "d8e7aba081e2ad703ec1f9b1e2cf919cb695f2cdb20d88a7175b649749dd71d2",
+      "literal_statement_sha256": "02baaf2f0d22e72062a03984dcbac080fe44f9c245acf9521cf7bfaf2d3467d9",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4187,7 +4187,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.difference_enclosure",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "486369379df6d9cde306478eb2a4df67d9dc89f7c6eeb17e2ecc118789564aed",
+      "literal_statement_sha256": "2fb961840a59640dde76d9d801c3cc23c521ab88886d14c4e512179aa8845430",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4199,7 +4199,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.minimum",
       "literal_kind": "def",
-      "literal_statement_sha256": "7263fec9cfa92dd98b5044935d4fb08bfce80d2dffbff23425081144f9bad40b",
+      "literal_statement_sha256": "621d708d9037859fe28657089dd09823877f8c4a55588137b7ee7b6ee213d3c1",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4211,7 +4211,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.minimum_bounds",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "c0a742c6cc6bc3ade9a1ba22adf629878ee8b5460d42136906444b8d65adcda4",
+      "literal_statement_sha256": "954f07d61a5e67eaecb3afa4596bbe54f4b6d598f5868e0a66391a548802a4d4",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4223,7 +4223,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.two_actual_legs",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "6bef395b81387f02167d4db0cf0787a93f2b675ca5bc525deb466f1d8cca91bf",
+      "literal_statement_sha256": "a7e23d3a1e147552bdcd53195e7f71cab3b2db9b719f9f6ef307463efcea9af8",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4235,7 +4235,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.Subject",
       "literal_kind": "structure",
-      "literal_statement_sha256": "90d09c5d88bd4fb33d8b29b329a2869f6d70aab65e5e3cfbc1263fa9637a0e3e",
+      "literal_statement_sha256": "29668a63113f761daed4f90a4619932f6d1c28eb349733358e813a82ac3e620d",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4247,7 +4247,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.Premises",
       "literal_kind": "def",
-      "literal_statement_sha256": "f7ccfdfc4b283e54450b8955740ac90d27ba728a68e5e1a2a59efbc33978f925",
+      "literal_statement_sha256": "cda676befceb20c224986ce7c3dfbf60b1ceb380ad8086c6a1ef049cfa127b97",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4259,7 +4259,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.Guarantee",
       "literal_kind": "def",
-      "literal_statement_sha256": "739b3ed82803a72e338491cf3878f305e2a2ce3d750cfc4dc7dc0a440248ff52",
+      "literal_statement_sha256": "1ee6d3eb8cbc18f6d2a4c64918380e21a374ee5c3735508e80c7a55e9b1bf857",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4271,7 +4271,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.r7Edge",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "43338819b6911e7b4c481abe4ad36f59f802f3d9d4ed4dd676820d6a88290fca",
+      "literal_statement_sha256": "6052269af60c4818cac2799e55ffe22b6feeb6d2eeb8487260297b65fbf039e1",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4283,7 +4283,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean#PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.checked_port",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "b1bb62b809ad11c303814b697d4a5fa45a965ee6aa573d3755b22a4f5b7d2f12",
+      "literal_statement_sha256": "d504fd5673f5920dcf78f3fd9a39f86569e275bd78f26a2f1ce66f48b6ba6c30",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],

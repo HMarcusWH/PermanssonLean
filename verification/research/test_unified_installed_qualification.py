@@ -53,7 +53,7 @@ class UnifiedInstalledControls(unittest.TestCase):
         (app / "pyproject.toml").write_text('[project]\nname = "neutral-fixture"\nversion = "0.2.0"\nrequires-python = ">=3.12,<3.14"\n')
         return app
 
-    def wheel(self, path, app, version, *, omit=False, tamper=False):
+    def wheel(self, path, app, version, *, omit=False, tamper=False, requires_python=">=3.12,<3.14"):
         with zipfile.ZipFile(path, "w") as archive:
             for item in (app / "src").rglob("*"):
                 if item.is_file() and not (omit and item.name == "fixture.json"):
@@ -61,7 +61,7 @@ class UnifiedInstalledControls(unittest.TestCase):
                     if tamper and item.name == "fixture.json": raw += b" "
                     archive.writestr(item.relative_to(app / "src").as_posix(), raw)
             archive.writestr("neutral_fixture.dist-info/METADATA",
-                             "Metadata-Version: 2.4\nName: neutral-fixture\nVersion: " + version + "\nRequires-Python: >=3.12,<3.14\n")
+                             "Metadata-Version: 2.4\nName: neutral-fixture\nVersion: " + version + "\nRequires-Python: " + requires_python + "\n")
 
     def test_normalized_route_payload_substitution_and_missing_resource_fail(self):  # I21.D03/D04
         with tempfile.TemporaryDirectory() as tmp:
@@ -72,6 +72,22 @@ class UnifiedInstalledControls(unittest.TestCase):
                 if name == "good": self.assertTrue(q.verify_payload(wheel, app, version))
                 else:
                     with self.assertRaises(ValueError): q.verify_payload(wheel, app, version)
+
+    def test_metadata_normalized_requires_python_order_is_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); app = self.package(root); version = "0.2.0"
+            wheel = root / "normalized.whl"
+            self.wheel(wheel, app, version, requires_python="<3.14,>=3.12")
+            self.assertTrue(q.verify_payload(wheel, app, version))
+
+    def test_metadata_python_bounds_cannot_be_dropped_or_widened(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); app = self.package(root); version = "0.2.0"
+            for index, value in enumerate((">=3.12", "<3.14", ">=3.11,<3.14", ">=3.12,<3.15", "", "invalid")):
+                wheel = root / (str(index) + ".whl")
+                self.wheel(wheel, app, version, requires_python=value)
+                with self.subTest(requires_python=value), self.assertRaises(ValueError):
+                    q.verify_payload(wheel, app, version)
 
     def test_candidate_metadata_cannot_reuse_release_version_or_change_source(self):  # I20.D06
         self.assertNotEqual(q.candidate_version("a" * 40), q.candidate_version("b" * 40))

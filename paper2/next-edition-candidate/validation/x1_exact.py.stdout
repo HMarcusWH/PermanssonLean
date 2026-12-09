@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "method": "Independent Fraction arithmetic from literal alpha/P/U and rewards, compared with manuscript constants",
+  "row_normalization_checks": 144,
+  "horizon_value_checks": 24,
+  "survival_checks": 6,
+  "effect_table_checks": 54,
+  "poisson_row_checks": 36,
+  "player_advantage_checks": 8,
+  "source_compile_claim": false
+}

@@ -6,6 +6,7 @@ resolves to a file that exists.
 """
 from __future__ import annotations
 from pathlib import Path
+import os
 import re
 import sys
 import unittest
@@ -17,7 +18,8 @@ from permansson_app.proof.lean_candidates import families
 
 DOCS=APP/'docs'
 # A standalone application may have fewer than three parent directories.
-REPO=APP.parents[2] if len(APP.parents)>2 else APP
+DEFAULT_REPO=APP.parents[2] if len(APP.parents)>2 else APP
+REPO=Path(os.environ.get("PERMANSSON_SOURCE_ROOT", DEFAULT_REPO)).resolve()
 
 # Statements that were true of earlier rounds and are now false. They must not
 # come back into any current document (QA-01, DOC-08).

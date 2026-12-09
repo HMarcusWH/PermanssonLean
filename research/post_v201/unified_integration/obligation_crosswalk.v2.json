@@ -3218,8 +3218,10 @@
       "proposed": "docs/reference/next-edition-candidate/source_catalog.json"
     },
     {
-      "actual_paths": [],
-      "disposition": "SOURCE_PATH_PENDING",
+      "actual_paths": [
+        "research/post_v201/unified_integration/publication_candidate.v2.json"
+      ],
+      "disposition": "SOURCE_PRESENT",
       "package": "I26",
       "proposed": "research/post_v201/unified_integration/publication_candidate.v2.json"
     },

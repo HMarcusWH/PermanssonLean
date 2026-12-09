@@ -268,6 +268,17 @@ def verify_package_location(located, prefix, source_root):
          not located.is_relative_to(source_root), "package imports source checkout or ambient path")
 
 
+def same_python_constraints(actual, expected):
+    """Setuptools may reorder Requires-Python without changing its bounds."""
+    from packaging.specifiers import InvalidSpecifier, SpecifierSet
+    if not isinstance(actual, str) or not isinstance(expected, str):
+        return False
+    try:
+        return SpecifierSet(actual) == SpecifierSet(expected)
+    except InvalidSpecifier:
+        return False
+
+
 def verify_payload(wheel, app, version):
     from verification.research.successor_release_candidate import wheel_payload
     payload = wheel_payload(wheel)
@@ -283,7 +294,8 @@ def verify_payload(wheel, app, version):
         metadata = email.message_from_bytes(archive.read(meta[0]))
     project = tomllib.loads((app / "pyproject.toml").read_text())["project"]
     need(metadata["Version"] == version == project["version"] and
-         metadata["Name"] == project["name"] and metadata["Requires-Python"] == project["requires-python"],
+         metadata["Name"] == project["name"] and
+         same_python_constraints(metadata["Requires-Python"], project["requires-python"]),
          "installed candidate metadata/version differs from overlay")
     return payload
 

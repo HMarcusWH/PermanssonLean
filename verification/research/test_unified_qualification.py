@@ -1,8 +1,10 @@
 """Exact scope, observed execution and source-drift controls for I27."""
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -91,6 +93,26 @@ class UnifiedQualificationTests(unittest.TestCase):
             (root / "alias.txt").symlink_to(outside)
             with self.assertRaisesRegex(ValueError, "escapes"):
                 q.source_inventory(root, head)
+
+    def test_operator_timeout_terminates_ordinary_child_without_claiming_aggregate_enforcement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            code = ("import subprocess,sys,time; "
+                    "p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)']); "
+                    "print(p.pid,flush=True); time.sleep(60)")
+            with patch.object(q, "ROOT", root):
+                result = q._command([sys.executable, "-I", "-c", code], root, "timeout", timeout=0.5,
+                                    env={"PATH": os.defpath})
+            self.assertEqual(result["status"], "TIMEOUT")
+            self.assertEqual(result["enforcement"], "OPERATOR_PROCESS_GROUP_CLEANUP_NOT_AGGREGATE_CONTAINMENT")
+            child = int((root / "timeout.log").read_text().strip())
+            status = Path(f"/proc/{child}/status")
+            if status.exists():
+                # The namespace reaper may not yet have collected the exited
+                # child. A zombie is terminated, never a running descendant.
+                states = [line for line in status.read_text().splitlines() if line.startswith("State:")]
+                self.assertEqual(len(states), 1)
+                self.assertIn("Z", states[0])
 
     def test_i27_d03_skip_xfail_and_subtest_fail_are_not_pass(self):
         for status in ("SKIPPED", "EXPECTED_FAILURE", "UNEXPECTED_SUCCESS", "FAIL", "ERROR"):

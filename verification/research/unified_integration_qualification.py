@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -220,6 +221,8 @@ def changed_theorem_modules(head):
     repo = GitRepo(ROOT)
     try:
         before, current = repo.tree(BASE), repo.tree(head)
+        prior_modules = {p for p in before if p.startswith(b"PermanssonResearch/") and p.endswith(b".lean")}
+        require(prior_modules <= set(current), "baseline research module removed from qualification scope")
         return sorted(path.decode()[:-5].replace("/", ".") for path, entry in current.items()
                       if path.startswith(b"PermanssonResearch/") and path.endswith(b".lean")
                       and (path not in before or before[path].oid != entry.oid))
@@ -315,8 +318,9 @@ def replay_compiled_scope(modules, runtime, output, *, expected_types=None, expe
             require(names == observations[0]["modules"] and fingerprints == observations[0]["fingerprints"],
                     "compiler import inventory or types changed between probes")
         observations.append({"modules": names, "fingerprints": fingerprints, "command": result})
-    # One last byte check after the accepting probe closes the observation.
-    closure = loaded_closure(names, roots, ("PermanssonLean.", "PermanssonResearch."), runtime["compiler_banner"], expected=prior)
+    # The observed-phase loaded_closure above already rehashes every imported
+    # object after the accepting probe. A third identical hash pass adds no
+    # additional execution evidence.
     (output / "kernel_records.json").write_bytes(canonical(records) + b"\n")
     (output / "compiled_closure.json").write_bytes(canonical(closure["imports"]) + b"\n")
     return {"records": records, "fingerprints": fingerprints, "closure": closure["imports"],
@@ -439,6 +443,7 @@ def freeze(head, tree, output, *, compiler):
               "runtime": runtime, "compiled_closure": kernel["closure"],
               "compiled_closure_sha256": kernel["closure_sha256"],
               "fresh_source_compilations": kernel["fresh_source_compilations"],
+              "import_trust_level": kernel["import_trust_level"],
               "source_correspondence_scope": kernel["source_correspondence_scope"],
               "external_gates": list(EXTERNAL_GATES), "authority": AUTHORITY,
               "status": "FROZEN_BEFORE_EXECUTION"}
@@ -464,7 +469,7 @@ def verify_freeze(value, *, check_source=True):
         clean_source(ROOT, value["source"]["commit"], value["source"]["tree"])
         require(type(value.get("runtime")) is dict and type(value.get("compiled_closure")) is dict and
                 bool(value["compiled_closure"]) and type(value.get("fresh_source_compilations")) is dict and
-                set(value["fresh_source_compilations"]) == set(value["new_theorem_modules"]),
+                set(value["fresh_source_compilations"]) == set(value["new_theorem_modules"]) and value.get("import_trust_level") == 1,
                 "actual compiler, full object closure or fresh source replay inventory missing")
         require(sha256(canonical(value["compiled_closure"])).hexdigest() == value["compiled_closure_sha256"],
                 "compiled import closure digest differs")
@@ -485,14 +490,25 @@ def _command(argv, folder, label, timeout=7200, *, env):
     log = folder / (label + ".log")
     started = time.monotonic()
     with log.open("xb") as stream:
+        process = subprocess.Popen(argv, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT,
+                                   stdin=subprocess.DEVNULL, env=env, start_new_session=True, close_fds=True)
         try:
-            run = subprocess.run(argv, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT,
-                                 timeout=timeout, env=env)
-            code, status = run.returncode, "PASS" if run.returncode == 0 else "FAILED"
+            code = process.wait(timeout=timeout)
+            status = "PASS" if code == 0 else "FAILED"
         except subprocess.TimeoutExpired:
             code, status = None, "TIMEOUT"
+        finally:
+            # Operator process-group cleanup is narrower than the unadmitted
+            # aggregate provider backend. A Lake timeout must not leave its
+            # ordinary Lean children running after the failed observation.
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait()
     return {"argv": argv, "exit_code": code, "status": status,
-            "wall_seconds": time.monotonic() - started, "log_sha256": digest(log)}
+            "wall_seconds": time.monotonic() - started, "log_sha256": digest(log),
+            "enforcement": "OPERATOR_PROCESS_GROUP_CLEANUP_NOT_AGGREGATE_CONTAINMENT"}
 
 
 def execute(frozen, output, phase="all"):
@@ -515,6 +531,7 @@ def execute(frozen, output, phase="all"):
                     "records_sha256": digest(output / "kernel_records.json"), "fingerprints": kernel["fingerprints"],
                     "compiled_closure_sha256": kernel["closure_sha256"],
                     "fresh_source_compilations": kernel["fresh_source_compilations"],
+                    "import_trust_level": kernel["import_trust_level"],
                     "source_correspondence_scope": kernel["source_correspondence_scope"]}
             except Exception as exc:
                 observations["kernel_types"] = {"status": "FAILED_OR_BLOCKED", "reason": str(exc)}

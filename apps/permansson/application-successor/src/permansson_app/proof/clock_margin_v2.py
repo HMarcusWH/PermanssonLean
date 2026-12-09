@@ -78,6 +78,11 @@ def emit_source(raw, evidence):
                             f"  funext y\n  {cases('y')}norm_num [typedMatrix, w{alias}, {v}, v{alias}{k-1}, "
                             f"FiniteWorldInput.inducedAtom, FiniteWorldInput.controlledAtom, Matrix.mulVec, dotProduct, {sums}]")
                 out += [f"private theorem values{alias}{k} : ((typedMatrix w{alias})^{k}).mulVec g = {v} := by", "  " + body]
+                # simp normalizes the first power before some surrounding
+                # rewrites; retain its literal matrix form as well.
+                if k == 1:
+                    out += [f"private theorem first{alias} : (typedMatrix w{alias}).mulVec g = {v} := by simpa using values{alias}{k}"]
+                    terms.append(f"first{alias}")
             terms += [f"values{alias}{k}", v]
             vals = tuple(sum(p*v for p, v in zip(row, vals)) if kind != "killed" or mask[i] else Fraction(0)
                          for i, row in enumerate(K))
@@ -88,7 +93,8 @@ def emit_source(raw, evidence):
         out += [f"noncomputable def point{alias} : State {ns} {nx} → ℝ := {actual}"]
         numeric = (f"norm_num [r, l{alias}, u{alias}, expLower, expUpper, expPartial, expTail, "
                    f"{'survivalPartial' if kind == 'killed' else 'endpointPartial'}, coefficient, "
-                   f"Finset.sum_range_succ, Nat.factorial_succ, {', '.join(terms)}]")
+                   f"Finset.sum_range_succ, Nat.factorial_succ, {', '.join(terms)}"
+                   f"{'' if kind == 'killed' else ', g'}]")
         out += [f"theorem point_bounds{alias} (y : State {ns} {nx}) : l{alias} y ≤ point{alias} y ∧ point{alias} y ≤ u{alias} y := by"]
         if kind == "killed":
             out += [f"  change l{alias} y ≤ {actual} y ∧ {actual} y ≤ u{alias} y",
@@ -106,7 +112,7 @@ def emit_source(raw, evidence):
     # proves its value is the weighted combination used by the receiver.
     for index, (_, weights) in enumerate(initials):
         out += [state_def(f"initial{index}", weights),
-                f"theorem initial{index}_nonneg (y : State {ns} {nx}) : 0 ≤ initial{index} y := by decide +kernel",
+                f"theorem initial{index}_nonneg : ∀ y : State {ns} {nx}, 0 ≤ initial{index} y := by decide +kernel",
                 f"theorem initial{index}_sum : ∑ y, initial{index} y = 1 := by decide +kernel"]
         for alias in aliases:
             name = f"mix{alias}{index}"
@@ -129,7 +135,7 @@ def emit_source(raw, evidence):
             out += [f"theorem {name}_bounds : {_real(Fraction(row[0]))} ≤ {name} ∧ {name} ≤ {_real(Fraction(row[1]))} := by",
                     f"  rw [{name}_identity]",
                     f"  have h := weighted_enclosure initial{index} initial{index}_nonneg point_bounds{alias}",
-                    f"  norm_num [initial{index}, l{alias}, u{alias}, {sums}] at h ⊢", "  exact h"]
+                    f"  norm_num [initial{index}, l{alias}, u{alias}, {sums}] at h ⊢ <;> exact h"]
     d = len(domain)
     for alias, role in zip(aliases, ROLES):
         entries = [f"point{alias} {point(y)}" for y in starts] + [f"mix{alias}{i}" for i in range(len(initials))]
@@ -157,11 +163,11 @@ def emit_source(raw, evidence):
             "  refine ⟨?_, ?_, ?_, ?_, ?_⟩"]
     simplify = "absLower, absUpper, " + ", ".join(f"{prefix}{alias}" for alias in aliases for prefix in ("lower", "upper"))
     for left, right, side in (("B", "J", 1), ("B", "C", 2), ("J", "D", 2), ("C", "D", 1)):
-        out += ["  · intro i", f"    have h := difference_enclosure (domain_bounds{left} i) (domain_bounds{right} i)",
-                "    dsimp only [subject]", f"    fin_cases i <;> norm_num [{simplify}] at h ⊢ <;> linarith [h.{side}]"]
+        out += ["  · intro i", f"    have h := (difference_enclosure (domain_bounds{left} i) (domain_bounds{right} i)).{side}",
+                "    dsimp only [subject]", f"    fin_cases i <;> norm_num [{simplify}] at h ⊢ <;> linarith [h]"]
     witness = evidence["minimum_upper_witness"]
-    out += [f"  · refine ⟨{witness}, ?_⟩", f"    have h := difference_enclosure (domain_boundsC {witness}) (domain_boundsD {witness})",
-            "    dsimp only [subject]", f"    norm_num [{simplify}] at h ⊢", "    exact h.2",
+    out += [f"  · refine ⟨{witness}, ?_⟩", f"    have h := (difference_enclosure (domain_boundsC {witness}) (domain_boundsD {witness})).2",
+            "    dsimp only [subject]", f"    norm_num [{simplify}] at h ⊢ <;> exact h",
             "theorem actual_complete_domain_margin : FullDomainIntervalPortV2.Guarantee subject := FullDomainIntervalPortV2.checked_port subject premises_checked",
             "theorem transport_lower_arithmetic : subject.referenceMargin-subject.baselineError-subject.interventionError = " +
             _real(Fraction(evidence["transport_lower"])) + " := by norm_num [subject]",
