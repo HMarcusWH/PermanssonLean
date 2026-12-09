@@ -1,0 +1,82 @@
+{
+  "format": "Permansson.Research.SuccessorReleaseCandidatePolicy.v1",
+  "anchor": {
+    "commit": "1c082cc9b96daa8f4746fa7cc98efe3bc76af961",
+    "tree": "551c1df8a22aa605aab3badfc85f06742ed1a854",
+    "parents": [
+      "05f9d4896bb37397ac4515c65e75cf73fe148d44",
+      "3fdb6b0243c05ae45ffaee34dc9e20478e2ee16b"
+    ]
+  },
+  "profiles": {
+    "equilibrium_transport": [
+      "exact"
+    ],
+    "history_quotient": [
+      "exact"
+    ],
+    "ct_uniformization": [
+      "interval"
+    ],
+    "identified_model_set": [
+      "exact",
+      "conditional"
+    ],
+    "theorem_evidence": [
+      "evidence_only"
+    ]
+  },
+  "platforms": [
+    "linux-x86_64-cpython-3.12",
+    "linux-x86_64-cpython-3.13"
+  ],
+  "cases": [
+    "r6",
+    "history",
+    "ct_endpoint",
+    "killed",
+    "margin",
+    "conditional",
+    "exact",
+    "evidence"
+  ],
+  "receiving_cases": [
+    "r6",
+    "history",
+    "ct_endpoint",
+    "killed",
+    "margin"
+  ],
+  "distribution_routes": [
+    "builder_wheel",
+    "normalized_sdist_wheel"
+  ],
+  "input_blobs": {
+    "apps/permansson/application-successor/pyproject.toml": "725ff10c0cbfc5c515852d44533ca250632785be",
+    "apps/permansson/application-successor/requirements-build.lock": "6f6b2ab462c005ee8e3b9d5452fe92d226fd10dc",
+    "apps/permansson/application-successor/scripts/build_distributions.py": "e815523b5e0c2c822d48755e81eebbb5f834f071",
+    "apps/permansson/application-successor/src/permansson_app/data/capabilities.json": "0121a46ec6ba09c03774eba859f8af8ce269b400",
+    "apps/permansson/application-successor/src/permansson_app/data/claim_registry.json": "340d733a8daff9edb6ce861ec798532703798c3f",
+    "apps/permansson/application-successor/src/permansson_app/data/schemas/generalized_candidate.v1.schema.json": "1b1d8737ed86819fd067a10ee04c036569813b16",
+    "apps/permansson/application-successor/src/permansson_app/generalized_candidate.py": "910af9564e624215f3d2085711605728f618074a",
+    "verification/application_successor/release_gate.py": "604890391288b37d9b4ed4a41015c0a91a8347a5",
+    "verification/research/next_integration_installed.py": "26a3e9308d71cd901d1acbf979fe51fee9a8dc68",
+    "verification/research/next_integration_replay.py": "d597b52e91ce04fcd9ad22638d3945a94481a6bf",
+    "verification/research/next_integration_qualification.py": "2076d7531c1b4ec567e707bec898335ebef5b33b",
+    "research/post_v201/next_integration/candidate_registry.v1.json": "63abeabd2b7c4adac8d1363a0b9b5f659cbde676",
+    "research/post_v201/next_integration/qualification_scope.v1.json": "b7a1c25ff7ec8d4d6ea3bef209b32bc9aaf729bc"
+  },
+  "authority": {
+    "active_registry_change": false,
+    "production_qualified": false,
+    "release_authorized": false,
+    "independent_acceptance": false,
+    "origin_authenticated": false
+  },
+  "limitations": [
+    "Installed selected-profile replay only; not full platform or dependency isolation qualification.",
+    "The theorem-source lookup is not a receiving proof.",
+    "A locally observed compiler execution is not independently authenticated evidence.",
+    "No version, legacy registry, release gate, workflow or publication change."
+  ]
+}
