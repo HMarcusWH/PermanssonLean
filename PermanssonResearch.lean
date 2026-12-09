@@ -880,7 +880,6 @@ import PermanssonResearch.PartialObservation.ConditionalBelief
 import PermanssonResearch.PartialObservation.FiniteBeliefCorrespondence
 import PermanssonResearch.PartialObservation.ObservationKernel
 import PermanssonResearch.PartialObservation.ObservedChronologicalLaw
-
 import PermanssonResearch.ContinuousTime.CalendarOccupation
 import PermanssonResearch.ContinuousTime.CalendarRegime
 import PermanssonResearch.ContinuousTime.CountLaw
@@ -897,7 +896,6 @@ import PermanssonResearch.ContinuousTime.TimedPrefixTV
 import PermanssonResearch.ContinuousTime.WindowPerturbation
 import PermanssonResearch.ContinuousTime.WindowTransport
 import PermanssonResearch.PartialObservation.ObservationExceptions
-
 import PermanssonResearch.ContinuousTime.BudgetIntervalPort
 import PermanssonResearch.ContinuousTime.ClockDiscriminators
 import PermanssonResearch.ContinuousTime.ClockSubsequence
@@ -907,11 +905,9 @@ import PermanssonResearch.ContinuousTime.ExitRouting
 import PermanssonResearch.ContinuousTime.KilledIntervalPort
 import PermanssonResearch.ContinuousTime.MarkedClockPath
 import PermanssonResearch.ContinuousTime.StoppedTrajectoryTV
-
 import PermanssonResearch.ContinuousTime.ErgodicOccupation
 import PermanssonResearch.ContinuousTime.FiniteCalendarRegime
 import PermanssonResearch.ContinuousTime.TimeOccupationCountermodels
-
 /-!
 # PermanssonResearch
 
