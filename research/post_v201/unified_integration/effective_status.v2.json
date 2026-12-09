@@ -185,7 +185,7 @@
       "id": "I03",
       "prior_report": "REPORTED_PARTIAL",
       "source_recovered": false,
-      "current_status": "NOT_RECONSTRUCTED",
+      "current_status": "RECONSTRUCTED_SOURCE_21_LOCAL_CONTROLS_PASS_ACTUAL_COMPILER_AND_HOSTED_RECEIPTS_PENDING",
       "depends_on": [
         "I02"
       ],
@@ -193,35 +193,58 @@
       "controls": [
         {
           "id": "I03.D01",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_subject_binding_v2.SubjectTests.test_forged_bytes_and_artifact_inventory",
+            "test_subject_binding_v2.SubjectTests.test_request_result_source_bindings",
+            "test_provider_origin_v2.OriginTests.test_literal_artifact_tamper"
+          ]
         },
         {
           "id": "I03.D02",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_subject_binding_v2.SubjectTests.test_wrong_proposition_equal_numeric_result",
+            "test_subject_binding_v2.SubjectTests.test_scope_binds_policy_and_attempt"
+          ]
         },
         {
           "id": "I03.D03",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_subject_binding_v2.SubjectTests.test_stale_attempt_and_wrong_compiler",
+            "test_provider_origin_v2.OriginTests.test_expired_revoked_key_and_manifest",
+            "test_provider_origin_v2.OriginTests.test_nonce_reuse_rejected_by_existing_store"
+          ]
         },
         {
           "id": "I03.D04",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_subject_binding_v2.SubjectTests.test_unbound_discharge_not_accepted",
+            "test_subject_binding_v2.SubjectTests.test_wrong_proposition_equal_numeric_result"
+          ]
         },
         {
           "id": "I03.D05",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_subject_binding_v2.SubjectTests.test_target_qualified_mutation_not_infrastructure_failure",
+            "test_provider_origin_v2.OriginTests.test_bad_signed_transcript_does_not_consume_nonce"
+          ]
         },
         {
           "id": "I03.D06",
-          "status": "NOT_EXECUTED",
-          "test_ids": []
+          "status": "LOCAL_SOURCE_CONTROL_PASS_NOT_QUALIFIED",
+          "test_ids": [
+            "test_provider_origin_v2.OriginTests.test_real_signature_not_kernel_or_execution_authority",
+            "test_provider_origin_v2.OriginTests.test_signed_provider_cannot_select_new_receiver_policy",
+            "test_subject_binding_v2.SubjectTests.test_independent_observation_boundary"
+          ]
         }
-      ]
+      ],
+      "new_source_reconstructed": true,
+      "evidence_path": "research/post_v201/unified_integration/i03_local_proof_controls.v2.json"
     },
     {
       "id": "I04",

@@ -1,0 +1,598 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:proof-execution-receipt:v2",
+  "title": "Selected proof transcript, structural shape only",
+  "description": "The receiver must independently select the complete policy, verify literal artifacts and authenticate the origin. This schema is not compiler or proof qualification.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "Permansson.App.ProofExecutionReceipt.v2"
+    },
+    "selection_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "execution": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ProviderExecution.v2"
+            },
+            "mode": {
+              "const": "source_lean"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "repository": {
+                  "enum": [
+                    "HMarcusWH/PermanssonLean",
+                    "HMarcusWH/FFBBP",
+                    "HMarcusWH/zeta-23-lean",
+                    "HMarcusWH/Riemann-Encabulator",
+                    "HMarcusWH/Riemann-Encabulator-2"
+                  ]
+                },
+                "commit": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "tree": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                }
+              },
+              "required": [
+                "repository",
+                "commit",
+                "tree"
+              ],
+              "additionalProperties": false
+            },
+            "subject_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "goal_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "result_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "used_antecedents": {
+              "type": "object",
+              "maxProperties": 128,
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "discharged_antecedents": {
+              "type": "object",
+              "maxProperties": 128,
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "lean": {
+              "type": "object",
+              "properties": {
+                "declaration": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "universes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "maxItems": 128,
+                  "uniqueItems": true
+                },
+                "axioms": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "Classical.choice",
+                      "Quot.sound",
+                      "propext"
+                    ]
+                  },
+                  "maxItems": 3,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "declaration",
+                "type_sha256",
+                "universes",
+                "axioms"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "format",
+            "mode",
+            "source",
+            "subject_sha256",
+            "goal_sha256",
+            "result_sha256",
+            "used_antecedents",
+            "discharged_antecedents",
+            "lean"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ProviderExecution.v2"
+            },
+            "mode": {
+              "const": "receiving_lean"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "repository": {
+                  "const": "HMarcusWH/PermanssonLean"
+                },
+                "commit": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "tree": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                }
+              },
+              "required": [
+                "repository",
+                "commit",
+                "tree"
+              ],
+              "additionalProperties": false
+            },
+            "subject_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "goal_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "result_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "used_antecedents": {
+              "type": "object",
+              "maxProperties": 128,
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "discharged_antecedents": {
+              "type": "object",
+              "maxProperties": 128,
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "lean": {
+              "type": "object",
+              "properties": {
+                "declaration": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "universes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "maxItems": 128,
+                  "uniqueItems": true
+                },
+                "axioms": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "Classical.choice",
+                      "Quot.sound",
+                      "propext"
+                    ]
+                  },
+                  "maxItems": 3,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "declaration",
+                "type_sha256",
+                "universes",
+                "axioms"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "format",
+            "mode",
+            "source",
+            "subject_sha256",
+            "goal_sha256",
+            "result_sha256",
+            "used_antecedents",
+            "discharged_antecedents",
+            "lean"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "context": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "event": {
+              "const": "local"
+            },
+            "checked_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "checked_tree": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "head_sha": {
+              "type": "null"
+            },
+            "base_sha": {
+              "type": "null"
+            },
+            "run_id": {
+              "type": "null"
+            },
+            "job_id": {
+              "type": "null"
+            },
+            "run_attempt": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "event",
+            "checked_commit",
+            "checked_tree",
+            "head_sha",
+            "base_sha",
+            "run_id",
+            "job_id",
+            "run_attempt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "event": {
+              "const": "push"
+            },
+            "checked_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "checked_tree": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "head_sha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "base_sha": {
+              "type": "null"
+            },
+            "run_id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "job_id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "run_attempt": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "event",
+            "checked_commit",
+            "checked_tree",
+            "head_sha",
+            "base_sha",
+            "run_id",
+            "job_id",
+            "run_attempt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "event": {
+              "const": "pull_request"
+            },
+            "checked_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "checked_tree": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "head_sha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "base_sha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "run_id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "job_id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "run_attempt": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "event",
+            "checked_commit",
+            "checked_tree",
+            "head_sha",
+            "base_sha",
+            "run_id",
+            "job_id",
+            "run_attempt"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "closure_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "compiler_executable_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "compiler_version_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "dependency_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "resource_profile_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rule_registry_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "toolchain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "closure_sha256",
+        "compiler_executable_sha256",
+        "compiler_version_sha256",
+        "dependency_manifest_sha256",
+        "resource_profile_sha256",
+        "rule_registry_sha256",
+        "toolchain"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "Audit.lean": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "Closure.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "DependencyManifest.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "Goal.txt": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "Instance.lean": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "Mutation.lean": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "Request.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ResourceProfile.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "Result.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "RuleRegistry.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "Subject.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "Type.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "audit.log": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "build.log": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "compiler.log": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "negative.log": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "positive.log": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "Audit.lean",
+        "Closure.json",
+        "DependencyManifest.json",
+        "Goal.txt",
+        "Instance.lean",
+        "Mutation.lean",
+        "Request.json",
+        "ResourceProfile.json",
+        "Result.json",
+        "RuleRegistry.json",
+        "Subject.json",
+        "Type.json",
+        "audit.log",
+        "build.log",
+        "compiler.log",
+        "negative.log",
+        "positive.log"
+      ],
+      "additionalProperties": false
+    },
+    "exit_codes": {
+      "type": "object",
+      "properties": {
+        "build": {
+          "type": "integer",
+          "const": 0
+        },
+        "compile": {
+          "type": "integer",
+          "const": 0
+        },
+        "audit": {
+          "type": "integer",
+          "const": 0
+        },
+        "mutation": {
+          "type": "integer",
+          "const": 1
+        }
+      },
+      "required": [
+        "build",
+        "compile",
+        "audit",
+        "mutation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format",
+    "selection_sha256",
+    "execution",
+    "context",
+    "environment",
+    "artifacts",
+    "exit_codes"
+  ],
+  "additionalProperties": false
+}
