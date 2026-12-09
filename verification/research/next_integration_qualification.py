@@ -7,18 +7,30 @@ import argparse
 from dataclasses import asdict
 from hashlib import sha256
 import json
-import os
 from pathlib import Path
 import subprocess
 import tempfile
 
-from next_integration_inventory import ROOT, SCOPE, require, verify_context, verify_protected
-from verification.integrity.ci_context import capture_context
+from next_integration_inventory import BASE, ROOT, SCOPE, lean_code, require, verify_context, verify_protected
 from verification.integrity.git_objects import GitRepo
-from assurance_qualification import run_tests, required_command
+from assurance_qualification import run_tests, required_command, source as clean_source
 
 PREFIX = "PERMANSSON_KERNEL_RECORD "
 APPROVED_AXIOMS = {"propext","Classical.choice","Quot.sound"}
+
+
+def verify_module_scope(repo, head, modules):
+    """Cover every newly added research module and check the root imports each one."""
+    def names(commit):
+        raw = repo.run("ls-tree", "-r", "--name-only", "-z", commit, "PermanssonResearch")
+        return {p.decode()[:-5].replace("/", ".") for p in raw.split(b"\0") if p.endswith(b".lean")}
+
+    present = names(head)
+    expected = present - names(BASE)
+    require(expected == set(modules) and len(modules) == len(expected), "new module inventory differs")
+    root = lean_code(repo.run("show", head + ":PermanssonResearch.lean").decode())
+    imports = {line.split()[1] for line in root.splitlines() if line.startswith("import ")}
+    require(present <= imports, "research root omits modules: " + repr(present - imports))
 
 
 def probe(modules):
@@ -37,6 +49,7 @@ run_cmd do
     for info in declarations do
       unless info matches .thmInfo _ do continue
       let nm := info.name
+      unless env.getModuleIdxFor? nm == some idx do continue
       let ax ← collectAxioms nm
       let data := Json.mkObj [("module",toJson mod),("theorem",toJson nm.toString),
         ("universes",toJson (reprStr info.levelParams)),("type",toJson (reprStr info.type)),
@@ -62,7 +75,7 @@ def check_records(records, modules, expected=None):
     present, names = set(), set()
     for row in records:
         require(row["module"] in modules and row["theorem"] not in names and bool(row["type"]),
-                "missing or duplicated elaborated type")
+                "missing or duplicated elaborated type: " + row["module"] + " " + row["theorem"])
         require(set(row["axioms"]) <= APPROVED_AXIOMS,
                 "unexpected transitive axiom in " + row["theorem"])
         present.add(row["module"])
@@ -97,11 +110,12 @@ def main():
     baseline = json.loads((SCOPE/"source_baseline.v1.json").read_text())
     repo = GitRepo(ROOT)
     try:
-        ctx = capture_context(repo,args.head,os.getenv("GITHUB_EVENT_PATH"))
+        ctx = clean_source(repo)
         verify_context(ctx,args.head,args.tree)
         verify_protected(repo,args.head,baseline)
         require(not repo.run("status","--porcelain","--untracked-files=all"),"dirty qualification source")
         modules = scope["theorem_modules"]
+        verify_module_scope(repo, args.head, modules)
         logs = {target:required_command(["lake","build",target]) for target in ("PermanssonLean","PermanssonResearch")}
         records = export_types(modules, scope["kernel_fingerprints"])
         observed = run_tests(scope["focused_tests"])

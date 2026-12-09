@@ -9,7 +9,8 @@
     ],
     "receiving_paths": [
       "verification/integrity/ci_context.py",
-      "verification/integrity/git_objects.py"
+      "verification/integrity/git_objects.py",
+      "verification/research/next_integration_inventory.py"
     ]
   },
   "N01": {
@@ -34,7 +35,8 @@
       "PermanssonResearch/Compatibility/FFBBPFiniteLaw.lean"
     ],
     "receiving_paths": [
-      "PermanssonResearch/HistorySemantics/Signature.lean"
+      "PermanssonResearch/HistorySemantics/Signature.lean",
+      "PermanssonResearch/HistorySemantics/ReachableHistory.lean"
     ]
   },
   "N03": {
@@ -58,7 +60,8 @@
     ],
     "receiving_paths": [
       "PermanssonResearch/Nontriviality/ForwardRichness.lean",
-      "docs/research/UNIQUENESS_CROSSWALK.md"
+      "docs/research/UNIQUENESS_CROSSWALK.md",
+      "PermanssonResearch/Nontriviality/PersistentRichness.lean"
     ]
   },
   "N05": {
@@ -79,7 +82,8 @@
     ],
     "receiving_paths": [
       "PermanssonResearch/ContinuousTime/ActualClockPath.lean",
-      "PermanssonResearch/ContinuousTime/FiniteWindow.lean"
+      "PermanssonResearch/ContinuousTime/FiniteWindow.lean",
+      "PermanssonResearch/ContinuousTime/FiniteDimensional.lean"
     ]
   },
   "N07": {
@@ -90,7 +94,8 @@
     ],
     "receiving_paths": [
       "PermanssonResearch/ContinuousTime/WindowExit.lean",
-      "PermanssonResearch/ContinuousTime/WindowRetention.lean"
+      "PermanssonResearch/ContinuousTime/WindowRetention.lean",
+      "PermanssonResearch/ContinuousTime/ExitLifetime.lean"
     ]
   },
   "N08": {
@@ -99,7 +104,8 @@
       "PermanssonResearch/Composition/PrefixPropertyBudget.lean"
     ],
     "receiving_paths": [
-      "PermanssonResearch/ContinuousTime/CommonClockTV.lean"
+      "PermanssonResearch/ContinuousTime/CommonClockTV.lean",
+      "PermanssonResearch/ContinuousTime/StoppedTrajectoryTV.lean"
     ]
   },
   "N09": {
@@ -108,7 +114,8 @@
       "PermanssonLean/Regime/Occupation.lean"
     ],
     "receiving_paths": [
-      "PermanssonResearch/ContinuousTime/Occupation.lean"
+      "PermanssonResearch/ContinuousTime/Occupation.lean",
+      "PermanssonResearch/ContinuousTime/CalendarRegime.lean"
     ]
   },
   "N10": {
@@ -120,7 +127,8 @@
     ],
     "receiving_paths": [
       "PermanssonResearch/ContinuousTime/IntervalBounds.lean",
-      "apps/permansson/application-successor/src/permansson_app/receipts/ct_interval.py"
+      "apps/permansson/application-successor/src/permansson_app/receipts/ct_interval.py",
+      "PermanssonResearch/ContinuousTime/KilledIntervalPort.lean"
     ]
   },
   "N11": {

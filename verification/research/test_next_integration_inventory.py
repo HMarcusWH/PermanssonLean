@@ -63,3 +63,13 @@ class BaselineTests(unittest.TestCase):
         entry = json.loads((SCOPE/"candidate_registry.v1.json").read_text())
         self.assertIs(entry["production_qualified"], False)
         self.assertIs(entry["active_registry_change"], False)
+
+    def test_control_crosswalk_resolves_to_required_methods(self):
+        orders = json.loads((SCOPE/"obligations.v1.json").read_text())
+        frozen = {d["id"]: d["method"] for order in orders for d in order["discriminators"]}
+        crosswalk = json.loads((SCOPE/"control_crosswalk.v1.json").read_text())
+        methods = json.loads((SCOPE/"qualification_scope.v1.json").read_text())["focused_tests"]
+        self.assertEqual(len(frozen), len(crosswalk))
+        self.assertEqual(frozen, {row["id"]: row["frozen_method"] for row in crosswalk})
+        for row in crosswalk:
+            self.assertTrue(row["discovered"] and set(row["discovered"]) <= set(methods), row)

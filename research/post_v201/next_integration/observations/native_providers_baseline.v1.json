@@ -1,0 +1,237 @@
+{
+  "format": "Permansson.Research.SelectedProviderReplayObservation.v1",
+  "observed_date": "2026-12-08",
+  "receiver": {
+    "commit": "fc64294c4682de7f6f762fadb8ea62f3c9042f98",
+    "tree": "dd07c039552975e9f2787c0b99ca27b572988126"
+  },
+  "scope": "Five existing provider scenarios replayed locally at the recorded receiver commit",
+  "source_inventory_sha256": "638a35d872b645b27be4c709e5669b5d03f5a761a42377fd16bbd9692e18465a",
+  "provider_registry_sha256": "362b634957f55fa9f760a825ff10954511780bfb1b88ff5093a1192c529997cf",
+  "toolchain_matrix_sha256": "b23edacf45098b8704fbf17b4008d0ce8788c4cb6aeb8ad2c2c8b5858a4a8e41",
+  "provider_git_objects": {
+    "E1": {
+      "commit": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
+      "tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314"
+    },
+    "E2": {
+      "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+    },
+    "ZE": {
+      "commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+      "tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2"
+    },
+    "ZP": {
+      "commit": "17c315f7df7abf457eb94d393bd526d46da6f6f4",
+      "tree": "1bd1c31a67d28c97b82d6234d6c013b31336a0fd"
+    },
+    "Z": {
+      "commit": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+      "tree": "89aef9e06243f00bd8c904f26c28a6906a3539d9"
+    },
+    "FFBBP_40_merge": {
+      "commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
+      "tree": "5c0028f97585351d8604110c0b97fda9c2197f6d"
+    }
+  },
+  "operations": [
+    {
+      "operation": "encabulator-native",
+      "source_roles": [
+        "E1",
+        "E2"
+      ],
+      "operator_module": "verification.research.assurance_provider_run",
+      "operator_arguments": [
+        "--v1",
+        "$E1",
+        "--v2",
+        "$E2"
+      ],
+      "status": "REPLAYED",
+      "authority": "NATIVE_ARITHMETIC_AND_CONDITIONAL",
+      "native_result_sha256": "e43ee8fc9c4a4260ea520c27dd80443f7e98b4caea8d4631f767f1edc31f0012",
+      "qualification_sha256": "6987318542a114010cf287444d8dee8a605c5cfb5c963e26c221a28e70ed35d4",
+      "runtime": {
+        "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "rustc_sha256": "f8d033fd72e878ec60493788c8bffec2e6c154dcab6f0cb4c145af8ada26a7ed",
+        "node": "v24.22.3",
+        "node_sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+        "driver_sha256": "61ab88eb77ffdfaec313ecd8fba008ce9d72d0adf91e763e577a603ae6dc6e18",
+        "driver_lock_sha256": "8efd1416cdc08893ece074582dac82d1ca589a574c16b9f1be1ab2a0abfd358c",
+        "verifier_sha256": "780f801d8eca154185c6e5b960596e94d8c9b431903ee295a16876949c5a9464",
+        "verifier_lock_sha256": "8ee9884d9bc0afb80e73cdf91402641434fae0eede7da65c2142da414f87ee34"
+      },
+      "result_sections": [
+        "arithmetic",
+        "closed_replay",
+        "conditional",
+        "conditional_binding",
+        "gram_closed",
+        "infeasible",
+        "maximize",
+        "minimize",
+        "unbounded"
+      ]
+    },
+    {
+      "operation": "portable-linear",
+      "source_roles": [
+        "ZE",
+        "E2"
+      ],
+      "operator_module": "verification.research.assurance_provider_run",
+      "operator_arguments": [
+        "--source",
+        "$ZE",
+        "--host",
+        "$E2",
+        "--toolchain",
+        "$LEAN433"
+      ],
+      "status": "REPLAYED",
+      "authority": "SOURCE_LEAN",
+      "native_result_sha256": "0e65efb6a47c0a88736eed238f88d9b9d6dd9f66e05ff986b87820977f85f1ef",
+      "qualification_sha256": "8add79a3d9827915be968ce51d4085e32699327023fbe7c959b8d545e32dc08d",
+      "runtime": {
+        "compiler": "Lean (version 4.33.0-rc2, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+        "scope": "PORTABLE_LINEAR_TYPED_PREDICATES",
+        "compiler_bin_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+      },
+      "elaborated_imports": 2506,
+      "imports_sha256": "02968ea68633adf1bab5d53352c985426ca97f3abfda74750ac2433471e47299",
+      "external_objects_sha256": "250bf949e45b9b5e4a216722fb0d912e0385c08269251d52311daf86d57c8e8b",
+      "declarations": [
+        "Encabulator.PortableLinear.optimal_sound",
+        "Encabulator.PortableLinear.farkas_sound",
+        "LinearAudit.exampleChecks"
+      ]
+    },
+    {
+      "operation": "signed-gram",
+      "source_roles": [
+        "ZE",
+        "E2"
+      ],
+      "operator_module": "verification.research.assurance_provider_run",
+      "operator_arguments": [
+        "--source",
+        "$ZE",
+        "--host",
+        "$E2",
+        "--toolchain",
+        "$LEAN433"
+      ],
+      "status": "REPLAYED",
+      "authority": "SOURCE_LEAN",
+      "native_result_sha256": "0de77622d40d122f2a165b057526ceaecd82febe688d099facfe4df594aef9f8",
+      "qualification_sha256": "1ef1f608347d145adaab7a838283a20ee5e66626138bdf9d082e6bee538af42f",
+      "runtime": {
+        "compiler": "Lean (version 4.33.0-rc2, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+        "scope": "SELECTED_SIGNED_GRAM_COMPONENT",
+        "compiler_bin_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+      },
+      "elaborated_imports": 4640,
+      "imports_sha256": "46cedf5f4841ea6a9a8fe541830e2108ae52b6062aea0bb7cbbb336d53935886",
+      "external_objects_sha256": "ecf49b657ad661e5c888793b42e4d68a9eea485249345f5f38c28a1374b9f0f7",
+      "declarations": [
+        "Encabulator.SignedGram.check_sound",
+        "EncabulatorConsumer.premiseAccepted",
+        "EncabulatorConsumer.checked"
+      ]
+    },
+    {
+      "operation": "opica",
+      "source_roles": [
+        "ZP",
+        "Z"
+      ],
+      "operator_module": "verification.research.assurance_provider_run",
+      "operator_arguments": [
+        "--source",
+        "$ZP",
+        "--host",
+        "$Z",
+        "--toolchain",
+        "$LEAN434"
+      ],
+      "status": "REPLAYED",
+      "authority": "HISTORICAL_SOURCE_REPLAY",
+      "native_result_sha256": "039d0853387b477db651ef813d122cfe5ee1cf3c8d9c957a96325fb70b21b324",
+      "qualification_sha256": "67f1bd550626b397c97fc4129383149e3cb030993ecae5900d49b38704569e2e",
+      "runtime": {
+        "compiler": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "scope": "HISTORICAL_OPICA_POLICY_ADAPTER",
+        "compiler_bin_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+      },
+      "elaborated_imports": 5233,
+      "imports_sha256": "971e0c95732a9a49c67b12c580e2645691095a528f5e37f0dc51e23a22c58ce5",
+      "external_objects_sha256": "80cb4b64157dd05db41400ceff036eaafb67d6ab0aebe99e7d7ce69734d09443",
+      "selected_apis": [
+        "PermanssonResearch.ReverseSolver.FiniteMonitor.computedValue_eq_value",
+        "PermanssonResearch.ReverseSolver.FiniteMonitor.leastMaximizingControl_spec",
+        "PermanssonResearch.ReverseSolver.FiniteMonitor.computedMaximizer_attains"
+      ],
+      "model_optimality": "NOT_ESTABLISHED"
+    },
+    {
+      "operation": "ffbbp",
+      "source_roles": [
+        "FFBBP_40_merge"
+      ],
+      "operator_module": "verification.research.assurance_provider_run",
+      "operator_arguments": [
+        "--source",
+        "$FFBBP40",
+        "--toolchain",
+        "$LEAN435"
+      ],
+      "status": "REPLAYED",
+      "authority": "SOURCE_LEAN",
+      "native_result_sha256": "c312394becddce0e228882224876a85ee817c029fb7849930b3a17ca63f1c5b1",
+      "qualification_sha256": "95e69a7bb15f2f9b6e2bcc676471b94a9f6e3b1c52764b9710057e62814278ee",
+      "runtime": {
+        "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+        "scope": "SELECTED_FFBBP_SOURCE_PROOFS",
+        "compiler_bin_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+      },
+      "elaborated_imports": 1483,
+      "imports_sha256": "d8a3b2036e0be624811839114d8b1d71442ecd3757e04973552dcb53afc06c3b",
+      "declarations": [
+        {
+          "name": "FFBBP.FiniteLaw.normalizationExists",
+          "axioms": [],
+          "type_sha256": "6e9ec653bdc8d48d38493456e53c120d3e03285409f73c445dcffb9d427b8194"
+        },
+        {
+          "name": "FFBBP.FiniteLaw.conditionProbability",
+          "axioms": [],
+          "type_sha256": "1f56389fd0f2f5037457a637b640e882f25854ca6fac93992a63482a310acf09"
+        },
+        {
+          "name": "FFBBP.FiniteLaw.nullConditionRejected",
+          "axioms": [],
+          "type_sha256": "ec336ce8fdea2cf142c2b9039e412a1fbe3f58ebf3dfa1e82aa2d2f408db3837"
+        },
+        {
+          "name": "FFBBP.FiniteChannels.channelOnEvent",
+          "axioms": [],
+          "type_sha256": "5820626b7d52e7a4f66b59c0fd43f8001389cf633f903a63426d59378abd1482"
+        },
+        {
+          "name": "FFBBP.FiniteVariation.variationHalfL1",
+          "axioms": [],
+          "type_sha256": "bbe1ceba55055e5f22ab07c049983723f81dd13799fe61bb47e39efbff3ffd58"
+        },
+        {
+          "name": "CountAudit.selected",
+          "axioms": [],
+          "type_sha256": "087fc7ec615f745690f82c49bac20e27020afefe733f269b8c2e3c3819040e0a"
+        }
+      ]
+    }
+  ],
+  "candidate_head_qualified": false,
+  "publication_authorized": false
+}
