@@ -1,0 +1,468 @@
+{
+  "format": "Permansson.Research.UnifiedLocalControls.v2",
+  "tested_source_commit": "828b68716d2f317a2584dad2739ba9045338ac20",
+  "tested_source_tree": "8cd6a7ccade36ab8d48c5d9fb392a6903a782885",
+  "scope": "Combined focused source-only capsule tests. Includes a real temporary Git object database fixture and read-only actual shared cgroup probe; no full canonical receiver checkout, native foreign compiler, actual containment backend, installed distributions or hosted CI.",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "test_modules": [
+    "test_unified_source_census",
+    "test_unified_provider_census",
+    "test_unified_wire_authority",
+    "test_unified_wire_schema_v2",
+    "test_subject_binding_v2",
+    "test_provider_origin_v2",
+    "test_neutral_source_provenance_v2",
+    "test_domain_lineage_v2",
+    "test_external_exp_enclosure",
+    "test_provider_replay_v2",
+    "test_aggregate_budget_v2",
+    "test_provider_process_tree"
+  ],
+  "test_ids": [
+    "test_unified_source_census.CanonicalGitFixtureTests.test_existing_canonical_git_reader_and_dirty_index",
+    "test_unified_source_census.ContractTests.test_additive_delta",
+    "test_unified_source_census.ContractTests.test_exact_identity",
+    "test_unified_source_census.ContractTests.test_historical_claim_does_not_authorize_acceptance",
+    "test_unified_source_census.ContractTests.test_historical_replay_rejects_enlarged_source",
+    "test_unified_source_census.ContractTests.test_inventory_duplicate_and_unsafe",
+    "test_unified_source_census.ContractTests.test_missing_mandatory_test_cannot_hide_behind_count",
+    "test_unified_source_census.ContractTests.test_ordered_parents",
+    "test_unified_source_census.ContractTests.test_plan_and_ledger_scope",
+    "test_unified_source_census.ContractTests.test_plan_dependency_and_control_mutations",
+    "test_unified_source_census.ContractTests.test_protected_source_change_and_addition",
+    "test_unified_source_census.ContractTests.test_root_append_binds_actual_module",
+    "test_unified_source_census.ContractTests.test_stale_or_wrong_run",
+    "test_unified_source_census.ContractTests.test_stale_tree_or_head",
+    "test_unified_source_census.ContractTests.test_unapproved_source_edit_delete_mode",
+    "test_unified_source_census.ContractTests.test_workflow_observation_not_independent_acceptance",
+    "test_unified_provider_census.ProviderContractTests.test_historical_and_main_observation_counts",
+    "test_unified_provider_census.ProviderContractTests.test_historical_role_not_current_main",
+    "test_unified_provider_census.ProviderContractTests.test_incomplete_or_promoted_observation",
+    "test_unified_provider_census.ProviderContractTests.test_matrix_wrong_host_and_latest_ref",
+    "test_unified_provider_census.ProviderContractTests.test_prior_replay_is_not_archive_install_qualification",
+    "test_unified_provider_census.ProviderContractTests.test_replay_matrix_and_reference_not_repin",
+    "test_unified_provider_census.ProviderContractTests.test_rights_and_package_observation_boundary",
+    "test_unified_provider_census.ProviderContractTests.test_rights_and_strict_axiom_mutations",
+    "test_unified_provider_census.ProviderContractTests.test_same_source_blob_different_dependency_closure",
+    "test_unified_wire_authority.WireTests.test_actual_finite_world_canonical_parser",
+    "test_unified_wire_authority.WireTests.test_axes_and_shape_rejected",
+    "test_unified_wire_authority.WireTests.test_axiom_policy_and_mode_separation",
+    "test_unified_wire_authority.WireTests.test_boolean_null_absent_integer",
+    "test_unified_wire_authority.WireTests.test_complete_probabilities_and_signed_rewards",
+    "test_unified_wire_authority.WireTests.test_conditional_and_discharge_references",
+    "test_unified_wire_authority.WireTests.test_count_atom_order_and_scale_preserved",
+    "test_unified_wire_authority.WireTests.test_exact_native_encoding",
+    "test_unified_wire_authority.WireTests.test_matrix_permutations_independent",
+    "test_unified_wire_authority.WireTests.test_modes_never_award_authority",
+    "test_unified_wire_authority.WireTests.test_no_fabricated_lean_or_authority_fields",
+    "test_unified_wire_authority.WireTests.test_policy_inactive_and_source_limits",
+    "test_unified_wire_authority.WireTests.test_raw_not_normalized",
+    "test_unified_wire_authority.WireTests.test_reduced_rational",
+    "test_unified_wire_authority.WireTests.test_strict_json_duplicates",
+    "test_unified_wire_authority.WireTests.test_unicode_and_shape_bounds",
+    "test_unified_wire_authority.WireTests.test_utf16_codepoint_orders",
+    "test_unified_wire_authority.WireTests.test_witness_tamper_and_receiver_subject",
+    "test_unified_wire_authority.WireTests.test_zero_dimensional_matrix",
+    "test_unified_wire_schema_v2.WireSchemaTests.test_schema_structure_and_runtime_separate",
+    "test_subject_binding_v2.SubjectTests.test_audit_wrong_declaration_and_missing_build",
+    "test_subject_binding_v2.SubjectTests.test_closure_paths_and_actual_selected_bytes",
+    "test_subject_binding_v2.SubjectTests.test_exact_receiver_registry",
+    "test_subject_binding_v2.SubjectTests.test_forged_bytes_and_artifact_inventory",
+    "test_subject_binding_v2.SubjectTests.test_independent_observation_boundary",
+    "test_subject_binding_v2.SubjectTests.test_receipt_schema",
+    "test_subject_binding_v2.SubjectTests.test_request_result_source_bindings",
+    "test_subject_binding_v2.SubjectTests.test_scope_binds_policy_and_attempt",
+    "test_subject_binding_v2.SubjectTests.test_selected_fixture_no_kernel_or_acceptance_claim",
+    "test_subject_binding_v2.SubjectTests.test_source_toolchain_and_axiom_policy",
+    "test_subject_binding_v2.SubjectTests.test_stale_attempt_and_wrong_compiler",
+    "test_subject_binding_v2.SubjectTests.test_target_qualified_mutation_not_infrastructure_failure",
+    "test_subject_binding_v2.SubjectTests.test_unbound_discharge_not_accepted",
+    "test_subject_binding_v2.SubjectTests.test_wrong_proposition_equal_numeric_result",
+    "test_provider_origin_v2.OriginTests.test_bad_signed_transcript_does_not_consume_nonce",
+    "test_provider_origin_v2.OriginTests.test_expired_revoked_key_and_manifest",
+    "test_provider_origin_v2.OriginTests.test_forged_signature_foreign_scope_purpose_and_audience",
+    "test_provider_origin_v2.OriginTests.test_literal_artifact_tamper",
+    "test_provider_origin_v2.OriginTests.test_nonce_reuse_rejected_by_existing_store",
+    "test_provider_origin_v2.OriginTests.test_real_signature_not_kernel_or_execution_authority",
+    "test_provider_origin_v2.OriginTests.test_signed_provider_cannot_select_new_receiver_policy",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_ambiguous_clock_and_event_order_rejected",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_csv_and_json_bind_parser_and_exact_bytes",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_descriptive_evidence_no_model_identification",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_duplicate_revision_and_wrong_role",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_historical_metadata_only_and_rights_unverified",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_invalid_json_shape_and_extra_columns",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_literal_event_known_cutoff_and_offsets",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_member_bytes_and_receipt_replay",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_missingness_and_zero_not_interchangeable",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_real_zip_and_changed_archive",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_retrospective_and_hindcast_never_promoted",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_revision_chronology_retains_raw_order",
+    "test_neutral_source_provenance_v2.NeutralLineageTests.test_zip_path_role_and_scope_guard",
+    "test_domain_lineage_v2.LineageSchemaTests.test_schema_modes_and_runtime_chronology",
+    "test_external_exp_enclosure.ExpControls.test_coarse_negative_cutoff_not_positive_lower_bound",
+    "test_external_exp_enclosure.ExpControls.test_exact_zero_all_u16_boundaries",
+    "test_external_exp_enclosure.ExpControls.test_independent_positive_sum_and_geometric_tail",
+    "test_external_exp_enclosure.ExpControls.test_negative_reciprocal_order",
+    "test_external_exp_enclosure.ExpControls.test_no_proof_or_native_admission_and_source_registry",
+    "test_external_exp_enclosure.ExpControls.test_nonpoint_requires_both_endpoint_computations",
+    "test_external_exp_enclosure.ExpControls.test_overflow_is_nonvalue_and_malformed_input_is_rejected",
+    "test_external_exp_enclosure.ExpControls.test_strict_tail_ratio_and_u16_rejection",
+    "test_external_exp_enclosure.ExpControls.test_strict_threshold_and_nonvalue",
+    "test_external_exp_enclosure.ExpControls.test_wrong_input_provider_and_response_bytes",
+    "test_provider_replay_v2.ReplayV2Tests.test_actual_inventory_and_duplicate_json",
+    "test_provider_replay_v2.ReplayV2Tests.test_conditional_native_receipt_not_closed",
+    "test_provider_replay_v2.ReplayV2Tests.test_exact_proposition_and_axioms",
+    "test_provider_replay_v2.ReplayV2Tests.test_fresh_disjoint_roots",
+    "test_provider_replay_v2.ReplayV2Tests.test_historical_roles_not_interchangeable",
+    "test_provider_replay_v2.ReplayV2Tests.test_manifest_and_binary_exactness",
+    "test_provider_replay_v2.ReplayV2Tests.test_no_new_authority",
+    "test_provider_replay_v2.ReplayV2Tests.test_raw_log_and_exit_binding",
+    "test_provider_replay_v2.ReplayV2Tests.test_reject_symlink_and_nested_roots",
+    "test_provider_replay_v2.ReplayV2Tests.test_resolved_object_bytes_and_shadow",
+    "test_provider_replay_v2.ReplayV2Tests.test_selected_registry",
+    "test_provider_replay_v2.ReplayV2Tests.test_strict_ffbbp_and_version",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_atomic_staged_observation_and_actual_byte_total",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_combined_output_and_work_no_reset",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_counter_reset_group_reuse_and_nested_stages",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_disabled_native_route",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_exact_complete_observation_never_admitted",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_final_cpu_accounted_after_last_stage",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_final_report_is_part_of_output_budget",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_invalid_integer_alias_and_negative_charges",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_live_descendant_rejects_success_and_cancel",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_no_partial_output_and_no_overwrite",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_out_of_order_missing_and_unbound_stage",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_provider_failure_never_value",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_tampered_staged_evidence_not_published",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_task_memory_event_and_wall_limits",
+    "test_aggregate_budget_v2.AggregateBudgetTests.test_two_workers_jointly_exhaust_cpu",
+    "test_provider_process_tree.ProcessTreeObservationTests.test_actual_kernel_record_shape",
+    "test_provider_process_tree.ProcessTreeObservationTests.test_cpu_rate_never_cumulative_claim",
+    "test_provider_process_tree.ProcessTreeObservationTests.test_mountinfo_read_only_and_non_cgroup",
+    "test_provider_process_tree.ProcessTreeObservationTests.test_regular_directory_not_kernel_observer",
+    "test_provider_process_tree.ProcessTreeObservationTests.test_shared_actual_platform_probe_is_never_admission"
+  ],
+  "passed": 122,
+  "failed": 0,
+  "skipped": 0,
+  "log": "test_existing_canonical_git_reader_and_dirty_index (test_unified_source_census.CanonicalGitFixtureTests.test_existing_canonical_git_reader_and_dirty_index) ... ok\ntest_additive_delta (test_unified_source_census.ContractTests.test_additive_delta) ... ok\ntest_exact_identity (test_unified_source_census.ContractTests.test_exact_identity) ... ok\ntest_historical_claim_does_not_authorize_acceptance (test_unified_source_census.ContractTests.test_historical_claim_does_not_authorize_acceptance) ... ok\ntest_historical_replay_rejects_enlarged_source (test_unified_source_census.ContractTests.test_historical_replay_rejects_enlarged_source) ... ok\ntest_inventory_duplicate_and_unsafe (test_unified_source_census.ContractTests.test_inventory_duplicate_and_unsafe) ... ok\ntest_missing_mandatory_test_cannot_hide_behind_count (test_unified_source_census.ContractTests.test_missing_mandatory_test_cannot_hide_behind_count) ... ok\ntest_ordered_parents (test_unified_source_census.ContractTests.test_ordered_parents) ... ok\ntest_plan_and_ledger_scope (test_unified_source_census.ContractTests.test_plan_and_ledger_scope) ... ok\ntest_plan_dependency_and_control_mutations (test_unified_source_census.ContractTests.test_plan_dependency_and_control_mutations) ... ok\ntest_protected_source_change_and_addition (test_unified_source_census.ContractTests.test_protected_source_change_and_addition) ... ok\ntest_root_append_binds_actual_module (test_unified_source_census.ContractTests.test_root_append_binds_actual_module) ... ok\ntest_stale_or_wrong_run (test_unified_source_census.ContractTests.test_stale_or_wrong_run) ... ok\ntest_stale_tree_or_head (test_unified_source_census.ContractTests.test_stale_tree_or_head) ... ok\ntest_unapproved_source_edit_delete_mode (test_unified_source_census.ContractTests.test_unapproved_source_edit_delete_mode) ... ok\ntest_workflow_observation_not_independent_acceptance (test_unified_source_census.ContractTests.test_workflow_observation_not_independent_acceptance) ... ok\ntest_historical_and_main_observation_counts (test_unified_provider_census.ProviderContractTests.test_historical_and_main_observation_counts) ... ok\ntest_historical_role_not_current_main (test_unified_provider_census.ProviderContractTests.test_historical_role_not_current_main) ... ok\ntest_incomplete_or_promoted_observation (test_unified_provider_census.ProviderContractTests.test_incomplete_or_promoted_observation) ... ok\ntest_matrix_wrong_host_and_latest_ref (test_unified_provider_census.ProviderContractTests.test_matrix_wrong_host_and_latest_ref) ... ok\ntest_prior_replay_is_not_archive_install_qualification (test_unified_provider_census.ProviderContractTests.test_prior_replay_is_not_archive_install_qualification) ... ok\ntest_replay_matrix_and_reference_not_repin (test_unified_provider_census.ProviderContractTests.test_replay_matrix_and_reference_not_repin) ... ok\ntest_rights_and_package_observation_boundary (test_unified_provider_census.ProviderContractTests.test_rights_and_package_observation_boundary) ... ok\ntest_rights_and_strict_axiom_mutations (test_unified_provider_census.ProviderContractTests.test_rights_and_strict_axiom_mutations) ... ok\ntest_same_source_blob_different_dependency_closure (test_unified_provider_census.ProviderContractTests.test_same_source_blob_different_dependency_closure) ... ok\ntest_actual_finite_world_canonical_parser (test_unified_wire_authority.WireTests.test_actual_finite_world_canonical_parser) ... ok\ntest_axes_and_shape_rejected (test_unified_wire_authority.WireTests.test_axes_and_shape_rejected) ... ok\ntest_axiom_policy_and_mode_separation (test_unified_wire_authority.WireTests.test_axiom_policy_and_mode_separation) ... ok\ntest_boolean_null_absent_integer (test_unified_wire_authority.WireTests.test_boolean_null_absent_integer) ... ok\ntest_complete_probabilities_and_signed_rewards (test_unified_wire_authority.WireTests.test_complete_probabilities_and_signed_rewards) ... ok\ntest_conditional_and_discharge_references (test_unified_wire_authority.WireTests.test_conditional_and_discharge_references) ... ok\ntest_count_atom_order_and_scale_preserved (test_unified_wire_authority.WireTests.test_count_atom_order_and_scale_preserved) ... ok\ntest_exact_native_encoding (test_unified_wire_authority.WireTests.test_exact_native_encoding) ... ok\ntest_matrix_permutations_independent (test_unified_wire_authority.WireTests.test_matrix_permutations_independent) ... ok\ntest_modes_never_award_authority (test_unified_wire_authority.WireTests.test_modes_never_award_authority) ... ok\ntest_no_fabricated_lean_or_authority_fields (test_unified_wire_authority.WireTests.test_no_fabricated_lean_or_authority_fields) ... ok\ntest_policy_inactive_and_source_limits (test_unified_wire_authority.WireTests.test_policy_inactive_and_source_limits) ... ok\ntest_raw_not_normalized (test_unified_wire_authority.WireTests.test_raw_not_normalized) ... ok\ntest_reduced_rational (test_unified_wire_authority.WireTests.test_reduced_rational) ... ok\ntest_strict_json_duplicates (test_unified_wire_authority.WireTests.test_strict_json_duplicates) ... ok\ntest_unicode_and_shape_bounds (test_unified_wire_authority.WireTests.test_unicode_and_shape_bounds) ... ok\ntest_utf16_codepoint_orders (test_unified_wire_authority.WireTests.test_utf16_codepoint_orders) ... ok\ntest_witness_tamper_and_receiver_subject (test_unified_wire_authority.WireTests.test_witness_tamper_and_receiver_subject) ... ok\ntest_zero_dimensional_matrix (test_unified_wire_authority.WireTests.test_zero_dimensional_matrix) ... ok\ntest_schema_structure_and_runtime_separate (test_unified_wire_schema_v2.WireSchemaTests.test_schema_structure_and_runtime_separate) ... ok\ntest_audit_wrong_declaration_and_missing_build (test_subject_binding_v2.SubjectTests.test_audit_wrong_declaration_and_missing_build) ... ok\ntest_closure_paths_and_actual_selected_bytes (test_subject_binding_v2.SubjectTests.test_closure_paths_and_actual_selected_bytes) ... ok\ntest_exact_receiver_registry (test_subject_binding_v2.SubjectTests.test_exact_receiver_registry) ... ok\ntest_forged_bytes_and_artifact_inventory (test_subject_binding_v2.SubjectTests.test_forged_bytes_and_artifact_inventory) ... ok\ntest_independent_observation_boundary (test_subject_binding_v2.SubjectTests.test_independent_observation_boundary) ... ok\ntest_receipt_schema (test_subject_binding_v2.SubjectTests.test_receipt_schema) ... ok\ntest_request_result_source_bindings (test_subject_binding_v2.SubjectTests.test_request_result_source_bindings) ... ok\ntest_scope_binds_policy_and_attempt (test_subject_binding_v2.SubjectTests.test_scope_binds_policy_and_attempt) ... ok\ntest_selected_fixture_no_kernel_or_acceptance_claim (test_subject_binding_v2.SubjectTests.test_selected_fixture_no_kernel_or_acceptance_claim) ... ok\ntest_source_toolchain_and_axiom_policy (test_subject_binding_v2.SubjectTests.test_source_toolchain_and_axiom_policy) ... ok\ntest_stale_attempt_and_wrong_compiler (test_subject_binding_v2.SubjectTests.test_stale_attempt_and_wrong_compiler) ... ok\ntest_target_qualified_mutation_not_infrastructure_failure (test_subject_binding_v2.SubjectTests.test_target_qualified_mutation_not_infrastructure_failure) ... ok\ntest_unbound_discharge_not_accepted (test_subject_binding_v2.SubjectTests.test_unbound_discharge_not_accepted) ... ok\ntest_wrong_proposition_equal_numeric_result (test_subject_binding_v2.SubjectTests.test_wrong_proposition_equal_numeric_result) ... ok\ntest_bad_signed_transcript_does_not_consume_nonce (test_provider_origin_v2.OriginTests.test_bad_signed_transcript_does_not_consume_nonce) ... ok\ntest_expired_revoked_key_and_manifest (test_provider_origin_v2.OriginTests.test_expired_revoked_key_and_manifest) ... ok\ntest_forged_signature_foreign_scope_purpose_and_audience (test_provider_origin_v2.OriginTests.test_forged_signature_foreign_scope_purpose_and_audience) ... ok\ntest_literal_artifact_tamper (test_provider_origin_v2.OriginTests.test_literal_artifact_tamper) ... ok\ntest_nonce_reuse_rejected_by_existing_store (test_provider_origin_v2.OriginTests.test_nonce_reuse_rejected_by_existing_store) ... ok\ntest_real_signature_not_kernel_or_execution_authority (test_provider_origin_v2.OriginTests.test_real_signature_not_kernel_or_execution_authority) ... ok\ntest_signed_provider_cannot_select_new_receiver_policy (test_provider_origin_v2.OriginTests.test_signed_provider_cannot_select_new_receiver_policy) ... ok\ntest_ambiguous_clock_and_event_order_rejected (test_neutral_source_provenance_v2.NeutralLineageTests.test_ambiguous_clock_and_event_order_rejected) ... ok\ntest_csv_and_json_bind_parser_and_exact_bytes (test_neutral_source_provenance_v2.NeutralLineageTests.test_csv_and_json_bind_parser_and_exact_bytes) ... ok\ntest_descriptive_evidence_no_model_identification (test_neutral_source_provenance_v2.NeutralLineageTests.test_descriptive_evidence_no_model_identification) ... ok\ntest_duplicate_revision_and_wrong_role (test_neutral_source_provenance_v2.NeutralLineageTests.test_duplicate_revision_and_wrong_role) ... ok\ntest_historical_metadata_only_and_rights_unverified (test_neutral_source_provenance_v2.NeutralLineageTests.test_historical_metadata_only_and_rights_unverified) ... ok\ntest_invalid_json_shape_and_extra_columns (test_neutral_source_provenance_v2.NeutralLineageTests.test_invalid_json_shape_and_extra_columns) ... ok\ntest_literal_event_known_cutoff_and_offsets (test_neutral_source_provenance_v2.NeutralLineageTests.test_literal_event_known_cutoff_and_offsets) ... ok\ntest_member_bytes_and_receipt_replay (test_neutral_source_provenance_v2.NeutralLineageTests.test_member_bytes_and_receipt_replay) ... ok\ntest_missingness_and_zero_not_interchangeable (test_neutral_source_provenance_v2.NeutralLineageTests.test_missingness_and_zero_not_interchangeable) ... ok\ntest_real_zip_and_changed_archive (test_neutral_source_provenance_v2.NeutralLineageTests.test_real_zip_and_changed_archive) ... ok\ntest_retrospective_and_hindcast_never_promoted (test_neutral_source_provenance_v2.NeutralLineageTests.test_retrospective_and_hindcast_never_promoted) ... ok\ntest_revision_chronology_retains_raw_order (test_neutral_source_provenance_v2.NeutralLineageTests.test_revision_chronology_retains_raw_order) ... ok\ntest_zip_path_role_and_scope_guard (test_neutral_source_provenance_v2.NeutralLineageTests.test_zip_path_role_and_scope_guard) ... ok\ntest_schema_modes_and_runtime_chronology (test_domain_lineage_v2.LineageSchemaTests.test_schema_modes_and_runtime_chronology) ... ok\ntest_coarse_negative_cutoff_not_positive_lower_bound (test_external_exp_enclosure.ExpControls.test_coarse_negative_cutoff_not_positive_lower_bound) ... ok\ntest_exact_zero_all_u16_boundaries (test_external_exp_enclosure.ExpControls.test_exact_zero_all_u16_boundaries) ... ok\ntest_independent_positive_sum_and_geometric_tail (test_external_exp_enclosure.ExpControls.test_independent_positive_sum_and_geometric_tail) ... ok\ntest_negative_reciprocal_order (test_external_exp_enclosure.ExpControls.test_negative_reciprocal_order) ... ok\ntest_no_proof_or_native_admission_and_source_registry (test_external_exp_enclosure.ExpControls.test_no_proof_or_native_admission_and_source_registry) ... ok\ntest_nonpoint_requires_both_endpoint_computations (test_external_exp_enclosure.ExpControls.test_nonpoint_requires_both_endpoint_computations) ... ok\ntest_overflow_is_nonvalue_and_malformed_input_is_rejected (test_external_exp_enclosure.ExpControls.test_overflow_is_nonvalue_and_malformed_input_is_rejected) ... ok\ntest_strict_tail_ratio_and_u16_rejection (test_external_exp_enclosure.ExpControls.test_strict_tail_ratio_and_u16_rejection) ... ok\ntest_strict_threshold_and_nonvalue (test_external_exp_enclosure.ExpControls.test_strict_threshold_and_nonvalue) ... ok\ntest_wrong_input_provider_and_response_bytes (test_external_exp_enclosure.ExpControls.test_wrong_input_provider_and_response_bytes) ... ok\ntest_actual_inventory_and_duplicate_json (test_provider_replay_v2.ReplayV2Tests.test_actual_inventory_and_duplicate_json) ... ok\ntest_conditional_native_receipt_not_closed (test_provider_replay_v2.ReplayV2Tests.test_conditional_native_receipt_not_closed) ... ok\ntest_exact_proposition_and_axioms (test_provider_replay_v2.ReplayV2Tests.test_exact_proposition_and_axioms) ... ok\ntest_fresh_disjoint_roots (test_provider_replay_v2.ReplayV2Tests.test_fresh_disjoint_roots) ... ok\ntest_historical_roles_not_interchangeable (test_provider_replay_v2.ReplayV2Tests.test_historical_roles_not_interchangeable) ... ok\ntest_manifest_and_binary_exactness (test_provider_replay_v2.ReplayV2Tests.test_manifest_and_binary_exactness) ... ok\ntest_no_new_authority (test_provider_replay_v2.ReplayV2Tests.test_no_new_authority) ... ok\ntest_raw_log_and_exit_binding (test_provider_replay_v2.ReplayV2Tests.test_raw_log_and_exit_binding) ... ok\ntest_reject_symlink_and_nested_roots (test_provider_replay_v2.ReplayV2Tests.test_reject_symlink_and_nested_roots) ... ok\ntest_resolved_object_bytes_and_shadow (test_provider_replay_v2.ReplayV2Tests.test_resolved_object_bytes_and_shadow) ... ok\ntest_selected_registry (test_provider_replay_v2.ReplayV2Tests.test_selected_registry) ... ok\ntest_strict_ffbbp_and_version (test_provider_replay_v2.ReplayV2Tests.test_strict_ffbbp_and_version) ... ok\ntest_atomic_staged_observation_and_actual_byte_total (test_aggregate_budget_v2.AggregateBudgetTests.test_atomic_staged_observation_and_actual_byte_total) ... ok\ntest_combined_output_and_work_no_reset (test_aggregate_budget_v2.AggregateBudgetTests.test_combined_output_and_work_no_reset) ... ok\ntest_counter_reset_group_reuse_and_nested_stages (test_aggregate_budget_v2.AggregateBudgetTests.test_counter_reset_group_reuse_and_nested_stages) ... ok\ntest_disabled_native_route (test_aggregate_budget_v2.AggregateBudgetTests.test_disabled_native_route) ... ok\ntest_exact_complete_observation_never_admitted (test_aggregate_budget_v2.AggregateBudgetTests.test_exact_complete_observation_never_admitted) ... ok\ntest_final_cpu_accounted_after_last_stage (test_aggregate_budget_v2.AggregateBudgetTests.test_final_cpu_accounted_after_last_stage) ... ok\ntest_final_report_is_part_of_output_budget (test_aggregate_budget_v2.AggregateBudgetTests.test_final_report_is_part_of_output_budget) ... ok\ntest_invalid_integer_alias_and_negative_charges (test_aggregate_budget_v2.AggregateBudgetTests.test_invalid_integer_alias_and_negative_charges) ... ok\ntest_live_descendant_rejects_success_and_cancel (test_aggregate_budget_v2.AggregateBudgetTests.test_live_descendant_rejects_success_and_cancel) ... ok\ntest_no_partial_output_and_no_overwrite (test_aggregate_budget_v2.AggregateBudgetTests.test_no_partial_output_and_no_overwrite) ... ok\ntest_out_of_order_missing_and_unbound_stage (test_aggregate_budget_v2.AggregateBudgetTests.test_out_of_order_missing_and_unbound_stage) ... ok\ntest_provider_failure_never_value (test_aggregate_budget_v2.AggregateBudgetTests.test_provider_failure_never_value) ... ok\ntest_tampered_staged_evidence_not_published (test_aggregate_budget_v2.AggregateBudgetTests.test_tampered_staged_evidence_not_published) ... ok\ntest_task_memory_event_and_wall_limits (test_aggregate_budget_v2.AggregateBudgetTests.test_task_memory_event_and_wall_limits) ... ok\ntest_two_workers_jointly_exhaust_cpu (test_aggregate_budget_v2.AggregateBudgetTests.test_two_workers_jointly_exhaust_cpu) ... ok\ntest_actual_kernel_record_shape (test_provider_process_tree.ProcessTreeObservationTests.test_actual_kernel_record_shape) ... ok\ntest_cpu_rate_never_cumulative_claim (test_provider_process_tree.ProcessTreeObservationTests.test_cpu_rate_never_cumulative_claim) ... ok\ntest_mountinfo_read_only_and_non_cgroup (test_provider_process_tree.ProcessTreeObservationTests.test_mountinfo_read_only_and_non_cgroup) ... ok\ntest_regular_directory_not_kernel_observer (test_provider_process_tree.ProcessTreeObservationTests.test_regular_directory_not_kernel_observer) ... ok\ntest_shared_actual_platform_probe_is_never_admission (test_provider_process_tree.ProcessTreeObservationTests.test_shared_actual_platform_probe_is_never_admission) ... ok\n\n----------------------------------------------------------------------\nRan 122 tests in 0.819s\n\nOK\n",
+  "log_sha256": "5b74e59f72dbc1920752847e6b34c81f5d2d732c954b68aa6c6bc9f6b4ba8ae8",
+  "source_files": [
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/bundle.py",
+      "git_blob_sha1": "5ccd2b1d2f191bee35b0d6729d7c06912500653f",
+      "sha256": "ec37ce229abe7b4c334e67d1948c688270b6cf87169312d21d4f64f29923c310",
+      "size": 6443
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/data/schemas/proof_execution_receipt.v2.schema.json",
+      "git_blob_sha1": "bcd2fb1e975fcad47ad5bd1e0486dcf5cd6ef500",
+      "sha256": "7ed1c35aafe355ffe1ab77ae6b254f5a3081a788b6db064c2d9f8c0286815342",
+      "size": 16130
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/data/schemas/provider_execution.v2.schema.json",
+      "git_blob_sha1": "55226d9a813318b8f34ea1325a7c5697eea58900",
+      "sha256": "5d1b01d3348c4dd5093421274abc59c5befee915b6575a4fc5c00294fb18c939",
+      "size": 16359
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/data/schemas/source_lineage.v2.schema.json",
+      "git_blob_sha1": "f386f905722cf3ec2c36e6ef78735bec24bf779d",
+      "sha256": "301e21cf153fcb12076e1d9c4821fe1e0755710f801612cb65f5ec051d4ad8f7",
+      "size": 6544
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/data/schemas/typed_exchange.v2.schema.json",
+      "git_blob_sha1": "14eee887bf8dd3ba7ce149c483468672bc293959",
+      "sha256": "27892fa9d2b1e9718d5477177f05c4bb55e00e7f79cb0536983e25c4d155f3b9",
+      "size": 10799
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/domain/bundle.py",
+      "git_blob_sha1": "12aef836fea43d45e6e049a761935c388f6900c0",
+      "sha256": "70c92012d3b63cd4b99723f1c3eb026659e657bb361c7703b749ea751f1b23bd",
+      "size": 6438
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/domain/lineage_v2.py",
+      "git_blob_sha1": "984f2d94399ebcab515cad4d5fa147d2782b0a36",
+      "sha256": "152d4fbac894f3eb5280ea87f55cd8fa82c32c31930115ab7cbf4bcec537f2a9",
+      "size": 6692
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/domain/roles.py",
+      "git_blob_sha1": "50ba8af834367655528c10b15416b37ae2325aa3",
+      "sha256": "149a6569d5e781f774e22d1e9f5ad36f02a5c35c662d0451971d44b3e134eb8b",
+      "size": 1319
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/domain/semantic_v2/__init__.py",
+      "git_blob_sha1": "b1fc71cf95a4b8c7bf6a11fd9ded3760b1aa5503",
+      "sha256": "070112b75bb789c9f9f6652f891d1b45e5a26213999dc3c5faa5fbdbb02afb1f",
+      "size": 1728
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/domain/transform_manifest_v2.py",
+      "git_blob_sha1": "b3ea4dfa77a8ed735a40de81aacd3bd274a9f984",
+      "sha256": "14b8d40e2aa5333d8f737700507a9e30c12f07eecfd7a4b6fcca8a3c408d57bc",
+      "size": 3901
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/errors.py",
+      "git_blob_sha1": "4ad1889909303b2e4633a1176af7451d7eafa316",
+      "sha256": "3451809364c06d3140f29518197cca069e055f27b9a7400d00eee34a99ffbd62",
+      "size": 203
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/aggregate_budget_v2.py",
+      "git_blob_sha1": "d5eee22b9e00ff3094e156c6c5e11f499a8a9a75",
+      "sha256": "5a1138d8ecf34535313cecd0240598bc90cede2fcb64e668cda3a33170849eb8",
+      "size": 8444
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/exp_enclosure_v2.py",
+      "git_blob_sha1": "c95edebc5108818ef0c15cc6339bc66ce9d3fca1",
+      "sha256": "11766669885d18afa07c752a8e009a40b8148e23948f006d5e6ffeac54530b41",
+      "size": 6825
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/origin.py",
+      "git_blob_sha1": "897bcf25a4bf9cccfc5c218eb31d4c5e1641269d",
+      "sha256": "a90522abc958a261c98a1807aa10f5f74ba17d3013a856a1698ba76f41ad6777",
+      "size": 8626
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/platform_contract_v2.py",
+      "git_blob_sha1": "245bf72eed0b93b662855c3d496f1f1f01542667",
+      "sha256": "420095723a8116a439dc71d51833fb35058b020644321f5106c7e865f9a21368",
+      "size": 8183
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/provider_registry_v2.py",
+      "git_blob_sha1": "6fcc6e798c9d3cab69888a766df8e6782b56acd0",
+      "sha256": "accbaf434cd9d6b199332197fd67d3a6afe750445e4c0e36fa82750500aefe08",
+      "size": 3485
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/trust_policy_v2.py",
+      "git_blob_sha1": "2e8de1dddc9e89d630329cab5c7dca185f424ce9",
+      "sha256": "34549050ad5df436024b837affe22fd85f66d6bcc690ec454eba93a85c60aec2",
+      "size": 2244
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py",
+      "git_blob_sha1": "1f405a837139e31bca103178fa6437e58bb268e2",
+      "sha256": "2df4ecee7cc652b1a8cf4df8ef9d0607fc3e1695b9d159587d0f1d08f82abbce",
+      "size": 16006
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/worker_supervisor_v2.py",
+      "git_blob_sha1": "f405e22edbbbd93622596900975a8a3a2535776e",
+      "sha256": "7daf2151ad9db877f66a9d6298f38068e496b73f00d4d84f1e7e15424c454d9f",
+      "size": 6240
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/finite_world.py",
+      "git_blob_sha1": "aba8601c8290fa597106af6e50e634e0ba0b29b9",
+      "sha256": "6e823d6964de705d2e50ae8504e67a3da78bf8013a15a0c7462e3f27c9414030",
+      "size": 10032
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/identity.py",
+      "git_blob_sha1": "eaf0e4c2ce348df50c1b1b9cc46b30d08ac1b5d9",
+      "sha256": "21a59b8315256b78aafc654dff534b308607fcacc2f132e9c7a3397c59165cd4",
+      "size": 2421
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/proof/receiving_execution_v2.py",
+      "git_blob_sha1": "e51737938473e385f8d778f591ec340e79483f0f",
+      "sha256": "32afb92f3aede220f14fe67a6e825d74a2416a8e66297ef508ecbca9570e6fed",
+      "size": 9414
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/proof/subject_binding_v2.py",
+      "git_blob_sha1": "7aaa5ccd438032a7a1107c16d040b9827dad38f2",
+      "sha256": "28e63722b90565aafaad905d624d5b731a578629ccc50de6b0f776cba0312e40",
+      "size": 4709
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/provenance.py",
+      "git_blob_sha1": "aa94b50bd7f8315c90cea229ef06e053413b75e9",
+      "sha256": "d8f7fe623c5479d697e14969722e80241408d5744ef8c65572a4c7c720eef946",
+      "size": 5383
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/strict_json.py",
+      "git_blob_sha1": "9a43f7327cac218a9f858b40b2f731f028b9eb91",
+      "sha256": "a31e0623426c73c6380bf3aa8f61fefb553fe1f80f2f9e9b43b13b84e6100ad6",
+      "size": 2367
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/versioning.py",
+      "git_blob_sha1": "018c9a126c7b9c2328deaf98c3777a6b67b6e614",
+      "sha256": "db6e57c4774b4becad946ed0eec90a8acf21dab16a1f3a1ca2a048ad74aa872f",
+      "size": 2432
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py",
+      "git_blob_sha1": "4e544aeb7c4b8fe2ce96a73e5b8c7d07b9418b8c",
+      "sha256": "24d5b3bd026af524b517cbc449063b7f91cf693457445bf30aa70a7fad4da7ef",
+      "size": 8992
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py",
+      "git_blob_sha1": "fed886b298dda3e66d067e701927a4f09edd4f73",
+      "sha256": "65ebd9a211678128d30a13ea886c0d3a5b65c5dc3ef0d29a9ada1fd41b04a5f3",
+      "size": 1985
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_provider_origin_v2.py",
+      "git_blob_sha1": "5244688c8bcf90c26f1fbcf45f36666247d0bfc5",
+      "sha256": "ad9da3c9bd5ad848c60085121ce6a83c0a139b90281ff35671183b41e81fe9a6",
+      "size": 5655
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_subject_binding_v2.py",
+      "git_blob_sha1": "bf48a1c997d52dead18ab3a3cfc1e30546cd9c3d",
+      "sha256": "639351817bd07861825f7f1282261dbd496c044aa5a5f31b496a8d195e8103fe",
+      "size": 12882
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_unified_wire_schema_v2.py",
+      "git_blob_sha1": "b7ba1585fd0d21c8db8c61ab2e76e152958296a9",
+      "sha256": "eef5ea39e785247f4aee6a6187799559d5ce61bd44fa8edc7db95050905b9d3b",
+      "size": 1822
+    },
+    {
+      "path": "research/post_v201/compatibility/exp_correspondence.v2.json",
+      "git_blob_sha1": "732af7230b9b893a36eda733a60e1782943191cb",
+      "sha256": "e90512053ecff79b910781990c207d2ffb4131a46c31f4419103487b117ef216",
+      "size": 2020
+    },
+    {
+      "path": "research/post_v201/compatibility/foundational_policy.v2.json",
+      "git_blob_sha1": "00642d7327210c2f2e040e1d642367e2045a3646",
+      "sha256": "82f84850f57c5ce49c5ad95c5f6ee927c30322216a73aa7040c2ad2a508dbdc4",
+      "size": 1582
+    },
+    {
+      "path": "research/post_v201/compatibility/provider_ownership.v2.json",
+      "git_blob_sha1": "037e60d65f99a40b0d48074b891f7575592d9241",
+      "sha256": "325353dc2c883bb025c215ac7f33ab22fdeacd25885c73386fcde7204365bf80",
+      "size": 2154
+    },
+    {
+      "path": "research/post_v201/compatibility/provider_replay_matrix.v2.json",
+      "git_blob_sha1": "a965811f49437531c5233ff0e11c5c85faac3237",
+      "sha256": "4ea8793b4e77216c405361d63adf947a2789efd76b25d032c675cfd722372851",
+      "size": 3893
+    },
+    {
+      "path": "research/post_v201/compatibility/release_sources.v2.json",
+      "git_blob_sha1": "3dfb9af5f3ce7482ac0a6bddc5f69601e4a918e1",
+      "sha256": "2c09e95973daffe9e019ed5217a4ec3c2aea11fce236555b0ba810eeed612e8e",
+      "size": 2464
+    },
+    {
+      "path": "research/post_v201/compatibility/source_inventory.v2.json",
+      "git_blob_sha1": "fa4c2376f0411679b2792da5b9a14c0d5beda768",
+      "sha256": "f4450a5238eb1ec9a7a8d2dee980d679ae83fb9e67af310ac4ee4a87aaf885e5",
+      "size": 10937
+    },
+    {
+      "path": "research/post_v201/compatibility/toolchain_matrix.v2.json",
+      "git_blob_sha1": "9a47bd7adf70082d1671f0f165e5f89b23dba5d5",
+      "sha256": "60ce09b5e7932fb779acf3512566fc2454fbab3c87f263000861137b4f6535a6",
+      "size": 1325
+    },
+    {
+      "path": "verification/integrity/git_objects.py",
+      "git_blob_sha1": "0d7e6450ee0b66aef1acf7628d711b68f539103d",
+      "sha256": "ab12c3cf09050f86ed5b775584994fd434a62d678ea1b17d9fece378562910b1",
+      "size": 16891
+    },
+    {
+      "path": "verification/integrity/reports.py",
+      "git_blob_sha1": "f6ebef4a275af02b1821ed81e1886766851c9b1a",
+      "sha256": "30c78bc185ead29a9bcb294b5d317393a35ce7676e89cb451f12c92d0a086266",
+      "size": 4078
+    },
+    {
+      "path": "verification/research/test_external_exp_enclosure.py",
+      "git_blob_sha1": "18819a1d2527226933e5fe3290889cb0754a811d",
+      "sha256": "992e9650344e006fd313c54e60a6c930deeb6d550f8b8098009ee6b45d6f2d6d",
+      "size": 6562
+    },
+    {
+      "path": "verification/research/test_neutral_source_provenance_v2.py",
+      "git_blob_sha1": "2eb7386d689b12165693ba4d2d84f6ef04755e69",
+      "sha256": "f0dc63921b240f8e56776330247288aef76e9d4e73e5d19a51312f6f19a1a2ba",
+      "size": 10305
+    },
+    {
+      "path": "verification/research/test_provider_process_tree.py",
+      "git_blob_sha1": "21909960f9d8a18b20a3cbe7db2d856b09650cec",
+      "sha256": "670f56b893afb31ed0c1afe3a0cc31af705962c15a94f91a582009dbe5039db7",
+      "size": 3311
+    },
+    {
+      "path": "verification/research/test_provider_replay_v2.py",
+      "git_blob_sha1": "d2ee22a4c2b6c3024480242946289e2b3c94801a",
+      "sha256": "49ab806eebc1ac9e494faac7cd51a6eac0d8e58a55d7371393e887b97b2958bd",
+      "size": 8359
+    },
+    {
+      "path": "verification/research/test_unified_provider_census.py",
+      "git_blob_sha1": "234cb229f5590f1c90b762130cd496249f9589e0",
+      "sha256": "05ad7775e1e0dc9b5c273af859f7d9bec9f5ac4018104168bf537e3fcad04438",
+      "size": 7717
+    },
+    {
+      "path": "verification/research/test_unified_source_census.py",
+      "git_blob_sha1": "393b0081605b143a21551c2bd758c5b750ab9816",
+      "sha256": "7a33e0ea0651550979ef3c0ce03619444544d1b6fa25a188f1ce0a286ef66f10",
+      "size": 10210
+    },
+    {
+      "path": "verification/research/test_unified_wire_authority.py",
+      "git_blob_sha1": "b89b7352b5aa389d66c2d2bc27adf3260b9d3b36",
+      "sha256": "4d8dc555985cc2920edbc6b3b9bbfb2faa4880c3ce9834032b5dbd2a53fe116e",
+      "size": 12514
+    },
+    {
+      "path": "verification/research/unified_provider_census.py",
+      "git_blob_sha1": "294617610666797d2cbf94b9d9f868f964625a10",
+      "sha256": "1053757a7453d65ee04fc5bd9195f83534eb339708dcd8c3306c7ed19553f7fb",
+      "size": 10565
+    },
+    {
+      "path": "verification/research/unified_source_census.py",
+      "git_blob_sha1": "fadb426117886428403b3c1636db9a98c92a1af8",
+      "sha256": "de6c5bc5fc99f58161b4572d377490cae498622ea05bc1a8adef94af534272f7",
+      "size": 13866
+    },
+    {
+      "path": "verification/research/xcomp/closure_audit_v2.py",
+      "git_blob_sha1": "f2074cc897c7026fbcb3acd4653d77de72717f2d",
+      "sha256": "173eb08a3967fa8a3e7c14d82fb11a32381fd4a8bcd0610ccd6787966eee2fff",
+      "size": 7581
+    },
+    {
+      "path": "verification/research/xcomp/replay_v2.py",
+      "git_blob_sha1": "f9d2a1c877b9881260127fd9e9b7a127e0b3bcca",
+      "sha256": "904acd0c93e709a3214eebc362aa5f25db135802d13961a7fa222c172bb6c6dd",
+      "size": 18378
+    }
+  ],
+  "canonical_git_fixture_executed": true,
+  "full_canonical_checkout_verified": false,
+  "native_replay_executed": false,
+  "receiving_lean_executed": false,
+  "actual_descendant_boundary_executed": false,
+  "independent_acceptance": false,
+  "production_activation": false,
+  "publication_authorized": false,
+  "all_51_source_git_blob_ids_compared_to_tested_tree": true
+}

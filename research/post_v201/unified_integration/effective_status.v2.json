@@ -12,7 +12,7 @@
       "id": "I00",
       "prior_report": "REPORTED_PARTIAL",
       "source_recovered": false,
-      "current_status": "RECONSTRUCTED_SOURCE_SYNTHETIC_CONTROLS_PASS_CANONICAL_CHECKOUT_AND_REPLAYS_PENDING",
+      "current_status": "RECONSTRUCTED_SOURCE_16_LOCAL_CONTROLS_PASS_INCLUDING_REAL_GIT_FIXTURE_CANONICAL_RECEIVER_AND_REPLAYS_PENDING",
       "depends_on": [],
       "optional_research": false,
       "controls": [
@@ -60,7 +60,8 @@
         }
       ],
       "new_source_reconstructed": true,
-      "evidence_path": "research/post_v201/unified_integration/i00_local_source_controls.v2.json"
+      "evidence_path": "research/post_v201/unified_integration/i00_local_source_controls.v2.json",
+      "additional_local_evidence": "research/post_v201/unified_integration/combined_local_controls_122.v2.json"
     },
     {
       "id": "I01",
@@ -1555,5 +1556,13 @@
         }
       ]
     }
-  ]
+  ],
+  "combined_focused_local_observation": {
+    "tested_source_commit": "828b68716d2f317a2584dad2739ba9045338ac20",
+    "tested_source_tree": "8cd6a7ccade36ab8d48c5d9fb392a6903a782885",
+    "tests_passed": 122,
+    "source_files_matched": 51,
+    "evidence_path": "research/post_v201/unified_integration/combined_local_controls_122.v2.json",
+    "full_ci_executed": false
+  }
 }
