@@ -7,7 +7,9 @@ from pathlib import Path
 from ..generalized_candidate import compute
 from ..history_contract import parse
 from ..strict_json import strict_read
+from .ct_budget_emit import emit_budget
 from .ct_interval_emit import emit_endpoint
+from .ct_killed_emit import emit_killed
 from .equilibrium_transport import emit_source
 
 
@@ -57,6 +59,10 @@ def instance(request, receipt):
     if capability == "history_quotient":
         return history_source(request, receipt)
     if capability == "ct_uniformization":
+        if request["subject"]["quantity"] == "killed":
+            return emit_killed(request["subject"], receipt["result"])
+        if request["subject"]["quantity"] in ("error", "margin"):
+            return emit_budget(request["subject"], receipt["result"])
         return emit_endpoint(request["subject"], receipt["result"])
     raise ValueError("no receiving Lean instance for this capability")
 

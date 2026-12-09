@@ -120,6 +120,14 @@ class IdentifiedSetTests(unittest.TestCase):
         subject = {"design": design, "data": counts, "freeze": freeze}
         self.assertTrue(verify(subject, check(**subject)))
 
+    def test_coverage_without_identification(self):
+        design, _, counts, freeze = fixture()
+        result = check(design, counts, freeze)
+        self.assertEqual(result["familywise_alpha"], "1/10")
+        self.assertEqual(set(result["accepted_models"]), {"first","second"})
+        self.assertEqual(result["bounds"]["signs"], [-1,1])
+        self.assertFalse(any(result["bounds"]["identified_by_start"].values()))
+
     def test_exact_familywise_exclusion_probability(self):
         # Enumerate the complete joint two-row sample distribution, including boundary p.
         alpha = Fraction(1, 5)

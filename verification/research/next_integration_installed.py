@@ -25,6 +25,23 @@ d = files("permansson_app").joinpath("data")
 assert Path(str(d)).resolve().is_relative_to(Path(sys.prefix).resolve())
 if sys.argv[1] in ("r6", "history", "ct_endpoint"):
     print(d.joinpath("generalized_" + sys.argv[1] + ".v1.json").read_text())
+elif sys.argv[1] == "evidence":
+    catalog = json.loads(d.joinpath("generalized_theorems.v1.json").read_bytes())
+    name, spec = next(iter(catalog.items()))
+    raw = Path(sys.argv[2]).joinpath(spec["source_path"]).read_text()
+    print(json.dumps({"format":"Permansson.Research.GeneralizedCandidateRequest.v1", "capability":"theorem_evidence",
+        "mode":"evidence_only", "subject":{"declaration":name, "source_text":raw}}))
+elif sys.argv[1] in ("killed", "margin"):
+    r = json.loads(d.joinpath("generalized_ct_endpoint.v1.json").read_bytes())
+    s = r["subject"]
+    if sys.argv[1] == "killed":
+        del s["score"]
+        s.update(quantity="killed", region=[True,False])
+    else:
+        s = r["subject"] = {k:s[k] for k in ("profile","clock_rate","time","threshold")}
+        s.update(quantity="margin",order=2,reference_margin="1", baseline={"initial_tv":"1/4","tick_tv":"1/3"},
+                 intervention={"initial_tv":"1/8","tick_tv":"1/2"})
+    print(json.dumps(r))
 else:
     s = json.loads(d.joinpath("examples/identified_set_candidate.json").read_text())
     mode = sys.argv[1]
@@ -52,9 +69,9 @@ def exercise(python, wheel, cwd):
          "--no-deps", "--disable-pip-version-check", wheel], cwd)
     version = run([installed, "-Ic", "import platform; print(platform.python_version())"], cwd).decode().strip()
     rows = {}
-    for case in ("r6", "history", "ct_endpoint", "conditional", "exact"):
+    for case in ("r6", "history", "ct_endpoint", "killed", "margin", "conditional", "exact", "evidence"):
         req, receipt, checked = (cwd / (case + ext) for ext in (".request", ".receipt", ".checked"))
-        req.write_bytes(run([installed, "-Ic", RESOURCE, case], cwd))
+        req.write_bytes(run([installed, "-Ic", RESOURCE, case, ROOT], cwd))
         selector = [installed, "-Im", "permansson_app.generalized_candidate", req]
         first = json.loads(run([*selector, receipt], cwd))
         replay = json.loads(run([*selector, checked, "--verify", receipt], cwd))
@@ -64,7 +81,7 @@ def exercise(python, wheel, cwd):
                 or first["receipt_sha256"] != digest or replay["receipt_sha256"] != digest):
             raise ValueError("the installed receipt failed its independent replay")
         rows[case] = {"receipt_sha256": digest, "receipt_bytes": len(raw)}
-        if case in ("r6", "history", "ct_endpoint"):
+        if case in ("r6", "history", "ct_endpoint", "killed", "margin"):
             source = cwd / (case + ".lean")
             run([installed, "-Im", "permansson_app.proof.generalized", req, receipt, source], cwd)
             rows[case]["receiving_source_sha256"] = sha256(source.read_bytes()).hexdigest()

@@ -21,7 +21,7 @@ from .strict_json import strict_loads, MAX_BYTES
 
 REQUEST = "Permansson.Research.GeneralizedCandidateRequest.v1"
 RECEIPT = "Permansson.Research.GeneralizedCandidateReceipt.v1"
-MODES = {"equilibrium_transport": {"exact"}, "history_quotient": {"exact"},
+MODES = {"equilibrium_transport": {"exact"}, "history_quotient": {"exact"}, "theorem_evidence": {"evidence_only"},
          "ct_uniformization": {"interval"}, "identified_model_set": {"exact", "conditional"}}
 
 
@@ -41,6 +41,8 @@ def compute(request, prior=None):
     elif cap == "ct_uniformization":
         from .engines.ct_interval import produce
         from .receipts.ct_interval import verify
+    elif cap == "theorem_evidence":
+        from .proof.generalized_catalog import lookup as produce, check as verify
     else:
         from .identification.checker import check
         from .identification.replay import verify
@@ -56,7 +58,8 @@ def compute(request, prior=None):
     if not verify(subject,result):
         raise ValueError("independent result check failed")
     dimensions = dict.fromkeys(DIMENSIONS, "UNASSESSED")
-    dimensions.update(scope="SUPPORTED", numeric="SUPPORTED")
+    dimensions["scope"] = "SUPPORTED"
+    dimensions["source" if cap == "theorem_evidence" else "numeric"] = "SUPPORTED"
     receipt = {"format": RECEIPT, "capability":cap,"mode":mode,
                "request_identity":semantic_identity("generalized-dynamics-candidate",request),
                "result":result,"scientific_certificate_dimensions":dimensions,

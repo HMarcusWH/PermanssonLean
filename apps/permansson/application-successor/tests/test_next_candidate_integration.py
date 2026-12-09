@@ -76,3 +76,15 @@ class CandidateIntegrationTests(unittest.TestCase):
         with patch("permansson_app.generalized_candidate.platform.machine",return_value="unknown"):
             with self.assertRaisesRegex(ValueError,"Linux"):
                 run(Path("request"),Path("out"))
+
+    def test_registered_source_reference_requires_literal_source(self):
+        catalog = json.loads(DATA.joinpath("generalized_theorems.v1.json").read_text())
+        name, entry = next(iter(catalog.items()))
+        # Installed tests run independently of a repository. The negative controls
+        # can exercise the consumer using only its canonical packaged reference.
+        subject = {"declaration":name, "source_text":"wrong module"}
+        raw = {"format":"Permansson.Research.GeneralizedCandidateRequest.v1", "capability":"theorem_evidence",
+               "mode":"evidence_only","subject":subject}
+        for payload in (subject, dict(subject,declaration="unknown"), dict(subject,source_sha256=entry["source_sha256"])):
+            with self.assertRaises(ValueError):
+                compute(dict(raw,subject=payload))
