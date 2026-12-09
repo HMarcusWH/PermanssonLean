@@ -20,7 +20,7 @@
     "run_id": 48118850390,
     "scope": "canonical_commit_objects"
   },
-  "predecessor_root_imports": 781,
+  "predecessor_root_imports": 780,
   "research_source_modules": 780,
   "protected": {
     "PermanssonLean": "252cae4955bfb8f6440567a5186398bb1967a24c",
