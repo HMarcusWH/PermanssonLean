@@ -1,0 +1,84 @@
+{
+  "format": "Permansson.Research.I07LocalControls.v2",
+  "parent_checkpoint": "84284f70c718da5ba5bc348a561532d5aa855803",
+  "scope": "Isolated CPython source controls with exact prior dependency bytes. Independent factorial-based scalar enclosure and checked-i128 error replay against inspected pinned foreign source; no native execution, no Lean exp proof, no CTMC or regime certificate, no installed or hosted qualification.",
+  "files": [
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/exp_enclosure_v2.py",
+      "size": 6825,
+      "sha256": "11766669885d18afa07c752a8e009a40b8148e23948f006d5e6ffeac54530b41",
+      "git_blob_sha1": "c95edebc5108818ef0c15cc6339bc66ce9d3fca1"
+    },
+    {
+      "path": "research/post_v201/compatibility/exp_correspondence.v2.json",
+      "size": 2020,
+      "sha256": "e90512053ecff79b910781990c207d2ffb4131a46c31f4419103487b117ef216",
+      "git_blob_sha1": "732af7230b9b893a36eda733a60e1782943191cb"
+    },
+    {
+      "path": "verification/research/test_external_exp_enclosure.py",
+      "size": 6562,
+      "sha256": "992e9650344e006fd313c54e60a6c930deeb6d550f8b8098009ee6b45d6f2d6d",
+      "git_blob_sha1": "18819a1d2527226933e5fe3290889cb0754a811d"
+    }
+  ],
+  "execution": {
+    "scope": "Isolated CPython source controls with exact prior dependency bytes. Independent factorial-based scalar enclosure and checked-i128 error replay against inspected pinned foreign source; no native execution, no Lean exp proof, no CTMC or regime certificate, no installed or hosted qualification.",
+    "test_ids": [
+      "test_external_exp_enclosure.ExpControls.test_coarse_negative_cutoff_not_positive_lower_bound",
+      "test_external_exp_enclosure.ExpControls.test_exact_zero_all_u16_boundaries",
+      "test_external_exp_enclosure.ExpControls.test_independent_positive_sum_and_geometric_tail",
+      "test_external_exp_enclosure.ExpControls.test_negative_reciprocal_order",
+      "test_external_exp_enclosure.ExpControls.test_no_proof_or_native_admission_and_source_registry",
+      "test_external_exp_enclosure.ExpControls.test_nonpoint_requires_both_endpoint_computations",
+      "test_external_exp_enclosure.ExpControls.test_overflow_is_nonvalue_and_malformed_input_is_rejected",
+      "test_external_exp_enclosure.ExpControls.test_strict_tail_ratio_and_u16_rejection",
+      "test_external_exp_enclosure.ExpControls.test_strict_threshold_and_nonvalue",
+      "test_external_exp_enclosure.ExpControls.test_wrong_input_provider_and_response_bytes"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "log": "test_coarse_negative_cutoff_not_positive_lower_bound (test_external_exp_enclosure.ExpControls.test_coarse_negative_cutoff_not_positive_lower_bound) ... ok\ntest_exact_zero_all_u16_boundaries (test_external_exp_enclosure.ExpControls.test_exact_zero_all_u16_boundaries) ... ok\ntest_independent_positive_sum_and_geometric_tail (test_external_exp_enclosure.ExpControls.test_independent_positive_sum_and_geometric_tail) ... ok\ntest_negative_reciprocal_order (test_external_exp_enclosure.ExpControls.test_negative_reciprocal_order) ... ok\ntest_no_proof_or_native_admission_and_source_registry (test_external_exp_enclosure.ExpControls.test_no_proof_or_native_admission_and_source_registry) ... ok\ntest_nonpoint_requires_both_endpoint_computations (test_external_exp_enclosure.ExpControls.test_nonpoint_requires_both_endpoint_computations) ... ok\ntest_overflow_is_nonvalue_and_malformed_input_is_rejected (test_external_exp_enclosure.ExpControls.test_overflow_is_nonvalue_and_malformed_input_is_rejected) ... ok\ntest_strict_tail_ratio_and_u16_rejection (test_external_exp_enclosure.ExpControls.test_strict_tail_ratio_and_u16_rejection) ... ok\ntest_strict_threshold_and_nonvalue (test_external_exp_enclosure.ExpControls.test_strict_threshold_and_nonvalue) ... ok\ntest_wrong_input_provider_and_response_bytes (test_external_exp_enclosure.ExpControls.test_wrong_input_provider_and_response_bytes) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.032s\n\nOK\n",
+    "log_sha256": "57711f0b4d2cbdb140d3b87f0cccd403d2d3a1855bed3d210bd9c1027b4d3c60",
+    "dependency_capsule": {
+      "apps/permansson/application-successor/src/permansson_app/errors.py": {
+        "sha256": "3451809364c06d3140f29518197cca069e055f27b9a7400d00eee34a99ffbd62",
+        "blob": "4ad1889909303b2e4633a1176af7451d7eafa316"
+      },
+      "apps/permansson/application-successor/src/permansson_app/identity.py": {
+        "sha256": "21a59b8315256b78aafc654dff534b308607fcacc2f132e9c7a3397c59165cd4",
+        "blob": "eaf0e4c2ce348df50c1b1b9cc46b30d08ac1b5d9"
+      },
+      "apps/permansson/application-successor/src/permansson_app/strict_json.py": {
+        "sha256": "a31e0623426c73c6380bf3aa8f61fefb553fe1f80f2f9e9b43b13b84e6100ad6",
+        "blob": "9a43f7327cac218a9f858b40b2f731f028b9eb91"
+      },
+      "apps/permansson/application-successor/src/permansson_app/versioning.py": {
+        "sha256": "db6e57c4774b4becad946ed0eec90a8acf21dab16a1f3a1ca2a048ad74aa872f",
+        "blob": "018c9a126c7b9c2328deaf98c3777a6b67b6e614"
+      },
+      "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py": {
+        "sha256": "2df4ecee7cc652b1a8cf4df8ef9d0607fc3e1695b9d159587d0f1d08f82abbce",
+        "blob": "1f405a837139e31bca103178fa6437e58bb268e2"
+      }
+    },
+    "foreign_source_observation": {
+      "repository": "HMarcusWH/Riemann-Encabulator-2",
+      "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1",
+      "blobs": {
+        "profiles/validated-real/src/elementary.rs": "1cd2399f3857e9cd340411d4cb02a6a660c77233",
+        "profiles/validated-real/src/lib.rs": "e86cfa440da0cd3f78b6818a612650d04fbfe1bf",
+        "src/wide.rs": "d94b11d09aba6dde3c1a139bc7b54cfbc192c57c",
+        "src/arithmetic/rational128.rs": "0c62293f4e88015ef199cb80183e271b8644175f"
+      }
+    },
+    "full_ci_executed": false
+  },
+  "dependency_git_blobs_checked_against_actual_tree": true,
+  "foreign_git_blobs_checked_against_pinned_tree": true,
+  "independent_acceptance": false,
+  "production_activation": false,
+  "publication_authorized": false
+}

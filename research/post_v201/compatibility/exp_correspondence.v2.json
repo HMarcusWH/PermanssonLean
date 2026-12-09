@@ -1,0 +1,31 @@
+{
+  "format": "Permansson.Research.ExpCorrespondence.v2",
+  "source": {
+    "repository": "HMarcusWH/Riemann-Encabulator-2",
+    "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+    "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1",
+    "blobs": {
+      "profiles/validated-real/src/elementary.rs": "1cd2399f3857e9cd340411d4cb02a6a660c77233",
+      "profiles/validated-real/src/lib.rs": "e86cfa440da0cd3f78b6818a612650d04fbfe1bf",
+      "src/wide.rs": "d94b11d09aba6dde3c1a139bc7b54cfbc192c57c",
+      "src/arithmetic/rational128.rs": "0c62293f4e88015ef199cb80183e271b8644175f"
+    }
+  },
+  "operation": "Interval::exp(u16)",
+  "scope": "Independent rational scalar response replay on canonical Rational128 inputs; not a native run or kernel proof",
+  "rules": [
+    "At zero, return [1,1].",
+    "At x <= -127, return [0,2^(-126)]. Do not claim a positive lower endpoint.",
+    "For magnitude m > 0 and degree n, require m/(n+2) < 1. The sum through degree n is a lower bound and the first omitted term divided by 1-m/(n+2) bounds the tail.",
+    "For negative x above the coarse cutoff, invert the positive bounds in reverse order.",
+    "For nonpoint input, use the lower endpoint's lower bound and upper endpoint's upper bound. Both endpoint computations must succeed.",
+    "Check signed i128 components, positive denominator, and pre-reduction addition/subtraction numerators. Preserve intermediate capacity failures as nonvalues.",
+    "A normalized supplied response must match independent replay byte-for-byte; no inferred provider origin. Threshold decisions require strict separation."
+  ],
+  "native_response_normalizer_qualified": false,
+  "native_execution_observed": false,
+  "lean_correspondence_qualified": false,
+  "ctmc_or_regime_certificate": false,
+  "dependent_work_blocked_until": ["I04", "I05", "actual native differential replay", "receiving Lean exp proof and exact source qualification"],
+  "planned_lean_path_not_created": "PermanssonResearch/Compatibility/ExternalExpEnclosure.lean"
+}
