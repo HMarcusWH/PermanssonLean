@@ -1,0 +1,995 @@
+[
+  {
+    "id": "N00",
+    "title": "Rebaseline, reconcile and freeze the selected obligation graph",
+    "dependencies": [],
+    "parents": [
+      "P0",
+      "XCOMP-01",
+      "XCOMP-13",
+      "NOV"
+    ],
+    "results": [
+      "Exact B/H/S/M identities and actual source preservation baseline",
+      "Full import/declaration census; per-obligation reuse, missing proof or evidence-only disposition",
+      "Immutable scope graph and required test/method IDs"
+    ],
+    "discriminators": [
+      {
+        "id": "N00.D01",
+        "description": "Moved HEAD",
+        "method": "test_moved_head"
+      },
+      {
+        "id": "N00.D02",
+        "description": "Foreign tree",
+        "method": "test_foreign_tree"
+      },
+      {
+        "id": "N00.D03",
+        "description": "Stale CI receipt",
+        "method": "test_stale_ci_receipt"
+      },
+      {
+        "id": "N00.D04",
+        "description": "Unresolved provider type",
+        "method": "test_unresolved_provider_type"
+      },
+      {
+        "id": "N00.D05",
+        "description": "Missing discovered test",
+        "method": "test_missing_discovered_test"
+      },
+      {
+        "id": "N00.D06",
+        "description": "Protected source changed",
+        "method": "test_protected_source_changed"
+      }
+    ],
+    "exit_gate": "Postmerge evidence observed and scoped providers resolved; do not mark a cancelled, skipped or unavailable check as pass."
+  },
+  {
+    "id": "N01",
+    "title": "Generic typed equilibrium transport and R6",
+    "dependencies": [
+      "N00"
+    ],
+    "parents": [
+      "AE-01",
+      "AE-02",
+      "A-01/R6",
+      "A-04"
+    ],
+    "results": [
+      "Literal rational input to actual primitive-error bounds and original finite property",
+      "Checked full B1, matched intervention and held-fixed physical/update roles",
+      "Separate d0,dJ and E_T bounds; positive margin only after justified subtraction",
+      "R6 edge with exact subject/premise binding and receiving theorem"
+    ],
+    "discriminators": [
+      {
+        "id": "N01.D01",
+        "description": "Both nonzero budgets",
+        "method": "test_both_nonzero_budgets"
+      },
+      {
+        "id": "N01.D02",
+        "description": "All tied versus unverified gap",
+        "method": "test_all_tied_versus_unverified_gap"
+      },
+      {
+        "id": "N01.D03",
+        "description": "Equal marginals with different correlated joint law",
+        "method": "test_equal_marginals_with_different_correlated_joint_law"
+      },
+      {
+        "id": "N01.D04",
+        "description": "Dropped comparison start",
+        "method": "test_dropped_comparison_start"
+      },
+      {
+        "id": "N01.D05",
+        "description": "Swapped actor order",
+        "method": "test_swapped_actor_order"
+      },
+      {
+        "id": "N01.D06",
+        "description": "Wrong property/horizon",
+        "method": "test_wrong_property_horizon"
+      },
+      {
+        "id": "N01.D07",
+        "description": "Changed P disguised as strategic intervention",
+        "method": "test_changed_p_disguised_as_strategic_intervention"
+      },
+      {
+        "id": "N01.D08",
+        "description": "Regret without verified reference distance",
+        "method": "test_regret_without_verified_reference_distance"
+      }
+    ],
+    "exit_gate": "Generic non-fixture-only compiled correspondence, independent checker, and actual selected R6 DAG test. No global equilibrium existence or search assertion."
+  },
+  {
+    "id": "N02",
+    "title": "Intervention-relative predictive signatures",
+    "dependencies": [
+      "N00"
+    ],
+    "parents": [
+      "PD-01",
+      "XCOMP-10"
+    ],
+    "results": [
+      "Actual conditional/restart future laws over all declared labels and full marks",
+      "Equivalence from current readout plus full signature equality",
+      "Pseudometric over common defined label domains; distinction from full signature equality",
+      "Finite law/TV binding with complete labeled support"
+    ],
+    "discriminators": [
+      {
+        "id": "N02.D01",
+        "description": "Same readout and baseline future but different intervention future",
+        "method": "test_same_readout_and_baseline_future_but_different_intervention_future"
+      },
+      {
+        "id": "N02.D02",
+        "description": "Same marginals different marked law",
+        "method": "test_same_marginals_different_marked_law"
+      },
+      {
+        "id": "N02.D03",
+        "description": "Missing label",
+        "method": "test_missing_label"
+      },
+      {
+        "id": "N02.D04",
+        "description": "Null/undefined conditional history",
+        "method": "test_null_undefined_conditional_history"
+      },
+      {
+        "id": "N02.D05",
+        "description": "Different remaining horizons",
+        "method": "test_different_remaining_horizons"
+      },
+      {
+        "id": "N02.D06",
+        "description": "Distinct readouts with zero future-law distance",
+        "method": "test_distinct_readouts_with_zero_future_law_distance"
+      }
+    ],
+    "exit_gate": "Exact finite signature and explicit separators; no inference of empirical causal identification."
+  },
+  {
+    "id": "N03",
+    "title": "Stable history quotient and predictive minimality",
+    "dependencies": [
+      "N02"
+    ],
+    "parents": [
+      "PD-02",
+      "XCOMP-10"
+    ],
+    "results": [
+      "Termination by strict finite refinement",
+      "Label-wise lumpability and descriptor/monitor factorization",
+      "Coarsest stable partition relative to declared deterministic maps; factorization and uniqueness up to bijection",
+      "Transport of only the path and property semantics that descend"
+    ],
+    "discriminators": [
+      {
+        "id": "N03.D01",
+        "description": "One-horizon equality fails at longer horizon",
+        "method": "test_one_horizon_equality_fails_at_longer_horizon"
+      },
+      {
+        "id": "N03.D02",
+        "description": "Missing successor label",
+        "method": "test_missing_successor_label"
+      },
+      {
+        "id": "N03.D03",
+        "description": "Unstable partition",
+        "method": "test_unstable_partition"
+      },
+      {
+        "id": "N03.D04",
+        "description": "Wrong quotient class masses",
+        "method": "test_wrong_quotient_class_masses"
+      },
+      {
+        "id": "N03.D05",
+        "description": "Property depends on a hidden mark",
+        "method": "test_property_depends_on_a_hidden_mark"
+      },
+      {
+        "id": "N03.D06",
+        "description": "Incomplete comparison image",
+        "method": "test_incomplete_comparison_image"
+      }
+    ],
+    "exit_gate": "Producer and independent partition checker agree; Lean actual intertwining/transport and relative minimality compile."
+  },
+  {
+    "id": "N04",
+    "title": "Optional richness and uniqueness crosswalk",
+    "dependencies": [
+      "N00",
+      "N03"
+    ],
+    "parents": [
+      "NT-01",
+      "NT-02",
+      "NOV"
+    ],
+    "results": [
+      "Precisely scoped point-start implication from actual rich occupation limit to original nondegeneracy",
+      "Exact transport under descriptor factorization; approximate only with positive measured separation",
+      "Nonimplications and source-level uniqueness inventory (law, invariant measure, limit, quotient, decomposition, equilibrium)"
+    ],
+    "discriminators": [
+      {
+        "id": "N04.D01",
+        "description": "Decorative unreachable variation",
+        "method": "test_decorative_unreachable_variation"
+      },
+      {
+        "id": "N04.D02",
+        "description": "Time-zero-only variation",
+        "method": "test_time_zero_only_variation"
+      },
+      {
+        "id": "N04.D03",
+        "description": "Fair reset chain",
+        "method": "test_fair_reset_chain"
+      },
+      {
+        "id": "N04.D04",
+        "description": "Mixed absorbing classes vs pathwise richness",
+        "method": "test_mixed_absorbing_classes_vs_pathwise_richness"
+      },
+      {
+        "id": "N04.D05",
+        "description": "Meaningful constant fixed point",
+        "method": "test_meaningful_constant_fixed_point"
+      },
+      {
+        "id": "N04.D06",
+        "description": "Missing original basin start",
+        "method": "test_missing_original_basin_start"
+      }
+    ],
+    "exit_gate": "Optional predicates proven without redefining original GR/PR; do not create duplicate grounded-uniform predicate."
+  },
+  {
+    "id": "N05",
+    "title": "Finite continuous-time generator and uniformized semigroup",
+    "dependencies": [
+      "N00"
+    ],
+    "parents": [
+      "CT-00",
+      "CT-01"
+    ],
+    "results": [
+      "Q=lambda(K-I) off-diagonal nonnegative and zero row sums",
+      "Poisson weights nonnegative and sum one",
+      "T_0=I and semigroup convolution T_(s+t)=T_s T_t",
+      "Finite bounded generator uniformization converse under dominating positive rate; no identified typed factorization inferred"
+    ],
+    "discriminators": [
+      {
+        "id": "N05.D01",
+        "description": "Zero/negative clock rate rejected",
+        "method": "test_zero_negative_clock_rate_rejected"
+      },
+      {
+        "id": "N05.D02",
+        "description": "Q=0 with virtual ticks",
+        "method": "test_q_0_with_virtual_ticks"
+      },
+      {
+        "id": "N05.D03",
+        "description": "Two-state analytical marginal",
+        "method": "test_two_state_analytical_marginal"
+      },
+      {
+        "id": "N05.D04",
+        "description": "Nonstochastic kernel",
+        "method": "test_nonstochastic_kernel"
+      },
+      {
+        "id": "N05.D05",
+        "description": "Invalid dominating rate",
+        "method": "test_invalid_dominating_rate"
+      },
+      {
+        "id": "N05.D06",
+        "description": "Time-zero and semigroup identities",
+        "method": "test_time_zero_and_semigroup_identities"
+      }
+    ],
+    "exit_gate": "Actual pinned compiler proof of probability normalization and series algebra; record marginal-only authority until N06."
+  },
+  {
+    "id": "N06",
+    "title": "Actual common-clock path measure",
+    "dependencies": [
+      "N05"
+    ],
+    "parents": [
+      "CT-01"
+    ],
+    "results": [
+      "Independent clock law, finite arrivals on bounded interval almost surely and unbounded arrival times",
+      "Measurable evaluation and declared filtration, actual finite-dimensional law, nonexplosion",
+      "Actual evaluation law equals N05 semigroup",
+      "Explicit projection between full marked and visible paths"
+    ],
+    "discriminators": [
+      {
+        "id": "N06.D01",
+        "description": "Self-loop ticks are not state jumps",
+        "method": "test_self_loop_ticks_are_not_state_jumps"
+      },
+      {
+        "id": "N06.D02",
+        "description": "Invalid dependence of kernel on arrival times",
+        "method": "test_invalid_dependence_of_kernel_on_arrival_times"
+      },
+      {
+        "id": "N06.D03",
+        "description": "Clock-dependent policy unsupported",
+        "method": "test_clock_dependent_policy_unsupported"
+      },
+      {
+        "id": "N06.D04",
+        "description": "No positive finite deterministic tick bound",
+        "method": "test_no_positive_finite_deterministic_tick_bound"
+      },
+      {
+        "id": "N06.D05",
+        "description": "Same visible path different marks",
+        "method": "test_same_visible_path_different_marks"
+      }
+    ],
+    "exit_gate": "Constructed actual clock/path proof under pinned dependencies; if blocked report missing analytic lemma and do not claim dependent CT path results."
+  },
+  {
+    "id": "N07",
+    "title": "Killed path, exit and persistence in real time",
+    "dependencies": [
+      "N06"
+    ],
+    "parents": [
+      "CT-02"
+    ],
+    "results": [
+      "Actual through-time event equivalence to all visited ticks in B",
+      "Killed Poisson series and first-exit destination subprobability",
+      "Survival complement, never-exit mass, expected exit (possibly infinite)",
+      "Exact invariance for all B starts under row closure; separate supported-basin condition"
+    ],
+    "discriminators": [
+      {
+        "id": "N07.D01",
+        "description": "Outside start and t=0",
+        "method": "test_outside_start_and_t_0"
+      },
+      {
+        "id": "N07.D02",
+        "description": "Absorbing region",
+        "method": "test_absorbing_region"
+      },
+      {
+        "id": "N07.D03",
+        "description": "Return between sampled times",
+        "method": "test_return_between_sampled_times"
+      },
+      {
+        "id": "N07.D04",
+        "description": "Tiny positive leakage",
+        "method": "test_tiny_positive_leakage"
+      },
+      {
+        "id": "N07.D05",
+        "description": "Zero exits/infinite expectation",
+        "method": "test_zero_exits_infinite_expectation"
+      },
+      {
+        "id": "N07.D06",
+        "description": "Renormalized killed mass",
+        "method": "test_renormalized_killed_mass"
+      }
+    ],
+    "exit_gate": "Actual event equality and conservation, not just endpoint matrix exponential. QSD extension optional with its own hypotheses."
+  },
+  {
+    "id": "N08",
+    "title": "Common-clock path perturbation and finite-time constitution",
+    "dependencies": [
+      "N06",
+      "N07"
+    ],
+    "parents": [
+      "CT-03"
+    ],
+    "results": [
+      "Actual path bound 1-(1-e0)*exp(-lambda*t*d)",
+      "Separate baseline and intervention budgets; common bounded property and full comparison domain",
+      "Normalized discounted bound if integral and uniform premises proved",
+      "Marked-law counterexample and sharp finite leakage fixture"
+    ],
+    "discriminators": [
+      {
+        "id": "N08.D01",
+        "description": "Zero time/error",
+        "method": "test_zero_time_error"
+      },
+      {
+        "id": "N08.D02",
+        "description": "Nonzero initial mismatch",
+        "method": "test_nonzero_initial_mismatch"
+      },
+      {
+        "id": "N08.D03",
+        "description": "Separate nonzero baseline/intervention errors",
+        "method": "test_separate_nonzero_baseline_intervention_errors"
+      },
+      {
+        "id": "N08.D04",
+        "description": "Same K but different deterministic action marks",
+        "method": "test_same_k_but_different_deterministic_action_marks"
+      },
+      {
+        "id": "N08.D05",
+        "description": "Changed clock rate",
+        "method": "test_changed_clock_rate"
+      },
+      {
+        "id": "N08.D06",
+        "description": "Wrong normalized score",
+        "method": "test_wrong_normalized_score"
+      },
+      {
+        "id": "N08.D07",
+        "description": "Finite survival used as infinite invariance",
+        "method": "test_finite_survival_used_as_infinite_invariance"
+      }
+    ],
+    "exit_gate": "Common-clock coupling/pushforward proof with correct object and error ledger; no general SDE or policy-rate claim."
+  },
+  {
+    "id": "N09",
+    "title": "Continuous-time occupation and typed regime/quotient semantics",
+    "dependencies": [
+      "N06",
+      "N07"
+    ],
+    "parents": [
+      "CT-04"
+    ],
+    "results": [
+      "Stationarity pi K=pi iff pi Q=0 and stationarity of T_t",
+      "Actual time occupation convergence for declared finite class/basin with last-interval control",
+      "Random limiting law versus expected mixture",
+      "Exact typed CT GR/PR and shared-clock quotient only for proved time-change/property correspondence"
+    ],
+    "discriminators": [
+      {
+        "id": "N09.D01",
+        "description": "Unequal true-jump holding rates",
+        "method": "test_unequal_true_jump_holding_rates"
+      },
+      {
+        "id": "N09.D02",
+        "description": "Periodic skeleton",
+        "method": "test_periodic_skeleton"
+      },
+      {
+        "id": "N09.D03",
+        "description": "Multichain mixture",
+        "method": "test_multichain_mixture"
+      },
+      {
+        "id": "N09.D04",
+        "description": "Different clocks",
+        "method": "test_different_clocks"
+      },
+      {
+        "id": "N09.D05",
+        "description": "Lost marks",
+        "method": "test_lost_marks"
+      },
+      {
+        "id": "N09.D06",
+        "description": "Tick-based property falsely treated as time-based",
+        "method": "test_tick_based_property_falsely_treated_as_time_based"
+      }
+    ],
+    "exit_gate": "Actual time-average proof required before CT GR/PR assertion; algebraic stationarity alone is insufficient."
+  },
+  {
+    "id": "N10",
+    "title": "Certified rational interval engine and R7",
+    "dependencies": [
+      "N05",
+      "N07",
+      "N08"
+    ],
+    "parents": [
+      "CT-05",
+      "A-01/R7",
+      "XCOMP-03",
+      "XCOMP-06"
+    ],
+    "results": [
+      "Exact rational scalar enclosure, outward rounding and validated Poisson weights",
+      "First omitted term times geometric bound with strict ratio; explicit score-tail bound",
+      "Independent certificate checker and actual theorem subject",
+      "R7 interval composition and threshold-specific decisions"
+    ],
+    "discriminators": [
+      {
+        "id": "N10.D01",
+        "description": "t=0",
+        "method": "test_t_0"
+      },
+      {
+        "id": "N10.D02",
+        "description": "Large lambda*t and exhausted truncation budget",
+        "method": "test_large_lambda_t_and_exhausted_truncation_budget"
+      },
+      {
+        "id": "N10.D03",
+        "description": "N+2<=lambda*t",
+        "method": "test_n_2_lambda_t"
+      },
+      {
+        "id": "N10.D04",
+        "description": "Negative exponential reciprocal/coarse bracket",
+        "method": "test_negative_exponential_reciprocal_coarse_bracket"
+      },
+      {
+        "id": "N10.D05",
+        "description": "Signed score outside [0,1]",
+        "method": "test_signed_score_outside_0_1"
+      },
+      {
+        "id": "N10.D06",
+        "description": "Straddling strict threshold",
+        "method": "test_straddling_strict_threshold"
+      },
+      {
+        "id": "N10.D07",
+        "description": "Invalid tail",
+        "method": "test_invalid_tail"
+      },
+      {
+        "id": "N10.D08",
+        "description": "Wrong property/clock",
+        "method": "test_wrong_property_clock"
+      },
+      {
+        "id": "N10.D09",
+        "description": "Unqualified backend or overflow",
+        "method": "test_unqualified_backend_or_overflow"
+      }
+    ],
+    "exit_gate": "New interval-mode candidate; no exact-rational label for transcendental values. Foreign backend optional and admitted only for independently verified exact tuple and whole-process policy."
+  },
+  {
+    "id": "N11",
+    "title": "Typed observation layer and actual chronological hidden law",
+    "dependencies": [
+      "N00"
+    ],
+    "parents": [
+      "PO-01",
+      "XCOMP-10"
+    ],
+    "results": [
+      "Controlled typed hidden and marked observation law",
+      "Measurable observation-history policies with nonanticipation",
+      "Explicit common feasible set or proved measurable admissibility, pointwise vs almost-sure legality distinct",
+      "Actual finite specialization to current observe-first and existing after-transition providers"
+    ],
+    "discriminators": [
+      {
+        "id": "N11.D01",
+        "description": "Future/hidden information read",
+        "method": "test_future_hidden_information_read"
+      },
+      {
+        "id": "N11.D02",
+        "description": "Wrong initial observation or terminal index",
+        "method": "test_wrong_initial_observation_or_terminal_index"
+      },
+      {
+        "id": "N11.D03",
+        "description": "Hidden menu conflict",
+        "method": "test_hidden_menu_conflict"
+      },
+      {
+        "id": "N11.D04",
+        "description": "Zero probability branch",
+        "method": "test_zero_probability_branch"
+      },
+      {
+        "id": "N11.D05",
+        "description": "No blind policy vs zero value",
+        "method": "test_no_blind_policy_vs_zero_value"
+      },
+      {
+        "id": "N11.D06",
+        "description": "Observation enters U when contract says held fixed",
+        "method": "test_observation_enters_u_when_contract_says_held_fixed"
+      }
+    ],
+    "exit_gate": "Actual joint-law and chronology correspondence; finite action menus and explicit premises retained."
+  },
+  {
+    "id": "N12",
+    "title": "Measurable belief and actual conditional-law correspondence",
+    "dependencies": [
+      "N11"
+    ],
+    "parents": [
+      "PO-02",
+      "PO-03",
+      "XCOMP-09",
+      "XCOMP-10"
+    ],
+    "results": [
+      "Actual joint R(b,c), observation marginal, jointly measurable posterior kernel and a.e. disintegration identity",
+      "Integrated belief transition independent of versions under same actual marginal",
+      "Inductive hidden conditional-law identity; actual belief-controlled chain for belief policies",
+      "Monitor-before-filter correspondence and distinct hidden/observed regime properties"
+    ],
+    "discriminators": [
+      {
+        "id": "N12.D01",
+        "description": "Impossible finite branch not normalized",
+        "method": "test_impossible_finite_branch_not_normalized"
+      },
+      {
+        "id": "N12.D02",
+        "description": "Nonatomic zero-mass singleton not discarded",
+        "method": "test_nonatomic_zero_mass_singleton_not_discarded"
+      },
+      {
+        "id": "N12.D03",
+        "description": "Changed intervention marginal and exceptional sets",
+        "method": "test_changed_intervention_marginal_and_exceptional_sets"
+      },
+      {
+        "id": "N12.D04",
+        "description": "Same current posterior different hidden event monitor",
+        "method": "test_same_current_posterior_different_hidden_event_monitor"
+      },
+      {
+        "id": "N12.D05",
+        "description": "Nonnegative unnormalized forward mass",
+        "method": "test_nonnegative_unnormalized_forward_mass"
+      },
+      {
+        "id": "N12.D06",
+        "description": "Pointwise uniform claim substituted for a.e. claim",
+        "method": "test_pointwise_uniform_claim_substituted_for_a_e_claim"
+      }
+    ],
+    "exit_gate": "General measurable construction only where real theorem/premises compile. If pinned dependency cannot establish joint measurability, keep explicit conditional theorem and block any unqualified general belief construction."
+  },
+  {
+    "id": "N13",
+    "title": "Belief control and attainment",
+    "dependencies": [
+      "N12"
+    ],
+    "parents": [
+      "PO-04"
+    ],
+    "results": [
+      "Finite maximum and measurable tie-break",
+      "Backward recursion upper bound against declared observation-history policies and attainment",
+      "Finite policy-tree specialization with actual selected law",
+      "Explicit conditional status for stronger infinite-horizon or weak continuity research"
+    ],
+    "discriminators": [
+      {
+        "id": "N13.D01",
+        "description": "Negative rewards",
+        "method": "test_negative_rewards"
+      },
+      {
+        "id": "N13.D02",
+        "description": "Action ties",
+        "method": "test_action_ties"
+      },
+      {
+        "id": "N13.D03",
+        "description": "No admissible continuation",
+        "method": "test_no_admissible_continuation"
+      },
+      {
+        "id": "N13.D04",
+        "description": "Illegal hidden-state policy",
+        "method": "test_illegal_hidden_state_policy"
+      },
+      {
+        "id": "N13.D05",
+        "description": "Wrong chronology",
+        "method": "test_wrong_chronology"
+      },
+      {
+        "id": "N13.D06",
+        "description": "Unsupported weak-Feller inference",
+        "method": "test_unsupported_weak_feller_inference"
+      },
+      {
+        "id": "N13.D07",
+        "description": "Blind value missing",
+        "method": "test_blind_value_missing"
+      }
+    ],
+    "exit_gate": "Actual-law Bellman soundness, policy class and attainment proof; no arbitrary nonfinite numeric solver."
+  },
+  {
+    "id": "N14",
+    "title": "Finite compatible-model sets and robust effect bounds",
+    "dependencies": [
+      "N00",
+      "N02",
+      "N11"
+    ],
+    "parents": [
+      "EI-01",
+      "EI-02",
+      "XCOMP-11"
+    ],
+    "results": [
+      "Observation-law fiber and effect constancy/nonidentification at declared target",
+      "Explicit nonempty compatible set and complete transported comparison domain",
+      "Independent positive/negative/ambiguous direction, nonzero effect, uniform separation and zero witness",
+      "Exact finite enumeration coverage proof; finite samples not universal"
+    ],
+    "discriminators": [
+      {
+        "id": "N14.D01",
+        "description": "Observationally identical different intervention effects",
+        "method": "test_observationally_identical_different_intervention_effects"
+      },
+      {
+        "id": "N14.D02",
+        "description": "Opposite signs with positive absolute gap",
+        "method": "test_opposite_signs_with_positive_absolute_gap"
+      },
+      {
+        "id": "N14.D03",
+        "description": "Arbitrarily small positive effects",
+        "method": "test_arbitrarily_small_positive_effects"
+      },
+      {
+        "id": "N14.D04",
+        "description": "Empty set",
+        "method": "test_empty_set"
+      },
+      {
+        "id": "N14.D05",
+        "description": "Missing model/start",
+        "method": "test_missing_model_start"
+      },
+      {
+        "id": "N14.D06",
+        "description": "Same represented law different raw count scale",
+        "method": "test_same_represented_law_different_raw_count_scale"
+      },
+      {
+        "id": "N14.D07",
+        "description": "Invalid intervention label",
+        "method": "test_invalid_intervention_label"
+      }
+    ],
+    "exit_gate": "Conditional, model-set-relative claims only; no automatic empirical GR/PR or causal effect."
+  },
+  {
+    "id": "N15",
+    "title": "Simultaneous coverage and statistical assurance",
+    "dependencies": [
+      "N14"
+    ],
+    "parents": [
+      "EI-03",
+      "XCOMP-11"
+    ],
+    "results": [
+      "Actual finite simultaneous coverage event under stated sampling assumptions",
+      "Intersection with simplex/structural constraints; nonemptiness only on stated event",
+      "Uniform property bound conditional on coverage and model correctness",
+      "Provenance/freeze and prospective versus retrospective distinction"
+    ],
+    "discriminators": [
+      {
+        "id": "N15.D01",
+        "description": "Dependent samples mislabeled IID",
+        "method": "test_dependent_samples_mislabeled_iid"
+      },
+      {
+        "id": "N15.D02",
+        "description": "Missing row/category or unknown label",
+        "method": "test_missing_row_category_or_unknown_label"
+      },
+      {
+        "id": "N15.D03",
+        "description": "Empty incompatible intersection",
+        "method": "test_empty_incompatible_intersection"
+      },
+      {
+        "id": "N15.D04",
+        "description": "After-known freeze",
+        "method": "test_after_known_freeze"
+      },
+      {
+        "id": "N15.D05",
+        "description": "Posterior mistaken for confidence set",
+        "method": "test_posterior_mistaken_for_confidence_set"
+      },
+      {
+        "id": "N15.D06",
+        "description": "Coverage without identification",
+        "method": "test_coverage_without_identification"
+      },
+      {
+        "id": "N15.D07",
+        "description": "Wrong multiplicity correction",
+        "method": "test_wrong_multiplicity_correction"
+      }
+    ],
+    "exit_gate": "Coverage theorem or explicitly scoped conditional result, no universal statistical estimator; separate FFBBP strict policy and receiving proof."
+  },
+  {
+    "id": "N16",
+    "title": "Integrated application candidate and successor registry staging",
+    "dependencies": [
+      "N01",
+      "N03",
+      "N04",
+      "N10",
+      "N13",
+      "N15"
+    ],
+    "parents": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-04",
+      "A-05",
+      "A-06",
+      "A-07",
+      "A-08",
+      "A-09",
+      "XCOMP-04",
+      "XCOMP-07",
+      "XCOMP-08"
+    ],
+    "results": [
+      "Actual new R6/R7 and native finite graph subject/premise binding",
+      "Staged numeric, interval, conditional, evidence-only, receiving-Lean modes as distinct",
+      "Selected X1/AE wrappers and external replay regression, no duplicate solver",
+      "Bounded execution, consumer-owned proofs and origin policy, package resources and installed verification",
+      "Historical source importer lineage contract only where exact original evidence and permission resolved"
+    ],
+    "discriminators": [
+      {
+        "id": "N16.D01",
+        "description": "Unresolved interval promoted",
+        "method": "test_unresolved_interval_promoted"
+      },
+      {
+        "id": "N16.D02",
+        "description": "Wrong receipt subject/premise",
+        "method": "test_wrong_receipt_subject_premise"
+      },
+      {
+        "id": "N16.D03",
+        "description": "Missing native provider",
+        "method": "test_missing_native_provider"
+      },
+      {
+        "id": "N16.D04",
+        "description": "Forged signature/replay",
+        "method": "test_forged_signature_replay"
+      },
+      {
+        "id": "N16.D05",
+        "description": "Unknown capability",
+        "method": "test_unknown_capability"
+      },
+      {
+        "id": "N16.D06",
+        "description": "Partial DAG failure",
+        "method": "test_partial_dag_failure"
+      },
+      {
+        "id": "N16.D07",
+        "description": "Aggregate descendant budget bypass",
+        "method": "test_aggregate_descendant_budget_bypass"
+      },
+      {
+        "id": "N16.D08",
+        "description": "Old registry changed",
+        "method": "test_old_registry_changed"
+      },
+      {
+        "id": "N16.D09",
+        "description": "Unqualified OS/architecture",
+        "method": "test_unqualified_os_architecture"
+      },
+      {
+        "id": "N16.D10",
+        "description": "Changed historical source timing",
+        "method": "test_changed_historical_source_timing"
+      }
+    ],
+    "exit_gate": "Qualified staged candidate on actual supported Linux runtime(s). No production activation, new workflow, new keys or new platform claim without separate scope-specific authority and installed qualification."
+  },
+  {
+    "id": "N17",
+    "title": "Integrated verification, effective ledger and manuscript addenda",
+    "dependencies": [
+      "N09",
+      "N16"
+    ],
+    "parents": [
+      "A-10",
+      "A-11",
+      "NOV",
+      "XCOMP-07",
+      "XCOMP-08"
+    ],
+    "results": [
+      "Actual selected positive and negative proofs, full elaborated types and axiom audits",
+      "Full required regression and default/research builds, import coverage, source preservation",
+      "Selected cross-repo provider replay and source-bound semantic/installed-artifact checks",
+      "Theorem-to-source-to-application-to-prose crosswalk; explicit outstanding independent decisions"
+    ],
+    "discriminators": [
+      {
+        "id": "N17.D01",
+        "description": "Skipped/xfail/missing mandatory test",
+        "method": "test_skipped_xfail_missing_mandatory_test"
+      },
+      {
+        "id": "N17.D02",
+        "description": "Stale synthetic commit",
+        "method": "test_stale_synthetic_commit"
+      },
+      {
+        "id": "N17.D03",
+        "description": "Source drift after qualification",
+        "method": "test_source_drift_after_qualification"
+      },
+      {
+        "id": "N17.D04",
+        "description": "Forged review",
+        "method": "test_forged_review"
+      },
+      {
+        "id": "N17.D05",
+        "description": "Wrong proof type",
+        "method": "test_wrong_proof_type"
+      },
+      {
+        "id": "N17.D06",
+        "description": "Compiler infrastructure failure mislabeled semantic rejection",
+        "method": "test_compiler_infrastructure_failure_mislabeled_semantic_rejection"
+      },
+      {
+        "id": "N17.D07",
+        "description": "Unqualified publication or active registry status",
+        "method": "test_unqualified_publication_or_active_registry_status"
+      }
+    ],
+    "exit_gate": "All selected obligations actually qualified at frozen exact head/synthetic tree, then explicit owner merge and actual merged-main replay. Independent 45+11 acceptance, scholarly review, production release and Rust remain separately controlled."
+  }
+]
