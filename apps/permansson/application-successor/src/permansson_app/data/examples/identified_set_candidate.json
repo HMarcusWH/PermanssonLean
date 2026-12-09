@@ -1,0 +1,171 @@
+{
+  "design": {
+    "starts": [
+      "initial",
+      "later"
+    ],
+    "actions": [
+      "rest",
+      "switch"
+    ],
+    "categories": [
+      "a",
+      "b"
+    ],
+    "reference": "rest",
+    "intervention": "switch",
+    "alpha": "1/10",
+    "rows": {
+      "registered": {
+        "start": "initial",
+        "action": "rest",
+        "n": 20
+      }
+    },
+    "models": {
+      "first": {
+        "states": [
+          "left",
+          "right"
+        ],
+        "prior": {
+          "initial": {
+            "left": 1,
+            "right": 0
+          },
+          "later": {
+            "left": 0,
+            "right": 1
+          }
+        },
+        "transition": {
+          "rest": {
+            "left": {
+              "left": 1,
+              "right": 0
+            },
+            "right": {
+              "left": 0,
+              "right": 1
+            }
+          },
+          "switch": {
+            "left": {
+              "left": 0,
+              "right": 1
+            },
+            "right": {
+              "left": 1,
+              "right": 0
+            }
+          }
+        },
+        "sensor": {
+          "rest": {
+            "left": {
+              "a": "1/2",
+              "b": "1/2"
+            },
+            "right": {
+              "a": "1/2",
+              "b": "1/2"
+            }
+          },
+          "switch": {
+            "left": {
+              "a": "1/2",
+              "b": "1/2"
+            },
+            "right": {
+              "a": "1/2",
+              "b": "1/2"
+            }
+          }
+        },
+        "reward": {
+          "left": 0,
+          "right": 1
+        }
+      },
+      "second": {
+        "states": [
+          "left",
+          "right"
+        ],
+        "prior": {
+          "initial": {
+            "left": 1,
+            "right": 0
+          },
+          "later": {
+            "left": 0,
+            "right": 1
+          }
+        },
+        "transition": {
+          "rest": {
+            "left": {
+              "left": 1,
+              "right": 0
+            },
+            "right": {
+              "left": 0,
+              "right": 1
+            }
+          },
+          "switch": {
+            "left": {
+              "left": 0,
+              "right": 1
+            },
+            "right": {
+              "left": 1,
+              "right": 0
+            }
+          }
+        },
+        "sensor": {
+          "rest": {
+            "left": {
+              "a": "1/2",
+              "b": "1/2"
+            },
+            "right": {
+              "a": "1/2",
+              "b": "1/2"
+            }
+          },
+          "switch": {
+            "left": {
+              "a": "1/2",
+              "b": "1/2"
+            },
+            "right": {
+              "a": "1/2",
+              "b": "1/2"
+            }
+          }
+        },
+        "reward": {
+          "left": 1,
+          "right": 0
+        }
+      }
+    }
+  },
+  "data": {
+    "kind": "categorical_counts",
+    "rows": {
+      "registered": {
+        "a": 10,
+        "b": 10
+      }
+    },
+    "collection_started_at": "2026-01-02T00:00:00+00:00",
+    "sampling_design": "fixed_size_independent_iid_categorical_rows"
+  },
+  "freeze": {
+    "design_sha256": "6ecfd9ae7925a096a3fc5cc0e7167c429b428e021b73608058e44e43378d250a",
+    "frozen_at": "2026-01-01T00:00:00+00:00"
+  }
+}
