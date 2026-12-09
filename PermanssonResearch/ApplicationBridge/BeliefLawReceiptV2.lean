@@ -28,7 +28,7 @@ variable {ns nx na no : ℕ}
 
 /-- Menu, complete optimum, actual selected law and full behavioral bound
 refer to the same original model, prior, horizon and selected policy tree. -/
-structure CompleteLawGuarantee (h : ℕ)
+structure CompleteLawGuarantee [NeZero na] (h : ℕ)
     (roots : Fin no → Belief.Tree (Fin na) (Fin no) h)
     (D : ℚ) (law : Joint ns nx → ℚ) : Prop where
   menu : AdmittedExactly m.worldInput options

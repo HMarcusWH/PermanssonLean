@@ -28,7 +28,10 @@ it does not infer a clocked path law from a discrete-time property.
 All 186 planned discriminator IDs remain in `control_crosswalk.v2.json`.
 Each implemented control identifies a real test area, module, class and method.
 Five real kernel-enforcement checks remain unexecuted where no qualified
-privilege-separated containment environment is available. The eight checks for
+privilege-separated containment environment is available. A standalone static-ELF
+supervisor and native probe harness now make the selected worker-level controls
+executable on a properly provisioned host; their presence does not discharge
+the whole-run resource requirement or admit dynamic providers. The eight checks for
 the optional I28/I29 research extensions remain outside the selected theorem
 scope. Accounting tests do not fill those gaps.
 
@@ -141,9 +144,18 @@ receiving execution, installed-artifact qualification and independent
 acceptance remain separate evidence roles.
 
 The cgroup controller provisions authentic CPU/memory/PID accounting and
-termination surfaces. Admitting the external launcher still requires observed
-privilege separation, supervisor-death cleanup, escaped-child handling and
-domain quiescence. The current public application does not invoke that lane.
+termination surfaces. The separate
+`federation.static_supervisor_candidate_v2` API provides a static-ELF-only worker
+candidate with immutable executable descriptors, privilege separation, an
+independent watchdog, cumulative retry/output accounting and atomic publication.
+Its executable harness is
+`verification/research/static_supervisor_kernel_qualification_v2.py`; the detailed
+receiver contract is in the application's `docs/STATIC_SUPERVISOR_CANDIDATE.md`.
+The cgroup accounts for workers and descendants. Trusted receiver/watchdog
+overhead has separate explicit bounds; whole-run kernel accounting and dynamic
+provider support remain open. Admitting any external launcher still requires
+actual privilege/lifetime/resource observations on the selected platform.
+The current public application does not invoke that lane.
 Provider distribution rights and FFBBP's constructive foundation policy retain
 their own recorded scope.
 

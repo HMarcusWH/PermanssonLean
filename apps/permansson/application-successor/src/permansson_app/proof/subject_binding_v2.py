@@ -113,12 +113,16 @@ def semantic_rejection(code, raw, selected):
     lower = log.lower()
     bad = ("unknown module", "unknown identifier", "unknown constant", "unknown package",
            "failed to import", "invalid import", "object file", "file not found", "no such file",
-           "unexpected token", "syntax error", "out of memory", "heartbeat", "timeout",
-           "timed out", "failed to synthesize", "maximum recursion", "segmentation fault")
+           "unexpected token", "syntax error", "out of memory", "memory_exception",
+           "excessive memory", "stack overflow", "heartbeat", "timeout", "timed out",
+           "failed to synthesize", "maximum recursion", "segmentation fault", "invalid header",
+           "failed to open", "failed to load")
     require(not any(term in lower for term in bad), "mutation failed for infrastructure or interface reasons")
-    errors = re.findall(r"Mutation\.lean:(\d+):\d+: error(?:\([^)]*\))?:", log)
-    all_errors = re.findall(r"(?m)^.*?:\d+:\d+: error(?:\([^)]*\))?:", log)
-    require(errors == [str(selected.mutation_line)] and len(all_errors) == 1,
+    errors = re.findall(r"(?m)^([^\r\n]+\.lean):(\d+):\d+: error(?:\([^)]*\))?:", log)
+    all_errors = re.findall(r"(?i)\berror(?:\([^)]*\))?:", log)
+    require(len(errors) == len(all_errors) == 1
+            and errors[0][0].replace("\\", "/").rsplit("/", 1)[-1] == "Mutation.lean"
+            and errors[0][1] == str(selected.mutation_line),
             "mutation error is outside the falsified goal")
     require("type mismatch" in lower and selected.declarations[0].rsplit(".", 1)[-1] in log
             and re.search(r"but is expected to have type\s+False(?:\s|$)", log) is not None,

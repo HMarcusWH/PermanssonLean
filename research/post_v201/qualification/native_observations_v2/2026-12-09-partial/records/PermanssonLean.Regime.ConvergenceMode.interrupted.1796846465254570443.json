@@ -1,0 +1,73 @@
+{
+  "module": "PermanssonLean.Regime.ConvergenceMode",
+  "source_sha256": "dd0523a942fc557f01ab0104dcf87b14f926308438fbede99b19043a28cd40d4",
+  "slot": 2,
+  "command": [
+    "/workspace/library-files/permansson-unified-runtime-20261209/lean4-4.34.0/bin/lean",
+    "-j1",
+    "-M4500",
+    "-R",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean",
+    "-o",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/build/lib/lean/PermanssonLean/Regime/ConvergenceMode.olean",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/PermanssonLean/Regime/ConvergenceMode.lean"
+  ],
+  "observations": [
+    {
+      "elapsed_seconds": 30.073,
+      "mem_available_mib": 3823.27,
+      "cpu_seconds": 13.12,
+      "cpu_per_wall": 0.436,
+      "minor_faults": 63147,
+      "major_faults": 18340,
+      "rss_mib": 1571.67,
+      "io": {
+        "rchar": 1840517,
+        "wchar": 1,
+        "syscr": 20773,
+        "syscw": 1,
+        "read_bytes": 4787130368,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 60.211,
+      "mem_available_mib": 3814.18,
+      "cpu_seconds": 25.62,
+      "cpu_per_wall": 0.426,
+      "minor_faults": 109897,
+      "major_faults": 52169,
+      "rss_mib": 505.22,
+      "io": {
+        "rchar": 1840517,
+        "wchar": 1,
+        "syscr": 20773,
+        "syscw": 1,
+        "read_bytes": 12467572736,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 90.317,
+      "mem_available_mib": 3793.68,
+      "cpu_seconds": 37.84,
+      "cpu_per_wall": 0.419,
+      "minor_faults": 156489,
+      "major_faults": 85810,
+      "rss_mib": 707.0,
+      "io": {
+        "rchar": 1840517,
+        "wchar": 1,
+        "syscr": 20773,
+        "syscw": 1,
+        "read_bytes": 21924569088,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "status": "INTERRUPTED_NO_COMPLETION",
+  "reason": "Turn/tool interruption: no final command exit or current output object observed; both slot locks are free."
+}

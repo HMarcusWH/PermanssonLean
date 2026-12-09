@@ -168,6 +168,7 @@ class CgroupBudgetDomain:
         self._name = "permansson-" + self.run_id
         self._identity = None
         self._closed = False
+        self._owned_child_reaper = None
         try:
             self._parent_fd = self._open_sealed_directory(self.path)
             self._require_cgroup2(self._parent_fd)
@@ -315,6 +316,15 @@ class CgroupBudgetDomain:
                 "kernel did not attach the launcher")
         return self.sample()
 
+    def set_owned_child_reaper(self, callback):
+        """Install trusted nonblocking reaping of explicitly known owned children.
+
+        Never use waitpid(-1) or consume watchdog/unrelated statuses. This is
+        receiver setup, not a request-supplied cleanup adapter.
+        """
+        require(callback is None or callable(callback), "AGGREGATE_DOMAIN", "invalid owned-child reaper")
+        self._owned_child_reaper = callback
+
     def kill_and_wait(self, *, timeout_seconds=5):
         """Use cgroup.kill, including descendants which changed process groups."""
         require(type(timeout_seconds) in (int, float) and not isinstance(timeout_seconds, bool)
@@ -322,6 +332,8 @@ class CgroupBudgetDomain:
         self._write("cgroup.kill", "1")
         deadline = time.monotonic() + timeout_seconds
         while True:
+            if self._owned_child_reaper is not None:
+                self._owned_child_reaper()
             observation = self.observe()
             if not observation.populated and observation.pids_current == 0:
                 return {"status": "KERNEL_DOMAIN_OBSERVED_EMPTY", "run_id": self.run_id,

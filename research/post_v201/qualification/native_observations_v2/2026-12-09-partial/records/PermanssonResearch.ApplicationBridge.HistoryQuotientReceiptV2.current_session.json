@@ -1,0 +1,149 @@
+{
+  "module": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2",
+  "source_sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+  "slot": 1,
+  "command": [
+    "/workspace/library-files/permansson-unified-runtime-20261209/lean4-4.34.0/bin/lean",
+    "-j1",
+    "-M4500",
+    "-R",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean",
+    "-o",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.olean",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean"
+  ],
+  "observations": [
+    {
+      "elapsed_seconds": 30.037,
+      "mem_available_mib": 3427.07,
+      "cpu_seconds": 10.01,
+      "cpu_per_wall": 0.333,
+      "minor_faults": 91234,
+      "major_faults": 33822,
+      "rss_mib": 1450.12,
+      "io": {
+        "rchar": 2290007,
+        "wchar": 1,
+        "syscr": 25783,
+        "syscw": 1,
+        "read_bytes": 6918246400,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 60.078,
+      "mem_available_mib": 3345.44,
+      "cpu_seconds": 20.98,
+      "cpu_per_wall": 0.349,
+      "minor_faults": 154260,
+      "major_faults": 70203,
+      "rss_mib": 899.56,
+      "io": {
+        "rchar": 2290007,
+        "wchar": 1,
+        "syscr": 25783,
+        "syscw": 1,
+        "read_bytes": 16944717824,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 90.205,
+      "mem_available_mib": 3379.63,
+      "cpu_seconds": 33.5,
+      "cpu_per_wall": 0.371,
+      "minor_faults": 197579,
+      "major_faults": 99454,
+      "rss_mib": 758.41,
+      "io": {
+        "rchar": 2290007,
+        "wchar": 1,
+        "syscr": 25783,
+        "syscw": 1,
+        "read_bytes": 24928927744,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 120.229,
+      "mem_available_mib": 3341.42,
+      "cpu_seconds": 44.68,
+      "cpu_per_wall": 0.372,
+      "minor_faults": 252802,
+      "major_faults": 138029,
+      "rss_mib": 796.71,
+      "io": {
+        "rchar": 2290007,
+        "wchar": 1,
+        "syscr": 25783,
+        "syscw": 1,
+        "read_bytes": 34960121856,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 150.25,
+      "mem_available_mib": 3333.02,
+      "cpu_seconds": 56.18,
+      "cpu_per_wall": 0.374,
+      "minor_faults": 306637,
+      "major_faults": 177504,
+      "rss_mib": 841.56,
+      "io": {
+        "rchar": 2290007,
+        "wchar": 1,
+        "syscr": 25783,
+        "syscw": 1,
+        "read_bytes": 44604395520,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 180.294,
+      "mem_available_mib": 3352.53,
+      "cpu_seconds": 67.9,
+      "cpu_per_wall": 0.377,
+      "minor_faults": 344484,
+      "major_faults": 209757,
+      "rss_mib": 893.41,
+      "io": {
+        "rchar": 2290007,
+        "wchar": 1,
+        "syscr": 25783,
+        "syscw": 1,
+        "read_bytes": 52499595264,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 210.331,
+      "mem_available_mib": 3124.58,
+      "cpu_seconds": 79.43,
+      "cpu_per_wall": 0.378,
+      "minor_faults": 397355,
+      "major_faults": 248476,
+      "rss_mib": 969.56,
+      "io": {
+        "rchar": 2290007,
+        "wchar": 1,
+        "syscr": 25783,
+        "syscw": 1,
+        "read_bytes": 59212152832,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 217.839,
+  "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.0a0b12676032.1796845448312069041.log",
+  "log_sha256": "ffdb12bbd59c9a6b79f728c9705d28856a44df4780ca51072bbb92663aca0802",
+  "source_unchanged": true,
+  "status": "COMPILED"
+}

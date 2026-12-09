@@ -1,0 +1,320 @@
+[
+  {
+    "module": "Fixture.identified_exact_negative",
+    "source_sha256": "fcc1792a0c0043bd74def53507ae3ab06fd43b9a2cf7f44f401127ceec5affe8",
+    "exit_code": 1,
+    "status": "UNQUALIFIED_NEGATIVE_DIAGNOSTIC",
+    "seconds": 68.6,
+    "log": "/tmp/permansson_math_compile_logs/Fixture.identified_exact_negative.fcc1792a0c00.1796841448244049994.log",
+    "log_sha256": "27cf4016be2d28d9d5a1812567bc32d442f5e9b12ef5979b2076bad74c300366",
+    "reason": "Withdrawn broad error classifier: no exact-negation kernel witness was executed."
+  },
+  {
+    "module": "Fixture.identified_exact_positive",
+    "source_sha256": "0345bb273aedf2b35dfe14db73523bfee8515d236a4af8eaf54e4648e84554a9",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 69.1,
+    "log": "/tmp/permansson_math_compile_logs/Fixture.identified_exact_positive.0345bb273aed.1796841448244049994.log",
+    "log_sha256": "9a2a3081eb2884c6f7dad756e9042d8fd7d8aad41fb3152db7929c1a1de80c6b"
+  },
+  {
+    "module": "Fixture.identified_counts_positive",
+    "source_sha256": "237100c7f17c1e04f373cf646678a79d3a3770ac7596c2d48ae03f4d1fdc6785",
+    "exit_code": 1,
+    "status": "FAILED",
+    "seconds": 114.22,
+    "log": "/tmp/permansson_math_compile_logs/Fixture.identified_counts_positive.237100c7f17c.1796841448244049994.log",
+    "log_sha256": "ce0282daedbf771a39f95c92399d33fac4291b5da36911e6f4e047d2cd325057"
+  },
+  {
+    "module": "Fixture.identified_counts_negative",
+    "source_sha256": "9491f05d84960cfacb30dbe21e662a6f13aa84d3d984c536dbcf60022197ea0e",
+    "exit_code": 1,
+    "status": "UNQUALIFIED_NEGATIVE_DIAGNOSTIC",
+    "seconds": 114.71,
+    "log": "/tmp/permansson_math_compile_logs/Fixture.identified_counts_negative.9491f05d8496.1796841448244049994.log",
+    "log_sha256": "8e6f6a7fcf27edbcb6f91f8718f2f69e338f0da46c0a65b9987f06038b1d3e49",
+    "reason": "Withdrawn broad error classifier: no exact-negation kernel witness was executed."
+  },
+  {
+    "module": "Fixture.identified_counts_positive",
+    "source_sha256": "936bbe826f00b8ea37b715fcb16d2424c051a01419dfcde3ad5660ff031425f5",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 99.71,
+    "log": "/tmp/permansson_math_compile_logs/Fixture.identified_counts_positive.936bbe826f00.1796841670334687637.log",
+    "log_sha256": "9cd1b1eebfd585f8b8ba279b9ee4764fc3b4a7e349b5503fc796533ffa1142d6"
+  },
+  {
+    "module": "Fixture.identified_counts_negative",
+    "source_sha256": "ee382026fe59b4fd0a90ef04c9341aacf11efc4feef7cf3fad6ac85c67418c45",
+    "exit_code": 1,
+    "status": "UNQUALIFIED_NEGATIVE_DIAGNOSTIC",
+    "seconds": 99.71,
+    "log": "/tmp/permansson_math_compile_logs/Fixture.identified_counts_negative.ee382026fe59.1796841670334687637.log",
+    "log_sha256": "725abd71310a8521e050ed7a3503e14359b6de02043f736b3fe1110b2c30ad6c",
+    "reason": "Withdrawn broad error classifier: no exact-negation kernel witness was executed."
+  },
+  {
+    "module": "PermanssonLean.StrategicWorld.Model",
+    "source_sha256": "89ff39cf7486580b2ff03b9cec7dcfbe060ae26934a18302c58d6eadfb60bd4b",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 27.53,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonLean.StrategicWorld.Model.89ff39cf7486.1796841670334687637.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonLean.StrategicWorld.InducedKernel",
+    "source_sha256": "0a56229669a51892040e31c6a667c88c0e89f149032b54498c47ce6b9f7f6683",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 77.18,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonLean.StrategicWorld.InducedKernel.0a56229669a5.1796841670334687637.log",
+    "log_sha256": "40878604368e34edf4e43c5ea6c239ad3a6a404cbd356b0795b1c1e07fa40ff8"
+  },
+  {
+    "module": "PermanssonResearch.HistorySemantics.Signature",
+    "source_sha256": "7696fcaa04313a73a88c5c73d3b215a5119d0550f77662393103b8cdf6a5ba16",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 152.31,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.HistorySemantics.Signature.7696fcaa0431.1796841670334687637.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.ApplicationBridge.LinearProgramReceipt",
+    "source_sha256": "f6f4271cedd14c8d3ef326d74626daba6352677cad847701379105edfc83288d",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 259.35,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ApplicationBridge.LinearProgramReceipt.f6f4271cedd1.1796841954951179902.log",
+    "log_sha256": "3f0b1625d8cfed3c5bf7f6f86c48d51c5edce9490ee77ab543c4140bc22d5134"
+  },
+  {
+    "module": "PermanssonResearch.Compatibility.FFBBPObservation",
+    "source_sha256": "d3e3c61e6e71e93083d367f76a9dcabeabadf6c038481f53d957f4e2cab16625",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 260.36,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Compatibility.FFBBPObservation.d3e3c61e6e71.1796841954951179902.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.ContinuousTime.PoissonWeights",
+    "source_sha256": "bd13617b3629b00a76ffd0e9a30385ecee2d682a63e082c314cee86d8323b36c",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 59.01,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ContinuousTime.PoissonWeights.bd13617b3629.1796842281798363492.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.Compatibility.FiniteLawCorrespondenceV2",
+    "source_sha256": "801529fca8141a94078daf76397731d64dba2451d23546300810c905b5752351",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 285.84,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Compatibility.FiniteLawCorrespondenceV2.801529fca814.1796842281798363492.log",
+    "log_sha256": "b5bc5a76930a7a6c30d2f1eb2d6fc73ed76101d5de5a5253e1d45ad7f1bb7542"
+  },
+  {
+    "module": "PermanssonResearch.ContinuousTime.IntervalBounds",
+    "source_sha256": "adf4f5c23f155b7b17ec42587cac3098958e3ff3b6277438a70c00b4209c6692",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 261.96,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ContinuousTime.IntervalBounds.adf4f5c23f15.1796842281798363492.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.Compatibility.FFBBPObservation",
+    "source_sha256": "d3e3c61e6e71e93083d367f76a9dcabeabadf6c038481f53d957f4e2cab16625",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 243.84,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Compatibility.FFBBPObservation.d3e3c61e6e71.1796842281798363492.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.Compatibility.ExternalExpEnclosure",
+    "source_sha256": "bf78c3aa0df4eb68a7b8cbc8885688dc317bddf4baad2a7e4d04413e5966e16f",
+    "exit_code": 1,
+    "status": "FAILED",
+    "seconds": 214.76,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Compatibility.ExternalExpEnclosure.bf78c3aa0df4.1796842281798363492.log",
+    "log_sha256": "b370255cd149932bcc2944192e8cf1215bfb6e4106de8fa3d2e115dbbdfd08fb"
+  },
+  {
+    "module": "PermanssonResearch.Compatibility.ExternalLPStandardForm",
+    "source_sha256": "6b8288837ec0a645bf3e793b1db87b643a6457067be710602b6c4f06f6746779",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 135.95,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Compatibility.ExternalLPStandardForm.6b8288837ec0.1796842281798363492.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.Compatibility.ExternalExpEnclosure",
+    "source_sha256": "74f9361bdf39ce7243d7ec4bbaed20f3e28a2f17d31e1149fcaf17178c75be1d",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 137.54,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Compatibility.ExternalExpEnclosure.74f9361bdf39.1796842983077494322.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.Identification.OuterSet.CertifiedBounds",
+    "source_sha256": "bc563722e07a01c76a8d0812ba8784d448b68a1f21025823c7f4702c56c6c4b6",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 137.55,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Identification.OuterSet.CertifiedBounds.bc563722e07a.1796842983077494322.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Fixture.outer_interval_positive",
+    "source_sha256": "7736a5762a648529577e2d30d2d11359e00a75e204f173d76a60beb8cbb89675",
+    "exit_code": 1,
+    "status": "FAILED",
+    "seconds": 105.87,
+    "log": "/tmp/permansson_math_compile_logs/Fixture.outer_interval_positive.7736a5762a64.1796842983077494322.log",
+    "log_sha256": "55a5b029fac8103826fcaa513683e2975da9701338bd596955c6b658fa98e76f"
+  },
+  {
+    "module": "Fixture.outer_interval_negative",
+    "source_sha256": "fd76a2c1b8d7be6865181265fbda300ec74715e776493df87308dd5c21e9cdd7",
+    "exit_code": 1,
+    "status": "UNQUALIFIED_NEGATIVE_DIAGNOSTIC",
+    "seconds": 105.88,
+    "log": "/tmp/permansson_math_compile_logs/Fixture.outer_interval_negative.fd76a2c1b8d7.1796842983077494322.log",
+    "log_sha256": "2dd262d2575215b57445f4ae1cdfefd7db3927727ca900e2151fc9ea46a20b2f",
+    "reason": "Withdrawn broad error classifier: no exact-negation kernel witness was executed."
+  },
+  {
+    "module": "PermanssonResearch.HistorySemantics.RegimeTransport",
+    "source_sha256": "87cee799e8974428e777f7e5d2ca5af0ad28aa06438514f5edf7744f4c5ade44",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 250.37,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.HistorySemantics.RegimeTransport.87cee799e897.1796844123477532865.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.MultiAgent.FiniteMediation",
+    "source_sha256": "2404c03891bb8912e73239e9b902ba76b7f02b656a659f7db8efeada63fabe3a",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 252.39,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.MultiAgent.FiniteMediation.2404c03891bb.1796844123477532865.log",
+    "log_sha256": "af7e5aa0c3c37b25650ef43b323c5b0522db1a554ed3146833b6bed2ce4785a9"
+  },
+  {
+    "module": "PermanssonResearch.Identification.CompatibleModelSet",
+    "source_sha256": "aed0b9ccf7200cbfdcef016cb4e9c41aaff90f5326f27d1b5eb7ad963f32bf61",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 315.75,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Identification.CompatibleModelSet.aed0b9ccf720.1796844123477532865.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2",
+    "source_sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
+    "exit_code": 1,
+    "status": "FAILED",
+    "seconds": 321.29,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.0d55b39a5831.1796844123477532865.log",
+    "log_sha256": "d8cece2dd5dbc42a84c12b9a975d71474ddea6a1c21c33953898a1ece42c5240"
+  },
+  {
+    "module": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2",
+    "source_sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+    "exit_code": -9,
+    "status": "INFRASTRUCTURE_INTERRUPTED",
+    "seconds": 142.69,
+    "log": "/tmp/permansson_math_compile_logs/core_shadow_HistoryQuotientReceiptV2.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "diagnostic_core_shadow_manifest_sha256": "ea950671d60291c8da79309ca139f8a31f9794837a095e3711f9a2e1d89ab3d6",
+    "reason": "Compiler terminated by signal9; no theorem diagnostic or completed object; shadow discarded."
+  },
+  {
+    "module": "PermanssonResearch.Compatibility.FFBBPIdentification",
+    "source_sha256": "b3d17856cf1a9aab0b475b857898bd13a3ae70f1e781bb75172ef24aab47adbc",
+    "exit_code": -9,
+    "status": "TIMEOUT",
+    "seconds": 420.41,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Compatibility.FFBBPIdentification.b3d17856cf1a.1796844963007844615.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2",
+    "source_sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+    "exit_code": -9,
+    "status": "TIMEOUT",
+    "seconds": 420.57,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.0a0b12676032.1796844963007844615.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.Compatibility.FFBBPIdentification",
+    "source_sha256": "b3d17856cf1a9aab0b475b857898bd13a3ae70f1e781bb75172ef24aab47adbc",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 215.836,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Compatibility.FFBBPIdentification.b3d17856cf1a.1796845448311840439.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "separate_exec_session": true
+  },
+  {
+    "module": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2",
+    "source_sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 217.839,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.0a0b12676032.1796845448312069041.log",
+    "log_sha256": "ffdb12bbd59c9a6b79f728c9705d28856a44df4780ca51072bbb92663aca0802",
+    "separate_exec_session": true
+  },
+  {
+    "module": "PermanssonLean.StrategicWorld.PathLaw",
+    "source_sha256": "6c5e1cfc102aae2ffdcc4fc55332005d122be1e454a01bde1734bfbff9012d14",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 117.646,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonLean.StrategicWorld.PathLaw.6c5e1cfc102a.1796845759234927378.log",
+    "log_sha256": "31038529dd1ebba8a14ad69fe8fea8be147f0ccb1814818a5ada25636ad4e9f6",
+    "separate_exec_session": true
+  },
+  {
+    "module": "PermanssonResearch.ConstitutiveQuasi.Definition",
+    "source_sha256": "1514498fecd94ef421697179cbeca5ef1b73a3757c0dd9b40e0574932356b90b",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 117.66,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ConstitutiveQuasi.Definition.1514498fecd9.1796845759231212765.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "separate_exec_session": true
+  },
+  {
+    "module": "PermanssonLean.Regime.ConvergenceMode",
+    "source_sha256": "dd0523a942fc557f01ab0104dcf87b14f926308438fbede99b19043a28cd40d4",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 46.558,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonLean.Regime.ConvergenceMode.dd0523a942fc.1796846465525996914.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "separate_exec_session": true
+  },
+  {
+    "module": "PermanssonResearch.ConstitutiveQuasi.TrajectoryHelpers",
+    "source_sha256": "85eca6304677b9fe9e49ab16eca78c4067935e3fd8c31e3fbdc017fa6c1fc486",
+    "exit_code": 0,
+    "status": "COMPILED",
+    "seconds": 47.06,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ConstitutiveQuasi.TrajectoryHelpers.85eca6304677.1796846465524422560.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "separate_exec_session": true
+  }
+]

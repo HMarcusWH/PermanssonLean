@@ -1,0 +1,37 @@
+{
+  "format": "Permansson.PartialArtifactObservation.v2",
+  "status": "PARTIAL_ARTIFACT_OBSERVATION",
+  "source": {
+    "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+    "tree": "b497c01599a45013812a6135de582a48da37556f",
+    "clean": true,
+    "commit_time": 1796825598
+  },
+  "selected_python_minors": [
+    "3.12",
+    "3.13"
+  ],
+  "selected_runtime_observations": {
+    "3.12.16": {
+      "path": "/tmp/permansson-artifact-observation-25e73d1b/historical/linux-cpython-3.12/qualification.json",
+      "sha256": "859f0ebe5f7084bfb8e69a69097ad76fee5ef0477b813ced91548fcab6040eb2",
+      "bytes": 511
+    },
+    "3.13.18": {
+      "path": "/tmp/permansson-artifact-observation-25e73d1b/historical/linux-cpython-3.13.18.supplement.json",
+      "sha256": "d61b6ff3c4a0a45bb63779bc26d55e254884d563f2d51e10547b1c102730433d",
+      "bytes": 329500
+    }
+  },
+  "original_3_13_5_failure_preserved": {
+    "path": "/tmp/permansson-artifact-observation-25e73d1b/historical/observation.json",
+    "sha256": "b6d188a6751dd39cb5a19220a27e4ff8afc86d66462e9a381edac72f0dc6e300",
+    "bytes": 89561
+  },
+  "selected_historical_application_checks": "LOCAL_PASS_BOTH_SELECTED_PATCH_VERSIONS",
+  "historical_generalized_full_gate": "NOT_EXECUTED",
+  "receiving_lean": "NOT_EXECUTED",
+  "release_authorized": false,
+  "independent_acceptance": false,
+  "hosted_execution_authenticated": false
+}

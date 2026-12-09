@@ -12,7 +12,7 @@ namespace PermanssonResearch.Compatibility.HistoryLawV2
 
 open PermanssonResearch.ActionTrace
 open PermanssonResearch.Compatibility.FiniteLaw
-open scoped BigOperators
+open scoped BigOperators Classical
 
 set_option autoImplicit false
 

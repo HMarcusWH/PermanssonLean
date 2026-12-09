@@ -133,7 +133,7 @@ theorem singleton_succ (input : FiniteWorldInput ns nx na) (y : State ns nx) (T 
     change (model input).inducedKernel
       (w ⟨T, Finset.mem_Iic.mpr T.le_succ⟩) {z} = _
     exact primitive_atom input _ _
-  change ν {w} = μ {pre} * _ 
+  change ν {w} = μ {pre} * _
   rw [← hstep, mul_comm]
   exact hpair.symm
 

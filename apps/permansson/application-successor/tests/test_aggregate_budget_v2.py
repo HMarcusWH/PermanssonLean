@@ -37,6 +37,15 @@ def observation(run, *, cpu=0, memory=0, pids=0, populated=False, elapsed=100,
 
 
 class AggregateBudgetV2Tests(unittest.TestCase):
+    def test_authentic_zombie_pid_charges_are_allowed_but_block_completion(self):
+        run = ledger()
+        run.begin_attempt("producer")
+        run.observe(observation(run, pids=1, populated=False))
+        with self.assertRaises(AppError):
+            run.finish_attempt(exit_code=0, independent_check_passed=True)
+        run.observe(observation(run, pids=0, populated=False, elapsed=200))
+        self.assertTrue(run.finish_attempt(exit_code=0, independent_check_passed=True))
+
     def test_strict_limits_only_lower_receiver_caps(self):
         for values in ({"cpu_us": True}, {"cpu_us": 0}, {"unknown": 2},
                        {"pids": 33}, {"output_bytes": 2**64}):

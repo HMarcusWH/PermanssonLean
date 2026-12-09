@@ -119,6 +119,27 @@ class HistoryReflectionV2(unittest.TestCase):
         self.assertFalse(evidence["result"]["equal_signature"])
         self.assertNotEqual(evidence["result"]["classes"], [["a", "b"], ["c"], ["d"]])
 
+    def test_receiving_declarations_bind_both_signature_truth_values(self):
+        # The real receiver found a Bool-equality/Prop normalization mismatch.
+        # Source controls preserve both sides of that public Boolean contract;
+        # successful Lean elaboration is still checked by the separate replay.
+        from permansson_app.federation.provider_registry_v2 import _declarations
+        for equal in (True, False):
+            request = rational_fixture()
+            if not equal:
+                request["readouts"]["b"] = "other"
+            evidence = compute(request)
+            source = emit_source(request, evidence)
+            with self.subTest(equal=equal):
+                self.assertIs(evidence["result"]["equal_signature"], equal)
+                self.assertEqual(source.count(f"      {str(equal).lower()} = true :="), 2)
+                declarations = _declarations(source)
+                self.assertEqual(len(declarations), 8)
+                self.assertTrue(any(name.endswith(".quotient_property") for name in declarations))
+                self.assertTrue(any(name.endswith(".exact_signature") for name in declarations))
+                self.assertNotIn("sorry", source)
+                self.assertNotIn("native_decide", source)
+
     def test_off_support_restart_is_rejected(self):
         request = rational_fixture()
         request["initial"] = {s: str(int(s == "a")) for s in request["states"]}

@@ -1,0 +1,41 @@
+{
+  "module": "PermanssonLean.Regime.ConvergenceMode",
+  "source_sha256": "dd0523a942fc557f01ab0104dcf87b14f926308438fbede99b19043a28cd40d4",
+  "slot": 2,
+  "command": [
+    "/workspace/library-files/permansson-unified-runtime-20261209/lean4-4.34.0/bin/lean",
+    "-j1",
+    "-M4500",
+    "-R",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean",
+    "-o",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/build/lib/lean/PermanssonLean/Regime/ConvergenceMode.olean",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/PermanssonLean/Regime/ConvergenceMode.lean"
+  ],
+  "observations": [
+    {
+      "elapsed_seconds": 30.044,
+      "mem_available_mib": 4172.28,
+      "cpu_seconds": 11.14,
+      "cpu_per_wall": 0.371,
+      "minor_faults": 86558,
+      "major_faults": 32565,
+      "rss_mib": 1268.32,
+      "io": {
+        "rchar": 1840517,
+        "wchar": 1,
+        "syscr": 20773,
+        "syscw": 1,
+        "read_bytes": 6422065152,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 46.558,
+  "log": "/tmp/permansson_math_compile_logs/PermanssonLean.Regime.ConvergenceMode.dd0523a942fc.1796846465525996914.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_unchanged": true,
+  "status": "COMPILED"
+}

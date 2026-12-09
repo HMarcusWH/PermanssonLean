@@ -1,7 +1,7 @@
 {
   "format": "Permansson.Novelty.TheoremCrosswalk.v2",
   "status": "COMPLETE_INVENTORY_TARGETED_COMPARISONS_WITH_EXPLICIT_OPEN_ROWS",
-  "catalog_sha256": "882c7cafbc6a2ec1cb80eab14d09dccbcfd1aee07e21b39422997bafc4064763",
+  "catalog_sha256": "20a07077a043a2482d364362911d6e02304ce5b31712b41c7f6c057cc8333bfa",
   "literature_sha256": "96b27ff5023816dc886f37ec8067ba5daa0e182e9fa75db52a2b688341476d36",
   "comparisons": {
     "intervention_transport": {
@@ -2987,7 +2987,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean#PermanssonResearch.ApplicationBridge.BeliefLawReceiptV2.CompleteLawGuarantee",
       "literal_kind": "structure",
-      "literal_statement_sha256": "f3a14a81ec5bde949c900433ad52593215ca495151d58e7cf6b654f61a49def1",
+      "literal_statement_sha256": "5787084adac8c928de3f395fe9e992fd38e57c8f231c0f5bed3139c3198f6a1c",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2999,7 +2999,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean#PermanssonResearch.ApplicationBridge.BeliefLawReceiptV2.checked_complete_law",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "b5b174e51e6f825c27b0b2a7f4ed1bb8d0f2bfbdec3b39d3360a1955657388e3",
+      "literal_statement_sha256": "1bd72053d642b1d979a12cc0c936eadf2ce9b974bf6a873768d566fd39bd97f4",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3011,7 +3011,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.RowChecks",
       "literal_kind": "def",
-      "literal_statement_sha256": "56368233818ce6179a6941738e21ea0c36222707550ac38b32e0c464e3f9a60a",
+      "literal_statement_sha256": "5ea77060b5a79dad912fb8ec0cbf06e952d7dbec05aace76c897cebfb244cec5",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3023,7 +3023,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.realRow",
       "literal_kind": "def",
-      "literal_statement_sha256": "eb3975dd805f97a6e52565f0cdbd0ab5f29f1dcfe32ab9be61ec647ab9f1d10f",
+      "literal_statement_sha256": "7bbb3dd9a3970eace8e345226ae475b90e36c81aea2b36f2cacfe6f6bc14b481",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3035,7 +3035,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.protocol",
       "literal_kind": "def",
-      "literal_statement_sha256": "e303835f78b9b1a072d1000f1b02e9b07754d4a43c027c3c9447297c9aec1359",
+      "literal_statement_sha256": "cf0189cee22159473da3a7a5a4e9f6432a841de7282ccd086070de1f36876829",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3047,7 +3047,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.aggregate",
       "literal_kind": "def",
-      "literal_statement_sha256": "b16e7c3d56e0423a0cd9508d878081db04a4340aa30a81121e8e64de879950d7",
+      "literal_statement_sha256": "76de6de8835a29771dbf8e4489fdf210aaeae9c069a50f816a9e79fad7af721d",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3059,7 +3059,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.RefinementChecks",
       "literal_kind": "def",
-      "literal_statement_sha256": "56df6b9a0c30bba82fcf877e3f68241b4463908bda668b3e623a17551ed7a0e0",
+      "literal_statement_sha256": "7e13ed0ec93e9e09dbfac235ef436d1c2784628fa4044af683193296de120d42",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3071,7 +3071,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.aggregate_actual",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "21e91fd284477e9ef9a9c34a5480a6222f9ef1d6ec37d01f62ce4848224ae479",
+      "literal_statement_sha256": "ad390ffc6f7c9845ec73e6e4e792cae597609633db00ff81e9a115a9438314a1",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3083,7 +3083,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.step_iff_map_mass",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "5ca8ef5592d292ce639108fc1ce4cee98a426ae990d6b667980b678130e3850b",
+      "literal_statement_sha256": "0d4ce25c088d67b0d9cd854bb72f69aa043c7bfbb799474f7de3f59b311dbdf8",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3095,7 +3095,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.checked_refinement",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "6cbb70517a9aac5ef81f438843e82e78d2eb9091002487114c1da776b7b8fa9f",
+      "literal_statement_sha256": "b5ce35010426894c6968b606d115544cf2aa27ed382799206ba57cdecddfd970",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3107,7 +3107,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.stable_eq_of_round",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "238e8c4cfde10ab2209cfd2348083793905e365e3a19e5c35eb9dc3fdbaac6e2",
+      "literal_statement_sha256": "bcc60527272993756acfdb2c101ae681ed7e6b63eed9e0f14b435c2de170aa94",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3119,7 +3119,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.same_class_value",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "243d53e274f75993ad4e4285988f099a1134c8a40e5b03165c6bcdf8653ea655",
+      "literal_statement_sha256": "9b78e354b08b95136b999a3cf7b05f58928b0f465f51672b5359a53b0542f56f",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3131,7 +3131,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.pastMass",
       "literal_kind": "def",
-      "literal_statement_sha256": "5d4e4ed75894cae0d448b093a601212716334d61f5a97fd71571e37046b3a394",
+      "literal_statement_sha256": "7814b0e65e19c4056b01c80f8dbb17b13aa88dee3bea3cbf47c8d9bc9a51e0ec",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3143,7 +3143,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.pastMass_actual",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "cd81c65719e9bfb583621070d6ce81ae256760cd2b5f21e3ad1c62fcb3a91e94",
+      "literal_statement_sha256": "7695a9b287017bbe3261ae2d379d7dcbd09cc48ffc13bbdd65fb75dfaa94c861",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3155,7 +3155,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.wordMass",
       "literal_kind": "def",
-      "literal_statement_sha256": "dfb2a2c9cb4048d390af7f836e98c3390764b67037c7a4f5665bdaf5fe8e2962",
+      "literal_statement_sha256": "b4d8835a517c695f43fe25df17ce38d8cd577aab3987effe5b8e82a15acf9402",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3167,7 +3167,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.cons_map_mass",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "9aea04a84ea799a0f6bb54aa7241653d939dcce46ba9ede78045645f387a5bfb",
+      "literal_statement_sha256": "b8dea74fceb0e092bb21d32f4ee3063e4e4b52f724bd55117ec7169b9407806b",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3179,7 +3179,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.wordMass_actual",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "1fb7628a583f377c1a7e7829a0b9ac447e43068de105f2ee8992f6a39f67f3f6",
+      "literal_statement_sha256": "9108b73cf1a3b72fb88aa7e8541cc08628bac139f55d3aae5394e8d0e2170ed6",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3191,7 +3191,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean#PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.signature_iff_wordMass",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "26bb0f471791f533d618dd9226a05bd8b4affd6295dc5d5672c1a275de5bf7e9",
+      "literal_statement_sha256": "a2f34c46ac8dc67412579064a97abd1a189fc30de49f9ebb34b0df5da48d7ad1",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3719,7 +3719,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.historyAtoms",
       "literal_kind": "def",
-      "literal_statement_sha256": "dccbf262522de61eae4fa11f93af3ac2f02e04598413db43fdf175f19ed60f83",
+      "literal_statement_sha256": "657c9622d9f0c21d8f58bdd27eae30f590a9deaa272451a77f789ab31e99f92f",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3731,7 +3731,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.historyRow",
       "literal_kind": "def",
-      "literal_statement_sha256": "72edc240b16f54dc2437ca83a559a9e65e8fbc1ae6efc233888d05db96d57cc1",
+      "literal_statement_sha256": "d57d1deb60b9faf101a8e787eaea4a78eaa8e3eeb3b359ab5ebcf15581812b1e",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3743,7 +3743,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.history_atom",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "b82683719fcca678512305451d6e9edf079c06196b20cc53208ec1921b686813",
+      "literal_statement_sha256": "1eb95ba3327eb8206fbffa33b3bfb4e29d66b6f2bdd911491cd461ad951cce54",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3755,7 +3755,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.null_history_has_no_row",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "f339cd14b9b3e5c734669816cf4b04bee167ebc79b8309de546fb886f303f4be",
+      "literal_statement_sha256": "08e5ba032f0393678d7f645d46876c979c5fbf54a0e967b4f36b8d6043f07529",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3767,7 +3767,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.conditional_readout",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "1bf8cc4d38f97e6a3ef46916d1e2cddb3aa3abf82a2db5d38e365c7bc4f03463",
+      "literal_statement_sha256": "8be7605bdfa607150b887fe3dc9e9103a99a3fb39046bb46002023df95967681",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3779,7 +3779,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.equal_history_posteriors",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "4e5d2d4c81c636c5713373b508e3316a64ca6e929ae2f0ccf0e2f695a5fdf0e3",
+      "literal_statement_sha256": "a53c569c4055e7f89f226a4210aee87dc9326897ef7e34004783877981929051",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3791,7 +3791,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.actual_history_posterior",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "ac418b199a4c79e4e810a5f0354f75505e5921cf3138badd9c90bc528d7ed5c0",
+      "literal_statement_sha256": "395a98c2dd73859356cb0d39f64a684b6b453cd0dffb621938fc8467493bdef3",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3803,7 +3803,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.History",
       "literal_kind": "abbrev",
-      "literal_statement_sha256": "c399001207a6281cf613f9b930adc99a6196bdd42665d007f697e4c2a2efd62e",
+      "literal_statement_sha256": "0eff477190f2c7e90cc4d8baa0e3e3bb241139edb6f5b29cb4f12767e7bc3fc1",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3815,7 +3815,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.transition_pair",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "f9181db1fd674d4bef94d053a3f23254f8d4fb78834d7db33af39762ab1ab977",
+      "literal_statement_sha256": "fa2cb37f4494d1dc152e0c2b7da452aad1247bb14c8f8d17d0b412d0021ae828",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3827,7 +3827,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.prefixPair",
       "literal_kind": "def",
-      "literal_statement_sha256": "a572e2a6aa0b2b0e081e4dc8824df727dccb8a0ed35913ec7a2a859fab2077cc",
+      "literal_statement_sha256": "a27930c89949222bb17b2322b03925d7beb6586fcbbc5273218e93d52e40cf3f",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3839,7 +3839,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.prefixPair_injective",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "26003ffb1b3f5659e200d62d4f8e86df85f1ac16be4840af23623b6c82e0d9be",
+      "literal_statement_sha256": "ec5538c416ba8817864c2759ba32ccb213feb704813f2105c7c629e4df0f4f5d",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3851,7 +3851,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.singleton_succ",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "c64b0f07218266c7aa097feb16e7f0a6e8ef759419907cb62d07a5167e5bc093",
+      "literal_statement_sha256": "9d01b8d3c18bb9f8d88c35c75585baa33162e0d5427e15c372e4c354be09e3d0",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3863,7 +3863,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.weight",
       "literal_kind": "def",
-      "literal_statement_sha256": "05dcc4f5130d11720656a108ef0327ec89125d8c9338fd4ec6d2cb6d5fad1956",
+      "literal_statement_sha256": "6b836de0abd96aacecdecca61a6c0857dad7da04e62b998feeccdfb3ff38d612",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3875,7 +3875,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.weight_nonneg",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "65e93be9124da1a7e736663c8f50276f163fb39a119f852516f5c2a472b5a5b2",
+      "literal_statement_sha256": "dd86bcfe0dc46f4b34847a07697c31b40a16df57f30521a36183aeb72d84b393",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3887,7 +3887,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.atom_weight",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "4da56b5edc3465ef2c49956f76223005f26099de50df1d2177ae96daa1cb4055",
+      "literal_statement_sha256": "3e4d329bd481242eaedc7e94058d84edd0599e0b065c745f3cf4847745ce812f",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3899,7 +3899,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.value",
       "literal_kind": "def",
-      "literal_statement_sha256": "91cc84f4961495b5a35bf4276f417ad77c75e37f37a09192ee9011353a2d4a84",
+      "literal_statement_sha256": "ebd48f937cf81b88a8fc1c4d65c97b20b6c50d688201e742a7a58369545525ab",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3911,7 +3911,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.property",
       "literal_kind": "def",
-      "literal_statement_sha256": "d0a73832825e8e76897ce841e31fe0ac1b9d86b9da1e688cd6b83c6c4c9cffa6",
+      "literal_statement_sha256": "dd14e5aa604c17bfb01d9004c19135e2a31a0e9ec600cf9468ccdbaab8107928",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3923,7 +3923,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.actual_value",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "c0257f393f13683fbf1cbeb3a11346ca7c7413b60ac7003815f72d67fee01606",
+      "literal_statement_sha256": "8daeb4b730deedfcbd24c79b5357f51bfc17ed3b41fc2c8182a4f637fc7d01ef",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3935,7 +3935,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.effect",
       "literal_kind": "def",
-      "literal_statement_sha256": "9cfd1c2bf202b9268f3043ac0d8a11b6cb8a25afdfb913bc071c5324281139ce",
+      "literal_statement_sha256": "353841bea4c6bcc409b6acf018ab7f521096e1c5d5ea20d701d01daf0de12976",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3947,7 +3947,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.actual_effect",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "c46e4fd706204cda9263ea6e1110e4b0e999843c37aebba7fe708d1a8bb533ec",
+      "literal_statement_sha256": "f37ce7337cc5c23159f8dd90bb3939499ce76de9092168b08f6646f418f19561",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3959,7 +3959,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.Subject",
       "literal_kind": "structure",
-      "literal_statement_sha256": "72ed6ebd33185364515435fc97fcf3c939f64fe8289edff43627f3b5d9161a83",
+      "literal_statement_sha256": "4bbcd6d638a1c87c19d80aad70d283ec745531a3bc1ece2f9f6c3fa3c0213129",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3971,7 +3971,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.Premises",
       "literal_kind": "def",
-      "literal_statement_sha256": "f7ddef71b18c5f2f96f0ca45bd9cb5a048d2df2ff1850fdfd23a83db12eabd19",
+      "literal_statement_sha256": "6758d4cdc9573fb420e76d58425aba387d3a3557df322921ee12403879986f56",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3983,7 +3983,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.Guarantee",
       "literal_kind": "def",
-      "literal_statement_sha256": "494b2760b683c6c841394354af75697276f079a61645028adddfbb2d34a3f4a2",
+      "literal_statement_sha256": "8e989ea043ce9dd666dead6533dbf9650dd0e47a9b8286c24bc581c66bfd9cba",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3995,7 +3995,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.r6Edge",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "c93ed54abe7452cbe3ab596d83e573d385527465b681ac94b1bd4d6c2aa9c68f",
+      "literal_statement_sha256": "22ea349c4bf6c3cbbea91500824fd14e939bedf8015edbd3b76b0247cebe783a",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -4007,7 +4007,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean#PermanssonResearch.Composition.FiniteMarkedPathPortV2.checked_port",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "d2251d67736bdab560dc3f9a7f3125e7e92d7b19ee391093303a2042be4a1671",
+      "literal_statement_sha256": "d1342538cc28a6375d7b0f8104a440f1e86d765d6380e922a60f293c070da675",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],

@@ -1,0 +1,26 @@
+{
+  "format": "Permansson.CorrectedInstalledHarnessReplay.v2",
+  "scope": "TARGETED_TEST_HARNESS_CORRECTION_ONLY_NOT_NEW_PACKAGE_QUALIFICATION",
+  "application_commit": "25e73d1b71648808f9dc56c5ff8d23b7c69fdfe9",
+  "application_tree": "e669cf4622e96ba2d0018bc0eb25003c6cf947ee",
+  "test_revisions": [
+    {
+      "test_path": "apps/permansson/application-successor/tests/test_nonfinite_evidence_v2.py",
+      "original_sha256": "11ca28d3c19be4f6f8a9688593f4ea346ac139e56021804d0ede07d6ae0650c5",
+      "corrected_sha256": "113710bc22e0059ed36ce2cca4010c92de04d77ee89dee2976c49275c3aff23f"
+    },
+    {
+      "test_path": "apps/permansson/application-successor/tests/test_docs_registry.py",
+      "original_sha256": "5caec92b433fafd58756eb6db7abf44364e0661fa874382e4a7db126258c2154",
+      "corrected_sha256": "10f3951f2e41e50dc53b1d097f01878dd233915997fcf66b5e5963ab0ffb4e0b"
+    },
+    {
+      "test_path": "apps/permansson/application-successor/tests/test_end_to_end_script.py",
+      "original_sha256": "d62edbb1f511876abc40fc8241c4b9fadd34e575813e1405f92c0ae3f75d2037",
+      "corrected_sha256": "08b0a4a78379389d590258b7a00d3802441e789dee027495957e2e72c3298cba"
+    }
+  ],
+  "source_only_skip_policy_changed": false,
+  "original_observations_overwritten": false,
+  "release_authorized": false
+}

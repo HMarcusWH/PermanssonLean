@@ -4007,7 +4007,7 @@
     {
       "source_path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
       "source_name": "checked_refinement",
-      "source_sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
+      "source_sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
       "manuscript_file": "sections/C32.tex",
       "manuscript_line": 59,
       "nearest_preceding_label": "prop:C32-descent",
@@ -4019,7 +4019,7 @@
     {
       "source_path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
       "source_name": "actual_value",
-      "source_sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+      "source_sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
       "manuscript_file": "sections/C33.tex",
       "manuscript_line": 21,
       "nearest_preceding_label": "prop:C33-atom-reflection",
@@ -4055,7 +4055,7 @@
     {
       "source_path": "PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean",
       "source_name": "CompleteLawGuarantee",
-      "source_sha256": "aecf572c9f664a33d139e4fab111f9762262be16c895064eb3f264cc2f4edc5d",
+      "source_sha256": "272d54877d7468db0a6ab5fc15b4555d17bb604d5fd1c0e7a86e4c7a93778550",
       "manuscript_file": "sections/C35.tex",
       "manuscript_line": 35,
       "nearest_preceding_label": "prop:C35-complete",
@@ -7504,7 +7504,7 @@
     },
     {
       "path": "PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean",
-      "sha256": "aecf572c9f664a33d139e4fab111f9762262be16c895064eb3f264cc2f4edc5d",
+      "sha256": "272d54877d7468db0a6ab5fc15b4555d17bb604d5fd1c0e7a86e4c7a93778550",
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     },
     {
@@ -7569,7 +7569,7 @@
     },
     {
       "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-      "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
+      "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     },
     {
@@ -7689,7 +7689,7 @@
     },
     {
       "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-      "sha256": "1044043ad616d0015f495b4f49dcbb6b1a4c6f010b502b5f44d760bc50c753e4",
+      "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     },
     {
@@ -7814,7 +7814,7 @@
     },
     {
       "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-      "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+      "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     },
     {
@@ -11789,7 +11789,7 @@
     },
     {
       "path": "PermanssonResearch.lean",
-      "sha256": "e300776a19806d5c766d5ae4743b0524a404f885bcdfd9825dbf104abe3525c6",
+      "sha256": "63a7296dbdba932ffd4a766a108f8bc0a75a6efea2332d59d9f383792d4bea4b",
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     }
   ],

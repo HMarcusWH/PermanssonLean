@@ -162,7 +162,7 @@
         "I05.D04",
         "I05.D05"
       ],
-      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "current_status": "PARTIAL_STATIC_IMPLEMENTATION_WHOLE_RUN_AND_DYNAMIC_RUNTIME_GAPS",
       "depends_on": [
         "I00",
         "I02"
@@ -170,12 +170,17 @@
       "id": "I05",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Cgroup provisioning and authentic accounting implemented; external-process launcher remains unadmitted pending real privilege/lifetime/termination qualification.",
+      "scope": "Static-ELF worker supervisor, shared ledger, independent watchdog and standalone real-kernel probes implemented as a candidate. Worker-descendant accounting excludes trusted receiver overhead from the cgroup; broader whole-run and dynamic-provider qualification remain open. Production external execution remains unadmitted.",
       "source_paths": [
+        "apps/permansson/application-successor/docs/STATIC_SUPERVISOR_CANDIDATE.md",
         "apps/permansson/application-successor/src/permansson_app/federation/aggregate_budget_v2.py",
         "apps/permansson/application-successor/src/permansson_app/federation/platform_contract_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/static_supervisor_candidate_v2.py",
         "apps/permansson/application-successor/src/permansson_app/federation/worker_supervisor_v2.py",
         "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py",
+        "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py",
+        "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "verification/research/static_supervisor_kernel_qualification_v2.py",
         "verification/research/test_provider_process_tree.py"
       ],
       "title": "Whole-run resource supervisor for multiple processes"

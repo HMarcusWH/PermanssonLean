@@ -25,15 +25,15 @@
   },
   "current_inventory": {
     "computed_by": "scripts/inventory.py --write-current (recomputed from git ls-files; see --check)",
-    "manifest_rows": 813,
-    "unique_paths": 813,
+    "manifest_rows": 818,
+    "unique_paths": 818,
     "rows_by_candidate_state": {
       "ADDITIVE_IMPORTS_LOCAL_PINNED_LEAN_BUILD_PENDING_EXACT_HEAD_CI": 1,
       "DOCUMENTATION": 50,
       "DOCUMENTATION_UPDATED_FOR_LEAN_BRIDGES": 1,
       "EXISTING_MAIN_PRESERVED": 10,
       "HASH_PINNED_FROM_PYPI_DIGESTS_LOCAL_REQUIRE_HASHES_INSTALL_PASSED": 3,
-      "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI": 130,
+      "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI": 135,
       "LOCAL_FOCUSED_TESTED_NUMERIC_NO_LEAN": 11,
       "LOCAL_FOCUSED_TESTED_PENDING_GITHUB_LEAN": 2,
       "LOCAL_PINNED_LEAN_11_OF_11_PASSED_PENDING_EXACT_HEAD_CI": 2,
@@ -64,7 +64,7 @@
       "VENDORED_OFFICIAL_VECTORS_COMMIT_32a48195": 1,
       "VENDORED_THIRD_PARTY_TEST_FIXTURE": 12
     },
-    "tracked_rows": 615,
+    "tracked_rows": 620,
     "absent_rows": 198,
     "absent_rows_by_disposition": {
       "DEFERRED_ALTERNATE_LAYOUT": 70,
@@ -75,7 +75,7 @@
       "REVIEW_GATED": 18,
       "SUPERSEDED_BY_IMPLEMENTED_EQUIVALENT": 32
     },
-    "application_tracked_files": 474,
+    "application_tracked_files": 477,
     "application_tracked_files_without_row": 0,
     "registered_exact_profiles": 26,
     "registered_native_capabilities": 2,
@@ -18771,7 +18771,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "aecf572c9f664a33d139e4fab111f9762262be16c895064eb3f264cc2f4edc5d",
+        "sha256": "272d54877d7468db0a6ab5fc15b4555d17bb604d5fd1c0e7a86e4c7a93778550",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -18790,7 +18790,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -19550,7 +19550,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "3614323a1833ceff8c48812a5fd244a454e99cd8f8900720b27ef6feee948e71",
+        "sha256": "3fe8d0189f418c726e75c6fec99fe057313c6716bacf4736df44862c2f9bf54f",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -19740,7 +19740,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "e448250e215f9c7e2ed321d1050729b64bcfa90628606711b821e3f3793f1e66",
+        "sha256": "17d422a5c530f03ccce53bc34a2b80c09532126e5a064e33ae58c75137300d47",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -19797,7 +19797,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "dc433ada24978cc6d214dc8f51d58c5eb7103bb2d1297937d3571ce35d89fefc",
+        "sha256": "ffec65cfd0290618558529d8ef89305de6c4ce49bd67f27a1892828bf2845a0a",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -19854,7 +19854,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "643b31ae504bd71a708be2851597c4e651ef8e4928f7e436f0ea6b7d69c3fc13",
+        "sha256": "f2d387ea354bb35e5a78c63fab58610b12ec24e258f428324a3023e5c418db59",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -19911,7 +19911,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "b1cb59e9964dc307afeee8ef0c698e21f30771af78f30a32d6f4bd5076c757ea",
+        "sha256": "624c68e1a2e8cd382fbefcfe3cd654a80b75524e5db01653010594f2fb2a2800",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20025,7 +20025,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "168450a06549b61c455247f11fe6753719d3db838a4aa44ec921c7ecec401986",
+        "sha256": "1e7067fffb546dbe5903bbeb0e87936f6edbaa19c9a304fbe9c22ce635ab48c0",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20671,7 +20671,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "118e0bad73f606167c59a7cab1365197b27570c0fd68c0504f2928d53d40667d",
+        "sha256": "1185d6f86e4e8751b0f966d8bd21db9b32f282b430acf758bd405454ccf68265",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21249,6 +21249,101 @@
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
         "sha256": "acec571b231e4f0402ccfeba13bba8de282e09afb3fa4d86b72b9eb87378cb5e",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/static_supervisor_candidate_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [],
+      "work_items": [
+        "I05"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "b1a638e30b0720e6e60911f7d15b366a8cdd02031f55af5de598b097d9c57605",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [],
+      "work_items": [
+        "I05"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "99e46f1ec20743de62bef23598f2c01002ab18c429f67707ad2ea7d6aaf1ca29",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/docs/STATIC_SUPERVISOR_CANDIDATE.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [],
+      "work_items": [
+        "I05"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "7f03a50240b98be57833da6f0c77d208cdb9e93bd5005ed9b34e37bffd6060e6",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "verification/research/static_supervisor_kernel_qualification_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [],
+      "work_items": [
+        "I05"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "b6b0dc3b8d7125c6e752dda493eba6507db5db8535fbea474b97ab75a5447e7e",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "verification/research/fixtures/static_supervisor_probe_v2.c",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [],
+      "work_items": [
+        "I05"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "a7e42be87c26e06516aaeb8fb222735b10c78efc8f66b08bc52257f8530a3d08",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }

@@ -1,0 +1,90 @@
+{
+  "format": "Permansson.PreprovisionedPythonRuntimeObservation.v1",
+  "observed_utc": "2026-12-09T19:16:41.497732+00:00",
+  "source": "Existing uv-managed CPython installation discovered read-only; no download or interpreter modification performed",
+  "runtime_root": "/home/agent/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu",
+  "runtime_sha256": "f8335a00f9cf375fcb1b0b207a550266c5ba95707f6c168d335d817a6e8ca980",
+  "elf_header_hex": "7f454c46020101000000000000000000",
+  "files": {
+    "bin/python3.13": {
+      "sha256": "f8335a00f9cf375fcb1b0b207a550266c5ba95707f6c168d335d817a6e8ca980",
+      "size": 31688600
+    },
+    "lib/python3.13/ensurepip/__init__.py": {
+      "sha256": "6d4f3450b5d191615c943a4d041354b1e6b8b30fbffab595963a53752ec5ae99",
+      "size": 8254
+    },
+    "lib/python3.13/ensurepip/__main__.py": {
+      "sha256": "ee735f518d0fc4dfec81f7aa3da1e052372ed4202c0da4eddd2587840beaecd7",
+      "size": 88
+    },
+    "lib/python3.13/ensurepip/_bundled/pip-26.3-py3-none-any.whl": {
+      "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+      "size": 1950951
+    },
+    "lib/python3.13/venv/__init__.py": {
+      "sha256": "6bb44af4e52578bb575ead2e65f825e3b7d286452ee59b6041703057e84db5ef",
+      "size": 30481
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/bin/python3.13",
+        "-I",
+        "-c",
+        "import sys,sysconfig,ensurepip,json;print(json.dumps({\"version\":sys.version,\"implementation\":sys.implementation.name,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"ensurepip_path\":ensurepip.__file__,\"ensurepip_pip_version\":ensurepip.version(),\"configure\":sysconfig.get_config_var(\"CONFIG_ARGS\")},sort_keys=True))"
+      ],
+      "returncode": 0,
+      "stdout": "00.stdout",
+      "stdout_sha256": "810f298bf5656d9b56cbaa1c9dfc70f82fafc1df73cf7516c8d6f0f6e388fab5",
+      "stderr": "00.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/bin/python3.13",
+        "-I",
+        "-m",
+        "venv",
+        "/tmp/permansson-python313-runtime-observation-v_lshlv1/venv"
+      ],
+      "returncode": 0,
+      "stdout": "01.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "01.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/tmp/permansson-python313-runtime-observation-v_lshlv1/venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "02.stdout",
+      "stdout_sha256": "0459225879e25d6511817f392a0a44fbe4f87d08b4b69d8bbf987a5a83622813",
+      "stderr": "02.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/tmp/permansson-python313-runtime-observation-v_lshlv1/venv/bin/python",
+        "-I",
+        "-c",
+        "import sys,ensurepip,pip,json; print(json.dumps({\"version\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"ensurepip_path\":ensurepip.__file__,\"pip_path\":pip.__file__,\"pip_version\":pip.__version__},sort_keys=True))"
+      ],
+      "returncode": 0,
+      "stdout": "03.stdout",
+      "stdout_sha256": "ddd072600caba19cb36d99b25c4616ddd9c2cf6924996285eae761ff7640e2ef",
+      "stderr": "03.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "historical_gates_modified": false,
+  "qualification_authority": false,
+  "default_standard_library_venv_bootstrap": "PASS",
+  "runtime_unchanged": true
+}

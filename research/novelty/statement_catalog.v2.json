@@ -10202,10 +10202,10 @@
       "title": "PermanssonResearch.ApplicationBridge.BeliefLawReceiptV2.CompleteLawGuarantee",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean",
-        "sha256": "aecf572c9f664a33d139e4fab111f9762262be16c895064eb3f264cc2f4edc5d",
+        "sha256": "272d54877d7468db0a6ab5fc15b4555d17bb604d5fd1c0e7a86e4c7a93778550",
         "line": 31
       },
-      "literal_declaration_opening": "structure CompleteLawGuarantee (h : ℕ)",
+      "literal_declaration_opening": "structure CompleteLawGuarantee [NeZero na] (h : ℕ)",
       "complete_source_is_authoritative": true,
       "inventory_scope": "DECLARATION_IN_ADDED_OR_CHANGED_FILE_NOT_ASSERTED_NEW_THEOREM",
       "full_elaborated_type": null,
@@ -10221,7 +10221,7 @@
       "title": "PermanssonResearch.ApplicationBridge.BeliefLawReceiptV2.checked_complete_law",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean",
-        "sha256": "aecf572c9f664a33d139e4fab111f9762262be16c895064eb3f264cc2f4edc5d",
+        "sha256": "272d54877d7468db0a6ab5fc15b4555d17bb604d5fd1c0e7a86e4c7a93778550",
         "line": 45
       },
       "literal_declaration_opening": "theorem checked_complete_law [NeZero na] (h : ℕ)",
@@ -10240,7 +10240,7 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.RowChecks",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
         "line": 21
       },
       "literal_declaration_opening": "def RowChecks (mass : J → S → M × S → ℚ) : Prop :=",
@@ -10259,7 +10259,7 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.realRow",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
         "line": 24
       },
       "literal_declaration_opening": "noncomputable def realRow {A : Type*} [Fintype A]",
@@ -10278,7 +10278,7 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.protocol",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
         "line": 30
       },
       "literal_declaration_opening": "noncomputable def protocol (mass : J → S → M × S → ℚ)",
@@ -10297,7 +10297,7 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.aggregate",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
         "line": 37
       },
       "literal_declaration_opening": "def aggregate (mass : J → S → M × S → ℚ) (code : S → S)",
@@ -10316,7 +10316,7 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.RefinementChecks",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
         "line": 41
       },
       "literal_declaration_opening": "def RefinementChecks (mass : J → S → M × S → ℚ) (old next : S → S) : Prop :=",
@@ -10335,7 +10335,7 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.aggregate_actual",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
         "line": 54
       },
       "literal_declaration_opening": "theorem aggregate_actual (mass : J → S → M × S → ℚ)",
@@ -10354,8 +10354,8 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.step_iff_map_mass",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
-        "line": 63
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+        "line": 66
       },
       "literal_declaration_opening": "theorem step_iff_map_mass (p : Protocol S J M ℕ) (code : S → S)",
       "complete_source_is_authoritative": true,
@@ -10373,8 +10373,8 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.checked_refinement",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
-        "line": 96
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+        "line": 106
       },
       "literal_declaration_opening": "theorem checked_refinement (mass : J → S → M × S → ℚ)",
       "complete_source_is_authoritative": true,
@@ -10392,8 +10392,8 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.stable_eq_of_round",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
-        "line": 120
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+        "line": 130
       },
       "literal_declaration_opening": "theorem stable_eq_of_round (p : Protocol S J M ℕ) (code : S → S) (round : ℕ)",
       "complete_source_is_authoritative": true,
@@ -10411,8 +10411,8 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.same_class_value",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
-        "line": 133
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+        "line": 143
       },
       "literal_declaration_opening": "theorem same_class_value (p : Protocol S J M ℕ) (code : S → S)",
       "complete_source_is_authoritative": true,
@@ -10430,8 +10430,8 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.pastMass",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
-        "line": 151
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+        "line": 162
       },
       "literal_declaration_opening": "def pastMass (mass : J → S → M × S → ℚ) (baseline : J) (initial : S → ℚ) : ℕ → S → ℚ",
       "complete_source_is_authoritative": true,
@@ -10449,8 +10449,8 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.pastMass_actual",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
-        "line": 156
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+        "line": 167
       },
       "literal_declaration_opening": "theorem pastMass_actual (mass : J → S → M × S → ℚ)",
       "complete_source_is_authoritative": true,
@@ -10468,8 +10468,8 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.wordMass",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
-        "line": 168
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+        "line": 187
       },
       "literal_declaration_opening": "def wordMass (mass : J → S → M × S → ℚ) (label : J) :",
       "complete_source_is_authoritative": true,
@@ -10487,8 +10487,8 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.cons_map_mass",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
-        "line": 174
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+        "line": 193
       },
       "literal_declaration_opening": "theorem cons_map_mass {n : ℕ} (p : Row (Fin n → M)) (mark : M) (word : Fin (n+1) → M) :",
       "complete_source_is_authoritative": true,
@@ -10506,8 +10506,8 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.wordMass_actual",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
-        "line": 188
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+        "line": 207
       },
       "literal_declaration_opening": "theorem wordMass_actual (mass : J → S → M × S → ℚ)",
       "complete_source_is_authoritative": true,
@@ -10525,8 +10525,8 @@
       "title": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2.signature_iff_wordMass",
       "source": {
         "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
-        "sha256": "0d55b39a58317bdbd11130e5d3c8aaadf6917a62aa6562e5710569c87934e87a",
-        "line": 205
+        "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+        "line": 227
       },
       "literal_declaration_opening": "theorem signature_iff_wordMass (mass : J → S → M × S → ℚ)",
       "complete_source_is_authoritative": true,
@@ -11361,7 +11361,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.historyAtoms",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "1044043ad616d0015f495b4f49dcbb6b1a4c6f010b502b5f44d760bc50c753e4",
+        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
         "line": 22
       },
       "literal_declaration_opening": "def historyAtoms (xs : List (A × ℕ)) (history : A → H) (h : H) : List (A × ℕ) :=",
@@ -11380,7 +11380,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.historyRow",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "1044043ad616d0015f495b4f49dcbb6b1a4c6f010b502b5f44d760bc50c753e4",
+        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
         "line": 27
       },
       "literal_declaration_opening": "noncomputable def historyRow (xs : List (A × ℕ)) (history : A → H) (h : H)",
@@ -11399,7 +11399,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.history_atom",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "1044043ad616d0015f495b4f49dcbb6b1a4c6f010b502b5f44d760bc50c753e4",
+        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
         "line": 31
       },
       "literal_declaration_opening": "theorem history_atom (xs : List (A × ℕ)) (history : A → H) (h : H)",
@@ -11418,7 +11418,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.null_history_has_no_row",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "1044043ad616d0015f495b4f49dcbb6b1a4c6f010b502b5f44d760bc50c753e4",
+        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
         "line": 39
       },
       "literal_declaration_opening": "theorem null_history_has_no_row (xs : List (A × ℕ)) (history : A → H) (h : H)",
@@ -11437,7 +11437,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.conditional_readout",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "1044043ad616d0015f495b4f49dcbb6b1a4c6f010b502b5f44d760bc50c753e4",
+        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
         "line": 45
       },
       "literal_declaration_opening": "theorem conditional_readout (xs : List (A × ℕ)) (history : A → H) (h : H)",
@@ -11456,7 +11456,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.equal_history_posteriors",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "1044043ad616d0015f495b4f49dcbb6b1a4c6f010b502b5f44d760bc50c753e4",
+        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
         "line": 58
       },
       "literal_declaration_opening": "theorem equal_history_posteriors (xs ys : List (A × ℕ)) (history : A → H) (h : H)",
@@ -11475,7 +11475,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.actual_history_posterior",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "1044043ad616d0015f495b4f49dcbb6b1a4c6f010b502b5f44d760bc50c753e4",
+        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
         "line": 76
       },
       "literal_declaration_opening": "theorem actual_history_posterior (model : Model Z C O)",
@@ -11494,7 +11494,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.History",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 17
       },
       "literal_declaration_opening": "abbrev History (ns nx T : ℕ) := (i : Finset.Iic T) → State ns nx",
@@ -11513,7 +11513,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.transition_pair",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 19
       },
       "literal_declaration_opening": "theorem transition_pair (w : FiniteWorldInput ns nx na) (y : State ns nx) (T : ℕ) :",
@@ -11532,7 +11532,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.prefixPair",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 67
       },
       "literal_declaration_opening": "private def prefixPair {ns nx : ℕ} (T : ℕ) :",
@@ -11551,7 +11551,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.prefixPair_injective",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 73
       },
       "literal_declaration_opening": "private theorem prefixPair_injective {ns nx : ℕ} (T : ℕ) :",
@@ -11570,7 +11570,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.singleton_succ",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 89
       },
       "literal_declaration_opening": "theorem singleton_succ (input : FiniteWorldInput ns nx na) (y : State ns nx) (T : ℕ)",
@@ -11589,7 +11589,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.weight",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 141
       },
       "literal_declaration_opening": "def weight (w : FiniteWorldInput ns nx na) : (T : ℕ) → History ns nx T → ℚ",
@@ -11608,7 +11608,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.weight_nonneg",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 147
       },
       "literal_declaration_opening": "theorem weight_nonneg (w : FiniteWorldInput ns nx na) (T : ℕ) (h : History ns nx T) :",
@@ -11627,7 +11627,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.atom_weight",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 153
       },
       "literal_declaration_opening": "theorem atom_weight (w : FiniteWorldInput ns nx na) (y : State ns nx) :",
@@ -11646,7 +11646,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.value",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 185
       },
       "literal_declaration_opening": "def value (w : FiniteWorldInput ns nx na) (T : ℕ) (f : History ns nx T → ℚ)",
@@ -11665,7 +11665,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.property",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 189
       },
       "literal_declaration_opening": "noncomputable def property (T : ℕ) (f : History ns nx T → ℚ)",
@@ -11684,7 +11684,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.actual_value",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 196
       },
       "literal_declaration_opening": "theorem actual_value (w : FiniteWorldInput ns nx na) (T : ℕ) (f : History ns nx T → ℚ)",
@@ -11703,7 +11703,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.effect",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 210
       },
       "literal_declaration_opening": "def effect (w v : FiniteWorldInput ns nx na) (ok : w.feasible = v.feasible)",
@@ -11722,7 +11722,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.actual_effect",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 214
       },
       "literal_declaration_opening": "theorem actual_effect (w v : FiniteWorldInput ns nx na) (ok : w.feasible = v.feasible)",
@@ -11741,7 +11741,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.Subject",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 228
       },
       "literal_declaration_opening": "structure Subject (ns nx m n : ℕ) where",
@@ -11760,7 +11760,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.Premises",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 242
       },
       "literal_declaration_opening": "def Premises (s : Subject ns nx m n) : Prop := Checks s.rows ∧",
@@ -11779,7 +11779,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.Guarantee",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 250
       },
       "literal_declaration_opening": "def Guarantee (s : Subject ns nx m n) : Prop :=",
@@ -11798,7 +11798,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.r6Edge",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 259
       },
       "literal_declaration_opening": "theorem r6Edge (s : Subject ns nx m n) :",
@@ -11817,7 +11817,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.checked_port",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "af2575f03fcc9940cb99992835dea3fbe220c4e489718a8346305ade7d612f6c",
+        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
         "line": 278
       },
       "literal_declaration_opening": "theorem checked_port (s : Subject ns nx m n) (h : decide (Premises s) = true) : Guarantee s :=",

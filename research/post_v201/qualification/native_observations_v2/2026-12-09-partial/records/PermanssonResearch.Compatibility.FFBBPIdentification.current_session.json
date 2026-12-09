@@ -1,0 +1,149 @@
+{
+  "module": "PermanssonResearch.Compatibility.FFBBPIdentification",
+  "source_sha256": "b3d17856cf1a9aab0b475b857898bd13a3ae70f1e781bb75172ef24aab47adbc",
+  "slot": 2,
+  "command": [
+    "/workspace/library-files/permansson-unified-runtime-20261209/lean4-4.34.0/bin/lean",
+    "-j1",
+    "-M4500",
+    "-R",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean",
+    "-o",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/Compatibility/FFBBPIdentification.olean",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/PermanssonResearch/Compatibility/FFBBPIdentification.lean"
+  ],
+  "observations": [
+    {
+      "elapsed_seconds": 30.069,
+      "mem_available_mib": 3426.66,
+      "cpu_seconds": 10.11,
+      "cpu_per_wall": 0.336,
+      "minor_faults": 91962,
+      "major_faults": 33793,
+      "rss_mib": 1451.05,
+      "io": {
+        "rchar": 2286343,
+        "wchar": 1,
+        "syscr": 25823,
+        "syscw": 1,
+        "read_bytes": 6659551232,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 60.089,
+      "mem_available_mib": 3343.61,
+      "cpu_seconds": 21.01,
+      "cpu_per_wall": 0.35,
+      "minor_faults": 156481,
+      "major_faults": 68658,
+      "rss_mib": 902.37,
+      "io": {
+        "rchar": 2286343,
+        "wchar": 1,
+        "syscr": 25823,
+        "syscw": 1,
+        "read_bytes": 16028225536,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 90.197,
+      "mem_available_mib": 3379.5,
+      "cpu_seconds": 33.38,
+      "cpu_per_wall": 0.37,
+      "minor_faults": 201086,
+      "major_faults": 96653,
+      "rss_mib": 760.11,
+      "io": {
+        "rchar": 2286343,
+        "wchar": 1,
+        "syscr": 25823,
+        "syscw": 1,
+        "read_bytes": 23447560192,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 120.228,
+      "mem_available_mib": 3341.72,
+      "cpu_seconds": 44.55,
+      "cpu_per_wall": 0.371,
+      "minor_faults": 256464,
+      "major_faults": 135160,
+      "rss_mib": 798.36,
+      "io": {
+        "rchar": 2286343,
+        "wchar": 1,
+        "syscr": 25823,
+        "syscw": 1,
+        "read_bytes": 33259614208,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 150.25,
+      "mem_available_mib": 3333.02,
+      "cpu_seconds": 55.97,
+      "cpu_per_wall": 0.373,
+      "minor_faults": 310577,
+      "major_faults": 174444,
+      "rss_mib": 844.04,
+      "io": {
+        "rchar": 2286343,
+        "wchar": 1,
+        "syscr": 25823,
+        "syscw": 1,
+        "read_bytes": 43084255232,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 180.291,
+      "mem_available_mib": 3352.39,
+      "cpu_seconds": 67.76,
+      "cpu_per_wall": 0.376,
+      "minor_faults": 351149,
+      "major_faults": 203892,
+      "rss_mib": 895.66,
+      "io": {
+        "rchar": 2286343,
+        "wchar": 1,
+        "syscr": 25823,
+        "syscw": 1,
+        "read_bytes": 50435334144,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 210.332,
+      "mem_available_mib": 3124.58,
+      "cpu_seconds": 78.91,
+      "cpu_per_wall": 0.375,
+      "minor_faults": 407315,
+      "major_faults": 239499,
+      "rss_mib": 973.31,
+      "io": {
+        "rchar": 2286343,
+        "wchar": 1,
+        "syscr": 25823,
+        "syscw": 1,
+        "read_bytes": 56910499840,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 215.836,
+  "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Compatibility.FFBBPIdentification.b3d17856cf1a.1796845448311840439.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_unchanged": true,
+  "status": "COMPILED"
+}

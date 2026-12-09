@@ -99,8 +99,8 @@ class KernelObservation:
                 natural(getattr(self, field.name), field.name)
         require(type(self.populated) is bool,
                 "AGGREGATE_COUNTER", "populated must be a Boolean")
-        require(self.populated or self.pids_current == 0,
-                "AGGREGATE_COUNTER", "unpopulated cgroup cannot contain tasks")
+        # Zombies can remain charged to pids.current after populated becomes false.
+        # Final cleanup still requires no live tasks AND released PID charges.
 
 
 class AggregateLedger:

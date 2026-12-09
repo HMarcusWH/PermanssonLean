@@ -1,0 +1,17 @@
+# Python research diagnostic at e1c728db
+
+This is a diagnostic observation of exact commit `e1c728db92fc7b2b85045e3c11516978bf111820`, tree `20c4c136259c9197f2e84eb661e5faff4259ecc1`. The checkout was clean before and after the run. A separate CPython 3.12.16 environment installed the exact hash-locked build and test dependencies from the existing offline wheelhouse. Its runtime, dependency, lock, provisioning-command and environment identities are recorded here.
+
+The unchanged research test discovery found **3,054 unique methods and no loader errors**. It executed 3,047 methods: **2,632 PASS, 359 FAIL, 53 ERROR and 3 SKIPPED**. Seven methods did not execute because their class fixture correctly rejected the diagnostic clone's Git alternates. Native Lean/Lake binaries and compiler environment paths were deliberately absent; mandatory legacy native tests retained their original failure behavior. No compiler failure or skip is a pass, and this run is not the full Research gate.
+
+The raw nonpass observations were traced to 20 consequences of misplaced research-root imports, two nested application-suite failures caused by documentation-root portability, 389 missing native compiler or compiled-dependency outcomes, three test-reported skips, and eight outcomes caused by the shared diagnostic clone's Git-history layout. The documentation and import-layout defects were repaired separately in the main working branch; this historical observation is not rewritten to claim they passed here.
+
+The eight Git-layout-affected Python controls were rerun, unchanged, in a second self-contained ordinary clone of the **same exact source commit**. All eight passed, with no loader errors and a clean source tree before and after. Their separate raw report is retained in `self_contained_recheck/`. This supplement changes no original result and grants no qualification authority.
+
+## Files and reproduction
+
+`summary.json` gives the compact observation. `triage.json` maps every original nonpass identity to its examined cause. `report.json.gz` contains the complete discovered identities, per-method outcomes, raw failure details and source/environment metadata; `method-events.jsonl.gz` preserves each execution event, and `research-tests.log.gz` preserves the unittest transcript. All three are ordinary gzip files; for example, `gzip -dc report.json.gz` displays the complete raw JSON. `files.json` binds compressed and uncompressed bytes.
+
+`diagnostic_runner.py` is the actual external observer. To repeat its fixed historical run, create an external observation directory containing a detached clone at the commit above as `repo/`, create `python-env/` with the recorded CPython and offline hash-locked dependencies, place this observer in that directory, and execute it with `python-env/bin/python -I -B diagnostic_runner.py`. The original observer expects the recorded offline wheelhouse path; adapt an external copy's operator path only if that location differs and record the changed observer identity. A shared clone reproduces the initial history-preflight failures; use a self-contained no-alternates clone for normal verification. The observer stops before any detected absolute ELF Lean/Lake command and records its attempt. It never simulates a compiler result.
+
+The original three skips were an unavailable local Lean toolchain and two tests requiring actual hosted GitHub evidence. Native compilation, production provider admission, independent review and release authorization remain separate unperformed gates in this observation.

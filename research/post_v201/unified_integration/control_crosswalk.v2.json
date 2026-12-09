@@ -571,7 +571,17 @@
       "optional_research": false,
       "package": "I05",
       "requirement": "two workers individually below but jointly above limit",
-      "scope": "Actual kernel/process-tree execution remains blocked; supporting tests check synthetic aggregate bookkeeping only.",
+      "scope": "Standalone privileged static-ELF kernel probes are implemented but require actual host execution. Supporting unit tests establish only their stated subsets. Whole-run accounting, dynamic providers and admission remain unqualified.",
+      "standalone_candidate_probe": {
+        "broader_I05_gate_satisfied": false,
+        "controls": [
+          "joint_cpu_usage_exceeds_single_run_budget",
+          "joint_memory_peak_exceeds_single_run_budget"
+        ],
+        "execution": "NOT_QUALIFIED_BY_DEFAULT_TEST_DISCOVERY",
+        "fixture": "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "path": "verification/research/static_supervisor_kernel_qualification_v2.py"
+      },
       "status": "REQUIRES_REAL_KERNEL_INFRASTRUCTURE",
       "supporting_tests": [
         {
@@ -594,7 +604,18 @@
       "optional_research": false,
       "package": "I05",
       "requirement": "child survives cancellation",
-      "scope": "Actual kernel/process-tree execution remains blocked; supporting tests check synthetic aggregate bookkeeping only.",
+      "scope": "Standalone privileged static-ELF kernel probes are implemented but require actual host execution. Supporting unit tests establish only their stated subsets. Whole-run accounting, dynamic providers and admission remain unqualified.",
+      "standalone_candidate_probe": {
+        "broader_I05_gate_satisfied": false,
+        "controls": [
+          "descendant_survives_leader_exit_is_killed",
+          "cancellation_kills_all_descendants",
+          "supervisor_death_kills_all_descendants"
+        ],
+        "execution": "NOT_QUALIFIED_BY_DEFAULT_TEST_DISCOVERY",
+        "fixture": "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "path": "verification/research/static_supervisor_kernel_qualification_v2.py"
+      },
       "status": "REQUIRES_REAL_KERNEL_INFRASTRUCTURE",
       "supporting_tests": [
         {
@@ -606,6 +627,11 @@
           "area": "application",
           "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_stage_cannot_finish_while_descendants_remain",
           "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_parent_death_kills_stopped_pre_attachment_launcher",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
         }
       ]
     },
@@ -617,13 +643,27 @@
       "optional_research": false,
       "package": "I05",
       "requirement": "child process attempts forbidden expansion",
-      "scope": "Actual kernel/process-tree execution remains blocked; supporting tests check synthetic aggregate bookkeeping only.",
+      "scope": "Standalone privileged static-ELF kernel probes are implemented but require actual host execution. Supporting unit tests establish only their stated subsets. Whole-run accounting, dynamic providers and admission remain unqualified.",
+      "standalone_candidate_probe": {
+        "broader_I05_gate_satisfied": false,
+        "controls": [
+          "fork_expansion_hits_pids_max"
+        ],
+        "execution": "NOT_QUALIFIED_BY_DEFAULT_TEST_DISCOVERY",
+        "fixture": "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "path": "verification/research/static_supervisor_kernel_qualification_v2.py"
+      },
       "status": "REQUIRES_REAL_KERNEL_INFRASTRUCTURE",
       "supporting_tests": [
         {
           "area": "application",
           "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_joint_memory_and_kernel_resource_events_exhaust",
           "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_fork_clone_cannot_create_namespaces_or_trace",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
         }
       ]
     },
@@ -635,7 +675,17 @@
       "optional_research": false,
       "package": "I05",
       "requirement": "nested budget reset",
-      "scope": "Actual kernel/process-tree execution remains blocked; supporting tests check synthetic aggregate bookkeeping only.",
+      "scope": "Standalone privileged static-ELF kernel probes are implemented but require actual host execution. Supporting unit tests establish only their stated subsets. Whole-run accounting, dynamic providers and admission remain unqualified.",
+      "standalone_candidate_probe": {
+        "broader_I05_gate_satisfied": false,
+        "controls": [
+          "worker_cannot_reset_accounting_or_limits",
+          "failed_attempt_usage_remains_charged"
+        ],
+        "execution": "NOT_QUALIFIED_BY_DEFAULT_TEST_DISCOVERY",
+        "fixture": "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "path": "verification/research/static_supervisor_kernel_qualification_v2.py"
+      },
       "status": "REQUIRES_REAL_KERNEL_INFRASTRUCTURE",
       "supporting_tests": [
         {
@@ -647,6 +697,11 @@
           "area": "application",
           "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_failed_attempt_cannot_reset_total_cpu",
           "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_failed_attempt_streams_share_one_ledger",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
         }
       ]
     },
@@ -658,13 +713,27 @@
       "optional_research": false,
       "package": "I05",
       "requirement": "combined output overflow",
-      "scope": "Actual kernel/process-tree execution remains blocked; supporting tests check synthetic aggregate bookkeeping only.",
+      "scope": "Standalone privileged static-ELF kernel probes are implemented but require actual host execution. Supporting unit tests establish only their stated subsets. Whole-run accounting, dynamic providers and admission remain unqualified.",
+      "standalone_candidate_probe": {
+        "broader_I05_gate_satisfied": false,
+        "controls": [
+          "combined_stream_and_artifact_output_exhaustion"
+        ],
+        "execution": "NOT_QUALIFIED_BY_DEFAULT_TEST_DISCOVERY",
+        "fixture": "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "path": "verification/research/static_supervisor_kernel_qualification_v2.py"
+      },
       "status": "REQUIRES_REAL_KERNEL_INFRASTRUCTURE",
       "supporting_tests": [
         {
           "area": "application",
           "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_all_outputs_and_failed_attempts_share_one_byte_budget",
           "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_failed_attempt_streams_share_one_ledger",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
         }
       ]
     },
@@ -694,7 +763,18 @@
       "requirement": "unsupported platform falsely qualified",
       "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
       "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
-      "supporting_tests": []
+      "supporting_tests": [
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_actual_unprivileged_or_unsealed_host_refuses_before_fork",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_candidate_cannot_change_production_admission_or_authority",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
+        }
+      ]
     },
     {
       "actual_tests": [

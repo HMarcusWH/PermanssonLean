@@ -67,3 +67,5 @@ Lean candidate. Reviewers should read
 - [`METRIC_LEAN_BRIDGE.md`](METRIC_LEAN_BRIDGE.md) — finite metric contraction
 - [`ALGEBRA_LEAN_BRIDGE.md`](ALGEBRA_LEAN_BRIDGE.md) — rational algebra witnesses
 - [`MULTIAGENT_LEAN_BRIDGE.md`](MULTIAGENT_LEAN_BRIDGE.md) — two-player protocols
+
+- [Static supervisor candidate](STATIC_SUPERVISOR_CANDIDATE.md): bounded static ELF receiver implementation and real-kernel qualification harness; production admission remains disabled.

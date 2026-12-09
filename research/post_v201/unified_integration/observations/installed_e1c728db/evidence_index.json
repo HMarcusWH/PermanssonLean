@@ -1,0 +1,325 @@
+{
+  "files": [
+    {
+      "bytes": 4553,
+      "path": "README.md",
+      "sha256": "09091bfd3d14f48d62894f96d08ad2387237859733c27db77188dc051c22d898"
+    },
+    {
+      "bytes": 786,
+      "path": "candidate/build/one/distributions.json",
+      "sha256": "4b0b50088823ca3c9254e0b437a335ece6fde68786c340328f9afa122e39a86a"
+    },
+    {
+      "bytes": 786,
+      "path": "candidate/build/two/distributions.json",
+      "sha256": "4b0b50088823ca3c9254e0b437a335ece6fde68786c340328f9afa122e39a86a"
+    },
+    {
+      "bytes": 456,
+      "path": "candidate/build-one.log.gz",
+      "sha256": "9ce0dc2857348daed89009b73bd56fdc29b0763a8b4bf333eb76ae5e84c6108f",
+      "uncompressed_bytes": 786,
+      "uncompressed_sha256": "4b0b50088823ca3c9254e0b437a335ece6fde68786c340328f9afa122e39a86a"
+    },
+    {
+      "bytes": 456,
+      "path": "candidate/build-two.log.gz",
+      "sha256": "9ce0dc2857348daed89009b73bd56fdc29b0763a8b4bf333eb76ae5e84c6108f",
+      "uncompressed_bytes": 786,
+      "uncompressed_sha256": "4b0b50088823ca3c9254e0b437a335ece6fde68786c340328f9afa122e39a86a"
+    },
+    {
+      "bytes": 18090,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.12/identity.json.gz",
+      "sha256": "82047d7a3fcb31d1a38cadd988cdf56faf10ee1f7311b42ec72495d0459c3460",
+      "uncompressed_bytes": 269883,
+      "uncompressed_sha256": "6ee7893b7406c45719f4bc4f46848bda7036b43d7cd566dbb823987d9a01b8ef"
+    },
+    {
+      "bytes": 257,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.12/install.log.gz",
+      "sha256": "ece85bb79a59bbf349cc12bb7eea833eb112e89ec3091dcf66b3e218327966f8",
+      "uncompressed_bytes": 452,
+      "uncompressed_sha256": "2c7f5d13284002d85b206a96f872ad8c18bbdac305d2f11da2d115c65d3e1d7f"
+    },
+    {
+      "bytes": 147177,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.12/literal_fixture_records.tar.gz",
+      "sha256": "9abfcf55305b03c1e04b3ed3aef167db9b40799b828ec1979f0ae73a75780f6c",
+      "uncompressed_bytes": 1587200,
+      "uncompressed_sha256": "b25940608620890290eb8408a70edc9dfbbb76343de17211db60ac2b26d13d5a"
+    },
+    {
+      "bytes": 50,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.12/pip-check.log.gz",
+      "sha256": "19331bf55e9bdcae3bc4f121388ff289d6083fc54f6766dfde9259f47e5f1c8f",
+      "uncompressed_bytes": 30,
+      "uncompressed_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "bytes": 31507,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.12/suite/suite.json.gz",
+      "sha256": "30a9248f84147a4642e7e8039c372fd2a44b05d3e0b62e8f0583496721f62c81",
+      "uncompressed_bytes": 208813,
+      "uncompressed_sha256": "c6f6f6add5663071dc534bdc5513a11b515a8cd3884bc6ac47f3204670f1961b"
+    },
+    {
+      "bytes": 581,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.12/suite/suite.log.gz",
+      "sha256": "339cd45a5685c1e589e9246ad36e077262dc26e82208fe34c1cdbfbcded8cfe3",
+      "uncompressed_bytes": 2590,
+      "uncompressed_sha256": "91a8c24e11eb3a26a364c117cd3f3f5cc70f3dbbf65b46667416e6d590ffbfef"
+    },
+    {
+      "bytes": 18089,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.13/identity.json.gz",
+      "sha256": "64c8fa86bcb046c568c462897e2d437e7a4d14381464c3740bb842d24f05a93a",
+      "uncompressed_bytes": 269883,
+      "uncompressed_sha256": "0d24b840ca46f7b4f68323f3741a60e09c37c2543bdab891b623f908253d3ea3"
+    },
+    {
+      "bytes": 257,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.13/install.log.gz",
+      "sha256": "ece85bb79a59bbf349cc12bb7eea833eb112e89ec3091dcf66b3e218327966f8",
+      "uncompressed_bytes": 452,
+      "uncompressed_sha256": "2c7f5d13284002d85b206a96f872ad8c18bbdac305d2f11da2d115c65d3e1d7f"
+    },
+    {
+      "bytes": 147329,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.13/literal_fixture_records.tar.gz",
+      "sha256": "c29e654a8cf17e70d902305efcdba55ed448bc70d9a421f06efbae178a632a29",
+      "uncompressed_bytes": 1587200,
+      "uncompressed_sha256": "0bed532cf1d9a60b7520c42bed072b196615914a81f4cb9c78f7206b4787a616"
+    },
+    {
+      "bytes": 50,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.13/pip-check.log.gz",
+      "sha256": "19331bf55e9bdcae3bc4f121388ff289d6083fc54f6766dfde9259f47e5f1c8f",
+      "uncompressed_bytes": 30,
+      "uncompressed_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "bytes": 31507,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.13/suite/suite.json.gz",
+      "sha256": "0734c1c603cdb7b98c5268fdb20f037fa0af979ebdd19bef576cdd6de312a754",
+      "uncompressed_bytes": 208813,
+      "uncompressed_sha256": "995c334fee3c51e6d65ceb24f734830b92ff58a0549576a080dae209b08539a4"
+    },
+    {
+      "bytes": 636,
+      "path": "candidate/builder_wheel/linux-x86_64-cpython-3.13/suite/suite.log.gz",
+      "sha256": "200e15685dd16ef88cca33cab889a43c4bb40126013f4e0e113dd3537cffc983",
+      "uncompressed_bytes": 3064,
+      "uncompressed_sha256": "7068563440febb4d931c53bf44ef35e60b05f036a4f58f1c85de92c9695e294b"
+    },
+    {
+      "bytes": 18096,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.12/identity.json.gz",
+      "sha256": "05e78c54a3f150d170327ffa5963df42a193c28317e4c94f4873131d393abcd1",
+      "uncompressed_bytes": 269901,
+      "uncompressed_sha256": "2c6bccc8f6c5830bac2e6b4f5d628c8157a0251a37101ae5068ee6837a2f41b3"
+    },
+    {
+      "bytes": 264,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.12/install.log.gz",
+      "sha256": "31c5714399ac26a5b7349161ba9a25221ebaa2edecd2f58b6c47f3dc8c333987",
+      "uncompressed_bytes": 464,
+      "uncompressed_sha256": "b42f483dc22b8a1edd179e0fb84cf1fe155dced5baf1f5cb4372951cff4a2cc7"
+    },
+    {
+      "bytes": 147174,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.12/literal_fixture_records.tar.gz",
+      "sha256": "64d9edc6efc321daad70fbc1809854e45899d16ce5cab084417fe051fdd1fed2",
+      "uncompressed_bytes": 1587200,
+      "uncompressed_sha256": "8d5f3bb52139609c09f2e7c09c497668796de923107dc2558f3347982a27d93f"
+    },
+    {
+      "bytes": 50,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.12/pip-check.log.gz",
+      "sha256": "19331bf55e9bdcae3bc4f121388ff289d6083fc54f6766dfde9259f47e5f1c8f",
+      "uncompressed_bytes": 30,
+      "uncompressed_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "bytes": 31619,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.12/suite/suite.json.gz",
+      "sha256": "cbd7d06a0646928ff069ade07d40fcada1d9ad107c53cd5c50f35df13633f118",
+      "uncompressed_bytes": 210515,
+      "uncompressed_sha256": "c9c187c3947ff3f0db470a033ab7b59acb115e102b456cd170d48b67f4fd4e04"
+    },
+    {
+      "bytes": 7639,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.12/suite/suite.log.gz",
+      "sha256": "6d7c0a2a882bc16198cd43ffbcbc50de8da3e12087d0e273d42affa2bf9e2278",
+      "uncompressed_bytes": 137532,
+      "uncompressed_sha256": "ee20d3969f70b4115b07765eb8c820b560d6fdb67fc62bbd06a6dab5a9db076f"
+    },
+    {
+      "bytes": 18095,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.13/identity.json.gz",
+      "sha256": "8753e79e8c6dc5902e28ad37e3beaf2457f2ac1e35da0709799a6de2c1053cc2",
+      "uncompressed_bytes": 269901,
+      "uncompressed_sha256": "0dca1e3fcf645c17e66167459b85bb26efe0059a90cc7afd4550a9ebd99364e5"
+    },
+    {
+      "bytes": 264,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.13/install.log.gz",
+      "sha256": "31c5714399ac26a5b7349161ba9a25221ebaa2edecd2f58b6c47f3dc8c333987",
+      "uncompressed_bytes": 464,
+      "uncompressed_sha256": "b42f483dc22b8a1edd179e0fb84cf1fe155dced5baf1f5cb4372951cff4a2cc7"
+    },
+    {
+      "bytes": 147299,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.13/literal_fixture_records.tar.gz",
+      "sha256": "48b02241567763043c26386c432701cabc80f59945e6296e8694cbf9ef2a4ca3",
+      "uncompressed_bytes": 1587200,
+      "uncompressed_sha256": "37980c8299099d00a57f55507c65b7cb22279529d6dff09aadaa87bad16afe43"
+    },
+    {
+      "bytes": 50,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.13/pip-check.log.gz",
+      "sha256": "19331bf55e9bdcae3bc4f121388ff289d6083fc54f6766dfde9259f47e5f1c8f",
+      "uncompressed_bytes": 30,
+      "uncompressed_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "bytes": 31525,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.13/suite/suite.json.gz",
+      "sha256": "32aaf0e5de09e5b47f0e87836af9f15ab1cccc0d6e43357c3eb147271c337610",
+      "uncompressed_bytes": 210451,
+      "uncompressed_sha256": "9ca27af0e4c9ee7bee64c297f3aeb0d7976f74dc535f2e7843a778e1166c8f49"
+    },
+    {
+      "bytes": 644,
+      "path": "candidate/normalized_sdist_wheel/linux-x86_64-cpython-3.13/suite/suite.log.gz",
+      "sha256": "05a986d8505ff85333443f9acdb76480da54a140a58dbc3d60efe1943c441807",
+      "uncompressed_bytes": 3109,
+      "uncompressed_sha256": "1ce838c41913f0e2ed98c13d43ecf8e57f2e20aa31c0ff1cdcc5b94bcf0bdc14"
+    },
+    {
+      "bytes": 181773,
+      "path": "candidate/observation.json.gz",
+      "sha256": "700e11a4cfd104648c15789d668a59e9c24a790c0bc9082bfaea91c9c594fd40",
+      "uncompressed_bytes": 3902834,
+      "uncompressed_sha256": "850e699455e20b3f8f7849d05fae8488b9339bdc294d9dfd1ed6e8b551e3f3ee"
+    },
+    {
+      "bytes": 1156,
+      "path": "candidate/progress.log.gz",
+      "sha256": "1b2614d8748fc7409af189a6e628ce85810a54ed76f7f99851626465edccdf58",
+      "uncompressed_bytes": 16999,
+      "uncompressed_sha256": "5743b783eec615bb4de01b687681b6af1455a9493ae8cb38604b46b48f929166"
+    },
+    {
+      "bytes": 6058,
+      "path": "candidate/sdist-rebuild-0/build.log.gz",
+      "sha256": "62eb99948762d6d4a7ea09b1fd27734a809781a96cb1a2af46de662401122451",
+      "uncompressed_bytes": 81103,
+      "uncompressed_sha256": "60379be8fd422268b69bde4e37741fd6cdbbf6360dcc116bb001edf60f4048ba"
+    },
+    {
+      "bytes": 6059,
+      "path": "candidate/sdist-rebuild-1/build.log.gz",
+      "sha256": "e6963535925b28d5ab8cda4f2589674fb8e013caf6f7e3990fc04902fd2d23fa",
+      "uncompressed_bytes": 81103,
+      "uncompressed_sha256": "d971c07b2fe0dcab33f9df663935407909f3536bb0006c83649f812eb714a2e4"
+    },
+    {
+      "bytes": 31384,
+      "path": "candidate/source-suite/suite.json.gz",
+      "sha256": "cb67ac99ceb8a246feaaca5b08606df4f913cd573133973bdda91d6fa3ddb595",
+      "uncompressed_bytes": 202404,
+      "uncompressed_sha256": "36db4b9c1023927d91f0fe1f70df9db676e56d59abb08d428d0d6b6baf08b05c"
+    },
+    {
+      "bytes": 556,
+      "path": "candidate/source-suite/suite.log.gz",
+      "sha256": "4846c0c7d9dcada27f6807bf58fa653b93b3e8d1b0ad5ce1a15dd4dc54db359c",
+      "uncompressed_bytes": 2477,
+      "uncompressed_sha256": "fe5978d102287c14ca8a47e4c33b15596c51000d052a03239344cfadb83e203a"
+    },
+    {
+      "bytes": 19381,
+      "path": "checker_sources/unified_installed_observation.py",
+      "sha256": "e1ba1b5896066e027ab85b2ff1ca6b2100e36e2e53933efe5debcfb7d5f1b689"
+    },
+    {
+      "bytes": 45162,
+      "path": "checker_sources/unified_installed_qualification.py",
+      "sha256": "6f9d438590fa4575488abd7f87e09322479549a6b77e6bd36024b52bdf3a8b0a"
+    },
+    {
+      "bytes": 748,
+      "path": "corrected-docs-harness/correction.json",
+      "sha256": "eed0c7d54330e7abe73ab4179285c823f72f1fc39b05af4db8f1a334c20258b8"
+    },
+    {
+      "bytes": 707,
+      "path": "corrected-docs-harness/portability-source-controls.log",
+      "sha256": "a4c1c39f8d29228eb3c9f5765be07156416596ebc4441e0296a914a3aefd56c5"
+    },
+    {
+      "bytes": 19037,
+      "path": "corrected-docs-harness/python3.12.json",
+      "sha256": "491647e0fec3e0b31d49c04611d59fce9837153aae0ffd04d13e6e370a7be7f4"
+    },
+    {
+      "bytes": 830,
+      "path": "corrected-docs-harness/python3.12.log",
+      "sha256": "03663a78004cb047c774bef15e1d45209a1ab4e027db304353c266691665e8fb"
+    },
+    {
+      "bytes": 19037,
+      "path": "corrected-docs-harness/python3.13.json",
+      "sha256": "713d2ef8a3e092c2e53987d51db66db59ae42127357bc4124ee309891910daf1"
+    },
+    {
+      "bytes": 830,
+      "path": "corrected-docs-harness/python3.13.log",
+      "sha256": "402bbcf814869d7ecf6235de5ca33f159e83215e9422d19c470e3d3d3df230de"
+    },
+    {
+      "bytes": 946,
+      "path": "corrected-docs-harness/run_targets.py",
+      "sha256": "9dcf423ce621aaadfe42b73e98d08f1bd4d0bdffaa653f5fd0826ecc67b564a3"
+    },
+    {
+      "bytes": 449,
+      "path": "corrected-docs-harness/summary.json",
+      "sha256": "5c4e550f4d6d47e07b57af6ab6fb372c8e5bc303bc4343b947a1b9237dee0329"
+    },
+    {
+      "bytes": 1900,
+      "path": "corrected-docs-harness/target_runner.py",
+      "sha256": "660dba135542e6c7e54c93a81d5d22c3fab8a4a5b641cecc0110b07b4feded49"
+    },
+    {
+      "bytes": 6087,
+      "path": "corrected-docs-harness/test_docs_registry.corrected.py",
+      "sha256": "317735b97b31b085b0b28f58dab16beea3c91e0572e8c8b139be838c35e0b1ec"
+    },
+    {
+      "bytes": 5990,
+      "path": "corrected-docs-harness/test_docs_registry.original.py",
+      "sha256": "10f3951f2e41e50dc53b1d097f01878dd233915997fcf66b5e5963ab0ffb4e0b"
+    },
+    {
+      "bytes": 1387,
+      "path": "historical_selected_interpreters.json",
+      "sha256": "e3f075e06836884fca83508e24d605c1e29f0f7399abbe02708f29d2bf0a46a5"
+    },
+    {
+      "bytes": 1721,
+      "path": "invocation.json",
+      "sha256": "7d4039365ea111347dd16b0f47ed9708440a2cbfacb0c4a420ca03b4bce350e5"
+    },
+    {
+      "bytes": 25874,
+      "path": "summary.json",
+      "sha256": "3b5a4471e1845599c4b2a7fb516f8cfaf8ddcbdce52b6061125688e505602c7f"
+    }
+  ],
+  "format": "Permansson.PartialObservationEvidenceIndex.v2",
+  "release_authorized": false
+}

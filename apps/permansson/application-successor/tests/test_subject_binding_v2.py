@@ -238,9 +238,16 @@ class SubjectBindingV2Tests(unittest.TestCase):
                           (1, b"unknown module"), (1, b"out of memory"),
                           (1, artifacts["negative.log"].replace(b"False", b"True")),
                           (1, artifacts["negative.log"].replace(b"Mutation.lean:", b"Other.lean:")),
+                          (1, artifacts["negative.log"].replace(b"Mutation.lean:", b"OtherMutation.lean:")),
+                          (1, artifacts["negative.log"] + b"error: unrelated receiving failure\n"),
                           (1, b"Other.lean:5:4: error: invalid proof\n" + artifacts["negative.log"])):
             with self.subTest(code=code, log=log), self.assertRaises(AppError):
                 binding.semantic_rejection(code, log, selected)
+        # A genuine expected error cannot conceal a later resource or loader failure.
+        for fault in (b"memory_exception", b"excessive memory", b"stack overflow",
+                      b"maximum recursion depth", b"invalid header", b"failed to load object"):
+            with self.subTest(fault=fault), self.assertRaises(AppError):
+                binding.semantic_rejection(1, artifacts["negative.log"] + b"\n" + fault, selected)
         bad = deepcopy(artifacts)
         meta = json.loads(bad["Execution.json"])
         meta["commands"]["positive"]["exit_code"] = 1

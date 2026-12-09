@@ -1,0 +1,14 @@
+{
+  "format": "Permansson.PartialObservationCheckerRevision.v2",
+  "application_source_commit": "25e73d1b71648808f9dc56c5ff8d23b7c69fdfe9",
+  "application_source_tree": "e669cf4622e96ba2d0018bc0eb25003c6cf947ee",
+  "original_checker_matches_application_commit": true,
+  "original_checker_sha256": "cbce8758e0a38b7287a5cb51bf639cc46e8e058401ed4f29a46765b9cbc9f8e7",
+  "resumed_checker_sha256": "6f9d438590fa4575488abd7f87e09322479549a6b77e6bd36024b52bdf3a8b0a",
+  "resumed_observer_sha256": "e1ba1b5896066e027ab85b2ff1ca6b2100e36e2e53933efe5debcfb7d5f1b689",
+  "checker_revision_kind": "EXACT_FILE_BYTES_UNCOMMITTED_NORMALIZATION_FIX",
+  "checker_new_git_commit_claimed": null,
+  "correction": "Requires-Python parsed SpecifierSet equality; unchanged exact name/version/source payload checks",
+  "application_artifacts_rebuilt_after_correction": false,
+  "publication_authorized": false
+}

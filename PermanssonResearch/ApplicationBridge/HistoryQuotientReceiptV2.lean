@@ -56,7 +56,10 @@ theorem aggregate_actual (mass : J → S → M × S → ℚ)
     (code : S → S) (j : J) (s : S) (target : M × S) :
     (((protocol mass valid readout baseline).row j s).map
       (fun e => (e.1, code e.2))).mass target = (aggregate mass code j s target : ℝ) := by
-  simp [protocol, realRow, Row.map, aggregate]
+  simp only [protocol, realRow, Row.map, aggregate, Rat.cast_sum]
+  apply Finset.sum_congr rfl
+  intro e _
+  by_cases h : (e.1, code e.2) = target <;> simp [h]
 
 /-- Indicator tests give the reverse implication; an idempotent class
 representative gives every descending test in the forward implication. -/
@@ -75,7 +78,14 @@ theorem step_iff_map_mass (p : Protocol S J M ℕ) (code : S → S)
       intro m a b hab
       change code a = code b at hab
       simp only [hab])
-    simpa [Row.expect, Row.map, mul_ite] using tests
+    have indicator (r : Row (M × S)) :
+        r.expect (fun e => if (e.1, code e.2) = target then 1 else 0) =
+          (r.map (fun e => (e.1, code e.2))).mass target := by
+      simp only [Row.expect, Row.map]
+      apply Finset.sum_congr rfl
+      intro e _
+      by_cases h : (e.1, code e.2) = target <;> simp [h]
+    exact (indicator _).symm.trans (tests.trans (indicator _))
   · rintro ⟨hcode, hmass⟩
     refine ⟨hcode, ?_⟩
     intro j f hf
@@ -135,6 +145,7 @@ theorem same_class_value (p : Protocol S J M ℕ) (code : S → S)
     (n : ℕ) (labels : Fin n → J) (score : (Fin n → M) → ℕ → ℝ)
     (x y : S) (same : code x = code y) :
     markedValue p n labels score x = markedValue p n labels score y := by
+  classical
   have equivalent : (stablePartition p).r x y := by
     rw [← checked]
     exact same
@@ -162,7 +173,15 @@ theorem pastMass_actual (mass : J → S → M × S → ℚ)
   induction stage generalizing target with
   | zero => rfl
   | succ stage ih =>
-    simp [pastLaw, Row.bind, Row.map, protocol, realRow, pastMass, ih]
+    simp only [pastLaw, Row.bind, pastMass, Rat.cast_sum, Rat.cast_mul]
+    simp_rw [ih]
+    apply Finset.sum_congr rfl
+    intro s _
+    congr 1
+    simp only [protocol, realRow, Row.map, Rat.cast_sum]
+    apply Finset.sum_congr rfl
+    intro e _
+    by_cases h : e.2 = target <;> simp [h]
 
 /-- Complete fixed-label marked-word atom, without dropping correlations. -/
 def wordMass (mass : J → S → M × S → ℚ) (label : J) :
@@ -200,7 +219,10 @@ theorem wordMass_actual (mass : J → S → M × S → ℚ)
       ((future (protocol mass valid readout baseline) n (fun _ => label) e.2).map
         (fun tail => Fin.cons (α := fun _ => M) e.1 tail)).mass word) = _
     simp_rw [cons_map_mass, ih]
-    simp [wordMass, mul_ite]
+    simp only [wordMass, Rat.cast_sum]
+    apply Finset.sum_congr rfl
+    intro e _
+    by_cases h : e.1 = word 0 <;> simp [h]
 
 theorem signature_iff_wordMass (mass : J → S → M × S → ℚ)
     (valid : RowChecks mass) (readout : S → ℕ) (baseline : J)

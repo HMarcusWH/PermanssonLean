@@ -19,6 +19,18 @@ from verification.research import unified_integration_qualification as q
 ROOT, AREA = q.ROOT, q.AREA
 APP = "apps/permansson/application-successor/"
 
+# These additive implementations supplement the immutable workorder paths.
+# A standalone kernel probe is not a default-suite pass or backend admission.
+SUPPLEMENTAL_PATHS = {
+    "I05": [
+        APP + "src/permansson_app/federation/static_supervisor_candidate_v2.py",
+        APP + "tests/test_static_supervisor_candidate_v2.py",
+        APP + "docs/STATIC_SUPERVISOR_CANDIDATE.md",
+        "verification/research/static_supervisor_kernel_qualification_v2.py",
+        "verification/research/fixtures/static_supervisor_probe_v2.c",
+    ],
+}
+
 ALIASES = {
     "verification/research/test_composition_receiving_v2.py": [APP + "tests/test_composition_graph_v2.py", APP + "tests/test_registered_graph_v2.py"],
     "PermanssonResearch/Composition/EquilibriumPropertyPortV2.lean": ["PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean"],
@@ -40,7 +52,7 @@ PACKAGE_SCOPE = {
     "I02": "Strict typed wire values, canonical labels and explicit law/data distinctions implemented.",
     "I03": "Literal request/receipt/source proof binding, full declaration types and scoped authenticated-origin checks implemented.",
     "I04": "Separate pinned provider replay roots and loaded-closure checks implemented; foreign native execution requires actual observation.",
-    "I05": "Cgroup provisioning and authentic accounting implemented; external-process launcher remains unadmitted pending real privilege/lifetime/termination qualification.",
+    "I05": "Static-ELF worker supervisor, shared ledger, independent watchdog and standalone real-kernel probes implemented as a candidate. Worker-descendant accounting excludes trusted receiver overhead from the cgroup; broader whole-run and dynamic-provider qualification remain open. Production external execution remains unadmitted.",
     "I06": "Pinned installed-artifact arithmetic intake and independent rational LP/Gram checks implemented; external runtime remains disabled.",
     "I07": "Independent exact rational exponential enclosures and receiving correspondence source implemented.",
     "I08": "Finite count/mass/probability correspondence, half-L1 total variation and literal data preservation implemented.",
@@ -134,9 +146,15 @@ def build(methods):
                            "OPTIONAL_RESEARCH_NOT_ADMITTED" if ident in ("I28", "I29") else "SOURCE_PATH_PENDING")
             dispositions.append({"package": ident, "proposed": proposed, "disposition": disposition, "actual_paths": paths})
             actual_paths.extend(paths)
+        supplemental = SUPPLEMENTAL_PATHS.get(ident, [])
+        q.require(all((ROOT / path).is_file() for path in supplemental),
+                  "supplemental candidate source path missing")
+        actual_paths.extend(supplemental)
         packages.append({"id": ident, "title": package["title"], "depends_on": package["depends_on"],
                          "optional_research": package["optional_research"], "scope": PACKAGE_SCOPE[ident],
-                         "current_status": "OPTIONAL_RESEARCH_NOT_ADMITTED" if ident in ("I28", "I29") else "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+                         "current_status": ("OPTIONAL_RESEARCH_NOT_ADMITTED" if ident in ("I28", "I29") else
+                                            "PARTIAL_STATIC_IMPLEMENTATION_WHOLE_RUN_AND_DYNAMIC_RUNTIME_GAPS" if ident == "I05" else
+                                            "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE"),
                          "source_paths": sorted(set(actual_paths)), "control_ids": [r["id"] for r in rows],
                          "controls_without_executable_test": [r["id"] for r in rows if not r["actual_tests"]],
                          "compiled": "DETACHED_OBSERVATION_REQUIRED", "independent_acceptance": False})

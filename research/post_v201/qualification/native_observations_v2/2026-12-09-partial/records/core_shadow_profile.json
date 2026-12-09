@@ -1,0 +1,280 @@
+{
+  "diagnostic_core_shadow_manifest_sha256": "ea950671d60291c8da79309ca139f8a31f9794837a095e3711f9a2e1d89ab3d6",
+  "lean_path": "/tmp/permansson-core-shadow-4.34:/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/build/lib/lean:/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/packages/batteries/.lake/build/lib/lean",
+  "module": "PermanssonResearch.ApplicationBridge.HistoryQuotientReceiptV2",
+  "source_sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
+  "command": [
+    "/workspace/library-files/permansson-unified-runtime-20261209/lean4-4.34.0/bin/lean",
+    "-j1",
+    "-M4500",
+    "-Dprofiler=true",
+    "-Dprofiler.threshold=50",
+    "-R",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean",
+    "-o",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.olean",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean"
+  ],
+  "observations": [
+    {
+      "elapsed_seconds": 10.027,
+      "cpu_seconds": 3.01,
+      "cpu_per_wall": 0.3,
+      "state": "S",
+      "minor_faults": 21838,
+      "major_faults": 5754,
+      "wchan": "__futex_wait",
+      "rss_mib": 394.48,
+      "Pss_mib": 392.11,
+      "Private_Clean_mib": 172.91,
+      "Private_Dirty_mib": 219.14,
+      "io": {
+        "rchar": 1561804,
+        "wchar": 1,
+        "syscr": 17508,
+        "syscw": 1,
+        "read_bytes": 2287878144,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        113138379,
+        1354576,
+        113
+      ],
+      "mem_available_mib": 2254.23
+    },
+    {
+      "elapsed_seconds": 25.113,
+      "cpu_seconds": 7.54,
+      "cpu_per_wall": 0.3,
+      "state": "S",
+      "minor_faults": 34429,
+      "major_faults": 28662,
+      "wchan": "__futex_wait",
+      "rss_mib": 969.93,
+      "Pss_mib": 980.01,
+      "Private_Clean_mib": 424.08,
+      "Private_Dirty_mib": 555.88,
+      "io": {
+        "rchar": 2016324,
+        "wchar": 1,
+        "syscr": 22673,
+        "syscw": 1,
+        "read_bytes": 9883185152,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        113138379,
+        1354576,
+        113
+      ],
+      "mem_available_mib": 2247.39
+    },
+    {
+      "elapsed_seconds": 40.265,
+      "cpu_seconds": 13.56,
+      "cpu_per_wall": 0.337,
+      "state": "S",
+      "minor_faults": 67975,
+      "major_faults": 47241,
+      "wchan": "__futex_wait",
+      "rss_mib": 1013.88,
+      "Pss_mib": 1001.79,
+      "Private_Clean_mib": 256.84,
+      "Private_Dirty_mib": 744.91,
+      "io": {
+        "rchar": 2016324,
+        "wchar": 1,
+        "syscr": 22673,
+        "syscw": 1,
+        "read_bytes": 15108673536,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        113138379,
+        1354576,
+        113
+      ],
+      "mem_available_mib": 2104.4
+    },
+    {
+      "elapsed_seconds": 55.707,
+      "cpu_seconds": 18.94,
+      "cpu_per_wall": 0.34,
+      "state": "S",
+      "minor_faults": 74314,
+      "major_faults": 68537,
+      "wchan": "__futex_wait",
+      "rss_mib": 967.13,
+      "Pss_mib": 966.36,
+      "Private_Clean_mib": 201.34,
+      "Private_Dirty_mib": 764.98,
+      "io": {
+        "rchar": 2016324,
+        "wchar": 1,
+        "syscr": 22673,
+        "syscw": 1,
+        "read_bytes": 19328503808,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        113138379,
+        1354576,
+        113
+      ],
+      "mem_available_mib": 1960.21
+    },
+    {
+      "elapsed_seconds": 70.812,
+      "cpu_seconds": 23.21,
+      "cpu_per_wall": 0.328,
+      "state": "S",
+      "minor_faults": 75944,
+      "major_faults": 89444,
+      "wchan": "__futex_wait",
+      "rss_mib": 833.84,
+      "Pss_mib": 832.55,
+      "Private_Clean_mib": 68.14,
+      "Private_Dirty_mib": 764.37,
+      "io": {
+        "rchar": 2016324,
+        "wchar": 1,
+        "syscr": 22673,
+        "syscw": 1,
+        "read_bytes": 24143921152,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        113138379,
+        1354576,
+        113
+      ],
+      "mem_available_mib": 1881.18
+    },
+    {
+      "elapsed_seconds": 85.875,
+      "cpu_seconds": 27.55,
+      "cpu_per_wall": 0.321,
+      "state": "S",
+      "minor_faults": 76343,
+      "major_faults": 116409,
+      "wchan": "__futex_wait",
+      "rss_mib": 871.66,
+      "Pss_mib": 867.92,
+      "Private_Clean_mib": 103.51,
+      "Private_Dirty_mib": 764.37,
+      "io": {
+        "rchar": 2016324,
+        "wchar": 1,
+        "syscr": 22673,
+        "syscw": 1,
+        "read_bytes": 29928337408,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        113138379,
+        1354576,
+        113
+      ],
+      "mem_available_mib": 1979.32
+    },
+    {
+      "elapsed_seconds": 100.977,
+      "cpu_seconds": 33.27,
+      "cpu_per_wall": 0.329,
+      "state": "S",
+      "minor_faults": 76473,
+      "major_faults": 132065,
+      "wchan": "__futex_wait",
+      "rss_mib": 785.34,
+      "Pss_mib": 783.86,
+      "Private_Clean_mib": 19.46,
+      "Private_Dirty_mib": 764.37,
+      "io": {
+        "rchar": 2016324,
+        "wchar": 1,
+        "syscr": 22673,
+        "syscw": 1,
+        "read_bytes": 37252018176,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        113138379,
+        1354576,
+        113
+      ],
+      "mem_available_mib": 1574.08
+    },
+    {
+      "elapsed_seconds": 116.047,
+      "cpu_seconds": 38.64,
+      "cpu_per_wall": 0.333,
+      "state": "S",
+      "minor_faults": 76487,
+      "major_faults": 150152,
+      "wchan": "__futex_wait",
+      "rss_mib": 858.69,
+      "Pss_mib": 857.41,
+      "Private_Clean_mib": 93.01,
+      "Private_Dirty_mib": 764.37,
+      "io": {
+        "rchar": 2016324,
+        "wchar": 1,
+        "syscr": 22673,
+        "syscw": 1,
+        "read_bytes": 43777216512,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        113138379,
+        1354576,
+        113
+      ],
+      "mem_available_mib": 1920.0
+    },
+    {
+      "elapsed_seconds": 131.12,
+      "cpu_seconds": 43.43,
+      "cpu_per_wall": 0.331,
+      "state": "S",
+      "minor_faults": 76491,
+      "major_faults": 166070,
+      "wchan": "__futex_wait",
+      "rss_mib": 784.18,
+      "Pss_mib": 782.96,
+      "Private_Clean_mib": 19.27,
+      "Private_Dirty_mib": 763.66,
+      "io": {
+        "rchar": 2016324,
+        "wchar": 1,
+        "syscr": 22673,
+        "syscw": 1,
+        "read_bytes": 49201360896,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        113138379,
+        1354576,
+        113
+      ],
+      "mem_available_mib": 1885.68
+    }
+  ],
+  "exit_code": -9,
+  "elapsed_seconds": 142.69,
+  "log": "/tmp/permansson_math_compile_logs/core_shadow_HistoryQuotientReceiptV2.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_unchanged": true,
+  "outcome": "INFRASTRUCTURE_INTERRUPTED",
+  "shadow_removed": true,
+  "original_runtime_restored": true
+}
