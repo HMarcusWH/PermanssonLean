@@ -349,8 +349,8 @@
       "sha256": "f6d43698fa50b13c8e223f33a3aa66dbc0f41630c3863d76a60b8205ddeaf184"
     },
     "PermanssonResearch.ContinuousTime.RobustnessFixture": {
-      "declarations": 9,
-      "sha256": "0915a82a08791a6dd71229f6c1f2063ce686731d2f054fe227050a6833f4c4ee"
+      "declarations": 10,
+      "sha256": "26e8a3ab7259e5d7906170af3cf3148b7890db130b1c78405a70056f66a709f7"
     },
     "PermanssonResearch.ContinuousTime.ScoreEnclosure": {
       "declarations": 10,
