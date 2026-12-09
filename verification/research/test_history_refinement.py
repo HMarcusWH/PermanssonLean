@@ -52,7 +52,14 @@ class Refinement(unittest.TestCase):
         s["rows"]["treat"]["a"] = [["0","a","1/2"],["1","b","1/2"]]
         good = produce(s)
         # Erasing a mark preserves a successor-state description but changes the property.
+        state_masses = [edge[1:] for edge in s["rows"]["treat"]["a"]]
         s["rows"]["treat"]["a"][1][0] = "0"
+        self.assertEqual(state_masses, [edge[1:] for edge in s["rows"]["treat"]["a"]])
+        collapsed = produce(s)
+        self.assertEqual(good["laws"]["treat"][0][1], "1/2")
+        self.assertEqual(collapsed["laws"]["treat"][0][1], "0")
+        # Even with the new subject hash, the old property value is false.
+        good["subject_sha256"] = collapsed["subject_sha256"]
         self.assertFalse(check(s,good))
 
     def test_incomplete_comparison_image(self):

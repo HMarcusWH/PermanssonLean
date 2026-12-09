@@ -8,6 +8,7 @@ import unittest
 from permansson_app.ct_contract import PROFILE
 from permansson_app.engines.ct_interval import produce
 from permansson_app.receipts.ct_interval import receive_marginal, verify
+from permansson_app.proof.ct_interval_emit import emit_endpoint
 
 
 def request(kind="endpoint", **updates):
@@ -66,6 +67,18 @@ class TestUniformization(unittest.TestCase):
             self.assertEqual(self.result({**req, "time": "0"}), (Fraction(scores[0]),) * 2)
         with self.assertRaises(ValueError):
             produce({**req, "score_bound": "1"})
+
+    def test_literal_receiving_theorem(self):
+        req = request(order=2)
+        receipt = produce(req)
+        source = emit_endpoint(req, receipt)
+        self.assertIn(receipt["subject_sha256"], source)
+        self.assertIn("expectation p (transition K", source)
+        self.assertIn("finite_score_enclosure", source)
+        self.assertNotIn("sorry", source)
+        for other in (request(order=3), request("killed"), request(score=["0", "1"])):
+            with self.assertRaises(ValueError):
+                emit_endpoint(other, receipt)
 
     def test_receiving_subject(self):
         req = request()

@@ -19,39 +19,18 @@ example : signature experiment 1 false = signature experiment 1 true := by
 """)
 
     def test_literal_binary_receipt_replayed_from_input_rows(self):
-        from fractions import Fraction
-        from itertools import product
+        from importlib.resources import files
+        import json
         from history_lean_probe import _compile
-        from test_history_signature import protocol, produce
-        from permansson_app.history_contract import parse
+        from permansson_app.generalized_candidate import compute
+        from permansson_app.proof.generalized import instance
 
-        request = protocol()
-        request["rows"]["treat"]["b"] = [["1", "b", "1"]]
-        result = produce(request)
-        s = parse(request)
-        bits = ("false","true")
-        definitions = []
-        checks = []
-        for j, state in product(s.labels, s.states):
-            mark, target, weight = s.rows[j][state][0]
-            self.assertEqual((len(s.rows[j][state]),weight), (1,Fraction(1)))
-            jb, sb = bits[s.labels.index(j)], bits[s.states.index(state)]
-            mb, tb = bits[s.marks.index(mark)], bits[s.states.index(target)]
-            definitions.append(f"  | {jb}, {sb} => Row.pure ({mb}, {tb})")
-            for idx, word in enumerate(result["words"]):
-                expected = Fraction(result["laws"][j][s.pair.index(state)][idx])
-                self.assertIn(expected, [0,1])
-                word_bit = bits[s.marks.index(word[0])]
-                checks.append(f"""example :
-  (future p 1 (fun _ => {jb}) {sb}).expect
-    (fun w => if w 0 = {word_bit} then 1 else 0) = {expected} := by
-  simp [future, p, kernel]
-""")
-        source = """import PermanssonResearch.HistorySemantics.Signature
-open PermanssonResearch.ActionTrace PermanssonResearch.HistorySemantics
-noncomputable def kernel : Bool → Bool → Row (Bool × Bool)
-""" + "\n".join(definitions) + """
-noncomputable def p : Protocol Bool Bool Bool Unit := ⟨fun _ => (), false, kernel⟩
-""" + "\n".join(checks)
-        run = _compile(source)
-        self.assertEqual(run.returncode, 0, (run.stdout + run.stderr)[-3000:])
+        raw = files("permansson_app").joinpath("data/generalized_history.v1.json").read_text()
+        request = json.loads(raw)
+        receipt = compute(request)
+        source = instance(request, receipt)
+        result = _compile(source)
+        log = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, log[-3000:])
+        self.assertEqual(log.count("depends on axioms") + log.count("does not depend on any axioms"), 8)
+        self.assertNotIn("sorryAx", log)

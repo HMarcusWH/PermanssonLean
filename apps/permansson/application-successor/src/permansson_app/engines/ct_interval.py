@@ -74,7 +74,7 @@ def produce(request):
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("operation", choices=("produce", "verify"))
+    cli.add_argument("operation", choices=("produce", "verify", "emit-lean"))
     cli.add_argument("request", type=Path)
     cli.add_argument("receipt", type=Path, nargs="?")
     args = cli.parse_args(argv)
@@ -83,6 +83,11 @@ def main(argv=None):
         if args.operation == "produce" and args.receipt is None:
             print(json.dumps(produce(request), indent=2))
             return 0
+        if args.operation == "emit-lean" and args.receipt is not None:
+            from ..proof.ct_interval_emit import emit_endpoint
+            _, receipt = strict_read(args.receipt)
+            print(emit_endpoint(request, receipt), end="")
+            return 0
         if args.operation == "verify" and args.receipt is not None:
             from ..receipts.ct_interval import verify
             _, receipt = strict_read(args.receipt)
@@ -90,7 +95,7 @@ def main(argv=None):
                 print("VERIFIED")
                 return 0
             raise ValueError("receipt mismatch")
-        raise ValueError("verify requires a receipt and produce accepts only a request")
+        raise ValueError("verify and emit-lean require a receipt; produce accepts only a request")
     except (ValueError, AppError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
