@@ -25,6 +25,42 @@ def checked(request):
 
 
 class ClockBoundaries(unittest.TestCase):
+    def test_unequal_true_jump_holding_rates(self):
+        # The true jump chain alternates. Uniformization at rate 3 gives
+        # K = I + Q/3 and calendar weights (3/4, 1/4) for rates (1, 3).
+        kernel = [["2/3","1/3"],["1","0"]]
+        stationary = [Q(3,4), Q(1,4)]
+        self.assertEqual(stationary, [sum(stationary[i] * Q(row[j]) for i,row in enumerate(kernel)) for j in range(2)])
+        lo, hi = checked(subject(kernel, initial=list(map(str, stationary)), clock_rate="3"))
+        self.assertLessEqual(lo, stationary[0])
+        self.assertLessEqual(stationary[0], hi)
+        self.assertGreater(lo, Q(1,2))
+
+    def test_periodic_skeleton_and_multichain_mixture(self):
+        cycle = [["0","1"],["1","0"]]
+        for kernel, p in ((cycle, Q(1,2)), ([["1","0"],["0","1"]], Q(2,3))):
+            lo,hi = checked(subject(kernel, initial=[str(p),str(1-p)]))
+            self.assertLessEqual(lo,p)
+            self.assertLessEqual(p,hi)
+            self.assertLess(hi-lo,Q(1,10**12))
+
+    def test_different_clocks(self):
+        a = subject([["0","1"],["1","0"]])
+        b = {**a, "clock_rate":"2"}
+        self.assertFalse(verify(a, produce(b)))
+        self.assertGreater(checked(a)[0], checked(b)[1])
+
+    def test_tick_based_property_falsely_treated_as_time_based(self):
+        # Two complete holding intervals with the same marked tick order
+        # give opposite calendar integrals when their lengths are exchanged.
+        marks = (0,1)
+        elapsed = [sum(w*m for w,m in zip(weights,marks)) / sum(weights)
+                   for weights in ((Q(1),Q(3)),(Q(3),Q(1)))]
+        self.assertEqual(Q(sum(marks),2), Q(1,2))
+        self.assertEqual(elapsed, [Q(3,4),Q(1,4)])
+        with self.assertRaises(ValueError):
+            produce(subject([["0","1"],["1","0"]], quantity="tick_occupation_as_elapsed_time"))
+
     def test_self_loop_ticks_are_not_state_jumps(self):
         req = subject([["1","0"],["0","1"]])
         lower, upper = checked(req)
