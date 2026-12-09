@@ -272,11 +272,11 @@
       "declaration": "PermanssonResearch.PartialObservation.policyReturn_le_value",
       "source": {
         "repository": "HMarcusWH/PermanssonLean",
-        "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
-        "tree": "b497c01599a45013812a6135de582a48da37556f",
+        "commit": "8efadec52c6a972eedc545f9376ee72f11043827",
+        "tree": "a57009adc8bec33760f5589e117eec0365be37fd",
         "path": "PermanssonResearch/PartialObservation/BeliefBellman.lean",
-        "blob": "8d735000d75015c9efb7bf454bbac4c734a8105a",
-        "sha256": "38eefcdece4b45e37394bdb1dcb93b1f073d1d202b4b28c7957f00778c36ecc1"
+        "blob": "65e756501e2757d67c7152caa5bb6cd4e6a01d3a",
+        "sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5"
       },
       "source_context": [
         "{B C H : Type*}",
