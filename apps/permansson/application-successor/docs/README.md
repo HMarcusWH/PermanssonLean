@@ -69,3 +69,4 @@ Lean candidate. Reviewers should read
 - [`MULTIAGENT_LEAN_BRIDGE.md`](MULTIAGENT_LEAN_BRIDGE.md) — two-player protocols
 
 - [Static supervisor candidate](STATIC_SUPERVISOR_CANDIDATE.md): bounded static ELF receiver implementation and real-kernel qualification harness; production admission remains disabled.
+- [Native pipeline candidate](NATIVE_PIPELINE_CANDIDATE.md): registered native stages, immutable dynamic runtime, whole-run accounting and remaining platform qualification.

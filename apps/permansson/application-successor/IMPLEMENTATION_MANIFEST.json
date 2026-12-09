@@ -2272,7 +2272,7 @@
       "base_state": "NOT_IMPLEMENTED",
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "d924595f7c01fa6af4f6c3932255b2cf0793d77ac7276689595597eb4509f2b3",
+        "sha256": "d3cac0a5fe6884d3c0dd78c35e4b092645c4b09efd248d2497ac0ecac0ee43d4",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       },
