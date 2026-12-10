@@ -13610,7 +13610,7 @@
       "mode": "receiving_source",
       "profile": "nonfinite_dirac",
       "subject": {
-        "catalog_sha256": "a4fcf169a2f4b75b0239d87f3868149b1ebd7f53c0d1f6006eb61975dea6e4df",
+        "catalog_sha256": "891e7a82efdebf4cf738bc86824d2780a246cf89188ffae570521857cdea366a",
         "entry": "first_moment_duality",
         "format": "Permansson.App.NonfiniteDiracRequest.v2",
         "model": {
@@ -13628,7 +13628,7 @@
       "mode": "receiving_source",
       "profile": "nonfinite_dirac",
       "subject": {
-        "catalog_sha256": "a4fcf169a2f4b75b0239d87f3868149b1ebd7f53c0d1f6006eb61975dea6e4df",
+        "catalog_sha256": "891e7a82efdebf4cf738bc86824d2780a246cf89188ffae570521857cdea366a",
         "entry": "first_moment_dual_attainment",
         "format": "Permansson.App.NonfiniteDiracRequest.v2",
         "model": {
@@ -13646,7 +13646,7 @@
       "mode": "evidence_only",
       "profile": "nonfinite_evidence",
       "subject": {
-        "catalog_sha256": "a4fcf169a2f4b75b0239d87f3868149b1ebd7f53c0d1f6006eb61975dea6e4df",
+        "catalog_sha256": "891e7a82efdebf4cf738bc86824d2780a246cf89188ffae570521857cdea366a",
         "entry": "first_moment_duality",
         "format": "Permansson.App.NonfiniteSourceLookup.v2",
         "source_sha256": "0fe9b650f209f09d6cdf040d5f8cede580bd15ce3d4478bf4d8811b73593da0e"
