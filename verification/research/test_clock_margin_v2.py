@@ -31,6 +31,9 @@ class ClockMarginTests(unittest.TestCase):
         raw = fixture()
         out = compute(raw)
         self.assertTrue(verify(raw, out))
+        for invalid in (None, [], "", 0, False, {}):
+            with self.subTest(receipt=invalid):
+                self.assertFalse(verify(raw, invalid))
         self.assertEqual(out["comparison_count"], 3)
         self.assertEqual(len(out["points"]), 4)
         self.assertTrue(all(len(item["points"]) == 3 for item in out["points"]))

@@ -154,6 +154,9 @@ def compute(raw, expected=None):
 
 
 def verify(raw, evidence):
+    # A verification call always needs an actual supplied receipt.
+    if type(evidence) is not dict:
+        return False
     try:
         compute(raw, evidence)
         return True

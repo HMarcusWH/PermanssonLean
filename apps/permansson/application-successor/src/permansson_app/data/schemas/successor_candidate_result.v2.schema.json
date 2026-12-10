@@ -18,6 +18,15 @@
               ]
             }
           ]
+        },
+        "properties": {
+          "status": {
+            "properties": {
+              "receiving_source": {
+                "const": "NOT_REQUESTED"
+              }
+            }
+          }
         }
       },
       "if": {
@@ -41,6 +50,496 @@
           "generated_source",
           "generated_source_sha256"
         ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "affine_outer_set"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "exact_numeric",
+              "receiving_source"
+            ]
+          },
+          "scope": {
+            "const": "bounded_real_affine_polytope"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "benchmark"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "exact_numeric"
+            ]
+          },
+          "scope": {
+            "const": "fixed_x1_and_four_ae_operations"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "composition_graph"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "interval_numeric",
+              "receiving_source"
+            ]
+          },
+          "scope": {
+            "const": "registered_r6_r7_actual_law_graph"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "ct_uniformization"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "interval_numeric",
+              "receiving_source"
+            ]
+          },
+          "scope": {
+            "const": "selected_common_clock_quantity"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "equilibrium_transport"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "exact_numeric",
+              "receiving_source"
+            ]
+          },
+          "scope": {
+            "const": "finite_prefix_survival"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "finite_belief"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "exact_numeric",
+              "receiving_source"
+            ]
+          },
+          "scope": {
+            "const": "finite_observe_first_policy_tree"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "finite_law"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "data_correspondence"
+            ]
+          },
+          "scope": {
+            "const": "finite_exact_mass_and_probability_law"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "history_quotient"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "exact_numeric",
+              "receiving_source"
+            ]
+          },
+          "scope": {
+            "const": "finite_labeled_history"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "identification_assurance"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "exact_numeric"
+            ]
+          },
+          "scope": {
+            "const": "finite_structural_identification_with_explicit_sampling_conditions"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "identified_model_set"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "conditional_numeric",
+              "exact_numeric",
+              "receiving_source"
+            ]
+          },
+          "scope": {
+            "const": "declared_finite_model_family"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "native_r1_r5"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "exact_numeric"
+            ]
+          },
+          "scope": {
+            "const": "fixed_receiver_owned_finite_graph"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "nonfinite_dirac"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "receiving_source"
+            ]
+          },
+          "scope": {
+            "const": "constructed_real_dirac_first_moment_instance"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "nonfinite_evidence"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "evidence_only"
+            ]
+          },
+          "scope": {
+            "const": "pinned_nonfinite_theorem_and_premise_catalog"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "observation_history"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "exact_numeric"
+            ]
+          },
+          "scope": {
+            "const": "complete_finite_joint_observation_history_and_hidden_monitor"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "r6_marked_path"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "exact_numeric",
+              "receiving_source"
+            ]
+          },
+          "scope": {
+            "const": "complete_finite_state_marked_prefix_score"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "r7_clock_margin"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "interval_numeric",
+              "receiving_source"
+            ]
+          },
+          "scope": {
+            "const": "complete_finite_common_clock_absolute_margin"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "scalar_exp"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "interval_numeric"
+            ]
+          },
+          "scope": {
+            "const": "independent_validated_real_scalar_enclosure"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "source_lineage"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "evidence_only"
+            ]
+          },
+          "scope": {
+            "const": "read_only_declared_source_rows"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "theorem_evidence"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "evidence_only"
+            ]
+          },
+          "scope": {
+            "const": "versioned_theorem_source_lookup"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "typed_exchange"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "data_correspondence"
+            ]
+          },
+          "scope": {
+            "const": "exact_receiver_owned_wire_subject"
+          }
+        }
       }
     }
   ],
@@ -98,12 +597,20 @@
       "enum": [
         "affine_outer_set",
         "benchmark",
+        "composition_graph",
         "ct_uniformization",
         "equilibrium_transport",
         "finite_belief",
+        "finite_law",
         "history_quotient",
+        "identification_assurance",
         "identified_model_set",
         "native_r1_r5",
+        "nonfinite_dirac",
+        "nonfinite_evidence",
+        "observation_history",
+        "r6_marked_path",
+        "r7_clock_margin",
         "scalar_exp",
         "source_lineage",
         "theorem_evidence",
@@ -124,15 +631,23 @@
     "scope": {
       "enum": [
         "bounded_real_affine_polytope",
+        "complete_finite_common_clock_absolute_margin",
+        "complete_finite_joint_observation_history_and_hidden_monitor",
+        "complete_finite_state_marked_prefix_score",
+        "constructed_real_dirac_first_moment_instance",
         "declared_finite_model_family",
         "exact_receiver_owned_wire_subject",
+        "finite_exact_mass_and_probability_law",
         "finite_labeled_history",
         "finite_observe_first_policy_tree",
         "finite_prefix_survival",
+        "finite_structural_identification_with_explicit_sampling_conditions",
         "fixed_receiver_owned_finite_graph",
         "fixed_x1_and_four_ae_operations",
         "independent_validated_real_scalar_enclosure",
+        "pinned_nonfinite_theorem_and_premise_catalog",
         "read_only_declared_source_rows",
+        "registered_r6_r7_actual_law_graph",
         "selected_common_clock_quantity",
         "versioned_theorem_source_lookup"
       ]

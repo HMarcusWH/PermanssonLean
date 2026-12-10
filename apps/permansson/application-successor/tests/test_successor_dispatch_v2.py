@@ -127,10 +127,34 @@ class SuccessorDispatchV2Tests(unittest.TestCase):
     def test_packaged_request_schema_checks_every_fixed_case(self):
         from jsonschema import Draft202012Validator
         schema = json.loads(DATA.joinpath("schemas/successor_candidate_request.v2.schema.json").read_bytes())
+        result_schema = json.loads(DATA.joinpath("schemas/successor_candidate_result.v2.schema.json").read_bytes())
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator.check_schema(result_schema)
         validator = Draft202012Validator(schema)
+        result_validator = Draft202012Validator(result_schema)
+        self.assertEqual(set(result_schema["properties"]["profile"]["enum"]), set(PROFILES))
+        self.assertEqual(set(result_schema["properties"]["scope"]["enum"]), {p.scope for p in PROFILES.values()})
         for name, request in CASES.items():
             with self.subTest(name=name):
                 validator.validate(request)
+                receipt = compute(canonical_bytes(request))
+                result_validator.validate(receipt)
+                self.assertEqual(receipt["scope"], PROFILES[request["profile"]].scope)
+                self.assertFalse(result_validator.is_valid(dict(receipt, scope="unregistered_scope")))
+                other_scope = next(p.scope for p in PROFILES.values() if p.scope != receipt["scope"])
+                self.assertFalse(result_validator.is_valid(dict(receipt, scope=other_scope)))
+                wrong_mode = next(mode for mode in result_schema["properties"]["mode"]["enum"]
+                                  if mode != "receiving_source" and mode not in PROFILES[request["profile"]].modes)
+                wrong = deepcopy(receipt)
+                wrong["mode"] = wrong_mode
+                wrong.pop("generated_source", None)
+                wrong.pop("generated_source_sha256", None)
+                wrong["status"]["receiving_source"] = "NOT_REQUESTED"
+                self.assertFalse(result_validator.is_valid(wrong))
+                for flag in receipt["authority"]:
+                    changed_receipt = deepcopy(receipt)
+                    changed_receipt["authority"][flag] = True
+                    self.assertFalse(result_validator.is_valid(changed_receipt))
         changed = self.request()
         changed["mode"] = "exact_numeric"
         self.assertTrue(list(validator.iter_errors(changed)))

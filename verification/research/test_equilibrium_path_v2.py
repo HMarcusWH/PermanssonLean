@@ -34,6 +34,9 @@ class MarkedR6Tests(unittest.TestCase):
         raw = fixture()
         out = compute(raw)
         self.assertTrue(verify(raw, out))
+        for invalid in (None, [], "", 0, False, {}):
+            with self.subTest(receipt=invalid):
+                self.assertFalse(verify(raw, invalid))
         self.assertEqual(out["reference_margin"], "1")
         self.assertEqual(out["lower"], "229/500")
         self.assertEqual([x["prefix"] for x in out["legs"]], ["271/1000"] * 2)

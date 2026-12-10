@@ -32,6 +32,9 @@ class IdentificationAssuranceV2Tests(unittest.TestCase):
         self.assertEqual(result["finite_partition"]["classes"], [["first", "second"]])
         self.assertIsNotNone(result["represented_law_fibers"][0]["nonidentification_witness"])
         self.assertTrue(verify(sample(), result))
+        for invalid in (None, [], "", 0, False, {}):
+            with self.subTest(receipt=invalid):
+                self.assertFalse(verify(sample(), invalid))
 
     def test_i10_d02_count_scaling_preserves_the_represented_fiber(self):
         one, nine = compute(sample(scale=1)), compute(sample(scale=9))

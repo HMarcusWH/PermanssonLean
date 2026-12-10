@@ -84,6 +84,9 @@ def compute(subject, expected=None):
 
 
 def verify_evidence(subject, evidence):
+    # A verification call always needs an actual supplied receipt.
+    if type(evidence) is not dict:
+        return False
     try:
         compute(subject, evidence)
         return True

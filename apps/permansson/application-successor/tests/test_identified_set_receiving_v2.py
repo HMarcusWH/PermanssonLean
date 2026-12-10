@@ -27,6 +27,10 @@ class IdentifiedSetReceivingV2Tests(unittest.TestCase):
     def test_complete_cartesian_model_start_table_and_opposite_signs(self):
         request = example()
         receipt = compute(request)
+        self.assertTrue(verify_evidence(request, receipt))
+        for invalid in (None, [], "", 0, False, {}):
+            with self.subTest(receipt=invalid):
+                self.assertFalse(verify_evidence(request, invalid))
         self.assertEqual(receipt["numeric"]["comparison_count"], 4)
         self.assertEqual(receipt["model_ids"], ["first", "second"])
         self.assertEqual(receipt["starts"], ["initial", "later"])

@@ -45,6 +45,9 @@ class ObservationHistoryV2Tests(unittest.TestCase):
         request = sample()
         result = compute(request)
         self.assertTrue(verify(request, result))
+        for invalid in (None, [], "", 0, False, {}):
+            with self.subTest(receipt=invalid):
+                self.assertFalse(verify(request, invalid))
         self.assertEqual(sum(Fraction(a["mass"]) for a in result["joint_atoms"]), 1)
         self.assertEqual(result["terminal_hidden_law"], ["55/64", "9/64"])
         self.assertEqual(result["attained_reward"], "55/64")
