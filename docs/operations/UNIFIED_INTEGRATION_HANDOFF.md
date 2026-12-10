@@ -254,3 +254,24 @@ There is no assertion of exact attainment, compact-action generality or weak
 continuity from measurability. These optional theorem sources add no public
 solver capability; native source-bound qualification and independent semantic
 review retain their own gates.
+
+## Legacy hosted research regression dependency preparation
+
+The unchanged Research Lean workflow uses standard-library discovery and did
+not provision the new application/schema/build dependencies. The scoped
+research test environment helper verifies the existing three lock-file Git
+blob identities and prepares the exact pinned wheels and a temporary virtual
+environment outside the checkout only when required. An explicit local
+wheelhouse is used offline; missing dependencies otherwise fail outside the
+hosted Research Lean lane. In that lane, hash-checked binary downloads from
+PyPI are an explicit preparation step before the selected isolated tests, not
+an online fallback in the application or full qualification runner. There is
+no install into the ambient workflow interpreter, no provisioning during
+discovery, no mocked schema validator, no omitted test, and no new provider
+execution authority. The isolated test replay retains the same method ID and
+source file, requires real execution with no skips or expected failures, and
+logs the actual result. The scope test discovers through the selected
+interpreter. The exact XCOMP loader rejects synthetic unittest import failures
+rather than allowing them to masquerade as frozen control identities. The
+process-group cleanup regression uses one race-safe proc-stat read; a reaped
+process or zombie passes, while unrelated I/O errors still fail.

@@ -3,6 +3,7 @@ from copy import deepcopy
 import unittest
 
 from verification.research import unified_scope_catalog_v2 as s
+from verification.research.locked_test_environment import locked_test_python
 
 
 class UnifiedScopeCatalogTests(unittest.TestCase):
@@ -10,7 +11,7 @@ class UnifiedScopeCatalogTests(unittest.TestCase):
     def setUpClass(cls):
         cls.work = s.load("workorders.v2.json")
         cls.crosswalk = s.load("control_crosswalk.v2.json")
-        cls.methods = s.discover()
+        cls.methods = s.discover(python=locked_test_python())
 
     def test_exact_planned_controls_reference_real_area_and_method(self):
         rows = s.check_controls(self.work, self.crosswalk, self.methods)

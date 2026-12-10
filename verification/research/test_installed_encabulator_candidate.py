@@ -24,6 +24,7 @@ from permansson_app.errors import AppError
 from permansson_app.federation import encabulator_candidate_v2 as check
 from permansson_app.federation import provider_artifacts_v2 as artifacts
 from permansson_app.identity import canonical_bytes
+from verification.research.locked_test_environment import run_in_locked_environment
 
 
 def installation(root):
@@ -144,6 +145,8 @@ class ProviderArtifactsV2Tests(unittest.TestCase):
 
 class InstalledEncabulatorWheelTests(unittest.TestCase):
     def test_real_wheel_imports_and_checks_without_research_checkout(self):
+        if run_in_locked_environment(self, require_pip=True):
+            return
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
             source = root / "source"

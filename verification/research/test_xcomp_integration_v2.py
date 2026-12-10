@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from verification.research.xcomp import qualify_v2 as q
+from verification.research.locked_test_environment import run_in_locked_environment
 from permansson_app.errors import AppError
 
 
@@ -203,8 +204,16 @@ class XCompIntegrationV2Tests(unittest.TestCase):
             unittest.defaultTestLoader.loadTestsFromTestCase(Fixture))
         self.assertEqual(result.outcomes[Fixture("test_subtest").id()], "FAIL")
         self.assertEqual(result.outcomes[Fixture("test_unexpected").id()], "UNEXPECTED_SUCCESS")
+        with self.assertRaisesRegex(ValueError, "mandatory control load failed"):
+            q._load_exact_control(__name__ + ".XCompIntegrationV2Tests.test_missing_control")
+        with patch.object(unittest.TestLoader, "loadTestsFromName",
+                          return_value=unittest.TestSuite([Fixture("test_subtest")])):
+            with self.assertRaisesRegex(ValueError, "mandatory method not uniquely discovered"):
+                q._load_exact_control(__name__ + ".XCompIntegrationV2Tests.test_other_control")
 
     def test_actual_wire_methods_run_without_native_or_release_claim(self):
+        if run_in_locked_environment(self):
+            return
         frozen = q.freeze(tuples=["wire-v2"])
         controls = q.execute_controls(frozen)
         self.assertGreaterEqual(len(controls.records), 8)

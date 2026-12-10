@@ -11,6 +11,7 @@ import unittest
 import zipfile
 
 from verification.research import unified_installed_qualification as q
+from verification.research.locked_test_environment import run_in_locked_environment
 from verification.research.successor_release_candidate import interpreter_identity
 
 
@@ -128,6 +129,8 @@ class UnifiedInstalledControls(unittest.TestCase):
                              "Metadata-Version: 2.4\nName: neutral-fixture\nVersion: " + version + "\nRequires-Python: " + requires_python + "\n")
 
     def test_normalized_route_payload_substitution_and_missing_resource_fail(self):  # I21.D03/D04
+        if run_in_locked_environment(self):
+            return
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); app = self.package(root); version = q.candidate_version("a" * 40)
             q.apply_version_overlay(app, "a" * 40)
@@ -138,6 +141,8 @@ class UnifiedInstalledControls(unittest.TestCase):
                     with self.assertRaises(ValueError): q.verify_payload(wheel, app, version)
 
     def test_metadata_normalized_requires_python_order_is_accepted(self):
+        if run_in_locked_environment(self):
+            return
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); app = self.package(root); version = "0.2.0"
             wheel = root / "normalized.whl"
@@ -145,6 +150,8 @@ class UnifiedInstalledControls(unittest.TestCase):
             self.assertTrue(q.verify_payload(wheel, app, version))
 
     def test_metadata_python_bounds_cannot_be_dropped_or_widened(self):
+        if run_in_locked_environment(self):
+            return
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); app = self.package(root); version = "0.2.0"
             for index, value in enumerate((">=3.12", "<3.14", ">=3.11,<3.14", ">=3.12,<3.15", "", "invalid")):
@@ -216,11 +223,37 @@ class UnifiedInstalledControls(unittest.TestCase):
             code = "import subprocess,sys; p=subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(30)']); print(p.pid,flush=True)"
             raw = q.run_bounded([sys.executable, "-I", "-c", code], cwd=root, timeout=3)
             pid = int(raw.strip())
+            def gone_or_zombie(state):
+                # A child can be reaped between stat existence and opening.
+                # A single read handles that race without ignoring other I/O errors.
+                try:
+                    raw = state.read_bytes()
+                except (FileNotFoundError, ProcessLookupError):
+                    return True
+                _, separator, fields = raw.rpartition(b") ")
+                if not separator or not fields.split():
+                    raise ValueError("malformed process stat")
+                return fields.split()[0] == b"Z"
+
+            # Exercise both reaping and names containing spaces/parentheses.
+            fixture = root / "proc-stat"
+            self.assertTrue(gone_or_zombie(fixture))
+            fixture.write_bytes(b"123 (worker ) with spaces) S 1 2")
+            self.assertFalse(gone_or_zombie(fixture))
+            fixture.write_bytes(b"123 (worker ) with spaces) Z 1 2")
+            self.assertTrue(gone_or_zombie(fixture))
+            from unittest.mock import patch
+            with patch.object(Path, "read_bytes", side_effect=FileNotFoundError):
+                self.assertTrue(gone_or_zombie(fixture))
+            with patch.object(Path, "read_bytes", side_effect=PermissionError):
+                with self.assertRaises(PermissionError):
+                    gone_or_zombie(fixture)
             state = Path(f"/proc/{pid}/stat")
             for _ in range(50):
-                if not state.exists() or state.read_text().split()[2] == "Z": break
+                if gone_or_zombie(state):
+                    break
                 time.sleep(0.01)
-            self.assertTrue(not state.exists() or state.read_text().split()[2] == "Z")
+            self.assertTrue(gone_or_zombie(state))
         # This control deliberately does not claim containment of setsid escapes.
 
     def test_unqualified_platform_or_aggregate_support_cannot_be_promoted(self):  # I21.D07

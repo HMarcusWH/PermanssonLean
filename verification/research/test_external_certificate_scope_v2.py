@@ -10,7 +10,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "apps/permansson/application-successor/src"))
 
-import jsonschema
+from verification.research.locked_test_environment import run_in_locked_environment
 
 from permansson_app.errors import AppError
 from permansson_app.federation import encabulator_candidate_v2 as check
@@ -144,6 +144,9 @@ class ExternalCertificateScopeV2Tests(unittest.TestCase):
         self.assertFalse(exact["result"]["native_intermediate_overflow_observed"])
 
     def test_independent_matrix_profiles_and_schema_do_not_claim_native_execution(self):
+        if run_in_locked_environment(self):
+            return
+        import jsonschema
         schema = json.loads(files("permansson_app").joinpath("data/schemas/external_arithmetic.v2.schema.json").read_text())
         jsonschema.Draft202012Validator.check_schema(schema)
         validator = jsonschema.Draft202012Validator(schema)

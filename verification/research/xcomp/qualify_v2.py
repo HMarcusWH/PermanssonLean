@@ -444,6 +444,24 @@ class _Result(unittest.TextTestResult):
             self.outcomes[test.id()] = "FAIL"
 
 
+def _load_exact_control(name):
+    """Refuse unittest's synthetic _FailedTest and any substituted test ID."""
+    loader = unittest.TestLoader()
+    loaded = loader.loadTestsFromName(name)
+    require(not loader.errors, "mandatory control load failed: " + name + "\n" + "\n".join(loader.errors))
+    def flatten(suite):
+        for item in suite:
+            if isinstance(item, unittest.TestSuite):
+                yield from flatten(item)
+            else:
+                yield item
+    methods = list(flatten(loaded))
+    require(len(methods) == 1 and isinstance(methods[0], unittest.TestCase)
+            and type(methods[0]).__name__ != "_FailedTest" and methods[0].id() == name,
+            "mandatory method not uniquely discovered: " + name)
+    return methods[0]
+
+
 def execute_controls(frozen):
     """Run every frozen method once; skips and unexpected successes cannot pass."""
     require(type(frozen) is FrozenSelection, "pre-run freeze required")
@@ -472,9 +490,7 @@ def execute_controls(frozen):
                 actual_path = module_spec.origin if module_spec is not None else None
             require(actual_path is not None and Path(actual_path).resolve() == expected_path,
                     "shadow or ambient control module: " + module_name)
-            loaded = unittest.defaultTestLoader.loadTestsFromName(name)
-            require(loaded.countTestCases() == 1, "mandatory method not uniquely discovered: " + name)
-            suite.addTests(loaded)
+            suite.addTest(_load_exact_control(name))
         result = unittest.TextTestRunner(stream=log, verbosity=2, resultclass=_Result).run(suite)
     records = [{"test_id": name, "status": result.outcomes.get(name, "MISSING")}
                for name in tests if name not in {r["test_id"] for r in omitted}] + omitted

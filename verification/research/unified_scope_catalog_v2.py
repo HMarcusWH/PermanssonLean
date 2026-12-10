@@ -118,12 +118,12 @@ def write(name, value):
     (AREA / name).write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
 
 
-def discover():
+def discover(*, python=None):
     result = {}
     with tempfile.TemporaryDirectory(prefix="permansson-scope-discovery-") as temporary:
         for area in q.AREAS:
             path = Path(temporary) / (area + ".json")
-            subprocess.run([sys.executable, "-B", "-m", q.__name__, "_suite", "--area", area,
+            subprocess.run([str(python or sys.executable), "-B", "-m", q.__name__, "_suite", "--area", area,
                             "--output", str(path)], cwd=ROOT, check=True, timeout=300)
             result[area] = json.loads(path.read_bytes())["methods"]
     return result
