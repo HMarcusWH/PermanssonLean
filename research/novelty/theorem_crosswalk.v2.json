@@ -1,7 +1,7 @@
 {
   "format": "Permansson.Novelty.TheoremCrosswalk.v2",
   "status": "COMPLETE_INVENTORY_TARGETED_COMPARISONS_WITH_EXPLICIT_OPEN_ROWS",
-  "catalog_sha256": "c93739eae897726f6ebb78691d855bda648061c7d055e859076a7cabb66b5375",
+  "catalog_sha256": "e0379fbbf1c56353958a3048d93ecd44e0e28a3fae7ee5fde1694c0127562a11",
   "literature_sha256": "96b27ff5023816dc886f37ec8067ba5daa0e182e9fa75db52a2b688341476d36",
   "comparisons": {
     "intervention_transport": {
@@ -3743,7 +3743,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.historyAtoms",
       "literal_kind": "def",
-      "literal_statement_sha256": "651eea0ab6ecbc85a626c4a69ef08dc369c7c4932403fd747737043b33d7a5c8",
+      "literal_statement_sha256": "784849226d50712f8bed399fb682f86efe66a19d3f0014f25667bf7332974039",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3755,7 +3755,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.historyRow",
       "literal_kind": "def",
-      "literal_statement_sha256": "f42c1eb91bcae0d955088eafdee885497bc9839f358270e80dc2e532b2f2e909",
+      "literal_statement_sha256": "5a8fea9d1eb3273d2053a475a77f01bc8488a2fa6f0eed6a223dab7bd3e3b8ce",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3767,7 +3767,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.history_atom",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "be597e71529abb5bd78af89530bedd5819ee52ac73038a0dd9c08b75ff0ff0d9",
+      "literal_statement_sha256": "62c087e8bb91e1e3b66e1a9c0519de08dc5dbf7d01aa540501060a5a6e747939",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3779,7 +3779,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.null_history_has_no_row",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "a61a05b4a251d6311acaac51fc8c9d20dfa0bf56f147c6ae1cfab85831717244",
+      "literal_statement_sha256": "0d8dcf2098869b909148ae553589b0c550205cb72a2ece91bf1301bbeee68e90",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3791,7 +3791,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.conditional_readout",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "bf7fd326e6ac329c544865d88a4330803fecd5fdc0b894da31c24d19c1e596c5",
+      "literal_statement_sha256": "9e3a8e65604b9244ebd622e6793eb6e4340773f3bfad80b026a060ce43065ff1",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3803,7 +3803,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.equal_history_posteriors",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "e5fcd3dbe4b828c3a2c68249ef5fb855373965be2c0479ab2025b4b9d6c590c6",
+      "literal_statement_sha256": "caa3d3a10f21f4980501681c28a4fef75f4b5586c4cfbabcce3eaf5ad8ccd350",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -3815,7 +3815,7 @@
     {
       "statement_id": "candidate_source/PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean#PermanssonResearch.Compatibility.HistoryLawV2.actual_history_posterior",
       "literal_kind": "theorem",
-      "literal_statement_sha256": "f8dd608514ff1cb30e44110be40d32b97c6ecc30643f2e311e02b7c94bc48693",
+      "literal_statement_sha256": "07eb51ac5cd4ea5e54f20ebc09badc87fd6d038f7220dd07a9038f9ea261f4c3",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],

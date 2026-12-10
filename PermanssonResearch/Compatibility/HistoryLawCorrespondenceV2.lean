@@ -84,8 +84,28 @@ theorem actual_history_posterior (model : Model Z C O)
     (∫ q, (if Samples.observable history.length q.2 = history then (1 : ℝ) else 0)
       ∂(model.chronologicalLaw history.length time prior
         (policy.unfold history.length time past)).pmf.toMeasure) =
-      (model.filter time prior history).weight endpoint :=
-  model.actual_history_conditional policy time past prior history endpoint positive
+      (model.filter time prior history).weight endpoint := by
+  -- The provider uses classical endpoint decidability, whereas this section
+  -- also has a supplied DecidableEq Z. Transport the indicator pointwise.
+  have hnum :
+      (fun q : Z × Samples Z C O history.length =>
+        if Samples.observable history.length q.2 = history ∧
+          Model.terminal history.length q.1 q.2 = endpoint then (1 : ℝ) else 0) =
+      (fun q : Z × Samples Z C O history.length =>
+        @ite ℝ (Samples.observable history.length q.2 = history ∧
+          Model.terminal history.length q.1 q.2 = endpoint)
+          (@instDecidableAnd
+            (Samples.observable history.length q.2 = history)
+            (Model.terminal history.length q.1 q.2 = endpoint)
+            (inferInstance : Decidable (Samples.observable history.length q.2 = history))
+            (Classical.propDecidable _)) 1 0) := by
+    funext q
+    by_cases h : Samples.observable history.length q.2 = history ∧
+        Model.terminal history.length q.1 q.2 = endpoint
+    · simp only [if_pos h]
+    · simp only [if_neg h]
+  rw [hnum]
+  exact model.actual_history_conditional policy time past prior history endpoint positive
 
 end ActualChronologicalLaw
 

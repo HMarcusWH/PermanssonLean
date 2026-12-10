@@ -153,7 +153,20 @@ class SuccessorDispatchV2Tests(unittest.TestCase):
             self.assertEqual(report["enforcement"], "single_worker_no_fork")
             self.assertTrue(run(request, replay, output)["verified_prior"])
             self.assertEqual(replay.read_bytes(), output.read_bytes())
-            self.assertEqual({p.name for p in root.iterdir()}, {"request", "result", "replay"})
+            self.assertFalse(report["verified_prior"])
+            invalid, rejected = root / "invalid-prior", root / "rejected"
+            for value in (b"null", b"[]", b'"receipt"', b"0", b"false"):
+                with self.subTest(prior=value):
+                    invalid.write_bytes(value)
+                    with self.assertRaisesRegex(ValueError, "prior receipt must be a JSON object"):
+                        run(request, rejected, invalid)
+                    self.assertFalse(rejected.exists())
+                    self.assertEqual(output.read_bytes(), replay.read_bytes())
+            invalid.write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "prior receipt has a different subject"):
+                run(request, rejected, invalid)
+            self.assertFalse(rejected.exists())
+            self.assertEqual({p.name for p in root.iterdir()}, {"request", "result", "replay", "invalid-prior"})
 
     def test_exhausted_output_limit_leaves_no_receipt(self):
         with tempfile.TemporaryDirectory() as folder:

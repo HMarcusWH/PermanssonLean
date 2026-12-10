@@ -170,6 +170,8 @@ def worker(request, expected):
     raw = read_file(Path(request), MAX_BYTES)
     prior = strict_loads(read_file(Path(expected), RECEIPT_LIMIT),
                          max_bytes=RECEIPT_LIMIT) if expected else None
+    if expected and type(prior) is not dict:
+        raise ValueError("prior receipt must be a JSON object")
     data = canonical_bytes(compute(raw, prior)) + b"\n"
     if len(data) > RECEIPT_LIMIT:
         raise ValueError("candidate result exceeds output budget")
