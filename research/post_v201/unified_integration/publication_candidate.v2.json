@@ -395,12 +395,12 @@
   "source_catalogs": [
     {
       "path": "research/novelty/statement_catalog.v2.json",
-      "sha256": "d618b8d3720330879324d9891716388c931a6917d10884392241ebaa1c41be64",
+      "sha256": "8ba8ee61c59ae213cb35e5dba9d17fa513000480793ada8c10ae7f113fc8146f",
       "bytes": 1010623
     },
     {
       "path": "research/novelty/theorem_crosswalk.v2.json",
-      "sha256": "77054577074ba60f4b815bd6b9d52587b7dfefd3d4af1eafbbe517a2685d82f1",
+      "sha256": "a08e5b8614f7762bdada4caa0d4c6be4e07e810be61406a44f34d7ef8ca729d5",
       "bytes": 341828
     },
     {
@@ -415,12 +415,12 @@
     },
     {
       "path": "paper2/next-edition-candidate/indices/source_crosswalk.json",
-      "sha256": "cbda4d62dfaec1f065808780ce3bee8e0acf2425bc5ae698f9844afae4f275e3",
+      "sha256": "f94ca04bc12cb11279eb3c5389cd43908d4ba5ed74e1327c12f42111fd905050",
       "bytes": 569702
     },
     {
       "path": "docs/reference/next-edition-candidate/source_catalog.json",
-      "sha256": "567727cce09e55bbc64500d792f288305cab54f3977851f68349ef64ec91cae6",
+      "sha256": "cec9b21dc70809394028723542d6560862ad39cb9374b8ef4df3a6007de41215",
       "bytes": 228926
     },
     {

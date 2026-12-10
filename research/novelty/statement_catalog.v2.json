@@ -11399,7 +11399,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.historyAtoms",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
+        "sha256": "180553006b39554a7b6237a801ed1b18a0931980fe19a106bc130bcda292eb72",
         "line": 22
       },
       "literal_declaration_opening": "def historyAtoms (xs : List (A × ℕ)) (history : A → H) (h : H) : List (A × ℕ) :=",
@@ -11418,7 +11418,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.historyRow",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
+        "sha256": "180553006b39554a7b6237a801ed1b18a0931980fe19a106bc130bcda292eb72",
         "line": 27
       },
       "literal_declaration_opening": "noncomputable def historyRow (xs : List (A × ℕ)) (history : A → H) (h : H)",
@@ -11437,7 +11437,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.history_atom",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
+        "sha256": "180553006b39554a7b6237a801ed1b18a0931980fe19a106bc130bcda292eb72",
         "line": 31
       },
       "literal_declaration_opening": "theorem history_atom (xs : List (A × ℕ)) (history : A → H) (h : H)",
@@ -11456,7 +11456,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.null_history_has_no_row",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
+        "sha256": "180553006b39554a7b6237a801ed1b18a0931980fe19a106bc130bcda292eb72",
         "line": 39
       },
       "literal_declaration_opening": "theorem null_history_has_no_row (xs : List (A × ℕ)) (history : A → H) (h : H)",
@@ -11475,7 +11475,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.conditional_readout",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
+        "sha256": "180553006b39554a7b6237a801ed1b18a0931980fe19a106bc130bcda292eb72",
         "line": 45
       },
       "literal_declaration_opening": "theorem conditional_readout (xs : List (A × ℕ)) (history : A → H) (h : H)",
@@ -11494,7 +11494,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.equal_history_posteriors",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
+        "sha256": "180553006b39554a7b6237a801ed1b18a0931980fe19a106bc130bcda292eb72",
         "line": 58
       },
       "literal_declaration_opening": "theorem equal_history_posteriors (xs ys : List (A × ℕ)) (history : A → H) (h : H)",
@@ -11513,7 +11513,7 @@
       "title": "PermanssonResearch.Compatibility.HistoryLawV2.actual_history_posterior",
       "source": {
         "path": "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
-        "sha256": "35fe4fffebcc0869ed3c077605ef7bdf5b0866494c13909d1bd49db9500349c8",
+        "sha256": "180553006b39554a7b6237a801ed1b18a0931980fe19a106bc130bcda292eb72",
         "line": 76
       },
       "literal_declaration_opening": "theorem actual_history_posterior (model : Model Z C O)",
@@ -11532,7 +11532,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.History",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
         "line": 17
       },
       "literal_declaration_opening": "abbrev History (ns nx T : ℕ) := (i : Finset.Iic T) → State ns nx",
@@ -11551,7 +11551,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.transition_pair",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
         "line": 19
       },
       "literal_declaration_opening": "theorem transition_pair (w : FiniteWorldInput ns nx na) (y : State ns nx) (T : ℕ) :",
@@ -11570,7 +11570,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.prefixPair",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
         "line": 67
       },
       "literal_declaration_opening": "private def prefixPair {ns nx : ℕ} (T : ℕ) :",
@@ -11589,7 +11589,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.prefixPair_injective",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
         "line": 73
       },
       "literal_declaration_opening": "private theorem prefixPair_injective {ns nx : ℕ} (T : ℕ) :",
@@ -11608,7 +11608,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.singleton_succ",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
         "line": 89
       },
       "literal_declaration_opening": "theorem singleton_succ (input : FiniteWorldInput ns nx na) (y : State ns nx) (T : ℕ)",
@@ -11627,7 +11627,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.weight",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
         "line": 141
       },
       "literal_declaration_opening": "def weight (w : FiniteWorldInput ns nx na) : (T : ℕ) → History ns nx T → ℚ",
@@ -11646,7 +11646,7 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.weight_nonneg",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
         "line": 147
       },
       "literal_declaration_opening": "theorem weight_nonneg (w : FiniteWorldInput ns nx na) (T : ℕ) (h : History ns nx T) :",
@@ -11665,8 +11665,8 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.atom_weight",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
-        "line": 153
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
+        "line": 155
       },
       "literal_declaration_opening": "theorem atom_weight (w : FiniteWorldInput ns nx na) (y : State ns nx) :",
       "complete_source_is_authoritative": true,
@@ -11684,8 +11684,8 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.value",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
-        "line": 185
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
+        "line": 198
       },
       "literal_declaration_opening": "def value (w : FiniteWorldInput ns nx na) (T : ℕ) (f : History ns nx T → ℚ)",
       "complete_source_is_authoritative": true,
@@ -11703,8 +11703,8 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.property",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
-        "line": 189
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
+        "line": 202
       },
       "literal_declaration_opening": "noncomputable def property (T : ℕ) (f : History ns nx T → ℚ)",
       "complete_source_is_authoritative": true,
@@ -11722,8 +11722,8 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.actual_value",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
-        "line": 196
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
+        "line": 209
       },
       "literal_declaration_opening": "theorem actual_value (w : FiniteWorldInput ns nx na) (T : ℕ) (f : History ns nx T → ℚ)",
       "complete_source_is_authoritative": true,
@@ -11741,8 +11741,8 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.effect",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
-        "line": 210
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
+        "line": 223
       },
       "literal_declaration_opening": "def effect (w v : FiniteWorldInput ns nx na) (ok : w.feasible = v.feasible)",
       "complete_source_is_authoritative": true,
@@ -11760,8 +11760,8 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.actual_effect",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
-        "line": 214
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
+        "line": 227
       },
       "literal_declaration_opening": "theorem actual_effect (w v : FiniteWorldInput ns nx na) (ok : w.feasible = v.feasible)",
       "complete_source_is_authoritative": true,
@@ -11779,8 +11779,8 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.Subject",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
-        "line": 228
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
+        "line": 241
       },
       "literal_declaration_opening": "structure Subject (ns nx m n : ℕ) where",
       "complete_source_is_authoritative": true,
@@ -11798,8 +11798,8 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.Premises",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
-        "line": 242
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
+        "line": 255
       },
       "literal_declaration_opening": "def Premises (s : Subject ns nx m n) : Prop := Checks s.rows ∧",
       "complete_source_is_authoritative": true,
@@ -11817,8 +11817,8 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.Guarantee",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
-        "line": 250
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
+        "line": 263
       },
       "literal_declaration_opening": "def Guarantee (s : Subject ns nx m n) : Prop :=",
       "complete_source_is_authoritative": true,
@@ -11836,8 +11836,8 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.r6Edge",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
-        "line": 259
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
+        "line": 272
       },
       "literal_declaration_opening": "theorem r6Edge (s : Subject ns nx m n) :",
       "complete_source_is_authoritative": true,
@@ -11855,8 +11855,8 @@
       "title": "PermanssonResearch.Composition.FiniteMarkedPathPortV2.checked_port",
       "source": {
         "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
-        "sha256": "2852a7de1c29030dd6775fadb3a4c7dfbc9706113ec88db56a766b247c30d1d2",
-        "line": 278
+        "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e",
+        "line": 291
       },
       "literal_declaration_opening": "theorem checked_port (s : Subject ns nx m n) (h : decide (Premises s) = true) : Guarantee s :=",
       "complete_source_is_authoritative": true,
@@ -12406,7 +12406,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.endpointLaw",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 18
       },
       "literal_declaration_opening": "noncomputable def endpointLaw (w : FiniteWorldInput ns nx na) (r : PositiveRate) (t : ℝ)",
@@ -12425,7 +12425,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.endpointValue",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 29
       },
       "literal_declaration_opening": "noncomputable def endpointValue (w : FiniteWorldInput ns nx na) (r : PositiveRate) (t : ℝ)",
@@ -12444,7 +12444,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.endpointValue_eq",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 32
       },
       "literal_declaration_opening": "theorem endpointValue_eq (w : FiniteWorldInput ns nx na) (r : PositiveRate) {t : ℝ}",
@@ -12463,7 +12463,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.endpointPartial",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 42
       },
       "literal_declaration_opening": "noncomputable def endpointPartial (w : FiniteWorldInput ns nx na) (g : State ns nx → ℝ)",
@@ -12482,7 +12482,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.actual_endpoint_enclosure",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 46
       },
       "literal_declaration_opening": "theorem actual_endpoint_enclosure (w : FiniteWorldInput ns nx na) (r : PositiveRate)",
@@ -12501,7 +12501,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.killedValue",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 71
       },
       "literal_declaration_opening": "noncomputable def killedValue (w : FiniteWorldInput ns nx na) (r : PositiveRate) (t : ℝ)",
@@ -12520,7 +12520,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.mixture",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 77
       },
       "literal_declaration_opening": "noncomputable def mixture {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]",
@@ -12539,7 +12539,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.mixture_probability",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 81
       },
       "literal_declaration_opening": "theorem mixture_probability {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]",
@@ -12558,7 +12558,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.mixture_integral",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 94
       },
       "literal_declaration_opening": "theorem mixture_integral {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]",
@@ -12577,7 +12577,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.mixture_event",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 104
       },
       "literal_declaration_opening": "theorem mixture_event {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]",
@@ -12596,7 +12596,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.weighted_enclosure",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 115
       },
       "literal_declaration_opening": "theorem weighted_enclosure {ι : Type*} [Fintype ι] (p : ι → ℚ) (hp : ∀ i, 0 ≤ p i)",
@@ -12615,7 +12615,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.absLower",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 123
       },
       "literal_declaration_opening": "noncomputable def absLower (l u : ℝ) : ℝ := if u < 0 then -u else if 0 < l then l else 0",
@@ -12634,7 +12634,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.absUpper",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 124
       },
       "literal_declaration_opening": "noncomputable def absUpper (l u : ℝ) : ℝ := max |l| |u|",
@@ -12653,7 +12653,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.absolute_enclosure",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 126
       },
       "literal_declaration_opening": "theorem absolute_enclosure {v l u : ℝ} (hl : l ≤ v) (hu : v ≤ u) :",
@@ -12672,7 +12672,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.difference_enclosure",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 143
       },
       "literal_declaration_opening": "theorem difference_enclosure {a b la ua lb ub : ℝ}",
@@ -12691,7 +12691,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.minimum",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 148
       },
       "literal_declaration_opening": "noncomputable def minimum {ι : Type*} (f : ι → ℝ) : ℝ := sInf (Set.range f)",
@@ -12710,7 +12710,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.minimum_bounds",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 150
       },
       "literal_declaration_opening": "theorem minimum_bounds {ι : Type*} [Nonempty ι] {f : ι → ℝ} {lo hi : ℝ}",
@@ -12729,7 +12729,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.two_actual_legs",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 158
       },
       "literal_declaration_opening": "theorem two_actual_legs {b j b' j' eB eJ m : ℝ}",
@@ -12748,7 +12748,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.Subject",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 169
       },
       "literal_declaration_opening": "structure Subject (ι : Type*) where",
@@ -12767,7 +12767,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.Premises",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 180
       },
       "literal_declaration_opening": "def Premises {ι : Type*} (s : Subject ι) : Prop :=",
@@ -12786,7 +12786,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.Guarantee",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 187
       },
       "literal_declaration_opening": "def Guarantee {ι : Type*} (s : Subject ι) : Prop :=",
@@ -12805,7 +12805,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.r7Edge",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 193
       },
       "literal_declaration_opening": "theorem r7Edge {ι : Type*} [Nonempty ι] (s : Subject ι) :",
@@ -12824,7 +12824,7 @@
       "title": "PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2.checked_port",
       "source": {
         "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
-        "sha256": "c1e40fb3476c2947a24dbf397e62be4c52e5ecb8e427f7cd25e445f8a0c79a9d",
+        "sha256": "d3485fdff9dca1b03f847aed8811ba9fc160dd6001af9ccffba1b442397bf2dd",
         "line": 203
       },
       "literal_declaration_opening": "theorem checked_port {ι : Type*} [Nonempty ι] (s : Subject ι) (h : Premises s) : Guarantee s :=",
