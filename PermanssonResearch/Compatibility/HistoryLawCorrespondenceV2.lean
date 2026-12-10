@@ -76,7 +76,7 @@ history under the same chronological process, not a product of marginals. -/
 theorem actual_history_posterior (model : Model Z C O)
     (policy : ObservationPolicy C O) (time : ℕ) (past : List (C × O))
     (prior : Distribution Z) (history : List (C × O)) (endpoint : Z)
-    (positive : actionWeight policy time past history * model.likelihood time prior history ≠ 0) :
+    (positive : Model.actionWeight policy time past history * model.likelihood time prior history ≠ 0) :
     (∫ q, (if Samples.observable history.length q.2 = history ∧
       Model.terminal history.length q.1 q.2 = endpoint then (1 : ℝ) else 0)
       ∂(model.chronologicalLaw history.length time prior

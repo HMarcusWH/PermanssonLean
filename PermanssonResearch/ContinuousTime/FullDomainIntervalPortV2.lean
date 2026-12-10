@@ -10,7 +10,7 @@ computed outward from these actual enclosures; a conditional TV expression is
 not substituted for a checked comparison. -/
 namespace PermanssonResearch.ContinuousTime.FullDomainIntervalPortV2
 open MeasureTheory ProbabilityTheory PermanssonLean PermanssonResearch
-open ApplicationBridge EquilibriumTransportReceipt Composition
+open ApplicationBridge EquilibriumTransportReceipt _root_.PermanssonResearch.Composition
 open scoped ENNReal BigOperators
 set_option autoImplicit false
 variable {ns nx na : ℕ}
@@ -55,18 +55,18 @@ theorem actual_endpoint_enclosure (w : FiniteWorldInput ns nx na) (r : PositiveR
       b * min 1 (expUpper (r.val*t) N * expTail (r.val*t) N)) ≤ hi) :
     lo ≤ endpointValue w r t g y ∧ endpointValue w r t g y ≤ hi := by
   classical
-  have at (K : Matrix (State ns nx) (State ns nx) ℝ) :
+  have h_point_expectation (K : Matrix (State ns nx) (State ns nx) ℝ) :
       expectation (fun i => if i = y then 1 else 0) K g = K.mulVec g y := by
     simp [expectation, Matrix.mulVec, dotProduct]
   have hpartial : scorePartial (r.val*t) N (fun i => if i = y then 1 else 0)
       (typedMatrix w) g = endpointPartial w g y (r.val*t) N := by
-    simp [scorePartial, endpointPartial, at]
+    simp [scorePartial, endpointPartial, h_point_expectation]
   rw [endpointValue_eq w r ht g y]
   have bounds := finite_score_enclosure (mul_nonneg r.pos.le ht) ha hb N h
     (fun i => if i = y then 1 else 0) (typedMatrix w) g (typed_stochastic w)
     (by intro i; split <;> norm_num) (by simp) hga hgb
     (by simpa only [hpartial] using hlo) (by simpa only [hpartial] using hhi)
-  simpa only [at] using bounds
+  simpa only [h_point_expectation] using bounds
 
 noncomputable def killedValue (w : FiniteWorldInput ns nx na) (r : PositiveRate) (t : ℝ)
     (Q : Finset (State ns nx)) (y : State ns nx) : ℝ :=
@@ -161,8 +161,8 @@ theorem two_actual_legs {b j b' j' eB eJ m : ℝ}
   have triangle : |b-j| ≤ |b-b'| + |b'-j'| + |j'-j| := by
     calc
       |b-j| = |(b-b') + (b'-j') + (j'-j)| := by congr 1; ring
-      _ ≤ |(b-b') + (b'-j')| + |j'-j| := abs_add _ _
-      _ ≤ |b-b'| + |b'-j'| + |j'-j| := by linarith [abs_add (b-b') (b'-j')]
+      _ ≤ |(b-b') + (b'-j')| + |j'-j| := abs_add_le _ _
+      _ ≤ |b-b'| + |b'-j'| + |j'-j| := by linarith [abs_add_le (b-b') (b'-j')]
   rw [abs_sub_comm j' j] at triangle
   linarith
 

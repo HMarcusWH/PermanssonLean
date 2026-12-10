@@ -140,7 +140,7 @@ theorem singleton_succ (input : FiniteWorldInput ns nx na) (y : State ns nx) (T 
 
 def weight (w : FiniteWorldInput ns nx na) : (T : ℕ) → History ns nx T → ℚ
   | 0, _ => 1
-  | T+1, h => weight w T (Preorder.frestrictLe₂ T.le_succ h) *
+  | T+1, h => weight w T (Preorder.frestrictLe₂ (π := fun _ : ℕ => State ns nx) T.le_succ h) *
       w.inducedAtom (h ⟨T, Finset.mem_Iic.mpr T.le_succ⟩)
         (h ⟨T+1, Finset.mem_Iic.mpr le_rfl⟩)
 
@@ -148,7 +148,9 @@ theorem weight_nonneg (w : FiniteWorldInput ns nx na) (T : ℕ) (h : History ns 
     0 ≤ weight w T h := by
   induction T with
   | zero => simp [weight]
-  | succ T ih => exact mul_nonneg (ih _) (w.inducedAtom_nonneg _ _)
+  | succ T ih =>
+      rw [weight]
+      exact mul_nonneg (ih _) (w.inducedAtom_nonneg _ _)
 
 theorem atom_weight (w : FiniteWorldInput ns nx na) (y : State ns nx) :
     ∀ (T : ℕ) (h : History ns nx T),
@@ -169,7 +171,14 @@ theorem atom_weight (w : FiniteWorldInput ns nx na) (y : State ns nx) :
           have hi : i = ⟨0, Finset.mem_Iic.mpr (Nat.zero_le 0)⟩ :=
             Subtype.ext (Nat.eq_zero_of_le_zero (Finset.mem_Iic.mp i.property))
           rw [hi]; exact hh
-      simp [weight, eq, eq_comm]
+      by_cases hh : h = ProbabilitySupport.singletonPrefix y
+      · have hy := eq.mp hh
+        rw [if_pos hy, hh]
+        simp [weight]
+      · have hy : h ⟨0, Finset.mem_Iic.mpr (Nat.zero_le 0)⟩ ≠ y :=
+          fun h0 => hh (eq.mpr h0)
+        rw [if_neg hy]
+        simp [Pi.single_apply, hh, Ne.symm hh]
   | succ T ih =>
       intro h
       rw [singleton_succ, ih, weight]
@@ -178,8 +187,12 @@ theorem atom_weight (w : FiniteWorldInput ns nx na) (y : State ns nx) :
           h ⟨0, Finset.mem_Iic.mpr (Nat.zero_le (T+1))⟩ := rfl
       rw [hz]
       by_cases hy : h ⟨0, Finset.mem_Iic.mpr (Nat.zero_le (T+1))⟩ = y
-      · simp only [hy, if_true, Rat.cast_mul]
-        exact (ENNReal.ofReal_mul (by exact_mod_cast weight_nonneg w T _)).symm
+      · have hnonneg : 0 ≤ (weight w T
+            (Preorder.frestrictLe₂ (π := fun _ : ℕ => State ns nx) T.le_succ h) : ℝ) := by
+          exact_mod_cast weight_nonneg w T
+            (Preorder.frestrictLe₂ (π := fun _ : ℕ => State ns nx) T.le_succ h)
+        simp only [hy, ite_true, Rat.cast_mul]
+        exact (ENNReal.ofReal_mul hnonneg).symm
       · simp [hy]
 
 def value (w : FiniteWorldInput ns nx na) (T : ℕ) (f : History ns nx T → ℚ)
@@ -276,6 +289,6 @@ theorem r6Edge (s : Subject ns nx m n) :
         d.horizon (property d.horizon d.score d.nonneg d.le_one)).2.2
 
 theorem checked_port (s : Subject ns nx m n) (h : decide (Premises s) = true) : Guarantee s :=
-  (exactLink_transport (r6Edge s)).implication (of_decide_eq_true h)
+  (exactLink_transport (r6Edge s)).implication (show Premises s from of_decide_eq_true h)
 
 end PermanssonResearch.Composition.FiniteMarkedPathPortV2
