@@ -571,7 +571,14 @@
       "optional_research": false,
       "package": "I05",
       "requirement": "two workers individually below but jointly above limit",
-      "scope": "Standalone privileged static-ELF kernel probes are implemented but require actual host execution. Supporting unit tests establish only their stated subsets. Whole-run accounting, dynamic providers and admission remain unqualified.",
+      "runtime_kernel_harness": {
+        "control_id": "I05.D01",
+        "execution": "DETACHED_REAL_KERNEL_OBSERVATION_REQUIRED",
+        "path": "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "production_admitted": false,
+        "qualified_by_default_test_discovery": false
+      },
+      "scope": "Standalone privileged probes cover the runtime supervisor inside the enclosing whole-run domain. They require detached real-host execution; default-suite tests support source contracts only. Actual kernel enforcement, provider replay and backend admission remain unqualified.",
       "standalone_candidate_probe": {
         "broader_I05_gate_satisfied": false,
         "controls": [
@@ -604,7 +611,14 @@
       "optional_research": false,
       "package": "I05",
       "requirement": "child survives cancellation",
-      "scope": "Standalone privileged static-ELF kernel probes are implemented but require actual host execution. Supporting unit tests establish only their stated subsets. Whole-run accounting, dynamic providers and admission remain unqualified.",
+      "runtime_kernel_harness": {
+        "control_id": "I05.D02",
+        "execution": "DETACHED_REAL_KERNEL_OBSERVATION_REQUIRED",
+        "path": "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "production_admitted": false,
+        "qualified_by_default_test_discovery": false
+      },
+      "scope": "Standalone privileged probes cover the runtime supervisor inside the enclosing whole-run domain. They require detached real-host execution; default-suite tests support source contracts only. Actual kernel enforcement, provider replay and backend admission remain unqualified.",
       "standalone_candidate_probe": {
         "broader_I05_gate_satisfied": false,
         "controls": [
@@ -643,7 +657,14 @@
       "optional_research": false,
       "package": "I05",
       "requirement": "child process attempts forbidden expansion",
-      "scope": "Standalone privileged static-ELF kernel probes are implemented but require actual host execution. Supporting unit tests establish only their stated subsets. Whole-run accounting, dynamic providers and admission remain unqualified.",
+      "runtime_kernel_harness": {
+        "control_id": "I05.D03",
+        "execution": "DETACHED_REAL_KERNEL_OBSERVATION_REQUIRED",
+        "path": "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "production_admitted": false,
+        "qualified_by_default_test_discovery": false
+      },
+      "scope": "Standalone privileged probes cover the runtime supervisor inside the enclosing whole-run domain. They require detached real-host execution; default-suite tests support source contracts only. Actual kernel enforcement, provider replay and backend admission remain unqualified.",
       "standalone_candidate_probe": {
         "broader_I05_gate_satisfied": false,
         "controls": [
@@ -675,7 +696,14 @@
       "optional_research": false,
       "package": "I05",
       "requirement": "nested budget reset",
-      "scope": "Standalone privileged static-ELF kernel probes are implemented but require actual host execution. Supporting unit tests establish only their stated subsets. Whole-run accounting, dynamic providers and admission remain unqualified.",
+      "runtime_kernel_harness": {
+        "control_id": "I05.D04",
+        "execution": "DETACHED_REAL_KERNEL_OBSERVATION_REQUIRED",
+        "path": "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "production_admitted": false,
+        "qualified_by_default_test_discovery": false
+      },
+      "scope": "Standalone privileged probes cover the runtime supervisor inside the enclosing whole-run domain. They require detached real-host execution; default-suite tests support source contracts only. Actual kernel enforcement, provider replay and backend admission remain unqualified.",
       "standalone_candidate_probe": {
         "broader_I05_gate_satisfied": false,
         "controls": [
@@ -713,7 +741,14 @@
       "optional_research": false,
       "package": "I05",
       "requirement": "combined output overflow",
-      "scope": "Standalone privileged static-ELF kernel probes are implemented but require actual host execution. Supporting unit tests establish only their stated subsets. Whole-run accounting, dynamic providers and admission remain unqualified.",
+      "runtime_kernel_harness": {
+        "control_id": "I05.D05",
+        "execution": "DETACHED_REAL_KERNEL_OBSERVATION_REQUIRED",
+        "path": "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "production_admitted": false,
+        "qualified_by_default_test_discovery": false
+      },
+      "scope": "Standalone privileged probes cover the runtime supervisor inside the enclosing whole-run domain. They require detached real-host execution; default-suite tests support source contracts only. Actual kernel enforcement, provider replay and backend admission remain unqualified.",
       "standalone_candidate_probe": {
         "broader_I05_gate_satisfied": false,
         "controls": [

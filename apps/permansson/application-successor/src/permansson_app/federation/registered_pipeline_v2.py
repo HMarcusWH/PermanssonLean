@@ -431,16 +431,20 @@ def observe_registered_pipeline(profile_id, request, provision, limits=None, can
         require(run.accounting["output_bytes"] + len(raw) <= limits.output_bytes,
                 "AGGREGATE_EXHAUSTED", "stage streams plus final envelope exceed one output budget")
         return raw
-    raw, enclosing = run_contained(execute, delegation=provision.delegation, limits=limits,
-                                  cancellation_fd=cancellation_fd, publication=publication)
-    # This decoder is fed only by the retained pipe from our stopped, attached
-    # receiver child. It is not a public provider-evidence deserializer.
-    value = strict_loads(raw, max_bytes=limits.output_bytes)
-    fields = {name: base64.b64decode(value[name], validate=True) for name in byte_fields}
-    used = {name: base64.b64decode(data, validate=True) for name, data in value["used"].items()}
-    accounting = {"stages": value["accounting"], "enclosing": enclosing,
-                  "combined_output_bytes": value["accounting"]["output_bytes"] + enclosing["output_bytes"],
-                  "aggregate_enforcement_qualified": False, "release_authorized": False}
-    return PipelineRun(value["profile_id"], fields["request"], fields["candidate"], value["mode"],
-        fields["goal"], fields["subject"], fields["result"], fields["evidence"], fields["log"],
-        value["environment"], used, accounting, fields["reference"], fields["native_policy"], value["reference_execution"])
+    def decode_result(raw, enclosing):
+        # Only the retained pipe from our stopped, attached receiver child feeds
+        # this fixed decoder. Materialization remains inside final host resource
+        # accounting and precedes any externally visible publication.
+        value = strict_loads(raw, max_bytes=limits.output_bytes)
+        fields = {name: base64.b64decode(value[name], validate=True) for name in byte_fields}
+        used = {name: base64.b64decode(data, validate=True) for name, data in value["used"].items()}
+        accounting = {"stages": value["accounting"], "enclosing": enclosing,
+                      "combined_output_bytes": value["accounting"]["output_bytes"] + enclosing["output_bytes"],
+                      "aggregate_enforcement_qualified": False, "release_authorized": False}
+        return PipelineRun(value["profile_id"], fields["request"], fields["candidate"], value["mode"],
+            fields["goal"], fields["subject"], fields["result"], fields["evidence"], fields["log"],
+            value["environment"], used, accounting, fields["reference"], fields["native_policy"], value["reference_execution"])
+    decoded, _ = run_contained(execute, delegation=provision.delegation, limits=limits,
+                              cancellation_fd=cancellation_fd, publication=publication,
+                              receiver_decode=decode_result)
+    return decoded

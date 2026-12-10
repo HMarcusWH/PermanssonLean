@@ -37,6 +37,7 @@ class UnifiedScopeCatalogTests(unittest.TestCase):
         for ident in [f"I05.D{i:02d}" for i in range(1, 6)]:
             self.assertEqual(rows[ident]["actual_tests"], [])
             self.assertEqual(rows[ident]["status"], "REQUIRES_REAL_KERNEL_INFRASTRUCTURE")
+            self.assertEqual(rows[ident]["runtime_kernel_harness"], s.kernel_harness_mapping(ident))
         for package in ("I28", "I29"):
             for i in range(1, 5):
                 row = rows[f"{package}.D{i:02d}"]
@@ -46,6 +47,17 @@ class UnifiedScopeCatalogTests(unittest.TestCase):
                 self.assertFalse(row["independent_acceptance"])
         changed = deepcopy(self.crosswalk); changed["rows"][0]["independent_acceptance"] = True
         with self.assertRaises(ValueError): s.check_controls(self.work, changed, self.methods)
+
+    def test_kernel_harness_cannot_be_removed_rebound_or_promoted_by_default_tests(self):
+        for field, value in (("control_id", "I05.D99"),
+                             ("path", "verification/research/test_provider_process_tree.py"),
+                             ("qualified_by_default_test_discovery", True),
+                             ("production_admitted", True)):
+            changed = deepcopy(self.crosswalk)
+            row = next(r for r in changed["rows"] if r["id"] == "I05.D01")
+            row["runtime_kernel_harness"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                s.check_controls(self.work, changed, self.methods)
 
 
 if __name__ == "__main__":

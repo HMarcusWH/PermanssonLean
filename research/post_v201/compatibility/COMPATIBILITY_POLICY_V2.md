@@ -62,11 +62,14 @@ External runtime tuples require the actual aggregate backend to be admitted by
 the receiver's platform contract. This version admits none. The new cgroup
 provisioning controller checks a genuine cgroup2 filesystem, protects a fresh
 resource domain, sets kernel memory/swap/pid limits, samples cumulative counters
-and verifies kill/quiescence. It does not complete the privileged launcher,
-supervisor-death watchdog, aggregate output boundary or real-kernel qualification
-matrix. Missing cgroup delegation, runtime provisioning or containment evidence
-therefore remains an explicit blocker. Per-process limits and fixture tests do
-not substitute for it.
+and verifies kill/quiescence. The candidate now implements the privileged
+launcher, supervisor-death watchdog, fixed runtime closure and whole-pipeline
+aggregate output boundary. Final receiver decoding and publication preparation
+remain charged before the visible commit. These implementations require the
+real-kernel adversarial qualification matrix and a separate backend admission.
+Missing cgroup delegation, runtime provisioning or containment evidence therefore
+remains an explicit blocker. Per-process limits and fixture tests do not
+substitute for the required observations.
 
 S4, S5 and S6 are separate external lifecycle obligations. This runner does not
 mint authentic review, hosted origin, activation permission, installed-artifact

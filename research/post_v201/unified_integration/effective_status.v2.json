@@ -170,7 +170,7 @@
       "id": "I05",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Static and pinned dynamic-runtime supervisors, immutable runtime closure, whole-run enclosing cgroup, independent guards and cumulative ledger implemented as candidates. Trusted receiver and worker descendants share the enclosing domain; host-reader CPU and conservative peak RSS are additionally charged. Actual kernel/lifetime/resource qualification and independent admission remain required; production external execution remains unadmitted.",
+      "scope": "Static and pinned dynamic-runtime supervisors, immutable runtime closure, whole-run enclosing cgroup, independent guards, cumulative ledger and a standalone runtime-pipeline adversarial harness implemented as candidates. Trusted receiver and worker descendants share the enclosing domain; host-side decoding and publication preparation are charged through finalization. Actual kernel/lifetime/resource observations and independent admission remain required; default-suite unit controls do not discharge the standalone kernel matrix, and production external execution remains unadmitted.",
       "source_paths": [
         "apps/permansson/application-successor/docs/NATIVE_PIPELINE_CANDIDATE.md",
         "apps/permansson/application-successor/docs/STATIC_SUPERVISOR_CANDIDATE.md",
@@ -185,8 +185,10 @@
         "apps/permansson/application-successor/tests/test_registered_pipeline_v2.py",
         "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py",
         "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "verification/research/runtime_pipeline_kernel_qualification_v2.py",
         "verification/research/static_supervisor_kernel_qualification_v2.py",
-        "verification/research/test_provider_process_tree.py"
+        "verification/research/test_provider_process_tree.py",
+        "verification/research/test_runtime_pipeline_kernel_qualification_v2.py"
       ],
       "title": "Whole-run resource supervisor for multiple processes"
     },

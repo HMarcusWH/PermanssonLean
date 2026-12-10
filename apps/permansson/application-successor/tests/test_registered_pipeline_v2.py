@@ -8,6 +8,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -22,7 +23,7 @@ from permansson_app.federation import provider_artifacts_v2 as artifacts
 from permansson_app.federation.runtime_closure_v2 import RuntimeClosure, inspect_runtime, materialize_runtime, executable_elf
 from permansson_app.federation.static_supervisor_candidate_v2 import seccomp_instructions
 from permansson_app.federation.worker_supervisor_v2 import execute_registered_pipeline
-from permansson_app.federation.whole_run_candidate_v2 import run_contained, _require_guard_live
+from permansson_app.federation.whole_run_candidate_v2 import run_contained, _require_guard_live, _finish_receiver_result
 
 
 def elf(interpreter=None):
@@ -137,6 +138,114 @@ class RuntimeClosureTests(unittest.TestCase):
 
 
 class WholePipelineTests(unittest.TestCase):
+    def test_final_receiver_decode_cpu_is_in_the_returned_accounting(self):
+        # A real host-finalization control, not a kernel containment claim.
+        ledger = AggregateLedger(AggregateLimits(), KernelObservation(
+            "a" * 32, (1, 2), time.monotonic_ns(), 0, 0, 0, False))
+        before = []
+        def decode(raw, enclosing):
+            before.append(enclosing["trusted_receiver_cpu_us"])
+            end = time.process_time_ns() + 2_000_000
+            while time.process_time_ns() < end:
+                pass
+            return {"decoded": json.loads(raw), "enclosing": enclosing}
+        decoded, accounting = _finish_receiver_result(b'{"value":7}', ledger,
+            time.process_time_ns(), decode)
+        self.assertEqual(decoded["decoded"], {"value": 7})
+        self.assertIs(decoded["enclosing"], accounting)
+        self.assertGreaterEqual(accounting["trusted_receiver_cpu_us"] - before[0], 2000)
+        self.assertFalse(accounting["kernel_enforcement_verified"])
+
+    def test_final_receiver_decode_failure_or_exhaustion_cannot_publish(self):
+        for failure in ("invalid_decode", "cpu_exhaustion"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as temp:
+                target = Path(temp) / "result"
+                ledger = AggregateLedger(AggregateLimits(cpu_us=20_000), KernelObservation(
+                    "a" * 32, (1, 2), time.monotonic_ns(), 0, 0, 0, False))
+                entered = []
+                def decode(raw, enclosing):
+                    entered.append(True)
+                    if failure == "invalid_decode":
+                        end = time.process_time_ns() + 2_000_000
+                        while time.process_time_ns() < end:
+                            pass
+                        raise ValueError("receiver envelope cannot be decoded")
+                    end = time.process_time_ns() + 30_000_000
+                    while time.process_time_ns() < end:
+                        pass
+                    return {"retained": raw}
+                with self.assertRaises((ValueError, AppError)):
+                    _finish_receiver_result(b"retained wire bytes", ledger,
+                        time.process_time_ns(), decode, target)
+                self.assertEqual(entered, [True])
+                self.assertFalse(target.exists())
+                if failure == "cpu_exhaustion":
+                    self.assertEqual(ledger.snapshot()["status"], "BUDGET_EXHAUSTED")
+                else:
+                    self.assertGreaterEqual(ledger.snapshot()["trusted_receiver_cpu_us"], 2000)
+
+    def test_cancellation_during_final_receiver_work_prevents_result(self):
+        for when in ("decode_before_publication", "last_accounting_without_publication"):
+            read_fd, write_fd = os.pipe()
+            try:
+                with self.subTest(when=when), tempfile.TemporaryDirectory() as temp:
+                    target = Path(temp) / "result"
+                    ledger = AggregateLedger(AggregateLimits(), KernelObservation(
+                        "a" * 32, (1, 2), time.monotonic_ns(), 0, 0, 0, False))
+                    observe = ledger.observe_trusted_overhead
+                    calls = []
+                    def observe_and_cancel(**kwargs):
+                        observe(**kwargs)
+                        calls.append(True)
+                        if when == "last_accounting_without_publication" and len(calls) == 3:
+                            os.write(write_fd, b"cancel")
+                    def decode(raw, enclosing):
+                        if when == "decode_before_publication":
+                            os.write(write_fd, b"cancel")
+                        return {"decoded": raw}
+                    with patch.object(ledger, "observe_trusted_overhead", side_effect=observe_and_cancel):
+                        with self.assertRaises(AppError) as failure:
+                            _finish_receiver_result(b"retained wire bytes", ledger,
+                                time.process_time_ns(), decode,
+                                target if when == "decode_before_publication" else None, read_fd)
+                    self.assertEqual(failure.exception.code, "WHOLE_RUN_CANCELLED")
+                    self.assertFalse(target.exists())
+            finally:
+                os.close(read_fd); os.close(write_fd)
+
+    def test_pipeline_materializes_result_only_in_the_charged_decoder(self):
+        import base64
+        fields = ("request", "candidate", "goal", "subject", "result", "evidence", "log", "reference", "native_policy")
+        envelope = {"profile_id": "encabulator-v2-i64", "mode": "native_numeric",
+            "environment": {}, "accounting": {"output_bytes": 1}, "reference_execution": {},
+            "used": {"premise": base64.b64encode(b"premise").decode()},
+            **{name: base64.b64encode(name.encode()).decode() for name in fields}}
+        wire = canonical_bytes(envelope)
+        active = False
+        literal_decoder = pipeline.strict_loads
+        def guarded_decode(*args, **kwargs):
+            self.assertTrue(active, "large materialization escaped whole-run accounting")
+            return literal_decoder(*args, **kwargs)
+        def contained(operation, *, receiver_decode, **kwargs):
+            nonlocal active
+            enclosing = {"output_bytes": len(wire)}
+            active = True
+            try:
+                decoded = receiver_decode(wire, enclosing)
+            finally:
+                active = False
+            enclosing["final_host_accounting"] = "observed after decode"
+            return decoded, enclosing
+        with tempfile.TemporaryDirectory() as temp:
+            provision = provision_fixture(Path(temp))
+            with patch.object(pipeline, "strict_loads", side_effect=guarded_decode), patch(
+                    "permansson_app.federation.whole_run_candidate_v2.run_contained", side_effect=contained):
+                result = pipeline.observe_registered_pipeline("encabulator-v2-i64", b"request", provision)
+        self.assertEqual(result.reference, b"reference")
+        self.assertEqual(result.used, {"premise": b"premise"})
+        self.assertEqual(result.accounting["enclosing"]["final_host_accounting"], "observed after decode")
+        self.assertFalse(result.accounting["aggregate_enforcement_qualified"])
+
     def test_guard_eof_at_final_receiver_iteration_is_never_success(self):
         for marker in (None, b"X", b"F"):
             read_fd, write_fd = os.pipe()

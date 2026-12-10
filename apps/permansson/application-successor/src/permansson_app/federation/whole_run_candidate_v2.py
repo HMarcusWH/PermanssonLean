@@ -86,15 +86,81 @@ def _guard(directory, lifetime, report, limits, initial_ns, parent_pid):
         os._exit(125)
 
 
+def _finish_receiver_result(result, ledger, start_cpu, receiver_decode=None, publication=None,
+                            cancellation_fd=None):
+    """Complete fixed host decoding and accounting before the visible commit.
+
+    This is only the finalization of an already quiescent domain. The callback
+    is receiver-owned source, never a request-selected deserializer or plugin.
+    Its allocations and CPU remain charged even after domain removal. A decode
+    error or exhausted budget cannot publish the retained wire result.
+    """
+    result_sha256 = sha256(result).hexdigest()
+    def finish_host_accounting():
+        ledger.observe_trusted_overhead(cpu_us=(time.process_time_ns() - start_cpu + 999) // 1000,
+            memory_peak_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+            monotonic_ns=time.monotonic_ns())
+        return ledger.snapshot()
+    def require_not_cancelled():
+        require(cancellation_fd is None or not select.select([cancellation_fd], [], [], 0)[0],
+                "WHOLE_RUN_CANCELLED", "receiver cancelled before pipeline publication")
+    snapshot = finish_host_accounting()
+    snapshot.update(status="WHOLE_PIPELINE_OBSERVED_COMPLETE_REVIEW_REQUIRED",
+        completion_scope="COUNTER_DOMAIN_QUIESCENT_NOT_STAGE_ACCEPTANCE_OR_BACKEND_ADMISSION",
+        resource_scope="RECEIVER_GUARDS_WORKERS_AND_DESCENDANTS_IN_ONE_CGROUP",
+        host_controller_overhead="OBSERVED_CPU_AND_CONSERVATIVE_PEAK_RSS_INCLUDED",
+        cpu_cutoff="SAMPLED_CUMULATIVE_COUNTER_WITH_RATE_LIMIT_NOT_ZERO_OVERSHOOT",
+        result_sha256=result_sha256, kernel_enforcement_verified=False,
+        descendant_cleanup_verified=False)
+    require_not_cancelled()
+    try:
+        decoded = result if receiver_decode is None else receiver_decode(result, snapshot)
+    finally:
+        # A failed decoder retains its consumed resources too. No successful
+        # budget observation is inferred from the absence of a decoded result.
+        current = finish_host_accounting()
+        snapshot.update({key: current[key] for key in ("wall_ns", "trusted_receiver_cpu_us",
+            "trusted_receiver_memory_peak_bytes", "total_cpu_us", "conservative_total_memory_peak_bytes")})
+    require_not_cancelled()
+    if publication is not None:
+        publication = Path(publication).absolute()
+        require(publication.parent == publication.parent.resolve() and not os.path.lexists(publication),
+                "WHOLE_RUN_PUBLICATION", "fresh unlinked result directory required")
+        parent_fd = CgroupBudgetDomain._open_sealed_directory(publication.parent)
+        os.close(parent_fd)
+        from ..proof.receiving_execution_v2 import _publish_directory
+        with tempfile.TemporaryDirectory(dir=publication.parent, prefix=".pipeline-result-", ignore_cleanup_errors=True) as temporary:
+            staged = Path(temporary) / "result"; staged.mkdir(mode=0o700)
+            with (staged / "pipeline.json").open("xb") as stream:
+                stream.write(result); stream.flush(); os.fsync(stream.fileno())
+            current = finish_host_accounting()
+            snapshot.update({key: current[key] for key in ("cpu_us", "wall_ns", "memory_peak_bytes",
+                "trusted_receiver_cpu_us", "trusted_receiver_memory_peak_bytes", "total_cpu_us",
+                "conservative_total_memory_peak_bytes")})
+            # The child already charged all stage output plus this envelope.
+            # All process cleanup and final budget checks succeeded before
+            # this sole externally visible, no-replace commit operation.
+            require_not_cancelled()
+            _publish_directory(staged, publication)
+    else:
+        current = finish_host_accounting()
+        snapshot.update({key: current[key] for key in ("wall_ns", "trusted_receiver_cpu_us",
+            "trusted_receiver_memory_peak_bytes", "total_cpu_us", "conservative_total_memory_peak_bytes")})
+        require_not_cancelled()
+    return decoded, snapshot
+
+
 def run_contained(operation, *, delegation: Path, limits: AggregateLimits, cancellation_fd=None,
-                  publication: Path | None = None):
-    """Run fixed receiver code in the enclosing domain and return literal bytes.
+                  publication: Path | None = None, receiver_decode=None):
+    """Run fixed receiver code and return its checked host-side representation.
 
     ``operation`` is receiver source, never a request-selected callable. It
     receives the only permitted delegation for all nested provider stages.
-    Exceptions, signal deaths, exhaustion or cancellation yield no result.
+    The optional fixed ``receiver_decode`` runs before final host accounting
+    and publication. Exceptions, exhaustion or cancellation yield no result.
     """
-    require(callable(operation) and type(limits) is AggregateLimits,
+    require(callable(operation) and type(limits) is AggregateLimits
+            and (receiver_decode is None or callable(receiver_decode)),
             "WHOLE_RUN_INPUT", "trusted receiver operation and typed limits required")
     require(hasattr(os, "geteuid") and os.geteuid() == 0
             and len(os.listdir("/proc/self/task")) == 1,
@@ -198,7 +264,6 @@ def run_contained(operation, *, delegation: Path, limits: AggregateLimits, cance
         # part of the same counters. Never freeze the last *running* sample.
         outer.sample()
         result = bytes(data)
-        result_sha256 = sha256(result).hexdigest()
         receiver_leaf.close(); receiver_leaf = None
         guard_leaf.close(); guard_leaf = None
         outer.sample()
@@ -208,43 +273,8 @@ def run_contained(operation, *, delegation: Path, limits: AggregateLimits, cance
         # All potentially blocking process/domain cleanup precedes publication.
         # Subsequent host CPU, memory and elapsed wall time still charge the
         # retained ledger, even though its empty kernel domain no longer exists.
-        def finish_host_accounting():
-            ledger.observe_trusted_overhead(cpu_us=(time.process_time_ns() - start_cpu + 999) // 1000,
-                memory_peak_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
-                monotonic_ns=time.monotonic_ns())
-            return ledger.snapshot()
-        snapshot = finish_host_accounting()
-        snapshot.update(status="WHOLE_PIPELINE_OBSERVED_COMPLETE_REVIEW_REQUIRED",
-            completion_scope="COUNTER_DOMAIN_QUIESCENT_NOT_STAGE_ACCEPTANCE_OR_BACKEND_ADMISSION",
-            resource_scope="RECEIVER_GUARDS_WORKERS_AND_DESCENDANTS_IN_ONE_CGROUP",
-            host_controller_overhead="OBSERVED_CPU_AND_CONSERVATIVE_PEAK_RSS_INCLUDED",
-            cpu_cutoff="SAMPLED_CUMULATIVE_COUNTER_WITH_RATE_LIMIT_NOT_ZERO_OVERSHOOT",
-            result_sha256=result_sha256, kernel_enforcement_verified=False,
-            descendant_cleanup_verified=False)
-        if publication is not None:
-            publication = Path(publication).absolute()
-            require(publication.parent == publication.parent.resolve() and not os.path.lexists(publication),
-                    "WHOLE_RUN_PUBLICATION", "fresh unlinked result directory required")
-            parent_fd = CgroupBudgetDomain._open_sealed_directory(publication.parent)
-            os.close(parent_fd)
-            from ..proof.receiving_execution_v2 import _publish_directory
-            with tempfile.TemporaryDirectory(dir=publication.parent, prefix=".pipeline-result-", ignore_cleanup_errors=True) as temporary:
-                staged = Path(temporary) / "result"; staged.mkdir(mode=0o700)
-                with (staged / "pipeline.json").open("xb") as stream:
-                    stream.write(result); stream.flush(); os.fsync(stream.fileno())
-                current = finish_host_accounting()
-                snapshot.update({key: current[key] for key in ("cpu_us", "wall_ns", "memory_peak_bytes",
-                    "trusted_receiver_cpu_us", "trusted_receiver_memory_peak_bytes", "total_cpu_us",
-                    "conservative_total_memory_peak_bytes")})
-                # The child already charged all stage output plus this envelope.
-                # All process cleanup and final budget checks succeeded before
-                # this sole externally visible, no-replace commit operation.
-                _publish_directory(staged, publication)
-        else:
-            current = finish_host_accounting()
-            snapshot.update({key: current[key] for key in ("wall_ns", "trusted_receiver_cpu_us",
-                "trusted_receiver_memory_peak_bytes", "total_cpu_us", "conservative_total_memory_peak_bytes")})
-        return result, snapshot
+        return _finish_receiver_result(result, ledger, start_cpu, receiver_decode, publication,
+                                       cancellation_fd)
     except BaseException as exc:
         if outer is not None:
             try:

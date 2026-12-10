@@ -18,6 +18,15 @@ from verification.research import unified_integration_qualification as q
 
 ROOT, AREA = q.ROOT, q.AREA
 APP = "apps/permansson/application-successor/"
+RUNTIME_KERNEL_HARNESS = "verification/research/runtime_pipeline_kernel_qualification_v2.py"
+KERNEL_DISCRIMINATORS = tuple(f"I05.D{i:02d}" for i in range(1, 6))
+
+
+def kernel_harness_mapping(control_id):
+    return {"path": RUNTIME_KERNEL_HARNESS, "control_id": control_id,
+            "execution": "DETACHED_REAL_KERNEL_OBSERVATION_REQUIRED",
+            "qualified_by_default_test_discovery": False,
+            "production_admitted": False}
 
 # These additive implementations supplement the immutable workorder paths.
 # A standalone kernel probe is not a default-suite pass or backend admission.
@@ -28,6 +37,8 @@ SUPPLEMENTAL_PATHS = {
         APP + "docs/STATIC_SUPERVISOR_CANDIDATE.md",
         "verification/research/static_supervisor_kernel_qualification_v2.py",
         "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "verification/research/test_runtime_pipeline_kernel_qualification_v2.py",
         APP + "src/permansson_app/federation/runtime_closure_v2.py",
         APP + "src/permansson_app/federation/runtime_supervisor_candidate_v2.py",
         APP + "src/permansson_app/federation/whole_run_candidate_v2.py",
@@ -70,7 +81,7 @@ PACKAGE_SCOPE = {
     "I02": "Strict typed wire values, canonical labels and explicit law/data distinctions implemented.",
     "I03": "Literal request/receipt/source proof binding, full declaration types and scoped authenticated-origin checks implemented.",
     "I04": "Separate pinned provider replay roots and loaded-closure checks implemented; foreign native execution requires actual observation.",
-    "I05": "Static and pinned dynamic-runtime supervisors, immutable runtime closure, whole-run enclosing cgroup, independent guards and cumulative ledger implemented as candidates. Trusted receiver and worker descendants share the enclosing domain; host-reader CPU and conservative peak RSS are additionally charged. Actual kernel/lifetime/resource qualification and independent admission remain required; production external execution remains unadmitted.",
+    "I05": "Static and pinned dynamic-runtime supervisors, immutable runtime closure, whole-run enclosing cgroup, independent guards, cumulative ledger and a standalone runtime-pipeline adversarial harness implemented as candidates. Trusted receiver and worker descendants share the enclosing domain; host-side decoding and publication preparation are charged through finalization. Actual kernel/lifetime/resource observations and independent admission remain required; default-suite unit controls do not discharge the standalone kernel matrix, and production external execution remains unadmitted.",
     "I06": "Pinned installed-artifact arithmetic intake, fixed native provider pipelines and separate exact rational/reference checks implemented, including validated-real scalar exponential and explicit conditional premises. The candidate can execute on a provisioned qualified host; public external execution remains gated pending actual whole-run qualification.",
     "I07": "Independent exact rational exponential enclosures and receiving correspondence source implemented.",
     "I08": "Finite count/mass/probability correspondence, half-L1 total variation and literal data preservation implemented.",
@@ -126,6 +137,10 @@ def check_controls(work, crosswalk, methods):
         q.require((row["id"], row["package"], row["requirement"]) ==
                   (discriminator["id"], package, discriminator["requirement"]), "planned control replaced")
         q.require(row.get("independent_acceptance") is False, "control mapping cannot claim review")
+        if row["id"] in KERNEL_DISCRIMINATORS:
+            q.require(row.get("runtime_kernel_harness") == kernel_harness_mapping(row["id"])
+                      and (ROOT / RUNTIME_KERNEL_HARNESS).is_file(),
+                      "runtime kernel harness mapping missing or changed")
         for item in row["actual_tests"] + row["supporting_tests"]:
             q.require(item["area"] in methods and item["method"] in methods[item["area"]], "mapped method was removed or substituted")
             expected_path = q.AREAS[item["area"]] + "/" + item["method"].split(".")[0] + ".py"

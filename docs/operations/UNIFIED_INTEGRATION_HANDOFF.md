@@ -28,9 +28,12 @@ it does not infer a clocked path law from a discrete-time property.
 All 186 planned discriminator IDs remain in `control_crosswalk.v2.json`.
 Each implemented control identifies a real test area, module, class and method.
 Five real kernel-enforcement checks remain unexecuted where no qualified
-privilege-separated containment environment is available. The static probe
-harness, pinned dynamic-runtime supervisor and whole-run enclosing cgroup make
-these controls executable on a properly provisioned host. Source presence and
+privilege-separated containment environment is available. The standalone
+`verification/research/runtime_pipeline_kernel_qualification_v2.py` harness
+executes the controls through the pinned runtime supervisor inside the whole-run
+enclosing cgroup on a properly provisioned host. Its default-suite contract
+tests are supporting checks; they do not discharge the standalone real-kernel
+matrix. Source presence and
 accounting tests do not establish kernel enforcement or admit the backend.
 The eight I28/I29 discriminator mappings now select actual tests for the
 explicit deterministic-holding and countable-action subclasses. Their numerical
@@ -59,6 +62,12 @@ entry can execute the fixed registered pipeline only with a provisioned
 privileged host, authentic cgroup delegation, immutable runtime closure and
 pinned provider installation. The public gate is not bypassed by selecting a
 profile or supplying a receipt.
+
+Final receiver decoding, including the JSON envelope and base64 materialization,
+remains within the retained resource ledger. Failed decoding retains consumed
+resources; cancellation and budget exhaustion prevent result publication. The
+final accounting snapshot is shared with the returned pipeline record, and
+all process cleanup precedes the externally visible commit operation.
 
 ## Refresh and freeze the source
 
