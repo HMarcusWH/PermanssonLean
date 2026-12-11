@@ -11,7 +11,7 @@ import unittest
 import zipfile
 
 from verification.research import unified_installed_qualification as q
-from verification.research.locked_test_environment import run_in_locked_environment
+from verification.research.locked_test_environment import run_in_locked_environment, run_locked_application_controls
 from verification.research.successor_release_candidate import interpreter_identity
 
 
@@ -211,33 +211,9 @@ class UnifiedInstalledControls(unittest.TestCase):
         report["goal_sha256"] = "e" * 64
         with self.assertRaises(ValueError):
             q.verify_receiving_binding(report, literal, head="b" * 40, tree="c" * 40, subject_sha256="a" * 64, compiler_sha256="d" * 64)
-        # Reuse the actual application schema and identified-set tests, not a
-        # synthetic receipt. Run them with the existing locked dependencies.
-        if run_in_locked_environment(self):
-            return
-        from verification.research.xcomp import qualify_v2 as controls
-        import importlib.util
-        app_tests = q.ROOT / q.APP_REL / "tests"
-        sys.path.insert(0, str(app_tests))
-        try:
-            for name in (
-                "test_successor_dispatch_v2.SuccessorDispatchV2Tests.test_packaged_request_schema_checks_every_fixed_case",
-                "test_identified_set_receiving_v2.IdentifiedSetReceivingV2Tests.test_complete_cartesian_model_start_table_and_opposite_signs",
-            ):
-                module = name.split(".")[0]
-                selected = app_tests / (module + ".py")
-                spec = importlib.util.find_spec(module)
-                self.assertIsNotNone(spec)
-                self.assertEqual(Path(spec.origin).resolve(), selected.resolve())
-                exact = controls._load_exact_control(name)
-                outcome = unittest.TestResult()
-                exact.run(outcome)
-                self.assertTrue(outcome.wasSuccessful() and outcome.testsRun == 1
-                                and not outcome.skipped and not outcome.expectedFailures
-                                and not outcome.unexpectedSuccesses,
-                                repr(outcome.errors + outcome.failures))
-        finally:
-            sys.path.remove(str(app_tests))
+        # Run the actual application methods with their own fresh locked
+        # interpreters. Research imports must never become application inputs.
+        run_locked_application_controls()
 
     def test_combined_output_wall_and_original_group_children_are_bounded(self):  # I21.D06
         with tempfile.TemporaryDirectory() as tmp:

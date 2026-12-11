@@ -50,6 +50,34 @@ def _git(repo, *args):
                           env=GIT_ENV).stdout.strip()
 
 
+def _qualification_failure_details(output):
+    """Report the raw nonpassing outcomes before the temporary run is removed."""
+    try:
+        results = json.loads((output / "results.json").read_text(encoding="utf-8"))
+        suite = results["suite"]
+        detail = {
+            "source": results["source"],
+            "failed_checks": {k: v for k, v in results["checks"].items() if v is not True},
+            "suite_ran": suite["ran"],
+            "loader_errors": suite["loader_errors"],
+            "nonpassing_methods": {k: v for k, v in suite["outcomes"].items() if v not in ("PASS", "SKIPPED")},
+            "skipped_methods": [k for k, v in suite["outcomes"].items() if v == "SKIPPED"],
+            "nonpassing_walkthrough": {k: v for k, v in results["walkthrough"].items() if v != "PASS"},
+        }
+        evidence_path = output / "evidence_records.json"
+        if evidence_path.is_file():
+            records = json.loads(evidence_path.read_text(encoding="utf-8"))
+            if isinstance(records, list):
+                detail["nonpassing_evidence_records"] = [
+                    {"evidence_id": record.get("evidence_id"), "status": record.get("status")}
+                    for record in records if record.get("status") != "PASS"
+                ]
+        return "\nInstalled qualification failure details:\n" + json.dumps(detail, sort_keys=True, indent=2)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        # Diagnostic parsing is secondary; never replace the actual exit status.
+        return "\nInstalled qualification details unavailable: " + str(exc)
+
+
 class InstalledQualificationTest(unittest.TestCase):
     def test_the_built_wheel_qualifies_on_this_platform(self):
         platform = runner.platform_id()
@@ -87,7 +115,10 @@ class InstalledQualificationTest(unittest.TestCase):
                                   env={**env, 'GITHUB_RUN_ID': str(RUN), 'GITHUB_RUN_ATTEMPT':
                                        str(ATTEMPT), 'GITHUB_JOB': key},
                                   capture_output=True, text=True, timeout=3600)
-            self.assertEqual(proc.returncode, 0, proc.stdout[-3000:] + proc.stderr[-6000:])
+            if proc.returncode != 0:
+                self.fail(f"installed qualification exited {proc.returncode}:\n"
+                          + proc.stdout[-3000:] + proc.stderr[-6000:]
+                          + _qualification_failure_details(out))
             summary = json.loads((out / 'qualification.json').read_text(encoding='utf-8'))
             results = json.loads((out / 'results.json').read_text(encoding='utf-8'))
             self.assertEqual(summary['status'], 'PASS')

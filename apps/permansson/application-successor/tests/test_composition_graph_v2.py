@@ -37,10 +37,20 @@ class CompositionGraphV2Tests(unittest.TestCase):
             self.assertEqual(sha256(raw).hexdigest(), PINNED[path])
 
     def test_preloaded_foreign_source_is_rejected(self):
-        with patch.dict(sys.modules, {"verification.injected": object()}):
+        marker = object()
+        with patch.dict(sys.modules, {"verification.injected": marker}):
             with self.assertRaises(ValueError):
                 with source_boundary():
                     self.fail("foreign module accepted")
+            # A poisoned caller is not permission to weaken the source guard.
+            # A fresh public worker must succeed and leave the caller intact.
+            report = run(self.request, self.output)
+            replay = self.root / "isolated-replay.json"
+            checked = run(self.request, replay, self.output)
+            self.assertIs(checked["verified_prior"], True)
+            self.assertEqual(report["receipt_sha256"], checked["receipt_sha256"])
+            self.assertEqual(self.output.read_bytes(), replay.read_bytes())
+            self.assertIs(sys.modules["verification.injected"], marker)
 
     def test_installed_graph_preserves_physical_law_and_parent_edges(self):
         run(self.request, self.output)

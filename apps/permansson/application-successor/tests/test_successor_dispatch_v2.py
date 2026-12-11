@@ -134,27 +134,85 @@ class SuccessorDispatchV2Tests(unittest.TestCase):
         result_validator = Draft202012Validator(result_schema)
         self.assertEqual(set(result_schema["properties"]["profile"]["enum"]), set(PROFILES))
         self.assertEqual(set(result_schema["properties"]["scope"]["enum"]), {p.scope for p in PROFILES.values()})
-        for name, request in CASES.items():
-            with self.subTest(name=name):
-                validator.validate(request)
-                receipt = compute(canonical_bytes(request))
-                result_validator.validate(receipt)
-                self.assertEqual(receipt["scope"], PROFILES[request["profile"]].scope)
-                self.assertFalse(result_validator.is_valid(dict(receipt, scope="unregistered_scope")))
-                other_scope = next(p.scope for p in PROFILES.values() if p.scope != receipt["scope"])
-                self.assertFalse(result_validator.is_valid(dict(receipt, scope=other_scope)))
-                wrong_mode = next(mode for mode in result_schema["properties"]["mode"]["enum"]
-                                  if mode != "receiving_source" and mode not in PROFILES[request["profile"]].modes)
-                wrong = deepcopy(receipt)
-                wrong["mode"] = wrong_mode
-                wrong.pop("generated_source", None)
-                wrong.pop("generated_source_sha256", None)
-                wrong["status"]["receiving_source"] = "NOT_REQUESTED"
-                self.assertFalse(result_validator.is_valid(wrong))
-                for flag in receipt["authority"]:
-                    changed_receipt = deepcopy(receipt)
-                    changed_receipt["authority"][flag] = True
-                    self.assertFalse(result_validator.is_valid(changed_receipt))
+        self.assertEqual({(r["profile"], r["mode"]) for r in CASES.values()},
+                         {(name, mode) for name, profile in PROFILES.items() for mode in profile.modes})
+        # The capsule-backed benchmark and native graph routes require one
+        # fresh bounded worker per request. Never call compute repeatedly in
+        # this unittest process: imports from an earlier capsule must not
+        # satisfy a later request. The installed mirror exercises the same
+        # public entry point and the actual installed package resources.
+        with tempfile.TemporaryDirectory(prefix="permansson-all-candidate-receipts-") as folder:
+            root = Path(folder)
+            capsule_cases = []
+            for name, request in CASES.items():
+                with self.subTest(name=name):
+                    validator.validate(request)
+                    request_path = root / (name + ".request")
+                    output = root / (name + ".receipt")
+                    raw = canonical_bytes(request)
+                    request_path.write_bytes(raw)
+                    report = run(request_path, output)
+                    receipt_bytes = output.read_bytes()
+                    receipt = json.loads(receipt_bytes)
+                    self.assertEqual(report["receipt_sha256"], sha256(receipt_bytes).hexdigest())
+                    self.assertEqual(report["receipt_bytes"], len(receipt_bytes))
+                    self.assertEqual(report["enforcement"], "single_worker_no_fork")
+                    self.assertIs(report["verified_prior"], False)
+                    self.assertIs(report["release_authorized"], False)
+                    self.assertEqual(receipt_bytes, canonical_bytes(receipt) + b"\n")
+                    self.assertEqual(receipt["request_bytes_sha256"], sha256(raw).hexdigest())
+                    self.assertEqual(receipt["request_semantic_sha256"], sha256(canonical_bytes(request)).hexdigest())
+                    result_validator.validate(receipt)
+                    self.assertEqual(receipt["profile"], request["profile"])
+                    self.assertEqual(receipt["mode"], request["mode"])
+                    self.assertEqual(receipt["scope"], PROFILES[request["profile"]].scope)
+                    self.assertFalse(any(receipt["authority"].values()))
+                    self.assertFalse(result_validator.is_valid(dict(receipt, scope="unregistered_scope")))
+                    other_scope = next(p.scope for p in PROFILES.values() if p.scope != receipt["scope"])
+                    self.assertFalse(result_validator.is_valid(dict(receipt, scope=other_scope)))
+                    wrong_mode = next(mode for mode in result_schema["properties"]["mode"]["enum"]
+                                      if mode != "receiving_source" and mode not in PROFILES[request["profile"]].modes)
+                    wrong = deepcopy(receipt)
+                    wrong["mode"] = wrong_mode
+                    wrong.pop("generated_source", None)
+                    wrong.pop("generated_source_sha256", None)
+                    wrong["status"]["receiving_source"] = "NOT_REQUESTED"
+                    self.assertFalse(result_validator.is_valid(wrong))
+                    for flag in receipt["authority"]:
+                        changed_receipt = deepcopy(receipt)
+                        changed_receipt["authority"][flag] = True
+                        self.assertFalse(result_validator.is_valid(changed_receipt))
+                    if request["mode"] == "receiving_source":
+                        self.assertEqual(receipt["generated_source_sha256"],
+                                         sha256(receipt["generated_source"].encode("utf-8")).hexdigest())
+                        self.assertEqual(receipt["status"]["receiving_source"], "GENERATED_ONLY")
+                        for field in ("generated_source", "generated_source_sha256"):
+                            changed_receipt = deepcopy(receipt)
+                            del changed_receipt[field]
+                            self.assertFalse(result_validator.is_valid(changed_receipt))
+                    else:
+                        self.assertNotIn("generated_source", receipt)
+                        self.assertNotIn("generated_source_sha256", receipt)
+                        self.assertEqual(receipt["status"]["receiving_source"], "NOT_REQUESTED")
+                        changed_receipt = dict(receipt, generated_source="foreign source")
+                        self.assertFalse(result_validator.is_valid(changed_receipt))
+                    if request["profile"] in ("benchmark", "native_r1_r5"):
+                        capsule_cases.append((name, request_path, output))
+            # Reverse the actual capsule execution order in fresh workers.
+            # The original bytes, not a reconstructed synthetic receipt,
+            # must be accepted by the independent prior-receipt comparison.
+            self.assertEqual({name for name, _, _ in capsule_cases},
+                             {name for name, request in CASES.items()
+                              if request["profile"] in ("benchmark", "native_r1_r5")})
+            for name, request_path, prior in reversed(capsule_cases):
+                with self.subTest(replay=name):
+                    output = root / (name + ".replay")
+                    report = run(request_path, output, prior)
+                    replay_bytes = output.read_bytes()
+                    self.assertIs(report["verified_prior"], True)
+                    self.assertEqual(report["receipt_sha256"], sha256(replay_bytes).hexdigest())
+                    self.assertEqual(replay_bytes, prior.read_bytes())
+                    result_validator.validate(json.loads(replay_bytes))
         changed = self.request()
         changed["mode"] = "exact_numeric"
         self.assertTrue(list(validator.iter_errors(changed)))

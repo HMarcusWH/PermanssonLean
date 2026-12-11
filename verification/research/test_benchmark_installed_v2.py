@@ -136,8 +136,18 @@ class InstalledBenchmarkStandalone(unittest.TestCase):
         poison = self.work / "verification"
         poison.mkdir()
         (poison / "__init__.py").write_text(f"open({str(marker)!r},'w').close()\nraise RuntimeError('poison')\n")
-        receipt, _ = self.invoke(FIXTURES["matching"])
-        self.assertEqual(receipt["candidate"]["kind"], "regret")
+        from unittest.mock import patch
+        from permansson_app.benchmarks_v2.installed import compute_installed
+        foreign = object()
+        with patch.dict(sys.modules, {"verification.injected": foreign}):
+            with self.assertRaisesRegex(ValueError, "ambient research modules"):
+                compute_installed(json.dumps(FIXTURES["matching"]).encode())
+            receipt, _ = self.invoke(FIXTURES["matching"])
+            self.assertEqual(receipt["candidate"]["kind"], "regret")
+            self.invoke(X1)
+            replay, _ = self.invoke(FIXTURES["matching"], expected=receipt)
+            self.assertEqual(replay, receipt)
+            self.assertIs(sys.modules["verification.injected"], foreign)
         self.assertFalse(marker.exists())
         self.assertFalse((self.installed / "verification").exists())
 

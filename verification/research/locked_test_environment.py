@@ -169,8 +169,17 @@ def locked_test_python(*, require_pip=False):
 # status remain authoritative. There is no substitute synthetic PASS.
 _SELECTED = """
 import pathlib, sys, unittest
-root, path, name = sys.argv[1:]
+root, path, name, *selection = sys.argv[1:]
 sys.path[:0] = [root, str(pathlib.Path(path).parent)]
+if selection:
+    if selection != ["application"]:
+        raise RuntimeError("unknown selected test source boundary")
+    if any(n == "verification" or n.startswith("verification.") for n in sys.modules):
+        raise RuntimeError("application control started with ambient research modules")
+    import permansson_app
+    expected = pathlib.Path(root).resolve() / "permansson_app/__init__.py"
+    if pathlib.Path(permansson_app.__file__).resolve() != expected:
+        raise RuntimeError("selected application package source changed")
 loader = unittest.TestLoader()
 suite = loader.loadTestsFromName(name)
 def flatten(value):
@@ -209,3 +218,42 @@ def run_in_locked_environment(case, *, require_pip=False):
                       cwd=ROOT, env=_environment(), timeout=600)
     print(out.decode(errors="replace"), end="", flush=True)
     return True
+
+
+def run_locked_application_controls():
+    """Execute the two fixed application methods outside the research process.
+
+    Do not load application tests or their source capsules into the research
+    interpreter. Use the same exact-method checks as the research child and
+    restrict its initial import roots to the selected application package and
+    test directory. Each test has its own new interpreter and working directory.
+    """
+    from verification.research.unified_installed_qualification import run_bounded
+    python = locked_test_python()
+    methods = (
+        "test_successor_dispatch_v2.SuccessorDispatchV2Tests.test_packaged_request_schema_checks_every_fixed_case",
+        "test_identified_set_receiving_v2.IdentifiedSetReceivingV2Tests.test_complete_cartesian_model_start_table_and_opposite_signs",
+    )
+    env = _environment()
+    env.pop("PERMANSSON_SOURCE_ROOT", None)
+    for name in methods:
+        path = APP / "tests" / (name.split(".")[0] + ".py")
+        if not path.is_file() or path.is_symlink() or path.resolve().parent != (APP / "tests").resolve():
+            raise ValueError("selected application test source missing or linked: " + name)
+        with tempfile.TemporaryDirectory(prefix="permansson-selected-app-test-") as folder:
+            work = Path(folder).resolve()
+            if work == ROOT or ROOT in work.parents:
+                raise ValueError("application test work directory must be outside source")
+            log = work / "test.log"
+            try:
+                output = run_bounded([python, "-I", "-B", "-c", _SELECTED,
+                                      APP / "src", path, name, "application"],
+                                     cwd=work, env=env, timeout=600, log=log)
+            except Exception:
+                # The bounded process helper includes only the tail on error.
+                # Preserve the actual named test/subtest diagnostics in CI.
+                if log.is_file():
+                    print(log.read_text(encoding="utf-8", errors="replace")[-65536:],
+                          end="", flush=True)
+                raise
+            print(output.decode(errors="replace"), end="", flush=True)
