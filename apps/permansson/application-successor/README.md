@@ -27,6 +27,15 @@ providers are unchanged. Its one workflow, the owner-dispatched
 `.github/workflows/application-release.yml`, was added by its own
 owner-approved change to the reviewed workflow contract.
 
+## Using the research checkout
+
+The [opt-in unified candidate](docs/UNIFIED_INTEGRATION_V2.md) has a separate
+module entry point, [20 profiles](src/permansson_app/data/successor_candidate_registry.v2.json)
+and [47 requests](src/permansson_app/data/successor_candidate_examples.v2.json).
+Use the source checkout for those examples. The published 0.2.0 wheel covers
+the numeric interface documented below. The [guide index](docs/README.md)
+links the two sets of contracts.
+
 ## Read the mathematics
 
 The [paper reading map](docs/PAPER2_MAPPING.md) connects every registered profile

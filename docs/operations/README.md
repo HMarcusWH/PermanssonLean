@@ -2,6 +2,11 @@
 
 [Documentation index](../README.md) · [Version lineage](../paper2/VERSION_LINEAGE.md) · [Current verification](../paper2/VERIFICATION.md) · [Documentation review](../paper2/DOCUMENTATION_REVIEW.md)
 
+For the **December integration**, start with the [operator handoff](UNIFIED_INTEGRATION_HANDOFF.md)
+and [checkout verification guide](../VERIFYING_A_CHECKOUT.md). The [candidate map](../UNIFIED_INTEGRATION.md)
+connects the work orders to the implementation and pending decisions.
+The workflow and ruleset observations below retain their original dates.
+
 **Status checked against main `09c4341c22dfb22c750bfb02d4eaa4486782b77d`,
 21 November 2026.** Start here when an older operations document describes
 PR #113 as open, refers to 25 installed workflows, or says the archive job
@@ -107,6 +112,8 @@ change any of those records or establish empirical identification.
 
 ## Unified integration candidate
 
+- [Qualification and reproduction](UNIFIED_INTEGRATION_HANDOFF.md) covers the source freeze, the two Python environments, provider checks, proof export and review.
+- [Compatibility driver](../../research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md) distinguishes local controls from full provider replay.
 - [Inactive successor policy](unified_release_policy_candidate_v2.md) describes the separate candidate artifact version, exact source and execution gates, and review requirements.
 - [Staged workflow manifest](unified_workflow_candidate/manifest.json) records the inactive workflow and immutable action-source observations.
 - [Integration scope and work orders](../../research/post_v201/unified_integration/README.md) preserve the full plan and historical qualification anchors.

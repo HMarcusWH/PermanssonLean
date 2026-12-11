@@ -1,5 +1,11 @@
 # Receiving-side finite compatibility pilot
 
+For the unified candidate, start with the [compatibility policy](COMPATIBILITY_POLICY_V2.md),
+[operational driver](OPERATIONAL_DRIVER_V2.md) and [receiving proof checks](RECEIVING_EXECUTION_V2.md).
+The finite pilot below illustrates the count-law conversion in isolation.
+The [integration map](../../../docs/UNIFIED_INTEGRATION.md) connects these
+checks to the application and pending provider decisions.
+
 This research package reads exact finite objects, checks a conversion against a consumer's expected subject, and independently checks a count receipt. A zero-total raw measure yields an absent probability. Native representations retain distinct hashes even when the represented law agrees.
 
 Run the pilot from the repository root with Python 3.11 or newer.

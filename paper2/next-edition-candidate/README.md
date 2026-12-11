@@ -1,16 +1,29 @@
 # Permansson unified integration edition candidate
 
-This complete review manuscript retains the 31 chapters and 16 technical appendices of version 2.0.1 and integrates six new chapters plus the compatibility appendix. The source includes all 147 historical numbered items and 16 new definitions, propositions, examples or counterexamples. These item counts are not counts of new theorems. The original published directory remains unchanged.
+[Manuscript PDF](Permansson_Unified_Integration_Manuscript_Candidate_2026-12-09.pdf) · [Reference PDF](../../docs/reference/next-edition-candidate/Permansson_Unified_Integration_Reference_Candidate_2026-12-09.pdf) · [Chapter and example map](../../docs/UNIFIED_INTEGRATION.md) · [Reviewed v2.0.1](../README.md)
 
-The full reference guide is in `docs/reference/next-edition-candidate/README.md`: 46 retained chapters plus G01-G08. Historical execution and review paragraphs in the retained body keep their original dated meanings. No new source or platform is promoted by inclusion in the manuscript.
+This review candidate retains the 31 chapters and 16 technical appendices of
+v2.0.1 and adds six chapters and a [compatibility appendix](appendices/compatibility.tex).
+The [statement index](indices/statement_index.json) records **165 numbered items**.
+The 147 retained items are joined by 11 propositions, four examples, two
+definitions and one counterexample. The [source crosswalk](indices/source_crosswalk.json)
+records the 18 additions separately. The reviewed edition remains unchanged.
+
+The [full reference](../../docs/reference/next-edition-candidate/README.md)
+retains 46 chapters and adds [G01–G08](../../docs/reference/next-edition-candidate/unified_volume.md).
+Execution and review records from the original chapters apply to their dated
+sources. Read the [publication manifest](../../research/post_v201/unified_integration/publication_candidate.v2.json)
+for the candidate's PDF hashes and outstanding decisions.
 
 ## Reproduction
 
-From the repository root:
+From a full checkout, run these read-only checks from the repository root
+with Python 3.13 and OpenSSL available. Maintainers refreshing the generated
+catalogs after source changes should follow the [source refresh procedure](../../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md#refresh-and-freeze-the-source).
 
 ```bash
-python3 -m verification.research.novelty_catalog_v2 --write
-python3 -m verification.research.next_edition_concordance --write
+python3 -m verification.research.novelty_catalog_v2
+python3 -m verification.research.next_edition_concordance
 python3 -m unittest verification.research.test_historical_case_dossier_v2 verification.research.test_novelty_catalog_integrity_v2 verification.research.test_next_edition_concordance -v
 python3 paper2/next-edition-candidate/computations/unified_exact.py
 ```
@@ -30,11 +43,12 @@ The source crosswalk identifies every manuscript source route and all source mod
 ## Review boundaries
 
 The manuscript explains actual finite-law correspondence, checked history refinement, state-prefix properties and their marked-record limit, full-domain common-clock interval margins, complete belief-policy laws, finite compatible-model bounds, and the optional affine real-polytope scope. Native external execution remains disabled on a platform lacking the required aggregate enforcement. Original case status, provider rights, publication authority and scholarly novelty are not inferred from parser or build success.
+
 ## Frozen candidate artifacts and evidence
 
 The complete rendered manuscript and guide are included beside their sources. `research/post_v201/unified_integration/publication_candidate.v2.json` binds both PDFs, the exact source inputs, two clean builds per document, preserved originals, generated catalogs, page/font/link checks, layout inspection scope, and four neutral numerical replays. The `validation/` directory retains the build receipts, compressed logs, page hashes, numerical outputs and focused-test log.
 
-After a source-only correction outside the rendered document inputs, regenerate both catalogs with the commands above, then refresh and validate their publication bindings:
+After a source-only correction outside the rendered document inputs, regenerate both catalogs using the linked source refresh procedure, then refresh and validate their publication bindings:
 
 ```bash
 python3 paper2/next-edition-candidate/update_manifest.py --write

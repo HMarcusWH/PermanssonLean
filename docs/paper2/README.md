@@ -1,12 +1,18 @@
-# Current manuscript documentation: v2.0.1
+<a id="current-manuscript-documentation-v201"></a>
+
+# Reviewed manuscript documentation for v2.0.1
 
 [Repository home](../../README.md) · [Documentation index](../README.md) · [Publication hub](../../paper2/README.md)
 
-This is the current reading and source-navigation layer for **Permansson Regimes: Structure, Intervention, and Computation Beyond Equilibrium**, Marcus Hermansson's reviewed second-edition manuscript draft v2.0.1, dated 20 November 2026. The [publication hub](../../paper2/README.md) provides the 218-page PDF, editable source and concordance, review report, citation and exact artifact identities.
+This guide covers **Permansson Regimes: Structure, Intervention, and Computation Beyond Equilibrium**, Marcus Hermansson's reviewed second-edition manuscript draft v2.0.1, dated 20 November 2026. The [publication hub](../../paper2/README.md) provides the 218-page PDF, editable source and concordance, review report, citation and exact artifact identities.
 
 The mathematical source is `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`. The repository snapshot documented in the manuscript is `f0dee1c11a20f96c9a11b380e942b9252e6ebe44`; it predates the new PDF upload. The edition's [publication manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json) records the actual artifact identity separately.
 
-**Subsequent research candidate:** [Approximate equilibrium and regime transport v0.1.0](../../paper2/addenda/approximate-equilibrium-v0.1.0/README.md) adds research-only regret, discounted-residual and finite-prefix transport certificates. It does not revise the pinned v2.0.1 manuscript, v1.1.1 guide or application release; its proof candidates require exact-revision verification.
+**After the reviewed edition.** The [December candidate](../../paper2/next-edition-candidate/README.md)
+retains the November material. Use the [chapter map](../UNIFIED_INTEGRATION.md#read-the-new-chapters)
+for chapters 32–37 and [Volume G](../reference/next-edition-candidate/unified_volume.md)
+for worked examples. The [approximate-equilibrium addendum](../../paper2/addenda/approximate-equilibrium-v0.1.0/README.md)
+remains available under its own source pin.
 
 
 ## Choose a route

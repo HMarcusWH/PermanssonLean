@@ -8,7 +8,9 @@ Each version below names a specific deliverable. The [publication manifest](../.
 
 | Artifact | Version or identity | Scope |
 |---|---|---|
-| [Current scientific manuscript](../../paper2/README.md) | Reviewed draft 2.0.1, 20 November 2026 | 218-page integrated exposition; 31 sections and 16 appendices |
+| [Unified manuscript and reference](../UNIFIED_INTEGRATION.md) | 9 December 2026 review candidate, integrated in [#156](https://github.com/HMarcusWH/PermanssonLean/pull/156) | 236-page manuscript and 204-page reference with [separate publication evidence](../../research/post_v201/unified_integration/publication_candidate.v2.json) |
+| [Opt-in application](../APPLICATION_WALKTHROUGH.md) | V2 request and receipt formats | 20 candidate profiles in the checkout. The [artifact policy](../../research/post_v201/unified_integration/artifact_scope.v2.json) distinguishes candidate builds from the active numeric release. |
+| [Reviewed scientific manuscript](../../paper2/README.md) | Reviewed draft 2.0.1, 20 November 2026 | 218-page integrated exposition; 31 sections and 16 appendices |
 | [Original paper](../../paper/README.md) | 0.1.8 | Frozen original manuscript and its supporting materials |
 | [Original Lake package](../../lakefile.toml) | 0.1.0 | Frozen original formalization metadata |
 | [Accepted research companion](../../release/v0.2.0/README.md) | 0.2.0 | Accepted release commit `d8a4ffb5b63eb9359a4c0af9134b4f9a3c529618`; exporter/research source argument `5822cdff0fc360d9e368e10ff5f7576c3141a1b3` |

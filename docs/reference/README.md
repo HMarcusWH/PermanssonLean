@@ -1,6 +1,6 @@
 # Permansson — Mathematical Reference Guide v1.1.1
 
-**Current proofread technical reference** (20 November 2026). The guide is six volumes, 46 chapters and 126 A4 pages. It documents the frozen core, evolving research library, finite numerical applications, exact verification and bounded real-world casebook. No independent mathematical case-acceptance is asserted by the documentation itself.
+**Proofread technical reference** (20 November 2026). The guide is six volumes, 46 chapters and 126 A4 pages. It documents the frozen core, evolving research library, finite numerical applications, exact verification and bounded real-world casebook. No independent mathematical case-acceptance is asserted by the documentation itself.
 
 - [Read the complete PDF](Permansson_Mathematical_Reference_Guide_v1.1.1.pdf)
 - [Read/edit the Markdown](Permansson_Mathematical_Reference_Guide_v1.1.1.md)
@@ -10,11 +10,15 @@
 
 ## Related second-edition manuscript
 
-The [reviewed manuscript v2.0.1](../../paper2/README.md) is the current integrated scientific exposition. This v1.1.1 guide remains the preserved 46-chapter technical reference with its original hashes, source pins and case dispositions. Use the [new guide-to-paper map](../paper2/GUIDE_TO_PAPER.md) to navigate all 46 chapters, all 56 literal cases and the 166 source-catalog identifiers into the manuscript's actual section/appendix structure.
+The [reviewed manuscript v2.0.1](../../paper2/README.md) is the integrated scientific exposition for this edition. This v1.1.1 guide remains the preserved 46-chapter technical reference with its original hashes, source pins and case dispositions. Use the [new guide-to-paper map](../paper2/GUIDE_TO_PAPER.md) to navigate all 46 chapters, all 56 literal cases and the 166 source-catalog identifiers into the manuscript's actual section/appendix structure.
 
 The paper's section IDs and the guide's chapter IDs are separate namespaces. Editorial topic routes, source correspondence and independent acceptance remain separate. The guide's 2,332-file inventory stays pinned to c5a; the later f0 repository snapshot has 2,338 tracked paths because it includes this guide publication. Neither count is a fresh compiler result. See [version lineage](../paper2/VERSION_LINEAGE.md) and [current residual status](../paper2/RESIDUAL_STATUS.md).
 
-**Subsequent research candidate:** [Approximate equilibrium and regime transport v0.1.0](../../paper2/addenda/approximate-equilibrium-v0.1.0/README.md) adds research-only regret, discounted-residual and finite-prefix transport certificates. It does not revise the pinned v2.0.1 manuscript, v1.1.1 guide or application release; its proof candidates require exact-revision verification.
+**After the reviewed edition.** The [December candidate](../../paper2/next-edition-candidate/README.md)
+retains the November material. Use the [chapter map](../UNIFIED_INTEGRATION.md#read-the-new-chapters)
+for chapters 32–37 and [Volume G](../reference/next-edition-candidate/unified_volume.md)
+for worked examples. The [approximate-equilibrium addendum](../../paper2/addenda/approximate-equilibrium-v0.1.0/README.md)
+remains available under its own source pin.
 
 
 ## Pinned edition and source

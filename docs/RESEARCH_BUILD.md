@@ -5,6 +5,35 @@
 [Frozen v0.1.8 formalization map](FORMALIZATION_MAP.md) ·
 [Research CI](../.github/workflows/research-lean.yml)
 
+## Research source after the unified integration
+
+At [the #156 merge](https://github.com/HMarcusWH/PermanssonLean/commit/8b941518261b9b0031ab7a3fb2328784007a2274),
+[PermanssonResearch.lean](../PermanssonResearch.lean) directly imports all 862
+research files. The [candidate inventory](../paper2/next-edition-candidate/indices/source_crosswalk.json)
+counts 928 Lean files across the two libraries, including 64 frozen-core files
+and both root files. The November figure of 710 research files below belongs
+to the reviewed manuscript's source. These are file counts.
+
+From the repository root with Git and elan, use [Lean 4.34.0](../lean-toolchain)
+and the committed [mathlib revision](../lake-manifest.json). Allow network
+access for the first toolchain, dependency and cache downloads. Keep the pins
+unchanged for a reproducible build.
+
+```bash
+git rev-parse HEAD
+lake env lean --version
+lake exe cache get
+lake build
+lake build PermanssonResearch
+```
+
+To focus on a single candidate declaration after setup, run
+`lake build PermanssonResearch.Composition.FiniteMarkedPathPortV2`.
+The [proof guide](PROOF_GUIDE.md#reproduce-the-checks) shows how to inspect
+a type and its transitive axioms. The [checkout guide](VERIFYING_A_CHECKOUT.md)
+covers Python dependencies, source identity, research regressions and CI.
+For detached proof and artifact qualification use the [operator handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md).
+
 ## Current manuscript source and navigation — 20 November 2026
 
 The [reviewed second-edition paper v2.0.1](../paper2/README.md) uses mathematical source `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`. Its [current mathematical crosswalk](paper2/MATHEMATICAL_CROSSWALK.md) routes all 31 sections and 16 appendices; [verification](paper2/VERIFICATION.md) distinguishes manuscript build, exact calculations, Lean compilation, source identity and independent acceptance.

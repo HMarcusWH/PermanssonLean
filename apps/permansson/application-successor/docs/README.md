@@ -5,9 +5,15 @@ a request becomes a checked numeric result and, optionally, a source-bound
 Lean candidate. Reviewers should read
 [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md) first.
 
+For the December candidate, use the [V2 entry point](UNIFIED_INTEGRATION_V2.md)
+with its [profile and mode registry](../src/permansson_app/data/successor_candidate_registry.v2.json)
+and [literal examples](../src/permansson_app/data/successor_candidate_examples.v2.json).
+The earlier [generalized dynamics module](GENERALIZED_DYNAMICS_CANDIDATE.md)
+takes its own request format. Use the [profile reference](CAPABILITY_SCOPES.md)
+for the released numeric application.
+
 ## Orientation
 
-- [`UNIFIED_INTEGRATION_V2.md`](UNIFIED_INTEGRATION_V2.md) — opt-in unified candidate, receiving modules and qualification boundaries
 - [`PAPER2_MAPPING.md`](PAPER2_MAPPING.md) — all 26 profile reading routes into the reviewed v2.0.1 paper, with pinned publication and current-documentation links
 - [`IMPLEMENTATION_OVERVIEW.md`](IMPLEMENTATION_OVERVIEW.md) — pipeline, package layout, bridges
 - [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md) — reproducing the evidence and reviewing one profile end to end
@@ -21,8 +27,6 @@ Lean candidate. Reviewers should read
 - [`ACCEPTANCE.md`](ACCEPTANCE.md), [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md) — release-side criteria, the release procedure and the record of released versions (0.2.0)
 - [`SEMANTIC_DIGEST_PROFILE.md`](SEMANTIC_DIGEST_PROFILE.md) — request identity hashing
 - [`DOMAIN_IMPORTS.md`](DOMAIN_IMPORTS.md), [`FEDERATION_CONTRACT.md`](FEDERATION_CONTRACT.md) — envelopes for external data
-
-- [Staged finite and interval application modes](GENERALIZED_DYNAMICS_CANDIDATE.md)
 - [Finite model-set effects and simultaneous coverage](identified-model-set.md)
 
 ## Numeric profiles

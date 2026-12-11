@@ -15,6 +15,11 @@ all 26 numeric profiles in §29.3, native C10/C11 replay in §29.4, and legacy/r
 boundaries in §29.5. These correspond to labels `sub:C29:01` through `sub:C29:05` in
 the [reviewed label index](../../paper2/v2.0.1/indices/manuscript_label_index.json).
 
+For work after this edition, see the [separate V2 profile map](../UNIFIED_INTEGRATION.md#select-a-candidate-profile)
+and [run a candidate request](../APPLICATION_WALKTHROUGH.md). Those profiles
+use a different entry point and receipt format. The three routes below belong
+to manuscript v2.0.1.
+
 ## Three application routes
 
 | Route | What it does | Evidence boundary |
