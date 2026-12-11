@@ -1,0 +1,77 @@
+{
+  "module": "PermanssonResearch.ConstitutiveQuasi.Definition",
+  "source_sha256": "1514498fecd94ef421697179cbeca5ef1b73a3757c0dd9b40e0574932356b90b",
+  "slot": 1,
+  "command": [
+    "/workspace/library-files/permansson-unified-runtime-20261209/lean4-4.34.0/bin/lean",
+    "-j1",
+    "-M4500",
+    "-R",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean",
+    "-o",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/ConstitutiveQuasi/Definition.olean",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/PermanssonResearch/ConstitutiveQuasi/Definition.lean"
+  ],
+  "observations": [
+    {
+      "elapsed_seconds": 30.027,
+      "mem_available_mib": 3308.71,
+      "cpu_seconds": 11.16,
+      "cpu_per_wall": 0.372,
+      "minor_faults": 100652,
+      "major_faults": 34242,
+      "rss_mib": 789.14,
+      "io": {
+        "rchar": 2013800,
+        "wchar": 1,
+        "syscr": 22746,
+        "syscw": 1,
+        "read_bytes": 6396260352,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 60.089,
+      "mem_available_mib": 3283.66,
+      "cpu_seconds": 22.86,
+      "cpu_per_wall": 0.38,
+      "minor_faults": 156277,
+      "major_faults": 70075,
+      "rss_mib": 843.11,
+      "io": {
+        "rchar": 2013800,
+        "wchar": 1,
+        "syscr": 22746,
+        "syscw": 1,
+        "read_bytes": 15943208960,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 90.128,
+      "mem_available_mib": 3813.22,
+      "cpu_seconds": 34.61,
+      "cpu_per_wall": 0.384,
+      "minor_faults": 231888,
+      "major_faults": 106856,
+      "rss_mib": 1260.7,
+      "io": {
+        "rchar": 2013800,
+        "wchar": 1,
+        "syscr": 22746,
+        "syscw": 1,
+        "read_bytes": 23728652288,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 117.66,
+  "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ConstitutiveQuasi.Definition.1514498fecd9.1796845759231212765.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_unchanged": true,
+  "status": "COMPILED"
+}

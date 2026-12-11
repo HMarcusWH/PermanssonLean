@@ -1,0 +1,115 @@
+{
+  "format": "Permansson.Research.I03LocalControls.v2",
+  "parent_checkpoint": "2302734d3b3f3f1e933b870fc2028626d9c20283",
+  "scope": "isolated source-level CPython 3.13 tests with exact prior dependency bytes; 14 synthetic compiler transcript controls and 7 genuine ephemeral Ed25519 signature tests; no Lean compiler execution, installed qualification, hosted receipt, or independent acceptance",
+  "files": [
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/provider_registry_v2.py",
+      "size": 3485,
+      "sha256": "accbaf434cd9d6b199332197fd67d3a6afe750445e4c0e36fa82750500aefe08",
+      "git_blob_sha1": "6fcc6e798c9d3cab69888a766df8e6782b56acd0"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/trust_policy_v2.py",
+      "size": 2244,
+      "sha256": "34549050ad5df436024b837affe22fd85f66d6bcc690ec454eba93a85c60aec2",
+      "git_blob_sha1": "2e8de1dddc9e89d630329cab5c7dca185f424ce9"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/proof/subject_binding_v2.py",
+      "size": 4709,
+      "sha256": "28e63722b90565aafaad905d624d5b731a578629ccc50de6b0f776cba0312e40",
+      "git_blob_sha1": "7aaa5ccd438032a7a1107c16d040b9827dad38f2"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/proof/receiving_execution_v2.py",
+      "size": 9414,
+      "sha256": "32afb92f3aede220f14fe67a6e825d74a2416a8e66297ef508ecbca9570e6fed",
+      "git_blob_sha1": "e51737938473e385f8d778f591ec340e79483f0f"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/data/schemas/proof_execution_receipt.v2.schema.json",
+      "size": 16130,
+      "sha256": "7ed1c35aafe355ffe1ab77ae6b254f5a3081a788b6db064c2d9f8c0286815342",
+      "git_blob_sha1": "bcd2fb1e975fcad47ad5bd1e0486dcf5cd6ef500"
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_subject_binding_v2.py",
+      "size": 12882,
+      "sha256": "639351817bd07861825f7f1282261dbd496c044aa5a5f31b496a8d195e8103fe",
+      "git_blob_sha1": "bf48a1c997d52dead18ab3a3cfc1e30546cd9c3d"
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_provider_origin_v2.py",
+      "size": 5655,
+      "sha256": "ad9da3c9bd5ad848c60085121ce6a83c0a139b90281ff35671183b41e81fe9a6",
+      "git_blob_sha1": "5244688c8bcf90c26f1fbcf45f36666247d0bfc5"
+    }
+  ],
+  "execution": {
+    "scope": "isolated source-level CPython 3.13 tests with exact prior dependency bytes; 14 synthetic compiler transcript controls and 7 genuine ephemeral Ed25519 signature tests; no Lean compiler execution, installed qualification, hosted receipt, or independent acceptance",
+    "test_ids": [
+      "test_subject_binding_v2.SubjectTests.test_audit_wrong_declaration_and_missing_build",
+      "test_subject_binding_v2.SubjectTests.test_closure_paths_and_actual_selected_bytes",
+      "test_subject_binding_v2.SubjectTests.test_exact_receiver_registry",
+      "test_subject_binding_v2.SubjectTests.test_forged_bytes_and_artifact_inventory",
+      "test_subject_binding_v2.SubjectTests.test_independent_observation_boundary",
+      "test_subject_binding_v2.SubjectTests.test_receipt_schema",
+      "test_subject_binding_v2.SubjectTests.test_request_result_source_bindings",
+      "test_subject_binding_v2.SubjectTests.test_scope_binds_policy_and_attempt",
+      "test_subject_binding_v2.SubjectTests.test_selected_fixture_no_kernel_or_acceptance_claim",
+      "test_subject_binding_v2.SubjectTests.test_source_toolchain_and_axiom_policy",
+      "test_subject_binding_v2.SubjectTests.test_stale_attempt_and_wrong_compiler",
+      "test_subject_binding_v2.SubjectTests.test_target_qualified_mutation_not_infrastructure_failure",
+      "test_subject_binding_v2.SubjectTests.test_unbound_discharge_not_accepted",
+      "test_subject_binding_v2.SubjectTests.test_wrong_proposition_equal_numeric_result",
+      "test_provider_origin_v2.OriginTests.test_bad_signed_transcript_does_not_consume_nonce",
+      "test_provider_origin_v2.OriginTests.test_expired_revoked_key_and_manifest",
+      "test_provider_origin_v2.OriginTests.test_forged_signature_foreign_scope_purpose_and_audience",
+      "test_provider_origin_v2.OriginTests.test_literal_artifact_tamper",
+      "test_provider_origin_v2.OriginTests.test_nonce_reuse_rejected_by_existing_store",
+      "test_provider_origin_v2.OriginTests.test_real_signature_not_kernel_or_execution_authority",
+      "test_provider_origin_v2.OriginTests.test_signed_provider_cannot_select_new_receiver_policy"
+    ],
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "log": "test_audit_wrong_declaration_and_missing_build (test_subject_binding_v2.SubjectTests.test_audit_wrong_declaration_and_missing_build) ... ok\ntest_closure_paths_and_actual_selected_bytes (test_subject_binding_v2.SubjectTests.test_closure_paths_and_actual_selected_bytes) ... ok\ntest_exact_receiver_registry (test_subject_binding_v2.SubjectTests.test_exact_receiver_registry) ... ok\ntest_forged_bytes_and_artifact_inventory (test_subject_binding_v2.SubjectTests.test_forged_bytes_and_artifact_inventory) ... ok\ntest_independent_observation_boundary (test_subject_binding_v2.SubjectTests.test_independent_observation_boundary) ... ok\ntest_receipt_schema (test_subject_binding_v2.SubjectTests.test_receipt_schema) ... ok\ntest_request_result_source_bindings (test_subject_binding_v2.SubjectTests.test_request_result_source_bindings) ... ok\ntest_scope_binds_policy_and_attempt (test_subject_binding_v2.SubjectTests.test_scope_binds_policy_and_attempt) ... ok\ntest_selected_fixture_no_kernel_or_acceptance_claim (test_subject_binding_v2.SubjectTests.test_selected_fixture_no_kernel_or_acceptance_claim) ... ok\ntest_source_toolchain_and_axiom_policy (test_subject_binding_v2.SubjectTests.test_source_toolchain_and_axiom_policy) ... ok\ntest_stale_attempt_and_wrong_compiler (test_subject_binding_v2.SubjectTests.test_stale_attempt_and_wrong_compiler) ... ok\ntest_target_qualified_mutation_not_infrastructure_failure (test_subject_binding_v2.SubjectTests.test_target_qualified_mutation_not_infrastructure_failure) ... ok\ntest_unbound_discharge_not_accepted (test_subject_binding_v2.SubjectTests.test_unbound_discharge_not_accepted) ... ok\ntest_wrong_proposition_equal_numeric_result (test_subject_binding_v2.SubjectTests.test_wrong_proposition_equal_numeric_result) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 1.105s\n\nOK\ntest_bad_signed_transcript_does_not_consume_nonce (test_provider_origin_v2.OriginTests.test_bad_signed_transcript_does_not_consume_nonce) ... ok\ntest_expired_revoked_key_and_manifest (test_provider_origin_v2.OriginTests.test_expired_revoked_key_and_manifest) ... ok\ntest_forged_signature_foreign_scope_purpose_and_audience (test_provider_origin_v2.OriginTests.test_forged_signature_foreign_scope_purpose_and_audience) ... ok\ntest_literal_artifact_tamper (test_provider_origin_v2.OriginTests.test_literal_artifact_tamper) ... ok\ntest_nonce_reuse_rejected_by_existing_store (test_provider_origin_v2.OriginTests.test_nonce_reuse_rejected_by_existing_store) ... ok\ntest_real_signature_not_kernel_or_execution_authority (test_provider_origin_v2.OriginTests.test_real_signature_not_kernel_or_execution_authority) ... ok\ntest_signed_provider_cannot_select_new_receiver_policy (test_provider_origin_v2.OriginTests.test_signed_provider_cannot_select_new_receiver_policy) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.408s\n\nOK\n",
+    "log_sha256": "8fca062f981cf5c5c8ad845a6cc776c033d4f2257d0c4974be6927008c1edf3a",
+    "dependency_capsule": {
+      "apps/permansson/application-successor/src/permansson_app/errors.py": {
+        "blob": "4ad1889909303b2e4633a1176af7451d7eafa316",
+        "sha256": "3451809364c06d3140f29518197cca069e055f27b9a7400d00eee34a99ffbd62"
+      },
+      "apps/permansson/application-successor/src/permansson_app/identity.py": {
+        "blob": "eaf0e4c2ce348df50c1b1b9cc46b30d08ac1b5d9",
+        "sha256": "21a59b8315256b78aafc654dff534b308607fcacc2f132e9c7a3397c59165cd4"
+      },
+      "apps/permansson/application-successor/src/permansson_app/strict_json.py": {
+        "blob": "9a43f7327cac218a9f858b40b2f731f028b9eb91",
+        "sha256": "a31e0623426c73c6380bf3aa8f61fefb553fe1f80f2f9e9b43b13b84e6100ad6"
+      },
+      "apps/permansson/application-successor/src/permansson_app/versioning.py": {
+        "blob": "018c9a126c7b9c2328deaf98c3777a6b67b6e614",
+        "sha256": "db6e57c4774b4becad946ed0eec90a8acf21dab16a1f3a1ca2a048ad74aa872f"
+      },
+      "apps/permansson/application-successor/src/permansson_app/bundle.py": {
+        "blob": "5ccd2b1d2f191bee35b0d6729d7c06912500653f",
+        "sha256": "ec37ce229abe7b4c334e67d1948c688270b6cf87169312d21d4f64f29923c310"
+      },
+      "apps/permansson/application-successor/src/permansson_app/federation/origin.py": {
+        "blob": "897bcf25a4bf9cccfc5c218eb31d4c5e1641269d",
+        "sha256": "a90522abc958a261c98a1807aa10f5f74ba17d3013a856a1698ba76f41ad6777"
+      },
+      "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py": {
+        "blob": "1f405a837139e31bca103178fa6437e58bb268e2",
+        "sha256": "2df4ecee7cc652b1a8cf4df8ef9d0607fc3e1695b9d159587d0f1d08f82abbce"
+      }
+    },
+    "full_ci_executed": false
+  },
+  "dependency_git_blobs_checked_against_actual_tree": true,
+  "independent_acceptance": false,
+  "production_activation": false,
+  "publication_authorized": false
+}

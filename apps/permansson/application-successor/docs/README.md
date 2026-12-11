@@ -7,6 +7,7 @@ Lean candidate. Reviewers should read
 
 ## Orientation
 
+- [`UNIFIED_INTEGRATION_V2.md`](UNIFIED_INTEGRATION_V2.md) — opt-in unified candidate, receiving modules and qualification boundaries
 - [`PAPER2_MAPPING.md`](PAPER2_MAPPING.md) — all 26 profile reading routes into the reviewed v2.0.1 paper, with pinned publication and current-documentation links
 - [`IMPLEMENTATION_OVERVIEW.md`](IMPLEMENTATION_OVERVIEW.md) — pipeline, package layout, bridges
 - [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md) — reproducing the evidence and reviewing one profile end to end
@@ -66,3 +67,6 @@ Lean candidate. Reviewers should read
 - [`METRIC_LEAN_BRIDGE.md`](METRIC_LEAN_BRIDGE.md) — finite metric contraction
 - [`ALGEBRA_LEAN_BRIDGE.md`](ALGEBRA_LEAN_BRIDGE.md) — rational algebra witnesses
 - [`MULTIAGENT_LEAN_BRIDGE.md`](MULTIAGENT_LEAN_BRIDGE.md) — two-player protocols
+
+- [Static supervisor candidate](STATIC_SUPERVISOR_CANDIDATE.md): bounded static ELF receiver implementation and real-kernel qualification harness; production admission remains disabled.
+- [Native pipeline candidate](NATIVE_PIPELINE_CANDIDATE.md): registered native stages, immutable dynamic runtime, whole-run accounting and remaining platform qualification.

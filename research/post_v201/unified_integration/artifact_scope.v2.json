@@ -1,0 +1,287 @@
+{
+  "active_version": "0.2.0",
+  "authority": {
+    "active_registry_change": false,
+    "external_process_provider_admission": false,
+    "independent_acceptance": false,
+    "origin_authenticated": false,
+    "production_qualified": false,
+    "release_authorized": false
+  },
+  "candidate_example_resource": "data/successor_candidate_examples.v2.json",
+  "candidate_profiles": {
+    "affine_outer_set": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "bounded_real_affine_polytope"
+    },
+    "benchmark": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "fixed_x1_and_four_ae_operations"
+    },
+    "composition_graph": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "interval_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "registered_r6_r7_actual_law_graph"
+    },
+    "ct_uniformization": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "interval_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "selected_common_clock_quantity"
+    },
+    "equilibrium_transport": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_prefix_survival"
+    },
+    "finite_belief": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_observe_first_policy_tree"
+    },
+    "finite_law": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "data_correspondence"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_exact_mass_and_probability_law"
+    },
+    "history_quotient": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_labeled_history"
+    },
+    "identification_assurance": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_structural_identification_with_explicit_sampling_conditions"
+    },
+    "identified_model_set": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "conditional_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "declared_finite_model_family"
+    },
+    "native_r1_r5": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "fixed_receiver_owned_finite_graph"
+    },
+    "nonfinite_dirac": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "constructed_real_dirac_first_moment_instance"
+    },
+    "nonfinite_evidence": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "evidence_only"
+      ],
+      "provider": "permansson_native",
+      "scope": "pinned_nonfinite_theorem_and_premise_catalog"
+    },
+    "observation_history": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "complete_finite_joint_observation_history_and_hidden_monitor"
+    },
+    "r6_marked_path": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "complete_finite_state_marked_prefix_score"
+    },
+    "r7_clock_margin": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "interval_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "complete_finite_common_clock_absolute_margin"
+    },
+    "scalar_exp": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "interval_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "independent_validated_real_scalar_enclosure"
+    },
+    "source_lineage": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "evidence_only"
+      ],
+      "provider": "permansson_native",
+      "scope": "read_only_declared_source_rows"
+    },
+    "theorem_evidence": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "evidence_only"
+      ],
+      "provider": "permansson_native",
+      "scope": "versioned_theorem_source_lookup"
+    },
+    "typed_exchange": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "data_correspondence"
+      ],
+      "provider": "permansson_native",
+      "scope": "exact_receiver_owned_wire_subject"
+    }
+  },
+  "candidate_registry_resource": "data/successor_candidate_registry.v2.json",
+  "disabled_tuples": [
+    {
+      "scope": "external_process_provider",
+      "status": "BLOCKED_REAL_AGGREGATE_KERNEL_AND_LIFETIME_QUALIFICATION"
+    },
+    {
+      "scope": "windows_or_macos_or_other_architecture",
+      "status": "UNQUALIFIED"
+    },
+    {
+      "scope": "unregistered_receiving_adapter",
+      "status": "GENERATED_SOURCE_ONLY"
+    },
+    {
+      "scope": "release_publication",
+      "status": "NO_ACTIVATION_OR_INDEPENDENT_SCOPE_DECISION"
+    }
+  ],
+  "distribution_routes": [
+    "builder_wheel",
+    "normalized_sdist_wheel"
+  ],
+  "format": "Permansson.UnifiedArtifactScope.v2",
+  "historical_anchor": {
+    "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+    "tree": "b497c01599a45013812a6135de582a48da37556f"
+  },
+  "historical_preservation_sha256": {
+    "apps/permansson/application-successor/pyproject.toml": "5dbbcea66202124d4ed7614adc217ae6bcee80bbd9d8cbc530c1fbc2eff1f134",
+    "apps/permansson/application-successor/requirements-build.lock": "23b91ad67fabbec542497b15296236f5c2d50d1a0f6e242a858b6767c133fc01",
+    "apps/permansson/application-successor/requirements-runtime.lock": "b044b0c6837e9db19bacf6f7ea1b4b01cd9c0669ebebc305ce4c9a7f6f1b1564",
+    "apps/permansson/application-successor/requirements-test.lock": "2833a496029b63b1d2d7f7cf3bd1b3a47f8c147e94083487b9b5eeadec416bc6",
+    "apps/permansson/application-successor/scripts/build_distributions.py": "40a9a51e3fb6c55603cc67567db4fcc1a81f5e3da43e7b5ad4bc52c245b6ee5d",
+    "apps/permansson/application-successor/src/permansson_app/__init__.py": "71c4ca36f2835e22cefb09df6717d6d51fac5892bbd5af99f67b896e7183301c",
+    "apps/permansson/application-successor/src/permansson_app/data/acceptance_policy.successor_numeric.v1.json": "ab06addb98a2c5808597b1f306b4b601c6cff091e27815b0aa6cf28ccd037229",
+    "apps/permansson/application-successor/src/permansson_app/data/capabilities.json": "2dcc9fb97f4f2b1b068a88eb55785ea83254b26fe253722b4dd00c3415aaf47d",
+    "apps/permansson/application-successor/src/permansson_app/data/claim_registry.json": "fdf9a0f24f568e21ffbc3eaaedf3a69aa7506a8f777b297b4efe424c2649f189",
+    "research/post_v201/next_integration/successor_release_candidate.v1.json": "5a4f28a7fffe45efe78640833a3eef303046774f006d5f9d95931a7e2aea20a4",
+    "verification/application_successor/check_installed_package.py": "e3840f69ae573f9c13f2962c3c2da271a66e9870156bb8329d774b7a39efa86d",
+    "verification/application_successor/release_gate.py": "261a8fee75fe5ebd5698373ea982ec31b40b5b6651272413a38514982896107a",
+    "verification/research/next_integration_installed.py": "c9cf616cce8fe00b14b1b9bc870e608b1511fcc9cc2aea62e1ee100df1bc9f4b",
+    "verification/research/next_integration_replay.py": "8443f9dd84be5b144ae57b82cab73a61707a097f10d92953d33c2dce71cc153a",
+    "verification/research/successor_release_candidate.py": "5b60602369bf15de1c3e4b778267976d79ea1f00117d23793a345e22dfbc736a"
+  },
+  "historical_version_only_test": "test_packaging_metadata.PackagingMetadataTests.test_version_and_description_do_not_overstate",
+  "legacy_exact_profile_ids": [
+    "finite.adaptive_block_control.numeric.v1",
+    "finite.almost_sure_safety_core.numeric.v1",
+    "finite.alpha_P_U.induced_kernel.numeric.v1",
+    "finite.cq1_certificate_transport.numeric.v1",
+    "finite.cq1_constitutive_certificate.numeric.v1",
+    "finite.first_exit_and_survival.numeric.v1",
+    "finite.frozen_menu.numeric.v1",
+    "finite.hitting_bellman.numeric.v1",
+    "finite.killed_kernel.survival.numeric.v1",
+    "finite.metric_contraction_perturbation.numeric.v1",
+    "finite.nonlinear_classwise_stationary.numeric.v1",
+    "finite.observation_history_tree.numeric.v1",
+    "finite.one_step_observation_belief.numeric.v1",
+    "finite.one_step_risk_infeasibility.numeric.v1",
+    "finite.one_step_risk_occupancy.numeric.v1",
+    "finite.patch_grammar.numeric.v1",
+    "finite.path_perturbation_tv.numeric.v1",
+    "finite.private_control_stage_saddle.numeric.v1",
+    "finite.random_occupation.numeric.v1",
+    "finite.rational_algebra_witness.numeric.v1",
+    "finite.rectangular_vs_committed_nature.numeric.v1",
+    "finite.residence_monitor.numeric.v1",
+    "finite.two_player_protocol.numeric.v1",
+    "finite.typed_quotient.numeric.v1",
+    "lp.exact_rational.independent_verification.v1",
+    "lp.exact_rational.optimality.numeric.v1"
+  ],
+  "metadata_overlay_files": [
+    "pyproject.toml",
+    "src/permansson_app/__init__.py"
+  ],
+  "platforms": [
+    "linux-x86_64-cpython-3.12",
+    "linux-x86_64-cpython-3.13"
+  ],
+  "qualification_network": "Offline. Only explicitly provisioned hash-locked wheelhouse files; no pip index, URL requirement or provider fetch.",
+  "receiving_execution": "One literal subject-specific execution per registered profile after all four installed routes produce identical request, receipt and generated source bytes. No unregistered replay fallback.",
+  "source_only_installed_skips": {
+    "test_build_distributions.BuildToolTests.test_two_builds_are_byte_identical": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_end_to_end_script.EndToEndScriptTests.test_source_tree_app_is_not_accepted_as_installed": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_absent_row_needs_a_valid_disposition": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_command_line_check": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_dangling_supersession_and_related_files_rejected": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_historical_planning_counts_are_frozen": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_historical_record_cannot_become_evidence": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_manifest_passes_its_inventory_check": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_numeric_key_spread_record_rejected": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_only_build_products_may_be_excluded_as_generated": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_stale_current_inventory_detected": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_tracked_file_without_row_detected": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_tracked_row_cannot_claim_an_absent_disposition": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_tracked_row_cannot_claim_ci_evidence": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test.",
+    "test_inventory.InventoryTests.test_vendored_fixtures_keep_their_upstream_digests": "Must actually pass on the same clean candidate source; installed source-free mirror cannot assert this checkout-only test."
+  },
+  "status": "INACTIVE_SELECTED_NATIVE_QUALIFICATION_CONTRACT",
+  "version_template": "0.3.0.dev20261209+g{source_commit}"
+}

@@ -1,0 +1,87 @@
+{
+  "$id": "https://permansson.local/schemas/composition_graph.v2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "Permansson.App.NativeFiniteGraphCandidate.v2"
+    },
+    "independent_check": {
+      "additionalProperties": false,
+      "properties": {
+        "checked_role": {
+          "enum": [
+            "k0",
+            "k1",
+            "a0",
+            "a1"
+          ]
+        },
+        "format": {
+          "const": "Permansson.Research.NativeFiniteGraphCheck.v1"
+        },
+        "receipt_bytes_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "request_bytes_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "shared_work_units": {
+          "maximum": 5000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "upstream_checked_nodes": {
+          "const": 14
+        }
+      },
+      "required": [
+        "format",
+        "receipt_bytes_sha256",
+        "request_bytes_sha256",
+        "upstream_checked_nodes",
+        "checked_role",
+        "shared_work_units"
+      ],
+      "type": "object"
+    },
+    "lean_execution": {
+      "const": "NOT_EXECUTED"
+    },
+    "release_authorized": {
+      "const": false
+    },
+    "result": {
+      "type": "object"
+    },
+    "shared_work_limit": {
+      "maximum": 5000000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "source_bundle_sha256": {
+      "const": "38cd1d224987ec02dc4a9f8866f8165fec8ba5a6a5c7a212420b5dc309325fa2"
+    },
+    "source_commit": {
+      "const": "5d15113348be61000e2bf764a3eaf1fd88c10099"
+    },
+    "source_mode": {
+      "const": "PACKAGED_FIXED_SOURCE_CLOSURE"
+    }
+  },
+  "required": [
+    "format",
+    "source_mode",
+    "source_commit",
+    "source_bundle_sha256",
+    "result",
+    "independent_check",
+    "shared_work_limit",
+    "lean_execution",
+    "release_authorized"
+  ],
+  "title": "Fixed installed native R1\u2013R5 graph candidate",
+  "type": "object"
+}

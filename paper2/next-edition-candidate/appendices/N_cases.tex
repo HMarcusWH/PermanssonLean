@@ -1,0 +1,204 @@
+\section{Application derivations, exact examples, and the confirmatory workflow}\label{app:N}
+
+\subsection{Well-posed clipped models and persistent parameters}\label{sub:N:01}
+The earlier conditional simulations share a general mathematical architecture that is useful independently of their historical interpretation. Let $x\in[0,1]^d$, memory $l\in[0,1]$, static parameter $\theta\in\Theta$, and clock $t\in\N$. Assume $\Theta$ is standard Borel, action selection $a=f(t,l,x,\theta)$ is measurable, and the simultaneous coordinate updates are
+\begin{equation}
+ x'_j=C\bigl(F_j(t,l,x,a,\theta)\bigr),\qquad
+ l'=(1-\lambda)l+\lambda x'_k,
+ \qquad t'=t+1,\quad\theta'=\theta,
+ \label{eq:clipped-architecture}
+\end{equation}
+where each $F_j$ is measurable and $0\le\lambda\le1$. Unclipped coordinates can be included when their formulas independently preserve $[0,1]$.
+
+\begin{proposition}[Deterministic-mixture construction]\label{prop:clipped-wellposed}
+Equation~\eqref{eq:clipped-architecture} defines a unique infinite trajectory from each initial joint state. The trajectory map is measurable. Any prescribed initial probability law therefore induces a unique path law, with $x_t\in[0,1]^d$ and $l_t\in[0,1]$ at every time.
+\end{proposition}
+\begin{proof}
+The successor map is single-valued and measurable. Clipping preserves the world cube; the memory update is a convex combination of two points in $[0,1]$. Induction proves existence, uniqueness and coordinate measurability at every finite time. Measurability into the countable product follows from coordinate measurability. Pushforward of the initial law then defines the asserted path law.
+\end{proof}
+
+The same parameter is used at every time. To see why this matters, let a hidden parameter $\theta\in\{0,1\}$ be sampled fairly, and set $X_t=\theta$ for all $t\ge1$. The marginal law at any positive time is fair, but $P(X_2=X_1)=1$. Resampling $\theta$ independently at each step would instead give probability $1/2$. Equality of one-time marginals does not identify the path law or its interventions.
+
+\subsection{Observation thinning and an inactive-channel identification theorem}\label{sub:N:02}
+\begin{proposition}[Reported counts identify a product]\label{prop:poisson-thinning}
+For a fixed known exposure $d>0$ and a rate $\lambda\ge0$, suppose $N\sim\operatorname{Poisson}(d\lambda)$ and, conditionally on $N$, $Z\sim\operatorname{Binomial}(N,q)$ with $q\in(0,1]$. Then
+\[
+ Z\sim\operatorname{Poisson}(dq\lambda).
+\]
+Consequently the observation distribution alone does not distinguish parameter pairs with equal $q\lambda$.
+\end{proposition}
+\begin{proof}
+For $s\in[0,1]$,
+\[
+ \E s^Z=\E(1-q+qs)^N
+       =\exp\{d\lambda[(1-q+qs)-1]\}
+       =\exp\{dq\lambda(s-1)\}.
+\]
+This is the stated Poisson probability-generating function, which determines the distribution. Equal products produce the same generating function.
+\end{proof}
+
+The equality $\E Z=dq\lambda$ concerns a mean, not a realized count. Ratios of observed counts cannot separate changes in reporting from changes in latent rates without further restrictions. An observation model also needs to distinguish claims, recorded classifications and latent events; they are not automatically independent measurements of the same object.
+
+\begin{proposition}[An inactive input cannot identify its coefficient]\label{prop:inactive-channel}
+Fix an observation horizon $T$ and a common input protocol that sets $u_t=0$ for every $0\le t<T$. Suppose two deterministic models differ only in a parameter $\phi$ that enters their transition exclusively through a term $\phi u_t$, or more generally through a function $G(\phi,u_t)$ satisfying $G(\phi,0)=g_0$ independently of $\phi$. If initial states agree and both models use the same observation kernel, then their observed path laws on times $0,\ldots,T$ agree. Any calibration rule based solely on those laws gives identical scores.
+\end{proposition}
+\begin{proof}
+At time zero the states agree. If they agree at $t<T$, all terms except the designated one are identical, and that term equals $g_0$ in both models. The next states therefore agree. Induction proves equality of the latent paths through $T$; applying the common observation kernel gives equality of observation laws on that window. A function of equal inputs has equal output.
+\end{proof}
+
+This is the identification content of the earlier inactive-channel result, restricted to the declared zero-input observation window. Correlation restrictions linking $\phi$ to other fitted coefficients can narrow its admissible values, but the restriction supplies extra information: it is not recovered from a channel that was never active. Selection of an accepted parameter ensemble does not remove this logical distinction.
+
+\subsection{A reserve coordinate, simultaneous timing, and a projected null}\label{sub:N:03}
+Let a bookkeeping stock satisfy
+\begin{equation}
+ j'=C\{j+\tau a(1-j)-\delta j\},\qquad
+ 0\le j\le1,\quad0\le\delta\le1.
+ \label{eq:reserve-abstract}
+\end{equation}
+Let all relevant world updates use the old $j$, not $j'$, and suppose the input $a$ affects those coordinates only through later values of $j$. An action-selection replacement $a=0$ leaves the initial stock unchanged.
+
+\begin{proposition}[Stock decay and the first-step lag]\label{prop:reserve-lag}
+Under the replacement $a=0$, $j_t=j_0(1-\delta)^t$. For matched initial states and coefficients, all other world coordinates agree after the first transition between baseline and replaced processes. If the memory update uses only those equal new coordinates, memory also agrees at that step.
+\end{proposition}
+\begin{proof}
+With $a=0$, the unclipped successor is $(1-\delta)j\in[0,1]$, so clipping is inactive and induction gives the formula. At the first transition, every other update sees the same old $j$ and has no direct dependence on $a$. Hence those coordinates agree. Applying the same memory function preserves equality. A difference in $j'$ can affect relevant coordinates only in a later transition.
+\end{proof}
+
+\begin{proposition}[Projected-path null]\label{prop:projected-null}
+Partition the state into relevant variables $z$, memory $l$, and auxiliary stock $j$. Suppose
+\[
+ z'=F(z,l),\qquad l'=G(l,z'),\qquad j'=H(z,l,j,a)
+\]
+in one admitted parameter family. Let two protocols have the same initial $z,l$ and differ only in their rule for $a$. Then their entire projected $(z,l)$ paths agree. Every common property of the projected $z$-path has zero constitutive effect. Any model family containing this null member has zero infimum metric effect for that fixed protocol.
+\end{proposition}
+\begin{proof}
+The induction hypothesis is equality of $z,l$; no equality of $j$ is required. The first two displayed maps preserve the hypothesis. Equality of projected paths follows at every time. Their probability laws and every common functional agree. Nonnegative metric effects with a zero member have infimum zero.
+\end{proof}
+
+In the earlier nine-coordinate model, the null sets all three stock-to-world coefficients to zero. The other mechanism families allow a benefit channel, cost channels, or both. Comparing families changes structural equations; a paired change in $a$ within one family is a different operation. Freezing adaptive memory by setting its learning rate to zero preserves its initial value and its remaining appearances in action selection. It does not erase memory from the model. These timing and typing facts are necessary for interpreting a calculated difference.
+
+For fixed finite horizon, polynomial updates and clipping are continuous in coefficients and initial state. Thus if a feedback coefficient tends to zero, the relevant baseline/intervention difference tends to zero. A family with arbitrarily small positive coefficients can have infimum effect zero even if every sampled nonnull member has a positive effect. Threshold indicators are different: $\ind{x\ge c}$ is discontinuous at $c$, so a small trajectory error does not control a threshold-event probability without a bound on probability mass near the boundary.
+
+\subsection{The saved rational noninvariance witness}\label{sub:N:04}
+The earlier successor used a diagnostic region with three constraints, abstractly denoted $m\le2/5$, $c\ge7/10$, and $q\ge3/5$. The following single-coordinate computation is sufficient to refute invariance of that region for the recorded model. It has no interpretation as an identified real-world threshold crossing.
+
+Set
+\[
+ m=l=\frac25,\quad c=\frac7{10},\quad k=\frac{17}{20},
+ \quad q=\frac35,\quad e=\frac{17}{20},
+\]
+and use the exact stored coefficients
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule Coefficient & Exact rational value\\\midrule
+$\rho_q$ & $5237113702365531/288230376151711744$\\
+$a_q$ & $3270139990282077/72057594037927936$\\
+$b_q$ & $7457326533285155/144115188075855872$\\
+$r_0$ & $3716882555442927/9007199254740992$\\
+$r_m$ & $1713973770302677/9007199254740992$\\
+$r_l$ & $1836950253624643/18014398509481984$\\
+$d_q$ & $7818285571725933/2305843009213693952$\\\bottomrule
+\end{tabular}
+\end{center}
+Define $r=C(r_0+r_mm+r_ll)$ and
+\[
+ q'=C\{q+\rho_q(1-q)-a_q(1-c)mq-b_qrkc\,mq-d_qeq\}.
+\]
+Direct rational substitution gives
+\begin{equation}
+ q'=\frac{242722894340328248277853994894105127}
+           {405648192073033408478945025720320000}
+       <\frac35.
+ \label{eq:exact-noninvariance}
+\end{equation}
+The unclipped value lies in $(0,1)$, so clipping cannot repair the failed constraint. The initial state satisfies all three constraints, but its successor does not. Therefore the deterministic transition has $K(y,B)=0$ at this admitted point and the all-state invariance gate fails. The accompanying rational calculation independently reproduces this inequality. The source identifies the parameter realization by seed 26100301, position zero, legacy draw index 13823; that identity distinguishes this counterexample from a merely hypothetical parameter choice. \citep{BreakingPersistence2026}
+
+The killed-kernel identities in Section~\ref{sec:C04} give, with $\tau_B=\inf\{t\ge0:Y_t\notin B\}$,
+\[
+ \Prob_y(\tau_B>n)=K_B^n\mathbf1_B(y),\quad y\in B,
+ \qquad
+ \E_y\min(\tau_B,T+1)=\sum_{t=0}^T\Prob_y(\tau_B>t).
+\]
+An initial-outside path has $\tau_B=0$, and re-entry does not undo a first exit. A finite censoring sentinel $T+1$ means that the exit was not observed within the window; it does not assert a true exit at $T+1$ or at infinity. These conventions explain the difference between endpoint classification and the survival statistic in the historical report.
+
+\subsection{Exact pricing enumeration and a reproducible certificate}\label{sub:N:05}
+The finite pricing proof in Proposition~\ref{prop:bm-exact} uses no real-number optimization oracle. For each opponent grid index $j$, compute
+\[
+ i_0=\left\lfloor\frac{800+2j}{6}\right\rfloor,
+\]
+clip to $[0,600]$, compare $f(i_0,j)$ and $f(i_0+1,j)$ where feasible, and take the smaller maximizer. The quadratic is concave, so these adjacent integers exhaust all possible maxima. Precompute $g_j=f(j,\operatorname{BR}(j))$ and order indices by descending $g_j$, breaking ties by the index. For each target $q$, the largest off-target value is the first element of that ordering unequal to $q$; no numerical tolerance is involved. Compare it to $f(q,r)$ for every $(r,q)$. If compliance wins or ties, the settled pair is $(r,q)$; otherwise it is $(\operatorname{BR}(j),j)$ for the selected off-target maximizer. Finally maximize player $a$'s numerator across all $601^2$ pairs.
+
+The exact output is
+\begin{center}
+\begin{tabular}{lr}
+\toprule Quantity & Value\\\midrule
+Trigger pairs & $361201$\\
+Unique optimal indices & $(387,430)$\\
+Best player-$a$ numerator & $193113$\\
+Second-best player-$a$ numerator & $193060$\\
+Target player-$b$ numerator & $122120$\\
+Best off-target player-$b$ numerator & $122057$\\
+High-price roots & $90601$\\
+High-response states & $54304$\\
+Total states & $722402$\\
+Region states & $144905$\\\bottomrule
+\end{tabular}
+\end{center}
+The common profit denominator is $160000$. The source package contains \code{computations/brown_mackay_exact.py} and its JSON certificate. This calculation was executed for this edition. Its enumeration is independently specified here, while the equilibrium and regime implications are supplied by the proofs in Section~\ref{sec:C28}. Neither calculation validates a real-market observation model or identifies the continuous-action source with this grid game.
+
+\subsection{Signed-network bounds and the retained registries}\label{sub:N:06}
+For incoming weights $w_i$ with $d=\sum_i|w_i|>0$ and intervals $z_i\in[l_i,u_i]\subseteq[0,1]$, the sharp signed bounds are
+\begin{align}
+ g^-&=\frac{\sum_{w_i\ge0}w_il_i+\sum_{w_i<0}w_iu_i}{d},\\
+ g^+&=\frac{\sum_{w_i\ge0}w_iu_i+\sum_{w_i<0}w_il_i}{d},\\
+ \ell^-&=\frac{\sum_i|w_i|l_i}{d},\qquad
+ \ell^+=\frac{\sum_i|w_i|u_i}{d}.
+\end{align}
+Each summand is monotone in its own coordinate with the sign shown, and independent interval endpoints attain each bound. Thus the formulas are exact over the declared rectangular completion set. If empirical constraints couple the unknown coordinates, these remain valid outer bounds but need not remain sharp over the smaller set. Permuting input rows changes no finite sum. Positive common scaling cancels between numerator and denominator. This establishes the boundedness, rescaling and order invariance claims directly, rather than relying on tests alone.
+
+The GSCRD vector registry contains fourteen domains: structural and demographic stress; Middle-East and maritime stress; African state and economic fragility; climate; epistemic systems; U.S. institutions and international leadership; China--Taiwan strategic stress; fiscal and financial stress; Western-Hemisphere stress; pathogens and health; allied fracture; social atomization; cultural systems; and democratic/synthetic-consensus stress. Their registered stress-channel counts are respectively
+\[
+ (6,7,7,8,6,6,5,8,6,5,5,4,5,7),
+\]
+which sum to $85$. Two control and three contextual channels bring the full registry to $90$. The eight adaptive families cover diplomatic response, strategic adaptation, economic substitution, public-health containment, institutional correction, international burden sharing, epistemic/social defense, and infrastructure redundancy. Their common mathematical distinction is activation versus remaining capacity; a missing capacity denominator cannot be replaced by activation.
+
+The frozen signed graph has positive unit edges
+\[
+ (V_2,V_8),(V_2,V_6),(V_3,V_{10}),(V_6,V_{10}),
+ (V_{10},V_8),(V_5,V_{14})
+\]
+and negative unit edges
+\[
+ (R_1,V_2),(R_2,V_7),(R_8,V_7),(R_3,V_8),
+ (R_4,V_{10}),(R_5,V_6),(R_6,V_6),(R_7,V_{14}).
+\]
+These are registered scoring hypotheses. Positive cycles in an arbitrary proposed extension would not prove self-sustaining dynamics, because the scoring graph is not a transition operator. The retrospective branch explicitly changes selected source panels, normalization components and validity windows. Such changes require a new model fingerprint and prevent prospective interpretation of the reconstructed branch. \citep{GSCRD2026}
+
+\subsection{The complete eighteen-step workflow}\label{sub:N:07}
+The original Appendix C is retained here as one logical procedure. Each step produces premises used by later steps; passing the arithmetic stage cannot repair a missing earlier premise.
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.1em]
+\item Define the typed state and test Markov sufficiency. Establish valid lumpability for a proposed compression, augment the state when necessary, or withhold the Exact-GR claim.
+\item Declare $\alpha,P,U$ separately. Mark each entry or restriction as observed, estimated, assumed, or an identity. Specify feasibility and the chronological order.
+\item Freeze $B,B_0,h,\nu$, convergence mode and reference measure. Verify the nontriviality gates independently of any favorable trajectory.
+\item Prove all-state invariance for an exact claim. For finite persistence compute the retained kernel on the full required region. Keep QSD evidence separate; floating tolerances do not establish exact equality.
+\item Establish occupation convergence for every admitted initial law and the required descriptor nondegeneracy. Check any stronger forward-richness claim separately from time-zero path-law distinction.
+\item Define relevance $g$ and verify factorization of the region, descriptor and property where required. Test substantive coarsenings and retain nonunique admissible relevance alternatives.
+\item Freeze one joint semantic pipeline, including any model selection or tuning. If choices use the analysis data, incorporate a valid selection procedure or label the result exploratory.
+\item Fix component granularity and the admitted intervention grammar. Distinguish atomic, compound and joint constitution, and prove any claimed semantic reparameterization.
+\item Audit hard-target closure. If the replacement changes another primitive through a structural identity, expand or retype the target, or reject the intervention as inadmissible.
+\item Check causal modularity and support at intervention-reached states, not only at baseline-observed states. A held-fixed label is a premise to justify.
+\item Construct the rooted, acyclic provenance graph. Separate empirical roots, declared assumptions and mathematical consequences; remove circular support.
+\item Build the complete model set admitted by the evidence and restrictions. Do not replace it by a favored, averaged or majority model.
+\item Apply the same property, comparison domain and compatible maps to every model and start. Propagate baseline and treated errors separately; a positive transported margin needs $\kappa>e_0+e_J$.
+\item Report pointwise constitution, direction and uniform gap separately. A failed intervention is a protocol-relative result; a family-wide negative conclusion needs the full family quantifier.
+\item Construct one valid outer uncertainty set for the actual selected object, accounting for structural ambiguity, statistical error, multiplicity and any sequential stopping.
+\item If that valid outer set includes zero constitution, report statistical unresolvedness. Do not infer nonconstitution merely from failure to exclude zero.
+\item Publish the nine-coordinate certificate: validity, epistemic mode, selection, identification, statistical status, provenance, substantive PR status, direction and uniform gap.
+\item Keep development analyses in the development record. Promote a claim to confirmatory status only through a valid frozen or held-out procedure whose assumptions are stated and met.
+\end{enumerate}
+\SourceNote{Adapted substantively from \citet{PRT2026}, Appendix C, retaining all eighteen obligations; the direction coordinate is explicit in the certificate tuple.}
+
+\subsection{Diagnostic exclusions and falsification}\label{sub:N:08}
+The earlier EGR and application papers supply complementary failure conditions. A purported equilibrium generator fails its incentive certificate if an admitted deviation improves payoff. A region fails exact persistence if one admitted state has positive one-step exit probability. A common occupation target fails if two admitted initial laws lead to different descriptor limits or convergence fails. A grounded constitutive claim fails if its effect disappears under the frozen relevance projection. A claimed intervention is inadmissible if it changes a held-fixed primitive outside the declared target. An empirical identified-set claim fails if an admitted countermodel reverses the asserted universal conclusion. An observation model fails its declared coverage interpretation if information unavailable at the cutoff is backdated into the state. A forecasting claim fails its stated evaluation design if tuning or outcome information enters the supposedly held-out test.
+
+These failures are informative without being universal refutations of the framework. Each specifies which premise or conclusion failed, for which object and version. Model repair can change the region, state, observation law or intervention family, but the repair creates a new pipeline and must not be substituted silently into the evidence for the old one.

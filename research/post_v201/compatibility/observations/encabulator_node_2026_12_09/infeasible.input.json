@@ -1,0 +1,23 @@
+{
+  "problem": {
+    "constraints": [
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "objective": [
+      "-1",
+      "0"
+    ],
+    "rhs": [
+      "-1"
+    ]
+  },
+  "witness": {
+    "dual": [
+      "1"
+    ],
+    "kind": "infeasible"
+  }
+}

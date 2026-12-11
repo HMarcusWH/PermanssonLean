@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import json
 from pathlib import Path
 import re
@@ -84,7 +85,10 @@ def _consume_nonce(receiver, statement):
     if database.is_symlink():
         raise AppError("ATTESTATION_STATE", "receiver replay database must be a regular file")
     try:
-        with sqlite3.connect(database, timeout=5) as db:
+        # Connection.__exit__ commits or rolls back; it does not close.
+        # Exit the transaction first, then release the database handle on
+        # both successful consumption and replay/error paths.
+        with closing(sqlite3.connect(database, timeout=5)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS seen (audience TEXT, nonce TEXT, "
                        "PRIMARY KEY(audience, nonce))")
             db.execute("INSERT INTO seen VALUES (?, ?)", (statement["audience"], statement["nonce"]))

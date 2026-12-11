@@ -1,0 +1,24 @@
+{
+  "/sys/fs/cgroup": {
+    "exists": false,
+    "is_dir": false
+  },
+  "/sys/fs/cgroup/memory.max": {
+    "exists": false,
+    "is_dir": false
+  },
+  "/sys/fs/cgroup/memory.current": {
+    "exists": false,
+    "is_dir": false
+  },
+  "/sys/fs/cgroup/memory.events": {
+    "exists": false,
+    "is_dir": false
+  },
+  "/proc/self/cgroup": {
+    "exists": true,
+    "is_dir": false,
+    "contents": "0::/\n"
+  },
+  "cgroup_mount_lines": []
+}

@@ -1,0 +1,991 @@
+{
+  "baseline": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+  "format": "Permansson.Research.UnifiedEffectiveStatus.v2",
+  "independent_acceptance": false,
+  "old_workspace": "RECOVERED_EXACT_ORIGINAL_SOURCE_CHECKPOINT",
+  "packages": [
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I00.D01",
+        "I00.D02",
+        "I00.D03",
+        "I00.D04",
+        "I00.D05"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [],
+      "id": "I00",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Recovered original source and exact specification; canonical census implemented; actual PR154/PR155 replay required.",
+      "source_paths": [
+        "research/post_v201/unified_integration/baseline.v2.json",
+        "research/post_v201/unified_integration/effective_status.v2.json",
+        "research/post_v201/unified_integration/obligation_crosswalk.v2.json",
+        "verification/research/test_unified_source_census.py",
+        "verification/research/unified_source_census.py"
+      ],
+      "title": "Exact source census, predecessor replay and effective ledger"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I01.D01",
+        "I01.D02",
+        "I01.D03",
+        "I01.D04",
+        "I01.D05"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I00"
+      ],
+      "id": "I01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Complete provider trees and historical pointers retained; release rights and provider execution remain separate.",
+      "source_paths": [
+        "research/post_v201/compatibility/provider_ownership.v2.json",
+        "research/post_v201/compatibility/release_sources.v2.json",
+        "research/post_v201/compatibility/source_inventory.v2.json",
+        "verification/research/test_unified_provider_census.py"
+      ],
+      "title": "Cross-repository census, release identities and ownership"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I02.D01",
+        "I02.D02",
+        "I02.D03",
+        "I02.D04",
+        "I02.D05",
+        "I02.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I00",
+        "I01"
+      ],
+      "id": "I02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Strict typed wire values, canonical labels and explicit law/data distinctions implemented.",
+      "source_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/provider_execution.v2.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/typed_exchange.v2.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py",
+        "research/post_v201/compatibility/foundational_policy.v2.json",
+        "verification/research/test_unified_wire_authority.py"
+      ],
+      "title": "Versioned typed wire and authority contracts"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I03.D01",
+        "I03.D02",
+        "I03.D03",
+        "I03.D04",
+        "I03.D05",
+        "I03.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I02"
+      ],
+      "id": "I03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Literal request/receipt/source proof binding, full declaration types and scoped authenticated-origin checks implemented.",
+      "source_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/proof_execution_receipt.v2.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/federation/provider_registry_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/trust_policy_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/proof/receiving_execution_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/proof/subject_binding_v2.py",
+        "apps/permansson/application-successor/tests/test_provider_origin_v2.py",
+        "apps/permansson/application-successor/tests/test_subject_binding_v2.py"
+      ],
+      "title": "Generalized receiver-owned proof and origin evidence"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I04.D01",
+        "I04.D02",
+        "I04.D03",
+        "I04.D04",
+        "I04.D05",
+        "I04.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I01",
+        "I02",
+        "I03"
+      ],
+      "id": "I04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Separate pinned provider replay roots and loaded-closure checks implemented; foreign native execution requires actual observation.",
+      "source_paths": [
+        "research/post_v201/compatibility/provider_replay_matrix.v2.json",
+        "research/post_v201/compatibility/toolchain_matrix.v2.json",
+        "verification/research/test_provider_replay_v2.py",
+        "verification/research/xcomp/closure_audit_v2.py",
+        "verification/research/xcomp/replay_v2.py"
+      ],
+      "title": "Pinned isolated source replay and reverse consumers"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I05.D01",
+        "I05.D02",
+        "I05.D03",
+        "I05.D04",
+        "I05.D05",
+        "I05.D06",
+        "I05.D07"
+      ],
+      "controls_without_executable_test": [
+        "I05.D01",
+        "I05.D02",
+        "I05.D03",
+        "I05.D04",
+        "I05.D05"
+      ],
+      "current_status": "WHOLE_RUN_AND_RUNTIME_CANDIDATE_PENDING_KERNEL_QUALIFICATION",
+      "depends_on": [
+        "I00",
+        "I02"
+      ],
+      "id": "I05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Static and pinned dynamic-runtime supervisors, immutable runtime closure, whole-run enclosing cgroup, independent guards, cumulative ledger and a standalone runtime-pipeline adversarial harness implemented as candidates. Trusted receiver and worker descendants share the enclosing domain; host-side decoding and publication preparation are charged through finalization. Actual kernel/lifetime/resource observations and independent admission remain required; default-suite unit controls do not discharge the standalone kernel matrix, and production external execution remains unadmitted.",
+      "source_paths": [
+        "apps/permansson/application-successor/docs/NATIVE_PIPELINE_CANDIDATE.md",
+        "apps/permansson/application-successor/docs/STATIC_SUPERVISOR_CANDIDATE.md",
+        "apps/permansson/application-successor/src/permansson_app/federation/aggregate_budget_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/platform_contract_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/runtime_closure_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/runtime_supervisor_candidate_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/static_supervisor_candidate_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/whole_run_candidate_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/worker_supervisor_v2.py",
+        "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py",
+        "apps/permansson/application-successor/tests/test_registered_pipeline_v2.py",
+        "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py",
+        "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "verification/research/static_supervisor_kernel_qualification_v2.py",
+        "verification/research/test_provider_process_tree.py",
+        "verification/research/test_runtime_pipeline_kernel_qualification_v2.py"
+      ],
+      "title": "Whole-run resource supervisor for multiple processes"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I06.D01",
+        "I06.D02",
+        "I06.D03",
+        "I06.D04",
+        "I06.D05",
+        "I06.D06",
+        "I06.D07"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I02",
+        "I03",
+        "I04",
+        "I05"
+      ],
+      "id": "I06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Pinned installed-artifact arithmetic intake, fixed native provider pipelines and separate exact rational/reference checks implemented, including validated-real scalar exponential and explicit conditional premises. The candidate can execute on a provisioned qualified host; public external execution remains gated pending actual whole-run qualification.",
+      "source_paths": [
+        "apps/permansson/application-successor/docs/NATIVE_PIPELINE_CANDIDATE.md",
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/external_arithmetic.v2.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/federation/encabulator_candidate_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/exp_driver_source_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/provider_artifacts_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/registered_pipeline_v2.py",
+        "apps/permansson/application-successor/tests/test_registered_pipeline_v2.py",
+        "research/post_v201/compatibility/encabulator_backend_profile.v2.json",
+        "verification/research/test_external_certificate_scope_v2.py",
+        "verification/research/test_installed_encabulator_candidate.py"
+      ],
+      "title": "Installed explicit Encabulator arithmetic, LP and Gram candidate modes"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I07.D01",
+        "I07.D02",
+        "I07.D03",
+        "I07.D04",
+        "I07.D05",
+        "I07.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I02",
+        "I04",
+        "I05"
+      ],
+      "id": "I07",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Independent exact rational exponential enclosures and receiving correspondence source implemented.",
+      "source_paths": [
+        "PermanssonResearch/Compatibility/ExternalExpEnclosure.lean",
+        "apps/permansson/application-successor/src/permansson_app/federation/exp_enclosure_v2.py",
+        "research/post_v201/compatibility/exp_correspondence.v2.json",
+        "verification/research/test_external_exp_enclosure.py"
+      ],
+      "title": "Encabulator scalar exponential and interval correspondence"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I08.D01",
+        "I08.D02",
+        "I08.D03",
+        "I08.D04",
+        "I08.D05",
+        "I08.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I02",
+        "I04"
+      ],
+      "id": "I08",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Finite count/mass/probability correspondence, half-L1 total variation and literal data preservation implemented.",
+      "source_paths": [
+        "PermanssonResearch/Compatibility/FiniteLawCorrespondenceV2.lean",
+        "apps/permansson/application-successor/src/permansson_app/federation/finite_law_v2.py",
+        "research/post_v201/compatibility/finite_law_contract.v2.json",
+        "verification/research/test_finite_law_correspondence_v2.py"
+      ],
+      "title": "Finite probability-law and channel correspondence completion"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I09.D01",
+        "I09.D02",
+        "I09.D03",
+        "I09.D04",
+        "I09.D05",
+        "I09.D06",
+        "I09.D07"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I03",
+        "I04",
+        "I08"
+      ],
+      "id": "I09",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Complete observation-history laws, conditioning and hidden-monitor correspondence implemented.",
+      "source_paths": [
+        "PermanssonResearch/Compatibility/FFBBPObservation.lean",
+        "PermanssonResearch/Compatibility/HistoryLawCorrespondenceV2.lean",
+        "research/post_v201/compatibility/history_information_contract.v2.json",
+        "verification/research/test_xcomp_observation_history_v2.py"
+      ],
+      "title": "Observation, predictive history and hidden monitor interoperability"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I10.D01",
+        "I10.D02",
+        "I10.D03",
+        "I10.D04",
+        "I10.D05",
+        "I10.D06",
+        "I10.D07"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I03",
+        "I04",
+        "I08",
+        "I09"
+      ],
+      "id": "I10",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Finite compatibility fibers, structural identification and explicitly conditional sampling assurance implemented.",
+      "source_paths": [
+        "PermanssonResearch/Compatibility/FFBBPIdentification.lean",
+        "research/post_v201/compatibility/identification_assurance.v2.json",
+        "verification/research/test_xcomp_identification_v2.py"
+      ],
+      "title": "Structural identification and statistical assurance correspondence"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I11.D01",
+        "I11.D02",
+        "I11.D03",
+        "I11.D04",
+        "I11.D05",
+        "I11.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I02",
+        "I03",
+        "I05",
+        "I09"
+      ],
+      "id": "I11",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Fixed R1-R5 graph packaged with typed parents, independent receiving checks and one cumulative work allowance.",
+      "source_paths": [
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/__init__.py",
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/graph.py",
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/receivers.py",
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/composition_graph.v2.schema.json",
+        "apps/permansson/application-successor/tests/test_composition_graph_v2.py",
+        "apps/permansson/application-successor/tests/test_registered_graph_v2.py"
+      ],
+      "title": "Package native R1\u2013R5 as typed consumer-owned composition"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I12.D01",
+        "I12.D02",
+        "I12.D03",
+        "I12.D04",
+        "I12.D05",
+        "I12.D06",
+        "I12.D07"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I03",
+        "I05",
+        "I06",
+        "I11"
+      ],
+      "id": "I12",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "R6 complete finite state-marked path score port and registered graph edge implemented. Realized action marks outside the selected state-function scope remain unsupported.",
+      "source_paths": [
+        "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/r6.py",
+        "apps/permansson/application-successor/src/permansson_app/proof/equilibrium_path_v2.py",
+        "apps/permansson/application-successor/tests/test_registered_graph_v2.py",
+        "verification/research/test_equilibrium_path_v2.py",
+        "verification/research/unified_installed_qualification.py"
+      ],
+      "title": "R6 general equilibrium candidate and actual-law edge completion"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I13.D01",
+        "I13.D02",
+        "I13.D03",
+        "I13.D04",
+        "I13.D05",
+        "I13.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I07",
+        "I11",
+        "I12"
+      ],
+      "id": "I13",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "R7 actual common-clock endpoint/signed/killed enclosures across complete finite starts and rational mixtures implemented, including graph conjunction.",
+      "source_paths": [
+        "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/r7.py",
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/ct_composition.v2.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/proof/clock_margin_v2.py",
+        "apps/permansson/application-successor/tests/test_r7_composition_v2.py",
+        "verification/research/test_clock_margin_v2.py",
+        "verification/research/unified_installed_qualification.py"
+      ],
+      "title": "R7 interval composition with full actual-law binding"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I14.D01",
+        "I14.D02",
+        "I14.D03",
+        "I14.D04",
+        "I14.D05",
+        "I14.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I03",
+        "I09"
+      ],
+      "id": "I14",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Rational labeled-history receiving receipts and stable quotient/property distinctions implemented.",
+      "source_paths": [
+        "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
+        "apps/permansson/application-successor/src/permansson_app/proof/history_quotient_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/receipts/history_evidence_v2.py",
+        "verification/research/test_history_quotient_reflection_v2.py"
+      ],
+      "title": "Generic predictive-history and richness receiving proofs"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I15.D01",
+        "I15.D02",
+        "I15.D03",
+        "I15.D04",
+        "I15.D05",
+        "I15.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I03",
+        "I09",
+        "I11"
+      ],
+      "id": "I15",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Finite complete-policy belief law receipts and original chronology correspondence implemented; general evidence remains premise-specific.",
+      "source_paths": [
+        "PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean",
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/belief.py",
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/belief_law_evidence.v2.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/proof/belief_law_v2.py",
+        "verification/research/test_belief_receiving_v2.py"
+      ],
+      "title": "Belief chronology, full policy receipt and general theorem-evidence integration"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I16.D01",
+        "I16.D02",
+        "I16.D03",
+        "I16.D04",
+        "I16.D05",
+        "I16.D06",
+        "I16.D07"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I03",
+        "I10"
+      ],
+      "id": "I16",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Literal exact/count identified-set receipts implemented; coverage theorem retains the actual marginal count-law premise and checker rejection event.",
+      "source_paths": [
+        "PermanssonResearch/ApplicationBridge/IdentifiedSetReceiptV2.lean",
+        "apps/permansson/application-successor/src/permansson_app/composition_v2/identified_set.py",
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/identified_set_evidence.v2.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/proof/identified_set_v2.py",
+        "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py",
+        "verification/research/test_coverage_correspondence_v2.py"
+      ],
+      "title": "Identification and coverage literal receipt integration"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I17.D01",
+        "I17.D02",
+        "I17.D03",
+        "I17.D04",
+        "I17.D05",
+        "I17.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I03",
+        "I05",
+        "I12"
+      ],
+      "id": "I17",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Original full X1 and AE benchmark sources and independent installed candidate recomputation packaged.",
+      "source_paths": [
+        "apps/permansson/application-successor/src/permansson_app/benchmarks_v2/__init__.py",
+        "apps/permansson/application-successor/src/permansson_app/benchmarks_v2/source_contract.py",
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/benchmark_candidate.v2.schema.json",
+        "verification/research/test_benchmark_installed_v2.py",
+        "verification/research/unified_installed_qualification.py"
+      ],
+      "title": "X1 and AE application packaging and full literal benchmark replay"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I18.D01",
+        "I18.D02",
+        "I18.D03",
+        "I18.D04",
+        "I18.D05",
+        "I18.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I03",
+        "I15"
+      ],
+      "id": "I18",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Nonfinite theorem/premise evidence and two constructed real Dirac receiving instances implemented; no unrestricted solver.",
+      "source_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/nonfinite_evidence_catalog.v2.json",
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/nonfinite_expert.v2.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/expert/theorem_evidence_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/expert/typed_premises_v2.py",
+        "apps/permansson/application-successor/tests/test_nonfinite_evidence_v2.py"
+      ],
+      "title": "Nonfinite expert evidence catalogue and typed premise consumers"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I19.D01",
+        "I19.D02",
+        "I19.D03",
+        "I19.D04",
+        "I19.D05",
+        "I19.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I00",
+        "I02"
+      ],
+      "id": "I19",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Six source adapters and provenance/transform/coverage checks implemented as evidence-only intake.",
+      "source_paths": [
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/source_lineage.v2.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/domain/lineage_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/semantic_v2/__init__.py",
+        "apps/permansson/application-successor/src/permansson_app/domain/transform_manifest_v2.py",
+        "apps/permansson/application-successor/tests/test_domain_lineage_v2.py",
+        "verification/research/test_neutral_source_provenance_v2.py"
+      ],
+      "title": "Evidence-only source lineage and neutral semantic adapters"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I20.D01",
+        "I20.D02",
+        "I20.D03",
+        "I20.D04",
+        "I20.D05",
+        "I20.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I03",
+        "I05",
+        "I06",
+        "I08",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I17",
+        "I18",
+        "I19"
+      ],
+      "id": "I20",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Twenty opt-in native profiles and forty-seven literal fixtures integrated; active legacy registry and version unchanged.",
+      "source_paths": [
+        "apps/permansson/application-successor/src/permansson_app/candidate_registry_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/candidate_reports_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/successor_candidate_request.v2.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/data/schemas/successor_candidate_result.v2.schema.json",
+        "apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json",
+        "apps/permansson/application-successor/src/permansson_app/successor_candidate_v2.py",
+        "apps/permansson/application-successor/tests/test_inventory.py",
+        "apps/permansson/application-successor/tests/test_packaging_metadata.py",
+        "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py"
+      ],
+      "title": "Unified successor candidate registry, dispatch and reports"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I21.D01",
+        "I21.D02",
+        "I21.D03",
+        "I21.D04",
+        "I21.D05",
+        "I21.D06",
+        "I21.D07"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I05",
+        "I20"
+      ],
+      "id": "I21",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Offline two-interpreter, wheel/sdist-route qualification and literal receiving proof runner implemented; full source-bound observation required.",
+      "source_paths": [
+        "research/post_v201/unified_integration/artifact_scope.v2.json",
+        "research/post_v201/unified_integration/platform_matrix.v2.json",
+        "verification/research/test_unified_installed_qualification.py",
+        "verification/research/unified_installed_qualification.py"
+      ],
+      "title": "Full installed artifact and platform qualification"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I22.D01",
+        "I22.D02",
+        "I22.D03",
+        "I22.D04",
+        "I22.D05",
+        "I22.D06",
+        "I22.D07"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I04",
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "I10",
+        "I12",
+        "I13",
+        "I20",
+        "I21"
+      ],
+      "id": "I22",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Ten compatibility slices, thirteen exact tuples, S0-S6 evidence and reverse-consumer invalidation implemented. The operational driver freezes real provider roots, plans and policies, executes fixed native/receiving/reference adapters and records failures. A full thirteen-tuple execution, installed-artifact observations and independent review remain separate requirements.",
+      "source_paths": [
+        "research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md",
+        "research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md",
+        "research/post_v201/compatibility/acceptance_matrix.v2.json",
+        "research/post_v201/compatibility/fixture_manifest.v2.json",
+        "research/post_v201/compatibility/release_compatibility.v2.json",
+        "verification/research/test_xcomp_integration_v2.py",
+        "verification/research/test_xcomp_operational_v2.py",
+        "verification/research/xcomp/operational_v2.py",
+        "verification/research/xcomp/qualify_v2.py"
+      ],
+      "title": "All ten interoperability slices and reverse-dependency regression"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I23.D01",
+        "I23.D02",
+        "I23.D03",
+        "I23.D04",
+        "I23.D05",
+        "I23.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I00",
+        "I20",
+        "I21"
+      ],
+      "id": "I23",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Inactive workflow/release transition policy and authenticated artifact binding implemented; no workflow activation.",
+      "source_paths": [
+        "docs/operations/unified_release_policy_candidate_v2.md",
+        "docs/operations/unified_workflow_candidate/manifest.json",
+        "docs/operations/unified_workflow_candidate/qualification.yml",
+        "research/post_v201/unified_integration/release_policy_candidate.v2.json",
+        "verification/research/test_unified_policy_transition_v2.py"
+      ],
+      "title": "Staged release and workflow/security transition dossier"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I24.D01",
+        "I24.D02",
+        "I24.D03",
+        "I24.D04",
+        "I24.D05",
+        "I24.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I00",
+        "I03"
+      ],
+      "id": "I24",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Fifty-six historical dossiers, detached scoped-review verifier and native 259-declaration exporter implemented. The exporter freshly compiles all 137 owning modules, repeats literal type/axiom export and binds the actual loaded closure. Actual export at the selected source and independent case decisions remain execution/review gates.",
+      "source_paths": [
+        "research/post_v201/unified_integration/case_evidence_crosswalk.v2.json",
+        "research/post_v201/unified_integration/certification_target.v2.json",
+        "research/post_v201/unified_integration/review_decision_schema.v2.json",
+        "verification/research/historical_case_dossier_v2.py",
+        "verification/research/historical_case_execution_v2.py",
+        "verification/research/test_historical_case_dossier_v2.py",
+        "verification/research/test_historical_case_execution_v2.py"
+      ],
+      "title": "Engineering dossier for all 45+11 historical criteria"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I25.D01",
+        "I25.D02",
+        "I25.D03",
+        "I25.D04",
+        "I25.D05"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I00",
+        "I01"
+      ],
+      "id": "I25",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Complete statement/source crosswalk and targeted primary-text comparisons implemented; unreviewed literature rows remain open.",
+      "source_paths": [
+        "research/novelty/literature_register.v2.json",
+        "research/novelty/novelty_boundaries.md",
+        "research/novelty/prior_art_comparison.md",
+        "research/novelty/statement_catalog.v2.json",
+        "research/novelty/theorem_crosswalk.v2.json",
+        "verification/research/test_novelty_catalog_integrity_v2.py"
+      ],
+      "title": "Theorem-level novelty and prior-art crosswalk"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I26.D01",
+        "I26.D02",
+        "I26.D03",
+        "I26.D04",
+        "I26.D05",
+        "I26.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I18",
+        "I19",
+        "I20",
+        "I22",
+        "I24",
+        "I25"
+      ],
+      "id": "I26",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Full next-edition manuscript and reference guide, concordance, numeric companions and separate candidate publication manifest implemented.",
+      "source_paths": [
+        "docs/reference/next-edition-candidate/README.md",
+        "docs/reference/next-edition-candidate/source_catalog.json",
+        "paper2/next-edition-candidate/appendices/compatibility.tex",
+        "paper2/next-edition-candidate/indices/source_crosswalk.json",
+        "paper2/next-edition-candidate/indices/statement_index.json",
+        "paper2/next-edition-candidate/main.tex",
+        "research/post_v201/unified_integration/publication_candidate.v2.json",
+        "verification/research/test_next_edition_concordance.py"
+      ],
+      "title": "New full manuscript and reference guide candidate"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I27.D01",
+        "I27.D02",
+        "I27.D03",
+        "I27.D04",
+        "I27.D05",
+        "I27.D06"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I00",
+        "I21",
+        "I22",
+        "I23",
+        "I24",
+        "I25",
+        "I26"
+      ],
+      "id": "I27",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "scope": "Exact method/source/runtime/compiled-closure freeze and local observation runner implemented; hosted, historical, independent and merged-main gates remain distinct.",
+      "source_paths": [
+        "docs/operations/UNIFIED_INTEGRATION_HANDOFF.md",
+        "research/post_v201/unified_integration/candidate_manifest.v2.json",
+        "research/post_v201/unified_integration/control_crosswalk.v2.json",
+        "research/post_v201/unified_integration/qualification_scope.v2.json",
+        "verification/research/test_unified_qualification.py",
+        "verification/research/unified_integration_qualification.py"
+      ],
+      "title": "Integrated build, source seal and qualification report"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I28.D01",
+        "I28.D02",
+        "I28.D03",
+        "I28.D04"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SCOPED_OPTIONAL_SOURCE_PENDING_DETACHED_QUALIFICATION",
+      "depends_on": [
+        "I00",
+        "I13"
+      ],
+      "id": "I28",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "scope": "Selected optional deterministic state-dependent holding-law subclass: positive uniform dwell bound, embedded renewal arrivals, nonexplosion, measurable physical path pushforward, source-space through-time retention, first exit and clock comparisons. Embedded self-transitions are not asserted to be visible jumps; no general semi-Markov or PDMP solver is claimed.",
+      "source_paths": [
+        "PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean",
+        "PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean",
+        "paper2/addenda/extended-clock-candidate/README.md",
+        "verification/research/test_extended_clock_scope.py"
+      ],
+      "title": "Conditional research extension: non-common-clock continuous time"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I29.D01",
+        "I29.D02",
+        "I29.D03",
+        "I29.D04"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SCOPED_OPTIONAL_SOURCE_PENDING_DETACHED_QUALIFICATION",
+      "depends_on": [
+        "I00",
+        "I15"
+      ],
+      "id": "I29",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "scope": "Selected optional countable-action subclass: measurable feasible sections, pointwise nonempty menus, measurable positive-epsilon selection, bounded finite-horizon kernel values and accumulated policy error. Exact attainment, weak continuity, compact-action generality and unrestricted POMDP identification are not inferred.",
+      "source_paths": [
+        "PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean",
+        "PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean",
+        "paper2/addenda/countable-control-candidate/README.md",
+        "verification/research/test_advanced_belief_scope.py"
+      ],
+      "title": "Conditional research extension: measurable control beyond common finite menu"
+    },
+    {
+      "compiled": "DETACHED_OBSERVATION_REQUIRED",
+      "control_ids": [
+        "I30.D01",
+        "I30.D02",
+        "I30.D03",
+        "I30.D04",
+        "I30.D05"
+      ],
+      "controls_without_executable_test": [],
+      "current_status": "SOURCE_IMPLEMENTED_QUALIFICATION_GATES_SEPARATE",
+      "depends_on": [
+        "I00",
+        "I16",
+        "I06"
+      ],
+      "id": "I30",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "scope": "Bounded real affine-polytope outer-set certificates and receiving proofs implemented; no claim that finite enumeration represents an arbitrary continuum.",
+      "source_paths": [
+        "PermanssonResearch/Identification/OuterSet/CertifiedBounds.lean",
+        "apps/permansson/application-successor/src/permansson_app/identification/outer_set_v2.py",
+        "verification/research/test_identified_outer_set_v2.py"
+      ],
+      "title": "Conditional research extension: certified non-enumerated uncertainty sets"
+    }
+  ],
+  "planning_source": "workorders.v2.json",
+  "previous_reports_not_execution_evidence": true,
+  "prior_reconstruction_ledger": "recovery_history/effective_status.reconstructed-4ca5308.json",
+  "production_activation": false,
+  "publication_authorized": false,
+  "recovery_record": "recovered_workspace.v2.json"
+}

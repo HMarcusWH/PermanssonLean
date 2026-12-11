@@ -1,0 +1,61 @@
+\section{Finite evidence, represented laws, and predictive histories}\label{C32}
+\subsection{The object represented by a finite receipt}
+A finite input has two distinct meanings. Its raw entries describe the evidence supplied to the receiver; the probability measure describes the mathematical object constructed from those entries. The receiver must preserve both meanings. A positive scale change can preserve the measure while changing the observations, sampling information, source identity, or admissible inferential use of the input.
+
+Let $E$ be a declared finite set of distinct labels and let $r=((e_i,c_i))_{i=1}^k$ be a list of nonnegative rational masses whose labels lie in $E$. Repetition is permitted. Define
+\[
+ C_r(e)=\sum_{i:e_i=e}c_i,\qquad M_r=\sum_{e\in E}C_r(e).
+\]
+All declared labels, including zero-mass labels, belong to the carrier. An input may not silently change its carrier by dropping an unobserved label. Counts additionally require integral entries; a general rational mass is not automatically an empirical count.
+
+\begin{definition}[Represented finite probability law]\label{def:C32-law}
+If $M_r>0$, the represented law is $p_r(e)=C_r(e)/M_r$. Its canonical atomic measure is $\mu_r=\sum_{e\in E}p_r(e)\delta_e$. A raw-data equality compares the original entries and their declared metadata. A represented-law equality compares every atom on the same complete labelled carrier. The second equality does not imply the first.
+\end{definition}
+
+\begin{proposition}[Scale, split, and atomic agreement]\label{prop:C32-law-agreement}
+Multiplying every raw mass by the same positive rational number preserves $p_r$. Splitting an entry into entries with the same label and the same total mass also preserves $p_r$. Equality of represented atoms on $E$ implies equality of the canonical atomic measures and of the probability of every event in $E$.
+\end{proposition}
+\begin{proof}
+Positive scaling multiplies numerator and denominator by the same nonzero factor. Splitting preserves each sum $C_r(e)$. For the final assertion, the finite measure of an event $A$ is $\sum_{e\in A}p_r(e)$, so pointwise equality gives event equality. The ambient measure statement is the equality of the corresponding finite sums of weighted Dirac measures.
+\end{proof}
+\SourceNote{The count and row substrate is retained in \code{FFBBPFiniteLaw.lean} and \code{FFBBPSelectedCounts.lean}. The receiving route \candsrc{PermanssonResearch/Compatibility/FiniteLawCorrespondenceV2.lean}{represented_measure_agreement} identifies equal normalized rows as measures. It does not identify raw datasets or assert source redistribution rights.}
+
+For example, the entry lists $((a,2),(a,1),(b,3))$ and $((a,1),(b,1))$ both represent $(1/2,1/2)$. Their sample totals are six and two. A statistical rule that depends on a sample size must retain this difference. The all-zero list has no normalized probability interpretation: choosing an arbitrary probability row would add information absent from the input.
+
+\subsection{Killed mass, conditioning, and dependence}
+For a probability row $p$ and a declared event $A$, the killed mass $q(e)=p(e)\ind{e\in A}$ has total $p(A)\le1$. This is a subprobability object. When $p(A)>0$, conditioning produces a different object, $p(e\mid A)=q(e)/p(A)$. The killed object records survival probability; the conditional object records the distribution among survivors. Renormalizing without a conditioning declaration erases the lost mass. \candsrc{PermanssonResearch/Compatibility/FiniteLawCorrespondenceV2.lean}{killed_total_is_event_mass}.
+
+The convention for finite total variation is
+\[
+ d_{\mathrm{TV}}(p,q)=\frac12\sum_{e\in E}|p(e)-q(e)|.
+\]
+For any common stochastic channel $K$, the triangle inequality and nonnegative row sums give
+\[
+ \sum_z|(pK)(z)-(qK)(z)|
+ \le\sum_e|p(e)-q(e)|\sum_zK(e,z)
+ =\sum_e|p(e)-q(e)|.
+\]
+Thus a common channel contracts total variation. Different channels require an additional channel discrepancy term. A common name or output dimension does not establish that the channels agree.
+
+\begin{example}[Equal marginals with different histories]\label{ex:C32-joint}
+On $\{0,1\}^2$, put probability $1/2$ at each of $(0,0),(1,1)$ for $p$, and at each of $(0,1),(1,0)$ for $q$. Each single-coordinate marginal is a fair bit in both models. Nevertheless the joint supports are disjoint, $d_{\mathrm{TV}}(p,q)=1$, and the equality event has probabilities one and zero. Multiplying the marginal laws would discard the dependence that defines this example.
+\end{example}
+
+\subsection{Intervention-sensitive history signatures}
+Let $S$ be a finite restart-state set, $J$ a finite intervention-label set and $M$ a finite mark set. A protocol supplies a current readout $h:S\to H$ and, for each $j,s$, a stochastic row $P_j(s;m,s')$ over $M\times S$. It represents the joint emitted mark and successor, not two separately specified marginals. A signature compares supported restarts through the current readout and future mark laws for the declared intervention scope.
+
+Start with the partition induced by $h$. Given a partition represented by a code $c:S\to S$, refine it using the complete family
+\[
+ \left(h(s),c(s),\left(\sum_{s':c(s')=b}P_j(s;m,s')\right)_{j,m,b}\right).
+\]
+The refinement is finite. Each strict refinement increases the number of blocks, so a fixed partition is reached after finitely many strict changes. Repeating the final partition or merely observing equal one-step readouts does not establish coarseness: the receipt supplies the actual chain from the readout partition and checks every refinement equivalence.
+
+\begin{proposition}[Marked-law descent through a checked stable partition]\label{prop:C32-descent}
+Suppose a partition refines the readout partition and its members have equal joint mark-and-next-block mass under every intervention label. For any finite fixed label schedule, starts in the same block have the same law of all emitted marks and the terminal readout. Consequently every real score of that finite record has equal expectation at those starts.
+\end{proposition}
+\begin{proof}
+At horizon zero the assertion is readout equality. At the next step, sum over the common joint distribution of the first mark and next block. Within each next block the induction hypothesis identifies every continuation-record probability. This proves equality of all finite record atoms, hence of the score expectation by finite summation.
+\end{proof}
+\SourceNote{The receiver checks actual rational rows and the exact fixed-point chain using \candsrc{PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean}{checked_refinement}, \code{stable_eq_of_round}, and \code{same_class_value}. Fixed-label restart signatures use \code{signature_iff_wordMass}. The scope includes all specified labels and histories; it does not infer a data-derived causal model, a minimum-dimensional linear predictive-state representation, or a full infinite-history identification theorem.}
+
+Predictive state and causal-state constructions provide important comparison points. The present contract adds explicit intervention labels, restart support and a declared terminal readout. This additional bookkeeping must be compared statement by statement with prior formulations; it is not itself an originality conclusion. The literature crosswalk records which primary passages were actually examined.

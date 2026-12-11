@@ -1,0 +1,133 @@
+\section{Finite structural causal models and mediation identification}\label{sec:C25}
+
+Mechanism replacement is a causal operation within a declared model. Recovering its effect from an observational distribution is an additional question. A finite structural causal model makes that distinction explicit: it specifies how interventions change structural inputs while retaining the declared noise laws, and it states the support conditions under which the resulting intervention means can be expressed observationally. This section gives the positive identification theorem, a nontrivial positive-support instance, and two observationally identical models with different joint-intervention responses.
+
+\subsection{The explicit finite model}
+
+Let $C,T,M,U,V$ be finite sets of covariates, treatment, mediator, mediator noise, and outcome noise. Write $p(c)$ for the covariate distribution, $e(t\mid c)$ for treatment assignment, $p_U(u\mid c)$ for mediator noise, and $p_V(v\mid c)$ for outcome noise. Each is nonnegative and normalized over its displayed random argument. The joint observational noise/assignment atom is
+\begin{equation}\label{eq:C25-product-atom}
+ p(c)e(t\mid c)p_U(u\mid c)p_V(v\mid c).
+\end{equation}
+The structural mediator and real outcome are
+\[
+ M=m(T,C,U),\qquad Y=g(T,M,C,V).
+\]
+The product in \eqref{eq:C25-product-atom} is an assumption of the model: conditional on $C$, assignment, mediator noise, and outcome noise have the declared independent factors. It is not inferred from an observed joint table.
+
+Potential outcomes use the same structural functions and noise coordinates:
+\[
+ M(t)=m(t,C,U),\qquad Y(t,m)=g(t,m,C,V),
+\]
+and the nested mean is
+\begin{equation}\label{eq:C25-nested}
+ N(t,t')=\E\bigl[Y(t,M(t'))\bigr]
+ =\sum_{c,u,v}p(c)p_U(u\mid c)p_V(v\mid c)
+             g(t,m(t',c,u),c,v).
+\end{equation}
+These definitions specify the joint counterfactual construction, rather than introducing unrelated random variables for each treatment. They follow the structural approach to mediation \cite{Pearl2010}, in a finite setting where all conditional probabilities and cancellations can be displayed explicitly.
+
+Define the mediator mass and response function
+\begin{equation}\label{eq:C25-response}
+ a_c^t(m)=\sum_u p_U(u\mid c)\ind{m(t,c,u)=m},\qquad
+ b_c^t(m)=\sum_v p_V(v\mid c)g(t,m,c,v).
+\end{equation}
+Grouping the finite sum in \eqref{eq:C25-nested} by mediator value gives
+\begin{equation}\label{eq:C25-grouped}
+ N(t,t')=\sum_cp(c)\sum_ma_c^{t'}(m)b_c^t(m).
+\end{equation}
+The observational cell mass and outcome numerator factor as
+\begin{align}
+ P(C=c,T=t,M=m)&=p(c)e(t\mid c)a_c^t(m),\label{eq:C25-cell}\\
+ \E[Y\ind{C=c,T=t,M=m}]&=
+ p(c)e(t\mid c)a_c^t(m)b_c^t(m).\label{eq:C25-numerator}
+\end{align}
+On a nonzero cell, division identifies $\E[Y\mid C=c,T=t,M=m]=b_c^t(m)$. If $p(c)e(t'\mid c)>0$, division also identifies $P(M=m\mid C=c,T=t')=a_c^{t'}(m)$.
+
+\subsection{Identification needs positivity only where the formula uses it}
+
+The usual full-positive-table assumption is stronger than necessary for one specified nested mean. Terms with zero covariate or mediator weight contribute nothing. The exact useful assumptions are
+\begin{align}
+ p(c)>0&\Longrightarrow e(t'\mid c)>0,\label{eq:C25-assignment-support}\\
+ p(c)>0, a_c^{t'}(m)>0
+ &\Longrightarrow P(C=c,T=t,M=m)>0.\label{eq:C25-outcome-support}
+\end{align}
+They ensure that the observational quantities needed to evaluate the nonzero terms of \eqref{eq:C25-grouped} are defined by nonzero denominators.
+
+\begin{theorem}[Finite mediation identification on used support]\label{thm:C25-identification}
+In the explicit product-assignment/noise structural model, assume \eqref{eq:C25-assignment-support} and \eqref{eq:C25-outcome-support}. Then
+\begin{equation}\label{eq:C25-identification}
+ N(t,t')=\sum_cp(c)\sum_m
+ \E[Y\mid C=c,T=t,M=m]
+ P(M=m\mid C=c,T=t').
+\end{equation}
+Values assigned to unused zero-probability conditional cells do not affect the result.
+\end{theorem}
+
+\begin{proof}
+Begin with \eqref{eq:C25-grouped}. If $p(c)=0$, the entire covariate contribution vanishes. Otherwise \eqref{eq:C25-assignment-support} permits cancellation in the conditional mediator law. For each resulting mediator term, either $a_c^{t'}(m)=0$, in which case it vanishes, or \eqref{eq:C25-outcome-support} permits cancellation in \eqref{eq:C25-numerator}. Substituting the two conditional identities gives exactly \eqref{eq:C25-identification}. No division is used in a term lacking the required positive denominator.
+\end{proof}
+
+This theorem is \src{PermanssonResearch/MultiAgent/FiniteMediation.lean}{mediation_identification_on_support}. The stronger all-cells-positive version is \src{PermanssonResearch/MultiAgent/FiniteMediation.lean}{mediation_identification}; it is a convenient sufficient specialization. The factorization identities are independently established in the same module, so the identification formula is derived from the structural joint law rather than supplied as an assumption.
+
+For two treatment values $t_0,t_1$, adding and subtracting $N(t_1,t_0)$ gives the signed decomposition
+\begin{equation}\label{eq:C25-decomposition}
+ \begin{split}
+ N(t_1,t_1)-N(t_0,t_0)
+ ={}&[N(t_1,t_0)-N(t_0,t_0)]\\
+ &+[N(t_1,t_1)-N(t_1,t_0)].
+ \end{split}
+\end{equation}
+The first bracket changes treatment holding the mediator counterfactual at $t_0$; the second changes the mediator counterfactual while holding treatment at $t_1$. The equality itself is algebra. Identification and causal interpretation of its terms require the structural and support premises, as emphasized by \src{PermanssonResearch/MultiAgent/FiniteMediation.lean}{signed_effect_decomposition}.
+
+\subsection{A positive-support instance with distinct direct and mediated terms}
+
+Take a single covariate value, fair Boolean treatment, Boolean mediator noise with $P(U=1)=2/3$, and trivial outcome noise. Let
+\[
+ m(0,u)=u,\qquad m(1,u)=1-u,
+\]
+and specify outcome values
+\begin{center}
+\begin{tabular}{c|cc}
+ & $m=0$ & $m=1$\\
+\hline
+$t=0$ & $1$ & $3$\\
+$t=1$ & $2$ & $4$
+\end{tabular}
+\end{center}
+All four observed treatment--mediator cells have probability $1/6$ or $1/3$. The identification theorem therefore applies to every pair $(t,t')$. Direct substitution gives
+\begin{equation}\label{eq:C25-positive-values}
+ N(0,0)=\frac73,\quad N(0,1)=\frac53,\quad
+ N(1,0)=\frac{10}3,\quad N(1,1)=\frac83.
+\end{equation}
+For example, $N(1,0)=(1/3)2+(2/3)4=10/3$, because the mediator retains its treatment-zero distribution while the outcome rule uses treatment one. In contrast, $N(1,1)=(2/3)2+(1/3)4=8/3$. The total effect is $1/3$, decomposed by \eqref{eq:C25-decomposition} into direct term $1$ and mediated term $-2/3$.
+
+The positive cell masses and invocation of the general identification theorem are \src{PermanssonResearch/MultiAgent/PositiveMediationWitness.lean}{observationalMass_pos} and \src{PermanssonResearch/MultiAgent/PositiveMediationWitness.lean}{identified_for_every_treatment}. The four exact intervention means are \src{PermanssonResearch/MultiAgent/PositiveMediationWitness.lean}{four_intervention_values}. The different mediator distributions are part of the calculation; replacing both by one pooled mediator law would change the nested means.
+
+\subsection{Identical observations and different joint interventions}
+
+Consider instead fair Boolean treatment, a deterministic mediator $M=T$, and trivial covariate and noise coordinates. Model A has outcome rule $Y=M$, while model B has outcome rule $Y=T$. Both models generate exactly
+\[
+ P(T=0,M=0,Y=0)=\frac12,
+ \qquad P(T=1,M=1,Y=1)=\frac12,
+\]
+with zero mass on every other observable atom. Their complete observational distributions agree. Under the joint intervention setting $(T,M)=(1,0)$, model A yields outcome zero and model B yields outcome one.
+
+\begin{proposition}[Finite observational nonidentification]\label{prop:C25-nonidentification}
+There exist two finite structural causal models satisfying the declared modular form and having the same full observational distribution but different responses to a specified joint intervention. In the displayed pair, the missing cross-treatment mediator cell prevents the support condition needed for the corresponding nested identification formula.
+\end{proposition}
+
+\begin{proof}
+On the observational support $M=T$, the two outcome functions $M$ and $T$ are equal, so the complete observed atoms coincide. Under the specified intervention they evaluate to different constants. For the nested response using the treatment-zero mediator at treatment one, mediator value zero has positive counterfactual weight but the observed $(T=1,M=0)$ cell has probability zero. Thus \eqref{eq:C25-outcome-support} fails at exactly the required cell.
+\end{proof}
+
+The full constructed model records and their observational/interventional comparison are \src{PermanssonResearch/MultiAgent/FiniteMediation.lean}{two_SCMs_same_observational_law}, \src{PermanssonResearch/MultiAgent/FiniteMediation.lean}{two_SCMs_different_joint_do}, and \src{PermanssonResearch/MultiAgent/FiniteMediation.lean}{two_SCMs_positivity_failure}. This countermodel does not refute the positive theorem; it shows why its premise is needed.
+
+\subsection{A model-set interpretation of partial identification}
+
+Let $\mathfrak M(D)$ be a declared nonempty set of structural models compatible with observational evidence $D$ and the adopted structural assumptions. For an intervention estimand $\vartheta(M)$, the identified set is
+\[
+ \mathcal I(D)=\{\vartheta(M):M\in\mathfrak M(D)\}.
+\]
+Point identification means that this set is a singleton. When it is bounded, every compatible model satisfies $\inf\mathcal I(D)\leq\vartheta(M)\leq\sup\mathcal I(D)$, although the endpoints need not be attained without additional conditions. For the explicitly declared two-model class in Proposition~\ref{prop:C25-nonidentification}, the joint-intervention mean has identified set $\{0,1\}$ and interval hull $[0,1]$. The observational law alone cannot choose an endpoint. Enlarging the admissible structural class can enlarge this set; imposing the used-support assumptions permits the corresponding identified mediation functional. This is a set-theoretic consequence of the specified model class, not an automatic empirical certificate.
+
+The connection to the strategic-world programme is precise. A declared replacement mechanism defines an intervention law within the model. An observational data set identifies that law only after additional assumptions connect the model's structural factors to the data and provide the support needed by the chosen estimand. The finite results here prove mathematical identification for explicitly constructed models. They do not infer those structural assumptions, empirical transportability, or causal adequacy from an arbitrary observed transition table. Appendix~\ref{app:L} gives the full finite grouping and denominator calculations that separate these two questions.

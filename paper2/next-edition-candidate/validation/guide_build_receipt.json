@@ -1,0 +1,174 @@
+{
+  "format": "Permansson.PublicationBuildReceipt.v2",
+  "source_date_epoch": "1796817600",
+  "results": [
+    {
+      "document": "guide",
+      "attempt": 1,
+      "clean_directory": true,
+      "pdf": "/workspace/scratch/33099d706912/publication-work/rebuild03/guide-1/guide.pdf",
+      "pdf_sha256": "786aa403292dc2edfe0d4680e1ad478058af5f23c48e9b98c671f264c9bee414",
+      "bytes": 716526,
+      "commands": [
+        {
+          "command": [
+            "pandoc",
+            "README.md",
+            "--from=markdown",
+            "--standalone",
+            "--table-of-contents",
+            "--toc-depth=2",
+            "-V",
+            "documentclass=report",
+            "-V",
+            "fontsize=10pt",
+            "-V",
+            "papersize=a4",
+            "-V",
+            "geometry:margin=23mm",
+            "-V",
+            "mainfont=DejaVu Serif",
+            "-V",
+            "monofont=DejaVu Sans Mono",
+            "-V",
+            "monofontoptions=Scale=0.82",
+            "-V",
+            "colorlinks=true",
+            "-V",
+            "urlcolor=blue",
+            "--include-in-header=pdf_header.tex",
+            "--lua-filter=breakable_code.lua",
+            "-o",
+            "/workspace/scratch/33099d706912/publication-work/rebuild03/guide-1/guide.tex"
+          ],
+          "cwd": "/workspace/scratch/33099d706912/PermanssonLean/docs/reference/next-edition-candidate",
+          "exit_code": 0,
+          "log": "/workspace/scratch/33099d706912/publication-work/rebuild03/guide-1/pandoc.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "latexmk",
+            "-xelatex",
+            "-interaction=nonstopmode",
+            "-halt-on-error",
+            "-outdir=/workspace/scratch/33099d706912/publication-work/rebuild03/guide-1",
+            "guide.tex"
+          ],
+          "cwd": "/workspace/scratch/33099d706912/publication-work/rebuild03/guide-1",
+          "exit_code": 0,
+          "log": "/workspace/scratch/33099d706912/publication-work/rebuild03/guide-1/build.log",
+          "log_sha256": "4c62cc5a90281658df59f1bed811b8669d4b73d6734acbaf75a03e1b7a1b7b2d"
+        }
+      ],
+      "layout_warning_lines": [],
+      "tex_log_sha256": "3533277ec30dde50d8f04b1071c0b25f0c1bdcc8818cf552d2bdcb02970e88ef",
+      "source_inventory": [
+        {
+          "path": "docs/reference/next-edition-candidate/README.md",
+          "sha256": "6cd1848485545d8a625cd7d80766bcacb3e6983f498072aad75b6a752df6a9b1"
+        },
+        {
+          "path": "docs/reference/next-edition-candidate/pdf_header.tex",
+          "sha256": "f32fa04bccb4fd85efa77c0f4971e8ba4b3d89017a26c5443e869f900229cca1"
+        },
+        {
+          "path": "docs/reference/next-edition-candidate/breakable_code.lua",
+          "sha256": "174d3ac7eb52b467829e232be78a4bb109203f7c12c5639164740633173a7d4c"
+        }
+      ],
+      "source_unchanged_during_build": true
+    },
+    {
+      "document": "guide",
+      "attempt": 2,
+      "clean_directory": true,
+      "pdf": "/workspace/scratch/33099d706912/publication-work/rebuild03/guide-2/guide.pdf",
+      "pdf_sha256": "786aa403292dc2edfe0d4680e1ad478058af5f23c48e9b98c671f264c9bee414",
+      "bytes": 716526,
+      "commands": [
+        {
+          "command": [
+            "pandoc",
+            "README.md",
+            "--from=markdown",
+            "--standalone",
+            "--table-of-contents",
+            "--toc-depth=2",
+            "-V",
+            "documentclass=report",
+            "-V",
+            "fontsize=10pt",
+            "-V",
+            "papersize=a4",
+            "-V",
+            "geometry:margin=23mm",
+            "-V",
+            "mainfont=DejaVu Serif",
+            "-V",
+            "monofont=DejaVu Sans Mono",
+            "-V",
+            "monofontoptions=Scale=0.82",
+            "-V",
+            "colorlinks=true",
+            "-V",
+            "urlcolor=blue",
+            "--include-in-header=pdf_header.tex",
+            "--lua-filter=breakable_code.lua",
+            "-o",
+            "/workspace/scratch/33099d706912/publication-work/rebuild03/guide-2/guide.tex"
+          ],
+          "cwd": "/workspace/scratch/33099d706912/PermanssonLean/docs/reference/next-edition-candidate",
+          "exit_code": 0,
+          "log": "/workspace/scratch/33099d706912/publication-work/rebuild03/guide-2/pandoc.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "latexmk",
+            "-xelatex",
+            "-interaction=nonstopmode",
+            "-halt-on-error",
+            "-outdir=/workspace/scratch/33099d706912/publication-work/rebuild03/guide-2",
+            "guide.tex"
+          ],
+          "cwd": "/workspace/scratch/33099d706912/publication-work/rebuild03/guide-2",
+          "exit_code": 0,
+          "log": "/workspace/scratch/33099d706912/publication-work/rebuild03/guide-2/build.log",
+          "log_sha256": "4c62cc5a90281658df59f1bed811b8669d4b73d6734acbaf75a03e1b7a1b7b2d"
+        }
+      ],
+      "layout_warning_lines": [],
+      "tex_log_sha256": "3533277ec30dde50d8f04b1071c0b25f0c1bdcc8818cf552d2bdcb02970e88ef",
+      "source_inventory": [
+        {
+          "path": "docs/reference/next-edition-candidate/README.md",
+          "sha256": "6cd1848485545d8a625cd7d80766bcacb3e6983f498072aad75b6a752df6a9b1"
+        },
+        {
+          "path": "docs/reference/next-edition-candidate/pdf_header.tex",
+          "sha256": "f32fa04bccb4fd85efa77c0f4971e8ba4b3d89017a26c5443e869f900229cca1"
+        },
+        {
+          "path": "docs/reference/next-edition-candidate/breakable_code.lua",
+          "sha256": "174d3ac7eb52b467829e232be78a4bb109203f7c12c5639164740633173a7d4c"
+        }
+      ],
+      "source_unchanged_during_build": true
+    }
+  ],
+  "comparisons": {
+    "guide": {
+      "pdf_bytes_identical": true,
+      "sha256": [
+        "786aa403292dc2edfe0d4680e1ad478058af5f23c48e9b98c671f264c9bee414",
+        "786aa403292dc2edfe0d4680e1ad478058af5f23c48e9b98c671f264c9bee414"
+      ]
+    }
+  },
+  "build_script_sha256": "04aed80f2a5580d0f5df98de0c2417f3048809784fb82fac5479161f7f700b59",
+  "visual_review_performed": false,
+  "mathematical_acceptance_inferred": false,
+  "independent_review": null,
+  "publication_approved": false
+}

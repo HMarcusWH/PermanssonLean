@@ -1,0 +1,13 @@
+{
+  "format": "Permansson.CorrectedInstalledHarnessReplay.v2",
+  "scope": "TARGETED_TEST_HARNESS_CORRECTION_ONLY_NOT_NEW_PACKAGE_QUALIFICATION",
+  "application_commit": "e1c728db92fc7b2b85045e3c11516978bf111820",
+  "application_tree": "20c4c136259c9197f2e84eb661e5faff4259ecc1",
+  "test_path": "apps/permansson/application-successor/tests/test_docs_registry.py",
+  "original_sha256": "10f3951f2e41e50dc53b1d097f01878dd233915997fcf66b5e5963ab0ffb4e0b",
+  "corrected_sha256": "317735b97b31b085b0b28f58dab16beea3c91e0572e8c8b139be838c35e0b1ec",
+  "change": "Preserve layout REPO; use explicit BRIDGE_REPO only for source audit",
+  "source_only_skip_policy_changed": false,
+  "original_observations_overwritten": false,
+  "release_authorized": false
+}

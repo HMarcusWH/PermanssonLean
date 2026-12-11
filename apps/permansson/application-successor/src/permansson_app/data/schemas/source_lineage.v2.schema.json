@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Permansson read-only source lineage manifest v2",
+  "description": "Shape contract for bounded identity-cell selection. Runtime validation also checks byte budgets, source and row digests, column uniqueness, revisions, timezone clocks and receiver-selected roles. Consistency never authenticates origin, rights or prospective registration.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "transform",
+    "selection",
+    "sources",
+    "rows"
+  ],
+  "properties": {
+    "format": {
+      "const": "Permansson.App.SourceLineage.v2"
+    },
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "select_identity_cells"
+        },
+        "version": {
+          "type": "integer",
+          "const": 1
+        }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cutoff",
+        "lane",
+        "spec_frozen_at",
+        "evaluation_start",
+        "duplicate_policy"
+      ],
+      "properties": {
+        "cutoff": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 45,
+          "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "lane": {
+          "enum": [
+            "retrospective",
+            "hindcast",
+            "prospective"
+          ]
+        },
+        "spec_frozen_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 45,
+              "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evaluation_start": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 45,
+              "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duplicate_policy": {
+          "enum": [
+            "reject",
+            "latest_available_revision"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "member",
+          "sha256",
+          "parser",
+          "role",
+          "rights",
+          "columns"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$"
+          },
+          "member": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "parser": {
+            "enum": [
+              "csv_strings.v1",
+              "json_scalar_rows.v1"
+            ]
+          },
+          "role": {
+            "enum": [
+              "source",
+              "observation",
+              "measurement",
+              "support",
+              "classification",
+              "counterfactual",
+              "calculation",
+              "audit",
+              "unknown"
+            ]
+          },
+          "rights": {
+            "enum": [
+              "REFERENCE_ONLY",
+              "UNRESOLVED"
+            ]
+          },
+          "columns": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "record_id",
+              "revision",
+              "supersedes",
+              "event_at",
+              "known_at",
+              "value",
+              "unit",
+              "censoring"
+            ],
+            "properties": {
+              "record_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "revision": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "supersedes": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "event_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "known_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "censoring": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 128
+              }
+            }
+          }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "row_index",
+          "row_sha256"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$"
+          },
+          "row_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "row_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "selection": {
+            "properties": {
+              "lane": {
+                "const": "prospective"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "selection": {
+            "properties": {
+              "spec_frozen_at": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 45,
+                "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+              },
+              "evaluation_start": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 45,
+                "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

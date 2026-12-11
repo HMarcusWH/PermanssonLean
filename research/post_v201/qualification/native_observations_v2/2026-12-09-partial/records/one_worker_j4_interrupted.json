@@ -1,0 +1,413 @@
+{
+  "module": "PermanssonResearch.HistorySemantics.RegimeTransport",
+  "source_sha256": "87cee799e8974428e777f7e5d2ca5af0ad28aa06438514f5edf7744f4c5ade44",
+  "command": [
+    "/workspace/library-files/permansson-unified-runtime-20261209/lean4-4.34.0/bin/lean",
+    "-j4",
+    "-M4500",
+    "-Dprofiler=true",
+    "-Dprofiler.threshold=50",
+    "-R",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean",
+    "-o",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/HistorySemantics/RegimeTransport.olean",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/PermanssonResearch/HistorySemantics/RegimeTransport.lean"
+  ],
+  "observations": [
+    {
+      "elapsed_seconds": 10.013,
+      "cpu_seconds": 3.49,
+      "cpu_per_wall": 0.349,
+      "state": "S",
+      "minor_faults": 34007,
+      "major_faults": 6326,
+      "wchan": "__futex_wait",
+      "rss_mib": 764.66,
+      "Pss_mib": 763.71,
+      "Private_Clean_mib": 737.18,
+      "Private_Dirty_mib": 26.46,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 1872326656,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3879.37
+    },
+    {
+      "elapsed_seconds": 25.088,
+      "cpu_seconds": 9.3,
+      "cpu_per_wall": 0.371,
+      "state": "S",
+      "minor_faults": 73361,
+      "major_faults": 32129,
+      "wchan": "__futex_wait",
+      "rss_mib": 1471.16,
+      "Pss_mib": 1474.43,
+      "Private_Clean_mib": 1368.1,
+      "Private_Dirty_mib": 106.27,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 7460995072,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3804.72
+    },
+    {
+      "elapsed_seconds": 40.168,
+      "cpu_seconds": 13.76,
+      "cpu_per_wall": 0.343,
+      "state": "S",
+      "minor_faults": 85931,
+      "major_faults": 66783,
+      "wchan": "__futex_wait",
+      "rss_mib": 961.28,
+      "Pss_mib": 960.67,
+      "Private_Clean_mib": 833.59,
+      "Private_Dirty_mib": 127.04,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 12212494336,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3700.34
+    },
+    {
+      "elapsed_seconds": 55.269,
+      "cpu_seconds": 19.7,
+      "cpu_per_wall": 0.356,
+      "state": "S",
+      "minor_faults": 105937,
+      "major_faults": 93355,
+      "wchan": "__futex_wait",
+      "rss_mib": 776.35,
+      "Pss_mib": 774.14,
+      "Private_Clean_mib": 630.94,
+      "Private_Dirty_mib": 143.16,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 17659727872,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3773.05
+    },
+    {
+      "elapsed_seconds": 70.421,
+      "cpu_seconds": 27.25,
+      "cpu_per_wall": 0.387,
+      "state": "S",
+      "minor_faults": 120811,
+      "major_faults": 109291,
+      "wchan": "__futex_wait",
+      "rss_mib": 944.21,
+      "Pss_mib": 938.05,
+      "Private_Clean_mib": 794.85,
+      "Private_Dirty_mib": 143.16,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 23173316608,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3841.04
+    },
+    {
+      "elapsed_seconds": 85.976,
+      "cpu_seconds": 35.1,
+      "cpu_per_wall": 0.408,
+      "state": "S",
+      "minor_faults": 133822,
+      "major_faults": 119922,
+      "wchan": "__futex_wait",
+      "rss_mib": 933.26,
+      "Pss_mib": 930.16,
+      "Private_Clean_mib": 786.95,
+      "Private_Dirty_mib": 143.16,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 26908135424,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3813.65
+    },
+    {
+      "elapsed_seconds": 101.128,
+      "cpu_seconds": 42.63,
+      "cpu_per_wall": 0.422,
+      "state": "S",
+      "minor_faults": 152287,
+      "major_faults": 135568,
+      "wchan": "__futex_wait",
+      "rss_mib": 929.46,
+      "Pss_mib": 926.11,
+      "Private_Clean_mib": 782.91,
+      "Private_Dirty_mib": 143.16,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 32214552576,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3741.91
+    },
+    {
+      "elapsed_seconds": 116.39,
+      "cpu_seconds": 50.63,
+      "cpu_per_wall": 0.435,
+      "state": "S",
+      "minor_faults": 168448,
+      "major_faults": 150625,
+      "wchan": "__futex_wait",
+      "rss_mib": 802.65,
+      "Pss_mib": 800.74,
+      "Private_Clean_mib": 657.55,
+      "Private_Dirty_mib": 143.15,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 37262237696,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3623.99
+    },
+    {
+      "elapsed_seconds": 131.524,
+      "cpu_seconds": 58.08,
+      "cpu_per_wall": 0.442,
+      "state": "S",
+      "minor_faults": 181454,
+      "major_faults": 163749,
+      "wchan": "__futex_wait",
+      "rss_mib": 730.86,
+      "Pss_mib": 732.03,
+      "Private_Clean_mib": 588.84,
+      "Private_Dirty_mib": 143.15,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 41916055552,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3415.2
+    },
+    {
+      "elapsed_seconds": 146.598,
+      "cpu_seconds": 64.61,
+      "cpu_per_wall": 0.441,
+      "state": "S",
+      "minor_faults": 201474,
+      "major_faults": 184815,
+      "wchan": "__futex_wait",
+      "rss_mib": 764.55,
+      "Pss_mib": 762.3,
+      "Private_Clean_mib": 619.12,
+      "Private_Dirty_mib": 143.15,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 49304166400,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3345.64
+    },
+    {
+      "elapsed_seconds": 161.713,
+      "cpu_seconds": 71.33,
+      "cpu_per_wall": 0.441,
+      "state": "S",
+      "minor_faults": 223412,
+      "major_faults": 207155,
+      "wchan": "__futex_wait",
+      "rss_mib": 795.99,
+      "Pss_mib": 793.88,
+      "Private_Clean_mib": 650.68,
+      "Private_Dirty_mib": 143.16,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 56999538688,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3596.94
+    },
+    {
+      "elapsed_seconds": 176.778,
+      "cpu_seconds": 78.71,
+      "cpu_per_wall": 0.445,
+      "state": "S",
+      "minor_faults": 245528,
+      "major_faults": 229129,
+      "wchan": "__futex_wait",
+      "rss_mib": 821.22,
+      "Pss_mib": 820.55,
+      "Private_Clean_mib": 677.35,
+      "Private_Dirty_mib": 143.16,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 64669392896,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3526.48
+    },
+    {
+      "elapsed_seconds": 191.835,
+      "cpu_seconds": 86.03,
+      "cpu_per_wall": 0.448,
+      "state": "S",
+      "minor_faults": 265816,
+      "major_faults": 251032,
+      "wchan": "__futex_wait",
+      "rss_mib": 716.99,
+      "Pss_mib": 715.59,
+      "Private_Clean_mib": 572.41,
+      "Private_Dirty_mib": 143.16,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 72301871104,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3323.21
+    },
+    {
+      "elapsed_seconds": 206.993,
+      "cpu_seconds": 92.87,
+      "cpu_per_wall": 0.449,
+      "state": "S",
+      "minor_faults": 285142,
+      "major_faults": 272206,
+      "wchan": "__futex_wait",
+      "rss_mib": 723.39,
+      "Pss_mib": 726.06,
+      "Private_Clean_mib": 582.88,
+      "Private_Dirty_mib": 143.16,
+      "io": {
+        "rchar": 2282067,
+        "wchar": 1,
+        "syscr": 25781,
+        "syscw": 1,
+        "read_bytes": 79873671168,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      },
+      "schedstat": [
+        91986335,
+        32323,
+        39
+      ],
+      "mem_available_mib": 3331.62
+    }
+  ],
+  "status": "INTERRUPTED_NO_COMPLETION",
+  "session_failure": "exec-server transport disconnected; recovery timed out; old session now unknown",
+  "last_update_age_seconds": 240.13
+}

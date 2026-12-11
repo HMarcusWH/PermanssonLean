@@ -1,0 +1,159 @@
+\section{Measurable multi-agent mechanisms, autonomy, clocks, and mediators}\label{sec:C24}
+
+Multi-agent factorization places substantive restrictions on which parts of a mechanism may react to which inputs. It also creates several levels of equality: an unmarked state marginal, a marked action--update law, a complete transition row, and an infinite path law. The results in this section identify when one level can be promoted to another and when it cannot. The positive measurable reconstruction and autonomy theorems are stated before the separating examples that show why their premises matter.
+
+\subsection{Finite players with arbitrary measurable coordinate spaces}
+
+Let $I$ be a finite player set. Let $S_0$ be a common strategic space, $S_i$ a private strategic space for player $i$, $A_i$ its action space, and $X$ the physical space; these spaces may be arbitrary measurable spaces. Set
+\[
+ S=S_0\times\prod_{i\in I}S_i,
+ \qquad Y=S\times X,
+ \qquad A=\prod_{i\in I}A_i.
+\]
+Each player has an action kernel $\alpha_i:Y\rightsquigarrow A_i$ and a private update kernel $U_i:(Y\times A\times X)\rightsquigarrow S_i$. A common update kernel $U_0$ has the same input and output $S_0$. All are Markov kernels. The declared conditional-product generator is
+\begin{equation}\label{eq:C24-products}
+ \alpha(y)=\bigotimes_{i\in I}\alpha_i(y),\qquad
+ U(y,a,x')=U_0(y,a,x')\otimes\bigotimes_{i\in I}U_i(y,a,x').
+\end{equation}
+With a fixed Markov world kernel $P:Y\times A\rightsquigarrow X$, the actual induced row is
+\begin{equation}\label{eq:C24-induced}
+ K(y,E)=\int_A\int_X
+ \left[U_0(y,a,x')\otimes\bigotimes_iU_i(y,a,x')\right]
+       \bigl(\{s':(s',x')\in E\}\bigr)\,P(y,a,\dd x')
+       \bigotimes_i\alpha_i(y,\dd a_i).
+\end{equation}
+
+\begin{proposition}[Measurable finite-product realization]\label{prop:C24-product}
+The finite products in \eqref{eq:C24-products} define measurable Markov kernels, and \eqref{eq:C24-induced} is their actual strategic-world composition on every measurable event. The construction agrees with the finite atomic version when all coordinate spaces are finite with measurable singletons.
+\end{proposition}
+
+\begin{proof}
+For a measurable rectangle, the product row is the finite product of the corresponding component row probabilities and is therefore measurable in the conditioning input. The measurable rectangles generate the product sigma-algebra; the class of events with measurable row evaluation is a monotone class, giving measurability on every event. Product normalization gives the Markov property. Substitution into the original action--world--update composition yields \eqref{eq:C24-induced}. In finite spaces equality on singleton atoms determines the whole measure.
+\end{proof}
+
+The actual event identity is \src{PermanssonResearch/MultiAgent/MeasurableFiniteProduct.lean}{actual_transition}. The theorem restricts conditional mechanism rows, not the initial law. An arbitrary initial probability on $Y$ may correlate common state, private states, and world state. Conditional independence of current mechanism draws given their complete input is fully compatible with such initial correlation.
+
+\subsection{Matched protocols and exact two-player recovery}
+
+A closed-loop intervention replaces a declared player's mechanism while leaving the actual other mechanisms in place. An admitted open-loop intervention installs the treated replacement and a chosen opponent anchor profile from a frozen admissible set. Both preserve the world kernel and the common mechanism when those components are outside the intervention grammar. The anchor is part of the intervention specification; it is not chosen after seeing the effect.
+
+For $I=\{0,1\}$, measurable coordinate rearrangement identifies $S_0\times\prod_iS_i$ with $S_0\times(S_0^{\rm priv}\times S_1^{\rm priv})$, and similarly identifies the action spaces. Distinct maps are used for strategic output, joint state, world input, and update input. In particular the update output lies in $S$, not in $Y$, while its input includes the old joint state, both actions, and the realized next world.
+
+\begin{theorem}[Matched measurable two-player path and margin recovery]\label{thm:C24-matched}
+The two-player conditional-product reconstruction intertwines the actual kernels on every measurable event. For every initial probability law, it maps the entire original canonical path law to the binary model's path law. This holds for the constructed matched closed-loop intervention and for every admitted matched open-loop intervention. If the target comparison set is exactly the image of the entire source $B_1$, and the source whole-path property is the pullback of the target property, the original constitutive margins are equal.
+\end{theorem}
+
+\begin{proof}
+Finite-product mapping sends the joint action row to its binary product and sends the separately conditioned common/private update row to the binary update. Pulling back the physical input yields one-step kernel intertwining. Induction gives equality on all finite cylinder events, hence equality of the canonical path laws. The same construction applied after each admitted source replacement gives the matched-intervention equality. Pulling back one fixed whole-path property makes each corresponding baseline and intervention value equal; taking their metric distance and then the infimum over the exact image of $B_1$ proves margin equality.
+\end{proof}
+
+The four endpoints are \src{PermanssonResearch/MultiAgent/MeasurableProductTwoOriginalMarginClosure.lean}{matched_closed_loop_all_initial_paths}, \src{PermanssonResearch/MultiAgent/MeasurableProductTwoOriginalMarginClosure.lean}{matched_open_loop_all_initial_paths}, \src{PermanssonResearch/MultiAgent/MeasurableProductTwoOriginalMarginClosure.lean}{matched_closed_loop_original_margin}, and \src{PermanssonResearch/MultiAgent/MeasurableProductTwoOriginalMarginClosure.lean}{matched_open_loop_original_margin}. An Exact-GR or relative-PR conclusion still requires its independent regime gates. The theorem recovers original margin semantics rather than introducing a new comparison predicate.
+
+Player relabeling requires the same care. Swapping players means swapping private-state and action coordinates and pulling back every dependent input, including the input of the physical kernel and the common update. The physical outcome space itself is unchanged. No symmetry of $P$ or of the common update is assumed. A common update that reads the first player's action is an immediate counterexample to swapping only the private output coordinates. The explicit transport is developed in \code{PlayerSwapTransport} and its asymmetric common-update fixture.
+
+For different open and closed protocols, a metric comparison need not be an equality. Write $z_0,z_1,z_2$ for the baseline and two intervened property points, $\Delta_i=d(z_0,z_i)$ for their effects, and $A=d(z_1,z_2)$ for the protocol gap. The triangle and reverse triangle inequalities give
+\begin{equation}\label{eq:C24-protocol-gap}
+ |\Delta_1-\Delta_2|\leq A\leq\Delta_1+\Delta_2.
+\end{equation}
+If either effect vanishes, $A$ equals the other effect. A uniform bound $A(y)\leq\varepsilon$ over the same complete $B_1$ gives the same bound on the absolute difference of the original margins. These are \src{PermanssonResearch/MultiAgent/AdaptationBound.lean}{abs_closedLoop_sub_openLoop_le_adapt} and, for arbitrary finite player index, \src{PermanssonResearch/MultiAgent/MeasurableProductProtocols.lean}{original_margin_comparison}. The gap determines neither the sign of $\Delta_1-\Delta_2$ nor an identified direct/indirect causal decomposition: the open-loop protocol also replaces the opponent mechanism. The uniform property bound and full comparison domain are necessary premises; neither follows merely from sharing the same physical mechanism.
+
+\subsection{An all-control criterion equivalent to all-history autonomy}
+
+Let $K:(Y\times C)\rightsquigarrow Y$ be a measurable controlled Markov kernel, let $C$ be finite with measurable singletons, and let $q:Y\to Q$ be measurable. A row-level autonomous projection with kernel $L:Q\rightsquigarrow Q$ means
+\begin{equation}\label{eq:C24-row-autonomy}
+ q_\#K(y,c)=L(q(y))\qquad\text{for every }y\text{ and every }c\in C(y).
+\end{equation}
+
+\begin{proposition}[Row autonomy if and only if history autonomy]\label{prop:C24-row-history}
+Equation~\eqref{eq:C24-row-autonomy} holds if and only if, at every finite observed state history and for every measurable behavioral control kernel whose row there is supported on the current legal menu, the model-specified next-key row equals $L$ of the current key. This row is defined by integrating $K$ against the control row even at a history of probability zero; it is not an arbitrary version of a conditional distribution on such a history. The same single $L$ is used at every state and time.
+\end{proposition}
+
+\begin{proof}
+Under \eqref{eq:C24-row-autonomy}, integrate the identical projected row $L(q(y))$ against the history-dependent legal control distribution. Illegal controls have mass zero and the legal mass is one, so the integral equals that row. Conversely, fix any state $y$ and legal control $c$. Use the length-zero history at $y$ and the constant Dirac control kernel $\delta_c$, whose row at that history is legal. The asserted next-key identity reduces exactly to \eqref{eq:C24-row-autonomy}.
+\end{proof}
+
+This equivalence is \src{PermanssonResearch/MultiAgent/BehavioralAutonomy.lean}{row_iff_all_histories}, with the corresponding existence formulation \src{PermanssonResearch/MultiAgent/BehavioralAutonomy.lean}{exists_row_iff_all_histories}. It concerns every state and every admissible control of the declared kernel. Observing the projected law under a single initial distribution or a single policy cannot establish that universal premise. Strict primitive factorization gives a structural route to such autonomy in the next subsection.
+
+\subsection{Strict autonomy as factorization of primitive mechanisms}
+
+For two players write $y=((s_0,s_1,s_2),x)$ and define the opponent key $k=(s_0,s_2)$. Strict nonreactivity of an opponent anchor means that its primitives factor as
+\begin{equation}\label{eq:C24-strict}
+ \alpha_2(y)=A(k),\qquad
+ U_2(y,a_1,a_2,x')=B(k,a_2).
+\end{equation}
+It cannot read player one's private state, either physical state, or player one's current action through these factors. Common exogeneity means
+\[
+ U_0(y,a_1,a_2,x')=C_0(s_0).
+\]
+The resulting autonomous key kernel is
+\begin{equation}\label{eq:C24-key-kernel}
+ L((s_0,s_2),\dd s_0'\dd s_2')=
+ C_0(s_0,\dd s_0')
+ \int A((s_0,s_2),\dd a_2)B((s_0,s_2),a_2,\dd s_2').
+\end{equation}
+Integration of player one's action, the world transition, and its private update contributes total mass one. Therefore the opponent-key marginal evolves by $L$ under every treated player-one replacement. This is derived from primitive factorization; equality of complete counterfactual rows is not assumed.
+
+To compare two anchors $a,b$, more is required than their strictness. Let $\mu_t$ be the actual baseline state law. Assume that, for every time, each anchor action kernel agrees almost everywhere with the baseline opponent action kernel under $\mu_t$. Assume likewise that each anchor update agrees almost everywhere with the baseline opponent update under the actual baseline law of $(Y_t,A_t,X_{t+1})$. These are primitive agreement hypotheses at the inputs where the corresponding mechanism is executed.
+
+\begin{theorem}[Autonomous anchor path-law equality]\label{thm:C24-autonomy}
+Under common exogeneity, strict factorizations \eqref{eq:C24-strict}, and the all-time baseline primitive agreements just stated, the two open-loop models formed with the same arbitrary stationary treated player-one replacement and anchors $a,b$ have identical entire path laws from the supplied initial probability. In the measurable version, the common, private-state, world, and opponent-action spaces have the Standard Borel hypotheses specified by the source, and the factor kernels are Markov. The finite version uses agreement on the corresponding baseline-reachable supports.
+\end{theorem}
+
+\begin{proof}
+The baseline primitive agreements imply that its key marginal obeys both anchors' autonomous recursions. Because the treated replacement cannot change either autonomous key kernel, both treated key marginals equal the same baseline key marginal at every time. Projecting the actual baseline primitive agreements onto the key and key--opponent-action inputs transfers agreement of the factored action and update laws to the treated process. Hence the complete treated transition rows agree almost everywhere under the treated state law at each time. Induction gives equal finite prefix laws; equality of all cylinder probabilities gives equality of the infinite path laws. Appendix~\ref{app:L} expands the marked-input transfer that is needed in this argument.
+\end{proof}
+
+The finite and measurable endpoints are \src{PermanssonResearch/MultiAgent/StrictMA2Obstruction.lean}{strict_anchors_pathLaw_eq} and \src{PermanssonResearch/MultiAgent/AutonomousAEMechanisms.lean}{ae_anchors_pathLaw_eq}. An arbitrary initial probability is permitted; no initial coordinate independence is used. The conclusion rules out a separation under its full premises. It is a positive invariance theorem, and the following examples identify exactly which weaker statements fail to supply those premises.
+
+\subsection{Marked equality and two distinct boundaries}
+
+The relevant marked output retains the opponent's sampled action and its next common/private key. Take a fair Boolean opponent action $a_2$ and a trivial common state. One strict anchor sets its next private state to $a_2$, and another sets it to $1-a_2$. Both next-key marginals are fair. However,
+\[
+ \Prob(S_2'=A_2)=1\quad\text{for the first anchor},\qquad
+ \Prob(S_2'=A_2)=0\quad\text{for the second}.
+\]
+The equality of unmarked marginals has discarded precisely the action--update association. These actual marked probabilities, derived from the original one-step history kernel, are \src{PermanssonResearch/MultiAgent/M02ActualMarkedHistoryFixture.lean}{actual_marked_diagonal_separation}. Both anchors are strict, but their update mechanisms differ at the same allowed key/action input, so they do not satisfy Theorem~\ref{thm:C24-autonomy}'s baseline agreement premise.
+
+A separate reactive example sets $S_2'=A_2$ when player one acts zero and $S_2'=1-A_2$ when player one acts one. At identical opponent key and own action, changing player one's action changes the update row. Hence it does not factor through \eqref{eq:C24-strict}; see \src{PermanssonResearch/MultiAgent/MarkedStrategicPathCountermodel.lean}{original_strict_anchor_premise_rejected}. The source proves that rejected premise and primitive/finite marked arithmetic. Its remaining proposed full reactive-history pushforward is a separate integration obligation; the completed strict-anchor marked theorem does not discharge it. These two examples must therefore remain distinct.
+
+\subsection{When a legal strict anchor exists}
+
+Let $q:Y\to Q$ be an allowed-information key and $\mathcal A(y)\subseteq A$ the legal action set at state $y$. Define the legal fibre
+\begin{equation}\label{eq:C24-fibre}
+ F(k)=\bigcap_{y:q(y)=k}\mathcal A(y).
+\end{equation}
+A key-based row $K(k)$ must be supported on every $\mathcal A(y)$ in that fibre. If $Y$ is countable and these legal sets are measurable, this is equivalent, for $k$ in the range of $q$, to $K(k,F(k))=1$: the complement of the intersection is a countable union of null illegal-action sets. This countability condition is not dispensable by the same argument for arbitrary uncountable intersections.
+
+\begin{proposition}[Finite legal-fibre criterion]\label{prop:C24-legal-fibre}
+Let $Y,Q,A$ be finite, let $q$ be surjective, and use the discrete measurable structures. A legal key-based action kernel exists if and only if $F(k)\neq\varnothing$ for every $k$. When the action set is ordered, choosing the least member of each fibre gives a canonical deterministic legal kernel. For the strict opponent key $(s_0,s_2)$, this supplies the corresponding feasible strict-anchor action construction when the remaining coordinates are nonempty.
+\end{proposition}
+
+\begin{proof}
+A legal kernel assigns mass one to $F(k)$, so that set cannot be empty. Conversely select $a(k)\in F(k)$ and take $K(k)=\delta_{a(k)}$. Every state in the fibre then receives a legal action. Finite-domain measurability is automatic; least-element selection removes arbitrary tie choices in the ordered case.
+\end{proof}
+
+These statements are \src{PermanssonResearch/MultiAgent/FeasibleAnchors.lean}{keyLaw_feasible_iff}, \src{PermanssonResearch/MultiAgent/FeasibleAnchors.lean}{exists_feasible_keyKernel_iff}, and \src{PermanssonResearch/MultiAgent/FeasibleAnchors.lean}{exists_feasible_strictAnchor_iff}. Pointwise nonempty legal sets are insufficient: two states sharing a key with legal sets $\{0\}$ and $\{1\}$ admit no common key-based row. The criterion uses the whole key fibre, not merely currently visited states, unless the grammar explicitly defines a restricted domain.
+
+The obstruction occurs on original strategic coordinates, not only in an abstract quotient. Take a trivial common coordinate and a trivial opponent private coordinate, let the treated player's private state be Boolean, and require the opponent's action to equal that Boolean state. Both original legal menus are nonempty, while both states have the same strict opponent key. A strict anchor would have to put mass one on both disjoint singleton actions at that key, which is impossible. This is \src{PermanssonResearch/MultiAgent/F03ActualInfeasibleAnchor.lean}{all_pointwise_menus_nonempty_but_global_anchor_impossible}.
+
+\subsection{Private clocks and full schedule projection}
+
+A schedule can be represented by a stationary mechanism on an augmented private state. Give the opponent an additional clock $n\in\N$, let its action and update use a prescribed mechanism $a_n$, and update the clock to $n+1$ independently of treated actions. The enlarged generator is stationary because $n$ is part of its state. Starting with clock $n_0$, erasing the clock recovers the chronological sequence $a_{n_0},a_{n_0+1},\ldots$.
+
+More generally, with deterministic clock update $f$, the stage-$t$ mechanism is $a_{f^t(n_0)}$. A finite cyclic clock represents a periodic schedule; a natural clock represents an unbounded schedule. The measurable natural-clock construction permits arbitrary original measurable coordinate spaces. Write $e_n(y)$ for the state obtained by attaching clock $n$, $K_n$ for the scheduled original row, and $\widetilde K$ for the augmented stationary row. The whole-row identity is
+\[
+ \widetilde K(e_n(y),\cdot)=(e_{n+1})_\#K_n(y,\cdot).
+\]
+Induction on cylinders then proves equality of the erased infinite augmented path law with the independently constructed nonstationary chronological law for every initial probability. The endpoints are \src{PermanssonResearch/MultiAgent/MeasurableNatClockTransport.lean}{natural_scheduled_row} and \src{PermanssonResearch/MultiAgent/MeasurableNatClockTransport.lean}{natural_projection}. The world is literally retained, as recorded by \src{PermanssonResearch/MultiAgent/MeasurableNatClockTransport.lean}{protocol_world_eq}.
+
+Feasibility, common exogeneity, and strictness are inherited only under their stated original mechanism premises; they are established in \code{MeasurableNatPrivateClock}. A clock that reads a treated action does not automatically preserve strictness. Nor may a clock be added only after intervention and then treated as if the baseline state space and comparison objects had always included it. The clock construction identifies a declared enlarged model with a schedule, including its initial clock.
+
+\subsection{A separate correlated mediator construction}
+
+An arbitrary joint action law need not factor as the conditional product in \eqref{eq:C24-products}. It can nevertheless be represented by sampling a joint mediator $Z\in\prod_iA_i$ and letting player $i$ read coordinate $Z_i$. For finite actions,
+\begin{equation}\label{eq:C24-mediator}
+ \sum_z\gamma_y(z)\prod_i\ind{a_i=z_i}=\gamma_y(a).
+\end{equation}
+Conditional on the mediator realization, coordinate outputs are deterministic; after marginalizing it, the action law may be correlated. The complete coordinate readout is the identity on the joint action space, so its pushforward equals the supplied joint law even in the general measurable identity-map construction.
+
+The exact finite mixture and original strategic action replacement are \src{PermanssonResearch/MultiAgent/CorrelatedMediator.lean}{mediator_mixture_eq} and \src{PermanssonResearch/MultiAgent/CorrelatedMediator.lean}{withMediatedActions_action}. The original world and update are retained. The mediator may depend on the current state; the construction asserts neither exogeneity nor new observations for individual players. It is a separate mechanism class, not a proof that every correlated action kernel already satisfies the original unaugmented conditional-product assumption.

@@ -1,0 +1,94 @@
+\section{Finite histories, monitors, and adaptive feedback}\label{sec:C17}
+
+The original intervention semantics fixes a replacement mechanism and then compares the induced trajectory laws. A controller that selects a replacement repeatedly from observed history is a different mathematical object. This section constructs that object without changing the order of a strategic step: a control is selected first, and the selected action, world, and update kernels are then executed in their prescribed order. The resulting finite-horizon optimization concerns actual trajectory events. It therefore connects the forward semantics to a reverse question: which admitted sequence of choices maximizes the probability of a specified history property?
+
+\subsection{Controlled rows and chronological histories}
+
+Let $Y$ be a nonempty finite set, $C$ a finite set of control labels, and $C(y)\subseteq C$ a nonempty legal menu for every $y\in Y$. A controlled system assigns a stochastic matrix $Q^c$ to every $c\in C$. In the exact computational development the entries are rational. Neither this restriction nor the finiteness of the menus restricts the probabilities with which a behavioral controller may randomize: those probabilities may be arbitrary real numbers. The distinction matters whenever optimality is stated against all behavioral policies.
+
+\begin{definition}[Legal behavioral history policy]\label{def:C17-policy}
+An observed history at time $t$ is
+\[
+ h_t=(y_0,c_0,y_1,\ldots,c_{t-1},y_t).
+\]
+A behavioral policy $\sigma$ assigns a probability distribution $\sigma_t(\cdot\mid h_t)$ supported on $C(y_t)$. The control $c_t$ is sampled from this distribution before $y_{t+1}$ is sampled from $Q^{c_t}(y_t,\cdot)$. A deterministic history policy is the special case in which every control distribution is a point mass. A stationary deterministic policy is a map $\pi:Y\to C$ with $\pi(y)\in C(y)$.
+\end{definition}
+
+For initial law $\mu$, the probability of a complete finite control--state history is
+\begin{equation}\label{eq:C17-history-atom}
+ \Prob_\mu^\sigma(h_N)
+ =\mu(y_0)\prod_{t=0}^{N-1}
+       \sigma_t(c_t\mid h_t)Q^{c_t}(y_t,y_{t+1}).
+\end{equation}
+Summing the last control and successor state gives the probability of the preceding prefix, because both corresponding rows have mass one. Iterating proves normalization and consistency. Thus these formulas are the finite marginals of a probability law on infinite histories, and erasing controls produces the actual state law. The finite-state presentation is useful because each prefix assertion can also be proved directly as an equality of finite sums. It does not define an event probability by declaring it equal to a Bellman calculation.
+
+The repository realizes this abstract finite system within the original typed framework using strategic state $\{*\}$ and physical state $Y$. An action records the next physical state, the world kernel copies that action, and the update kernel retains $*$. Choosing a controlled row changes action selection while preserving these world and update mechanisms. Consequently a stationary feedback $\pi$ has matrix
+\begin{equation}\label{eq:C17-feedback-row}
+ Q^\pi(y,z)=Q^{\pi(y)}(y,z).
+\end{equation}
+A constant label recovers its original matrix only when that label is legal at every state. This construction is an exact realization of the finite controlled rows; it does not assert that every externally supplied strategic model has this particular factorization. The preservation and constant-control identities are recorded in \src{PermanssonResearch/ReverseSolver/ControlledKernel.lean}{feedback_preserves_world}, \src{PermanssonResearch/ReverseSolver/ControlledKernel.lean}{feedback_preserves_update}, and \src{PermanssonResearch/ReverseSolver/ControlledKernel.lean}{feedbackMatrix_constant}.
+
+\subsection{Monitors as deterministic sufficient memory}
+
+A history property often has a small deterministic summary even when it depends on more than the current state. Let $M$ be a summary type, $\iota:Y\to M$ an initialization, and
+\[
+ u_t:M\times Y\times C\times Y\longrightarrow M
+\]
+a chronological update. The summary starts at $m_0=\iota(y_0)$ and satisfies $m_{t+1}=u_t(m_t,y_t,c_t,y_{t+1})$. A bounded terminal reward $r:Y\times M\to\R$ then defines an objective $\E_\mu^\sigma r(Y_N,m_N)$. Boolean monitors are obtained by taking $r$ to be the indicator of an accepting summary. The exact source evaluator takes rational terminal rewards, embedded in $\R$; the finite-sum optimality proof below also applies to the displayed bounded real rewards. This extension of the mathematical proof does not turn exact rational arithmetic into an arbitrary-real evaluator.
+
+The generic mathematical construction does not require $M$ to be finite. Finiteness of $M$ is required for an exhaustive finite table implementation, and for the particular hidden-state reduction in Section~\ref{sec:C18}. Keeping these two assertions separate prevents an abstract attainment theorem from being mistaken for a complexity claim.
+
+Define the value with $k$ transitions remaining and chronological time $t$ by
+\begin{align}
+ V_{0,t}(y,m)&=r(y,m),\label{eq:C17-monitor-base}\\
+ V_{k+1,t}(y,m)&=\max_{c\in C(y)}\sum_z Q^c(y,z)
+       V_{k,t+1}\bigl(z,u_t(m,y,c,z)\bigr).
+       \label{eq:C17-monitor-bellman}
+\end{align}
+The remaining horizon and the chronological time are separate arguments. This is essential when a deadline is encoded in $u_t$, and remains useful for time-dependent controlled matrices. Because each menu is finite and nonempty, an exact maximizing label exists for each pair $(y,m)$ and each time.
+
+\begin{theorem}[Actual-law finite-horizon optimality]\label{thm:C17-monitor-optimality}
+Fix $N\in\N$ and a starting state $y$. Every legal real behavioral history policy satisfies
+\[
+ \E_y^\sigma r(Y_N,m_N)\leq V_{N,0}(y,\iota(y)).
+\]
+There is a deterministic history policy attaining equality. It can be chosen by reconstructing $m_t$ from the recorded controls and states and selecting a maximizer in \eqref{eq:C17-monitor-bellman} with $N-t$ transitions remaining. The same constructed policy attains the integrated value for every initial distribution when its maximizing rule is defined at every initial state.
+\end{theorem}
+
+\begin{proof}
+Condition on a complete history ending at $(y,m)$. At zero remaining time the conditional terminal reward equals $r(y,m)$. Suppose the assertion holds with $k$ transitions remaining. For any legal control distribution the next conditional value is bounded by
+\[
+ \sum_c\sigma_t(c\mid h_t)\sum_zQ^c(y,z)
+ V_{k,t+1}(z,u_t(m,y,c,z)).
+\]
+Every positive-weight control is legal, and each inner sum is at most the finite maximum in \eqref{eq:C17-monitor-bellman}. Normalization of $\sigma_t$ therefore gives the upper bound for $k+1$. Choosing a maximizing control at every history makes both inequalities equalities. A recursive scan of $h_t$ computes the required summary, so the policy uses only its allowed observations. Finally \eqref{eq:C17-history-atom} identifies these recursive expectations with integration under the actual finite-history law.
+\end{proof}
+
+The full-history theorem and its trace-expectation bridge are \src{PermanssonResearch/ReverseSolver/MonitorOptimality.lean}{monitor_optimal_and_attained} and \src{PermanssonResearch/ReverseSolver/MonitorOptimality.lean}{monitor_trace_value_dominates_behavioral_history}. The observation-only monitor specialization is \src{PermanssonResearch/ReverseSolver/MonitorHistoryBridge.lean}{monitor_history_probability_optimal_and_attained}. These are stronger assertions than the existence of a maximizing numerical table: they identify both the comparison policy class and a policy that realizes the calculated value.
+
+\subsection{Three residence properties with different stopping rules}
+
+Let $G\subseteq Y$ be a good set, let $m$ count the required transitions of residence after entry, and let $T$ be the last admissible starting time. Retryable residence is the event
+\begin{equation}\label{eq:C17-retry-event}
+ R_{T,m}(G)=\{\exists k\leq T:\ Y_k,Y_{k+1},\ldots,Y_{k+m}\in G\}.
+\end{equation}
+It is measurable at time $T+m$. The block contains $m+1$ observations; when $m=0$, an observation in $G$ is already a success. A monitor stores a capped trailing run length $\ell\in\{0,\ldots,m+1\}$ and a success bit $b$. On a new observation $z$ it sets
+\[
+ \ell'=\begin{cases}\min(m+1,\ell+1),&z\in G,\\0,&z\notin G,\end{cases}
+ \qquad b'=b\lor(\ell'=m+1).
+\]
+The initial observation is consumed by the same rule. Scanning a finite history shows that $\ell$ is its capped trailing run length and $b$ indicates whether a complete block has occurred. In particular, a later exit resets $\ell$ but does not erase an earlier success. Evaluating this monitor at time $T+m$ produces exactly \eqref{eq:C17-retry-event}; any successful block ending by that time starts by $T$.
+
+First-entry residence instead requires that the first observation in $G$ occur by $T$ and be followed immediately by $m$ more observations in $G$. Its monitor has waiting, active, failed, and succeeded states. A failure during the first attempted block is permanent. The sequence $(G,G^c,G,G)$ with $T=2,m=1$ satisfies retryable residence but fails first-entry residence. Similarly, hitting $G$ is weaker than residence: $(G^c,G,G^c)$ hits $G$ but contains no two-observation good block. These distinctions are implemented in \src{PermanssonResearch/ReverseSolver/ResidenceEvent.lean}{hit_does_not_imply_stay} and the separate \code{FirstEntryMonitor} development.
+
+An avoidance condition adds a dangerous set $D$. The avoidance-until-completion event requires a good block and no dangerous observation through its completion. If an observation would simultaneously complete the first good block and visit $D$, danger takes priority. After a successful completion, later danger does not revoke success. The associated monitor checks danger before an unfinished residence update and freezes a completed success. Its literal event equivalence and boundary cases are \src{PermanssonResearch/ReverseSolver/AvoidResidenceMonitor.lean}{avoidScan_success_iff_block}, \src{PermanssonResearch/ReverseSolver/AvoidResidenceMonitor.lean}{danger_precedes_simultaneous_success}, and \src{PermanssonResearch/ReverseSolver/AvoidResidenceMonitor.lean}{danger_after_success_does_not_undo}.
+
+These conventions are substantive parts of the specification. They cannot be inferred from a numerical probability alone. In particular, avoiding danger until success differs from satisfying a risk budget over the entire evaluation horizon; Section~\ref{sec:C19} constructs the latter explicitly. The actual residence-attainment theorem is \src{PermanssonResearch/ReverseSolver/MonitorEventOptimality.lean}{behavioralResidence_optimal_and_attained}.
+
+\subsection{Adaptive admitted patches}
+
+The same history semantics applies when a label denotes an admitted strategic patch rather than an abstract matrix. At time $t$, the controller selects a patch from its legal menu using the past; the patch is installed for the next complete action--world--update step. The world mechanism remains the declared one when the grammar permits only strategic changes. A selected update cannot retroactively alter the action or the physical transition already taken in that step.
+
+For each label, first prove that its typed step has row $Q^c$. Induction on chronological atoms then identifies the entire controlled typed history law with \eqref{eq:C17-history-atom}. The monitor theorem consequently transfers to adaptive blocks. This is the content of \src{PermanssonResearch/ReverseSolver/AdaptiveGrammarControl.lean}{typedChronologicalLaw_eq} and \src{PermanssonResearch/ReverseSolver/AdaptiveGrammarControl.lean}{adaptive_block_optimal_and_attained}. It does not turn a changing sequence of patches into one frozen intervention in the original constitutive comparison. A frozen-menu comparison chooses a single patch once; adaptive control has the larger history-indexed object explicitly specified here.
+
+For a finite compressed monitor, backwards evaluation needs only the current and next value tables. A rolling implementation therefore preserves the exact recurrence while reducing storage. The corresponding mathematical equivalence is straightforward induction on the remaining horizon; no claim about efficient execution is made for an arbitrary infinite summary space. Appendix~\ref{app:J} gives the prefix-law and monitor invariants that make these computations statements about the declared path events.

@@ -1,0 +1,106 @@
+{
+  "format": "Permansson.Research.I19LocalControls.v2",
+  "parent_checkpoint": "ca750b66fc55320fde8cef31a037f6be5efc6d18",
+  "scope": "Isolated CPython source controls with exact prior dependency bytes. Includes 13 neutral row/actual temporary ZIP controls and one Draft 2020-12 structural schema test. No installed qualification, hosted execution, empirical identification or independent acceptance.",
+  "files": [
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/domain/transform_manifest_v2.py",
+      "size": 3901,
+      "sha256": "14b8d40e2aa5333d8f737700507a9e30c12f07eecfd7a4b6fcca8a3c408d57bc",
+      "git_blob_sha1": "b3ea4dfa77a8ed735a40de81aacd3bd274a9f984"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/domain/lineage_v2.py",
+      "size": 6692,
+      "sha256": "152d4fbac894f3eb5280ea87f55cd8fa82c32c31930115ab7cbf4bcec537f2a9",
+      "git_blob_sha1": "984f2d94399ebcab515cad4d5fa147d2782b0a36"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/domain/semantic_v2/__init__.py",
+      "size": 1728,
+      "sha256": "070112b75bb789c9f9f6652f891d1b45e5a26213999dc3c5faa5fbdbb02afb1f",
+      "git_blob_sha1": "b1fc71cf95a4b8c7bf6a11fd9ded3760b1aa5503"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/data/schemas/source_lineage.v2.schema.json",
+      "size": 6544,
+      "sha256": "301e21cf153fcb12076e1d9c4821fe1e0755710f801612cb65f5ec051d4ad8f7",
+      "git_blob_sha1": "f386f905722cf3ec2c36e6ef78735bec24bf779d"
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py",
+      "size": 1985,
+      "sha256": "65ebd9a211678128d30a13ea886c0d3a5b65c5dc3ef0d29a9ada1fd41b04a5f3",
+      "git_blob_sha1": "fed886b298dda3e66d067e701927a4f09edd4f73"
+    },
+    {
+      "path": "verification/research/test_neutral_source_provenance_v2.py",
+      "size": 10305,
+      "sha256": "f0dc63921b240f8e56776330247288aef76e9d4e73e5d19a51312f6f19a1a2ba",
+      "git_blob_sha1": "2eb7386d689b12165693ba4d2d84f6ef04755e69"
+    }
+  ],
+  "execution": {
+    "scope": "Isolated CPython source controls with exact prior dependency bytes. Includes 13 neutral row/actual temporary ZIP controls and one Draft 2020-12 structural schema test. No installed qualification, hosted execution, empirical identification or independent acceptance.",
+    "test_ids": [
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_ambiguous_clock_and_event_order_rejected",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_csv_and_json_bind_parser_and_exact_bytes",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_descriptive_evidence_no_model_identification",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_duplicate_revision_and_wrong_role",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_historical_metadata_only_and_rights_unverified",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_invalid_json_shape_and_extra_columns",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_literal_event_known_cutoff_and_offsets",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_member_bytes_and_receipt_replay",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_missingness_and_zero_not_interchangeable",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_real_zip_and_changed_archive",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_retrospective_and_hindcast_never_promoted",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_revision_chronology_retains_raw_order",
+      "test_neutral_source_provenance_v2.NeutralLineageTests.test_zip_path_role_and_scope_guard",
+      "test_domain_lineage_v2.LineageSchemaTests.test_schema_modes_and_runtime_chronology"
+    ],
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "log": "test_ambiguous_clock_and_event_order_rejected (test_neutral_source_provenance_v2.NeutralLineageTests.test_ambiguous_clock_and_event_order_rejected) ... ok\ntest_csv_and_json_bind_parser_and_exact_bytes (test_neutral_source_provenance_v2.NeutralLineageTests.test_csv_and_json_bind_parser_and_exact_bytes) ... ok\ntest_descriptive_evidence_no_model_identification (test_neutral_source_provenance_v2.NeutralLineageTests.test_descriptive_evidence_no_model_identification) ... ok\ntest_duplicate_revision_and_wrong_role (test_neutral_source_provenance_v2.NeutralLineageTests.test_duplicate_revision_and_wrong_role) ... ok\ntest_historical_metadata_only_and_rights_unverified (test_neutral_source_provenance_v2.NeutralLineageTests.test_historical_metadata_only_and_rights_unverified) ... ok\ntest_invalid_json_shape_and_extra_columns (test_neutral_source_provenance_v2.NeutralLineageTests.test_invalid_json_shape_and_extra_columns) ... ok\ntest_literal_event_known_cutoff_and_offsets (test_neutral_source_provenance_v2.NeutralLineageTests.test_literal_event_known_cutoff_and_offsets) ... ok\ntest_member_bytes_and_receipt_replay (test_neutral_source_provenance_v2.NeutralLineageTests.test_member_bytes_and_receipt_replay) ... ok\ntest_missingness_and_zero_not_interchangeable (test_neutral_source_provenance_v2.NeutralLineageTests.test_missingness_and_zero_not_interchangeable) ... ok\ntest_real_zip_and_changed_archive (test_neutral_source_provenance_v2.NeutralLineageTests.test_real_zip_and_changed_archive) ... ok\ntest_retrospective_and_hindcast_never_promoted (test_neutral_source_provenance_v2.NeutralLineageTests.test_retrospective_and_hindcast_never_promoted) ... ok\ntest_revision_chronology_retains_raw_order (test_neutral_source_provenance_v2.NeutralLineageTests.test_revision_chronology_retains_raw_order) ... ok\ntest_zip_path_role_and_scope_guard (test_neutral_source_provenance_v2.NeutralLineageTests.test_zip_path_role_and_scope_guard) ... ok\ntest_schema_modes_and_runtime_chronology (test_domain_lineage_v2.LineageSchemaTests.test_schema_modes_and_runtime_chronology) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.054s\n\nOK\n",
+    "log_sha256": "c6ac191109e1e58e8ec116fda8d94c57d819f62591b11d220f950c5f1dbad786",
+    "dependency_capsule": {
+      "apps/permansson/application-successor/src/permansson_app/errors.py": {
+        "sha256": "3451809364c06d3140f29518197cca069e055f27b9a7400d00eee34a99ffbd62",
+        "blob": "4ad1889909303b2e4633a1176af7451d7eafa316"
+      },
+      "apps/permansson/application-successor/src/permansson_app/identity.py": {
+        "sha256": "21a59b8315256b78aafc654dff534b308607fcacc2f132e9c7a3397c59165cd4",
+        "blob": "eaf0e4c2ce348df50c1b1b9cc46b30d08ac1b5d9"
+      },
+      "apps/permansson/application-successor/src/permansson_app/strict_json.py": {
+        "sha256": "a31e0623426c73c6380bf3aa8f61fefb553fe1f80f2f9e9b43b13b84e6100ad6",
+        "blob": "9a43f7327cac218a9f858b40b2f731f028b9eb91"
+      },
+      "apps/permansson/application-successor/src/permansson_app/versioning.py": {
+        "sha256": "db6e57c4774b4becad946ed0eec90a8acf21dab16a1f3a1ca2a048ad74aa872f",
+        "blob": "018c9a126c7b9c2328deaf98c3777a6b67b6e614"
+      },
+      "apps/permansson/application-successor/src/permansson_app/domain/bundle.py": {
+        "sha256": "70c92012d3b63cd4b99723f1c3eb026659e657bb361c7703b749ea751f1b23bd",
+        "blob": "12aef836fea43d45e6e049a761935c388f6900c0"
+      },
+      "apps/permansson/application-successor/src/permansson_app/domain/roles.py": {
+        "sha256": "149a6569d5e781f774e22d1e9f5ad36f02a5c35c662d0451971d44b3e134eb8b",
+        "blob": "50ba8af834367655528c10b15416b37ae2325aa3"
+      },
+      "apps/permansson/application-successor/src/permansson_app/provenance.py": {
+        "sha256": "d8f7fe623c5479d697e14969722e80241408d5744ef8c65572a4c7c720eef946",
+        "blob": "aa94b50bd7f8315c90cea229ef06e053413b75e9"
+      },
+      "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py": {
+        "sha256": "2df4ecee7cc652b1a8cf4df8ef9d0607fc3e1695b9d159587d0f1d08f82abbce",
+        "blob": "1f405a837139e31bca103178fa6437e58bb268e2"
+      }
+    },
+    "full_ci_executed": false
+  },
+  "dependency_git_blobs_checked_against_actual_tree": true,
+  "independent_acceptance": false,
+  "production_activation": false,
+  "publication_authorized": false
+}

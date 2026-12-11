@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/tmp/permansson-validation312-a09d0a56eafd/bin/python",
+    "-B",
+    "-m",
+    "verification.research.unified_installed_observation",
+    "--repo",
+    "/tmp/permansson-artifact-observation-e1c728db/source",
+    "--python",
+    "/tmp/permansson-validation312-a09d0a56eafd/bin/python",
+    "--python",
+    "/home/agent/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/bin/python3.13",
+    "--builder",
+    "/tmp/permansson-validation312-a09d0a56eafd/bin/python",
+    "--wheelhouse",
+    "/tmp/permansson-wheelhouse-a09d0a56eafd",
+    "--output",
+    "/tmp/permansson-artifact-observation-e1c728db/candidate",
+    "--head",
+    "e1c728db92fc7b2b85045e3c11516978bf111820",
+    "--tree",
+    "20c4c136259c9197f2e84eb661e5faff4259ecc1",
+    "--historical-observation",
+    "/tmp/permansson-artifact-observation-25e73d1b/historical_selected_interpreters.json"
+  ],
+  "authority": {
+    "active_registry_change": false,
+    "external_process_provider_admission": false,
+    "independent_acceptance": false,
+    "origin_authenticated": false,
+    "production_qualified": false,
+    "release_authorized": false
+  },
+  "cwd": "/tmp/permansson-artifact-observation-e1c728db/source",
+  "exit_code_meaning": "The diagnostic observer completed and retained failed phases. Exit 0 does not mean qualification or all checks passed.",
+  "format": "Permansson.PartialArtifactObservationInvocation.v2",
+  "observed_tool_exit_code": 0,
+  "source_selection": "Clean detached clone of the exact committed source; no uncommitted harness corrections used in these four routes.",
+  "tool_session_id": 21084,
+  "working_filesystem": "/tmp (tmpfs); transient ENOSPC occurred during normalized-sdist CPython 3.12 suite."
+}

@@ -1,0 +1,27 @@
+{
+  "build_tools": {
+    "build": "1.3.0",
+    "packaging": "26.3",
+    "pyproject_hooks": "1.3.3",
+    "setuptools": "84.2.1"
+  },
+  "evidence_status": "LOCAL_SELF_PRODUCED_NOT_AUTHENTICATED",
+  "format": "Permansson.App.ReproducibleDistributions.v1",
+  "python": "3.12.16",
+  "sdist": {
+    "name": "permansson_application_successor_recovery-0.2.0.tar.gz",
+    "sha256": "a2f58a3a76397259fec01039f64367f1d79b2ca8cdaac27a609d3c26beb4419b"
+  },
+  "source": {
+    "application_tree": "4c8b0fe649617e8d9a5a85ef68247cd6ac929ce1",
+    "clean": true,
+    "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+    "commit_time": 1796825598,
+    "tree": "b497c01599a45013812a6135de582a48da37556f"
+  },
+  "source_date_epoch": 1796825598,
+  "wheel": {
+    "name": "permansson_application_successor_recovery-0.2.0-py3-none-any.whl",
+    "sha256": "10eba5ea8dd27e059e496a2971678da4af92c31bdbf05f1b84b65a5fe073eeec"
+  }
+}

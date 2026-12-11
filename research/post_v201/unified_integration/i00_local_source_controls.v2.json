@@ -1,0 +1,50 @@
+{
+  "format": "Permansson.Research.I00LocalControls.v2",
+  "parent_checkpoint": "8d4c0e8f8682f28a8d0bbb55199c57ecf488bd6d",
+  "scope": "Synthetic pure Python controls; not canonical Git checkout, hosted receipt, Lean build or historical replay.",
+  "files": [
+    {
+      "path": "verification/research/test_unified_source_census.py",
+      "git_blob_sha1": "393b0081605b143a21551c2bd758c5b750ab9816",
+      "sha256": "7a33e0ea0651550979ef3c0ce03619444544d1b6fa25a188f1ce0a286ef66f10",
+      "size": 10210
+    },
+    {
+      "path": "verification/research/unified_source_census.py",
+      "git_blob_sha1": "fadb426117886428403b3c1636db9a98c92a1af8",
+      "sha256": "de6c5bc5fc99f58161b4572d377490cae498622ea05bc1a8adef94af534272f7",
+      "size": 13866
+    }
+  ],
+  "execution": {
+    "status": "PASS_SYNTHETIC_CONTRACT_CONTROLS",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "command": "python -m unittest -v test_unified_source_census.ContractTests",
+    "test_ids": [
+      "test_unified_source_census.ContractTests.test_additive_delta",
+      "test_unified_source_census.ContractTests.test_exact_identity",
+      "test_unified_source_census.ContractTests.test_historical_claim_does_not_authorize_acceptance",
+      "test_unified_source_census.ContractTests.test_historical_replay_rejects_enlarged_source",
+      "test_unified_source_census.ContractTests.test_inventory_duplicate_and_unsafe",
+      "test_unified_source_census.ContractTests.test_missing_mandatory_test_cannot_hide_behind_count",
+      "test_unified_source_census.ContractTests.test_ordered_parents",
+      "test_unified_source_census.ContractTests.test_plan_and_ledger_scope",
+      "test_unified_source_census.ContractTests.test_plan_dependency_and_control_mutations",
+      "test_unified_source_census.ContractTests.test_protected_source_change_and_addition",
+      "test_unified_source_census.ContractTests.test_root_append_binds_actual_module",
+      "test_unified_source_census.ContractTests.test_stale_or_wrong_run",
+      "test_unified_source_census.ContractTests.test_stale_tree_or_head",
+      "test_unified_source_census.ContractTests.test_unapproved_source_edit_delete_mode",
+      "test_unified_source_census.ContractTests.test_workflow_observation_not_independent_acceptance"
+    ],
+    "log": "test_additive_delta (test_unified_source_census.ContractTests.test_additive_delta) ... ok\ntest_exact_identity (test_unified_source_census.ContractTests.test_exact_identity) ... ok\ntest_historical_claim_does_not_authorize_acceptance (test_unified_source_census.ContractTests.test_historical_claim_does_not_authorize_acceptance) ... ok\ntest_historical_replay_rejects_enlarged_source (test_unified_source_census.ContractTests.test_historical_replay_rejects_enlarged_source) ... ok\ntest_inventory_duplicate_and_unsafe (test_unified_source_census.ContractTests.test_inventory_duplicate_and_unsafe) ... ok\ntest_missing_mandatory_test_cannot_hide_behind_count (test_unified_source_census.ContractTests.test_missing_mandatory_test_cannot_hide_behind_count) ... ok\ntest_ordered_parents (test_unified_source_census.ContractTests.test_ordered_parents) ... ok\ntest_plan_and_ledger_scope (test_unified_source_census.ContractTests.test_plan_and_ledger_scope) ... ok\ntest_plan_dependency_and_control_mutations (test_unified_source_census.ContractTests.test_plan_dependency_and_control_mutations) ... ok\ntest_protected_source_change_and_addition (test_unified_source_census.ContractTests.test_protected_source_change_and_addition) ... ok\ntest_root_append_binds_actual_module (test_unified_source_census.ContractTests.test_root_append_binds_actual_module) ... ok\ntest_stale_or_wrong_run (test_unified_source_census.ContractTests.test_stale_or_wrong_run) ... ok\ntest_stale_tree_or_head (test_unified_source_census.ContractTests.test_stale_tree_or_head) ... ok\ntest_unapproved_source_edit_delete_mode (test_unified_source_census.ContractTests.test_unapproved_source_edit_delete_mode) ... ok\ntest_workflow_observation_not_independent_acceptance (test_unified_source_census.ContractTests.test_workflow_observation_not_independent_acceptance) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.007s\n\nOK\n",
+    "log_sha256": "1d363ae25994a4966523298ed47a73049f2512b8eca3deb8a5818e03c383962c",
+    "canonical_git_fixture_executed": false,
+    "full_repository_tests_executed": false,
+    "lean_executed": false,
+    "independent_acceptance": false
+  },
+  "independent_acceptance": false,
+  "production_activation": false,
+  "publication_authorized": false
+}

@@ -1,0 +1,31 @@
+{
+  "current_changed_source_qualification": false,
+  "evidence": {
+    "suite.json": "68af8c4640b40cfa36b7835f6880e42febd6d8908e9464702a9b542317aefb5f",
+    "suite.log": "1afe20f3a861988c92d4efa26546b5766230c043d4e7c5013b6b63d2cba5bb4b",
+    "suite_runner.py": "4721e339cf0ef67f2293ee5b50d4380bdd78b51f404214f3568eb0bc036cd4d0"
+  },
+  "format": "Permansson.ResumedSourceSuiteObservation.v1",
+  "hosted_provenance_authenticated": false,
+  "independent_acceptance": false,
+  "lean_execution": false,
+  "outcomes": {
+    "ERROR": 0,
+    "FAIL": 0,
+    "PASS": 1001,
+    "SKIPPED": 0
+  },
+  "prior_unclassified_failure_cause": "NOT_ESTABLISHED_BY_THIS_NEW_PASS",
+  "production_qualification": false,
+  "python": {
+    "banner": "Python 3.12.16",
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+  },
+  "release_authorized": false,
+  "source_clean_after": true,
+  "source_commit": "d760aa11dc30e6bc982ee5980d369234abac7ac6",
+  "source_tree": "0c40ee5fcfccf578062e367c735c6b2270c707c0",
+  "status": "SOURCE_APPLICATION_SUITE_PASS",
+  "tests_run": 1001
+}

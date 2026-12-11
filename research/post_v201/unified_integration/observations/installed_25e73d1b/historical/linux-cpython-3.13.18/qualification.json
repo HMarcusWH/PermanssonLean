@@ -1,0 +1,13 @@
+{
+ "evidence_status": "SELF_PRODUCED_UNTIL_THE_RELEASE_GATE_AUTHENTICATES_ITS_RUN",
+ "format": "Permansson.App.InstalledQualification.v1",
+ "platform": "linux-cpython-3.13",
+ "records": 130,
+ "results_sha256": "2cb470a15c243bafe7ea77a7272133ecc4fd71b819c27e16e602836876ab59eb",
+ "source": {
+  "commit": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+  "tree": "b497c01599a45013812a6135de582a48da37556f"
+ },
+ "status": "PASS",
+ "subject_sha256": "ef5669f064430e95a8256872c6574378e83e9d57f97ff16a59c10b2ac6f231d5"
+}

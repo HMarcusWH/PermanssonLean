@@ -1,0 +1,43 @@
+\section{Compatible families, coverage, and certified outer sets}\label{C36}
+\subsection{What an identified set contains}
+A structural model specifies an observational law and a response to each declared intervention. The observational constraints retain those models whose implied observed laws match the supplied information. This produces a set of compatible structural models. It is distinct from a posterior distribution on models, a confidence procedure, or an arbitrary collection of sampled parameter values.
+
+Fix a finite enumerated family $\mathcal M=\{m_1,\ldots,m_n\}$ and a nonempty finite comparison-start set $D$. Let $\mathcal C\subseteq\mathcal M$ satisfy the exact observation or declared count constraints. For each $(m,y)$ in $\mathcal C\times D$, write $d(m,y)$ for the signed intervention effect. The finite receiver can report
+\[
+ L=\min_{m,y}d(m,y),\quad U=\max_{m,y}d(m,y),\quad
+ A=\min_{m,y}|d(m,y)|.
+\]
+These extrema require $\mathcal C\ne\varnothing$. An empty compatible family is an incompatibility result and supplies no positive constitutive conclusion through a vacuous universal quantifier.
+
+\begin{example}[Absolute magnitude without a direction]\label{ex:C36-sign}
+Suppose two models have exactly the same declared observational law but intervention effects $-1$ and $1$. Their signed range is $[-1,1]$ and their minimum absolute effect is one. The data and family support a nonzero magnitude at this scope while leaving the direction unresolved. Replacing the two effects by their mean would produce zero and would answer a different question about a probability distribution over models.
+\end{example}
+
+The receiver reconstructs each observed row and effect from the original model and design. A submitted list of accepted model IDs is checked against the literal compatibility predicate. Removing a compatible model, changing an observation-channel label or changing the comparison starts can alter the extrema without altering the apparent dimensions of a result.
+
+\SourceNote{The route \candsrc{PermanssonResearch/ApplicationBridge/IdentifiedSetReceiptV2.lean}{checked_actual_bounds} combines the literal compatibility predicate, the accepted family and the actual effect correspondence. \code{observation_actual} and \code{effect_actual} establish their finite row meanings. It does not infer that the real data-generating process belongs to the enumerated structural family.}
+
+\subsection{A coverage statement requires a sampling law}
+Count constraints need a prospectively specified observation design and a sampling model. A row of integers alone does not establish independence, stationarity or a binomial marginal. Under the declared categorical count laws, one may invert cellwise tests with a specified multiplicity correction to obtain a familywise exclusion bound. The union bound uses the individual error bounds; it does not require independence between the error events, but each asserted individual count law still requires its own sampling assumptions.
+
+\begin{proposition}[Simultaneous retention from cellwise bounds]\label{prop:C36-coverage}
+Suppose a true model $m_*$ belongs to the structural family and, for each of $k$ registered constraints, its false-exclusion event $E_i$ has probability at most $\alpha_i$. Then the probability that at least one registered constraint excludes $m_*$ is at most $\sum_{i=1}^k\alpha_i$.
+\end{proposition}
+\begin{proof}
+The exclusion event is contained in $\bigcup_iE_i$. Finite subadditivity gives $\Pr(\bigcup_iE_i)\le\sum_i\Pr(E_i)\le\sum_i\alpha_i$. Every additional adaptively chosen constraint requires its own justification; the frozen collection is part of the proposition.
+\end{proof}
+
+This statement controls retention of a true model under the stated assumptions. It does not make the compatible set a posterior, remove observational nonidentification, or validate a retrospective selection of the model family. Source lineage records the original evidence, extraction and transformation versions, and the declared freeze. It cannot retroactively establish a prospective freeze or causal identification.
+
+\subsection{Affine bounds over a real polytope}
+Finite model enumeration is not the only possible exact scope. A separately typed outer domain can be a rationally described bounded polytope with real-valued competitors. Let $x\in\R^n$, lower bounds $l$, upper bounds $u$, and normalized coordinates $z=x-l\ge0$. Write the complete normalized constraints as $Az\le b$ and the original affine effect as $a_0+c\cdot x$.
+
+\begin{proposition}[Primal-dual outer bounds]\label{prop:C36-outer}
+Suppose feasible rational points $x^-,x^+$ in the declared outer domain have matching feasible primal-dual certificates for minimizing and maximizing $a_0+c\cdot x$. Then every real point in that outer domain has affine value between the values at $x^-$ and $x^+$. If a nonempty compatible set is explicitly included in that domain, the same bounds hold for every member of the compatible set.
+\end{proposition}
+\begin{proof}
+For maximization, dual feasibility and $z\ge0$, $Az\le b$ give $c\cdot z\le y\cdot b$. Equality at the supplied feasible primal point identifies an attained maximum. Apply the same argument to $-c$ for the minimum. Restore the exact shift $a_0+c\cdot l$. Inclusion transfers the pointwise inequalities. A separate compatible member proves nonemptiness; the larger polytope's nonemptiness alone does not do so.
+\end{proof}
+\SourceNote{The bounded research extension is \candsrc{PermanssonResearch/Identification/OuterSet/CertifiedBounds.lean}{certified_outer_bounds} and \code{transfer_to_compatible_set}. It quantifies over real competitors while retaining rational coefficient and witness data. Nonlinear identification regions, sample-based approximations, statistical coverage of the outer domain and unconstrained optimization are outside this certificate.}
+
+If the whole outer effect interval lies strictly above zero or strictly below zero, its distance from zero is a positive lower bound for absolute effect throughout the domain. If it straddles zero, this outer argument alone yields no positive absolute lower bound. A nonconvex compatible set inside it may still have such a bound, as the two-model example shows. The receiver reports which set and which argument support each conclusion.

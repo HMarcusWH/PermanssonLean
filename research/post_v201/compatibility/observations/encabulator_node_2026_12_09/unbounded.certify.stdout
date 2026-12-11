@@ -1,0 +1,62 @@
+{
+  "conclusion": "certificate",
+  "format": "riemann-encabulator/proof-v1",
+  "statement": {
+    "problem": {
+      "constraints": [
+        [
+          "-1",
+          "1"
+        ]
+      ],
+      "objective": [
+        "-1",
+        "0"
+      ],
+      "rhs": [
+        "0"
+      ]
+    },
+    "type": "linearProgramUnbounded"
+  },
+  "steps": [
+    {
+      "id": "problem",
+      "premises": [],
+      "rule": "linearProgramProblem",
+      "witness": {
+        "constraints": [
+          [
+            "-1",
+            "1"
+          ]
+        ],
+        "objective": [
+          "-1",
+          "0"
+        ],
+        "rhs": [
+          "0"
+        ]
+      }
+    },
+    {
+      "id": "certificate",
+      "premises": [
+        "problem"
+      ],
+      "rule": "linearProgramCertificate",
+      "witness": {
+        "kind": "unbounded",
+        "primal": [
+          "0",
+          "0"
+        ],
+        "ray": [
+          "1",
+          "1"
+        ]
+      }
+    }
+  ]
+}

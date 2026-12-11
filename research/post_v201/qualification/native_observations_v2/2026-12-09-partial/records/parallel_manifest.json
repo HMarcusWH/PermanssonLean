@@ -1,0 +1,50 @@
+[
+  {
+    "module": "PermanssonResearch.Identification.FiniteCoverage",
+    "source_sha256": "798b54f68d41f22a9486dff6016a81f8b2d3c655356e5164fb1ad350c717c9ac",
+    "exit_code": 0,
+    "seconds": 22.07,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Identification.FiniteCoverage.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.Perturbation.ProductActionError",
+    "source_sha256": "dbff922e84a6dcb1187c5b4e8bbe591b6ddcb37ed94f1eb71eb74194acdcdbdb",
+    "exit_code": 0,
+    "seconds": 148.42,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Perturbation.ProductActionError.log",
+    "log_sha256": "7890abbef4d6bcdb9eec2e3e52eaa8125ab4bd00207314f00be31e360c2b0641"
+  },
+  {
+    "module": "PermanssonResearch.ApplicationBridge.IdentifiedSetReceiptV2",
+    "source_sha256": "bdfd3604ab00ce17a0356e419df65adf2317b7e06e2bf4aefd24e6f1a0a0b52b",
+    "exit_code": 1,
+    "seconds": 149.41,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ApplicationBridge.IdentifiedSetReceiptV2.log",
+    "log_sha256": "1d1dd5b60433463d24346f6cde64b9ac47645eeb0ae80f2065d39865d4997432"
+  },
+  {
+    "module": "PermanssonResearch.Compatibility.FFBBPFiniteLaw",
+    "source_sha256": "1b9329339a2f96f526811a7d9b34f3a06522b64ed3fa1e5da3c6740a73e27e86",
+    "exit_code": 0,
+    "seconds": 55.62,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Compatibility.FFBBPFiniteLaw.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.Compatibility.FiniteLawCorrespondenceV2",
+    "source_sha256": "611657056adf8de914473dfbd7340bcc2cb234de7490734fc598b169133fecf2",
+    "exit_code": 0,
+    "seconds": 93.64,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Compatibility.FiniteLawCorrespondenceV2.log",
+    "log_sha256": "e02745aab695638078630821bd6a13d6f5b211cf262a834bbdd29eb50d1449c8"
+  },
+  {
+    "module": "PermanssonResearch.ApplicationBridge.IdentifiedSetReceiptV2",
+    "source_sha256": "d7a639bc795c3f62ec5c0e49744ff2fa3b2323e87834937640037113f45dfea7",
+    "exit_code": 0,
+    "seconds": 95.65,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ApplicationBridge.IdentifiedSetReceiptV2.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

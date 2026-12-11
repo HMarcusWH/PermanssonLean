@@ -1,0 +1,119 @@
+{
+  "format": "Permansson.RecoveredWorkspace.v2",
+  "source_commit": "2220cff0cb91204fe19a4f347b26bb467087f92f",
+  "remote_recovery_commit": "4ca5308dbd9f8749dee6391de19542b58425f8ad",
+  "status": "RECOVERED_SOURCE_REQUIRES_NEW_VALIDATION",
+  "conflict_resolution_basis": "Original coherent implementation; predecessor observations retained in Git history, new validation required.",
+  "untracked_recovered_files": [
+    {
+      "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
+      "sha256": "65cfdfce1b85d2f1f259d307b410956871136e68186ca44e80b85385e0ec516f"
+    },
+    {
+      "path": "PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean",
+      "sha256": "8c9f050d78a1af07a58eee5b6336e4b6e5b660ffe8f525aa03e4b5450b2b40a1"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/composition_v2/clock_margin.py",
+      "sha256": "3314fdfc082012c20b611d6e61b579f68149bb786f5ba087b59a9fb76984be24"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/composition_v2/equilibrium_path.py",
+      "sha256": "7aacf8fee283435586ba7ec72783eb084087958696f0721ce6a72184580d22dc"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/identification_assurance_v2.py",
+      "sha256": "05e16ddcc491221d187cffb1c8e611bcaad1b2487ef5631db56a812db96a0afc"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/federation/observation_history_v2.py",
+      "sha256": "46129922922a3253398581a0519b2d019d255b4017f20f3ca74ac7c58d5a7848"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/proof/clock_margin_v2.py",
+      "sha256": "9a5c91c69f2f044fa2b8ae5b8e424196ac7c5c8eceef8e3c88b4b2094c18c2ad"
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/proof/equilibrium_path_v2.py",
+      "sha256": "a493011a2cabc1f3a4a01a25802e9cd68bd30d35e5e1cfb96fe9487bba4ca41d"
+    },
+    {
+      "path": "research/novelty/literature_register.v2.json",
+      "sha256": "83d5c822d3fa42008c99e9e75e5ec9f97102b9282cd2ed4db397fbbc8c5fc889"
+    },
+    {
+      "path": "research/novelty/statement_catalog.v2.json",
+      "sha256": "32c072b33a04793d8b00ced74aa3403a7aa807886070bbf1d814efaa18144766"
+    },
+    {
+      "path": "research/post_v201/compatibility/history_information_contract.v2.json",
+      "sha256": "9e542c1ee9311a1328acc2143e2a6bfcf9c708d2ea803b59e2c5257ee32d100b"
+    },
+    {
+      "path": "research/post_v201/compatibility/identification_assurance.v2.json",
+      "sha256": "29f3e83b0ee32e07a9407d6e73d481372760ddc0dc4e488d452e6bcf639512f3"
+    },
+    {
+      "path": "verification/research/novelty_catalog_v2.py",
+      "sha256": "95ee2741d1e1846ae17b3e1b6968aaa7388903f5613bf0a9bb7d95490ad5711d"
+    },
+    {
+      "path": "verification/research/test_clock_margin_v2.py",
+      "sha256": "2c0a10c457bd4f3635c3fc02d88a3e40ccbfaab50ac9569bc43b55ea79c3ad95"
+    },
+    {
+      "path": "verification/research/test_equilibrium_path_v2.py",
+      "sha256": "a1bfaa82ff367031fd830f648097d323d6da9b2d5eea385a8dc385bc1b6eae6d"
+    },
+    {
+      "path": "verification/research/test_xcomp_identification_v2.py",
+      "sha256": "a51f2dcf5164ecb81eb7376e5ff8a421d62147863b013b28ee7052f157df33f2"
+    },
+    {
+      "path": "verification/research/test_xcomp_observation_history_v2.py",
+      "sha256": "4b7484e888fbcdd6c6ae9ac7437ea8d3927c318e112a65d5d6d00d42d21e36b4"
+    }
+  ],
+  "conflict_paths": [
+    "apps/permansson/application-successor/IMPLEMENTATION_MANIFEST.json",
+    "apps/permansson/application-successor/src/permansson_app/data/schemas/proof_execution_receipt.v2.schema.json",
+    "apps/permansson/application-successor/src/permansson_app/data/schemas/provider_execution.v2.schema.json",
+    "apps/permansson/application-successor/src/permansson_app/data/schemas/source_lineage.v2.schema.json",
+    "apps/permansson/application-successor/src/permansson_app/data/schemas/typed_exchange.v2.schema.json",
+    "apps/permansson/application-successor/src/permansson_app/domain/lineage_v2.py",
+    "apps/permansson/application-successor/src/permansson_app/domain/semantic_v2/__init__.py",
+    "apps/permansson/application-successor/src/permansson_app/domain/transform_manifest_v2.py",
+    "apps/permansson/application-successor/src/permansson_app/federation/aggregate_budget_v2.py",
+    "apps/permansson/application-successor/src/permansson_app/federation/exp_enclosure_v2.py",
+    "apps/permansson/application-successor/src/permansson_app/federation/platform_contract_v2.py",
+    "apps/permansson/application-successor/src/permansson_app/federation/provider_registry_v2.py",
+    "apps/permansson/application-successor/src/permansson_app/federation/trust_policy_v2.py",
+    "apps/permansson/application-successor/src/permansson_app/federation/typed_exchange_v2.py",
+    "apps/permansson/application-successor/src/permansson_app/federation/worker_supervisor_v2.py",
+    "apps/permansson/application-successor/src/permansson_app/proof/receiving_execution_v2.py",
+    "apps/permansson/application-successor/src/permansson_app/proof/subject_binding_v2.py",
+    "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py",
+    "apps/permansson/application-successor/tests/test_domain_lineage_v2.py",
+    "apps/permansson/application-successor/tests/test_provider_origin_v2.py",
+    "apps/permansson/application-successor/tests/test_subject_binding_v2.py",
+    "research/post_v201/compatibility/exp_correspondence.v2.json",
+    "research/post_v201/compatibility/foundational_policy.v2.json",
+    "research/post_v201/compatibility/provider_ownership.v2.json",
+    "research/post_v201/compatibility/provider_replay_matrix.v2.json",
+    "research/post_v201/compatibility/release_sources.v2.json",
+    "research/post_v201/compatibility/source_inventory.v2.json",
+    "research/post_v201/compatibility/toolchain_matrix.v2.json",
+    "research/post_v201/unified_integration/baseline.v2.json",
+    "verification/research/test_external_exp_enclosure.py",
+    "verification/research/test_neutral_source_provenance_v2.py",
+    "verification/research/test_provider_process_tree.py",
+    "verification/research/test_provider_replay_v2.py",
+    "verification/research/test_unified_provider_census.py",
+    "verification/research/test_unified_source_census.py",
+    "verification/research/test_unified_wire_authority.py",
+    "verification/research/unified_provider_census.py",
+    "verification/research/unified_source_census.py",
+    "verification/research/xcomp/closure_audit_v2.py",
+    "verification/research/xcomp/replay_v2.py"
+  ]
+}

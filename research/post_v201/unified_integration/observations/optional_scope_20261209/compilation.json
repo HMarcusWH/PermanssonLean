@@ -1,0 +1,197 @@
+{
+  "format": "Permansson.LocalOrdinaryLeanBuildObservations.v1",
+  "compiler": "/workspace/library-files/permansson-recovery-runtime-20261209/lean-4.34.0-linux/bin/lean",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "compiler_banner": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+  "scope_sha256": "10af899e293850e4e3a67c3d2a7080aa0728888a53f98ce498f54d72a087ed68",
+  "independent_acceptance": false,
+  "production_qualified": false,
+  "release_authority": false,
+  "attempts": [
+    {
+      "module": "PermanssonResearch.ContinuousTime.ExtendedClock.Scope",
+      "source_sha256": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+      "source": {
+        "head": "d760aa11dc30e6bc982ee5980d369234abac7ac6",
+        "tree": "0c40ee5fcfccf578062e367c735c6b2270c707c0"
+      },
+      "command": [
+        "/workspace/library-files/permansson-recovery-runtime-20261209/lean-4.34.0-linux/bin/lean",
+        "--trust=1",
+        "-j1",
+        "-M4500",
+        "-R",
+        "/workspace/scratch/33099d706912/PermanssonLean",
+        "-o",
+        "/workspace/scratch/33099d706912/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.olean",
+        "/workspace/scratch/33099d706912/PermanssonLean/PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean"
+      ],
+      "env": {
+        "LEAN_PATH": "/workspace/scratch/33099d706912/PermanssonLean/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "LEAN_NUM_THREADS": "1"
+      },
+      "log": "/workspace/scratch/33099d706912/math-work/lean-build/PermanssonResearch.ContinuousTime.ExtendedClock.Scope.b302528e48a5.1796857620193743671.log",
+      "resources": "/workspace/scratch/33099d706912/math-work/lean-build/PermanssonResearch.ContinuousTime.ExtendedClock.Scope.1796857620193743671.resources.jsonl",
+      "started_unix": 1796857620.1975563,
+      "prior_object_sha256": null,
+      "exit": 0,
+      "seconds": 16.896288841000114,
+      "timeout": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resources_sha256": "d4aa08559b34e623da665690771c8005cbd658148769076ffc82c7c3ded979ce",
+      "source_sha256_after": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+      "object_sha256": "2bd65f1fa98df3f9491881f2e2dcb4e1bf30b2cfb80398b7df47fe05900ec7e0",
+      "completed_unix": 1796857637.095689,
+      "status": "compiled"
+    },
+    {
+      "module": "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingLaw",
+      "source_sha256": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+      "source": {
+        "head": "d760aa11dc30e6bc982ee5980d369234abac7ac6",
+        "tree": "0c40ee5fcfccf578062e367c735c6b2270c707c0",
+        "working_tree_dirty": true
+      },
+      "command": [
+        "/workspace/library-files/permansson-recovery-runtime-20261209/lean-4.34.0-linux/bin/lean",
+        "--trust=1",
+        "-j1",
+        "-M4500",
+        "-R",
+        "/workspace/scratch/33099d706912/PermanssonLean",
+        "-o",
+        "/workspace/scratch/33099d706912/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.olean",
+        "/workspace/scratch/33099d706912/PermanssonLean/PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean"
+      ],
+      "env": {
+        "LEAN_PATH": "/workspace/scratch/33099d706912/PermanssonLean/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "LEAN_NUM_THREADS": "1"
+      },
+      "log": "/workspace/scratch/33099d706912/math-work/lean-build/PermanssonResearch.ContinuousTime.ExtendedClock.HoldingLaw.5e06a8179bb6.1796857883392338477.log",
+      "resources": "/workspace/scratch/33099d706912/math-work/lean-build/PermanssonResearch.ContinuousTime.ExtendedClock.HoldingLaw.1796857883392338477.resources.jsonl",
+      "started_unix": 1796857883.4044762,
+      "prior_object_sha256": null,
+      "exit": 0,
+      "seconds": 26.96813413799964,
+      "timeout": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resources_sha256": "b0998e70a309ca20fa7cb28bd26dabb0bbe717bd6705f938f9d52bbb39d027b7",
+      "source_sha256_after": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+      "object_sha256": "0ac8228cd4d9de9ccee489f957f4321c2d048cfa2bc6aea87ad406544e2d2e94",
+      "completed_unix": 1796857910.374342,
+      "status": "compiled"
+    },
+    {
+      "module": "PermanssonResearch.PartialObservation.AdvancedControl.Scope",
+      "source_sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+      "source": {
+        "head": "d760aa11dc30e6bc982ee5980d369234abac7ac6",
+        "tree": "0c40ee5fcfccf578062e367c735c6b2270c707c0",
+        "working_tree_dirty": true
+      },
+      "command": [
+        "/workspace/library-files/permansson-recovery-runtime-20261209/lean-4.34.0-linux/bin/lean",
+        "--trust=1",
+        "-j1",
+        "-M4500",
+        "-R",
+        "/workspace/scratch/33099d706912/PermanssonLean",
+        "-o",
+        "/workspace/scratch/33099d706912/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/PartialObservation/AdvancedControl/Scope.olean",
+        "/workspace/scratch/33099d706912/PermanssonLean/PermanssonResearch/PartialObservation/AdvancedControl/Scope.lean"
+      ],
+      "env": {
+        "LEAN_PATH": "/workspace/scratch/33099d706912/PermanssonLean/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "LEAN_NUM_THREADS": "1"
+      },
+      "log": "/workspace/scratch/33099d706912/math-work/lean-build/PermanssonResearch.PartialObservation.AdvancedControl.Scope.01bfa6bfa50b.1796857950056427584.log",
+      "resources": "/workspace/scratch/33099d706912/math-work/lean-build/PermanssonResearch.PartialObservation.AdvancedControl.Scope.1796857950056427584.resources.jsonl",
+      "started_unix": 1796857950.0778356,
+      "prior_object_sha256": null,
+      "exit": 0,
+      "seconds": 18.14018515600037,
+      "timeout": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resources_sha256": "2fc24943fe1f4cc9044e2db2b9156baac51b64fab3ea2eabd00956fd955737dd",
+      "source_sha256_after": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+      "object_sha256": "004f31571e65975196cb463e7e0cc426d2416e31683f316f69ad3d6c4d948644",
+      "completed_unix": 1796857968.2191951,
+      "status": "compiled"
+    },
+    {
+      "module": "PermanssonResearch.PartialObservation.BeliefBellman",
+      "source_sha256": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+      "source": {
+        "head": "d760aa11dc30e6bc982ee5980d369234abac7ac6",
+        "tree": "0c40ee5fcfccf578062e367c735c6b2270c707c0",
+        "working_tree_dirty": true
+      },
+      "command": [
+        "/workspace/library-files/permansson-recovery-runtime-20261209/lean-4.34.0-linux/bin/lean",
+        "--trust=1",
+        "-j1",
+        "-M4500",
+        "-R",
+        "/workspace/scratch/33099d706912/PermanssonLean",
+        "-o",
+        "/workspace/scratch/33099d706912/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/PartialObservation/BeliefBellman.olean",
+        "/workspace/scratch/33099d706912/PermanssonLean/PermanssonResearch/PartialObservation/BeliefBellman.lean"
+      ],
+      "env": {
+        "LEAN_PATH": "/workspace/scratch/33099d706912/PermanssonLean/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "LEAN_NUM_THREADS": "1"
+      },
+      "log": "/workspace/scratch/33099d706912/math-work/lean-build/PermanssonResearch.PartialObservation.BeliefBellman.0b99b231602e.1796858329288848527.log",
+      "resources": "/workspace/scratch/33099d706912/math-work/lean-build/PermanssonResearch.PartialObservation.BeliefBellman.1796858329288848527.resources.jsonl",
+      "started_unix": 1796858329.3058202,
+      "prior_object_sha256": null,
+      "exit": 0,
+      "seconds": 160.29371786699994,
+      "timeout": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resources_sha256": "602f369167b0bb91840bb89f4c578c2cea935757ddf74b3f096519240db5a779",
+      "source_sha256_after": "0b99b231602ef71bb2484aab39327908e0bbc4435e1b32ff0d83c898d174f1e5",
+      "object_sha256": "9b571ed4b1378210bd93f5f5b2d3cb53ee2507d1429ea09f6f65d7705f4e1bc9",
+      "completed_unix": 1796858489.6015801,
+      "status": "compiled"
+    },
+    {
+      "module": "PermanssonResearch.PartialObservation.AdvancedControl.CountableBellman",
+      "source_sha256": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+      "source": {
+        "head": "d760aa11dc30e6bc982ee5980d369234abac7ac6",
+        "tree": "0c40ee5fcfccf578062e367c735c6b2270c707c0",
+        "working_tree_dirty": true
+      },
+      "command": [
+        "/workspace/library-files/permansson-recovery-runtime-20261209/lean-4.34.0-linux/bin/lean",
+        "--trust=1",
+        "-j1",
+        "-M4500",
+        "-R",
+        "/workspace/scratch/33099d706912/PermanssonLean",
+        "-o",
+        "/workspace/scratch/33099d706912/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.olean",
+        "/workspace/scratch/33099d706912/PermanssonLean/PermanssonResearch/PartialObservation/AdvancedControl/CountableBellman.lean"
+      ],
+      "env": {
+        "LEAN_PATH": "/workspace/scratch/33099d706912/PermanssonLean/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/33099d706912/PermanssonLean/.lake/packages/mathlib/.lake/build/lib/lean",
+        "LEAN_NUM_THREADS": "1"
+      },
+      "log": "/workspace/scratch/33099d706912/math-work/lean-build/PermanssonResearch.PartialObservation.AdvancedControl.CountableBellman.431e3708a2a7.1796858489608220398.log",
+      "resources": "/workspace/scratch/33099d706912/math-work/lean-build/PermanssonResearch.PartialObservation.AdvancedControl.CountableBellman.1796858489608220398.resources.jsonl",
+      "started_unix": 1796858489.6804442,
+      "prior_object_sha256": null,
+      "exit": 0,
+      "seconds": 150.10050010399937,
+      "timeout": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resources_sha256": "a99cc6eb2b5b645180f1030909cce0b5a21821ffabedb51cb2ad8c07f020443d",
+      "source_sha256_after": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8",
+      "object_sha256": "bbe2a88276755f2eff77f08b4f3de1912e233c23634e102ab902ddeb9c7688b4",
+      "completed_unix": 1796858639.7843,
+      "status": "compiled"
+    }
+  ],
+  "scope": "FIVE_CURRENT_SOURCE_MODULES_ONLY_NOT_FULL_ROOT_BUILD"
+}

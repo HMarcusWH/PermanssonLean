@@ -1,0 +1,1710 @@
+{
+  "format": "Permansson.ResearchPythonDiagnosticTriage.v1",
+  "source": {
+    "commit": "e1c728db92fc7b2b85045e3c11516978bf111820",
+    "tree": "20c4c136259c9197f2e84eb661e5faff4259ecc1",
+    "clean_before": true,
+    "checkout": "/tmp/permansson-research-python-e1c728db-0adfjo8w/repo"
+  },
+  "diagnostic_report_sha256": "74cef85370483f4b9c9b3b267be086b8faea20d59b27af33f3ede2a4bba4ed9a",
+  "scope": "Explanation of original raw outcomes only; no result rewritten or promoted",
+  "counts": {
+    "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT": 20,
+    "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT": 389,
+    "SOURCE_REGRESSION_DOCS_ROOT_PORTABILITY_IN_NESTED_APPLICATION_SUITE": 2,
+    "TEST_REPORTED_SKIP": 3,
+    "DIAGNOSTIC_SHARED_CLONE_REJECTED_BY_UNCHANGED_GIT_HISTORY_GUARD": 8
+  },
+  "methods": {
+    "test_a01_finite_kr_complementarity_lean.FiniteKRLean.test_live_finite_kr": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_a04_actual_four_process.A04Arithmetic.test_exact_additive_root_preserves_predecessor_bytes": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_a04_actual_four_process.A04Arithmetic.test_research_root_import_header": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_a04_actual_four_process_lean.A04Lean.test_live_four_process": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_adaptive_live_lean.AdaptiveLeanReplay.test_dropped_block_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_adaptive_live_lean.AdaptiveLeanReplay.test_example_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_adaptive_live_lean.AdaptiveLeanReplay.test_exit_objective_for_survival_table_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_adaptive_live_lean.AdaptiveLeanReplay.test_exit_objective_with_single_block_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_adaptive_live_lean.AdaptiveLeanReplay.test_longer_horizon_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_adaptive_live_lean.AdaptiveLeanReplay.test_no_block_helps_claim_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_adaptive_live_lean.AdaptiveLeanReplay.test_overstated_adaptive_value_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_adaptive_live_lean.AdaptiveLeanReplay.test_shrunk_region_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_algebra_live_lean.AlgebraLeanReplay.test_asymmetric_seam_matrix_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_algebra_live_lean.AlgebraLeanReplay.test_every_profile_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_algebra_live_lean.AlgebraLeanReplay.test_false_preimage_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_algebra_live_lean.AlgebraLeanReplay.test_kernel_witness_outside_kernel_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_algebra_live_lean.AlgebraLeanReplay.test_negative_psd_pivot_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_algebra_live_lean.AlgebraLeanReplay.test_nonnegative_shift_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_algebra_live_lean.AlgebraLeanReplay.test_overstated_gram_threshold_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_algebra_live_lean.AlgebraLeanReplay.test_wrong_bordered_gap_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_algebra_live_lean.AlgebraLeanReplay.test_wrong_common_mode_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_algebra_live_lean.AlgebraLeanReplay.test_wrong_gram_witness_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_algebra_live_lean.AlgebraLeanReplay.test_wrong_shell_complement_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_dead_end_action_selection_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_dead_end_action_with_equal_blind_value_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_inadmissible_action_of_equal_value_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_inadmissible_blind_sequence_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_non_stochastic_observation_kernel_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_one_step_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_overstated_blind_baseline_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_overstated_optimum_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_packaged_tree_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_restricted_horizon_three_tree_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_suboptimal_admitted_action_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_swapped_terminal_law_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_belief_live_lean.BeliefLeanReplay.test_unnormalized_prior_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_control_table_live_lean.ControlTableLeanReplay.test_admitting_infeasible_action_breaks_source_binding": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_control_table_live_lean.ControlTableLeanReplay.test_false_terminal_event_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_control_table_live_lean.ControlTableLeanReplay.test_false_value_rejected_at_checker": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_control_table_live_lean.ControlTableLeanReplay.test_infeasible_selected_action_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_control_table_live_lean.ControlTableLeanReplay.test_packaged_example_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_control_table_live_lean.ControlTableLeanReplay.test_partial_feasibility_forbidden_state_and_joint_order_replay": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_control_table_live_lean.ControlTableLeanReplay.test_reversed_time_direction_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_control_table_live_lean.ControlTableLeanReplay.test_strictly_suboptimal_feasible_action_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_live_lean.CQ1LeanReplay.test_certificate_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_live_lean.CQ1LeanReplay.test_comparison_outside_basin_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_live_lean.CQ1LeanReplay.test_horizon_three_certificate_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_live_lean.CQ1LeanReplay.test_overstated_margin_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_live_lean.CQ1LeanReplay.test_persistence_budget_too_small_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_live_lean.CQ1LeanReplay.test_region_only_leaking_state_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_live_lean.CQ1LeanReplay.test_treated_world_kernel_change_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_live_lean.CQ1LeanReplay.test_unattained_margin_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_transport_live_lean.CQ1TransportLeanReplay.test_budget_exceeding_the_margin_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_transport_live_lean.CQ1TransportLeanReplay.test_example_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_transport_live_lean.CQ1TransportLeanReplay.test_overstated_certified_margin_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_transport_live_lean.CQ1TransportLeanReplay.test_understated_budget_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_transport_live_lean.CQ1TransportLeanReplay.test_understated_persistence_error_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_transport_live_lean.CQ1TransportLeanReplay.test_wrong_approximate_baseline_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_cq1_transport_live_lean.CQ1TransportLeanReplay.test_zero_budget_pair_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_exit_live_lean.ExitLeanReplay.test_dropped_never_exit_mass_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_exit_live_lean.ExitLeanReplay.test_false_step_entry_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_exit_live_lean.ExitLeanReplay.test_false_survival_entry_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_exit_live_lean.ExitLeanReplay.test_inside_closed_class_never_exit_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_exit_live_lean.ExitLeanReplay.test_packaged_single_destination_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_exit_live_lean.ExitLeanReplay.test_renormalized_routing_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_exit_live_lean.ExitLeanReplay.test_two_destination_routing_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_exit_live_lean.ExitLeanReplay.test_wrong_exit_index_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_exit_live_lean.ExitLeanReplay.test_wrong_stopped_class_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_finite_world_live_lean.FiniteWorldSourceCompiler.test_actual_infeasible_action_normalized_extensions": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_finite_world_live_lean.FiniteWorldSourceCompiler.test_actual_joint_atoms_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_finite_world_live_lean.FiniteWorldSourceCompiler.test_false_induced_atom_is_not_provable": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_finite_world_live_lean.FiniteWorldSourceCompiler.test_forged_alpha_breaks_row_normalization": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_finite_world_live_lean.FiniteWorldSourceCompiler.test_forged_feasibility_breaks_input_proof": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_finite_world_live_lean.FiniteWorldSourceCompiler.test_forged_strategic_update_breaks_row_normalization": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_finite_world_live_lean.FiniteWorldSourceCompiler.test_forged_world_transition_breaks_row_normalization": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_flow_live_lean.FlowLeanReplay.test_binding_cap_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_flow_live_lean.FlowLeanReplay.test_dropped_risk_multiplier_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_flow_live_lean.FlowLeanReplay.test_flow_over_risk_cap_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_flow_live_lean.FlowLeanReplay.test_policy_world_not_the_reconstructed_policy_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_flow_live_lean.FlowLeanReplay.test_slack_cap_with_bound_duals_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_flow_live_lean.FlowLeanReplay.test_understated_optimum_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_flow_live_lean.FlowLeanReplay.test_wrong_reconstructed_policy_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_grammar_live_lean.GrammarLeanReplay.test_block_changing_world_kernel_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_grammar_live_lean.GrammarLeanReplay.test_block_without_its_patch_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_grammar_live_lean.GrammarLeanReplay.test_false_block_value_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_grammar_live_lean.GrammarLeanReplay.test_false_interaction_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_grammar_live_lean.GrammarLeanReplay.test_misreported_block_components_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_grammar_live_lean.GrammarLeanReplay.test_overclaimed_minimal_set_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_grammar_live_lean.GrammarLeanReplay.test_packaged_exit_grammar_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_grammar_live_lean.GrammarLeanReplay.test_survival_variant_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_lp_bridge_live_lean.GenuineLPBridgeTests.test_actual_farkas_infeasibility_witness_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_lp_bridge_live_lean.GenuineLPBridgeTests.test_actual_optimum_witness_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_lp_bridge_live_lean.GenuineLPBridgeTests.test_mutated_farkas_bound_breaks_genuine_infeasibility_proof": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_lp_bridge_live_lean.GenuineLPBridgeTests.test_mutated_objective_breaks_genuine_optimum_proof": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_menu_live_lean.MenuLeanReplay.test_exit_objective_with_max_direction_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_menu_live_lean.MenuLeanReplay.test_false_member_value_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_menu_live_lean.MenuLeanReplay.test_member_that_changes_held_fixed_generator_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_menu_live_lean.MenuLeanReplay.test_non_optimal_member_selected_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_menu_live_lean.MenuLeanReplay.test_overclaimed_tie_set_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_menu_live_lean.MenuLeanReplay.test_packaged_menu_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_menu_live_lean.MenuLeanReplay.test_reversed_direction_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_metric_live_lean.MetricLeanReplay.test_contraction_bound_and_transport_replay": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_metric_live_lean.MetricLeanReplay.test_feasible_nonoptimal_coupling_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_metric_live_lean.MetricLeanReplay.test_non_metric_distance_table_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_metric_live_lean.MetricLeanReplay.test_nonstrict_contraction_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_metric_live_lean.MetricLeanReplay.test_overstated_invariant_distance_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_metric_live_lean.MetricLeanReplay.test_perturbed_world_change_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_metric_live_lean.MetricLeanReplay.test_understated_contraction_factor_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_metric_live_lean.MetricLeanReplay.test_understated_defect_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_multiagent_live_lean.MultiAgentLeanReplay.test_changed_anchor_profile_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_multiagent_live_lean.MultiAgentLeanReplay.test_changed_replacement_mechanism_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_multiagent_live_lean.MultiAgentLeanReplay.test_changed_world_kernel_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_multiagent_live_lean.MultiAgentLeanReplay.test_false_baseline_row_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_multiagent_live_lean.MultiAgentLeanReplay.test_non_stochastic_action_row_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_multiagent_live_lean.MultiAgentLeanReplay.test_open_loop_value_as_closed_loop_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_multiagent_live_lean.MultiAgentLeanReplay.test_protocol_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_multiagent_live_lean.MultiAgentLeanReplay.test_wrong_treated_player_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_nonlinear_live_lean.NonlinearLeanReplay.test_changed_descriptor_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_nonlinear_live_lean.NonlinearLeanReplay.test_false_optimum_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_nonlinear_live_lean.NonlinearLeanReplay.test_functional_of_expectation_substitution_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_nonlinear_live_lean.NonlinearLeanReplay.test_overclaimed_tie_set_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_nonlinear_live_lean.NonlinearLeanReplay.test_packaged_request_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_nonlinear_live_lean.NonlinearLeanReplay.test_receipt_for_different_world_kernel_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_nonlinear_live_lean.NonlinearLeanReplay.test_sixteen_policy_two_copy_request_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_occupation_live_lean.OccupationLeanReplay.test_false_absorption_weight_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_occupation_live_lean.OccupationLeanReplay.test_mean_law_confused_with_realized_class_law_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_occupation_live_lean.OccupationLeanReplay.test_missing_bottom_class_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_occupation_live_lean.OccupationLeanReplay.test_noninvariant_class_law_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_occupation_live_lean.OccupationLeanReplay.test_packaged_model_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_occupation_live_lean.OccupationLeanReplay.test_receipt_for_different_source_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_occupation_live_lean.OccupationLeanReplay.test_transient_split_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_occupation_live_lean.OccupationLeanReplay.test_wrong_class_membership_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_perturbation_live_lean.PerturbationLeanReplay.test_alternative_world_row_change_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_perturbation_live_lean.PerturbationLeanReplay.test_dropped_initial_law_term_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_perturbation_live_lean.PerturbationLeanReplay.test_false_event_probability_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_perturbation_live_lean.PerturbationLeanReplay.test_fixture_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_perturbation_live_lean.PerturbationLeanReplay.test_understated_budget_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_perturbation_live_lean.PerturbationLeanReplay.test_understated_row_distance_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_private_stage_live_lean.PrivateStageLeanReplay.test_changed_payoff_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_private_stage_live_lean.PrivateStageLeanReplay.test_example_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_private_stage_live_lean.PrivateStageLeanReplay.test_non_holding_nature_mixture_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_private_stage_live_lean.PrivateStageLeanReplay.test_other_shapes_replay": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_private_stage_live_lean.PrivateStageLeanReplay.test_overstated_pure_value_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_private_stage_live_lean.PrivateStageLeanReplay.test_overstated_value_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_private_stage_live_lean.PrivateStageLeanReplay.test_pure_controller_mixture_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_private_stage_live_lean.PrivateStageLeanReplay.test_understated_value_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_proof_execution.ApplicationProofExecution.test_real_first_moment_receivers": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_quotient_live_lean.QuotientLeanReplay.test_false_fine_value_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_quotient_live_lean.QuotientLeanReplay.test_geometric_fixture_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_quotient_live_lean.QuotientLeanReplay.test_intervention_changing_world_kernel_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_quotient_live_lean.QuotientLeanReplay.test_non_lumping_coarse_matrix_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_quotient_live_lean.QuotientLeanReplay.test_packaged_exit_variant_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_quotient_live_lean.QuotientLeanReplay.test_projection_merging_fibers_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_quotient_live_lean.QuotientLeanReplay.test_region_not_union_of_fibers_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_residence_live_lean.ResidenceLeanReplay.test_admitting_infeasible_action_breaks_source_binding": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_residence_live_lean.ResidenceLeanReplay.test_avoid_values_replay_and_danger_is_semantic": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_residence_live_lean.ResidenceLeanReplay.test_false_start_value_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_residence_live_lean.ResidenceLeanReplay.test_false_target_set_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_residence_live_lean.ResidenceLeanReplay.test_first_entry_values_replay_and_differ_from_retryable": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_residence_live_lean.ResidenceLeanReplay.test_short_and_long_horizons_replay_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_residence_live_lean.ResidenceLeanReplay.test_wrong_dwell_or_entry_deadline_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_risk_infeasibility_live_lean.RiskInfeasibilityLeanReplay.test_cap_at_the_floor_total_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_risk_infeasibility_live_lean.RiskInfeasibilityLeanReplay.test_changed_initial_law_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_risk_infeasibility_live_lean.RiskInfeasibilityLeanReplay.test_changed_risk_set_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_risk_infeasibility_live_lean.RiskInfeasibilityLeanReplay.test_example_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_risk_infeasibility_live_lean.RiskInfeasibilityLeanReplay.test_floor_above_an_admitted_action_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_risk_infeasibility_live_lean.RiskInfeasibilityLeanReplay.test_unattained_floor_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_risk_infeasibility_live_lean.RiskInfeasibilityLeanReplay.test_zero_mass_state_instance_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_robust_live_lean.RobustLeanReplay.test_false_optimized_value_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_robust_live_lean.RobustLeanReplay.test_fixture_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_robust_live_lean.RobustLeanReplay.test_nature_model_changing_strategic_alpha_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_robust_live_lean.RobustLeanReplay.test_one_step_variant_replays": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_robust_live_lean.RobustLeanReplay.test_rectangular_value_replaced_by_committed_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_robust_live_lean.RobustLeanReplay.test_swapped_committed_models_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_safety_core_live_lean.SafetyCoreLeanReplay.test_admitting_infeasible_action_breaks_source_binding": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_safety_core_live_lean.SafetyCoreLeanReplay.test_false_safe_region_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_safety_core_live_lean.SafetyCoreLeanReplay.test_leaking_witness_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_safety_core_live_lean.SafetyCoreLeanReplay.test_overclaimed_core_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_safety_core_live_lean.SafetyCoreLeanReplay.test_two_step_pruning_core_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_safety_core_live_lean.SafetyCoreLeanReplay.test_underclaimed_core_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_successor_installed.InstalledQualificationTest.test_the_built_wheel_qualifies_on_this_platform": {
+      "raw_outcome": "FAIL",
+      "reason": "SOURCE_REGRESSION_DOCS_ROOT_PORTABILITY_IN_NESTED_APPLICATION_SUITE"
+    },
+    "test_application_successor_numeric.ApplicationSuccessorNumericTest.test_successor_package_suite": {
+      "raw_outcome": "FAIL",
+      "reason": "SOURCE_REGRESSION_DOCS_ROOT_PORTABILITY_IN_NESTED_APPLICATION_SUITE"
+    },
+    "test_application_survival_live_lean.SurvivalLeanReplay.test_false_region_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_survival_live_lean.SurvivalLeanReplay.test_false_table_entry_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_survival_live_lean.SurvivalLeanReplay.test_packaged_comparison_replays_with_audited_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_application_survival_live_lean.SurvivalLeanReplay.test_treated_model_changing_undeclared_generator_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_approx_equilibrium_integration.ExactEquilibriumIntegrationTests.test_AE_T31_T32_research_import_header": {
+      "raw_outcome": "FAIL",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_approx_equilibrium_lean.ExactEquilibriumLeanTests.test_AE_T46_static_conclusion": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_approx_equilibrium_lean.ExactEquilibriumLeanTests.test_AE_T47_static_semantic_negative": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_approx_equilibrium_lean.ExactEquilibriumLeanTests.test_AE_T48_sharp_original_transport": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_approx_equilibrium_lean.ExactEquilibriumLeanTests.test_asymmetric_discounted_conclusion_and_mutation": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_approx_equilibrium_lean.ExactEquilibriumLeanTests.test_kite_exact_conversion": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_approx_equilibrium_lean.ExactEquilibriumLeanTests.test_x1_both_players_discounted_replay": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_assurance_qualification.AssuranceQualification.test_source_bound_hosted_qualification": {
+      "raw_outcome": "SKIPPED",
+      "reason": "TEST_REPORTED_SKIP"
+    },
+    "test_b02_actual_original_margin_lean.B02OriginalMarginCompiler.test_actual_original_margin_minimality_and_axioms": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_b02_actual_original_margin_lean.B02OriginalMarginCompiler.test_false_joint_minimality_is_rejected_semantically": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_b02_local_nonisomorphic_margin_lean.B02LocalOriginalProofs.test_inadmissible_original_singleton_false_claim_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_b02_local_nonisomorphic_margin_lean.B02LocalOriginalProofs.test_original_nonisomorphic_local_margin_compiles": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_c10_app_successor_compiler.ActualLeanProofReplay.test_supported_input_replays_genuine_proof_kernel": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_c11_application_compiler.C11GenuineLeanReplay.test_periodic_and_multichain_sources_kernel_check": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_q05_whole_path_addendum.Q05WholePathCompilerAddendum.test_canonical_outputs_full_domain_margins_and_semantic_controls": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_tranche10_all56_named_sources.Tranche10All56NamedSources.test_all56_selected_source_signatures_and_named_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_tranche10_five_case_scope_addendum.Tranche10CaseCompilerReceipts.test_b02_incomparable_minima_and_local_transport": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_tranche10_five_case_scope_addendum.Tranche10CaseCompilerReceipts.test_d05_actual_rectangular_game_value": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_tranche10_five_case_scope_addendum.Tranche10CaseCompilerReceipts.test_m02_actual_marked_history_and_autonomy": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_tranche10_five_case_scope_addendum.Tranche10CaseCompilerReceipts.test_q03_dependent_actual_measure_event_tv": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_tranche10_five_case_scope_addendum.Tranche10CaseCompilerReceipts.test_q04_intervention_reaches_bad_row": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_tranche3_source_bound_replay.Tranche3PinnedReplay.test_30_declaration_lean_probe": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_tranche8_f01_d09_scope_addendum.Tranche8CaseCompilerReceipts.test_d09_physical_classes_and_distinct_phaseblind_model": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_tranche8_f01_d09_scope_addendum.Tranche8CaseCompilerReceipts.test_f01_original_swap_private_updates_and_fin3": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_tranche9_d08_d06_scope_addendum.Tranche9CaseCompilerReceipts.test_d06_reachable_augmented_belief_and_information_scope": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_cert_tranche9_d08_d06_scope_addendum.Tranche9CaseCompilerReceipts.test_d08_certified_overlap_and_restricted_admission": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_closure_elaborated_type.ElaboratedCompilerTypeTests.test_full_compiler_probe_of_builtin_lean_theorem": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_composition_approx_quotient_lean.ApproxQuotientLean.test_live_approx_quotient": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_composition_belief_feasibility_lean.BeliefFeasibilityLean.test_live_belief_feasibility": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_composition_belief_residence_lean.BeliefResidenceLean.test_live_belief_residence": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_composition_bound_belief_lean.BoundBeliefLean.test_live_bound_belief": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_composition_coarse_cq1_lean.CoarseCQ1Lean.test_live_coarse_cq1": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_composition_complete_belief_emit.CompleteBeliefEmitTests.test_live_complete_belief": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_composition_property_budget_lean.PrefixPropertyBudgetLean.test_live_property_budget": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_composition_providers_lean.FiniteProviderLean.test_live_provider_composition": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_composition_quotient_lean.ExactQuotientLean.test_live_exact_quotient": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_ct_budget_receiving.BudgetPort.test_literal_two_leg_window_receiver": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_ct_interval_lean.TestCTReceiving.test_ct_marginal_path_and_signed_interval_receivers": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_ct_killed_port.KilledPathReceiving.test_actual_retention_enclosure_and_false_upper_bound": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_ct_occupation_lean.CalendarOccupationProofs.test_actual_class_occupations": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_ct_robustness_lean.RobustnessProofs.test_actual_stopped_laws": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_descriptor_richness_lean.RichnessProofs.test_mean_richness_cannot_certify_absorbing_path": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_descriptor_richness_lean.RichnessProofs.test_point_start_limit_and_transport": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_descriptor_richness_lean.RichnessProofs.test_scoped_uniqueness_crosswalk_providers": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_e05_full_gram_masking_lean.E05OriginalGramFullForm.test_false_unqualified_full_gram_negativity_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_e05_full_gram_masking_lean.E05OriginalGramFullForm.test_original_signed_negative_and_masked_total_compiler": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_e05_zero_gap_lean.E05ZeroGapLean.test_live_zero_gap_and_masking": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_endogenous_clock_lean.EndogenousClockLean.test_live_clock_correspondence": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_equilibrium_transport_generic_lean.EquilibriumPortReplay.test_receiving_port_with_both_budgets": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_equilibrium_transport_generic_lean.EquilibriumPortReplay.test_understated_treatment_tv_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_f03_actual_infeasible_strict_anchor_lean.OriginalStrictAnchorFibreTests.test_actual_all_state_legal_fibre_and_original_existence_theorems": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_f03_actual_infeasible_strict_anchor_lean.OriginalStrictAnchorFibreTests.test_false_feasible_anchor_with_conflicting_own_fibre_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final04_source_lean.Final04CompilerTests.test_actual_kernel_witness_examples_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final04_source_lean.Final04CompilerTests.test_canonical_source_and_full_margin": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final05_measurable_lean.MatchedCompiler.test_full_original_margin_compiler_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final05_measurable_lean.MatchedCompiler.test_matched_asymmetric_source_witnesses": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final06_actual_score_lean.NativeScoreCompiler.test_false_native_cycle_score_rejected_semantically": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final06_actual_score_lean.NativeScoreCompiler.test_source_signatures_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final06_c11_evaluator.C11BooleanEvaluator.test_false_stationarity_accepted_mutant_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final06_c11_evaluator.C11BooleanEvaluator.test_named_compiler_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final06_native_class_lean.NativeThreeCycleClassProof.test_false_transition_arc_rejected_semantically": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final06_native_class_lean.NativeThreeCycleClassProof.test_real_native_class_source_signatures_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final06_phaseblind_original.NativePhaseBlindOriginalTests.test_false_unrestricted_optimum_is_rejected_mathematically": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final06_phaseblind_original.NativePhaseBlindOriginalTests.test_lean_original_canonical_expected_scores_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_actual_product_reporting_false_lean.OriginalConditionalMassAndErrorNegatives.test_Q_03_false_independent_error_mass": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_actual_product_reporting_false_lean.OriginalConditionalMassAndErrorNegatives.test_Q_04_false_zero_intervention_report_error": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_existing_false_semantics_lean.OriginalNegativeSemanticBranches.test_E_02_false_legal_negative_witness_from_illegal_approximation": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_existing_false_semantics_lean.OriginalNegativeSemanticBranches.test_E_03_false_two_dimensional_shell_collapse": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_existing_false_semantics_lean.OriginalNegativeSemanticBranches.test_E_04_false_zero_shift_inverse": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_existing_false_semantics_lean.OriginalNegativeSemanticBranches.test_X_06_false_exact_gr_under_real_leakage": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_A_05_original_source_positive": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_B_01_original_source_positive": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_C11_02_original_source_positive": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_E_02_original_source_positive": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_E_03_original_source_positive": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_E_04_original_source_positive": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_F_03_original_source_positive": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_X_04_original_source_positive": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_X_05_original_source_positive": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_X_06_original_source_positive": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_more_false_semantics_lean.MoreActualSourceNegatives.test_F_02_false_stalled_original_natural_clock": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_more_false_semantics_lean.MoreActualSourceNegatives.test_F_04_false_product_representation_of_correlated_law": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_more_false_semantics_lean.MoreActualSourceNegatives.test_F_05_false_identification_of_original_joint_do": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_closure_more_false_semantics_lean.MoreActualSourceNegatives.test_Q_02_false_zero_initial_error_under_zero_row_defect": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_d08_admission.D08Admission.test_false_frozen_joint_admission_is_semantic_mutant": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_d08_admission.D08Admission.test_positive_signatures_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_d09_multichain.D09Classwise.test_compiled_distinct_physical_classes_and_nonlinear_lemma": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_d09_multichain.D09Classwise.test_wrong_barycenter_literal_fails_for_mathematical_reason": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_d09_multichain.D09Classwise.test_wrong_single_mixed_canonical_score_cannot_be_five_sixths": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_f05_positive_scm_lean.PositiveOriginalSCMLean.test_compiled_positive_nonvacuous_identification_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_f05_positive_scm_lean.PositiveOriginalSCMLean.test_wrong_positive_SCM_nested_equality_fails_semantically": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_original_chronological_false_lean.OriginalChronologicalBoundaryNegatives.test_D_02_false_retryable_residence_word": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_original_chronological_false_lean.OriginalChronologicalBoundaryNegatives.test_D_03_false_danger_after_success_revokes_it": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_original_chronological_false_lean.OriginalChronologicalBoundaryNegatives.test_D_05_false_committed_rectangular_path_law_equality": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_original_risk_belief_false_lean.OriginalRiskAndBeliefNegatives.test_D_04_false_hard_risk_budget_accepts_p_one": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_final_original_risk_belief_false_lean.OriginalRiskAndBeliefNegatives.test_D_06_false_same_readout_identifies_completion": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_first_moment_kr_attainment_lean.FirstMomentKRLean.test_live_first_moment_kr": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_history_refinement_lean.QuotientProofs.test_stable_partition_and_marked_transport": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_history_signature_lean.SignatureProofs.test_false_intervention_invariance_rejected": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_history_signature_lean.SignatureProofs.test_literal_binary_receipt_replayed_from_input_rows": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_history_signature_lean.SignatureProofs.test_supported_marked_law_and_budget": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_identification_coverage_lean.MathematicalReceiptTests.test_examples_and_transitive_axioms": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_lane_c10_lean_receipt.C10LeanReceiptTests.test_emitted_golden_compiles_with_lean_kernel": {
+      "raw_outcome": "SKIPPED",
+      "reason": "TEST_REPORTED_SKIP"
+    },
+    "test_lane_c11_lean_receipt.C11LeanLiteralTests.test_03_genuine_compiled_receipt": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_lane_c11_lean_receipt.C11LeanLiteralTests.test_04_kernel_rejects_tampered_emitted_stationary_weight": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_lane_c11_lean_receipt.C11LeanLiteralTests.test_05_kernel_rejects_tampered_emitted_observed_share": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_lane_c11_lean_receipt.C11LeanLiteralTests.test_06_singleton_generated_fixture": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_lane_c11_lean_receipt.C11LeanLiteralTests.test_07_multiple_class_generated_fixture": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_lane_c11_lean_receipt.C11LeanLiteralTests.test_08_six_state_generated_fixture": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_lane_c11_lean_receipt.C11LeanLiteralTests.test_09_kernel_rejects_tampered_emitted_transition_entry": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_lane_c11_lean_receipt.C11LeanLiteralTests.test_10_kernel_rejects_tampered_emitted_descriptor": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_localized_prefix_compiler.LocalizedCompilerIntegration.test_actual_final_source_and_semantic_mutations": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_m02_actual_history_kernel_lean.M02RealMarkedHistory.test_falsified_actual_marked_diagonal_is_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_m02_actual_history_kernel_lean.M02RealMarkedHistory.test_real_marked_history_full_source_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_m02_marked_actual_source_lean.MarkedOriginalSourceTests.test_invalid_strict_autonomy_promotion_fails_semantically": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_m02_marked_actual_source_lean.MarkedOriginalSourceTests.test_original_typed_generator_source_and_axioms": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_m02_reactive_marked_path.ReactiveMarkedArithmetic.test_exact_additive_root": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_m02_reactive_marked_path_lean.ReactiveMarkedLean.test_live_reactive_marked_path": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_native_finite_proofs.NativeProofTests.test_predecessor_imports_and_providers": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_native_finite_proofs.NativeProofTests.test_receiving_declarations_and_axioms": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_native_qualification_receipt.NativeQualificationContextTests.test_ci_qualification": {
+      "raw_outcome": "SKIPPED",
+      "reason": "TEST_REPORTED_SKIP"
+    },
+    "test_next03_asymmetric_common_swap_lean.AsymmetricPlayerSwap.test_actual_common_update_false_same_input_claim": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next03_asymmetric_common_swap_lean.AsymmetricPlayerSwap.test_source_bound_non_dirac_asymmetric_whole_path": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next03_stochastic_lean.StochasticWrongX1Literal.test_actual_kernel_equality_rejects_normalized_wrong_row": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next03_tied_start_lean.SameNumericMinNotSameDomain.test_lean_false_original_domain_mutation": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next04_canonical_margin_lean.NativeMarginalBridge.test_canonical_marginal_compiles_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next04_original_margin_lean.Tests.test_compiler_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next04_original_margin_lean.Tests.test_wrong_discounted_certificate_is_semantically_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next05_full_recovery_lean.Tests.test_compiler_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next05_measurable_product_two.MeasurableProductTwoCompiler.test_declared_original_action_and_input_contract": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next05_measurable_update_lean.MeasurableUpdateLean.test_actual_update_pushforward_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next05_original_margin_lean.Compiler.test_full_original_margin_types_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next05_update_kernel_lean.MeasurableKernelCompiler.test_full_source_signatures_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next05_update_kernel_lean.MeasurableKernelCompiler.test_joint_state_map_cannot_map_strategic_update_output": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next05_update_kernel_lean.MeasurableKernelCompiler.test_well_typed_false_joint_world_state_is_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next05_update_kernel_lean.MeasurableKernelCompiler.test_well_typed_false_private_reindex_is_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next06_actual_policy_lean.Tests.test_compiler_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next06_actual_policy_lean.Tests.test_false_native_nonlinear_score_is_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next06_canonical_bridge_lean.NativeCanonicalCompiler.test_actual_native_occupation_statement_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next06_canonical_bridge_lean.NativeCanonicalCompiler.test_wrong_native_next_row_semantically_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next06_d08_joint_only_compiler.JointOnlyCompilerAcceptance.test_actual_original_margin_control_and_false_mutant": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next06_nonlinear_lean.Next06LeanKernel.test_compiled_signatures_axioms_and_false_atom": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next06_original_pathlaw_lean.Check.test_original_pathlaw_compiles_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next06_overlap_lean.RealCompatibleOverlap.test_positive_and_false_compatibility_compile": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_next_integration_inventory.BaselineTests.test_control_crosswalk_resolves_to_required_methods": {
+      "raw_outcome": "NOT_EXECUTED",
+      "reason": "DIAGNOSTIC_SHARED_CLONE_REJECTED_BY_UNCHANGED_GIT_HISTORY_GUARD"
+    },
+    "test_next_integration_inventory.BaselineTests.test_foreign_tree": {
+      "raw_outcome": "NOT_EXECUTED",
+      "reason": "DIAGNOSTIC_SHARED_CLONE_REJECTED_BY_UNCHANGED_GIT_HISTORY_GUARD"
+    },
+    "test_next_integration_inventory.BaselineTests.test_frozen_inputs_and_dependency_order": {
+      "raw_outcome": "NOT_EXECUTED",
+      "reason": "DIAGNOSTIC_SHARED_CLONE_REJECTED_BY_UNCHANGED_GIT_HISTORY_GUARD"
+    },
+    "test_next_integration_inventory.BaselineTests.test_historical_review_and_release_are_independent": {
+      "raw_outcome": "NOT_EXECUTED",
+      "reason": "DIAGNOSTIC_SHARED_CLONE_REJECTED_BY_UNCHANGED_GIT_HISTORY_GUARD"
+    },
+    "test_next_integration_inventory.BaselineTests.test_moved_head": {
+      "raw_outcome": "NOT_EXECUTED",
+      "reason": "DIAGNOSTIC_SHARED_CLONE_REJECTED_BY_UNCHANGED_GIT_HISTORY_GUARD"
+    },
+    "test_next_integration_inventory.BaselineTests.test_protected_source_changed": {
+      "raw_outcome": "NOT_EXECUTED",
+      "reason": "DIAGNOSTIC_SHARED_CLONE_REJECTED_BY_UNCHANGED_GIT_HISTORY_GUARD"
+    },
+    "test_next_integration_inventory.BaselineTests.test_stale_ci_receipt": {
+      "raw_outcome": "NOT_EXECUTED",
+      "reason": "DIAGNOSTIC_SHARED_CLONE_REJECTED_BY_UNCHANGED_GIT_HISTORY_GUARD"
+    },
+    "test_observable_information.InformationControls.test_null_singleton_exception_and_continuity": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_observe_first_residence_lean.ObserveFirstResidenceNegativeTests.test_dummy_is_not_a_physical_transition": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_observe_first_residence_lean.ObserveFirstResidenceNegativeTests.test_first_entry_rejects_a_retry": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_optimal_coupling_attainment_lean.OptimalCouplingLean.test_live_optimal_coupling": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_paper_analytic_lean.PaperAnalyticIntegration.test_named_exports_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_autonomy_ae_lean.AutonomyAEIntegration.test_actual_all_time_autonomy_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_belief_lean.BeliefLeanClosure.test_actual_observation_information_boundary": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_belief_lean.BeliefLeanClosure.test_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_birkhoff_lean.BirkhoffIntegration.test_bounded_pointwise_theorem_signatures_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_compact_feller_lean.CompactFellerLeanClosure.test_actual_continuum_state_law": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_compact_feller_lean.CompactFellerLeanClosure.test_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_completeness_lean.PaperCompletenessIntegration.test_source_bound_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_discounted_initial_lean.DiscountedInitialIntegration.test_initial_mismatch_budget_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_finite_transport_lean.PaperFiniteTransportIntegration.test_source_bound_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_first_moment_lean.PaperFirstMomentIntegration.test_source_bound_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_full_path_product_lean.PaperFullPathProductIntegration.test_source_bound_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_infinite_safety_lean.InfiniteSafetyLeanAudit.test_actual_infinite_safety_audit": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_information_lean.InformationBoundaryIntegration.test_original_information_class_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_invariant_lean.PaperInvariantIntegration.test_source_bound_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_measurable_clock_lean.MeasurableNatClockIntegration.test_actual_measurable_clock_projection_and_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_measurable_product_lean.MeasurableProductIntegration.test_product_protocol_signatures_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_metric_coupling_lean.MetricCouplingIntegration.test_actual_metric_certificates_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_multiagent_lean.MultiAgentLeanClosure.test_actual_periodic_private_clock": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_multiagent_lean.MultiAgentLeanClosure.test_asymmetric_player_swap": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_multiagent_lean.MultiAgentLeanClosure.test_three_player_asymmetry": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_multiagent_lean.MultiAgentLeanClosure.test_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_nat_private_clock_lean.NatPrivateClockClosure.test_actual_nonperiodic_natural_clock": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_nat_private_clock_lean.NatPrivateClockClosure.test_frozen_clock_semantic_rejection": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_nat_private_clock_lean.NatPrivateClockClosure.test_source_bound_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_nonfinite_counterexample_lean.PaperNonfiniteCounterexampleIntegration.test_source_bound_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_private_stage_lean.PrivateControlStageIntegration.test_actual_private_stage_solver_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_regenerative_lean.PaperRegenerativeIntegration.test_source_bound_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_regenerative_moment_lean.PaperRegenerativeMomentIntegration.test_source_bound_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_risk_lp_lean.RiskLPIntegration.test_actual_solver_signatures_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_solver_stationary_lean.SolverStationaryLeanIntegration.test_actual_solver_signatures_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_specialized_boundary_lean.SpecializedBoundaryIntegration.test_negative_statements_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_stationary_random_lean.StationaryRandomLeanClosure.test_actual_nonergodic_random_law": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_stationary_random_lean.StationaryRandomLeanClosure.test_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_strategy_economic_lean.PaperStrategyEconomicIntegration.test_source_bound_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_through_risk_lean.ThroughHorizonRiskIntegration.test_actual_history_risk_flag_and_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_complete_validated_receipt": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_corrupt_denominator": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_corrupt_terminal_literal": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_current_unchanged_sources_and_artifacts": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_exact_positive_controls": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_new_world_learning": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_omitted_minimizing_start": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_reset_before_action": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_swapped_update_protocol": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_transitive_axioms": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_wrong_terminal_horizon": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_lean_closure.X1LeanClosure.test_wrong_world_probability": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_matrix_lean.X1LiteralMatrixClosure.test_exact_supplied_literals": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_matrix_lean.X1LiteralMatrixClosure.test_semantic_matrix_literal_rejection": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_paper_x1_matrix_lean.X1LiteralMatrixClosure.test_source_bound_transitive_audit": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pipeline_soundness_lean.CompositionLean.test_live_composition": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_pr113_a2_successor_compiler.SuccessorA2CompilerExecution.test_real_current_source_positive_and_negative_lean": {
+      "raw_outcome": "FAIL",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_pr113_disposable_transition_rehearsal.RealDisposableRehearsalTests.test_exact_current_source_25_to_30_in_detached_git_worktree": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_pr113_semantic_boundary_candidates.OriginalBoundaryNegativeCandidates.test_A_03_unbounded_TV_does_not_bound_W1": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_boundary_candidates.OriginalBoundaryNegativeCandidates.test_C_01_bounded_descriptor_occupation_nonconvergence": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_boundary_candidates.OriginalBoundaryNegativeCandidates.test_D_07_finite_survival_does_not_imply_infinite_safety": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_boundary_candidates.OriginalBoundaryNegativeCandidates.test_E_01_seam_invisibility_does_not_force_rank_one": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_factorization_candidates.FactorizationBoundaryCandidates.test_A_04_missing_fourth_output_changes_margin": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_factorization_candidates.FactorizationBoundaryCandidates.test_A_05_stationary_mass_is_not_forever_survival": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_second_candidates.SecondOriginalNegativeCandidates.test_A_02_identity_kernel_is_not_strictly_contractive": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_second_candidates.SecondOriginalNegativeCandidates.test_C11_01_zero_dimensional_family_is_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_second_candidates.SecondOriginalNegativeCandidates.test_C11_02_corrupted_stationary_report_is_rejected": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_second_candidates.SecondOriginalNegativeCandidates.test_D_01_hitting_is_not_residence": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_second_candidates.SecondOriginalNegativeCandidates.test_M_01_null_key_is_not_free_initial_support": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_second_candidates.SecondOriginalNegativeCandidates.test_S_01_no_terminal_correction_is_false": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_second_candidates.SecondOriginalNegativeCandidates.test_XPLUS_01_constructed_original_margin_is_not_zero": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_structural_candidates.StructuralOriginalNegativeCandidates.test_A_01_unit_supnorm_is_not_correct_KR_test_class": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_structural_candidates.StructuralOriginalNegativeCandidates.test_Q_01_fine_projection_does_not_always_lump": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_pr113_semantic_structural_candidates.StructuralOriginalNegativeCandidates.test_S_02_clairvoyant_action_is_not_admissible_history_row": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_q05_actual_atom_closure_lean.Q05UnconditionalSourceClosure.test_actual_baseline_nonzero_atom_cannot_be_erased": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_q05_actual_atom_closure_lean.Q05UnconditionalSourceClosure.test_all_original_kernel_atoms_pointwitness_and_margin_compiler": {
+      "raw_outcome": "FAIL",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_q05_actual_source_lean.ActualQ05SourceCompiler.test_actual_typed_primitive_models_and_axioms": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_q05_actual_source_lean.ActualQ05SourceCompiler.test_false_claim_common_kernel_is_markov_rejected": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_q05_actual_source_lean.ActualQ05SourceCompiler.test_wrong_original_effect_cannot_compile": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_q05_original_margin_adapter_lean.Q05OriginalMarginAdapterCompiler.test_exact_original_margin_type_and_axiom_dependencies": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_q05_original_margin_adapter_lean.Q05OriginalMarginAdapterCompiler.test_unproved_source_domination_cannot_be_ignored": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_q1_actual_initial_mismatch_lean.InitialMismatchLean.test_live_initial_mismatch": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    },
+    "test_q1_initial_mismatch.InitialMismatchArithmetic.test_exact_additive_root": {
+      "raw_outcome": "ERROR",
+      "reason": "SOURCE_REGRESSION_RESEARCH_ROOT_IMPORT_PLACEMENT"
+    },
+    "test_unified_source_census.UnifiedSourceCensusTests.test_baseline_and_protected_objects_match_canonical_repository": {
+      "raw_outcome": "ERROR",
+      "reason": "DIAGNOSTIC_SHARED_CLONE_REJECTED_BY_UNCHANGED_GIT_HISTORY_GUARD"
+    },
+    "test_x1_normalized_literal_mutation.X1NormalizedLiteralMutation.test_complete_stochastic_mutation_live_lean": {
+      "raw_outcome": "ERROR",
+      "reason": "NATIVE_COMPILER_OR_COMPILED_DEPENDENCY_UNAVAILABLE_IN_DECLARED_PYTHON_ONLY_ENVIRONMENT"
+    }
+  },
+  "unclassified": [],
+  "release_authorized": false
+}

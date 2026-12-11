@@ -1,0 +1,105 @@
+{
+  "format": "Permansson.CandidateLayoutInspection.v2",
+  "reviewer_kind": "ASSISTANT_LAYOUT_REVIEW_NOT_INDEPENDENT_ACCEPTANCE",
+  "method": "Every page mechanically rendered and checked; selected edited chapter/contact pages visually inspected in this revision. Earlier full-edition visual review is not relabelled as a new all-pages inspection.",
+  "limits": [
+    "Selected visual inspection checks layout, not mathematical validity.",
+    "Other pages received mechanical rendering/font/link/page-boundary checks.",
+    "External link contents were not fetched by the PDF audit."
+  ],
+  "independent_review": null,
+  "mathematical_correctness_certified": false,
+  "publication_approved": false,
+  "remaining_observed_layout_defects": [],
+  "manuscript": {
+    "pdf_sha256": "165ad96470bbcec08beea7af98efa1a5c052759cd999f78a03adb1d65c4b59a5",
+    "pages": 236,
+    "all_pages_contact_sheet_inspected": false,
+    "selected_full_size_pages": [
+      8,
+      139,
+      140,
+      142,
+      143,
+      146,
+      147,
+      236
+    ],
+    "contact_sheets_inspected": [
+      {
+        "sha256": "e83b769045e6a14d9690c05c675893fa22f4bda6d6a8070c70d43d76f54e61f3",
+        "pages": [
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144
+        ]
+      },
+      {
+        "sha256": "232ec8d4a89f7c64a54942edcd6db93f45bcf5d722de039e62ba7c7300a67383",
+        "pages": [
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160
+        ]
+      }
+    ],
+    "all_pages_mechanically_rendered": true
+  },
+  "guide": {
+    "pdf_sha256": "786aa403292dc2edfe0d4680e1ad478058af5f23c48e9b98c671f264c9bee414",
+    "pages": 204,
+    "all_pages_contact_sheet_inspected": false,
+    "selected_full_size_pages": [
+      201,
+      202,
+      203,
+      204
+    ],
+    "contact_sheets_inspected": [
+      {
+        "sha256": "196a96606b3a8113c7db6abe41b61e6061f3ca17e4395fe3acc8a9ffb183c05b",
+        "pages": [
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204
+        ]
+      }
+    ],
+    "all_pages_mechanically_rendered": true
+  }
+}

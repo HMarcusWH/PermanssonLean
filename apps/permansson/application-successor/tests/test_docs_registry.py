@@ -6,6 +6,7 @@ resolves to a file that exists.
 """
 from __future__ import annotations
 from pathlib import Path
+import os
 import re
 import sys
 import unittest
@@ -18,6 +19,8 @@ from permansson_app.proof.lean_candidates import families
 DOCS=APP/'docs'
 # A standalone application may have fewer than three parent directories.
 REPO=APP.parents[2] if len(APP.parents)>2 else APP
+# Documentation layout remains local; the source audit uses the receiver-selected checkout.
+BRIDGE_REPO=Path(os.environ.get("PERMANSSON_SOURCE_ROOT", REPO)).resolve()
 
 # Statements that were true of earlier rounds and are now false. They must not
 # come back into any current document (QA-01, DOC-08).
@@ -95,10 +98,10 @@ class DocsRegistryTests(unittest.TestCase):
             with self.subTest(profile=name):
                 self.assertIn(f'`{base}`',text)
 
-    @unittest.skipUnless((REPO/'PermanssonResearch/ApplicationBridge').is_dir(),'needs the repository checkout')
+    @unittest.skipUnless((BRIDGE_REPO/'PermanssonResearch/ApplicationBridge').is_dir(),'needs the repository checkout')
     def test_every_bridge_module_is_documented(self):
         corpus=' '.join(doc.read_text(encoding='utf-8') for doc in DOCS.glob('*.md'))
-        for module in sorted((REPO/'PermanssonResearch/ApplicationBridge').glob('*.lean')):
+        for module in sorted((BRIDGE_REPO/'PermanssonResearch/ApplicationBridge').glob('*.lean')):
             with self.subTest(module=module.stem):
                 self.assertIn(f'`{module.stem}`',corpus)
 

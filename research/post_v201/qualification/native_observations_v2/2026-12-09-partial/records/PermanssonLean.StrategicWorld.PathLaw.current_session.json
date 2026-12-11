@@ -1,0 +1,77 @@
+{
+  "module": "PermanssonLean.StrategicWorld.PathLaw",
+  "source_sha256": "6c5e1cfc102aae2ffdcc4fc55332005d122be1e454a01bde1734bfbff9012d14",
+  "slot": 2,
+  "command": [
+    "/workspace/library-files/permansson-unified-runtime-20261209/lean4-4.34.0/bin/lean",
+    "-j1",
+    "-M4500",
+    "-R",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean",
+    "-o",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/build/lib/lean/PermanssonLean/StrategicWorld/PathLaw.olean",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/PermanssonLean/StrategicWorld/PathLaw.lean"
+  ],
+  "observations": [
+    {
+      "elapsed_seconds": 30.023,
+      "mem_available_mib": 3308.71,
+      "cpu_seconds": 10.9,
+      "cpu_per_wall": 0.363,
+      "minor_faults": 101165,
+      "major_faults": 35062,
+      "rss_mib": 792.86,
+      "io": {
+        "rchar": 2042170,
+        "wchar": 1,
+        "syscr": 23036,
+        "syscw": 1,
+        "read_bytes": 6661324800,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 60.088,
+      "mem_available_mib": 3283.52,
+      "cpu_seconds": 22.43,
+      "cpu_per_wall": 0.373,
+      "minor_faults": 159334,
+      "major_faults": 69440,
+      "rss_mib": 848.89,
+      "io": {
+        "rchar": 2042170,
+        "wchar": 1,
+        "syscr": 23036,
+        "syscw": 1,
+        "read_bytes": 15313813504,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 90.117,
+      "mem_available_mib": 3811.84,
+      "cpu_seconds": 34.23,
+      "cpu_per_wall": 0.38,
+      "minor_faults": 236348,
+      "major_faults": 106468,
+      "rss_mib": 1271.1,
+      "io": {
+        "rchar": 2042170,
+        "wchar": 1,
+        "syscr": 23036,
+        "syscw": 1,
+        "read_bytes": 23045668864,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 117.646,
+  "log": "/tmp/permansson_math_compile_logs/PermanssonLean.StrategicWorld.PathLaw.6c5e1cfc102a.1796845759234927378.log",
+  "log_sha256": "31038529dd1ebba8a14ad69fe8fea8be147f0ccb1814818a5ada25636ad4e9f6",
+  "source_unchanged": true,
+  "status": "COMPILED"
+}

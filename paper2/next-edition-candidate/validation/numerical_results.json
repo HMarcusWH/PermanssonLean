@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scripts": [
+    {
+      "path": "paper2/next-edition-candidate/computations/brown_mackay_exact.py",
+      "sha256": "7160ba802043739109c6c62da7839654db517ab90db45850e9811f6e34dba2de",
+      "exit_code": 0,
+      "stdout_sha256": "cc0c7c7d9840bbf3f5d9f84ff38b1cb7f4adf30752f695b52925fa4087cefc25",
+      "stderr": "",
+      "numerical_only": true
+    },
+    {
+      "path": "paper2/next-edition-candidate/computations/noninvariance_exact.py",
+      "sha256": "f86415b99c17c71d7169633f277e629bf23a2ddc029234860c5c3b25ee085031",
+      "exit_code": 0,
+      "stdout_sha256": "ad74eb03972435a9dced0c7a7acd575e6d9f4da7ba62867cb9f9cbc1a7891987",
+      "stderr": "",
+      "numerical_only": true
+    },
+    {
+      "path": "paper2/next-edition-candidate/computations/x1_exact.py",
+      "sha256": "c70fbd83c72da5a157fbcf3283639bc892f5a5be12326d1b9239003902fd2977",
+      "exit_code": 0,
+      "stdout_sha256": "b1e222fea832f0725c08f9c8180f2352b96174df8bbfdb23d8d2b6da1a0c42f0",
+      "stderr": "",
+      "numerical_only": true
+    },
+    {
+      "path": "paper2/next-edition-candidate/computations/unified_exact.py",
+      "sha256": "deb8b9d14cc41412eed1cf6e869cda7fe66e41f76a7d973951ac6249d7faa151",
+      "exit_code": 0,
+      "stdout_sha256": "fc6633c2f21dbe477b87d1b723dbaf987e938583b3d1570636d457b65dd63ae9",
+      "stderr": "",
+      "numerical_only": true
+    }
+  ],
+  "theorem_prover_execution": false,
+  "empirical_identification": false
+}

@@ -1,0 +1,145 @@
+\section{Exact rational algorithms and their semantic proofs}\label{app:K}
+
+This appendix gives the mathematical construction behind the exact finite computations. It distinguishes an algorithm that is complete for its declared finite input class from a certificate checker that is sound for a supplied witness. Both are useful, but neither substitutes for the identification of the computed matrix, objective, and comparison set with the original model.
+
+\subsection{Reachability, recurrent access, and stopping}\label{proof:K-01}
+
+For a rational stochastic $Q$ on $n>0$ states, construct the Boolean adjacency matrix $E(y,z)=[Q(y,z)>0]$. Starting from the identity relation, close under positive edges for $n$ bounded stages. A positive walk with a repeated vertex can have the intervening cycle removed, so any reachable distinct endpoints have a simple path of at most $n-1$ edges. The bounded relation is therefore exactly mathematical reachability. Mutual reachability is an equivalence relation; its classes are enumerated by increasing state representatives, duplicate sets are removed, and only classes with no outgoing positive edge are retained.
+
+To see that every state reaches one of the retained classes, form the finite directed graph of communicating classes. It has no directed cycle among distinct vertices, because such a cycle would make them mutually reachable. Starting at any class and following an outgoing edge must therefore terminate at a bottom class. The corresponding original-state path can again be shortened to length at most $n-1$.
+
+Let $p_*$ be the least positive entry of $Q$. It exists because every stochastic row has a positive entry, and $0<p_*\leq1$. A selected path of length $\ell\leq n$ has probability at least $p_*^\ell\geq p_*^n=\delta$. Since bottom classes are closed, entering their union by time $n$ is equivalent to being in that union at time $n$. Conditioning successively at times $n,2n,\ldots$ proves \eqref{eq:C20-stopping-tail}. Summing survival probabilities in blocks gives the displayed expectation bound. No aperiodicity is used; only access to a closed recurrent class is needed.
+
+For the transient restriction $Q_T$, the row sum of $Q_T^n$ is the probability of staying in $T$ for $n$ steps, at most $1-\delta$. Thus $\norm{Q_T^{kn}}_\infty\leq(1-\delta)^k$. The series $\sum_{j\geq0}Q_T^j$ converges absolutely and telescopes when multiplied by $I-Q_T$, proving invertibility. This proof also makes the stopping estimate a quantitative certificate of the absence of a transient invariant mass.
+
+\subsection{Dirichlet uniqueness without trusting a candidate}\label{proof:K-02}
+
+Suppose $v,w$ both satisfy the same class boundary conditions and transient harmonic equations. Their difference $d$ is zero on $R$ and satisfies $d_T=Q_Td_T$. Iterating gives
+\[
+ \norm{d_T}_\infty\leq\norm{Q_T^{kn}}_\infty\norm{d_T}_\infty
+ \leq(1-\delta)^k\norm{d_T}_\infty.
+\]
+Letting $k\to\infty$ gives $d=0$. Therefore any checked complete Dirichlet certificate must agree with the reference Cramer table. This is the uniqueness guarantee for independently supplied certificates, not merely a property of the reference constructor; see \src{PermanssonResearch/ReverseSolver/RationalCertificateUniqueness.lean}{checked_dirichlet_tables_unique}.
+
+The path interpretation can be established through stopped class events. Let $E_{C,N}$ be the event that the chain enters the recurrent union by time $N$ and that the entered class is $C$. These events increase to the eventual-class event $E_C$. Their probabilities are finite prefix sums calculated from $Q$. First-step expansion gives the finite stopped recursion. The probability of an omitted nonrecurrent path is at most $\Prob(\tau_R>N)$, which tends to zero by the stopping bound. Taking the limit gives the unique Dirichlet solution and hence the Cramer column. This is an explicit route from a finite algebraic calculation to the canonical infinite event. The typed stopped-event identity is \src{PermanssonResearch/ReverseSolver/TypedStoppedClassAbsorption.lean}{cramerWeight_eq_typedStoppedClass_probability}.
+
+For the fixed Boolean eventually-always event, a selected bottom class either contains only true observations or contains a false state. In the latter case irreducibility and finite recurrence imply infinitely many visits to that false state almost surely, ruling out eventually-always true. Thus summing the appropriate Cramer columns gives the actual event probability. The final bridge is \src{PermanssonResearch/ReverseSolver/TypedObservedCramerCorrespondence.lean}{cramer_eventValue_eq_canonical_probability}.
+
+An exact rational initial row $\mu$ is first checked for nonnegativity and total mass one. Its path law is the finite mixture of point-started path laws. Consequently the exact mixed event value is $\sum_y\mu(y)e_Q(y)$, as established by \src{PermanssonResearch/ReverseSolver/C10RationalInitialMixture.lean}{checked_rationalMixedEventValue_eq_actual_path}. The difference between two such event probabilities is then computed after mixing. In particular
+\[
+ \left|\sum_y\mu(y)(e_Q(y)-e_L(y))\right|
+ \quad\text{need not equal}\quad
+ \sum_y\mu(y)|e_Q(y)-e_L(y)|.
+\]
+The former is the effect of the mixed initial law for this scalar property; the latter averages pointwise effects. Likewise, neither quantity replaces the original uniform margin, which is the infimum over its declared point-start comparison set.
+
+\subsection{The stationary determinant construction in detail}\label{proof:K-03}
+
+Let $P$ be the restriction to a nonempty bottom class. For $A=I-P^{\mathsf T}+\mathbf1\mathbf1^{\mathsf T}$, assume $A^{\mathsf T}u=0$ and put $s=\sum_ju(j)$. The equation at coordinate $i$ is
+\[
+ u(i)-\sum_jP(i,j)u(j)+s=0.
+\]
+At a maximum of $u$, the first difference is nonnegative, so $s\leq0$; at a minimum it is nonpositive, so $s\geq0$. Hence $s=0$ and $u=Pu$. If $i$ is a maximum, the nonnegative sum
+\[
+ \sum_jP(i,j)(u(i)-u(j))=0
+\]
+forces $u(j)=u(i)$ on every positive successor. Propagation along positive paths makes $u$ constant on the irreducible class. Its zero sum and the nonempty class then imply $u=0$. The square matrix $A$ is nonsingular.
+
+Cramer's formula is
+\begin{equation}\label{eq:K-stationary-cramer}
+ \pi(j)=\frac{\det A[j\leftarrow\mathbf1]}{\det A},
+\end{equation}
+where the indicated column is replaced. It has rational entries and solves $A\pi=\mathbf1$. To prove it is a probability, let $\lambda$ be an independently existing invariant probability on the finite class. Then $P^{\mathsf T}\lambda=\lambda$ and $\mathbf1^{\mathsf T}\lambda=1$, so $A\lambda=\mathbf1$. Nonsingularity identifies $\pi=\lambda$. This proves nonnegativity, normalization, and stationarity of the constructed vector together. The reference construction is \src{PermanssonResearch/ReverseSolver/C11ReferenceMatrix.lean}{referenceMatrix_det_ne_zero}, followed by \src{PermanssonResearch/ReverseSolver/C11ReferenceProbability.lean}{referenceWeights_probability}.
+
+Extend each vector by zero to the full state universe. Closure of the class guarantees stationarity at outside coordinates as well, because no positive contribution leaves the class. Deduplicated bottom-class enumeration supplies exactly one candidate per class. The family checker verifies the complete class list, normalization, support, nonnegativity, and all stationary equations. Conversely, any accepted candidate on that class is the unique invariant probability of its irreducible restriction, hence equals the native typed stationary measure. This verifies an entire measure, not only one observed stationary coordinate.
+
+The six-state integration illustrates reuse of already declared objects: the baseline classes $\{2,3\}$ and $\{4,5\}$ have Boolean true share one, while the full-disruption member creates a false singleton class $\{1\}$. The checked class probabilities are the same actual class laws used in the earlier six-state semantics, as proved by \src{PermanssonResearch/ReverseSolver/C11SixStateWitness.lean}{sixClassA_eq_C4}, \src{PermanssonResearch/ReverseSolver/C11SixStateWitness.lean}{sixClassB_eq_C4}, and \src{PermanssonResearch/ReverseSolver/C11SixStateWitness.lean}{sixFullFalseClass_typed}. This example does not set a six-state bound on the generic construction.
+
+\subsection{Why exhaustive active-set enumeration is complete}\label{proof:K-04}
+
+Consider a rational system $Ax\leq b$ in $d$ real variables, and assume its feasible set $P$ is compact. Equalities can be represented by both inequalities. Let $x$ be an extreme point and $I(x)$ its active constraint indices. If a nonzero vector $z$ were annihilated by every active row, then for sufficiently small $\varepsilon>0$ both $x+\varepsilon z$ and $x-\varepsilon z$ would remain feasible: active constraints remain equalities, while finitely many inactive constraints have positive slack and remain strict for small perturbations. Their midpoint is $x$, contradicting extremality. Therefore the active rows have trivial common kernel.
+
+For every subset $I$ of constraint rows, let $A_I$ be the matrix with those rows retained and all other rows replaced by zero, and let $b_I$ be the correspondingly zeroed right-hand side. Form
+\[
+ G_I=A_I^{\mathsf T}A_I,\qquad h_I=A_I^{\mathsf T}b_I.
+\]
+For real vectors, $z^{\mathsf T}G_Iz=\norm{A_Iz}_2^2$, so $G_I$ is nonsingular exactly when $A_I$ has trivial kernel. At an extreme point its active set has this property and satisfies $G_Ix=h_I$. Thus the rational Cramer candidate $q_I=G_I^{-1}h_I$ equals that real extreme point.
+
+The algorithm enumerates all finite subsets $I$, discards those with zero Gram determinant, constructs $q_I$ rationally, and checks all original inequalities. It may enumerate feasible points that are not vertices, but it includes every vertex. The resulting set is finite. For a nonempty compact polytope, a linear objective attains its maximum on an exposed face; that face has an extreme point, which is also an extreme point of the original polytope. Hence the candidate list contains an optimizer. It is empty exactly when the compact feasible set is empty.
+
+These arguments are \src{PermanssonResearch/ReverseSolver/PolytopeActive.lean}{extreme_active_kernel_zero}, \src{PermanssonResearch/ReverseSolver/PolytopeRational.lean}{extreme_active_gram_det_ne_zero}, and \src{PermanssonResearch/ReverseSolver/PolytopeCompleteness.lean}{every_vertex_is_enumerated}. The final rational optimizer against real competitors is \src{PermanssonResearch/ReverseSolver/PolytopeCompleteness.lean}{exists_rational_optimal_candidate}. Dependent active constraints and lower-dimensional feasible sets are included; the Gram construction does not assume a preprocessing step that deletes dependent equalities correctly.
+
+Flow polytopes satisfy compactness because nonnegative normalized state and control occupations lie in a finite unit cube. The private-control stage polytope satisfies it because the control vector is a simplex point and its value coordinate lies between finite payoff bounds. A general unbounded rational polyhedron need not have a maximizing vertex, so this total optimization argument must retain its compactness hypothesis.
+
+\subsection{Exact primal--dual and Farkas certificates}\label{proof:K-05}
+
+An independent certificate layer uses the form
+\[
+ \max c^{\mathsf T}x\quad\text{subject to }x\geq0, Ax\leq b.
+\]
+A dual feasible vector satisfies $\lambda\geq0$ and $A^{\mathsf T}\lambda\geq c$. For every real primal feasible $z$,
+\begin{equation}\label{eq:K-weak-duality}
+ c^{\mathsf T}z\leq\lambda^{\mathsf T}Az
+                    \leq\lambda^{\mathsf T}b.
+\end{equation}
+If a rational primal candidate $x$ is feasible and $c^{\mathsf T}x=\lambda^{\mathsf T}b$, it is globally optimal even against real feasible competitors. Only finite distributivity, nonnegativity, and exact rational-to-real embedding are used. The source theorem is \src{PermanssonResearch/ApplicationBridge/LinearProgramReceipt.lean}{optimum_over_reals}.
+
+If instead $\lambda\geq0$, $A^{\mathsf T}\lambda\geq0$, and $\lambda^{\mathsf T}b<0$, then a feasible $z\geq0$ would imply
+\[
+ 0\leq\lambda^{\mathsf T}Az\leq\lambda^{\mathsf T}b<0,
+\]
+a contradiction. This is \src{PermanssonResearch/ApplicationBridge/LinearProgramReceipt.lean}{infeasible_over_reals}. The certificate theorem is soundness, not a proof that a particular external solver will find a dual vector or separator. A timeout, an empty heuristic search, or a rounded numerical residual is not such a witness. Translation into this LP form, including variable shifts and objective offsets, remains part of the application-to-certificate correspondence.
+
+For a one-step risk problem the separator can be especially transparent. Let $d(y,c)=Q^c(y,D)$, let $v(y)$ be a lower bound on $d(y,c)$ for every legal control, and suppose some legal control attains it at every state. Then every legal real randomized policy satisfies
+\[
+ \sum_{y,c}\mu(y)\sigma(c\mid y)d(y,c)
+ \geq\sum_y\mu(y)v(y),
+\]
+and a deterministic selection of the minimizing actions attains equality. If a proposed risk cap is smaller than this floor, no policy is feasible. The complete exact checks are \src{PermanssonResearch/ApplicationBridge/FlowInfeasibilityReceipt.lean}{checked_min_risk} and \src{PermanssonResearch/ApplicationBridge/FlowInfeasibilityReceipt.lean}{checked_cap_infeasible}. This particular receipt concerns one transition. Full-horizon risk uses the augmented-history flow construction, not an unproved reuse of the one-step floor.
+
+\subsection{The native nonlinear cycle and its policy-class boundary}\label{proof:K-06}
+
+The elementary boundary precedes the native strategic realization. On the Boolean physical state alone, let the next state equal the chosen action and start at zero. A deterministic stationary map $q:\{0,1\}\to\{0,1\}$ has exactly the following possibilities: if $q(0)=0$, it remains at zero; if $q(0)=q(1)=1$, it reaches one and remains there; if $q(0)=1,q(1)=0$, it alternates. Its long-run true share is therefore $0$, $1$, or $1/2$, and its score $1-\abs{p-2/3}$ is at most $5/6$, attained by alternation. A time-dependent action sequence $1,1,0,1,1,0,\ldots$ instead gives two true successors in each three-step block and limiting true share $2/3$, with score one. The initial zero contributes only $1/(N+1)$ to an $N$-transition empirical average and hence does not affect the limit. This is the finite orbit separation in \src{PermanssonResearch/ReverseSolver/NonlinearOccupationBoundaryFixture.lean}{period_three_beats_all_stationary}. It concerns deterministic stationarity on the Boolean state, not stationarity after a clock has been added.
+
+The phase-sensitive model in Section~\ref{sec:C21} has a genuine six-state strategic--physical space $\{0,1,2\}\times\{0,1\}$. Its three reached states form a closed communicating class: the deterministic successor cycles through them, and positive edges give mutual access. Uniform mass $1/3$ on this cycle is invariant, so uniqueness on the class identifies its actual selected stationary law. The Boolean pushforward has true mass $2/3$, and the actual expected score is one. The full path from the specified start is a point mass on the deterministic orbit; it is not merely a three-step simulated prefix.
+
+The source separates these bridges deliberately: \src{PermanssonResearch/ReverseSolver/NonlinearPeriodThreePathLaw.lean}{native_pathLaw_dirac} identifies the actual infinite law, \src{PermanssonResearch/ReverseSolver/NonlinearPeriodThreeCanonical.lean}{native_actual_occupation_ae_limit} supplies the actual occupation limit, and \src{PermanssonResearch/ReverseSolver/NonlinearPeriodThreeExpectedScore.lean}{native_phase_aware_actual_score_one} identifies the nonlinear expectation. The repeated orbit count, the canonical law, and the expected score are thus connected mathematical objects rather than interchangeable numerical descriptions.
+
+For a physical-only deterministic map $q$, if $q(0)=0$ then the reached class is the three-phase false cycle, even when other physical classes exist elsewhere. It therefore has score $1/3$ from the declared start. If $q(0)=q(1)=1$, the selected class is the three-phase true cycle and the score is $2/3$. If $q$ toggles, the combined phase/world orbit has length six, with three true and three false states and score $5/6$. These class identities connect the elementary Boolean tail arithmetic to the original infinite-path objective. The finite-orbit comparison alone would not identify which class the original law selects; that is the role of \code{NonlinearPeriodThreeClassGeometry} and \code{NonlinearPhaseBlindClassGeometry}.
+
+The randomized tie can also be understood mathematically without claiming that the source's algebraic tie lemma already establishes its canonical-law realization. Choose a physical-only rule with independent action-one probability $2/3$ at every state. The augmented row advances the phase and assigns the next world the same Bernoulli law. All six states communicate, because both world values have positive probability and the phase cycles; the invariant probability is uniform on phase times Bernoulli$(2/3)$. The finite occupation theorem therefore gives observed mass $2/3$ almost surely, despite period three. This directly proves a tie at score one. The repository's cited restricted deterministic comparison remains exactly that comparison; the additional randomized realization argument here is a mathematical consequence of the same finite-chain theorem and is not presented as a separately checked native-source endpoint.
+
+Finally, distinct classes cannot be replaced by one averaged law before evaluating a nonlinear functional. Affinity of the initial path measure gives an average of class scores because integration is linear in the path measure. It does not make the functional linear in an occupation probability. Proposition~\ref{prop:C21-exact-objective} supplies the general correct classwise expression, while Example~\ref{ex:C21-nonlinear-mixture} exhibits the strict discrepancy $1/2\neq5/6$ in an actual mixed-initial path law.
+
+\subsection{Observed stationary shares and exact constructor boundaries}\label{proof:K-07}
+
+\begin{proposition}[Boolean class-share trichotomy]\label{prop:K-share-trichotomy}
+Let $C$ be a finite irreducible bottom class, let $\pi_C$ be its invariant probability, and let $h:C\to\{0,1\}$. The stationary true share
+\[
+ p_C=\sum_{y\in C}\pi_C(y)\ind{h(y)=1}
+\]
+is one exactly when every class state is labelled true, zero exactly when every class state is labelled false, and strictly between zero and one exactly when both labels occur.
+\end{proposition}
+\begin{proof}
+Every class state has positive stationary mass. Indeed choose $i$ with $\pi_C(i)>0$; a positive-probability path of length $n$ from $i$ to any $j$ gives $\pi_C(j)=(\pi_CP_C^n)(j)\geq\pi_C(i)P_C^n(i,j)>0$. Thus a nonempty true subset contributes positive mass, and a nonempty false subset contributes positive complementary mass. The three conclusions follow from normalization.
+\end{proof}
+This is \src{PermanssonResearch/ReverseSolver/C11ObservedStationary.lean}{trueShare_one_iff_all_true}, \src{PermanssonResearch/ReverseSolver/C11ObservedStationary.lean}{trueShare_zero_iff_all_false}, and \src{PermanssonResearch/ReverseSolver/C11ObservedStationary.lean}{trueShare_mixed_iff}. In particular a mixed class can have a positive observed stationary share while its eventual-always-true event has probability zero. The two functionals must remain distinct.
+
+The reference constructor has exact tests on both
+\[
+ P_{\rm cyc}=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ P_{\rm near}=\begin{pmatrix}999/1000&1/1000\\1/1000&999/1000\end{pmatrix}.
+\]
+Both return the single stationary vector $(1/2,1/2)$, despite their different periodicity and transition rates. For the identity matrix it returns two separate singleton-class vectors, even if both states have descriptor label true and hence each observed true share is one. The candidate $(1/3,2/3)$ is rejected for $P_{\rm cyc}$ because multiplication swaps its entries; normalization alone would not detect that error. A zero-state universe is rejected by the nonempty-state contract. These exact instances are \src{PermanssonResearch/ReverseSolver/C11ReferenceExamples.lean}{periodic_reference_exact}, \src{PermanssonResearch/ReverseSolver/C11ReferenceExamples.lean}{nearly_reducible_reference_exact}, \src{PermanssonResearch/ReverseSolver/C11ReferenceExamples.lean}{physical_classes_remain_distinct}, and \src{PermanssonResearch/ReverseSolver/C11ReferenceExamples.lean}{corrupted_stationary_receipt_rejected}.
+
+\subsection{Frozen finite-horizon selection and menu-relative negatives}\label{proof:K-08}
+
+The earliest finite-menu solver optimizes a different functional from the original eventual-event margin. Fix a nonempty ordered menu $Q^1,\ldots,Q^r$, choose one index once, and hold that matrix fixed throughout a horizon $N$. For disjoint target and forbidden sets, let $v_i(N,y)$ be the probability of reaching the target by time $N$ with no strictly earlier forbidden visit. Enumerating all successor words multiplies their rational transition entries and sums the weights of the literal successful words. The atom correspondence in Appendix~\ref{app:J} identifies this independent sum with the actual canonical event. Taking the first maximizer in the frozen list therefore gives an attained optimum over precisely that list, with exact value and unchanged physical primitive under the constructed typed realization. This is \src{PermanssonResearch/ReverseSolver/CertifiedSelection.lean}{selectRationalMember_dominates} combined with \src{PermanssonResearch/ReverseSolver/TypedMenuCertification.lean}{certifiedSelected_exactValue}. In the two-state half-goal/sure-goal fixture, a start at zero has one-step goal probabilities $1/2$ and $1$, so the second member is selected and its actual typed value is one; see \src{PermanssonResearch/ReverseSolver/TypedMenuCertificationExamples.lean}{selected_typed_value_one}.
+
+For the half-goal matrix, state one is absorbing and each step from zero reaches it with probability $1/2$. The probability of remaining at zero for $N$ transitions is $2^{-N}$, so its exact target-by-$N$ value is $1-2^{-N}$. This gives the explicit one- and two-step values $1/2$ and $3/4$. A target start succeeds already at time zero, whereas a forbidden nontarget start cannot succeed later under the strictly-earlier-forbidden convention. The finite-word calculation and the canonical event agree on these boundary cases as well as on interior horizons; see \src{PermanssonResearch/ReverseSolver/CanonicalCertificationExamples.lean}{half_goal_two_steps}.
+
+The original-margin menu has a similarly exact quantifier boundary. For a nonempty listed menu, a largest Boolean-event margin is attained and is at most one. In the six-state example, full disruption has original margin one and is therefore a global maximizer over any listed menu containing it. Half and tiny disruption can both pass the same positive-support eligibility screen while having distinct quantitative margins. A menu containing only identity, or only identity and the one-row zero-margin replacement, has no positive listed margin. Nevertheless the same admitted intervention family still contains full disruption. Thus a complete negative certificate for the declared menu is not a negative certificate for the whole family. The concrete logical separation is \src{PermanssonResearch/ReverseSolver/ExactSixStateC9MenuWitness.lean}{identityOnlyMenu_not_family_obstruction} and \src{PermanssonResearch/ReverseSolver/ExactSixStateC9MenuWitness.lean}{negativeMenu_not_family_obstruction}; its all-listed versus whole-family scopes are part of the theorem, not an implementation detail.
+
+Two zero-margin cases have different mathematical reasons. The one-row replacement makes $u$ absorbing while leaving the original all-true period-two class $A$ closed. Its effects on $B_1=\{u,a_0\}$ are therefore $(1,0)$, so it fails the universal positive-effect condition despite changing one comparison start maximally. The source's B-only replacement instead sends both $u$ and $a_0$ directly into the other all-true closed class, denoted $C$ in Appendix~\ref{app:D}. Every state eventually enters that class almost surely. The eventual-permanent-truth probability is consequently one at every start, exactly as in the baseline, and every effect is zero even though the physical class selection has changed. This is a genuine action-only typed replacement holding both $P$ and $U$ fixed; \src{PermanssonResearch/ReverseSolver/ExactSixStateBOnly.lean}{bOnly_original_margin_zero} identifies its original margin. Together with identity, full, half, and tiny disruption, these calculations supply all six candidates of the exact C10 fixture.
+
+An exact full receipt can also return a reproducible worst starting state. For each fixed candidate $i$, let $W_i=\{y\in B_1:\Delta_i(y)=\min_{z\in B_1}\Delta_i(z)\}$. Finiteness and nonemptiness of $B_1$ imply $W_i\ne\varnothing$. Selecting the least indexed member of $W_i$ gives a state in the original comparison set whose effect equals the reported margin, and whose index is no greater than any tied minimizer. These conclusions require no choice of a favorable subdomain. Checking every event value, pointwise effect, and selected minimizer against the same exact class tables gives the full-receipt theorem \src{PermanssonResearch/ReverseSolver/C10FullReceipt.lean}{checkedFullReceipt_worstStart}; its total reference construction is accepted for every successfully checked typed input.

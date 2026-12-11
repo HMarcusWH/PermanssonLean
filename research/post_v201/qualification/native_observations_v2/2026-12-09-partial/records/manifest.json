@@ -1,0 +1,37 @@
+[
+  {
+    "module": "PermanssonResearch.ApplicationBridge.PrivateStageReceipt",
+    "source_sha256": "82fd232f8ab9608017221a492cdfe799951de5ddaab63274aa0ac9aa9928eb64",
+    "exit_code": 0,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ApplicationBridge.PrivateStageReceipt.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonResearch.Games.BimatrixRegret",
+    "source_sha256": "f5b80b8f358334b92b04079954dde7d93f24505b8c535745b1772f01f6f0bdf6",
+    "exit_code": 0,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.Games.BimatrixRegret.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonLean.Probability.TotalVariation",
+    "source_sha256": "84b6d8e79511538423e1a904ae9c21cd6c677b3afed66418baee201674a69ef5",
+    "exit_code": 0,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonLean.Probability.TotalVariation.log",
+    "log_sha256": "17d76623d6804c016737234fd5bce78d1d54d5cd69108444e9e5067c84f70075"
+  },
+  {
+    "module": "PermanssonLean.Probability.CommonPartKernel",
+    "source_sha256": "ea2f9d03d22d8a22c007df37d99ba0b3e937d45d6917ef98d80b8ddb36fc7918",
+    "exit_code": 0,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonLean.Probability.CommonPartKernel.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "PermanssonLean.Probability.FinitePrefixTV",
+    "source_sha256": "e890bc921742fa5de7d7e71dbbad9c25e06acf04aedd554dce027890ac96f6e4",
+    "exit_code": 0,
+    "log": "/tmp/permansson_math_compile_logs/PermanssonLean.Probability.FinitePrefixTV.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

@@ -1,0 +1,1652 @@
+[
+  {
+    "label": "lem:C02-empirical",
+    "kind": "lemma",
+    "title": "Empirical pushforward and finite-prefix deletion",
+    "file": "sections/C02.tex",
+    "line": 21,
+    "literal_statement_tex": "\\begin{lemma}[Empirical pushforward and finite-prefix deletion]\\label{lem:C02-empirical}\nFor measurable $h$, $\\widehat\\nu_T^h=h_\\#\\widehat\\nu_T^{\\mathrm{id}}$. For every fixed $r\\in\\mathbb N$ and bounded measurable $f:H\\to\\mathbb R$,\n\\[\n \\left|\\frac1T\\sum_{t<T}f(h(w_t))-\n \\frac1T\\sum_{t<T}f(h(w_{t+r}))\\right|\n \\leq \\frac{2r\\|f\\|_\\infty}{T}.\n\\]\nConsequently a finite shift preserves weak empirical convergence whenever the relevant probability-measure topology is determined by bounded continuous tests.\n\\end{lemma}",
+    "statement_sha256": "2d4e135d1bdfe17e73052a81249984006b1008631cdbfa97ef91e5d50f7e1d68",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:C02-commonmass",
+    "kind": "lemma",
+    "title": "Common-mass estimate and measurable processing",
+    "file": "sections/C02.tex",
+    "line": 59,
+    "literal_statement_tex": "\\begin{lemma}[Common-mass estimate and measurable processing]\\label{lem:C02-commonmass}\nIf $\\lambda\\leq\\mu$ and $\\lambda\\leq\\nu$ are finite measures and $\\mu,\\nu$ are probabilities, then\n\\[\n d_{\\mathrm{TV}}(\\mu,\\nu)\\leq1-\\lambda(Y).\n\\]\nIf $q$ is measurable, then $d_{\\mathrm{TV}}(q_\\#\\mu,q_\\#\\nu)\\leq d_{\\mathrm{TV}}(\\mu,\\nu)$. The same contraction holds after applying a common Markov kernel.\n\\end{lemma}",
+    "statement_sha256": "4084eb1128a6e08a7bb225856dd68a85f2f47675765e8b562af9cfd10eeaa07f",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C03-composition",
+    "kind": "theorem",
+    "title": "Typed composition",
+    "file": "sections/C03.tex",
+    "line": 24,
+    "literal_statement_tex": "\\begin{theorem}[Typed composition]\\label{thm:C03-composition}\nThe formula\n\\begin{equation}\\label{eq:C03-induced}\n K_M(y,D)=\\int_A\\int_X\\int_S\n \\mathbf1_D(s',x')\\,U(y,a,x',\\dd s')\\,\n P(y,a,\\dd x')\\,\\alpha(y,\\dd a)\n\\end{equation}\ndefines a Markov kernel on $Y$. In particular, the action is discarded only after the update mechanism has consumed its realized value.\n\\end{theorem}",
+    "statement_sha256": "bb619d87acb2e4709e302bb70b7cc8ffc719cb1f03bb086c1188e8133e94a8bb",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C03-path",
+    "kind": "theorem",
+    "title": "Existence, uniqueness, and Markov property",
+    "file": "sections/C03.tex",
+    "line": 48,
+    "literal_statement_tex": "\\begin{theorem}[Existence, uniqueness, and Markov property]\\label{thm:C03-path}\nFor every initial probability $\\mu$ there is a unique canonical probability $\\mathbb P^M_\\mu$ with the finite-prefix laws~\\eqref{eq:C03-cylinder}. Its time-zero marginal is $\\mu$, and, for every bounded measurable $f$,\n\\[\n \\mathbb E^M_\\mu[f(Y_{t+1})\\mid\\mathcal F_t]\n =K_Mf(Y_t)\\quad\\text{almost surely},\n \\qquad \\mathcal F_t=\\sigma(Y_0,\\ldots,Y_t).\n\\]\nIts marginals are $\\mu K_M^t$. For a probability-valued mixture of initial states,\n\\begin{equation}\\label{eq:C03-initial-mixture}\n \\mathbb P^M_\\mu=\\int\\mathbb P^M_{\\delta_y}\\,\\mu(\\dd y),\n\\end{equation}\nwhenever the canonical state-to-future kernel is used.\n\\end{theorem}",
+    "statement_sha256": "0c4cf05ec8c588a1e632596fb3334182f72d7cbeee102ef677d616088bec90ed",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C03-erasure",
+    "kind": "proposition",
+    "title": "Erasure and observable properties",
+    "file": "sections/C03.tex",
+    "line": 81,
+    "literal_statement_tex": "\\begin{proposition}[Erasure and observable properties]\\label{prop:C03-erasure}\nFor a trace law constructed with the same initial law and the same chronological rows as $M$,\n\\[\n e_\\#\\mathbb P^{\\mathrm{trace}}_\\mu=\\mathbb P^M_\\mu.\n\\]\nTherefore every property factoring through $e$ has the same value under the trace and original representations. A property of realized actions need not have that factorization.\n\\end{proposition}",
+    "statement_sha256": "515304ce1b0284841aa636adf5a8f70497d92ff0a941ca674f4e6bf2ba876d28",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C04-GR",
+    "kind": "definition",
+    "title": "Exact generated regime",
+    "file": "sections/C04.tex",
+    "line": 19,
+    "literal_statement_tex": "\\begin{definition}[Exact generated regime]\\label{def:C04-GR}\nThe model $M$ satisfies $\\GR(M,\\Sigma;m)$ if its canonical process is well posed, Assumption 4.1 holds, the region is exactly invariant,\n\\begin{equation}\\label{eq:C04-inv}\n K_M(y,B)=1\\quad (y\\in B),\n\\end{equation}\nand the frozen occupation condition holds for every $\\mu\\in\\mathcal D(B_0)$. Under the canonical almost-sure weak mode, the last condition is\n\\begin{equation}\\label{eq:C04-occ}\n \\widehat\\nu_T^h\\Rightarrow\\nu\\quad\n \\mathbb P^M_\\mu\\text{-almost surely for every }\\mu\\in\\mathcal D(B_0).\n\\end{equation}\n\\end{definition}",
+    "statement_sha256": "97ee2c51889bbd8ffd0eefdf8b1c914f9706064c21c739fbda43cd5a27cd3c33",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C04-confirmatory",
+    "kind": "definition",
+    "title": "Confirmatory subclass",
+    "file": "sections/C04.tex",
+    "line": 34,
+    "literal_statement_tex": "\\begin{definition}[Confirmatory subclass]\\label{def:C04-confirmatory}\nA confirmatory GR is an exact GR whose basin-reachable descriptor laws include at least two distinct probabilities: there are $y_i\\in B_0$ and $t_i\\geq0$ such that\n\\[\n \\Law^M_{\\delta_{y_1}}(h(Y_{t_1}))\\ne\n \\Law^M_{\\delta_{y_2}}(h(Y_{t_2})).\n\\]\n\\end{definition}",
+    "statement_sha256": "d63663d25bd93cafdaa80bc6614f3f1e69ce2abfa46c5c4ed6d1de96312640a9",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C04-killed",
+    "kind": "theorem",
+    "title": "Killed-kernel calculus",
+    "file": "sections/C04.tex",
+    "line": 51,
+    "literal_statement_tex": "\\begin{theorem}[Killed-kernel calculus]\\label{thm:C04-killed}\nFor every $y\\in B$, $n\\geq0$, and measurable $D$,\n\\begin{align}\n \\mathbb P_y^M(\\tau_B>n,\\,Y_n\\in D)&=q_B^n(y,D),\\label{eq:C04-endpoint}\\\\\n \\mathbb P_y^M(\\tau_B>n)&=q_B^n\\mathbf1(y),\\label{eq:C04-survival}\\\\\n \\mathbb E_y^M[\\tau_B]&=\\sum_{n=0}^{\\infty}q_B^n\\mathbf1(y)\\in[0,\\infty].\\label{eq:C04-Green}\n\\end{align}\nFor a region-supported $\\mu$, the same identities hold after integration against $\\mu$.\n\\end{theorem}",
+    "statement_sha256": "b4d7af8e01886701dbbb67d77bf9be193186016e44df463089e816fd59f59a13",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "cor:C04-exact",
+    "kind": "corollary",
+    "title": "Equivalent exact-persistence statements",
+    "file": "sections/C04.tex",
+    "line": 72,
+    "literal_statement_tex": "\\begin{corollary}[Equivalent exact-persistence statements]\\label{cor:C04-exact}\nThe following are equivalent: $B$ is exactly invariant; every start in $B$ has probability-one retention through every finite horizon; every start in $B$ has $\\mathbb P_y^M(\\tau_B=\\infty)=1$.\n\\end{corollary}",
+    "statement_sha256": "5add719ec8204f7b9414f5fc27720f11e180ee76fe5e9d63e3651434613f8519",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C04-quasi",
+    "kind": "definition",
+    "title": "Finite persistence and quasi-regimes",
+    "file": "sections/C04.tex",
+    "line": 79,
+    "literal_statement_tex": "\\begin{definition}[Finite persistence and quasi-regimes]\\label{def:C04-quasi}\nFor $H\\in\\mathbb N$ and $\\eta\\in[0,1]$, $(H,\\eta)$-persistence means\n\\[\n \\inf_{y\\in B}\\mathbb P_y^M(\\tau_B>H)\\geq1-\\eta.\n\\]\nA finite-persistence quasi-regime carries this certificate. A metastability claim additionally declares a disturbance family and an exit-time scale; the finite certificate alone does not provide them.\n\\end{definition}",
+    "statement_sha256": "eee3732c247d6ced500c86c5c9b49f315a0a13288f7f0ab2de1acfb0c26ac50a",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C04-QSD",
+    "kind": "definition",
+    "title": "Quasi-stationary distribution",
+    "file": "sections/C04.tex",
+    "line": 96,
+    "literal_statement_tex": "\\begin{definition}[Quasi-stationary distribution]\\label{def:C04-QSD}\nA QSD for $q_B$ is a probability $\\zeta$ supported on $B$ and a number $\\theta\\in(0,1]$ such that\n\\begin{equation}\\label{eq:C04-QSD}\n \\zeta q_B=\\theta\\zeta.\n\\end{equation}\nA QSD-certified quasi-regime requires both a stated finite-persistence certificate and this eigenmeasure relation.\n\\end{definition}",
+    "statement_sha256": "ffbf19fb8c45bb9a21a3109e7fd618f9b60388da358b24ca2791af121b3c0290",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C04-QSD",
+    "kind": "theorem",
+    "title": "QSD survival and conditional stationarity",
+    "file": "sections/C04.tex",
+    "line": 104,
+    "literal_statement_tex": "\\begin{theorem}[QSD survival and conditional stationarity]\\label{thm:C04-QSD}\nUnder~\\eqref{eq:C04-QSD}, for every $n\\geq0$,\n\\[\n \\zeta q_B^n=\\theta^n\\zeta,\\qquad\n \\mathbb P^M_\\zeta(\\tau_B>n)=\\theta^n,\\qquad\n \\Law^M_\\zeta(Y_n\\mid\\tau_B>n)=\\zeta.\n\\]\nIf $\\theta<1$, $\\mathbb E^M_\\zeta\\tau_B=(1-\\theta)^{-1}$; if $\\theta=1$, the extended mean is infinite and survival is permanent under this initial law.\n\\end{theorem}",
+    "statement_sha256": "31e286b6e6483f73ebd688a3c27a2cbd3b57140888a610fe5d49749deae84935",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C05-PR",
+    "kind": "definition",
+    "title": "Relative and family Permansson predicates",
+    "file": "sections/C05.tex",
+    "line": 17,
+    "literal_statement_tex": "\\begin{definition}[Relative and family Permansson predicates]\\label{def:C05-PR}\nThe fixed intervention $J$ is constitutive for $(\\psi,B_1)$ if $v_0(y)\\ne v_J(y)$ for every $y\\in B_1$. It is uniformly constitutive if there is $\\delta>0$ with $e_J(y)\\geq\\delta$ for all such $y$. A relative PR is an exact GR together with constitution under this particular admissible strategic $J$. A family PR existentially quantifies $J$ over the frozen family. Uniform relative and family PRs replace pointwise constitution by uniform constitution.\n\\end{definition}",
+    "statement_sha256": "5ae48b24df0100af6d7ca97b772b06e0fd96b71a2a2a1a3204cdda4ffac53a59",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C05-grounded",
+    "kind": "definition",
+    "title": "Protocol-relative grounded property",
+    "file": "sections/C05.tex",
+    "line": 34,
+    "literal_statement_tex": "\\begin{definition}[Protocol-relative grounded property]\\label{def:C05-grounded}\nThe property $\\psi$ is grounded through $g$ relative to $M,\\Sigma,J$ if there is one map $\\psi_G:\\mathcal P(G^{\\mathbb N})\\to Z$ such that for every $\\mu\\in\\mathcal D(B_0)$,\n\\begin{align*}\n \\psi(\\mathbb P^M_\\mu)&=\\psi_G((g^{\\mathbb N})_\\#\\mathbb P^M_\\mu),\\\\\n \\psi(\\mathbb P^{M^J}_\\mu)&=\\psi_G((g^{\\mathbb N})_\\#\\mathbb P^{M^J}_\\mu).\n\\end{align*}\nA grounded confirmatory uniform relative PR combines this property certificate, a confirmatory baseline GR, and a positive margin for the same protocol.\n\\end{definition}",
+    "statement_sha256": "91f1e57a64be5e08c113f16fc7936ffd1c609db4b96a146fbe1da909f8d0cd9a",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C05-nuisance",
+    "kind": "proposition",
+    "title": "Nuisance exclusion",
+    "file": "sections/C05.tex",
+    "line": 44,
+    "literal_statement_tex": "\\begin{proposition}[Nuisance exclusion]\\label{prop:C05-nuisance}\nSuppose $\\psi$ is grounded through $g$ and the baseline and intervened $g$-path laws agree for every admissible initial law. Then $v_0(y)=v_J(y)$ on $B_1$, so the intervention cannot witness constitution for this grounded property.\n\\end{proposition}",
+    "statement_sha256": "eca53f5b14dca86ae5a8d3817b0e9a7a8b8ffc188b5846aef07e5f89fb7cb6c0",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C05-representation",
+    "kind": "theorem",
+    "title": "Intervention-compatible representation invariance",
+    "file": "sections/C05.tex",
+    "line": 62,
+    "literal_statement_tex": "\\begin{theorem}[Intervention-compatible representation invariance]\\label{thm:C05-representation}\nAssume the baseline representation correspondence above, a bijection $J\\leftrightarrow\\widetilde J$ of the frozen admissible interventions, and the intertwining identity~\\eqref{eq:C05-intertwining} for each matched intervention kernel. Assume the comparison domains correspond and the property outputs agree after path transport. Then all matched pointwise effects and margins agree. Relative, family, uniform and grounded confirmatory PR predicates are preserved, provided their respective baseline and grounding gates are transported.\n\\end{theorem}",
+    "statement_sha256": "939274e8b9703b4a41ccfc43d69415a19632e414c62aadc8fb25856044bebd6d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C06-one-shot",
+    "kind": "proposition",
+    "title": "One-shot verification",
+    "file": "sections/C06.tex",
+    "line": 22,
+    "literal_statement_tex": "\\begin{proposition}[One-shot verification]\\label{prop:C06-one-shot}\nUnder the preceding boundedness and discount assumptions, a measurable stationary profile $\\pi$ is a Markov-perfect equilibrium if and only if, for every state $x$, player $i$ and feasible action $a_i$,\n\\[\n Q_i^\\pi(x,\\pi_i(x))\\ge Q_i^\\pi(x,a_i).\n\\]\nThe resulting best-response statement allows measurable history-dependent behavioral deviations.\n\\end{proposition}",
+    "statement_sha256": "95f04022a6b96eb7e1e10df43fa4e5b1df95e3f381906e13dba43e537eaaf315",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C06-policy-PR",
+    "kind": "definition",
+    "title": "Policy and mechanism constitution in the EGR model",
+    "file": "sections/C06.tex",
+    "line": 46,
+    "literal_statement_tex": "\\begin{definition}[Policy and mechanism constitution in the EGR model]\\label{def:C06-policy-PR}\nA policy intervention replaces a predeclared component of $\\pi^*$ by a feasible measurable rule on declared dates or states, holding feasible action sets, payoffs and transition kernel fixed. The intervened rule need not be an equilibrium. For the same frozen descriptor and property map $\\psi$, a policy component is constitutive on an admissible $B_1\\subseteq B_0$ if\n\\[\n \\psi(\\Prob_x^{\\pi^*})\\ne\\psi(\\Prob_x^{J(\\pi^*)})\\quad(x\\in B_1),\n\\]\nwhere $B_1$ contains two distinct baseline path laws. Uniform constitution requires a positive lower bound on the corresponding output distance. A Paper-I PR is an EGR with at least one such constitutive policy component.\n\nA structural intervention instead changes a declared part of the transition kernel. An institutional intervention changes an admission rule, information structure or feasible-action correspondence. Its protocol specifies the primitives held fixed and supplies an admissible post-intervention behavior rule if the original policy becomes infeasible. The same output comparison defines constitution by that mechanism, without converting it into constitution by equilibrium action.\n\\end{definition}",
+    "statement_sha256": "32b20cabf87ccaf55d2cb85132a51c4f74d8105c6b05e3f4c0c07632ebf9daec",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C06-resistance",
+    "kind": "proposition",
+    "title": "Scale-free resistance and stationary drift",
+    "file": "sections/C06.tex",
+    "line": 70,
+    "literal_statement_tex": "\\begin{proposition}[Scale-free resistance and stationary drift]\\label{prop:C06-resistance}\nOn $X_i^D$, $0\\le\\bar m_i\\le1$. A positive affine transformation of player $i$'s continuation payoffs leaves $\\bar m_i$ unchanged. If a bounded measurable resistance diagnostic $f$ is evaluated under an invariant law $\\mu$, then\n\\[\n \\E_\\mu[f(X_{t+1})-f(X_t)]=0.\n\\]\nIn particular, an everywhere nonnegative conditional drift $P^{\\pi^*}f-f$ is zero $\\mu$-almost everywhere.\n\\end{proposition}",
+    "statement_sha256": "b912bce6f4200ce841bc3de0cbfbc9eadfba208b1775f859489beae992313bc6",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C06-engagement",
+    "kind": "theorem",
+    "title": "Equilibrium and exact region closure",
+    "file": "sections/C06.tex",
+    "line": 140,
+    "literal_statement_tex": "\\begin{theorem}[Equilibrium and exact region closure]\\label{thm:C06-engagement}\nThe profile in \\eqref{eq:C06-threshold} is a measurable pure stationary Markov-perfect equilibrium for every admissible parameter vector. Separately, its engagement region is exactly invariant if and only if\n\\begin{equation}\\label{eq:C06-closure}\n \\alpha_1\\theta_2\\ge\\delta_1\\theta_1,\\qquad\n \\alpha_2\\theta_1\\ge\\delta_2\\theta_2.\n\\end{equation}\nThus closure is not an assumption required for the equilibrium assertion.\n\\end{theorem}",
+    "statement_sha256": "459a5003166f61d59d7b596892bce98ed4efacb395a8cb9a484196a94ca53fbb",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C06-Perron",
+    "kind": "theorem",
+    "title": "Spectral growth and the EGR",
+    "file": "sections/C06.tex",
+    "line": 156,
+    "literal_statement_tex": "\\begin{theorem}[Spectral growth and the EGR]\\label{thm:C06-Perron}\nThe dominant eigenvalue of $M_E$ is\n\\begin{equation}\\label{eq:C06-perron}\n \\lambda_+=1-\\frac{\\delta_1+\\delta_2}{2}\n +\\sqrt{\\left(\\frac{\\delta_1-\\delta_2}{2}\\right)^2+\\alpha_1\\alpha_2},\n\\end{equation}\nand $\\operatorname{sgn}(\\lambda_+-1)=\\operatorname{sgn}(\\alpha_1\\alpha_2-\\delta_1\\delta_2)$. For every $x\\gg0$, normalized iterates of $M_E$ converge to the positive Perron vector's normalized ray. Their scale grows exponentially if $\\lambda_+>1$, converges to a positive finite Perron-ray limit if $\\lambda_+=1$, and tends to zero if $\\lambda_+<1$.\n\nUnder \\eqref{eq:C06-closure}, $\\lambda_+\\ge1$, with equality exactly when both closure inequalities bind. With $B_0=B$ and descriptor $h(x)=x/(x_1+x_2)$ on $B$ (extended measurably outside), the selected equilibrium defines an EGR with target $\\delta_{v_+/\\norm{v_+}_1}$ and almost-sure weak occupation convergence. If at least one closure inequality is strict, the regime has balanced growth with exponent $\\log\\lambda_+>0$.\n\\end{theorem}",
+    "statement_sha256": "351a8d9461ffaad6331372a706a7f934b3ae1202998793f14a4bd12f3fd65af9",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C06-constitutive-growth",
+    "kind": "proposition",
+    "title": "Constitutive growth and material cross-generation",
+    "file": "sections/C06.tex",
+    "line": 178,
+    "literal_statement_tex": "\\begin{proposition}[Constitutive growth and material cross-generation]\\label{prop:C06-constitutive-growth}\nAssume \\eqref{eq:C06-closure} and at least one strict inequality. Permanently replacing one player's policy by withdrawal, while keeping transition technology and payoffs fixed, changes the scale-growth exponent from $\\log\\lambda_+>0$ to\n\\[\n \\log\\max\\{1-\\delta_1,1-\\delta_2\\}<0\n\\]\nfor every start in $B$. The growth-sign property therefore has a uniform constitutive margin one under its discrete $0$--$1$ metric. Equivalently, the probability of a strictly positive asymptotic pathwise logarithmic growth rate falls from one to zero. For a one-period withdrawal comparison at $x\\in B$, the one-period material cross-effect on player $i$'s coordinate is $\\alpha_i x_j>0$.\n\\end{proposition}",
+    "statement_sha256": "f9317af2e97569f39c502dbd28ec0673c31d4654b86bfd65c49c234737007681",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C06-nonlinear",
+    "kind": "proposition",
+    "title": "State preservation and exact nesting",
+    "file": "sections/C06.tex",
+    "line": 200,
+    "literal_statement_tex": "\\begin{proposition}[State preservation and exact nesting]\\label{prop:C06-nonlinear}\nEquation~\\eqref{eq:C06-nonlinear} is a Borel self-map of $\\R_+^2\\times[0,1]^2$. If $c_1(0)=c_2(0)=1$ and $F_i\\equiv1$, then $c_i(t)=1$ for all $t$ and the material recurrence is exactly $x(t+1)=M_Ex(t)$.\n\\end{proposition}",
+    "statement_sha256": "3838b90426289ca287e22772feb3fd6f61d93fcaa80a43ede9310950d4d2dd53",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C06-claim-equilibrium",
+    "kind": "theorem",
+    "title": "Complete claim-or-wait equilibrium correspondence",
+    "file": "sections/C06.tex",
+    "line": 238,
+    "literal_statement_tex": "\\begin{theorem}[Complete claim-or-wait equilibrium correspondence]\\label{thm:C06-claim-equilibrium}\nA mixed profile $(p_1,p_2)\\in[0,1]^2$ is an equilibrium exactly when, for each $i$,\n\\[\n p_i\\in\\begin{cases}\\{1\\},&D_i(p_j)>0,\\\\\\{0\\},&D_i(p_j)<0,\\\\{[0,1]},&D_i(p_j)=0.\\end{cases}\n\\]\nThe pure profiles obey\n\\begin{align*}\n (W,W)&\\Longleftrightarrow g_1\\le0,\\ g_2\\le0,&\n (C,C)&\\Longleftrightarrow h_1\\ge0,\\ h_2\\ge0,\\\\\n (C,W)&\\Longleftrightarrow g_1\\ge0,\\ h_2\\le0,&\n (W,C)&\\Longleftrightarrow h_1\\le0,\\ g_2\\ge0.\n\\end{align*}\nA fully interior equilibrium exists exactly when each player's pair $(g_i,h_i)$ has strictly opposite signs or equals $(0,0)$. If both pairs have strictly opposite signs, that interior equilibrium is unique and\n\\[\n p_2^*=\\frac{g_1}{g_1-h_1},\\qquad p_1^*=\\frac{g_2}{g_2-h_2}.\n\\]\nIf one pair is $(0,0)$, the corresponding indifference condition imposes no restriction on the opponent's mixing probability; the displayed best-response rule includes all resulting boundary and continuum cases.\n\\end{theorem}",
+    "statement_sha256": "f87f3dc9ed358afc5fa5926c1eedc228e326f756800aaa36bc532dd95973a188",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C06-embedding",
+    "kind": "theorem",
+    "title": "Exact EGR and property recovery",
+    "file": "sections/C06.tex",
+    "line": 296,
+    "literal_statement_tex": "\\begin{theorem}[Exact EGR and property recovery]\\label{thm:C06-embedding}\nFor the canonical embedding, the world-path marginal from $(\\iota_0)_\\#\\mu$ is the original selected-policy path law from $\\mu$. The selected Paper-I object is an EGR if and only if its embedded object is an original exact GR for the lifted specification. Confirmatory descriptor nondegeneracy is preserved in both directions.\n\nA measurable date/state policy intervention $\\rho_t^J(x)$ transports to the action-kernel replacement $\\delta_{\\rho_t^J(x)}$, leaving the world kernel and recording update fixed. World-path properties, and action-sensitive properties decoded from the recording path, have exactly the same baseline and treated values before and after transport. Hence pointwise constitution, uniform effects, margins, and the corresponding relative PR predicates are equal under the transported comparison set. With the stated world or world-and-record relevance map, the corresponding grounded confirmatory predicates are equivalent as well.\n\\end{theorem}",
+    "statement_sha256": "cbf3c470aa094994490e010792e00a90d3f83fd8ab8085d532b593606919d29e",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C07-class-selection",
+    "kind": "theorem",
+    "title": "Eventual class selection",
+    "file": "sections/C07.tex",
+    "line": 7,
+    "literal_statement_tex": "\\begin{theorem}[Eventual class selection]\\label{thm:C07-class-selection}\nFrom every initial probability law, the canonical chain reaches $C_*$ in finite time almost surely and thereafter remains in exactly one recurrent class. Each $K|_{C_i}$ has a unique stationary probability $\\pi_i$, strictly positive on every state of $C_i$. Let $I$ be the almost surely unique selected class and define\n\\begin{equation}\\label{eq:C07-weights}\n q_i(y)=\\Prob_y^K(I=i),\\qquad q_i(\\mu)=\\int q_i(y)\\,\\mu(\\dd y).\n\\end{equation}\nThen $q_i(y)>0$ if and only if $C_i$ is graph-reachable from $y$. The weights sum to one, are harmonic under $K$, and take boundary values $q_i=\\ind{j=i}$ on $C_j$.\n\\end{theorem}",
+    "statement_sha256": "e5e35dacae3374433014a6df53ffcb24e443f14935346c26c34297b95d573e0f",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C07-random-limit",
+    "kind": "theorem",
+    "title": "Actual random empirical limit and its whole law",
+    "file": "sections/C07.tex",
+    "line": 33,
+    "literal_statement_tex": "\\begin{theorem}[Actual random empirical limit and its whole law]\\label{thm:C07-random-limit}\nFor every initial probability $\\mu$,\n\\begin{equation}\\label{eq:C07-physical-limit}\n L_T=\\frac1T\\sum_{t<T}\\delta_{Y_t}\n       \\ \\Longrightarrow\\ \\Lambda=\\pi_I\n       \\quad\\Prob_\\mu^K\\text{-almost surely}.\n\\end{equation}\nThe map $\\Lambda:Y^{\\N}\\to\\mathcal P(Y)$ has a measurable version and its complete distribution is\n\\begin{equation}\\label{eq:C07-physical-law}\n \\Law_{\\Prob_\\mu^K}(\\Lambda)=\\sum_{i=1}^r q_i(\\mu)\\,\\delta_{\\pi_i}.\n\\end{equation}\nFor any frozen descriptor $h:Y\\to H$ into a Borel topological space, the observed empirical measures converge almost surely to $h_\\#\\pi_I$, and\n\\begin{equation}\\label{eq:C07-observed-law}\n \\Law_{\\Prob_\\mu^K}(h_\\#\\Lambda)\n       =\\sum_{i=1}^r q_i(\\mu)\\,\\delta_{h_\\#\\pi_i}.\n\\end{equation}\nEqual observed atoms are aggregated by adding their selection weights. No injectivity of $h$ and no aperiodicity of $K$ are required.\n\\end{theorem}",
+    "statement_sha256": "a74da6e2ea63b43d90f56bcba668414ce4417400e457393b7a7a9bffd8abfdd0",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C07-branching",
+    "kind": "example",
+    "title": "Branching and a periodic class",
+    "file": "sections/C07.tex",
+    "line": 81,
+    "literal_statement_tex": "\\begin{example}[Branching and a periodic class]\\label{ex:C07-branching}\nLet $s$ move in one step to absorbing state $a$ with probability $p\\in(0,1)$ and to absorbing state $b$ otherwise. Then $\\Lambda$ is $\\delta_a$ or $\\delta_b$; it is never the nontrivial barycenter $p\\delta_a+(1-p)\\delta_b$ on an individual trajectory. Its law is $p\\delta_{\\delta_a}+(1-p)\\delta_{\\delta_b}$. If $h(a)=h(b)$, however, both observed targets coincide, so the observed occupation limit is deterministic. A descriptor can thus merge genuinely distinct physical recurrence classes.\n\nFor a deterministic two-cycle $a\\leftrightarrow b$, the one-time law from $a$ alternates and does not converge, but every trajectory's occupation converges to $(\\delta_a+\\delta_b)/2$. Aperiodicity is needed for certain one-time marginal limits, not for this occupation theorem.\n\\end{example}",
+    "statement_sha256": "bf01fb0fd3d2495f86bcc10c498f279dd536aedcb2c7330c10f12c336d725af6",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C08-exactGR",
+    "kind": "theorem",
+    "title": "Original exact GR if and only if the reachable target is common",
+    "file": "sections/C08.tex",
+    "line": 5,
+    "literal_statement_tex": "\\begin{theorem}[Original exact GR if and only if the reachable target is common]\\label{thm:C08-exactGR}\nFix $\\Sigma=(B,B_0,h,\\nu,c)$ with $c$ the canonical almost-sure weak mode and a reference measure $m$. Assume the original Assumption~4.1 and exact invariance of $B$. Then\n\\begin{equation}\\label{eq:C08-exactGR}\n \\GR(K,\\Sigma,m)\n \\quad\\Longleftrightarrow\\quad\n h_\\#\\pi_i=\\nu\\ \\text{for every }i\\in\\mathcal R_K(B_0).\n\\end{equation}\nEquivalently, $\\mathcal F_{K,h}(B_0)=\\{\\nu\\}$. Without presupposing the gates, the full equivalence is between original exact GR and the conjunction of Assumption~4.1, exact invariance and the displayed common-target condition.\n\\end{theorem}",
+    "statement_sha256": "2f1fbaf7e8f2f698c4249fec3ee6c2d3b567528f685db94c9a5118da46325fc5",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C08-opposing",
+    "kind": "theorem",
+    "title": "Exact opposing-mass effect and finite uniform margin",
+    "file": "sections/C08.tex",
+    "line": 54,
+    "literal_statement_tex": "\\begin{theorem}[Exact opposing-mass effect and finite uniform margin]\\label{thm:C08-opposing}\nAssume baseline original exact GR for the Boolean specification and fix an admissible comparison set $B_1$. Then, for every $y\\in B_1$,\n\\begin{equation}\\label{eq:C08-effect}\n \\abs{\\psi(\\Prob_y^K)-\\psi(\\Prob_y^L)}=o_J(y).\n\\end{equation}\nThe mass $o_J(y)$ is positive exactly when some opposing recurrent class of $L$ is reachable from $y$. Moreover the original uniform constitutive margin is attained:\n\\begin{equation}\\label{eq:C08-margin}\n \\mathfrak m_{\\psi,J}(B_1)=\\min_{y\\in B_1}o_J(y).\n\\end{equation}\nConsequently original uniform relative PR for this frozen property and protocol holds if and only if the baseline is original exact GR and every $y\\in B_1$ can reach an opposing recurrent class under $L$. When the baseline gate is already assumed, this is also equivalent to original pointwise constitution on $B_1$.\n\\end{theorem}",
+    "statement_sha256": "cae29f4da4761d3d8be6510750eb8aa685d2ef0b8d91625800ac6a9e2a7385a2",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C08-support",
+    "kind": "proposition",
+    "title": "Exact support transport",
+    "file": "sections/C08.tex",
+    "line": 78,
+    "literal_statement_tex": "\\begin{proposition}[Exact support transport]\\label{prop:C08-support}\nSuppose finite kernels $L$ and $\\widetilde L$ have identical positive singleton supports:\n\\[\n L(y,\\{z\\})>0\\quad\\Longleftrightarrow\\quad\\widetilde L(y,\\{z\\})>0\n \\quad\\text{for all }y,z.\n\\]\nThen their reachability relations, communicating classes, closed recurrent classes, and all-true class labels for the same $h$ coincide. Relative to the same fixed baseline target, existence of a reachable opposing class is the same for the two kernels. It follows that the qualitative criterion in Theorem~\\ref{thm:C08-opposing} is unchanged when its other baseline and typed-protocol assumptions are independently satisfied. The class weights and the numerical constitutive margin need not be unchanged.\n\\end{proposition}",
+    "statement_sha256": "196a462befa1303a4699ffb3afc9f32b5caa600d21de37c6f065bb32418826df",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C09-stationary",
+    "kind": "theorem",
+    "title": "Stationary random-law occupation",
+    "file": "sections/C09.tex",
+    "line": 13,
+    "literal_statement_tex": "\\begin{theorem}[Stationary random-law occupation]\\label{thm:C09-stationary}\nUnder the preceding assumptions, the empirical measures $L_T$ converge weakly to $\\Lambda$ almost surely under $\\Prob_\\pi^K$, and $\\Lambda K=\\Lambda$ almost surely. There is a measurable version with values in $\\mathcal P(Y)$ equipped with its weak Borel structure. For every initial probability $\\mu\\ll\\pi$, the same weak convergence and almost-sure invariance hold under $\\Prob_\\mu^K$.\n\nIf $h:Y\\to H$ is continuous into a Borel topological space, then the descriptor empirical measures converge almost surely to $h_\\#\\Lambda$. If a predeclared family $\\mathcal F\\subseteq\\mathcal P(H)$ contains $h_\\#\\xi$ for every invariant probability $\\xi$, then $h_\\#\\Lambda\\in\\mathcal F$ almost surely.\n\\end{theorem}",
+    "statement_sha256": "f1b08fedeb8a4b1a5d387b8cd32b80018d093669cf0079251e2c15a9083d4c0f",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C09-Feller",
+    "kind": "theorem",
+    "title": "Compact Feller occupation family",
+    "file": "sections/C09.tex",
+    "line": 55,
+    "literal_statement_tex": "\\begin{theorem}[Compact Feller occupation family]\\label{thm:C09-Feller}\nThe set $\\mathcal I_K$ is nonempty and compact. For every initial probability $\\mu$, every weak cluster point of the actual empirical measures $L_T$ is invariant almost surely. Equivalently,\n\\begin{equation}\\label{eq:C09-family-distance}\n \\operatorname{dist}_{d_{\\rm w}}(L_T,\\mathcal I_K)\\longrightarrow0\n \\quad\\Prob_\\mu^K\\text{-almost surely}.\n\\end{equation}\nIf $\\mathcal I_K=\\{\\pi\\}$, then $L_T\\Rightarrow\\pi$ almost surely from every $\\mu$.\n\nMore generally, let $h:Y\\to H$ be continuous into a topological space with its Borel measurable structure. If every invariant law has the same prescribed image $h_\\#\\xi=\\nu$, then\n\\[\n \\frac1T\\sum_{t<T}\\delta_{h(Y_t)}\\Rightarrow\\nu\n \\quad\\Prob_\\mu^K\\text{-almost surely for every }\\mu.\n\\]\nThus observable uniqueness suffices even when physical invariant laws are not unique.\n\\end{theorem}",
+    "statement_sha256": "8b65cfcf4f5b63612afdcbe8b096ab0a909316cf11eca1229c971a7bf8cd9fa6",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C09-renewal",
+    "kind": "proposition",
+    "title": "Invariant law and integrable renewal rewards",
+    "file": "sections/C09.tex",
+    "line": 111,
+    "literal_statement_tex": "\\begin{proposition}[Invariant law and integrable renewal rewards]\\label{prop:C09-renewal}\nThe series \\eqref{eq:C09-regenerative-law} has total mass one, is $K$-invariant, and is the unique invariant probability. For measurable $f$, \\eqref{eq:C09-budget} is equivalent to $f\\in L^1(\\pi)$. Under this budget, for every initial probability $\\mu$,\n\\begin{equation}\\label{eq:C09-reward-SLLN}\n \\frac1T\\sum_{t<T}f(Y_t)\\longrightarrow\\int f\\,\\dd\\pi\n \\quad\\Prob_\\mu^K\\text{-almost surely}.\n\\end{equation}\nNo moment assumption on $\\mu$ is needed when $f$ is finite valued at each state.\n\\end{proposition}",
+    "statement_sha256": "3926b6102f96a3f5f7a897f3a27c5005ef6eec2a71d5a0baf36e71de01190e26",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C09-regenerative-W1",
+    "kind": "theorem",
+    "title": "Regenerative empirical Wasserstein limit",
+    "file": "sections/C09.tex",
+    "line": 135,
+    "literal_statement_tex": "\\begin{theorem}[Regenerative empirical Wasserstein limit]\\label{thm:C09-regenerative-W1}\nUnder \\eqref{eq:C09-mixture} and \\eqref{eq:C09-descriptor-budget}, for every initial probability $\\mu$,\n\\begin{equation}\\label{eq:C09-W1}\n \\Wone\\left(\\frac1T\\sum_{t<T}\\delta_{h(Y_t)},\\nu\\right)\\longrightarrow0\n \\quad\\Prob_\\mu^K\\text{-almost surely}.\n\\end{equation}\nIn particular the actual descriptor empirical measures converge weakly to $\\nu$. Completeness of $V$ is not needed for this convergence assertion to the already constructed target.\n\\end{theorem}",
+    "statement_sha256": "26a0aeb65fcc79df69ca4208bf96318a45670d519407d08582f2c7c94958794d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "cor:C09-factor",
+    "kind": "corollary",
+    "title": "Genuine occupation-property factorization",
+    "file": "sections/C09.tex",
+    "line": 168,
+    "literal_statement_tex": "\\begin{corollary}[Genuine occupation-property factorization]\\label{cor:C09-factor}\nFor every regenerative model satisfying the descriptor budget,\n\\[\n \\psi_{h,\\nu_*,\\Phi}(\\Prob_\\mu^K)=\\Phi(h_\\#\\pi)\n \\quad\\text{for every initial probability }\\mu.\n\\]\nThe statement applies simultaneously to baseline, intervened, perturbed baseline and perturbed intervention models when each has the stated data and budget, while $h,\\nu_*,\\Phi$ remain fixed.\n\\end{corollary}",
+    "statement_sha256": "b9c2bc1c327387177d219b7be3ad519dd10b400e6763c0e59716cb12fc5085f3",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C09-failure",
+    "kind": "example",
+    "title": "Escape and descriptor oscillation",
+    "file": "sections/C09.tex",
+    "line": 187,
+    "literal_statement_tex": "\\begin{example}[Escape and descriptor oscillation]\\label{ex:C09-failure}\nOn $Y=\\N$ with its discrete topology, the deterministic homogeneous kernel $K(n)=\\delta_{n+1}$ gives $Y_t=y+t$. For every finite set $F$, $L_T(F)\\to0$. If a weak probability limit existed, it would assign zero to every singleton, hence zero to their countable union $\\N$, a contradiction. The empirical laws escape and are not tight.\n\nThe same homogeneous clock can produce a bounded descriptor with no occupation limit. Partition $\\N$ into consecutive blocks of alternating Boolean labels. Choose the $k$th block length greater than $k$ times the total preceding length. At the end of each block, the empirical fraction of its label is at least $k/(k+1)$, up to a vanishing initial-start adjustment. Along ends of the true blocks the fraction tends to one, and along ends of the false blocks it tends to zero. Thus even a compact descriptor range does not force descriptor occupation convergence for an arbitrary measurable nonfinite kernel. Time dependence has been encoded in the homogeneous state, so homogeneity alone does not remove the obstruction.\n\\end{example}",
+    "statement_sha256": "62d075399ee7ffbf8f06c73fad3e4f3c51f51a175771f364a9ea62eace44358d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C10-routing",
+    "kind": "theorem",
+    "title": "First-exit law, masks and conservation",
+    "file": "sections/C10.tex",
+    "line": 19,
+    "literal_statement_tex": "\\begin{theorem}[First-exit law, masks and conservation]\\label{thm:C10-routing}\nFor every measurable destination $D$ and $y\\in B$,\n\\begin{align}\n \\rho_{n,y}(D)&=\\Prob_y^K(\\tau_B=n+1,\\ Y_{n+1}\\in D),\\label{eq:C10-first-exit}\\\\\n R_{B,L}(y,D)&=\\Prob_y^K(1\\le\\tau_B\\le L,\\ Y_{\\tau_B}\\in D),\\nonumber\\\\\n R_{B,\\infty}(y,D)&=\\Prob_y^K(\\tau_B<\\infty,\\ Y_{\\tau_B}\\in D).\\nonumber\n\\end{align}\nThe last two expressions mean disjoint unions over finite exit times; they never evaluate a path at an infinite index. Moreover,\n\\begin{align}\n R_{B,L}(y,Y)+q^L\\mathbf1(y)&=1,\\label{eq:C10-conservation}\\\\\n R_{B,\\infty}(y,Y)+\\Prob_y^K(\\tau_B=\\infty)&=1.\\nonumber\n\\end{align}\nEvery routing measure is supported on $B^c$, so restriction to $D$ equals restriction to $D\\setminus B$. Disjoint measurable destination masks have additive routing masses, including countable disjoint collections. The same identities hold after integrating against any initial probability supported on $B$.\n\\end{theorem}",
+    "statement_sha256": "4f8f728bef181775a2220b05d3cf38dc3c30091f7271d6481e4ef2b29a11962c",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "cor:C10-QSD-destination",
+    "kind": "corollary",
+    "title": "QSD destination law",
+    "file": "sections/C10.tex",
+    "line": 42,
+    "literal_statement_tex": "\\begin{corollary}[QSD destination law]\\label{cor:C10-QSD-destination}\nLet $\\zeta$ be a probability supported on $B$ with $\\zeta q=\\theta\\zeta$, $0<\\theta\\le1$. Put $a=\\zeta e$. Then\n\\[\n \\Prob_\\zeta^K(\\tau_B=n+1,Y_{n+1}\\in D)=\\theta^n a(D),\\qquad\n a(Y)=1-\\theta.\n\\]\nIf $\\theta<1$, exit occurs almost surely,\n\\begin{equation}\\label{eq:C10-QSD-destination}\n R_{B,\\infty}(\\zeta,D)=\\frac{a(D)}{1-\\theta},\\qquad\n R_{B,L}(\\zeta,D)=\\frac{1-\\theta^L}{1-\\theta}a(D),\n\\end{equation}\nand the exit destination is independent of the geometric exit time under this initial law. If $\\theta=1$, the integrated exit measure is zero and there is no conditional exit-destination law to obtain by division.\n\\end{corollary}",
+    "statement_sha256": "5ff851e30b2324888a6dbacd0401de1389ed255c81f99c3a63424d615feff24d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C10-restart",
+    "kind": "theorem",
+    "title": "Unconditional full-future first-exit restart",
+    "file": "sections/C10.tex",
+    "line": 73,
+    "literal_statement_tex": "\\begin{theorem}[Unconditional full-future first-exit restart]\\label{thm:C10-restart}\nFor $y\\in B$, measurable $D\\subseteq Y$ and measurable $F\\subseteq Y^\\N$,\n\\begin{equation}\\label{eq:C10-restart}\n \\Prob_y^K(\\tau_B=n+1,Y_{n+1}\\in D,\\Theta_{n+1}w\\in F)\n   =\\int_D\\Prob_z^K(F)\\,\\rho_{n,y}(\\dd z).\n\\end{equation}\nSumming all finite first-exit times gives the future submeasure\n\\begin{equation}\\label{eq:C10-infinite-restart}\n \\sum_{n\\ge0}\\Prob_y^K(\\tau_B=n+1,Y_{n+1}\\in D,\\Theta_{n+1}w\\in F)\n   =\\int_D\\Prob_z^K(F)\\,R_{B,\\infty}(y,\\dd z).\n\\end{equation}\nThus it is the canonical future kernel bound to the unnormalized arrival measure restricted to $D$. Its total mass is $R_{B,\\infty}(y,D)$.\n\\end{theorem}",
+    "statement_sha256": "184fd40bdd917e830d60d86b12b8f995c8d68623324be5d92c4e779b49085f28",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C10-occupation",
+    "kind": "theorem",
+    "title": "Occupation after a random entrance",
+    "file": "sections/C10.tex",
+    "line": 103,
+    "literal_statement_tex": "\\begin{theorem}[Occupation after a random entrance]\\label{thm:C10-occupation}\nIf $c'$ is the original almost-sure weak mode, then, almost surely on $E$, the whole-path empirical descriptor law for $h'$ converges to $\\nu'$. If $c'$ is instead the repository's bounded-continuous-test in-probability mode, then for every bounded continuous $f$ and $\\varepsilon>0$,\n\\begin{equation}\\label{eq:C10-inprob}\n \\Prob_y^K\\left(E\\cap\n \\left\\{\\abs{\\frac1T\\sum_{t<T}f(h'(Y_t))-\\int f\\,\\dd\\nu'}>\\varepsilon\\right\\}\\right)\n \\longrightarrow0.\n\\end{equation}\nIn this latter case, if $\\Prob_y^K(E)\\ge1-\\eta$, then for every $\\delta>0$ the whole-path deviation probability is eventually at most $\\eta+\\delta$. No corresponding implication is asserted for an arbitrary custom convergence predicate.\n\\end{theorem}",
+    "statement_sha256": "c4ae4394ff376f94f405d3e5eca385eac7abb9e64d6cd236b4f6e2e1d5d716b7",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C10-switch",
+    "kind": "theorem",
+    "title": "Scoped intervention-driven switching",
+    "file": "sections/C10.tex",
+    "line": 137,
+    "literal_statement_tex": "\\begin{theorem}[Scoped intervention-driven switching]\\label{thm:C10-switch}\nUnder the preceding assumptions, the original constitutive margin for $\\psi_B$ satisfies\n\\begin{equation}\\label{eq:C10-switch-margin}\n \\mathfrak m_{\\psi_B,J}(B_1)\\ge1-\\eta.\n\\end{equation}\nUnder the intervened law, the event of finite entry into $B'_0$ followed by permanent retention in $B'$ has probability at least $1-\\eta$ from every $y\\in B_1$. If the target mode is almost-sure weak, then, on this event up to a null set, whole-path target occupation also converges to $\\nu'$. When convergence-event measurability is not supplied by the descriptor topology, the combined event is understood through its almost-everywhere equality to the measurable routed event, equivalently with the source's outer-measure formulation. For the supported in-probability mode, \\eqref{eq:C10-inprob} and its $\\eta+\\delta$ bound apply.\n\nIf $\\eta<1$, these assumptions prove original uniform relative PR for $\\psi_B$. To conclude the original grounded confirmatory uniform PR predicate, additionally supply the original source confirmatory-GR certificate and a common same-protocol grounding factorization of $\\psi_B$ through the declared relevance map. A target confirmatory certificate is not required for this implication.\n\\end{theorem}",
+    "statement_sha256": "f7487d1e5251e30bf1a40787f9949919ba9ee5e884bde8bd1c3d14210c51d5af",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C10-switch",
+    "kind": "example",
+    "title": "Five-state strategic switching",
+    "file": "sections/C10.tex",
+    "line": 160,
+    "literal_statement_tex": "\\begin{example}[Five-state strategic switching]\\label{ex:C10-switch}\nConsider states $0,1,2,3,4$, with baseline transitions $0\\to1\\to4$, $2\\to3$, and absorbing $3,4$. The source region is $B=\\{0,1,4\\}$ with basin $B_0=\\{0,1\\}$; the target region and basin are $B'=B'_0=\\{2,3\\}$. Let the descriptor be true exactly at $3,4$. Both frozen specifications have target $\\delta_{\\mathrm{true}}$, but their physical regions are disjoint. Baseline paths from $B_0$ reach $4$ in at most two steps, and target paths reach $3$ in at most one step. These facts prove the original occupation clauses, while counting measure, distinct basin states and the region's true/false descriptor values verify the original gates.\n\nA full-switch intervention replaces the rows at $0,1$ by\n\\[\n 0\\longmapsto\\tfrac12\\delta_0+\\tfrac12\\delta_2,\\qquad\n 1\\longmapsto\\tfrac12\\delta_1+\\tfrac12\\delta_3,\n\\]\nand leaves other rows unchanged. The probability of still waiting in the initial source state after $n$ steps is $2^{-n}$, so the eventual target-routing mass is one. The exact source-survival effect from either basin state is therefore one. A partial-switch replacement instead sends $0$ to $(\\delta_4+\\delta_2)/2$ and $1$ to $(\\delta_4+\\delta_3)/2$. Its routing mass and survival effect are both $1/2$; the remaining mass stays at source state $4$.\n\nThese matrices admit the actual $\\alpha$--$P$--$U$ realization in which actions designate the next state, $P$ deterministically implements the chosen action and $U$ keeps the singleton strategic state. Only $\\alpha$ changes, so the world and update objects are literally fixed. The source formalizes the separate original GR certificates, typed intervention equalities, a conservative half-margin certificate and the actual successful-switch occupation. The exact full-margin calculation above follows from the displayed geometric recurrence; it is not mislabeled as the named half-margin theorem.\n\\end{example}",
+    "statement_sha256": "b97e8809dd6e6d3b8e8d1a7a5d43c5ab318a571d5baa1aa7d2017cd17eb840fb",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C10-exit-boundaries",
+    "kind": "example",
+    "title": "Routing, nonexit mass and failure of destination retention",
+    "file": "sections/C10.tex",
+    "line": 178,
+    "literal_statement_tex": "\\begin{example}[Routing, nonexit mass and failure of destination retention]\\label{ex:C10-exit-boundaries}\nThree finite models isolate different boundaries. In the first, $B=\\{b\\}$, the row at $b$ is\n$\\tfrac12\\delta_b+\\tfrac13\\delta_a+\\tfrac16\\delta_c$, and both outside states $a,c$ are absorbing. Then\n\\[\n \\rho_{n,b}(\\{a\\})=\\frac13\\,2^{-n},\\qquad\n R_L(b,\\{a\\})=\\frac23(1-2^{-L}),\\qquad\n R_\\infty(b,\\{a\\})=\\frac23.\n\\]\nThe one-step routing mass is $1/3$, the second-step increment is $1/6$, and the two-step routing mass is $1/2$. The complementary destination receives eventual mass $1/3$, so nonexit mass is zero.\n\nIn the second, $B=\\{d,b\\}$, $b$ is absorbing inside, $a$ is absorbing outside, and\n$K(d)=\\tfrac12\\delta_d+\\tfrac14\\delta_b+\\tfrac14\\delta_a$. Starting at $d$,\n\\[\n R_L(d,\\{a\\})=\\frac12(1-2^{-L}),\\qquad\n \\Prob_d(\\tau_B>L)=\\frac12+2^{-(L+1)}.\n\\]\nThus eventual exit and permanent nonexit each have probability $1/2$. The law $\\delta_b$ is a QSD with eigenvalue one; it has zero exit probability even though another point in the region leaks. The finite survival formula follows either by subtracting the exit sum from one or by separating paths still at $d$ from those already absorbed at $b$.\n\nIn the third, $B=\\{b,d\\}$ and the transitions are $b\\to b$, $d\\to a\\to c\\to c$. From $d$, arrival at outside destination $a$ has probability one, but $\\{a\\}$ is not invariant and the next transition leaves it with probability one. From $b$, the QSD $\\delta_b$ survives forever, while $d$ exits on its first transition. Each displayed matrix has the same actual next-state-action realization used above, so these are typed strategic-world countermodels. A destination-arrival calculation, a law-initialized QSD calculation and an all-state persistence certificate are distinct assertions.\n\\end{example}",
+    "statement_sha256": "20fe3e09c3548ec7e2ab9e56e7138ea3c534341dc42ea5415ab6e3acfa83cae9",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C11:grammar",
+    "kind": "definition",
+    "title": "Frozen atomic bank and partition grammar",
+    "file": "sections/C11.tex",
+    "line": 14,
+    "literal_statement_tex": "\\begin{definition}[Frozen atomic bank and partition grammar]\\label{def:C11:grammar}\nA finite atomic bank is a fixed collection of action and update patches with declared input masks and replacement kernels, with pairwise disjoint masks among distinct atoms of the same primitive. Compatible overlapping lists, introduced below, are a separate extension of this disjoint-bank interface. A partition grammar $\\Gamma$ consists of a finite component set $C$, nonempty pairwise disjoint atom sets $A_c$ whose union is the bank, and a predicate $\\operatorname{Allowed}_\\Gamma(D)$ on finite blocks $D\\subseteq C$. The empty block is allowed. No downward-closure assumption is imposed. The physical expansion of $D$ is\n\\[\n \\operatorname{expand}_\\Gamma(D)=\\bigcup_{c\\in D}A_c.\n\\]\nAn admitted block is a block together with its admission certificate.\n\\end{definition}",
+    "statement_sha256": "f84dc487423a4a9ee8209998fc378ff3af840f31ffbac1aa4459e0aafd734e82",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C11:assembly",
+    "kind": "proposition",
+    "title": "Assembly of overlapping patches",
+    "file": "sections/C11.tex",
+    "line": 32,
+    "literal_statement_tex": "\\begin{proposition}[Assembly of overlapping patches]\\label{prop:C11:assembly}\nLet $\\mathcal L$ be a finite list of pairwise compatible row patches. The fold of these patches is a Markov kernel. At a row covered by a patch $p\\in\\mathcal L$, its value is $Q_p$; outside every mask, its value is the original kernel. Consequently, the assembled kernel depends only on membership in $\\mathcal L$. It is unchanged by permutation, repeated copies, or reassociation of compatible unions. A single patch is idempotent without any assumption about other patches.\n\\end{proposition}",
+    "statement_sha256": "80b7bd8042e58d0946e99c65b162d2c091997ab7d6ba9277a7e10bbb9899e29d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C11:effecttransport",
+    "kind": "proposition",
+    "title": "Effect transport under exact realization",
+    "file": "sections/C11.tex",
+    "line": 51,
+    "literal_statement_tex": "\\begin{proposition}[Effect transport under exact realization]\\label{prop:C11:effecttransport}\nSuppose two admitted descriptions $D$ and $D'$ induce the same baseline and intervened path-law outputs for $\\psi$ at every $y\\in B_1$. Then $e_D=e_{D'}$ on $B_1$ and $\\kappa_D=\\kappa_{D'}$. Thus pointwise constitution and uniform constitution are preserved. If the baseline regime and all additional predicate data are also matched, the corresponding original PR predicates are preserved.\n\\end{proposition}",
+    "statement_sha256": "171484818b6531df2997109ea700a6deb3da5d5f7ed27d811fa43a1c078bb5c6",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C11:conditional",
+    "kind": "proposition",
+    "title": "Conditional-margin inequalities",
+    "file": "sections/C11.tex",
+    "line": 70,
+    "literal_statement_tex": "\\begin{proposition}[Conditional-margin inequalities]\\label{prop:C11:conditional}\nIf $e_\\alpha(y)\\le\\varepsilon$ for every $y\\in B_1$, then\n\\[\n \\inf_{B_1}e_{U\\mid\\alpha}\\ge\\kappa_{\\alpha U}-\\varepsilon.\n\\]\nThe analogous inequality holds with action and update interchanged. If both single effects vanish pointwise on $B_1$, the two conditional margins equal the joint margin. A positive joint margin therefore gives two positive conditional margins under pointwise singleton nullity.\n\\end{proposition}",
+    "statement_sha256": "046dc6b14297e7a3a40a2cd268af823c4387601e81e148b568968aa8d1b68a0f",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C11:minimal",
+    "kind": "definition",
+    "title": "Admitted minimality",
+    "file": "sections/C11.tex",
+    "line": 96,
+    "literal_statement_tex": "\\begin{definition}[Admitted minimality]\\label{def:C11:minimal}\nFor a positivity predicate $\\mathcal P(D)$, an admitted block $D$ is minimal positive if $\\mathcal P(D)$ holds and no strictly smaller \\emph{admitted} block $E\\subsetneq D$ is positive. It is least positive if $\\mathcal P(D)$ holds and $D$ is contained in every positive admitted block.\n\\end{definition}",
+    "statement_sha256": "a050046f4b4a0dc647a0fd6ff33e34aa79f6bb42db33dcbf2c54c35109f79e7d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C11:minimality",
+    "kind": "theorem",
+    "title": "Existence and transport of minimal blocks",
+    "file": "sections/C11.tex",
+    "line": 100,
+    "literal_statement_tex": "\\begin{theorem}[Existence and transport of minimal blocks]\\label{thm:C11:minimality}\nEvery positive admitted block in a finite grammar contains a minimal positive admitted subblock. No positivity monotonicity or downward closure of admission is needed. For admitted preorders $P,Q$, let $f:P\\to Q$ and fix $a\\in P$. Minimality at $a$ and $f(a)$ is equivalent if:\n\\begin{enumerate}\n\\item positivity agrees between $b$ and $f(b)$ for every $b\\le a$;\n\\item $b<a$ implies $f(b)<f(a)$;\n\\item every $c<f(a)$ is $f(b)$ for some $b<a$.\n\\end{enumerate}\nThese hypotheses concern the strict lower sets of the two selected elements; a global order isomorphism is sufficient but unnecessary.\n\\end{theorem}",
+    "statement_sha256": "5f61e9feeabc366492780bbb8506af594951636e4a5daac1995df6f35ff29ffe",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C12:finitecertificate",
+    "kind": "theorem",
+    "title": "Transport of a finite certificate",
+    "file": "sections/C12.tex",
+    "line": 23,
+    "literal_statement_tex": "\\begin{theorem}[Transport of a finite certificate]\\label{thm:C12:finitecertificate}\nSuppose $M,M^J$ and $\\widetilde M,\\widetilde M^{\\widetilde J}$ are two typed baseline--intervention pairs on the same state space. Each intervention is admitted in its own frozen family. Use the same $B,B_1,L,f$ and matching starts. Suppose their actual prefix laws satisfy, uniformly over the required starts,\n\\[\n \\TV(p_{L\\push}\\Prob_y^M,p_{L\\push}\\Prob_y^{\\widetilde M})\\le E_0,\n \\qquad\n \\TV(p_{L\\push}\\Prob_y^{M^J},p_{L\\push}\\Prob_y^{\\widetilde M^{\\widetilde J}})\\le E_J.\n\\]\nThe first inequality is required for every $y\\in B$ for survival, and both are required for every $y\\in B_1$ for the margin. If \\eqref{eq:C12:certificate} holds and $E_0+E_J<\\kappa$, then the approximate pair has a finite certificate with\n\\begin{equation}\\label{eq:C12:transport}\n \\widetilde\\eta=\\min\\{1,\\eta+E_0\\},\\qquad\n \\widetilde\\kappa=\\kappa-E_0-E_J>0.\n\\end{equation}\n\\end{theorem}",
+    "statement_sha256": "bc3344cb43b483a6b760d841961ab4a6137b969abcaf3a4bf874fd68dc21c549",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C12:primitiveTV",
+    "kind": "proposition",
+    "title": "Additive and product primitive bounds",
+    "file": "sections/C12.tex",
+    "line": 58,
+    "literal_statement_tex": "\\begin{proposition}[Additive and product primitive bounds]\\label{prop:C12:primitiveTV}\nAssume the source common-kernel measurability condition \\code{CountableOrCountablyGenerated} for each input/output pair $(Y,A)$, $(Y\\times A,X)$ and $((Y\\times A)\\times X,S)$. In particular, countably generated sigma-algebras on all three output spaces suffice. Then the actual induced kernels satisfy both\n\\begin{align}\n \\TV(K_M(y),K_N(y))&\\le b_{\\rm add}\n :=\\min\\{1,\\delta_\\alpha+\\delta_P+\\delta_U\\},\\label{eq:C12:add}\\\\\n \\TV(K_M(y),K_N(y))&\\le b_{\\rm prod}\n :=1-(1-\\delta_\\alpha)(1-\\delta_P)(1-\\delta_U).\n \\label{eq:C12:prod}\n\\end{align}\nConsequently either bound $b$ yields the actual $L$-transition prefix estimate\n\\begin{equation}\\label{eq:C12:prefixbudget}\n E(L,b)=1-(1-b)^L\\le \\min\\{1,Lb\\}.\n\\end{equation}\n\\end{proposition}",
+    "statement_sha256": "4b8c6aeb664099f26a85b4c135857da34bd8f1bb425b16fe8275e9e2d65be51b",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C12:metric",
+    "kind": "proposition",
+    "title": "Weighted sequential metric budget",
+    "file": "sections/C12.tex",
+    "line": 96,
+    "literal_statement_tex": "\\begin{proposition}[Weighted sequential metric budget]\\label{prop:C12:metric}\nFor $a,b>0$, equip $S\\times X$ with $d_{a,b}((s,x),(s',x'))=a\\,d_S(s,s')+b\\,d_X(x,x')$. There is a genuine coupling of the induced rows with expected cost at most\n\\begin{equation}\\label{eq:C12:metricbudget}\n a\\delta_U+(ac_{Ux}+b)\\delta_P+\n \\{ac_{Ua}+(ac_{Ux}+b)c_P\\}\\delta_\\alpha.\n\\end{equation}\nFor the usual maximum product metric, divide this bound by $\\min\\{a,b\\}$.\n\\end{proposition}",
+    "statement_sha256": "393e068e82ebd79b88c2cb52657411462ab2a8524db0949a4a0fc9af9661f01d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C12:horizons",
+    "kind": "proposition",
+    "title": "Zero horizon and a positive one-step certificate",
+    "file": "sections/C12.tex",
+    "line": 115,
+    "literal_statement_tex": "\\begin{proposition}[Zero horizon and a positive one-step certificate]\\label{prop:C12:horizons}\nAt a common point start, a zero-transition finite score is independent of the transition kernel. Consequently no positive finite constitutive certificate exists at $L=0$. A one-transition certificate can nevertheless have full margin one and baseline persistence error zero.\n\\end{proposition}",
+    "statement_sha256": "b30505c666a4799dceec4e6d8e476ae43f723d74997aefa1d83e71cb6f3591ee",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C13:product",
+    "kind": "theorem",
+    "title": "Dependent-history product bound",
+    "file": "sections/C13.tex",
+    "line": 24,
+    "literal_statement_tex": "\\begin{theorem}[Dependent-history product bound]\\label{thm:C13:product}\nFor every $n\\ge0$,\n\\begin{equation}\\label{eq:C13:product}\n \\TV(\\mu_n,\\widetilde\\mu_n)\n \\le1-(1-\\epsilon)\\prod_{t=0}^{n-1}(1-\\eta_t).\n\\end{equation}\n\\end{theorem}",
+    "statement_sha256": "6e074e86760c2fde0315f29e7a334cb7a257ec8031bbeb9f4e3efc66824d4660",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C13:localized",
+    "kind": "theorem",
+    "title": "Localized chronological bound",
+    "file": "sections/C13.tex",
+    "line": 53,
+    "literal_statement_tex": "\\begin{theorem}[Localized chronological bound]\\label{thm:C13:localized}\nIf $\\TV(\\mu_0,\\widetilde\\mu_0)\\le\\epsilon$, then\n\\begin{equation}\\label{eq:C13:localized}\n \\TV(\\mu_n,\\widetilde\\mu_n)\n \\le\\min\\left\\{1,\\epsilon+\\sum_{t<n}e_t\\right\\}.\n\\end{equation}\nIf $E_n\\subseteq H_n$ is a measurable good-history set, $\\eta_n,v_n\\in[0,1]$, the row defect is at most $\\eta_n$ on $E_n$, and $\\mu_n(E_n^c)\\le v_n$, one may take $e_n=\\eta_n+v_n$.\n\\end{theorem}",
+    "statement_sha256": "11a2db77f1af3b9a73ded68c8cac6abf284e8438568ac8e70a5834c2a196bf3a",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C14:duality",
+    "kind": "theorem",
+    "title": "Finite and first-moment duality",
+    "file": "sections/C14.tex",
+    "line": 21,
+    "literal_statement_tex": "\\begin{theorem}[Finite and first-moment duality]\\label{thm:C14:duality}\nOn a finite nonempty pseudometric space with all subsets measurable, every bound \\eqref{eq:C14:dual} with $c\\ge0$ admits a genuine coupling of cost at most $c$. More generally, if $Y$ is separable Borel pseudometric and $\\mu,\\nu$ have finite first moments about a point $y_*$, then\n\\begin{equation}\\label{eq:C14:KR}\n \\Wone(\\mu,\\nu)\n =\\sup_{f\\text{ bounded KR test}}\n \\left|\\int f\\,\\dd\\mu-\\int f\\,\\dd\\nu\\right|.\n\\end{equation}\nCompleteness of $Y$ is not required for this equality. The general statement identifies an infimum with a supremum; it does not assert that either is attained.\n\\end{theorem}",
+    "statement_sha256": "aee62fdadaf8b0adf9655c57cf824d9e7d502bff1b484cf51365a13d5b3d71ee",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C14:invariant",
+    "kind": "theorem",
+    "title": "Invariant law and geometric convergence",
+    "file": "sections/C14.tex",
+    "line": 72,
+    "literal_statement_tex": "\\begin{theorem}[Invariant law and geometric convergence]\\label{thm:C14:invariant}\nLet $Y$ be a nonempty complete separable Borel metric space, and let $K$ preserve $\\mathcal P_1(Y)$. If \\eqref{eq:C14:alllaws} holds with $0\\le\\rho<1$, then $K$ has a unique invariant law $\\pi$ in $\\mathcal P_1(Y)$. For every $\\mu\\in\\mathcal P_1(Y)$ and $n\\ge0$,\n\\begin{equation}\\label{eq:C14:geometric}\n \\Wone(\\mu K^n,\\pi)\\le\\rho^n\\Wone(\\mu,\\pi).\n\\end{equation}\n\\end{theorem}",
+    "statement_sha256": "af73c110a30f602d54b1ec5dba13b13b1eec484505d2653589b7e8b7790b3700",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:C15:factor",
+    "kind": "lemma",
+    "title": "Occupation factorization",
+    "file": "sections/C15.tex",
+    "line": 25,
+    "literal_statement_tex": "\\begin{lemma}[Occupation factorization]\\label{lem:C15:factor}\nIf $\\widehat\\nu_n\\to\\nu$ almost surely under an actual path law $\\Lambda$, then $L_h=\\nu$ almost surely and $\\psi(\\Lambda)=\\Phi(\\nu)$.\n\\end{lemma}",
+    "statement_sha256": "21ee5a32ff9414dbdaa23f5e208e6aaffbbf2882b06639f67499963f40092d21",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C15:margin",
+    "kind": "theorem",
+    "title": "Occupation-margin robustness",
+    "file": "sections/C15.tex",
+    "line": 77,
+    "literal_statement_tex": "\\begin{theorem}[Occupation-margin robustness]\\label{thm:C15:margin}\nWork on separable Borel metric state and descriptor spaces. Assume the four factorizations \\eqref{eq:C15:foura}--\\eqref{eq:C15:fourb}, the same nonempty comparison-start set in both models, and a common $L_h$-Lipschitz descriptor. Suppose $\\Phi$ has Lipschitz constant $L_\\Phi\\ge0$ for descriptor-law $\\Wone$, the two reference kernels contract with factors $\\rho_0,\\rho_J\\in[0,1)$, the actual baseline and treated row defects satisfy the dual bounds \\eqref{eq:C14:dual} with constants $\\delta_0,\\delta_J$, and all four invariant laws have finite first moments. Then the original margins satisfy\n\\begin{equation}\\label{eq:C15:margin}\n |\\widetilde\\kappa-\\kappa|\n \\le L_\\Phi L_h\n \\left(\\frac{\\delta_0}{1-\\rho_0}+\n       \\frac{\\delta_J}{1-\\rho_J}\\right).\n\\end{equation}\n\\end{theorem}",
+    "statement_sha256": "a8cadf8d7732b448c2b50625b7f5fb239d126fc595054fcb610310cc372c48c5",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C16:exact",
+    "kind": "theorem",
+    "title": "Exact quotient preservation",
+    "file": "sections/C16.tex",
+    "line": 35,
+    "literal_statement_tex": "\\begin{theorem}[Exact quotient preservation]\\label{thm:C16:exact}\nUnder the preceding certificate, Exact GR status is equivalent in the two representations. For every fine intervention label $\\ell$ and every start $y$, the corresponding constitutive effects are equal:\n\\[\n e_\\ell(y)=\\bar e_{e(\\ell)}(q(y)),\\qquad\n \\kappa_\\ell(B_1)=\\bar\\kappa_{e(\\ell)}(\\bar B_1).\n\\]\nConsequently strategic constitution, uniform strategic constitution and existence of such a witness in the matched frozen families are equivalent. Their conjunctions with Exact GR give equivalence of the corresponding frozen-family PR notions.\n\\end{theorem}",
+    "statement_sha256": "2c733d6d67ffcb397bcd34d5bbcb05c665bc901a29a733b45451e5c224151de6",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C16:geometric",
+    "kind": "theorem",
+    "title": "Projected-prefix bound",
+    "file": "sections/C16.tex",
+    "line": 65,
+    "literal_statement_tex": "\\begin{theorem}[Projected-prefix bound]\\label{thm:C16:geometric}\nUnder \\eqref{eq:C16:subkernel}, the $T$-transition canonical prefixes from matching starts satisfy\n\\begin{equation}\\label{eq:C16:prefix}\n \\TV\\left((q^{0:T})_\\push\\Law^K_y(Y_0,\\ldots,Y_T),\n               \\Law^{\\bar K}_{q(y)}(\\bar Y_0,\\ldots,\\bar Y_T)\\right)\n \\le1-(1-\\eta)^T.\n\\end{equation}\n\\end{theorem}",
+    "statement_sha256": "95d7cb23d38715fd3f188fe4305c8ee3225333fd32c5ca0050289134c1ea169b",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C16:nonstationary",
+    "kind": "theorem",
+    "title": "Nonstationary projected-history transport",
+    "file": "sections/C16.tex",
+    "line": 97,
+    "literal_statement_tex": "\\begin{theorem}[Nonstationary projected-history transport]\\label{thm:C16:nonstationary}\nFor the actual evolved laws,\n\\begin{equation}\\label{eq:C16:nonstationary}\n \\TV((q_n)_\\push\\mu_n,\\bar\\mu_n)\n \\le1-(1-\\epsilon)\\prod_{t<n}(1-\\eta_t).\n\\end{equation}\n\\end{theorem}",
+    "statement_sha256": "8aa993022c3de57c0cef5ebc73837a6d7a0bfb9fc4c89f2870e7235a7945331a",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C17-policy",
+    "kind": "definition",
+    "title": "Legal behavioral history policy",
+    "file": "sections/C17.tex",
+    "line": 9,
+    "literal_statement_tex": "\\begin{definition}[Legal behavioral history policy]\\label{def:C17-policy}\nAn observed history at time $t$ is\n\\[\n h_t=(y_0,c_0,y_1,\\ldots,c_{t-1},y_t).\n\\]\nA behavioral policy $\\sigma$ assigns a probability distribution $\\sigma_t(\\cdot\\mid h_t)$ supported on $C(y_t)$. The control $c_t$ is sampled from this distribution before $y_{t+1}$ is sampled from $Q^{c_t}(y_t,\\cdot)$. A deterministic history policy is the special case in which every control distribution is a point mass. A stationary deterministic policy is a map $\\pi:Y\\to C$ with $\\pi(y)\\in C(y)$.\n\\end{definition}",
+    "statement_sha256": "c5dd1dfd31b9cc5baae48464a255df5c34bc7fd73b0fa7213b7592530e4e5017",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C17-monitor-optimality",
+    "kind": "theorem",
+    "title": "Actual-law finite-horizon optimality",
+    "file": "sections/C17.tex",
+    "line": 50,
+    "literal_statement_tex": "\\begin{theorem}[Actual-law finite-horizon optimality]\\label{thm:C17-monitor-optimality}\nFix $N\\in\\N$ and a starting state $y$. Every legal real behavioral history policy satisfies\n\\[\n \\E_y^\\sigma r(Y_N,m_N)\\leq V_{N,0}(y,\\iota(y)).\n\\]\nThere is a deterministic history policy attaining equality. It can be chosen by reconstructing $m_t$ from the recorded controls and states and selecting a maximizer in \\eqref{eq:C17-monitor-bellman} with $N-t$ transitions remaining. The same constructed policy attains the integrated value for every initial distribution when its maximizing rule is defined at every initial state.\n\\end{theorem}",
+    "statement_sha256": "d9a07abccb5044c4aef21ca029babf345593c54190e81f38471b023f38e3ad71",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C18-filter",
+    "kind": "proposition",
+    "title": "Filtering identity including null words",
+    "file": "sections/C18.tex",
+    "line": 29,
+    "literal_statement_tex": "\\begin{proposition}[Filtering identity including null words]\\label{prop:C18-filter}\nFor every finite word $w$, the forward endpoint mass satisfies\n\\[\n f_w(z)=\\ell_t(b,w)b_w(z).\n\\]\nUnder a behavioral observation policy, the joint probability of $w$ and endpoint $z$ is\n\\[\n \\left[\\prod_{j<|w|}\\sigma_{t+j}(c_j\\mid w_{<j})\\right]\n \\ell_t(b,w)b_w(z).\n\\]\nConsequently, whenever the observed word has positive probability, $b_w$ is its actual conditional hidden-state distribution. A zero-likelihood word has zero mass at every hidden endpoint.\n\\end{proposition}",
+    "statement_sha256": "ce7258eda21c97dfe926cba2d10773e823434305ef2ccfafcdd62a533afb0b8d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C18-alpha",
+    "kind": "theorem",
+    "title": "Belief sufficiency and exact finite envelope",
+    "file": "sections/C18.tex",
+    "line": 67,
+    "literal_statement_tex": "\\begin{theorem}[Belief sufficiency and exact finite envelope]\\label{thm:C18-alpha}\nFor every belief $b$, time $t$, and finite horizon $k$,\n\\begin{equation}\\label{eq:C18-envelope}\n W_{k,t}(b)=\\max_{\\tau}b\\cdot\\alpha_{k,t}^{\\tau}.\n\\end{equation}\nEvery real behavioral observation policy has actual expected terminal reward at most this value. A deterministic observation tree attains it. As a function of $b$, $W_{k,t}$ is a finite maximum of linear functions and is therefore convex and linear on each tree's optimality cell.\n\\end{theorem}",
+    "statement_sha256": "3e291e0c5ad41e53bdba61532b3ffff1e79cef759d7c671a883ce58a36bb5961",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C19-flow",
+    "kind": "theorem",
+    "title": "Flow realization",
+    "file": "sections/C19.tex",
+    "line": 21,
+    "literal_statement_tex": "\\begin{theorem}[Flow realization]\\label{thm:C19-flow}\nEvery legal real behavioral history policy induces a flow satisfying \\eqref{eq:C19-flow-initial}--\\eqref{eq:C19-flow-legal}. Conversely, every real flow satisfying these constraints is realized by a legal time-dependent Markov policy. The realized policy has exactly the prescribed state and state--action marginals and therefore exactly the same values of all terminal and additive state--action objectives.\n\\end{theorem}",
+    "statement_sha256": "252c2d239e93aaa211f5277f48748232559b44dcca148cd04425793f415df527",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C19-risk-optimality",
+    "kind": "theorem",
+    "title": "Risk-constrained actual-policy optimization",
+    "file": "sections/C19.tex",
+    "line": 55,
+    "literal_statement_tex": "\\begin{theorem}[Risk-constrained actual-policy optimization]\\label{thm:C19-risk-optimality}\nFor the finite rational data in \\eqref{eq:C19-risk-lp}, the exact solver either proves that no legal real behavioral history policy satisfies the risk budget, or returns a rational flow whose reconstructed policy satisfies the budget and attains an objective at least as large as that of every feasible real behavioral history policy.\n\\end{theorem}",
+    "statement_sha256": "3a903023cad06b77d6d5e05ad1a722c38d29e1b97e8280390f1291d41f05606e",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C19-mixed-risk",
+    "kind": "example",
+    "title": "A genuinely mixed risk optimum",
+    "file": "sections/C19.tex",
+    "line": 63,
+    "literal_statement_tex": "\\begin{example}[A genuinely mixed risk optimum]\\label{ex:C19-mixed-risk}\nThere are three states: an initial state $0$, absorbing success $1$, and absorbing danger $2$. The safe control has row $(1/5,4/5,0)$ at state $0$, while the risky control has row $(0,9/10,1/10)$. If the risky control is selected with probability $p$, one-step success and danger probabilities are\n\\[\n s(p)=\\frac45+\\frac{p}{10},\\qquad d(p)=\\frac{p}{10}.\n\\]\nThe risk budget $d(p)\\leq1/20$ is equivalent to $p\\leq1/2$. Hence $p=1/2$ attains success $17/20$, and every feasible real mixture has success at most $17/20$. Selecting the risky control with probability one is infeasible. These are actual event probabilities in \\src{PermanssonResearch/ReverseSolver/FlowRiskWitness.lean}{actual_half_attains}, \\src{PermanssonResearch/ReverseSolver/FlowRiskWitness.lean}{all_actual_feasible_success_le}, and \\src{PermanssonResearch/ReverseSolver/FlowRiskWitness.lean}{full_risky_choice_is_infeasible}.\n\\end{example}",
+    "statement_sha256": "6c4bb5b048367b2fb15911380df4a983330cb0795699e456a1367ca80fc7dd37",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C19-infinite-safety",
+    "kind": "theorem",
+    "title": "Optimal infinite safety",
+    "file": "sections/C19.tex",
+    "line": 100,
+    "literal_statement_tex": "\\begin{theorem}[Optimal infinite safety]\\label{thm:C19-infinite-safety}\nThere is one legal deterministic stationary policy $\\pi^*$ such that, simultaneously for every starting state $y$,\n\\begin{equation}\\label{eq:C19-infinite-optimum}\n \\Prob_y^{\\pi^*}(A_\\infty)\n =v_\\infty(y)\n =\\sup_\\sigma\\Prob_y^\\sigma(A_\\infty),\n\\end{equation}\nwhere the supremum ranges over all legal real behavioral full-history policies. The value is the greatest $[0,1]$-valued fixed point of the operator in \\eqref{eq:C19-safety-bellman}.\n\\end{theorem}",
+    "statement_sha256": "48d36f1962867309939059973a580bf963b3a7a0952cb02508fbc683c7c08a07",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C20-absorption",
+    "kind": "theorem",
+    "title": "Total exact absorption certificate",
+    "file": "sections/C20.tex",
+    "line": 34,
+    "literal_statement_tex": "\\begin{theorem}[Total exact absorption certificate]\\label{thm:C20-absorption}\nThe Cramer construction satisfies every equation in \\eqref{eq:C20-dirichlet}, has $0\\leq a_C(y)\\leq1$, and satisfies $\\sum_Ca_C(y)=1$ for every state. Its complete independently defined Dirichlet checker accepts every valid nonempty rational stochastic matrix. The resulting weights equal the actual class-selection probabilities under the canonical and corresponding typed infinite path laws.\n\\end{theorem}",
+    "statement_sha256": "2d71ccba5be2c200427a93de0a6fdf91ba3041a79385c664b17a060e9a64114e",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C20-stationary",
+    "kind": "theorem",
+    "title": "Total stationary family and native equality",
+    "file": "sections/C20.tex",
+    "line": 54,
+    "literal_statement_tex": "\\begin{theorem}[Total stationary family and native equality]\\label{thm:C20-stationary}\nEvery nonempty rational stochastic matrix has a canonically enumerated, duplicate-free list of all its bottom classes and a rational stationary probability $\\pi_C$ for each class. The complete stationary-family checker accepts the constructed list. Each accepted reference class probability equals the independently defined native stationary probability of the corresponding communicating class of the typed model.\n\\end{theorem}",
+    "statement_sha256": "f1914e878ab33b57f5b814ccd5aaeebac9d7464916912f0faf186bf1d8599474",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C20-original-margin",
+    "kind": "theorem",
+    "title": "Computed frozen-menu margin equals the original margin",
+    "file": "sections/C20.tex",
+    "line": 80,
+    "literal_statement_tex": "\\begin{theorem}[Computed frozen-menu margin equals the original margin]\\label{thm:C20-original-margin}\nAssume the typed realization, the descriptor correspondence, and a bijective representation of the entire supplied original comparison set. Then the exact rational margin in \\eqref{eq:C20-original-margin} equals the unmodified original constitutive margin of the corresponding listed intervention. A maximizing index selected from the finite menu attains a margin at least as large as that of every other listed intervention.\n\\end{theorem}",
+    "statement_sha256": "831a136bb24dc1467bae3d06e37a39056064c7346d3cf2965d6abb10cef7a0b1",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C21-exact-objective",
+    "kind": "proposition",
+    "title": "Exact nonlinear expectation",
+    "file": "sections/C21.tex",
+    "line": 26,
+    "literal_statement_tex": "\\begin{proposition}[Exact nonlinear expectation]\\label{prop:C21-exact-objective}\nFor an exact class-functional interface,\n\\begin{equation}\\label{eq:C21-rational-objective}\n J_F(Q,y)=\\sum_C a_C(y)f(Q,C),\n\\end{equation}\nand the right-hand side is rational. The composed path random variable is integrable. No global measurability assumption on an otherwise arbitrary $F$ over the entire space $\\mathcal P(H)$ is needed for this finite-class assertion.\n\\end{proposition}",
+    "statement_sha256": "acf1655a13df083e36bcfc9eff6136e425eca437e8066e376d644b67c47c0ca4",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C21-stationary-optimum",
+    "kind": "theorem",
+    "title": "Attained deterministic stationary optimum",
+    "file": "sections/C21.tex",
+    "line": 52,
+    "literal_statement_tex": "\\begin{theorem}[Attained deterministic stationary optimum]\\label{thm:C21-stationary-optimum}\nFor a fixed starting state $y_0$ and an exact class-functional interface, the rational enumeration of $\\Pi_{\\rm ds}$ returns a policy $\\pi^*$ satisfying\n\\[\n J_F(Q^{\\pi^*},y_0)=\\max_{\\pi\\in\\Pi_{\\rm ds}}J_F(Q^\\pi,y_0).\n\\]\nThe maximum concerns the actual expected functional of the actual infinite-path occupation limit. It is attained by the selected policy, rather than only by a formal maximum of certificate fields.\n\\end{theorem}",
+    "statement_sha256": "92f9913c8deb6aa7cf0d2ca9ae65651aeb2b5b503904a290cdf80881b32f6ffb",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C21-nonlinear-mixture",
+    "kind": "example",
+    "title": "Expectation of a score is not score of an average law",
+    "file": "sections/C21.tex",
+    "line": 79,
+    "literal_statement_tex": "\\begin{example}[Expectation of a score is not score of an average law]\\label{ex:C21-nonlinear-mixture}\nConsider two absorbing physical states with descriptor values $0$ and $1$, and start with probability $1/2$ at each. The actual occupation limit is $\\delta_0$ or $\\delta_1$, each with probability $1/2$. Therefore\n\\[\n \\E F(\\nu_\\infty)=\\tfrac12\\cdot\\tfrac13+\\tfrac12\\cdot\\tfrac23=\\tfrac12,\n\\]\nwhile\n\\[\n F(\\E\\nu_\\infty)=F(\\tfrac12\\delta_0+\\tfrac12\\delta_1)=\\tfrac56.\n\\]\nBoth calculations are exact. The discrepancy is not a sampling error or a failure of occupation convergence; every path has a particularly simple limit. It is the nonlinear order of evaluation.\n\\end{example}",
+    "statement_sha256": "14710a15420c208adfd4b22d474f9368a320b09eda57e0f750be4ff7d4e00f0c",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C22-rectangular",
+    "kind": "theorem",
+    "title": "Actual rectangular saddle bounds",
+    "file": "sections/C22.tex",
+    "line": 31,
+    "literal_statement_tex": "\\begin{theorem}[Actual rectangular saddle bounds]\\label{thm:C22-rectangular}\nFor every finite horizon there are deterministic chronological selectors $\\sigma^*$ and $\\eta^*$ such that, for every legal real behavioral controller $\\sigma$, every legal real behavioral Nature strategy $\\eta$, and every initial state $y$,\n\\begin{equation}\\label{eq:C22-saddle}\n \\E_y^{\\sigma,\\eta^*}r(Y_N)\n \\leq W_{N,0}(y)\n \\leq\\E_y^{\\sigma^*,\\eta}r(Y_N),\n\\end{equation}\nwith equality when the two selectors are paired. Here $\\eta^*$ observes the realized control at every stage, as prescribed by the game.\n\\end{theorem}",
+    "statement_sha256": "609c2ce882e449c1052a4caa30940a3fdba5caffc15ae896e2c6b6679e61a9bb",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C22-commitment",
+    "kind": "example",
+    "title": "Two-stage commitment changes survival",
+    "file": "sections/C22.tex",
+    "line": 47,
+    "literal_statement_tex": "\\begin{example}[Two-stage commitment changes survival]\\label{ex:C22-commitment}\nLet $\\theta\\in\\{0,1\\}$ and let the stage flag be $s\\in\\{0,1\\}$. The survival probability at a stage is $1/10$ if $\\theta=s$ and $9/10$ otherwise. Conditional on the chosen stage parameters, the two survival observations have the explicit product law\n\\[\n p_{\\theta_0,\\theta_1}(b_0,b_1)\n =p_0^{b_0}(1-p_0)^{1-b_0}\n  p_1^{b_1}(1-p_1)^{1-b_1}.\n\\]\nIf $\\theta_0=\\theta_1$, survival of both stages has probability $(1/10)(9/10)=9/100$ for either committed model. If Nature can reselect, it chooses $\\theta_0=0,\\theta_1=1$, giving probability $1/100$. Every stage has conditional survival probability at least $1/10$, so no behavioral reselection can lower the two-stage survival probability below $1/100$; the stated selector attains that lower bound.\n\\end{example}",
+    "statement_sha256": "50f0df9b1942df57bb29fe7a59a63e54fb27f1118d10ff941f2f41c17fe9eea8",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C22-private",
+    "kind": "theorem",
+    "title": "Exact private randomized optimum",
+    "file": "sections/C22.tex",
+    "line": 81,
+    "literal_statement_tex": "\\begin{theorem}[Exact private randomized optimum]\\label{thm:C22-private}\nThe finite rational stage solver returns rational $p^*$ and rational $z^*$ with\n\\[\n z^*=v(p^*)=\\max_{p\\in\\Delta(C)}v(p),\n\\]\nwhere the maximum compares against all real control distributions. Under the actual stage law, every behavioral Nature row gives expected payoff at least $z^*$, and a pure Nature choice attains $z^*$.\n\\end{theorem}",
+    "statement_sha256": "c3c7b4692b59d2d0cb9cebabcac9fcdec63e40eabb6106215139d099aa2ef90a",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C22-private-matching",
+    "kind": "example",
+    "title": "Private matching and observed-control response",
+    "file": "sections/C22.tex",
+    "line": 95,
+    "literal_statement_tex": "\\begin{example}[Private matching and observed-control response]\\label{ex:C22-private-matching}\nLet $C=\\Theta=\\{0,1\\}$ and $q(\\theta,c)=\\ind{\\theta=c}$. A deterministic control has worst-case payoff zero. For a mixture with $p(1)=p$, the private guarantee is $\\min(p,1-p)$, maximized at $p=1/2$ with value $1/2$. If Nature observes the realized control before responding, it chooses $\\theta=1-c$ and the payoff is zero regardless of the announced mixture. Thus private randomization raises the guarantee only in the information structure that protects its realized draw.\n\\end{example}",
+    "statement_sha256": "f8d44d7546a753d03094f85549ac9a197eb18fbd98d9421667aa7948ba85869c",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C23-performance",
+    "kind": "theorem",
+    "title": "Full-history discounted performance identity",
+    "file": "sections/C23.tex",
+    "line": 21,
+    "literal_statement_tex": "\\begin{theorem}[Full-history discounted performance identity]\\label{thm:C23-performance}\nFor every initial probability row $\\mu$ and every nonanticipating real behavioral policy $\\sigma$,\n\\begin{equation}\\label{eq:C23-performance}\n \\E_\\mu^\\sigma\\sum_{t\\geq0}\\beta^t r(Y_t,A_t,B_t)\n +\\sum_{t\\geq0}\\beta^t\\E_\\mu^\\sigma\\ell_V(Y_t,A_t)\n =\\sum_y\\mu(y)V(y).\n\\end{equation}\nIf $\\mathcal QV(y,a)\\leq V(y)$ for every state and action, the candidate value bounds the payoff of every such policy. If a policy $\\pi$ averages $\\mathcal QV$ to $V$ at every allowed history, then $\\pi$ attains the bound for every initial row.\n\\end{theorem}",
+    "statement_sha256": "c0e8821846290d5957a67d5583518ab1344acdb76b20ecc0612b92b7ffb79517",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "cor:C23-X1-full-history",
+    "kind": "corollary",
+    "title": "X1 exact full-history identity",
+    "file": "sections/C23.tex",
+    "line": 97,
+    "literal_statement_tex": "\\begin{corollary}[X1 exact full-history identity]\\label{cor:C23-X1-full-history}\nFor both players, either declared update mode, every initial probability row on all eighteen states, and every allowed real behavioral history deviation,\n\\begin{equation}\\label{eq:C23-X1-full-history}\n J_i(\\sigma;\\pi,\\mu)=\\mu V_i-\n \\frac9{211}\\E_\\mu^{\\sigma,\\pi}\\sum_{t\\geq0}\n       \\left(\\frac9{10}\\right)^t\\ind{X_t=0,A_{i,t}=1}.\n\\end{equation}\nThe candidate $\\pi$ attains $\\mu V_i$, and every such deviation has payoff at most that value.\n\\end{corollary}",
+    "statement_sha256": "ae197d67eba55dc5a727d34670e09aab11443e4aadeba04c52e2664db409cf61",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C24-product",
+    "kind": "proposition",
+    "title": "Measurable finite-product realization",
+    "file": "sections/C24.tex",
+    "line": 26,
+    "literal_statement_tex": "\\begin{proposition}[Measurable finite-product realization]\\label{prop:C24-product}\nThe finite products in \\eqref{eq:C24-products} define measurable Markov kernels, and \\eqref{eq:C24-induced} is their actual strategic-world composition on every measurable event. The construction agrees with the finite atomic version when all coordinate spaces are finite with measurable singletons.\n\\end{proposition}",
+    "statement_sha256": "09f2be6ccd2ddadf50f348965be335db6da9e0d50e4ecd6a8e8839ba7554eb27",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C24-matched",
+    "kind": "theorem",
+    "title": "Matched measurable two-player path and margin recovery",
+    "file": "sections/C24.tex",
+    "line": 42,
+    "literal_statement_tex": "\\begin{theorem}[Matched measurable two-player path and margin recovery]\\label{thm:C24-matched}\nThe two-player conditional-product reconstruction intertwines the actual kernels on every measurable event. For every initial probability law, it maps the entire original canonical path law to the binary model's path law. This holds for the constructed matched closed-loop intervention and for every admitted matched open-loop intervention. If the target comparison set is exactly the image of the entire source $B_1$, and the source whole-path property is the pullback of the target property, the original constitutive margins are equal.\n\\end{theorem}",
+    "statement_sha256": "dc8bdfef1a5ef195594e7b4089eb61087968d0c448df9f048f18edabe271f026",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C24-row-history",
+    "kind": "proposition",
+    "title": "Row autonomy if and only if history autonomy",
+    "file": "sections/C24.tex",
+    "line": 67,
+    "literal_statement_tex": "\\begin{proposition}[Row autonomy if and only if history autonomy]\\label{prop:C24-row-history}\nEquation~\\eqref{eq:C24-row-autonomy} holds if and only if, at every finite observed state history and for every measurable behavioral control kernel whose row there is supported on the current legal menu, the model-specified next-key row equals $L$ of the current key. This row is defined by integrating $K$ against the control row even at a history of probability zero; it is not an arbitrary version of a conditional distribution on such a history. The same single $L$ is used at every state and time.\n\\end{proposition}",
+    "statement_sha256": "667573a43cc9ed38b0e12430de05f89894980c83044a4763e0059b2a1e8ab576",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C24-autonomy",
+    "kind": "theorem",
+    "title": "Autonomous anchor path-law equality",
+    "file": "sections/C24.tex",
+    "line": 98,
+    "literal_statement_tex": "\\begin{theorem}[Autonomous anchor path-law equality]\\label{thm:C24-autonomy}\nUnder common exogeneity, strict factorizations \\eqref{eq:C24-strict}, and the all-time baseline primitive agreements just stated, the two open-loop models formed with the same arbitrary stationary treated player-one replacement and anchors $a,b$ have identical entire path laws from the supplied initial probability. In the measurable version, the common, private-state, world, and opponent-action spaces have the Standard Borel hypotheses specified by the source, and the factor kernels are Markov. The finite version uses agreement on the corresponding baseline-reachable supports.\n\\end{theorem}",
+    "statement_sha256": "38e1e5c9d9a794b11c9cd35d2acb1fe3b509d2325870bfe682a6e316d740ef61",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C24-legal-fibre",
+    "kind": "proposition",
+    "title": "Finite legal-fibre criterion",
+    "file": "sections/C24.tex",
+    "line": 127,
+    "literal_statement_tex": "\\begin{proposition}[Finite legal-fibre criterion]\\label{prop:C24-legal-fibre}\nLet $Y,Q,A$ be finite, let $q$ be surjective, and use the discrete measurable structures. A legal key-based action kernel exists if and only if $F(k)\\neq\\varnothing$ for every $k$. When the action set is ordered, choosing the least member of each fibre gives a canonical deterministic legal kernel. For the strict opponent key $(s_0,s_2)$, this supplies the corresponding feasible strict-anchor action construction when the remaining coordinates are nonempty.\n\\end{proposition}",
+    "statement_sha256": "9ceb1585630d289ba7d96095a82a871ef93a1dde317525a9b0315055577bef4a",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C25-identification",
+    "kind": "theorem",
+    "title": "Finite mediation identification on used support",
+    "file": "sections/C25.tex",
+    "line": 56,
+    "literal_statement_tex": "\\begin{theorem}[Finite mediation identification on used support]\\label{thm:C25-identification}\nIn the explicit product-assignment/noise structural model, assume \\eqref{eq:C25-assignment-support} and \\eqref{eq:C25-outcome-support}. Then\n\\begin{equation}\\label{eq:C25-identification}\n N(t,t')=\\sum_cp(c)\\sum_m\n \\E[Y\\mid C=c,T=t,M=m]\n P(M=m\\mid C=c,T=t').\n\\end{equation}\nValues assigned to unused zero-probability conditional cells do not affect the result.\n\\end{theorem}",
+    "statement_sha256": "c43719d9a73241406d882688e9c3ad12a66a8dd530b86628c845d7defdfb1fec",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C25-nonidentification",
+    "kind": "proposition",
+    "title": "Finite observational nonidentification",
+    "file": "sections/C25.tex",
+    "line": 115,
+    "literal_statement_tex": "\\begin{proposition}[Finite observational nonidentification]\\label{prop:C25-nonidentification}\nThere exist two finite structural causal models satisfying the declared modular form and having the same full observational distribution but different responses to a specified joint intervention. In the displayed pair, the missing cross-treatment mediator cell prevents the support condition needed for the corresponding nested identification formula.\n\\end{proposition}",
+    "statement_sha256": "cea8497897f9e8e97a78363c2f3eb32b549da37c5873a047b5e2d3eeb5c2d70d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C26:detection",
+    "kind": "theorem",
+    "title": "Source-scoped finite detection and nesting",
+    "file": "sections/C26.tex",
+    "line": 63,
+    "literal_statement_tex": "\\begin{theorem}[Source-scoped finite detection and nesting]\\label{thm:C26:detection}\nFor the canonical direct-source matrix $A_{N,L}$ and its exact boundary-flat dictionary, a strict negative complete test supported inside $(0,L)$ yields a nonzero $u\\in V_N$ with $u^*A_{N,L}u<0$ for some $N\\ge2$. The complete-detector input of the earlier detection paper supplies such a test from a hypothetical off-critical zero. Centered zero extension from $N$ to any $M\\ge N$ preserves every centered moment, the physical test, the Euclidean norm and the exact quadratic value. Thus one bad size at a fixed aperture gives an infinite bad tail.\n\\end{theorem}",
+    "statement_sha256": "19ca25c167b2d5add9ab33cafb835eab9e66605d445f325d0e0d9ea1984f8a0a",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:periodic-original",
+    "kind": "example",
+    "title": "Periodic Exact GR",
+    "file": "sections/C27.tex",
+    "line": 6,
+    "literal_statement_tex": "\\begin{example}[Periodic Exact GR]\\label{ex:periodic-original}\nTake $S=X=A=\\{0,1\\}$, all actions feasible, and deterministic primitives\n\\[\n A_t=S_t,\\qquad X_{t+1}=1-A_t,\\qquad S_{t+1}=1-S_t.\n\\]\nLet $B=B_0=\\{(0,0),(1,1)\\}$, $h=\\id_Y$, reference measure be counting measure, and $\\nu=\\tfrac12\\delta_{(0,0)}+\\tfrac12\\delta_{(1,1)}$. With almost-sure weak occupation convergence, this is an Exact GR.\n\\end{example}",
+    "statement_sha256": "0880f89b28d7f218d49d8e642d85f9555ca36e6c26f91a915048cc7243824d5b",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:bernoulli-factorization",
+    "kind": "example",
+    "title": "The original stochastic factorization witness",
+    "file": "sections/C27.tex",
+    "line": 26,
+    "literal_statement_tex": "\\begin{example}[The original stochastic factorization witness]\\label{ex:bernoulli-factorization}\nLet $S=\\{\\star\\}$ and $A=X=\\{0,1\\}$. In model $M_A$, the action is always $0$ and the world ignores it, drawing a fair bit. In model $M_B$, the action is a fair bit and the next world equals the action. Both use the unique strategic update. Both baseline kernels send every state to the fair world law. Let $B=B_0=Y$, $B_1=Y$, $h(\\star,x)=x$, and $\\nu$ be the fair law. Each model is an Exact GR under the actual almost-sure occupation limit. Replace action selection by the constant action $0$ in each model. For the fixed path property\n\\[\n \\psi(P)=P\\{w:X_1(w)=1\\},\n\\]\nthe constitutive effect is $0$ in $M_A$ and $1/2$ in $M_B$, at every start.\n\\end{example}",
+    "statement_sha256": "7e0cda723ae7a8c6a99d31502b43c5da3f32ea05277ccd46e3525d5a03773088",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:qsd-uniform",
+    "kind": "counterexample",
+    "title": "An eigenmeasure does not give uniform persistence",
+    "file": "sections/C27.tex",
+    "line": 42,
+    "literal_statement_tex": "\\begin{counterexample}[An eigenmeasure does not give uniform persistence]\\label{ex:qsd-uniform}\nOn $X=\\{0,1,2\\}$ let $0\\mapsto0$, $1\\mapsto2$, and $2\\mapsto2$ deterministically. Put $B=\\{0,1\\}$. Then $\\rho=\\delta_0$ satisfies $\\rho K_B=\\rho$, but $K(1,B)=0$. Consequently even the length-one, zero-error uniform finite-persistence requirement fails on $B$.\n\\end{counterexample}",
+    "statement_sha256": "ec2b796b72707ac4375a19fedab13879f7181855a15d27ee3cb14310cc385801",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "con:economic-witness",
+    "kind": "construction",
+    "title": "Three-world restraint model",
+    "file": "sections/C27.tex",
+    "line": 55,
+    "literal_statement_tex": "\\begin{construction}[Three-world restraint model]\\label{con:economic-witness}\nLet $S=\\{\\star\\}$, $X=\\{0,1,2\\}$, and $A=\\{0,1\\}^2$. Worlds $0,1$ are functioning resource conditions; world $2$ is absorbing. If the current world is functioning and both players choose $0$, the next world is a fair draw from $\\{0,1\\}$. Otherwise the next world is $2$. Strategic update is trivial. The baseline action is $(0,0)$ at every state. Player $i$ receives\n\\[\n r_i(x,a)=\\begin{cases}1+a_i,&x\\ne2,\\\\0,&x=2,\\end{cases}\n \\qquad \\beta=\\frac34.\n\\]\nFix $B=B_0=B_1=\\{(\\star,0),(\\star,1)\\}$, counting reference measure, global world descriptor and relevance $h=g=\\operatorname{pr}_X$, and target $\\nu=(\\delta_0+\\delta_1)/2$. The admitted intervention replaces the joint action by $(1,0)$ and leaves both $P$ and $U$ fixed. The property is the probability of remaining in $B$ forever.\n\\end{construction}",
+    "statement_sha256": "801346c0f463578f7f06ac6f8b21f8f2c83826d0cd2b29d9d84c3f6c2923a8bf",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:economic-full",
+    "kind": "theorem",
+    "title": "Incentives, occupation, and original uniform constitution",
+    "file": "sections/C27.tex",
+    "line": 64,
+    "literal_statement_tex": "\\begin{theorem}[Incentives, occupation, and original uniform constitution]\\label{thm:economic-full}\nFor Construction~\\ref{con:economic-witness}, baseline restraint is optimal for each player against every nonanticipating behavioral history deviation when the other player restrains. The baseline is an original confirmatory Exact GR, and the declared intervention gives an original grounded confirmatory uniform PR with constitutive margin exactly $1$.\n\\end{theorem}",
+    "statement_sha256": "a04cacfc9ea835dad06abab528a52ffdbdfc69127118a6afbe4b9d83f3329015",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:confirmatory-pipeline",
+    "kind": "definition",
+    "title": "A frozen confirmatory pipeline",
+    "file": "sections/C28.tex",
+    "line": 6,
+    "literal_statement_tex": "\\begin{definition}[A frozen confirmatory pipeline]\\label{def:confirmatory-pipeline}\nA confirmatory regime claim consists of three linked layers:\n\\begin{enumerate}\n\\item the mathematical process and predicate: typed primitives, canonical path law, regime specification and constitutive comparison;\n\\item frozen substantive semantics: state sufficiency, relevance, region, descriptor, property, comparison set, component grammar, intervention, and any transport map;\n\\item empirical justification: evidence provenance, observation model, intervention support, identifying restrictions, model set, statistical uncertainty, and selection and stopping rules.\n\\end{enumerate}\nThe complete choice is assigned one pipeline identity. Changing a semantic choice after seeing the result changes the pipeline, even when the implementation and numerical data remain identical.\n\\end{definition}",
+    "statement_sha256": "a2782ad6a26b6cf06b3b23a70a9f1042712f1a917e9aa793eb88123f38b5fb0c",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:identified-constitution",
+    "kind": "definition",
+    "title": "Identified-set constitution",
+    "file": "sections/C28.tex",
+    "line": 20,
+    "literal_statement_tex": "\\begin{definition}[Identified-set constitution]\\label{def:identified-constitution}\nLet $\\mathcal M$ be nonempty and contain every model admitted by the frozen evidence and identifying restrictions, and let the comparison set $B_1$ be nonempty. Each $m\\in\\mathcal M$ must interpret the same property, intervention labels, relevance and comparison domain, directly or through predeclared compatible maps. Write\n\\[\n \\Delta_m(y)=d_\\psi\\bigl(\\psi(\\Prob_y^{K_m}),\n                              \\psi(\\Prob_y^{K_m^J})\\bigr),\\qquad\n \\kappa_{\\mathcal M}=\\inf_{m\\in\\mathcal M}\\inf_{y\\in B_1}\\Delta_m(y).\n\\]\nRobust pointwise constitution requires $\\Delta_m(y)>0$ for every $m,y$. Uniform identified-set constitution requires $\\kappa_{\\mathcal M}>0$. When $\\psi$ is real-valued, robust direction is a separate claim about the sign of $\\psi(\\Prob_y^{K_m^J})-\\psi(\\Prob_y^{K_m})$.\n\\end{definition}",
+    "statement_sha256": "0bf1863109c22f5b2fb121e506bd61c1d3f7caa26a33443e825f969319028439",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:modelset-distinction",
+    "kind": "proposition",
+    "title": "Three distinct model-set conclusions",
+    "file": "sections/C28.tex",
+    "line": 30,
+    "literal_statement_tex": "\\begin{proposition}[Three distinct model-set conclusions]\\label{prop:modelset-distinction}\nRobust pointwise constitution does not imply a uniform positive gap. Nonzero effects throughout an identified set do not imply a common direction. If a model in the set gives zero effect at one admitted comparison state, robust pointwise constitution for that fixed protocol fails.\n\\end{proposition}",
+    "statement_sha256": "c962ed87da9d7729f41cb389f96c567edc2b2eb0e2fc63f8decd753485e9177d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:outer-certificate",
+    "kind": "theorem",
+    "title": "A simultaneous outer-set certificate",
+    "file": "sections/C28.tex",
+    "line": 39,
+    "literal_statement_tex": "\\begin{theorem}[A simultaneous outer-set certificate]\\label{thm:outer-certificate}\nLet $0\\le\\alpha\\le1$, and suppose a nonempty random set $\\mathcal C_n$ jointly contains the true structural and statistical object with probability at least $1-\\alpha$. The object includes any selected model, comparison state, intervention, endpoint and stopping rule actually used. Suppose the coverage event is measurable and every element of $\\mathcal C_n$ satisfies the independently required regime and admissibility gates. If a measurable reported lower bound $L_n$ obeys\n\\[\n L_n\\le\\inf_{c\\in\\mathcal C_n}\\Delta_c,\n\\]\nthen the procedure that reports a positive constitutive gap only when $L_n>0$ makes a false positive gap claim with probability at most $\\alpha$. If the valid outer set contains an admissible zero-effect element, it cannot yield a strictly positive lower bound by this rule.\n\\end{theorem}",
+    "statement_sha256": "87fb1dfc4cb65263e74ed9023cfd1c0a6a7454ea963e68f642f0263084227e35",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:completion-bounds",
+    "kind": "proposition",
+    "title": "Sharp completion bounds",
+    "file": "sections/C28.tex",
+    "line": 86,
+    "literal_statement_tex": "\\begin{proposition}[Sharp completion bounds]\\label{prop:completion-bounds}\nFor every completion $u_c\\in[0,1]$ of the missing mass, the completed equal-weight state\n\\[\n S_i(u)=\\frac1n\\sum_c\\{Q_cR_c+(1-Q_c)u_c\\}\n\\]\nlies in $[S_i^-,S_i^+]$. Both endpoints are attainable. The interval width is $1-q_i$.\n\\end{proposition}",
+    "statement_sha256": "592080ef84e3cef92b701b3368a075839e15a9f39290a0d0a757d0f80af85599",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:bm-exact",
+    "kind": "proposition",
+    "title": "Exact arithmetic and equilibrium of the frozen grid",
+    "file": "sections/C28.tex",
+    "line": 127,
+    "literal_statement_tex": "\\begin{proposition}[Exact arithmetic and equilibrium of the frozen grid]\\label{prop:bm-exact}\nThe uniquely optimal trigger pair is\n\\[\n (\\rho^*,q^*)=\\left(\\frac{387}{200},\\frac{43}{20}\\right).\n\\]\nIts settled profits are $193113/160000$ and $3053/4000$. The target-compliance gap for player $b$ is $63/160000$. The gap between the best and second-best induced profit for player $a$ is $53/160000$, giving a root one-shot discounted gap of $19133/64000000$. The stationary profile that chooses this trigger at every root and the declared maximizing response at every response state is a Markov-perfect equilibrium of the finite model.\n\\end{proposition}",
+    "statement_sha256": "3b38450c35bfddf61c8a0f0880d89d700d9e94f1ff282f0e816a560a44ac3f76",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:finite-kernel-algorithm",
+    "kind": "proposition",
+    "title": "Correctness of finite primitive evaluation",
+    "file": "sections/C29.tex",
+    "line": 14,
+    "literal_statement_tex": "\\begin{proposition}[Correctness of finite primitive evaluation]\\label{prop:finite-kernel-algorithm}\nIf the input tables satisfy the finite stochastic and feasibility conditions, Equation~\\eqref{eq:exact-induced-algorithm} is a nonnegative row-stochastic matrix and equals the canonical induced kernel on every singleton. Its action-marked refinement equals the joint law of the realized action and next joint state.\n\\end{proposition}",
+    "statement_sha256": "ac62d9ac126667cef564235ec001d4126ec67f72b3cf5646fa020a165f766d42",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:receipt-contract",
+    "kind": "definition",
+    "title": "A numerical receipt contract",
+    "file": "sections/C29.tex",
+    "line": 26,
+    "literal_statement_tex": "\\begin{definition}[A numerical receipt contract]\\label{def:receipt-contract}\nA receipt binds an input identity to explicit mathematical output and a checkable witness. A producer may use any implemented search or solver. A checker accepts only when its independent equations and inequalities hold for the exact input. A successful arithmetic check certifies those equations, subject to the parser and arithmetic implementation; it does not certify the producer's entire search history or the empirical interpretation of the input.\n\\end{definition}",
+    "statement_sha256": "669a6b17242ad5fe4ba60b12c79d163e29d7af5da030c844a1891e7f0053f0c0",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:reflection-chain",
+    "kind": "proposition",
+    "title": "Reflection requires literal-data equality",
+    "file": "sections/C29.tex",
+    "line": 32,
+    "literal_statement_tex": "\\begin{proposition}[Reflection requires literal-data equality]\\label{prop:reflection-chain}\nSuppose a generic Lean theorem proves that a decidable checker's acceptance implies a mathematical predicate. Suppose generated Lean source defines literal data $D$, proves the checker accepts $D$, and identifies $D$ with the intended typed object. A successful kernel check certifies that predicate for $D$. To transfer the result to an external request, a separate binding must identify the parsed request with those literal data; a hash of the source alone does not prove that semantic identification.\n\\end{proposition}",
+    "statement_sha256": "3a4b8b2ad3ec7462235b95af43e012c4d542cd09e6200faaed39fa9269df86bf",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:evidence-coordinates",
+    "kind": "definition",
+    "title": "Evidence coordinates",
+    "file": "sections/C30.tex",
+    "line": 37,
+    "literal_statement_tex": "\\begin{definition}[Evidence coordinates]\\label{def:evidence-coordinates}\nFor each mathematical claim, retain at least the following separate fields: source existence and identity; literal statement and assumptions; manuscript derivation; source-to-manuscript correspondence; compiler execution; numerical execution; mathematical adequacy for the stated question; independent review or acceptance; and empirical identification. A field can be supported while another remains unresolved.\n\\end{definition}",
+    "statement_sha256": "50b51a622f12cd29788620d790602532f8c19291e133940f0d8d87885334fd19",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:coverage-disposition",
+    "kind": "definition",
+    "title": "Coverage dispositions",
+    "file": "sections/C30.tex",
+    "line": 50,
+    "literal_statement_tex": "\\begin{definition}[Coverage dispositions]\\label{def:coverage-disposition}\nA substantive source item is discharged only by one of the following: a numbered statement with assumptions and proof or derivation; an explicit intermediate step in such a proof; a checked exact duplicate or equivalent formulation; a historical statement reconciled with its corrected successor; or an explicitly stated conditional or open item with its unresolved obligation. A bare import, repository link or bibliography entry is not by itself a mathematical treatment.\n\\end{definition}",
+    "statement_sha256": "d232547d954a01c10312ce82a20a2e51689cb5715aa03dffe1df2b33c9b426ef",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C32-law",
+    "kind": "definition",
+    "title": "Represented finite probability law",
+    "file": "sections/C32.tex",
+    "line": 11,
+    "literal_statement_tex": "\\begin{definition}[Represented finite probability law]\\label{def:C32-law}\nIf $M_r>0$, the represented law is $p_r(e)=C_r(e)/M_r$. Its canonical atomic measure is $\\mu_r=\\sum_{e\\in E}p_r(e)\\delta_e$. A raw-data equality compares the original entries and their declared metadata. A represented-law equality compares every atom on the same complete labelled carrier. The second equality does not imply the first.\n\\end{definition}",
+    "statement_sha256": "580296b7460074a80f6b096603479dbf8e8f5d38bf862261b8d673a92e304d95",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C32-law-agreement",
+    "kind": "proposition",
+    "title": "Scale, split, and atomic agreement",
+    "file": "sections/C32.tex",
+    "line": 15,
+    "literal_statement_tex": "\\begin{proposition}[Scale, split, and atomic agreement]\\label{prop:C32-law-agreement}\nMultiplying every raw mass by the same positive rational number preserves $p_r$. Splitting an entry into entries with the same label and the same total mass also preserves $p_r$. Equality of represented atoms on $E$ implies equality of the canonical atomic measures and of the probability of every event in $E$.\n\\end{proposition}",
+    "statement_sha256": "db45b730010fa160c936227b2c9c85654d9c80a589f18f54cdaeaf6541c1889b",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C32-joint",
+    "kind": "example",
+    "title": "Equal marginals with different histories",
+    "file": "sections/C32.tex",
+    "line": 40,
+    "literal_statement_tex": "\\begin{example}[Equal marginals with different histories]\\label{ex:C32-joint}\nOn $\\{0,1\\}^2$, put probability $1/2$ at each of $(0,0),(1,1)$ for $p$, and at each of $(0,1),(1,0)$ for $q$. Each single-coordinate marginal is a fair bit in both models. Nevertheless the joint supports are disjoint, $d_{\\mathrm{TV}}(p,q)=1$, and the equality event has probabilities one and zero. Multiplying the marginal laws would discard the dependence that defines this example.\n\\end{example}",
+    "statement_sha256": "56c54bbab87d2a8e13ccb34324714d121accab0712a485c7e04d7fb2a5d1793e",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C32-descent",
+    "kind": "proposition",
+    "title": "Marked-law descent through a checked stable partition",
+    "file": "sections/C32.tex",
+    "line": 53,
+    "literal_statement_tex": "\\begin{proposition}[Marked-law descent through a checked stable partition]\\label{prop:C32-descent}\nSuppose a partition refines the readout partition and its members have equal joint mark-and-next-block mass under every intervention label. For any finite fixed label schedule, starts in the same block have the same law of all emitted marks and the terminal readout. Consequently every real score of that finite record has equal expectation at those starts.\n\\end{proposition}",
+    "statement_sha256": "72d3cbbfdc879cbd902c585d2b8acb669bcc92ae7d3515f21cf844b172e00e3f",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C33-atom-reflection",
+    "kind": "proposition",
+    "title": "Finite atom reflection",
+    "file": "sections/C33.tex",
+    "line": 15,
+    "literal_statement_tex": "\\begin{proposition}[Finite atom reflection]\\label{prop:C33-atom-reflection}\nFor the canonical Markov process induced by $K_w$, the probability of every finite state prefix is $p_{w,y,T}$. Hence $V_w(y)$ equals the integral of the corresponding prefix score against the actual canonical path law.\n\\end{proposition}",
+    "statement_sha256": "b61f05c8d408fe3a079673b6345a1dfb9da60d7fcb4a358ee0d2fd1e15ddc6de",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C33-state-mark",
+    "kind": "counterexample",
+    "title": "State equality does not identify action marks",
+    "file": "sections/C33.tex",
+    "line": 23,
+    "literal_statement_tex": "\\begin{counterexample}[State equality does not identify action marks]\\label{ex:C33-state-mark}\nTake a one-state world with two actions. The physical and strategic updates always return to the sole state. In one model the action is always $a$; in another it is always $b$. Every state-prefix law is identical, so state-law total variation is zero. At a positive horizon, the event ``the first action is $a$'' has probabilities one and zero. The marked-law total variation is therefore one. A state-only comparison cannot certify this marked event.\n\\end{counterexample}",
+    "statement_sha256": "24ebe67b6027f289a274856b40b6a8a96a7144ed3b438b37d1287dc4fe29d4e0",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C33-two-leg",
+    "kind": "proposition",
+    "title": "Two-sided constitutive error",
+    "file": "sections/C33.tex",
+    "line": 35,
+    "literal_statement_tex": "\\begin{proposition}[Two-sided constitutive error]\\label{prop:C33-two-leg}\nIf $|b(y)-\\widetilde b(y)|\\le\\epsilon_b$ and $|j(y)-\\widetilde j(y)|\\le\\epsilon_j$ for every $y\\in D$, then\n\\[\n |\\widetilde j(y)-\\widetilde b(y)|\\ge e(y)-\\epsilon_b-\\epsilon_j,\n \\qquad \\widetilde\\kappa\\ge\\kappa-\\epsilon_b-\\epsilon_j.\n\\]\n\\end{proposition}",
+    "statement_sha256": "8128ec2b3d3499c90ae84d0af7d2aa6700296bcf5aa1f4cb3f11b907f4ca841e",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C34-switcher",
+    "kind": "example",
+    "title": "An endpoint can hide an earlier exit",
+    "file": "sections/C34.tex",
+    "line": 11,
+    "literal_statement_tex": "\\begin{example}[An endpoint can hide an earlier exit]\\label{ex:C34-switcher}\nFor the two-state continuous-time chain with symmetric switching rate $a>0$, start in state zero. The probability of being in state zero at time $t$ is $(1+e^{-2at})/2$. The probability of remaining in state zero throughout $[0,t]$ is $e^{-at}$. The first expression includes paths with an even positive number of jumps; the second includes only paths with no jump.\n\\end{example}",
+    "statement_sha256": "6ac855ab35c33f030d54b13a883d15e7c866f96c06b800aaa0b70b74cb2db807",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C34-absolute",
+    "kind": "proposition",
+    "title": "Absolute interval and uniform margin",
+    "file": "sections/C34.tex",
+    "line": 36,
+    "literal_statement_tex": "\\begin{proposition}[Absolute interval and uniform margin]\\label{prop:C34-absolute}\nFor $l\\le v\\le u$, set\n\\[\n L(l,u)=\\begin{cases}-u&u<0,\\\\l&l>0,\\\\0&l\\le0\\le u,\\end{cases}\n \\qquad U(l,u)=\\max(|l|,|u|).\n\\]\nThen $L(l,u)\\le|v|\\le U(l,u)$. If these bounds hold at every start in a finite nonempty declared set $D$, then\n\\[\n \\min_{y\\in D}L_y\\ \\le\\ \\min_{y\\in D}|v_y|\\ \\le\\ \\min_{y\\in D}U_y.\n\\]\n\\end{proposition}",
+    "statement_sha256": "b87ba1fcfd13ea3a7abd0cfe0ce4dd7eedf4d58aaa819b2f71e39fb317ddd89d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C34-holding",
+    "kind": "proposition",
+    "title": "Positive dwell, actual paths, and retention",
+    "file": "sections/C34.tex",
+    "line": 63,
+    "literal_statement_tex": "\\begin{proposition}[Positive dwell, actual paths, and retention]\\label{prop:C34-holding}\nPut $A_n(z)=\\sum_{k=0}^{n}d(z_k)$ and let $N_t(z)$ count arrivals at or before $t$. Then $A_n(z)\\ge(n+1)\\delta$, so only finitely many arrivals occur before each finite time. The physical trajectory is $X_z(t)=z_{N_t(z)}$, with the successor state used at an arrival time. For $t\\ge0$ and a measurable region $Q$,\n\\[\n \\{z:\\forall s\\in[0,t],\\ X_z(s)\\in Q\\}\n =\\{z:\\forall n\\le N_t(z),\\ z_n\\in Q\\}.\n\\]\nThis source-space event is measurable. The trajectory map is measurable for the coordinate product sigma algebra, and its pushforward of a probability source law is a probability law.\n\\end{proposition}",
+    "statement_sha256": "b62b03fb2096b4a6ba200a5f9cb84417af0147174c8d3764068e9d3289bf56b6",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C35-filter",
+    "kind": "proposition",
+    "title": "Unnormalized endpoint identity",
+    "file": "sections/C35.tex",
+    "line": 12,
+    "literal_statement_tex": "\\begin{proposition}[Unnormalized endpoint identity]\\label{prop:C35-filter}\nFor a finite observation-action word $w$, let $F_w(z)$ be its recursively accumulated unnormalized endpoint mass. Let $\\ell(w)$ be the product of successive observation probabilities and $b_w$ the corresponding posterior, with the declared null-branch convention. Then $F_w(z)=\\ell(w)b_w(z)$ for every endpoint. Multiplying by the policy's probabilities of the successive chosen actions gives the actual joint law of the word and hidden endpoint.\n\\end{proposition}",
+    "statement_sha256": "0d80feb9b991128fafaef9fa67a73798711f6c4da0f60a55444a1c55f84086e9",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C35-none-zero",
+    "kind": "example",
+    "title": "Zero reward and no policy differ",
+    "file": "sections/C35.tex",
+    "line": 23,
+    "literal_statement_tex": "\\begin{example}[Zero reward and no policy differ]\\label{ex:C35-none-zero}\nWith one legal action at every stage and terminal reward identically zero, a complete policy exists and its value is zero. Now let two hidden states have disjoint legal action sets and let the observation fail to distinguish them while both have positive posterior mass. No single blind root action is legal for that belief. Reporting zero for this second input would incorrectly turn infeasibility into an attainable optimum.\n\\end{example}",
+    "statement_sha256": "651da243f9cdb4c2cc6ffd13e6c9c55cd9e813ad27f8f8221f3bbc65dc957fb4",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C35-complete",
+    "kind": "proposition",
+    "title": "Complete policy receipt guarantee",
+    "file": "sections/C35.tex",
+    "line": 29,
+    "literal_statement_tex": "\\begin{proposition}[Complete policy receipt guarantee]\\label{prop:C35-complete}\nFor the declared finite model, prior, horizon, state-dependent admissibility and terminal reward, suppose the complete-tree checks establish an exact option value $\\mathrm{some}(D)$ and a selected legal policy tree with terminal row $p$. Then the tree attains $D$, every admissible behavioral observation policy in the specified complete class has expected reward at most $D$, and $p$ is the actual terminal law of the selected chronological policy.\n\\end{proposition}",
+    "statement_sha256": "eef1523b40b0f36afc367a3824aab61ac77846fa514dfde88003e5e6a6cfc082",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C35-countable",
+    "kind": "proposition",
+    "title": "Countable feasible selection",
+    "file": "sections/C35.tex",
+    "line": 45,
+    "literal_statement_tex": "\\begin{proposition}[Countable feasible selection]\\label{prop:C35-countable}\nLet $B$ be a measurable space, let the feasible sections above be measurable, and let every $q_a:B\\to\\mathbb R$ be measurable with $|q_a(b)|\\le D$ uniformly in $a,b$. Write $v(b)=\\sup_{a\\in A(b)}q_a(b)$. For every $\\varepsilon>0$ there is a measurable $\\pi_\\varepsilon:B\\to\\mathbb N$ such that, for every $b$,\n\\[\n \\pi_\\varepsilon(b)\\in A(b),\\qquad\n v(b)-\\varepsilon<q_{\\pi_\\varepsilon(b)}(b)\\le v(b).\n\\]\nThe construction makes no assertion that the supremum is attained.\n\\end{proposition}",
+    "statement_sha256": "29a5b6d90325d42fbf856e93d486a066db9394b29ed787f24ad37f411b3d6606",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:C36-sign",
+    "kind": "example",
+    "title": "Absolute magnitude without a direction",
+    "file": "sections/C36.tex",
+    "line": 12,
+    "literal_statement_tex": "\\begin{example}[Absolute magnitude without a direction]\\label{ex:C36-sign}\nSuppose two models have exactly the same declared observational law but intervention effects $-1$ and $1$. Their signed range is $[-1,1]$ and their minimum absolute effect is one. The data and family support a nonzero magnitude at this scope while leaving the direction unresolved. Replacing the two effects by their mean would produce zero and would answer a different question about a probability distribution over models.\n\\end{example}",
+    "statement_sha256": "b557d332416645ae818a04bdf75ee7530d5123d0593c68a3de9995435d29b54a",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C36-coverage",
+    "kind": "proposition",
+    "title": "Simultaneous retention from cellwise bounds",
+    "file": "sections/C36.tex",
+    "line": 23,
+    "literal_statement_tex": "\\begin{proposition}[Simultaneous retention from cellwise bounds]\\label{prop:C36-coverage}\nSuppose a true model $m_*$ belongs to the structural family and, for each of $k$ registered constraints, its false-exclusion event $E_i$ has probability at most $\\alpha_i$. Then the probability that at least one registered constraint excludes $m_*$ is at most $\\sum_{i=1}^k\\alpha_i$.\n\\end{proposition}",
+    "statement_sha256": "07a2301d89a13c66a7062f0a38a92b41be382dfbf7e964ff323758f254c4c706",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C36-outer",
+    "kind": "proposition",
+    "title": "Primal-dual outer bounds",
+    "file": "sections/C36.tex",
+    "line": 35,
+    "literal_statement_tex": "\\begin{proposition}[Primal-dual outer bounds]\\label{prop:C36-outer}\nSuppose feasible rational points $x^-,x^+$ in the declared outer domain have matching feasible primal-dual certificates for minimizing and maximizing $a_0+c\\cdot x$. Then every real point in that outer domain has affine value between the values at $x^-$ and $x^+$. If a nonempty compatible set is explicitly included in that domain, the same bounds hold for every member of the compatible set.\n\\end{proposition}",
+    "statement_sha256": "221a20edac3250d94c4d50aa932f1bf84f0148710c21e692ee389652d0275df9",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "def:C37-subject",
+    "kind": "definition",
+    "title": "A receiving evidence subject",
+    "file": "sections/C37.tex",
+    "line": 7,
+    "literal_statement_tex": "\\begin{definition}[A receiving evidence subject]\\label{def:C37-subject}\nAn evidence subject binds the versioned request, its literal mathematical interpretation, the output or receipt, the generated proof when relevant, the selected source and dependency closure, the compiler or provider executable, the execution attempt, and the authority mode. Each transformation between these objects has a declared owner and an independently checked correspondence. Conditional hypotheses are retained until discharged by evidence of the required kind.\n\\end{definition}",
+    "statement_sha256": "0f70ed9d951274d8f27eaca5705772a9524809fe2e7fc02c56306b8c977a2652",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:A-Polish",
+    "kind": "proposition",
+    "title": "Polish descriptor extension",
+    "file": "appendices/A_foundations.tex",
+    "line": 25,
+    "literal_statement_tex": "\\begin{proposition}[Polish descriptor extension]\\label{prop:A-Polish}\nIf $H$ is Polish with its Borel measurable structure, choose a compatible complete metric $d$ and put $\\bar d(x,y)=\\min\\{1,d(x,y)\\}$. Then $\\bar d$ is a bounded compatible complete metric, the weak topology on $\\mathcal P(H)$ is metrizable, and\n\\begin{equation}\\label{eq:A-BL-criterion}\n \\nu_n\\Rightarrow\\nu\n \\quad\\Longleftrightarrow\\quad\n \\int f\\,\\dd\\nu_n\\longrightarrow\\int f\\,\\dd\\nu\n \\quad\\text{for every bounded Lipschitz }f\\text{ for }\\bar d.\n\\end{equation}\nThe original almost-sure weak occupation mode is therefore meaningful for noncompact Polish descriptors. These facts do not assert that an arbitrary probability-law sequence is tight or convergent.\n\\end{proposition}",
+    "statement_sha256": "a95faad5290c21329dae634a68a44e0df90382ea990b76b63c08a02483921838",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:A-escaping-Dirac",
+    "kind": "example",
+    "title": "Polishness supplies no compactness of all laws",
+    "file": "appendices/A_foundations.tex",
+    "line": 48,
+    "literal_statement_tex": "\\begin{example}[Polishness supplies no compactness of all laws]\\label{ex:A-escaping-Dirac}\nThe probabilities $\\delta_n$ on discrete $\\N$ are not uniformly tight. Every compact subset of discrete $\\N$ is finite, and some $n$ lies outside it, giving complement mass one. They also have no weak probability limit: each singleton indicator is bounded continuous and has limiting integral zero, so any proposed limit assigns zero to every singleton and hence cannot have total mass one.\n\\end{example}",
+    "statement_sha256": "232ffbe6b29ac7dfca0d3a8ad1f949b9570e0565d04473a8d7319e9c484a766c",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:A-dual-class",
+    "kind": "example",
+    "title": "Correct dual test class",
+    "file": "appendices/A_foundations.tex",
+    "line": 56,
+    "literal_statement_tex": "\\begin{example}[Correct dual test class]\\label{ex:A-dual-class}\nThe globally bounded function $f(x)=\\max\\{0,\\min\\{x,4\\}\\}$ is one-Lipschitz and has $f(4)-f(0)=4$. By contrast, every function with $|g(0)|,|g(4)|\\le1$ has $|g(4)-g(0)|\\le2$. Thus restricting the bounded one-Lipschitz dual class further to unit sup norm changes its value for $\\delta_0,\\delta_4$. The unrestricted finite-first-moment dual in Section~\\ref{sec:C14} and a bounded-Lipschitz metric for weak convergence must not be interchanged.\n\\end{example}",
+    "statement_sha256": "ab029d759de1a36df4dbf8bf1168ad4d55f0ec31314421103ec367492a38084b",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:A-countable-tests",
+    "kind": "lemma",
+    "title": "A countable open-lattice criterion",
+    "file": "appendices/A_foundations.tex",
+    "line": 63,
+    "literal_statement_tex": "\\begin{lemma}[A countable open-lattice criterion]\\label{lem:A-countable-tests}\nLet $H$ be second countable, and let $\\mathcal U$ be a countable basis closed under finite unions. Suppose probability measures $\\nu_n,\\nu$ satisfy $\\nu_n(U)\\to\\nu(U)$ for all $U\\in\\mathcal U$. Then $\\liminf_n\\nu_n(G)\\ge\\nu(G)$ for every open set $G$. On a metrizable Borel probability space this implies weak convergence.\n\\end{lemma}",
+    "statement_sha256": "095596cde8c4987e2dfbdaf004b8936ce8b547db182877c9720b09de0fa67908",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:A-initial-mixture",
+    "kind": "lemma",
+    "title": "Initial mixtures and null-event transfer",
+    "file": "appendices/A_foundations.tex",
+    "line": 76,
+    "literal_statement_tex": "\\begin{lemma}[Initial mixtures and null-event transfer]\\label{lem:A-initial-mixture}\nFor a fixed canonical kernel and probability initial law $\\mu$,\n\\[\n \\Prob_\\mu^K(F)=\\int\\Prob_y^K(F)\\,\\mu(\\dd y)\n\\]\nfor every measurable full-path event $F$. If $\\mu\\ll\\nu$, then $\\Prob_\\mu^K\\ll\\Prob_\\nu^K$. If $r=\\dd\\mu/\\dd\\nu$, the path density is $r(Y_0)$.\n\\end{lemma}",
+    "statement_sha256": "f884cb9cf03eae5cdf1dc1afe77073e2e2f21550a53043b1ce64ba3d9ecaa6b4",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:C-compProd",
+    "kind": "lemma",
+    "title": "Pushforward of the first composition factor",
+    "file": "appendices/C_foundations.tex",
+    "line": 22,
+    "literal_statement_tex": "\\begin{lemma}[Pushforward of the first composition factor]\\label{lem:C-compProd}\nLet $\\rho$ be a finite measure on a measurable space $A$, let $f:A\\to B$ be measurable, and let $\\eta:B\\rightsquigarrow C$ be a Markov kernel. With $\\rho\\otimes\\kappa$ denoting the measure--kernel product that retains both coordinates,\n\\[\n (f_\\#\\rho)\\otimes\\eta\n   =(f\\times\\id_C)_\\#\\bigl[\\rho\\otimes(\\eta\\circ f)\\bigr].\n\\]\nNo standard-Borel assumption is required for this identity.\n\\end{lemma}",
+    "statement_sha256": "acf4d41a53d8c1b679a1fec514d03f57e02bb9d5cd9f508d61d0dc3b73db2cee",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:C-deterministic",
+    "kind": "lemma",
+    "title": "Deterministic orbit law",
+    "file": "appendices/C_foundations.tex",
+    "line": 41,
+    "literal_statement_tex": "\\begin{lemma}[Deterministic orbit law]\\label{lem:C-deterministic}\nIf $K(y,\\cdot)=\\delta_{T(y)}$ for a measurable $T$, then from a Dirac start $y$, the entire canonical path equals $(T^t y)_{t\\ge0}$ almost surely. From an initial probability $\\mu$, its law is the pushforward of $\\mu$ by this orbit map.\n\\end{lemma}",
+    "statement_sha256": "55c1fede394ac5718640528721d62ba134f988b4e818d94f01e449e3f7767454",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C-information",
+    "kind": "proposition",
+    "title": "Unobserved-draw boundary",
+    "file": "appendices/C_foundations.tex",
+    "line": 56,
+    "literal_statement_tex": "\\begin{proposition}[Unobserved-draw boundary]\\label{prop:C-information}\nAt a fixed observed history, let $A$ be drawn from any admitted Boolean mixed action $p$ and let $B$ be an unobserved independent fair Boolean draw. Then $\\Prob(A=B)=1/2$. A rule allowed to see $B$ and choose $A=B$ instead has matching probability one. No rule depending on that same fixed observed history alone can equal the pure action $b$ for both possible values $b$ of the unobserved draw.\n\\end{proposition}",
+    "statement_sha256": "fff4addfc933fe833379a7d8a37df869d58dfb6cc95914be4b025cbef786da2b",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:C-Green",
+    "kind": "proposition",
+    "title": "Minimal nonnegative exit-time solution",
+    "file": "appendices/C_foundations.tex",
+    "line": 67,
+    "literal_statement_tex": "\\begin{proposition}[Minimal nonnegative exit-time solution]\\label{prop:C-Green}\nFor starts in $B$, define $v(y)=\\E_y\\tau_B$ as an extended nonnegative value. Then\n\\begin{equation}\\label{eq:C-app-Green}\n v(y)=\\sum_{n\\ge0}q_B^n\\mathbf1(y)=1+\\int_Bv(z)K(y,\\dd z),\\qquad y\\in B.\n\\end{equation}\nAmong nonnegative extended-valued measurable functions on $B$ solving $u=1+q_Bu$, this is the minimal one. If $K(y,B)\\le1-\\varepsilon$ for all $y\\in B$ and $0<\\varepsilon\\le1$, then $v(y)\\le1/\\varepsilon$. If $K(y,B)\\ge a$ throughout $B$ with $0\\le a<1$, then $v(y)\\ge1/(1-a)$; at $a=1$ the value is infinite.\n\\end{proposition}",
+    "statement_sha256": "7a1ef6063c56fcabef0722804a16c52f1c1c9bd7de5581ea951c9019e7f92b80",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:C-signature",
+    "kind": "theorem",
+    "title": "Complete same-space signature transport",
+    "file": "appendices/C_foundations.tex",
+    "line": 95,
+    "literal_statement_tex": "\\begin{theorem}[Complete same-space signature transport]\\label{thm:C-signature}\nFix the same $\\Sigma,m,\\psi,B_1$ on a common state space. Equality of baseline kernels preserves canonical path laws from every initial law, Assumption~4.1, invariance, original exact GR, every finite-date descriptor law, and original confirmatory GR. If corresponding intervened kernels also agree, then each corresponding relative constitutive predicate, effect and margin agrees. A matching of whole frozen families therefore preserves existence of a constitutive witness and absence of a witness in that family. It preserves uniform versions as well. If the same relevance map is declared, the protocol-relative grounding predicate and grounded confirmatory versions are also preserved.\n\\end{theorem}",
+    "statement_sha256": "b218aed3232c990f666d9ca5e3ccb35ab59bbe8f2008242f9e398400ccd3f12e",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:C-output-errors",
+    "kind": "lemma",
+    "title": "Two-sided property errors and the infimum",
+    "file": "appendices/C_foundations.tex",
+    "line": 111,
+    "literal_statement_tex": "\\begin{lemma}[Two-sided property errors and the infimum]\\label{lem:C-output-errors}\nLet $a_y,b_y,\\widetilde a_y,\\widetilde b_y$ lie in a metric output space for $y$ in a nonempty set $B_1$. If\n$d(a_y,\\widetilde a_y)\\le\\varepsilon_0$ and\n$d(b_y,\\widetilde b_y)\\le\\varepsilon_J$ uniformly, then\n\\[\n \\abs{d(a_y,b_y)-d(\\widetilde a_y,\\widetilde b_y)}\\le\\varepsilon_0+\\varepsilon_J,\n\\]\nand the infima of these two nonnegative effect functions differ by at most $\\varepsilon_0+\\varepsilon_J$. Hence an original margin strictly exceeding that error sum remains positive for the approximate profile.\n\\end{lemma}",
+    "statement_sha256": "65f26e043afc8d8e12ecd4e398a9594800c408b80a10efdca195b353a1f78498",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:D-innovation",
+    "kind": "lemma",
+    "title": "Orthogonality, square times and interpolation",
+    "file": "appendices/D_occupation.tex",
+    "line": 5,
+    "literal_statement_tex": "\\begin{lemma}[Orthogonality, square times and interpolation]\\label{lem:D-innovation}\nLet $(\\mathcal F_t)$ be a filtration and let $D_t$ be a real $\\mathcal F_{t+1}$-measurable random variable with $\\E[D_t\\mid\\mathcal F_t]=0$, and suppose $|D_t|\\le C$ almost surely for every $t$. For $S_n=\\sum_{t<n}D_t$,\n\\[\n \\E S_n=0,\\qquad \\E S_n^2=\\sum_{t<n}\\E D_t^2\\le nC^2,\n \\qquad \\frac{S_n}{n}\\longrightarrow0\\quad\\text{almost surely}.\n\\]\n\\end{lemma}",
+    "statement_sha256": "cb0702b7c8a1699073badd6d5e1ac8d92a90c12a0a2d6a16c5f95bc9483683b0",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:D-block",
+    "kind": "lemma",
+    "title": "Uniform block hitting",
+    "file": "appendices/D_occupation.tex",
+    "line": 40,
+    "literal_statement_tex": "\\begin{lemma}[Uniform block hitting]\\label{lem:D-block}\nLet $K$ be a Markov kernel on a nonempty standard Borel state space, let $C$ be a measurable $K$-invariant set, and put $T_C=\\inf\\{t\\ge0:Y_t\\in C\\}$. Assume that from every state under consideration, the probability of hitting $C$ within $m\\ge1$ steps is at least $0<p\\le1$. Assume this collection of states contains all states attainable before the hit. Then, for every such starting state $y$,\n\\[\n \\Prob_y(T_C>km)\\le(1-p)^k.\n\\]\nIn particular $T_C<\\infty$ almost surely. If each point of $C$ is absorbing, the whole path is eventually constant at a measurable random endpoint $Z$, with $Z\\in C$ almost surely.\n\\end{lemma}",
+    "statement_sha256": "b7f4a88b51f925c416f8bf402afc19f915c0d1f7b4b79af0c91de64ad6d97e35",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:D-fourstate",
+    "kind": "proposition",
+    "title": "Typed four-state absorption",
+    "file": "appendices/D_occupation.tex",
+    "line": 63,
+    "literal_statement_tex": "\\begin{proposition}[Typed four-state absorption]\\label{prop:D-fourstate}\nLet $S=X=A=\\{0,1\\}$ and name the joint states\n\\[\n t=(0,0),\\qquad u=(0,1),\\qquad a=(1,0),\\qquad b=(1,1).\n\\]\nLet $\\alpha$ choose each Boolean action with probability $1/2$. At $(u,0)$ the world transition chooses $x'=0$ with probability $1/3$ and $x'=1$ with probability $2/3$. At any other state-action input the world sets $x'=1$ if the current joint state is $t$, and otherwise preserves its current world bit. The update sets $s'=0$ at $t$, sets $s'=0$ at $(u,1)$, and sets $s'=1$ otherwise. The actual induced matrix, in the order $(t,u,a,b)$, is\n\\begin{equation}\\label{eq:D-four-matrix}\n K=\\begin{pmatrix}\n 0&1&0&0\\\\\n 0&1/2&1/6&1/3\\\\\n 0&0&1&0\\\\\n 0&0&0&1\n \\end{pmatrix}.\n\\end{equation}\nFrom $u$, absorption by date $T$ has probability $1-2^{-T}$, with endpoint masses\n\\begin{equation}\\label{eq:D-endpoints}\n \\Prob_u(Y_T=a)=\\tfrac13(1-2^{-T}),\\qquad\n \\Prob_u(Y_T=b)=\\tfrac23(1-2^{-T}).\n\\end{equation}\nFrom $t$, these formulas hold at date $T+1$. Eventual absorption occurs almost surely, with endpoint probabilities $1/3$ and $2/3$ from either transient start. The empirical occupation limit has law\n\\[\n \\tfrac13\\delta_{\\delta_a}+\\tfrac23\\delta_{\\delta_b}.\n\\]\n\\end{proposition}",
+    "statement_sha256": "7b81de829329f0c202e02c89f96fb72db9f29ec5c449f69182c5ad516468ddce",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:D-sixstate",
+    "kind": "proposition",
+    "title": "The exact six-state integration",
+    "file": "appendices/D_occupation.tex",
+    "line": 107,
+    "literal_statement_tex": "\\begin{proposition}[The exact six-state integration]\\label{prop:D-sixstate}\nIn the order $(t,u,a_0,a_1,b_0,b_1)$, consider\n\\begin{equation}\\label{eq:D-six-matrix}\n K=\\begin{pmatrix}\n 0&1&0&0&0&0\\\\\n 0&1/2&1/6&0&1/3&0\\\\\n 0&0&0&1&0&0\\\\\n 0&0&1&0&0&0\\\\\n 0&0&0&0&1/2&1/2\\\\\n 0&0&0&0&1/4&3/4\n \\end{pmatrix}.\n\\end{equation}\nIts recurrent classes are $A=\\{a_0,a_1\\}$ and $C=\\{b_0,b_1\\}$, with unique stationary laws\n\\begin{equation}\\label{eq:D-six-stationary}\n \\pi_A=\\tfrac12\\delta_{a_0}+\\tfrac12\\delta_{a_1},\\qquad\n \\pi_C=\\tfrac13\\delta_{b_0}+\\tfrac23\\delta_{b_1}.\n\\end{equation}\nFrom $t$ or $u$, the actual empirical limit is random with full law\n\\begin{equation}\\label{eq:D-six-random}\n \\Law(\\Lambda)=\\tfrac13\\delta_{\\pi_A}+\\tfrac23\\delta_{\\pi_C}.\n\\end{equation}\nFrom $a_0$, its one-time marginal at date $2n$ is $\\delta_{a_0}$ and at date $2n+1$ is $\\delta_{a_1}$, so these marginals have no weak limit, while its empirical law converges almost surely to $\\pi_A$.\n\nLet the proper region be $B=Y\\setminus\\{t\\}$, the basin $B_0=\\{u,a_0\\}$, and $h$ be false at $t,u$ and true on $A\\cup C$. With counting reference measure and target $\\delta_{\\mathrm{true}}$, this is an original exact GR. Its sharp observed family is the singleton $\\{\\delta_{\\mathrm{true}}\\}$, whereas its physical sharp family on that basin is $\\{\\pi_A,\\pi_C\\}$. An identity descriptor on that same basin admits no single prescribed occupation target.\n\\end{proposition}",
+    "statement_sha256": "2249e2bb26f067e8ab07435ad34afbf81a93d4b159cf8226c42cc818b2c5c31d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:D-response",
+    "kind": "proposition",
+    "title": "Full and soft six-state constitutive responses",
+    "file": "appendices/D_occupation.tex",
+    "line": 154,
+    "literal_statement_tex": "\\begin{proposition}[Full and soft six-state constitutive responses]\\label{prop:D-response}\nKeep the baseline, region, basin, descriptor and property $\\psi(Q)=Q(A_h)$ of Proposition~\\ref{prop:D-sixstate}. Change only the action rows at $u,a_0$ so that each points deterministically to $u$. The actual treated kernel has $u$ absorbing, its observed occupation limit from both comparison starts is $\\delta_{\\mathrm{false}}$, and its sharp observed family is precisely that singleton. The original relative uniform PR margin is one on $B_1=\\{u,a_0\\}$.\n\nFor $0<\\varepsilon<1$, instead make $u$ absorbing and replace only the row at $a_0$ by\n\\begin{equation}\\label{eq:D-soft}\n \\varepsilon\\delta_u+(1-\\varepsilon)\\delta_{b_0}.\n\\end{equation}\nThen the effects are one at $u$ and $\\varepsilon$ at $a_0$, so the original uniform margin is exactly $\\varepsilon$. Every such soft kernel has the same positive support, although its selection weights, path laws and margins vary with $\\varepsilon$.\n\\end{proposition}",
+    "statement_sha256": "370188b813acc8def555a1047870ccf6e287b121fab00ac15218e7aec686eca1",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:E-Hopf",
+    "kind": "lemma",
+    "title": "Finite and infinite Hopf inequalities",
+    "file": "appendices/E_ergodic.tex",
+    "line": 12,
+    "literal_statement_tex": "\\begin{lemma}[Finite and infinite Hopf inequalities]\\label{lem:E-Hopf}\nFor $E_n=\\{H_n>0\\}$,\n\\begin{equation}\\label{eq:E-finite-Hopf}\n \\int_{E_n}f\\,\\dd\\mu\\ge0.\n\\end{equation}\nThe same holds on $E=\\bigcup_nE_n=\\{\\exists n:S_nf>0\\}$. In particular, if some forward partial sum is positive at every point, then $\\int f\\,\\dd\\mu\\ge0$. For nonnegative integrable $g$ and $\\varepsilon>0$,\n\\begin{equation}\\label{eq:E-maximal}\n \\mu\\left\\{\\sup_{n\\ge1}\\frac1nS_ng>\\varepsilon\\right\\}\n \\le\\frac1\\varepsilon\\int g\\,\\dd\\mu.\n\\end{equation}\n\\end{lemma}",
+    "statement_sha256": "30632c03f19d1c48ea030a571f28730b0defea280be84b976952a300bce783cc",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:E-bounded-Birkhoff",
+    "kind": "theorem",
+    "title": "Bounded pointwise ergodic convergence",
+    "file": "appendices/E_ergodic.tex",
+    "line": 38,
+    "literal_statement_tex": "\\begin{theorem}[Bounded pointwise ergodic convergence]\\label{thm:E-bounded-Birkhoff}\nIf $f$ is measurable and $|f|\\le M<\\infty$, its averages converge almost surely and in $L^1$ to $\\E[f\\mid\\mathcal I]$, where $\\mathcal I$ is the invariant sigma algebra of $T$ with completion understood. A measurable invariant version of the limit is the upper orbit average\n\\[\n a(\\omega)=\\limsup_{n\\to\\infty}\\frac1nS_nf(\\omega).\n\\]\n\\end{theorem}",
+    "statement_sha256": "95c9b446b8a7e269caa16081cc8f692e23032b2e9c74d04a0a886991992d7bd3",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "cor:E-L1",
+    "kind": "corollary",
+    "title": "Integrable extension and uniform average approximation",
+    "file": "appendices/E_ergodic.tex",
+    "line": 61,
+    "literal_statement_tex": "\\begin{corollary}[Integrable extension and uniform average approximation]\\label{cor:E-L1}\nFor integrable $f$, the same averages converge almost surely and in $L^1$ to $\\E[f\\mid\\mathcal I]$. For any integrable approximation $g$,\n\\begin{equation}\\label{eq:E-L1-approx}\n \\mu\\left\\{\\sup_{n\\ge1}\\abs{n^{-1}S_nf-n^{-1}S_ng}>\\varepsilon\\right\\}\n \\le\\frac{\\norm{f-g}_{L^1(\\mu)}}{\\varepsilon}.\n\\end{equation}\n\\end{corollary}",
+    "statement_sha256": "6ab4d2b7ebe030a2edad764768a5772101112786643595e261c597570f1c156a",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:E-regenerative-bounded",
+    "kind": "proposition",
+    "title": "Actual bounded regenerative averages",
+    "file": "appendices/E_ergodic.tex",
+    "line": 111,
+    "literal_statement_tex": "\\begin{proposition}[Actual bounded regenerative averages]\\label{prop:E-regenerative-bounded}\nFor every bounded measurable $f$ and every initial probability $\\mu$, the canonical averages converge almost surely to $\\pi f$.\n\\end{proposition}",
+    "statement_sha256": "a81dfad84a61498564ddbe885ba7c63cda534a46dd47f2bcd22c1a8a6c4678cf",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:E-regenerative-transfer",
+    "kind": "lemma",
+    "title": "Shift-invariant good-event transfer",
+    "file": "appendices/E_ergodic.tex",
+    "line": 137,
+    "literal_statement_tex": "\\begin{lemma}[Shift-invariant good-event transfer]\\label{lem:E-regenerative-transfer}\nLet $E\\subseteq Y^\\N$ be measurable with $\\Theta_1^{-1}E=E$. If $\\Prob_\\pi^K(E)=1$ for the regenerative kernel, then $\\Prob_\\mu^K(E)=1$ for every initial probability $\\mu$.\n\\end{lemma}",
+    "statement_sha256": "221f22c00c8290ac4ba1c232716b22e91ee1e769a7881b0326868c5d1297aee5",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:E-reset-increment",
+    "kind": "example",
+    "title": "Noncompact reset-and-increment witness",
+    "file": "appendices/E_ergodic.tex",
+    "line": 187,
+    "literal_statement_tex": "\\begin{example}[Noncompact reset-and-increment witness]\\label{ex:E-reset-increment}\nOn $\\R$, take $\\xi=\\delta_0$, $R(x)=\\delta_{x+1}$ and $r=1/2$. Then\n\\[\n K(x)=\\tfrac12\\delta_0+\\tfrac12\\delta_{x+1},\\qquad\n \\pi=\\sum_{n=0}^{\\infty}2^{-(n+1)}\\delta_n.\n\\]\nIts support is unbounded, but the identity descriptor has finite first moment\n$\\int|x|\\,\\dd\\pi=\\sum_n n2^{-(n+1)}=1$.\nThe regenerative budget is $\\sum_n n2^{-n}=2<\\infty$. Consequently every initial probability on $\\R$, including one without a finite first moment, has actual empirical $\\Wone$ convergence to $\\pi$ and the uniform empirical excess-tail property. The theorem uses pathwise finite initial observations, not an invented finite initial expectation.\n\\end{example}",
+    "statement_sha256": "87dba961aede863733a0f2e91bd7856abacfb12c0b4fb65305c420121666eea3",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:F:booleanPR",
+    "kind": "proposition",
+    "title": "An actual joint-only persistent PR",
+    "file": "appendices/F_grammar.tex",
+    "line": 13,
+    "literal_statement_tex": "\\begin{proposition}[An actual joint-only persistent PR]\\label{prop:F:booleanPR}\nOn $Y=\\{0,1\\}^2$, use baseline always-true action and update, world motion $x'=a$, and the two whole-input patches setting action or update to false. Let\n\\[\n B=Y\\setminus\\{(0,0)\\},\\qquad\n B_0=B_1=\\{(1,1),(1,0)\\},\\qquad h=\\id,\\qquad \\nu=\\delta_{(1,1)}.\n\\]\nWith counting reference measure and almost-sure weak occupation convergence, the baseline is an Exact GR. For the globally frozen survival-forever property, both singleton effects are zero and the joint original uniform margin is one. Thus the joint patch supplies an actual uniform-relative PR witness.\n\\end{proposition}",
+    "statement_sha256": "ec329340070485290fb2ae74d67342eee291a02a488355bf85647c338246595f",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:F:admission",
+    "kind": "example",
+    "title": "Admitted does not mean every syntactic subset",
+    "file": "appendices/F_grammar.tex",
+    "line": 76,
+    "literal_statement_tex": "\\begin{example}[Admitted does not mean every syntactic subset]\\label{ex:F:admission}\nRetain the two Boolean physical atoms. One admissibility predicate allows exactly $\\varnothing,\\{a\\},\\{u\\}$ and rejects $\\{a,u\\}$. Both singleton interventions are available, but their joint intervention has no admission certificate. A second predicate allows exactly $\\varnothing,\\{a,u\\}$ and rejects both singletons. The latter is not downward closed. Its positive OR joint block is minimal because its only proper admitted subblock is empty. Thus closure under unions and closure under subsets are independent extra assumptions; neither is built into a partition grammar.\n\\end{example}",
+    "statement_sha256": "e2b4d852ed55f47117c1567c619713225e9bc217f877e92ae9ee515b68dcbcc4",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:F:invalidbijection",
+    "kind": "example",
+    "title": "Equal margin profiles under an invalid label bijection",
+    "file": "appendices/F_grammar.tex",
+    "line": 82,
+    "literal_statement_tex": "\\begin{example}[Equal margin profiles under an invalid label bijection]\\label{ex:F:invalidbijection}\nFor the AND observable, the empty block has margin zero and each of the three nonempty blocks has margin one. Permute the four block labels by exchanging $\\{a\\}$ and $\\{a,u\\}$ and fixing the other two. The complete original margin profile is invariant under this bijection. Nevertheless $\\{a\\}$ is minimal positive while its image $\\{a,u\\}$ is not. Moreover $\\{a\\}\\subsetneq\\{a,u\\}$ becomes the reversed pair. Hence even preservation of all scalar margins under a block-label bijection does not preserve minimality.\n\\end{example}",
+    "statement_sha256": "85d1cbc89ae29aab96f1e23ff3547f8efa2c1d25ad05eb2b1e9a958b6980b0e2",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:F:banks",
+    "kind": "example",
+    "title": "A fixed baseline does not determine its replacement bank",
+    "file": "appendices/F_grammar.tex",
+    "line": 88,
+    "literal_statement_tex": "\\begin{example}[A fixed baseline does not determine its replacement bank]\\label{ex:F:banks}\nIn the original Boolean bank, the joint patch sets both strategic replacements to false and produces next state $(0,0)$; its OR margin is one. In an alternative bank over the same baseline and the same world kernel, the action replacement is the original always-true action row, while the update replacement is always false. The joint block then produces $(0,1)$, whose OR value is one, equal to baseline. Its OR margin is zero. Thus the two frozen banks have identical baseline data and different actual intervention kernels and original margins.\n\\end{example}",
+    "statement_sha256": "fc0431728989c13f9b668c479ac28ace398cacb1744f80ba4602b67fc4bc63bf",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "thm:G:summable",
+    "kind": "theorem",
+    "title": "Summable whole-path score transport",
+    "file": "appendices/G_path_transport.tex",
+    "line": 37,
+    "literal_statement_tex": "\\begin{theorem}[Summable whole-path score transport]\\label{thm:G:summable}\nLet $w_n\\ge0$ with $\\sum_nw_n<\\infty$, and let $g_n:\\Omega\\to[0,1]$ be measurable. Then $S(\\omega)=\\sum_nw_ng_n(\\omega)$ is a bounded measurable whole-path observable and\n\\[\n \\int S\\,\\dd P=\\sum_nw_n\\int g_n\\,\\dd P.\n\\]\nIf $P,Q$ are probability laws and each actual score expectation differs by at most $e_n\\in[0,1]$, then\n\\[\n \\left|\\int S\\,\\dd P-\\int S\\,\\dd Q\\right|\\le\\sum_nw_ne_n.\n\\]\nIn particular, if $g_n=\\widetilde g_n\\circ o_n$ for measurable outputs $o_n$ into possibly different measurable spaces and $\\TV((o_n)_\\push P,(o_n)_\\push Q)\\le e_n$, the same inequality holds.\n\\end{theorem}",
+    "statement_sha256": "c1d164e955932a2a2c2c91a9e68112551e521a68010af54bb2d50775caecf22c",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "cor:H:finiteattainment",
+    "kind": "corollary",
+    "title": "Finite attainment as a mathematical consequence",
+    "file": "appendices/H_metric_occupation.tex",
+    "line": 23,
+    "literal_statement_tex": "\\begin{corollary}[Finite attainment as a mathematical consequence]\\label{cor:H:finiteattainment}\nFor a finite nonempty pseudometric space, both the primal minimum and the one-potential KR maximum are attained. For an optimal pair $(g,f)$ oriented so that $\\sum_i f_i(p_i-q_i)=\\Wone(p,q)$,\n\\[\n g_{ij}>0\\quad\\Longrightarrow\\quad f_i-f_j=d_{ij}.\n\\]\n\\end{corollary}",
+    "statement_sha256": "67dd6bb922397b37c4227cf63e1b8c9fbb44482f9c3df4c74476a5e54f55dd00",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:H:extension",
+    "kind": "lemma",
+    "title": "Bounded finite Lipschitz extension",
+    "file": "appendices/H_metric_occupation.tex",
+    "line": 40,
+    "literal_statement_tex": "\\begin{lemma}[Bounded finite Lipschitz extension]\\label{lem:H:extension}\nLet $c_i$ be finitely many centers in a Borel pseudometric space, with a nonempty index set, and suppose $|f_i-f_j|\\le d(c_i,c_j)$. Put $R_f=\\sum_i|f_i|$ and\n\\[\n F(y)=\\max\\{-R_f,\\min\\{R_f,\\min_i[d(y,c_i)+f_i]\\}\\}.\n\\]\nThen $F$ is a bounded measurable one-Lipschitz function, $F(c_i)=f_i$, and for every measurable finite assignment $t(y)$,\n$|F(y)-f_{t(y)}|\\le d(y,c_{t(y)})$.\n\\end{lemma}",
+    "statement_sha256": "ed07e656b47072c6100b86f864f41c3f2300adcf2e396bfe6fc0b866c4adeef4",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:H:cells",
+    "kind": "proposition",
+    "title": "Finite-cell transport estimate",
+    "file": "appendices/H_metric_occupation.tex",
+    "line": 80,
+    "literal_statement_tex": "\\begin{proposition}[Finite-cell transport estimate]\\label{prop:H:cells}\nLet $\\mu,\\nu\\in\\mathcal P_1(Y)$, let $T(y)=c_{t(y)}$ be a measurable finite quantizer, and let $C_i=t^{-1}\\{i\\}$. With $e_\\mu=\\int d(y,T(y))\\,\\mu(\\dd y)$ and similarly $e_\\nu$,\n\\[\n \\Wone(\\mu,\\nu)\\le e_\\mu+e_\\nu+\n \\sum_i d(c_i,y_0)|\\mu(C_i)-\\nu(C_i)|.\n\\]\n\\end{proposition}",
+    "statement_sha256": "96676864d25784f44cf456348cf448776e5cc67273709d1103a9e1caf9d393f2",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:H:separation",
+    "kind": "lemma",
+    "title": "Zero dual distance separates probability laws",
+    "file": "appendices/H_metric_occupation.tex",
+    "line": 96,
+    "literal_statement_tex": "\\begin{lemma}[Zero dual distance separates probability laws]\\label{lem:H:separation}\nOn a Borel metric space, $\\mathsf D(\\mu,\\nu)\\le0$ for two probability measures implies $\\mu=\\nu$, without a first-moment premise.\n\\end{lemma}",
+    "statement_sha256": "ff1860b93639e6f176437656f46f149ddca97578f0de9ec199a83293bd00a973",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:J-monitor-consistency",
+    "kind": "lemma",
+    "title": "Stored summary equals the literal scan",
+    "file": "appendices/J_control.tex",
+    "line": 47,
+    "literal_statement_tex": "\\begin{lemma}[Stored summary equals the literal scan]\\label{lem:J-monitor-consistency}\nOn every consistent augmented history, the final augmented state equals the result of scanning its erased physical/control word. Consequently integration of any terminal observable of the stored augmented state equals integration of that observable applied to the literal scan, under the actual augmented history law.\n\\end{lemma}",
+    "statement_sha256": "43f092f347cff64e05be970dde224871dc8bea5fc5950b59f4d1b12e437616f0",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "lem:J-table",
+    "kind": "lemma",
+    "title": "Rolling-table equality",
+    "file": "appendices/J_control.tex",
+    "line": 84,
+    "literal_statement_tex": "\\begin{lemma}[Rolling-table equality]\\label{lem:J-table}\nAt every remaining horizon, chronological time, state, and summary index, the stored table entry equals the scalar Bellman recursion. The least maximizing control attains that scalar value.\n\\end{lemma}",
+    "statement_sha256": "f06cc20063ead2b8195f2ff39c80d041405babefd079249831b3e1cda4ff5054",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:K-share-trichotomy",
+    "kind": "proposition",
+    "title": "Boolean class-share trichotomy",
+    "file": "appendices/K_algorithms.tex",
+    "line": 116,
+    "literal_statement_tex": "\\begin{proposition}[Boolean class-share trichotomy]\\label{prop:K-share-trichotomy}\nLet $C$ be a finite irreducible bottom class, let $\\pi_C$ be its invariant probability, and let $h:C\\to\\{0,1\\}$. The stationary true share\n\\[\n p_C=\\sum_{y\\in C}\\pi_C(y)\\ind{h(y)=1}\n\\]\nis one exactly when every class state is labelled true, zero exactly when every class state is labelled false, and strictly between zero and one exactly when both labels occur.\n\\end{proposition}",
+    "statement_sha256": "8102c9ba429065024b42c4b929f45f9f34ec2f2f964badf4339708f32c6cd6e8",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "ex:L-null-key",
+    "kind": "example",
+    "title": "A null key and a changed initial law",
+    "file": "appendices/L_games_multiagent.tex",
+    "line": 149,
+    "literal_statement_tex": "\\begin{example}[A null key and a changed initial law]\\label{ex:L-null-key}\nLet the common coordinate $s_0\\in[0,1]$ be preserved exactly, with uniform initial law. The opponent private state and world are trivial; the opponent action is Boolean. Two strict anchors choose action zero at every positive common coordinate, but at $s_0=0$ the second chooses one while the first still chooses zero. Their updates agree everywhere. These anchors are genuinely different kernels, yet they agree almost everywhere under the baseline state and input laws at every time, because the autonomous common coordinate never moves and the singleton zero has initial mass zero. Theorem~\\ref{thm:C24-autonomy} therefore gives equality of the two treated full path laws for every same legal player-one replacement. This is the nonatomic instance \\src{PermanssonResearch/MultiAgent/AutonomousAEContinuumFixture.lean}{nonatomic_treated_pathLaw_eq}.\n\nNow replace the initial common law by the point mass at zero. The original almost-everywhere premise fails at time zero. A treated player that records the sampled opponent action in its own Boolean private state then records zero under the first anchor and one under the second after one step. The corresponding one-time state event has probabilities zero and one, so the full path laws differ. The source supplies both \\code{point_start_violates_premise} and \\src{PermanssonResearch/MultiAgent/AutonomousAEContinuumFixture.lean}{point_start_treated_pathLaw_ne}. Almost-everywhere agreement is relative to its specified initial and propagated measures; it is not uniform agreement over arbitrary new initial laws.\n\\end{example}",
+    "statement_sha256": "2bed3364b5636eb03596b0708bf5d2d0b5bc02ea66b1bd2a04d10822563aeffc",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:clipped-wellposed",
+    "kind": "proposition",
+    "title": "Deterministic-mixture construction",
+    "file": "appendices/N_cases.tex",
+    "line": 13,
+    "literal_statement_tex": "\\begin{proposition}[Deterministic-mixture construction]\\label{prop:clipped-wellposed}\nEquation~\\eqref{eq:clipped-architecture} defines a unique infinite trajectory from each initial joint state. The trajectory map is measurable. Any prescribed initial probability law therefore induces a unique path law, with $x_t\\in[0,1]^d$ and $l_t\\in[0,1]$ at every time.\n\\end{proposition}",
+    "statement_sha256": "ed146884a3a7c61e6e4a627bed970cc6616f8d7d396c5c7b8fd89e019573b7dc",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:poisson-thinning",
+    "kind": "proposition",
+    "title": "Reported counts identify a product",
+    "file": "appendices/N_cases.tex",
+    "line": 23,
+    "literal_statement_tex": "\\begin{proposition}[Reported counts identify a product]\\label{prop:poisson-thinning}\nFor a fixed known exposure $d>0$ and a rate $\\lambda\\ge0$, suppose $N\\sim\\operatorname{Poisson}(d\\lambda)$ and, conditionally on $N$, $Z\\sim\\operatorname{Binomial}(N,q)$ with $q\\in(0,1]$. Then\n\\[\n Z\\sim\\operatorname{Poisson}(dq\\lambda).\n\\]\nConsequently the observation distribution alone does not distinguish parameter pairs with equal $q\\lambda$.\n\\end{proposition}",
+    "statement_sha256": "60e09c2057f7554cad151f7122793373aabd7bad5f55c3f7456a2127f034d866",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:inactive-channel",
+    "kind": "proposition",
+    "title": "An inactive input cannot identify its coefficient",
+    "file": "appendices/N_cases.tex",
+    "line": 42,
+    "literal_statement_tex": "\\begin{proposition}[An inactive input cannot identify its coefficient]\\label{prop:inactive-channel}\nFix an observation horizon $T$ and a common input protocol that sets $u_t=0$ for every $0\\le t<T$. Suppose two deterministic models differ only in a parameter $\\phi$ that enters their transition exclusively through a term $\\phi u_t$, or more generally through a function $G(\\phi,u_t)$ satisfying $G(\\phi,0)=g_0$ independently of $\\phi$. If initial states agree and both models use the same observation kernel, then their observed path laws on times $0,\\ldots,T$ agree. Any calibration rule based solely on those laws gives identical scores.\n\\end{proposition}",
+    "statement_sha256": "c38fa546aef5ea8c58ea3e1dbdf000e7beab8c767f7d09c5615d75a2a42c3f33",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:reserve-lag",
+    "kind": "proposition",
+    "title": "Stock decay and the first-step lag",
+    "file": "appendices/N_cases.tex",
+    "line": 60,
+    "literal_statement_tex": "\\begin{proposition}[Stock decay and the first-step lag]\\label{prop:reserve-lag}\nUnder the replacement $a=0$, $j_t=j_0(1-\\delta)^t$. For matched initial states and coefficients, all other world coordinates agree after the first transition between baseline and replaced processes. If the memory update uses only those equal new coordinates, memory also agrees at that step.\n\\end{proposition}",
+    "statement_sha256": "e3049bd2edd00da452e94834e622d30523eb9e5d8729fef601dab3a879cd5d0d",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  },
+  {
+    "label": "prop:projected-null",
+    "kind": "proposition",
+    "title": "Projected-path null",
+    "file": "appendices/N_cases.tex",
+    "line": 67,
+    "literal_statement_tex": "\\begin{proposition}[Projected-path null]\\label{prop:projected-null}\nPartition the state into relevant variables $z$, memory $l$, and auxiliary stock $j$. Suppose\n\\[\n z'=F(z,l),\\qquad l'=G(l,z'),\\qquad j'=H(z,l,j,a)\n\\]\nin one admitted parameter family. Let two protocols have the same initial $z,l$ and differ only in their rule for $a$. Then their entire projected $(z,l)$ paths agree. Every common property of the projected $z$-path has zero constitutive effect. Any model family containing this null member has zero infimum metric effect for that fixed protocol.\n\\end{proposition}",
+    "statement_sha256": "beb0488bbf4122bbb6b6bc3f9e220fe737b39431ef77c20df9372f491a25c551",
+    "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
+  }
+]

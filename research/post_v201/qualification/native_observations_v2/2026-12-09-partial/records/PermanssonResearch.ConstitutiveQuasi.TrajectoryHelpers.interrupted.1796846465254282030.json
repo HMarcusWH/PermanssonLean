@@ -1,0 +1,73 @@
+{
+  "module": "PermanssonResearch.ConstitutiveQuasi.TrajectoryHelpers",
+  "source_sha256": "85eca6304677b9fe9e49ab16eca78c4067935e3fd8c31e3fbdc017fa6c1fc486",
+  "slot": 1,
+  "command": [
+    "/workspace/library-files/permansson-unified-runtime-20261209/lean4-4.34.0/bin/lean",
+    "-j1",
+    "-M4500",
+    "-R",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean",
+    "-o",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/ConstitutiveQuasi/TrajectoryHelpers.olean",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/PermanssonResearch/ConstitutiveQuasi/TrajectoryHelpers.lean"
+  ],
+  "observations": [
+    {
+      "elapsed_seconds": 30.099,
+      "mem_available_mib": 3822.86,
+      "cpu_seconds": 12.07,
+      "cpu_per_wall": 0.401,
+      "minor_faults": 59845,
+      "major_faults": 24263,
+      "rss_mib": 1631.43,
+      "io": {
+        "rchar": 2041355,
+        "wchar": 1,
+        "syscr": 23049,
+        "syscw": 1,
+        "read_bytes": 5603409920,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 60.435,
+      "mem_available_mib": 3811.67,
+      "cpu_seconds": 24.78,
+      "cpu_per_wall": 0.41,
+      "minor_faults": 123498,
+      "major_faults": 53503,
+      "rss_mib": 580.15,
+      "io": {
+        "rchar": 2041355,
+        "wchar": 1,
+        "syscr": 23049,
+        "syscw": 1,
+        "read_bytes": 12429086720,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    },
+    {
+      "elapsed_seconds": 90.478,
+      "mem_available_mib": 3795.04,
+      "cpu_seconds": 36.29,
+      "cpu_per_wall": 0.401,
+      "minor_faults": 182459,
+      "major_faults": 85015,
+      "rss_mib": 774.18,
+      "io": {
+        "rchar": 2041355,
+        "wchar": 1,
+        "syscr": 23049,
+        "syscw": 1,
+        "read_bytes": 21506125824,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "status": "INTERRUPTED_NO_COMPLETION",
+  "reason": "Turn/tool interruption: no final command exit or current output object observed; both slot locks are free."
+}

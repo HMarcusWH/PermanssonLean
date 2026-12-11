@@ -1,0 +1,1291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:permansson:app:provider-execution:v2",
+  "title": "Receiver-bound provider execution and premise discharge v2",
+  "$comment": "Records must be compared with independently held observations and policy using authority_v2; schema validity supplies no provenance, execution or release authority. Fully elaborated types, hashes, premise bytes and discharges are checked by the semantic consumer. Null does not replace an absent mode-specific field.",
+  "$defs": {
+    "authority": {
+      "type": "object",
+      "properties": {
+        "origin_authenticated": {
+          "const": false
+        },
+        "hosted_run_authenticated": {
+          "const": false
+        },
+        "independent_review": {
+          "const": false
+        },
+        "release_authorized": {
+          "const": false
+        },
+        "empirical_identification": {
+          "const": false
+        },
+        "permission_to_execute": {
+          "const": false
+        },
+        "scientific_claims_verified": {
+          "const": false
+        }
+      },
+      "required": [
+        "origin_authenticated",
+        "hosted_run_authenticated",
+        "independent_review",
+        "release_authorized",
+        "empirical_identification",
+        "permission_to_execute",
+        "scientific_claims_verified"
+      ],
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "enum": [
+            "HMarcusWH/PermanssonLean",
+            "HMarcusWH/FFBBP",
+            "HMarcusWH/zeta-23-lean",
+            "HMarcusWH/Riemann-Encabulator",
+            "HMarcusWH/Riemann-Encabulator-2"
+          ]
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "toolchain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "closure_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "executable_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verifier_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rule_registry_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "resource_profile_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "repository",
+        "commit",
+        "tree",
+        "toolchain",
+        "closure_sha256",
+        "executable_sha256",
+        "verifier_sha256",
+        "rule_registry_sha256",
+        "resource_profile_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "enum": [
+            "HMarcusWH/PermanssonLean",
+            "HMarcusWH/FFBBP",
+            "HMarcusWH/zeta-23-lean",
+            "HMarcusWH/Riemann-Encabulator",
+            "HMarcusWH/Riemann-Encabulator-2"
+          ]
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "repository",
+        "commit",
+        "tree",
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "expected_lean": {
+      "type": "object",
+      "properties": {
+        "declaration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "elaborated_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "universes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "declaration",
+        "elaborated_type",
+        "universes"
+      ],
+      "additionalProperties": false
+    },
+    "lean": {
+      "type": "object",
+      "properties": {
+        "declaration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "elaborated_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "universes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "axioms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "declaration",
+        "elaborated_type",
+        "universes",
+        "axioms"
+      ],
+      "additionalProperties": false
+    },
+    "receiver_policy": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ProviderExecutionPolicy.v2"
+            },
+            "mode": {
+              "const": "native_numeric"
+            },
+            "capability": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "goal_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "subject_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "environment": {
+              "$ref": "#/$defs/environment"
+            },
+            "result_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "antecedents": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "maxProperties": 0
+            }
+          },
+          "required": [
+            "format",
+            "mode",
+            "capability",
+            "goal_sha256",
+            "subject_sha256",
+            "environment",
+            "result_sha256",
+            "antecedents"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ProviderExecutionPolicy.v2"
+            },
+            "mode": {
+              "const": "native_closed"
+            },
+            "capability": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "goal_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "subject_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "environment": {
+              "$ref": "#/$defs/environment"
+            },
+            "result_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "antecedents": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "maxProperties": 0
+            }
+          },
+          "required": [
+            "format",
+            "mode",
+            "capability",
+            "goal_sha256",
+            "subject_sha256",
+            "environment",
+            "result_sha256",
+            "antecedents"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ProviderExecutionPolicy.v2"
+            },
+            "mode": {
+              "const": "native_conditional"
+            },
+            "capability": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "goal_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "subject_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "environment": {
+              "$ref": "#/$defs/environment"
+            },
+            "result_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "antecedents": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "maxProperties": 64,
+              "minProperties": 1
+            }
+          },
+          "required": [
+            "format",
+            "mode",
+            "capability",
+            "goal_sha256",
+            "subject_sha256",
+            "environment",
+            "result_sha256",
+            "antecedents"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ProviderExecutionPolicy.v2"
+            },
+            "mode": {
+              "const": "source_lean"
+            },
+            "capability": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "goal_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "subject_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "environment": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/environment"
+                },
+                {
+                  "properties": {
+                    "repository": {
+                      "enum": [
+                        "HMarcusWH/PermanssonLean",
+                        "HMarcusWH/FFBBP",
+                        "HMarcusWH/zeta-23-lean"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "result_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "antecedents": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "maxProperties": 64
+            },
+            "expected_lean": {
+              "$ref": "#/$defs/expected_lean"
+            },
+            "allowed_axioms": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Classical.choice",
+                  "Quot.sound",
+                  "propext"
+                ]
+              },
+              "maxItems": 3,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "format",
+            "mode",
+            "capability",
+            "goal_sha256",
+            "subject_sha256",
+            "environment",
+            "result_sha256",
+            "antecedents",
+            "expected_lean",
+            "allowed_axioms"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "environment": {
+                    "properties": {
+                      "repository": {
+                        "const": "HMarcusWH/FFBBP"
+                      }
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "allowed_axioms": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ProviderExecutionPolicy.v2"
+            },
+            "mode": {
+              "const": "receiving_lean"
+            },
+            "capability": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "goal_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "subject_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "environment": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/environment"
+                },
+                {
+                  "properties": {
+                    "repository": {
+                      "const": "HMarcusWH/PermanssonLean"
+                    }
+                  }
+                }
+              ]
+            },
+            "result_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "antecedents": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "maxProperties": 64
+            },
+            "expected_lean": {
+              "$ref": "#/$defs/expected_lean"
+            },
+            "allowed_axioms": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Classical.choice",
+                  "Quot.sound",
+                  "propext"
+                ]
+              },
+              "maxItems": 3,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "format",
+            "mode",
+            "capability",
+            "goal_sha256",
+            "subject_sha256",
+            "environment",
+            "result_sha256",
+            "antecedents",
+            "expected_lean",
+            "allowed_axioms"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "environment": {
+                    "properties": {
+                      "repository": {
+                        "const": "HMarcusWH/FFBBP"
+                      }
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "allowed_axioms": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ProviderExecutionPolicy.v2"
+            },
+            "mode": {
+              "const": "evidence_reference"
+            },
+            "capability": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "goal_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "subject_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "reference": {
+              "$ref": "#/$defs/reference"
+            }
+          },
+          "required": [
+            "format",
+            "mode",
+            "capability",
+            "goal_sha256",
+            "subject_sha256",
+            "reference"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "Permansson.App.ProviderExecutionPolicy.v2"
+            },
+            "mode": {
+              "const": "unsupported"
+            },
+            "capability": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "goal_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "subject_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "reason": {
+              "enum": [
+                "UNSUPPORTED_PROFILE",
+                "UNSUPPORTED_TYPE",
+                "UNSUPPORTED_PLATFORM",
+                "UNQUALIFIED_PROVIDER",
+                "MISSING_ENFORCEMENT",
+                "UNAVAILABLE_SOURCE"
+              ]
+            }
+          },
+          "required": [
+            "format",
+            "mode",
+            "capability",
+            "goal_sha256",
+            "subject_sha256",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.ProviderExecution.v2"
+        },
+        "mode": {
+          "const": "native_numeric"
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "goal_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "subject_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "status": {
+          "const": "NUMERIC_OBSERVATION_BOUND"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "result_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "log_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "used": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "maxProperties": 0
+        }
+      },
+      "required": [
+        "format",
+        "mode",
+        "capability",
+        "goal_sha256",
+        "subject_sha256",
+        "status",
+        "authority",
+        "environment",
+        "result_sha256",
+        "evidence_sha256",
+        "log_sha256",
+        "used"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.ProviderExecution.v2"
+        },
+        "mode": {
+          "const": "native_closed"
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "goal_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "subject_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "status": {
+          "const": "CLOSED_NATIVE_OBSERVATION_BOUND"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "result_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "log_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "used": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "maxProperties": 0
+        }
+      },
+      "required": [
+        "format",
+        "mode",
+        "capability",
+        "goal_sha256",
+        "subject_sha256",
+        "status",
+        "authority",
+        "environment",
+        "result_sha256",
+        "evidence_sha256",
+        "log_sha256",
+        "used"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.ProviderExecution.v2"
+        },
+        "mode": {
+          "const": "native_conditional"
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "goal_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "subject_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "status": {
+          "const": "CONDITIONAL_NATIVE_OBSERVATION_BOUND"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "result_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "log_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "used": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "maxProperties": 64,
+          "minProperties": 1
+        }
+      },
+      "required": [
+        "format",
+        "mode",
+        "capability",
+        "goal_sha256",
+        "subject_sha256",
+        "status",
+        "authority",
+        "environment",
+        "result_sha256",
+        "evidence_sha256",
+        "log_sha256",
+        "used"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.ProviderExecution.v2"
+        },
+        "mode": {
+          "const": "source_lean"
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "goal_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "subject_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "status": {
+          "const": "SOURCE_LEAN_OBSERVATION_BOUND"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        },
+        "environment": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/environment"
+            },
+            {
+              "properties": {
+                "repository": {
+                  "enum": [
+                    "HMarcusWH/PermanssonLean",
+                    "HMarcusWH/FFBBP",
+                    "HMarcusWH/zeta-23-lean"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "result_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "log_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "used": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "maxProperties": 64
+        },
+        "lean": {
+          "$ref": "#/$defs/lean"
+        }
+      },
+      "required": [
+        "format",
+        "mode",
+        "capability",
+        "goal_sha256",
+        "subject_sha256",
+        "status",
+        "authority",
+        "environment",
+        "result_sha256",
+        "evidence_sha256",
+        "log_sha256",
+        "used",
+        "lean"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "environment": {
+                "properties": {
+                  "repository": {
+                    "const": "HMarcusWH/FFBBP"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lean": {
+                "properties": {
+                  "axioms": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.ProviderExecution.v2"
+        },
+        "mode": {
+          "const": "receiving_lean"
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "goal_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "subject_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "status": {
+          "const": "RECEIVING_LEAN_OBSERVATION_BOUND"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        },
+        "environment": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/environment"
+            },
+            {
+              "properties": {
+                "repository": {
+                  "const": "HMarcusWH/PermanssonLean"
+                }
+              }
+            }
+          ]
+        },
+        "result_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "log_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "used": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "maxProperties": 64
+        },
+        "lean": {
+          "$ref": "#/$defs/lean"
+        }
+      },
+      "required": [
+        "format",
+        "mode",
+        "capability",
+        "goal_sha256",
+        "subject_sha256",
+        "status",
+        "authority",
+        "environment",
+        "result_sha256",
+        "evidence_sha256",
+        "log_sha256",
+        "used",
+        "lean"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "environment": {
+                "properties": {
+                  "repository": {
+                    "const": "HMarcusWH/FFBBP"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lean": {
+                "properties": {
+                  "axioms": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.ProviderExecution.v2"
+        },
+        "mode": {
+          "const": "evidence_reference"
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "goal_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "subject_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "status": {
+          "const": "REFERENCE_BYTES_MATCH"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        },
+        "reference": {
+          "$ref": "#/$defs/reference"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "format",
+        "mode",
+        "capability",
+        "goal_sha256",
+        "subject_sha256",
+        "status",
+        "authority",
+        "reference",
+        "evidence_sha256"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.ProviderExecution.v2"
+        },
+        "mode": {
+          "const": "unsupported"
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "goal_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "subject_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "status": {
+          "const": "UNSUPPORTED"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        },
+        "reason": {
+          "enum": [
+            "UNSUPPORTED_PROFILE",
+            "UNSUPPORTED_TYPE",
+            "UNSUPPORTED_PLATFORM",
+            "UNQUALIFIED_PROVIDER",
+            "MISSING_ENFORCEMENT",
+            "UNAVAILABLE_SOURCE"
+          ]
+        }
+      },
+      "required": [
+        "format",
+        "mode",
+        "capability",
+        "goal_sha256",
+        "subject_sha256",
+        "status",
+        "authority",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "Permansson.App.PremiseDischarge.v2"
+        },
+        "original_mode": {
+          "enum": [
+            "native_conditional",
+            "source_lean",
+            "receiving_lean"
+          ]
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "used": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "maxProperties": 64,
+          "minProperties": 1
+        },
+        "discharged": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "maxProperties": 64,
+          "minProperties": 1
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        }
+      },
+      "required": [
+        "format",
+        "original_mode",
+        "receipt_sha256",
+        "used",
+        "discharged",
+        "authority"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

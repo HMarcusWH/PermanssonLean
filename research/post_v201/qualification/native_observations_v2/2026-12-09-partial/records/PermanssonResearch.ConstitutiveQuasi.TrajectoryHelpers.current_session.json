@@ -1,0 +1,41 @@
+{
+  "module": "PermanssonResearch.ConstitutiveQuasi.TrajectoryHelpers",
+  "source_sha256": "85eca6304677b9fe9e49ab16eca78c4067935e3fd8c31e3fbdc017fa6c1fc486",
+  "slot": 1,
+  "command": [
+    "/workspace/library-files/permansson-unified-runtime-20261209/lean4-4.34.0/bin/lean",
+    "-j1",
+    "-M4500",
+    "-R",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean",
+    "-o",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/.lake/build/lib/lean/PermanssonResearch/ConstitutiveQuasi/TrajectoryHelpers.olean",
+    "/workspace/scratch/a09d0a56eafd/PermanssonLean/PermanssonResearch/ConstitutiveQuasi/TrajectoryHelpers.lean"
+  ],
+  "observations": [
+    {
+      "elapsed_seconds": 30.043,
+      "mem_available_mib": 4172.28,
+      "cpu_seconds": 11.12,
+      "cpu_per_wall": 0.37,
+      "minor_faults": 96441,
+      "major_faults": 29593,
+      "rss_mib": 1380.84,
+      "io": {
+        "rchar": 2041355,
+        "wchar": 1,
+        "syscr": 23049,
+        "syscw": 1,
+        "read_bytes": 5191168000,
+        "write_bytes": 0,
+        "cancelled_write_bytes": 0
+      }
+    }
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 47.06,
+  "log": "/tmp/permansson_math_compile_logs/PermanssonResearch.ConstitutiveQuasi.TrajectoryHelpers.85eca6304677.1796846465524422560.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_unchanged": true,
+  "status": "COMPILED"
+}

@@ -1,0 +1,39 @@
+{
+  "format": "Permansson.UnifiedPlatformMatrix.v2",
+  "status": "CANDIDATE_TARGETS_NOT_EXECUTION_EVIDENCE",
+  "selected_platforms": [
+    {
+      "id": "linux-x86_64-cpython-3.12",
+      "status": "REQUIRES_LITERAL_DISTRIBUTION_QUALIFICATION",
+      "os": "Linux",
+      "architecture": "x86_64",
+      "implementation": "CPython",
+      "python_minor": "3.12",
+      "scope": "receiver-owned native single worker",
+      "aggregate_external_process_execution": false,
+      "production_qualified": false
+    },
+    {
+      "id": "linux-x86_64-cpython-3.13",
+      "status": "REQUIRES_LITERAL_DISTRIBUTION_QUALIFICATION",
+      "os": "Linux",
+      "architecture": "x86_64",
+      "implementation": "CPython",
+      "python_minor": "3.13",
+      "scope": "receiver-owned native single worker",
+      "aggregate_external_process_execution": false,
+      "production_qualified": false
+    }
+  ],
+  "unsupported_platforms": [
+    "Windows",
+    "macOS",
+    "Linux aarch64",
+    "CPython3.11",
+    "CPython3.14",
+    "PyPy"
+  ],
+  "proof_execution": "Only separately recorded registered receiving subjects; transcript observation is not hosted authentication.",
+  "release_authorized": false,
+  "kernel_qualification": "BLOCKED_UNIMPLEMENTED_AGGREGATE_BACKEND"
+}

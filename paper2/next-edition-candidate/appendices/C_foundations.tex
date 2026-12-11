@@ -1,0 +1,149 @@
+\section{Canonical dynamics, original predicates and EGR derivations}\label{app:C}
+
+\subsection{Kernel composition and canonical-cylinder uniqueness}
+
+For a nonnegative measurable test $f$ on $S\times X$, the induced kernel has the integral representation
+\begin{equation}\label{eq:C-app-kernel}
+ Kf(s,x)=\int_A\int_X\int_S f(s',x')
+ U(\dd s'\mid s,x,a,x')P(\dd x'\mid s,x,a)\alpha(\dd a\mid s,x).
+\end{equation}
+Each successive kernel integral is measurable in the remaining variables; this follows first for indicators and simple functions, then by monotone convergence. Setting $f=1$ gives one, proving the stochastic normalization. Setting $f=\ind{(s',x')\in D}$ gives the event form used throughout the paper. This establishes the actual induced kernel and not only a transition simulation recipe.
+
+For measurable $D_0,\ldots,D_n$, the canonical path law is determined by
+\[
+ \Prob_\mu^K(Y_0\in D_0,\ldots,Y_n\in D_n)
+ =\int_{D_0}\mu(\dd y_0)\int_{D_1}K(y_0,\dd y_1)\cdots
+           \int_{D_n}K(y_{n-1},\dd y_n).
+\]
+Integrating the last coordinate over $Y$ gives the previous prefix, so the finite laws are consistent. The iterated-kernel construction supplies the infinite measure. Two candidate probability measures agree on these cylinders and therefore agree on their generated product sigma algebra by the pi-lambda theorem. This proof is what permits the model-level well-posedness gate in original exact GR to be discharged uniformly for every initial probability law. It does not require proving a new well-posedness theorem separately for every proposed regime.
+\src{PermanssonLean/StrategicWorld/InducedKernel.lean}{inducedKernel_apply};
+\src{PermanssonLean/StrategicWorld/WellPosedness.lean}{pathLaw_existsUnique}.
+
+\begin{lemma}[Pushforward of the first composition factor]\label{lem:C-compProd}
+Let $\rho$ be a finite measure on a measurable space $A$, let $f:A\to B$ be measurable, and let $\eta:B\rightsquigarrow C$ be a Markov kernel. With $\rho\otimes\kappa$ denoting the measure--kernel product that retains both coordinates,
+\[
+ (f_\#\rho)\otimes\eta
+   =(f\times\id_C)_\#\bigl[\rho\otimes(\eta\circ f)\bigr].
+\]
+No standard-Borel assumption is required for this identity.
+\end{lemma}
+\begin{proof}
+On a measurable rectangle $D\times E$, the left side is
+$\int_D\eta(b,E)\,(f_\#\rho)(\dd b)$, which by the pushforward integral formula equals
+$\int_{f^{-1}D}\eta(f(a),E)\,\rho(\dd a)$.
+The latter is exactly the right side's rectangle mass. The two finite measures agree on a generating pi system, including the whole product space, so the pi-lambda theorem proves equality.
+\end{proof}
+\src{PermanssonResearch/Probability/CompProdPushforward.lean}{compProd_map_left_eq_map_compProd_comap}.
+This identity supplies the shared change-of-variables step in shifted-history restart and quotient projection; it preserves the dependence of the second factor on the first.
+
+\subsection{Deterministic orbits, trace erasure and information}
+
+\begin{lemma}[Deterministic orbit law]\label{lem:C-deterministic}
+If $K(y,\cdot)=\delta_{T(y)}$ for a measurable $T$, then from a Dirac start $y$, the entire canonical path equals $(T^t y)_{t\ge0}$ almost surely. From an initial probability $\mu$, its law is the pushforward of $\mu$ by this orbit map.
+\end{lemma}
+\begin{proof}
+Every finite cylinder has the same probability under the deterministic orbit pushforward and under the canonical product because each successive kernel integral evaluates its integrand at $T(y)$. Cylinder uniqueness proves equality of the full laws. For a Dirac start the orbit pushforward is a Dirac path measure.
+\end{proof}
+\src{PermanssonResearch/StrategicWorld/DeterministicOrbit.lean}{pathLaw_dirac_of_deterministic}.
+
+An executed trace retains the current action before the next state is generated. For a finite behavioral policy $\sigma_t$ based on a legitimate observed history $H_t$, a transition step has the schematic law
+\[
+ \sigma_t(\dd a\mid H_t)\,\tau(\dd b\mid Y_t)\,
+          P(\dd y'\mid Y_t,a,b),
+\]
+where $\tau$ is a specified opponent or environmental action row. The trace appends $(a,b,y')$. Marginalizing $(a,b)$ yields the state-history transition, and induction commutes erasure with each finite-prefix construction. Cylinder uniqueness then commutes erasure with the full canonical law. This proof uses the actual action chronology; it does not permit a policy to depend on a current draw that its history does not contain.
+
+\begin{proposition}[Unobserved-draw boundary]\label{prop:C-information}
+At a fixed observed history, let $A$ be drawn from any admitted Boolean mixed action $p$ and let $B$ be an unobserved independent fair Boolean draw. Then $\Prob(A=B)=1/2$. A rule allowed to see $B$ and choose $A=B$ instead has matching probability one. No rule depending on that same fixed observed history alone can equal the pure action $b$ for both possible values $b$ of the unobserved draw.
+\end{proposition}
+\begin{proof}
+Conditioning on either action gives $\Prob(B=A\mid A)=1/2$, so averaging over $p$ leaves $1/2$. The peeking rule matches identically. If a fixed-history rule were simultaneously $\delta_0$ and $\delta_1$, evaluating both measures on $\{0\}$ would give $1=0$. The contradiction also applies to a proposed copy of a future state not contained in the observed history.
+\end{proof}
+\src{PermanssonResearch/StrategicWorld/InformationBoundary.lean}{actual_step_fair_matching};
+\src{PermanssonResearch/StrategicWorld/InformationBoundary.lean}{no_unobserved_draw_copy}.
+
+\subsection{Extended exit means and minimal Green solutions}
+
+\begin{proposition}[Minimal nonnegative exit-time solution]\label{prop:C-Green}
+For starts in $B$, define $v(y)=\E_y\tau_B$ as an extended nonnegative value. Then
+\begin{equation}\label{eq:C-app-Green}
+ v(y)=\sum_{n\ge0}q_B^n\mathbf1(y)=1+\int_Bv(z)K(y,\dd z),\qquad y\in B.
+\end{equation}
+Among nonnegative extended-valued measurable functions on $B$ solving $u=1+q_Bu$, this is the minimal one. If $K(y,B)\le1-\varepsilon$ for all $y\in B$ and $0<\varepsilon\le1$, then $v(y)\le1/\varepsilon$. If $K(y,B)\ge a$ throughout $B$ with $0\le a<1$, then $v(y)\ge1/(1-a)$; at $a=1$ the value is infinite.
+\end{proposition}
+\begin{proof}
+The tail-sum identity was proved in Section~\ref{sec:C04}. Separate its zero term and use nonnegative sum-integral interchange to obtain the recurrence. A nonnegative solution $u$ obeys, by iteration,
+\[
+ u=\sum_{n=0}^{L-1}q_B^n\mathbf1+q_B^Lu
+       \ge\sum_{n=0}^{L-1}q_B^n\mathbf1.
+\]
+Let $L\to\infty$ to prove minimality. The uniform one-step upper or lower retention bounds iterate because every surviving submeasure is supported on $B$. Summing the resulting upper geometric bound $(1-\varepsilon)^n$ or lower bound $a^n$ proves the estimates, including divergence at $a=1$.
+\end{proof}
+The minimality and upper-bound derivations above are ordinary consequences of the original killed-kernel identities; they are not attributed to a differently named formal theorem. The source's extended-valued expectation, powers, survival and finite-persistence equivalences are retained without requiring finiteness of $v$:
+\src{PermanssonLean/Regime/ExitTimeExpectation.lean}{expectedExitTime_eq_greenSeries};
+\src{PermanssonLean/Regime/Persistence.lean}{finitePersistence_iff_killed};
+\src{PermanssonLean/Regime/Persistence.lean}{oneStepRetention_pow_lowerBound}.
+
+\subsection{Full signatures and scoped positive and negative classification}
+
+On a common state space, a frozen intervention family with label set $L$ has the signature
+\begin{equation}\label{eq:C-app-signature}
+ \operatorname{Sig}(M,\mathcal J)=\left(K_M,(K_{M^{J_\ell}})_{\ell\in L}\right).
+\end{equation}
+Two signatures match under a predeclared target-preserving bijection $\varphi:L_1\to L_2$ if both baseline kernels are equal and every corresponding intervened kernel is equal. Target preservation concerns the declared intervention labels and components, not an inference from numerical equality of a few outputs.
+
+\begin{theorem}[Complete same-space signature transport]\label{thm:C-signature}
+Fix the same $\Sigma,m,\psi,B_1$ on a common state space. Equality of baseline kernels preserves canonical path laws from every initial law, Assumption~4.1, invariance, original exact GR, every finite-date descriptor law, and original confirmatory GR. If corresponding intervened kernels also agree, then each corresponding relative constitutive predicate, effect and margin agrees. A matching of whole frozen families therefore preserves existence of a constitutive witness and absence of a witness in that family. It preserves uniform versions as well. If the same relevance map is declared, the protocol-relative grounding predicate and grounded confirmatory versions are also preserved.
+\end{theorem}
+\begin{proof}
+Equal kernels give equal cylinder integrals and equal canonical path laws. The frozen occupation predicates are evaluated on these identical laws, so this step is valid even for a custom mode; geometric and descriptor components of Assumption~4.1 are unchanged, and its path-law component has identical inputs. Descriptor laws are pushforwards of the same path law by the same finite evaluation, proving confirmatory preservation. Under each intervened-kernel equality the same argument gives equal treated property values. Thus inequalities, positive distances and their infima on the same $B_1$ are equal. Transfer a positive family witness through $\varphi$, and transfer a supposed contradictory witness backwards through $\varphi^{-1}$ for the negative assertion. Finally the same grounding functional can be used on both sides because both baseline and treated relevant path laws agree.
+\end{proof}
+\src{PermanssonLean/Regime/RepresentationEquivalence.lean}{exactGR_iff_of_inducedKernel_eq};
+\src{PermanssonLean/Regime/GroundedRepresentationEquivalence.lean}{groundedPropertyRelative_iff_of_kernel_eq};
+\src{PermanssonLean/Regime/FamilyEquivalence.lean}{hasConstitutiveWitness_iff_of_familyEquivalence};
+\src{PermanssonLean/Regime/FamilyEquivalence.lean}{noConstitutiveWitness_iff_of_familyEquivalence};
+\src{PermanssonLean/Regime/GroundedFamilyEquivalence.lean}{groundedFrozenFamilyUniformPR_iff_of_signature_match}.
+
+The negative certificate says $\forall\ell\in L$, the declared intervention $J_\ell$ is not constitutive for the fixed property. It does not quantify over all conceivable interventions or all conceivable properties. The baseline-kernel part of the theorem does not entail the intervened-kernel part: different $\alpha$--$P$--$U$ factorizations can have the same baseline kernel and respond differently to an action replacement. This is why \eqref{eq:C-app-signature}, rather than the baseline kernel alone, controls intervention-compatible equivalence.
+
+\subsection{Output-error stability as a metric fact}
+
+\begin{lemma}[Two-sided property errors and the infimum]\label{lem:C-output-errors}
+Let $a_y,b_y,\widetilde a_y,\widetilde b_y$ lie in a metric output space for $y$ in a nonempty set $B_1$. If
+$d(a_y,\widetilde a_y)\le\varepsilon_0$ and
+$d(b_y,\widetilde b_y)\le\varepsilon_J$ uniformly, then
+\[
+ \abs{d(a_y,b_y)-d(\widetilde a_y,\widetilde b_y)}\le\varepsilon_0+\varepsilon_J,
+\]
+and the infima of these two nonnegative effect functions differ by at most $\varepsilon_0+\varepsilon_J$. Hence an original margin strictly exceeding that error sum remains positive for the approximate profile.
+\end{lemma}
+\begin{proof}
+The triangle inequality gives each effect at most the other plus the sum of endpoint errors. For infima, the pointwise lower bound $\widetilde\Delta(y)\ge\Delta(y)-\varepsilon$ implies $\inf\widetilde\Delta\ge\inf\Delta-\varepsilon$; interchange the functions for the reverse inequality. Nonnegativity and a nonempty domain ensure finite lower-bounded infima, without requiring their attainment.
+\end{proof}
+This theorem concerns a frozen approximate output profile and does not require that profile to be generated by another exact GR. The later quantitative sections construct useful such profiles from perturbations of actual kernels.
+\src{PermanssonLean/Regime/Perturbation.lean}{constitutiveEffect_perturbation_abs_le};
+\src{PermanssonLean/Regime/Perturbation.lean}{constitutiveMargin_perturbation_abs_le};
+\src{PermanssonLean/Regime/Perturbation.lean}{robustUniformConstitution}.
+
+\subsection{Perron and institutional calculations for the predecessor}
+
+For the engagement matrix, the second eigenvalue is
+\[
+ \lambda_-=1-\frac{\delta_1+\delta_2}{2}
+ -\sqrt{\left(\frac{\delta_1-\delta_2}{2}\right)^2+\alpha_1\alpha_2}.
+\]
+The trace is positive and $\lambda_+>0$, so $|\lambda_-|<\lambda_+$. A positive right eigenvector can be chosen as
+\[
+ v_+=\bigl(\alpha_1,\ \lambda_+-(1-\delta_1)\bigr)^{\mathsf T},
+\]
+whose second entry is positive because $\alpha_1\alpha_2>0$. A positive left vector $w_+$ normalized by $w_+^{\mathsf T}v_+=1$ gives the exact leading coefficient $c(x)=w_+^{\mathsf T}x$. Consequently
+\[
+ \frac{M_E^t x}{\lambda_+^t}\longrightarrow c(x)v_+,
+ \qquad \frac1t\log\frac{\norm{M_E^tx}_1}{\norm{x}_1}\longrightarrow\log\lambda_+,
+ \quad x\gg0.
+\]
+At $\lambda_+=1$ this is a finite positive full-state limit; at $\lambda_+>1$ it is a normalized limit with diverging scale. These calculations substantiate every growth case in Theorem~\ref{thm:C06-Perron}.
+
+In the claim game, the complete best-response rule in Theorem~\ref{thm:C06-claim-equilibrium} also covers all weak boundary cases. If $g_i=0\ne h_i$, player $i$ is indifferent only when the opponent waits with probability one; if $h_i=0\ne g_i$, indifference occurs only when the opponent claims with probability one. If $g_i=h_i\ne0$, the same action is strictly preferred against every opponent mixture. If $g_i=h_i=0$, every own mixture is a best response to every opponent mixture. These cases explain why the strict-sign formula for a unique interior mixture cannot be used as a formula for the entire equilibrium correspondence.
+
+Holding the non-own branches fixed, replacing $V_i^{i,L}$ by $V_i^{i,L}+\Delta_i^F$ changes $g_i$ by exactly $q_i\Delta_i^F$ and $h_i$ by exactly $r_i\Delta_i^F$. If either coefficient is zero, that comparison has no order-premium response regardless of the size of $\Delta_i^F$. A positive coefficient can move an incentive through zero; it does not guarantee the crossing without its magnitude condition. These are the precise comparative-static claims of the institutional model, with all factual and procedural inputs held as declared in Section~\ref{sec:C06}.

@@ -1,0 +1,129 @@
+\section{Occupation flows, risk constraints, and infinite safety}\label{sec:C19}
+
+Finite-horizon objectives that are linear in state--action occupations admit a second exact representation. The flow representation integrates over histories, preserving the quantities required by the objective and constraints. Its converse constructs a policy realizing any feasible flow. This gives an actual-policy interpretation of exact linear optimization. Infinite safety requires an additional limiting argument: a finite horizon with a high survival probability does not by itself establish positive probability of surviving forever.
+
+\subsection{The policy--flow correspondence}
+
+Fix a finite time-dependent controlled system, a horizon $N$, and an initial probability row $\mu$. For a legal behavioral history policy define
+\[
+ x_t(y)=\Prob_\mu^\sigma(Y_t=y),\qquad
+ u_t(y,c)=\Prob_\mu^\sigma(Y_t=y,C_t=c).
+\]
+Here $C_t$ denotes the chosen control random variable; the legal menu is written $C_t(y)$. These occupations satisfy
+\begin{align}
+ x_0(y)&=\mu(y),\label{eq:C19-flow-initial}\\
+ \sum_cu_t(y,c)&=x_t(y),\label{eq:C19-flow-action}\\
+ x_{t+1}(z)&=\sum_{y,c}u_t(y,c)Q_t^c(y,z),\label{eq:C19-flow-next}\\
+ u_t(y,c)&\geq0,\qquad u_t(y,c)=0\quad(c\notin C_t(y)).\label{eq:C19-flow-legal}
+\end{align}
+Nonnegativity of $x$ follows from these conditions, and its total mass is one at each time. For general nonnegative initial finite mass the same calculation preserves that mass; throughout the decision problem we use mass one.
+
+\begin{theorem}[Flow realization]\label{thm:C19-flow}
+Every legal real behavioral history policy induces a flow satisfying \eqref{eq:C19-flow-initial}--\eqref{eq:C19-flow-legal}. Conversely, every real flow satisfying these constraints is realized by a legal time-dependent Markov policy. The realized policy has exactly the prescribed state and state--action marginals and therefore exactly the same values of all terminal and additive state--action objectives.
+\end{theorem}
+
+\begin{proof}
+The forward direction is the law of total probability, using the conditional transition row $Q_t^c(y,\cdot)$. For the converse set
+\begin{equation}\label{eq:C19-reconstructed-policy}
+ \widehat\sigma_t(c\mid y)=
+ \begin{cases}
+ u_t(y,c)/x_t(y),&x_t(y)>0,\\
+ \ind{c=c_t^0(y)},&x_t(y)=0,
+ \end{cases}
+\end{equation}
+where $c_t^0(y)$ is any fixed legal default. In the positive case normalization and support follow from the constraints. In the zero case nonnegativity and \eqref{eq:C19-flow-action} force every $u_t(y,c)$ to be zero, so the arbitrary default cannot affect a realized occupation. Starting from $x_0=\mu$, induction gives
+\[
+ \Prob(Y_t=y,C_t=c)=x_t(y)\widehat\sigma_t(c\mid y)=u_t(y,c),
+\]
+and \eqref{eq:C19-flow-next} gives the next prescribed state marginal. Summing rewards against these equal marginals proves the value assertions.
+\end{proof}
+
+The reconstructed policy generally does not reproduce the complete joint history law of the original history-dependent policy. A flow contains one-time state--action marginals, so it cannot determine correlations between different visits to the same state. This limitation is harmless for linear occupation objectives and decisive for an unaugmented path property. To optimize a path event, first provide a state augmentation that makes the event a terminal observable.
+
+\subsection{Exact rational linear optimization over real policies}
+
+For rational controlled rows and rational $\mu$, the flow constraints define a rational polytope. Every coordinate lies in $[0,1]$, so this polytope is compact. A terminal reward $r$ and terminal risk observable $d$ give
+\begin{equation}\label{eq:C19-risk-lp}
+ \max\ \sum_yx_N(y)r(y)
+ \quad\text{subject to the flow constraints and}\quad
+ \sum_yx_N(y)d(y)\leq\kappa.
+\end{equation}
+All coefficients may be rational while the competitors in \eqref{eq:C19-risk-lp} range over real flows. When the feasible set is nonempty, a linear functional attains its maximum at a vertex. Each vertex is the unique solution of a full-rank collection of active rational constraints and hence has rational coordinates. Exhaustive enumeration of such candidates therefore yields a rational optimizer against every real feasible competitor. This is an exact existence and finite construction result, not a polynomial-time complexity claim.
+
+The implemented enumeration uses an active-constraint Gram system; Appendix~\ref{app:K} proves why it includes every vertex, including vertices of lower-dimensional polytopes. The optimizer returns no candidate exactly when the compact feasible polytope is empty. Coupled with Theorem~\ref{thm:C19-flow}, this yields the following semantic statement.
+
+\begin{theorem}[Risk-constrained actual-policy optimization]\label{thm:C19-risk-optimality}
+For the finite rational data in \eqref{eq:C19-risk-lp}, the exact solver either proves that no legal real behavioral history policy satisfies the risk budget, or returns a rational flow whose reconstructed policy satisfies the budget and attains an objective at least as large as that of every feasible real behavioral history policy.
+\end{theorem}
+
+The two outcomes are \src{PermanssonResearch/ReverseSolver/FlowPolicyOptimality.lean}{solveRiskFlow_none_iff_no_behavioral_policy} and \src{PermanssonResearch/ReverseSolver/FlowPolicyOptimality.lean}{solveRiskFlow_some_actual_optimal}. Their use of actual terminal scores is supported by \src{PermanssonResearch/ReverseSolver/FlowPolicyOptimality.lean}{actualTerminalScore_eq_flowValue}. Thus exact rational inputs do not mean that the universal comparison is restricted to rational randomization.
+
+Linear-program dual and Farkas witnesses provide complementary algebraic ways to check upper bounds and infeasibility: a nonnegative combination of valid inequalities remains valid, and a combination producing $0\leq-\varepsilon$ with $\varepsilon>0$ certifies contradiction. The source development used for the total optimizer is active-set completeness; no unproved strong-duality premise is needed to establish Theorem~\ref{thm:C19-risk-optimality}. Appendix~\ref{app:K} distinguishes these elementary certificate checks from the exhaustive vertex construction.
+
+\begin{example}[A genuinely mixed risk optimum]\label{ex:C19-mixed-risk}
+There are three states: an initial state $0$, absorbing success $1$, and absorbing danger $2$. The safe control has row $(1/5,4/5,0)$ at state $0$, while the risky control has row $(0,9/10,1/10)$. If the risky control is selected with probability $p$, one-step success and danger probabilities are
+\[
+ s(p)=\frac45+\frac{p}{10},\qquad d(p)=\frac{p}{10}.
+\]
+The risk budget $d(p)\leq1/20$ is equivalent to $p\leq1/2$. Hence $p=1/2$ attains success $17/20$, and every feasible real mixture has success at most $17/20$. Selecting the risky control with probability one is infeasible. These are actual event probabilities in \src{PermanssonResearch/ReverseSolver/FlowRiskWitness.lean}{actual_half_attains}, \src{PermanssonResearch/ReverseSolver/FlowRiskWitness.lean}{all_actual_feasible_success_le}, and \src{PermanssonResearch/ReverseSolver/FlowRiskWitness.lean}{full_risky_choice_is_infeasible}.
+\end{example}
+
+\subsection{Risk over the entire horizon}
+
+A terminal indicator $\ind{Y_N\in D}$ does not record a dangerous visit followed by recovery. To constrain
+\begin{equation}\label{eq:C19-full-risk}
+ \Prob_\mu^\sigma(\exists t\leq N:\ Y_t\in D)
+\end{equation}
+augment any existing monitor with a bit $b$. Set $b_0=\ind{y_0\in D}$ and
+\[
+ b_{t+1}=b_t\lor\ind{y_{t+1}\in D}.
+\]
+The original success reward ignores this bit, whereas the risk reward is $b_N$. The literal equality $b_N=\ind{\exists t\leq N:Y_t\in D}$ follows by induction. Applying the flow theorem on the augmented state gives an exact full-horizon risk budget while preserving the original success event. This construction continues recording danger after an earlier success; it therefore differs from avoidance only until successful completion.
+
+The exact integral and occupation identities are \src{PermanssonResearch/ReverseSolver/ThroughHorizonRiskMonitor.lean}{actual_risk_integral_eq_literal}, \src{PermanssonResearch/ReverseSolver/ThroughHorizonRiskMonitor.lean}{actual_risk_probability_eq_occupancy}, and \src{PermanssonResearch/ReverseSolver/ThroughHorizonRiskMonitor.lean}{actual_success_integral_eq_original}. The one-step example above is a special case of this general augmentation, not evidence that terminal and pathwise risk coincide without it.
+
+\subsection{Infinite safety and a single stationary attainer}
+
+Return to a time-homogeneous finite controlled system and a safe set $G$. Define
+\[
+ A_N=\{Y_0,\ldots,Y_N\in G\},\qquad
+ A_\infty=\bigcap_{N\geq0}A_N.
+\]
+Time zero is included. Let
+\begin{align}
+ v_0(y)&=\ind{y\in G},\\
+ v_{N+1}(y)&=\ind{y\in G}\max_{c\in C(y)}\sum_zQ^c(y,z)v_N(z).
+       \label{eq:C19-safety-bellman}
+\end{align}
+The sequence is decreasing and lies in $[0,1]$. Write $v_\infty(y)=\lim_Nv_N(y)$.
+
+\begin{theorem}[Optimal infinite safety]\label{thm:C19-infinite-safety}
+There is one legal deterministic stationary policy $\pi^*$ such that, simultaneously for every starting state $y$,
+\begin{equation}\label{eq:C19-infinite-optimum}
+ \Prob_y^{\pi^*}(A_\infty)
+ =v_\infty(y)
+ =\sup_\sigma\Prob_y^\sigma(A_\infty),
+\end{equation}
+where the supremum ranges over all legal real behavioral full-history policies. The value is the greatest $[0,1]$-valued fixed point of the operator in \eqref{eq:C19-safety-bellman}.
+\end{theorem}
+
+\begin{proof}
+Finite-horizon monitor optimality gives $\Prob_y^\sigma(A_N)\leq v_N(y)$ for every $\sigma$. Continuity of probability from above then gives the upper bound in \eqref{eq:C19-infinite-optimum}. Because every legal menu is finite, the decreasing limit commutes with its maximum; finite sums also commute with this bounded pointwise limit. Thus $v_\infty$ is a fixed point. Choose at each state a control attaining its fixed-point maximum. Induction on $N$ shows that the survival probability under this stationary selector is at least $v_\infty(y)$: at each safe state the fixed-point value is preserved in conditional expectation, and it is zero outside $G$. Passing to the decreasing intersection gives the lower bound. Finally, any $[0,1]$-valued fixed point is bounded above by $v_0$ and hence, by monotonicity, by every $v_N$; it is therefore bounded above by $v_\infty$.
+\end{proof}
+
+The universal policy comparison and simultaneous stationary attainment are \src{PermanssonResearch/ReverseSolver/InfiniteSafetyOptimality.lean}{deterministic_stationary_infinite_optimum} and \src{PermanssonResearch/ReverseSolver/InfiniteSafetyOptimality.lean}{infiniteSafety_isGreatest}. The proof does not merely optimize stationary policies and then assume history dependence is useless; the finite-horizon upper bound first controls every behavioral history policy.
+
+\subsection{The invariant core and the leakage boundary}
+
+Define the finite set iteration
+\[
+ D_0=G,\qquad
+ D_{j+1}=G\cap\{y:\exists c\in C(y),\ Q^c(y,D_j)=1\}.
+\]
+It decreases and stabilizes after finitely many strict deletions. Its limit $D_*$ is the largest subset of $G$ from which a legal control can keep the next state in the same subset with probability one. Selecting such a control at every state in $D_*$ gives certain safety there. Conversely, if a behavioral policy achieves certain infinite safety, its first action can place positive mass only on successors from which certain continuation safety is possible. Induction through the deletion sequence shows that its starting state belongs to every $D_j$. Hence
+\begin{equation}\label{eq:C19-invariant-core}
+ D_*=\{y:v_\infty(y)=1\}.
+\end{equation}
+This is \src{PermanssonResearch/ReverseSolver/InfiniteSafetyOptimality.lean}{invariantCore_iff_almostSureSafety}.
+
+Almost-sure invariance is still only one component of a generated-regime claim; an occupation target and the chosen convergence mode require their own proofs. Conversely, high finite-horizon safety need not produce any nonzero infinite-safety probability. In a two-state chain with safe $g$, absorbing unsafe $d$, and transition $g\to d$ of probability $\varepsilon>0$, survival through $N$ transitions is $(1-\varepsilon)^N$, while survival forever is zero. For each fixed $N$ the former tends to one as $\varepsilon\downarrow0$. The order of horizon and perturbation limits therefore matters. The actual controlled-law separation is \src{PermanssonResearch/ReverseSolver/InfiniteSafetyLeakage.lean}{high_actual_finite_survival_zero_infinite}. The leakage development and the discounted/finite-horizon results elsewhere in the paper preserve this distinction rather than promoting a finite error estimate into an invariant-regime assertion.

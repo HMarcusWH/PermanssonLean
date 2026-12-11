@@ -1,0 +1,72 @@
+{
+  "format": "Permansson.Research.I04LocalControls.v2",
+  "parent_checkpoint": "ce43273703132b5bdf8c2399cd57bf236e64da70",
+  "scope": "12 local contract tests with synthetic compiler/object/log fixtures and actual I01 registry bytes. No native compiler, genuine provider checkout, receiving theorem, resource containment or full CI executed. Operator-only wrapper for future selected replay.",
+  "files": [
+    {
+      "path": "research/post_v201/compatibility/toolchain_matrix.v2.json",
+      "size": 1325,
+      "sha256": "60ce09b5e7932fb779acf3512566fc2454fbab3c87f263000861137b4f6535a6",
+      "git_blob_sha1": "9a47bd7adf70082d1671f0f165e5f89b23dba5d5"
+    },
+    {
+      "path": "research/post_v201/compatibility/provider_replay_matrix.v2.json",
+      "size": 3893,
+      "sha256": "4ea8793b4e77216c405361d63adf947a2789efd76b25d032c675cfd722372851",
+      "git_blob_sha1": "a965811f49437531c5233ff0e11c5c85faac3237"
+    },
+    {
+      "path": "verification/research/xcomp/replay_v2.py",
+      "size": 18378,
+      "sha256": "904acd0c93e709a3214eebc362aa5f25db135802d13961a7fa222c172bb6c6dd",
+      "git_blob_sha1": "f9d2a1c877b9881260127fd9e9b7a127e0b3bcca"
+    },
+    {
+      "path": "verification/research/xcomp/closure_audit_v2.py",
+      "size": 7581,
+      "sha256": "173eb08a3967fa8a3e7c14d82fb11a32381fd4a8bcd0610ccd6787966eee2fff",
+      "git_blob_sha1": "f2074cc897c7026fbcb3acd4653d77de72717f2d"
+    },
+    {
+      "path": "verification/research/test_provider_replay_v2.py",
+      "size": 8359,
+      "sha256": "49ab806eebc1ac9e494faac7cd51a6eac0d8e58a55d7371393e887b97b2958bd",
+      "git_blob_sha1": "d2ee22a4c2b6c3024480242946289e2b3c94801a"
+    }
+  ],
+  "execution": {
+    "scope": "12 local contract tests with synthetic compiler/object/log fixtures and actual I01 registry bytes. No native compiler, genuine provider checkout, receiving theorem, resource containment or full CI executed. Operator-only wrapper for future selected replay.",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "test_ids": [
+      "test_provider_replay_v2.ReplayV2Tests.test_actual_inventory_and_duplicate_json",
+      "test_provider_replay_v2.ReplayV2Tests.test_conditional_native_receipt_not_closed",
+      "test_provider_replay_v2.ReplayV2Tests.test_exact_proposition_and_axioms",
+      "test_provider_replay_v2.ReplayV2Tests.test_fresh_disjoint_roots",
+      "test_provider_replay_v2.ReplayV2Tests.test_historical_roles_not_interchangeable",
+      "test_provider_replay_v2.ReplayV2Tests.test_manifest_and_binary_exactness",
+      "test_provider_replay_v2.ReplayV2Tests.test_no_new_authority",
+      "test_provider_replay_v2.ReplayV2Tests.test_raw_log_and_exit_binding",
+      "test_provider_replay_v2.ReplayV2Tests.test_reject_symlink_and_nested_roots",
+      "test_provider_replay_v2.ReplayV2Tests.test_resolved_object_bytes_and_shadow",
+      "test_provider_replay_v2.ReplayV2Tests.test_selected_registry",
+      "test_provider_replay_v2.ReplayV2Tests.test_strict_ffbbp_and_version"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "log": "test_actual_inventory_and_duplicate_json (test_provider_replay_v2.ReplayV2Tests.test_actual_inventory_and_duplicate_json) ... ok\ntest_conditional_native_receipt_not_closed (test_provider_replay_v2.ReplayV2Tests.test_conditional_native_receipt_not_closed) ... ok\ntest_exact_proposition_and_axioms (test_provider_replay_v2.ReplayV2Tests.test_exact_proposition_and_axioms) ... ok\ntest_fresh_disjoint_roots (test_provider_replay_v2.ReplayV2Tests.test_fresh_disjoint_roots) ... ok\ntest_historical_roles_not_interchangeable (test_provider_replay_v2.ReplayV2Tests.test_historical_roles_not_interchangeable) ... ok\ntest_manifest_and_binary_exactness (test_provider_replay_v2.ReplayV2Tests.test_manifest_and_binary_exactness) ... ok\ntest_no_new_authority (test_provider_replay_v2.ReplayV2Tests.test_no_new_authority) ... ok\ntest_raw_log_and_exit_binding (test_provider_replay_v2.ReplayV2Tests.test_raw_log_and_exit_binding) ... ok\ntest_reject_symlink_and_nested_roots (test_provider_replay_v2.ReplayV2Tests.test_reject_symlink_and_nested_roots) ... ok\ntest_resolved_object_bytes_and_shadow (test_provider_replay_v2.ReplayV2Tests.test_resolved_object_bytes_and_shadow) ... ok\ntest_selected_registry (test_provider_replay_v2.ReplayV2Tests.test_selected_registry) ... ok\ntest_strict_ffbbp_and_version (test_provider_replay_v2.ReplayV2Tests.test_strict_ffbbp_and_version) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.012s\n\nOK\n",
+    "log_sha256": "17766b69808ad068e78c07b7ee854d4b94bcb061f47636bbf2a22953eb401bad",
+    "dependency_capsule": {
+      "research/post_v201/compatibility/source_inventory.v2.json": {
+        "blob": "fa4c2376f0411679b2792da5b9a14c0d5beda768"
+      }
+    },
+    "full_ci_executed": false,
+    "native_replay_executed": false,
+    "receiving_lean_executed": false
+  },
+  "legacy_matrix_inventory_and_reference_compared_via_connector": true,
+  "independent_acceptance": false,
+  "production_activation": false,
+  "publication_authorized": false
+}

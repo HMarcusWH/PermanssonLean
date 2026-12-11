@@ -1,0 +1,37 @@
+{
+  "records": [
+    {
+      "module": "Fixture.identified_exact_negative",
+      "source_sha256": "fcc1792a0c0043bd74def53507ae3ab06fd43b9a2cf7f44f401127ceec5affe8",
+      "log": "/tmp/permansson_math_compile_logs/Fixture.identified_exact_negative.fcc1792a0c00.1796841448244049994.log",
+      "previous_status": "SEMANTIC_REJECTION_OBSERVED",
+      "current_status": "UNQUALIFIED_NEGATIVE_DIAGNOSTIC",
+      "reason": "Broad error classifier withdrawn; log did not establish the closed mutated proposition was false."
+    },
+    {
+      "module": "Fixture.identified_counts_negative",
+      "source_sha256": "9491f05d84960cfacb30dbe21e662a6f13aa84d3d984c536dbcf60022197ea0e",
+      "log": "/tmp/permansson_math_compile_logs/Fixture.identified_counts_negative.9491f05d8496.1796841448244049994.log",
+      "previous_status": "SEMANTIC_REJECTION_OBSERVED",
+      "current_status": "UNQUALIFIED_NEGATIVE_DIAGNOSTIC",
+      "reason": "Broad error classifier withdrawn; log did not establish the closed mutated proposition was false."
+    },
+    {
+      "module": "Fixture.identified_counts_negative",
+      "source_sha256": "ee382026fe59b4fd0a90ef04c9341aacf11efc4feef7cf3fad6ac85c67418c45",
+      "log": "/tmp/permansson_math_compile_logs/Fixture.identified_counts_negative.ee382026fe59.1796841670334687637.log",
+      "previous_status": "SEMANTIC_REJECTION_OBSERVED",
+      "current_status": "UNQUALIFIED_NEGATIVE_DIAGNOSTIC",
+      "reason": "Broad error classifier withdrawn; log did not establish the closed mutated proposition was false."
+    },
+    {
+      "module": "Fixture.outer_interval_negative",
+      "source_sha256": "fd76a2c1b8d7be6865181265fbda300ec74715e776493df87308dd5c21e9cdd7",
+      "log": "/tmp/permansson_math_compile_logs/Fixture.outer_interval_negative.fd76a2c1b8d7.1796842983077494322.log",
+      "previous_status": "SEMANTIC_REJECTION_OBSERVED",
+      "current_status": "UNQUALIFIED_NEGATIVE_DIAGNOSTIC",
+      "reason": "Broad error classifier withdrawn; log did not establish the closed mutated proposition was false."
+    }
+  ],
+  "qualification_revoked": true
+}

@@ -1,0 +1,73 @@
+{
+  "format": "Permansson.App.EncabulatorBackendProfile.v2",
+  "sources": {
+    "E1": {
+      "repository": "HMarcusWH/Riemann-Encabulator",
+      "commit": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
+      "tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314"
+    },
+    "E2": {
+      "repository": "HMarcusWH/Riemann-Encabulator-2",
+      "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+    }
+  },
+  "rule_registries": {
+    "closed": "4734797b430cff70c3afdaa909b995d2fff2060d1bdf0d8bda492e51fa21b811",
+    "conditional": "070eb520e32bd5016e8922afbdd6fb72318427b17b046837296955916b3a7e3b"
+  },
+  "locks": {
+    "driver": "8efd1416cdc08893ece074582dac82d1ca589a574c16b9f1be1ab2a0abfd358c",
+    "verifier": "8ee9884d9bc0afb80e73cdf91402641434fae0eede7da65c2142da414f87ee34"
+  },
+  "installed_asset_manifest": "Permansson.App.EncabulatorInstallation.v2",
+  "dispatch": [
+    "installed",
+    "provider_root"
+  ],
+  "archive_installation": "Exact receiver archive and manifest hashes; bounded ordinary files; atomic no-replace publication; no downloads/builds/execution.",
+  "arithmetic_profiles": {
+    "i64": {
+      "source": "E1",
+      "integer_bits": 64
+    },
+    "i128": {
+      "source": "E2",
+      "integer_bits": 128
+    },
+    "i128-to-i64": {
+      "source": "E2",
+      "integer_bits": 128,
+      "output_integer_bits": 64
+    },
+    "metered": {
+      "source": "E2",
+      "capacity_bits": 512,
+      "native_work_limit": 32000
+    }
+  },
+  "dimensions": {
+    "matrix_min": 1,
+    "matrix_max": 24,
+    "node_lp_expanded_variables_max": 24,
+    "node_lp_rows_max": 24,
+    "original_lp_variables_max": 6,
+    "original_lp_constraints_max": 16
+  },
+  "proof_layers": {
+    "node_planner": "proposal_only",
+    "rust_replay": "separate actual verifier execution required",
+    "native_conditional": "authority_v2 binds exact observed used antecedents; no automatic discharge",
+    "receiving_lean": "subject_binding_v2/receiving_execution_v2, fixed profiles only"
+  },
+  "gram_scope": {
+    "construction": "positive coefficient times left outer product minus right outer product",
+    "mask": "explicit principal-coordinate restriction with zero-extension witness in original coordinates",
+    "norm": "euclidean_squared",
+    "boundary": "positive Gram determinant and strictly negative quadratic value"
+  },
+  "native_runtime_admitted": false,
+  "aggregate_enforcement_qualified": false,
+  "release_authorized": false,
+  "reason": "No aggregate kernel backend is registered. Exact independent candidate checks are installed; source availability and matching archives do not establish native execution."
+}

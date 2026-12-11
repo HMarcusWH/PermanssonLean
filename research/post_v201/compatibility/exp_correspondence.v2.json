@@ -1,0 +1,96 @@
+{
+  "format": "Permansson.Research.ScalarExpCorrespondence.v2",
+  "work_package": "I07",
+  "baseline": "5d15113348be61000e2bf764a3eaf1fd88c10099",
+  "provider": {
+    "repository": "HMarcusWH/Riemann-Encabulator-2",
+    "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+    "package": "riemann-encabulator-2-validated-real",
+    "version": "2.0.0-alpha.1",
+    "module": "profiles/validated-real/src/elementary.rs",
+    "module_git_blob": "1cd2399f3857e9cd340411d4cb02a6a660c77233",
+    "operation": "Interval::exp",
+    "component_type": "Rational128",
+    "core_interval_is_provider": false
+  },
+  "implementation": "apps/permansson/application-successor/src/permansson_app/federation/exp_enclosure_v2.py",
+  "request_schema": "apps/permansson/application-successor/src/permansson_app/data/schemas/exp_enclosure.v2.schema.json",
+  "local_scope": {
+    "terms": {
+      "min": 0,
+      "max": 64,
+      "native_type": "u16",
+      "subset": true
+    },
+    "input_and_output_components": "reduced signed i128 numerator and positive i128 denominator",
+    "scratch_component_bits": 16384,
+    "formula": "S_n(|x|) + first_omitted/(1-|x|/(n+2)); |x|/(n+2)<1",
+    "negative_input": "reciprocal endpoints reversed",
+    "zero_input": [
+      "1",
+      "1"
+    ],
+    "coarse_x_le_minus_127": [
+      "0",
+      "1/85070591730234615865843651857942052864"
+    ],
+    "interval_input": "monotonicity combines lower-point lower bound with upper-point upper bound",
+    "native_intermediate_overflow_emulated": false
+  },
+  "authority": {
+    "numeric_checker": "IMPLEMENTED_EXECUTION_PENDING",
+    "native_execution": "NOT_OBSERVED",
+    "source_authentication": "NOT_ESTABLISHED",
+    "receiving_lean": "NOT_IMPLEMENTED",
+    "installed_qualification": "NOT_EXECUTED",
+    "production_qualified": false
+  },
+  "controls": [
+    {
+      "id": "I07.D01",
+      "test_id": "verification.research.test_external_exp_enclosure.ExternalExpEnclosureTests.test_zero_is_exact_for_selected_term_extremes",
+      "execution": null
+    },
+    {
+      "id": "I07.D02",
+      "test_id": "verification.research.test_external_exp_enclosure.ExternalExpEnclosureTests.test_negative_reciprocal_reverses_endpoints",
+      "execution": null
+    },
+    {
+      "id": "I07.D03",
+      "test_id": "verification.research.test_external_exp_enclosure.ExternalExpEnclosureTests.test_coarse_negative_branch_keeps_zero_lower",
+      "execution": null
+    },
+    {
+      "id": "I07.D04",
+      "test_id": "verification.research.test_external_exp_enclosure.ExternalExpEnclosureTests.test_wrong_truncation_or_tail_result_rejected",
+      "execution": null
+    },
+    {
+      "id": "I07.D05",
+      "test_id": "verification.research.test_external_exp_enclosure.ExternalExpEnclosureTests.test_threshold_straddling_remains_unresolved",
+      "execution": null
+    },
+    {
+      "id": "I07.D06",
+      "test_id": "verification.research.test_external_exp_enclosure.ExternalExpEnclosureTests.test_native_error_is_not_an_enclosure",
+      "execution": null
+    }
+  ],
+  "additional_control_count": 16,
+  "test_execution": null,
+  "remaining_obligations": [
+    "Run all receiving checker controls on the candidate tree",
+    "Build and execute the selected validated-real native provider with source and binary identity",
+    "Apply the separately enforced aggregate provider-process budget",
+    "Record actual selected native outputs and independently check them",
+    "Compile receiving scalar theorem before granting theorem authority",
+    "Qualify installed artifacts and supported platform tuples"
+  ],
+  "nonclaims": [
+    "An exact receiving check does not prove that the claimed native source executed",
+    "A rejected or overflowing native request is not an interval or an infeasibility result",
+    "Scalar exp correspondence alone does not establish a Poisson clock, killed event or process margin",
+    "Zero lower endpoint never establishes a strictly positive lower bound"
+  ]
+}

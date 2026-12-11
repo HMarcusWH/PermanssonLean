@@ -1,0 +1,152 @@
+\section{Specialized finite algebra, detection and source rigidity}\label{sec:C26}
+
+The five specialized Weil--CCM manuscripts contribute a connected family of finite algebraic and analytic results: a scalar-defect reduction, legal finite detection and nesting, first-bad cubic geometry, direct zero-shift source rigidity, and explicit Gram witnesses. Their concrete arithmetic objects have additional structure that an arbitrary strategic-world model does not possess. This section retains that mathematics with its source assumptions, while separately stating the conditional feature-map interfaces proved in the present repository. The analytic and arithmetic constructions are sourced to the earlier manuscripts; the current \code{Specialized} modules formalize reusable real finite profiles and actual path-feature consequences. These two statements of scope are not interchangeable. In the complex profiles, $\ip{u}{v}$ is conjugate-linear in $u$ and linear in $v$; all real profiles use the corresponding real inner product. \citep{ScalarDefect2026,PersistentDetection2026,CubicRigidity2026,ZeroShift2026,GramWitness2026}
+
+\subsection{A common seam and one scalar defect}\label{C26:scalar}
+
+Let $A$ be a symmetric matrix on a finite nonempty index set, and fix a pivot $p$. For $d_i=e_i-e_p$,
+\[
+ d_i^{\mathsf T}Ad_j=A_{ij}-A_{ip}-A_{pj}+A_{pp}.
+\]
+If all these pairings vanish, put $a_i=A_{ip}-A_{pp}/2$. Symmetry gives $A_{ij}=a_i+a_j$, hence
+\begin{equation}\label{eq:C26:seam}
+ A=\mathbf1a^{\mathsf T}+a\mathbf1^{\mathsf T},\qquad \rank A\le2.
+\end{equation}
+If additionally every diagonal entry equals $\delta$, then $2a_i=\delta$ and
+\begin{equation}\label{eq:C26:commonmode}
+ A=\delta\mathbf1\mathbf1^{\mathsf T},\qquad
+ v^{\mathsf T}Av=\delta\left(\sum_iv_i\right)^2.
+\end{equation}
+Constant diagonal is an additional premise, not a consequence of invisibility on the coefficient-sum-zero subspace. \src{PermanssonResearch/Specialized/SeamReduction.lean}{seam_rank_le_two} \src{PermanssonResearch/Specialized/SeamReduction.lean}{seam_constant_diagonal}.
+
+In the canonical centered dictionary at aperture $L>0$, let $Z_{N,L}$ be the complete zero-side matrix and $D_{N,L}$ its deterministic explicit-formula matrix. The real quadratic dictionary tests have the decomposition
+\[
+ k_{u,L}=\left(\sum_nu_n\right)^2\tau_L+r_{u,L},\qquad
+ \tau_L(x)=\max\{0,1-|x|/L\},\quad r_{u,L}\in C_c^2(\R).
+\]
+The smooth explicit formula therefore annihilates all pivoted second differences of $Z_{N,L}-D_{N,L}$. Smooth diagonal differences make its diagonal constant. The centered diagonal test is the literal tent, so
+\begin{equation}\label{eq:C26:scalardefect}
+ Z_{N,L}-D_{N,L}=\delta_L\mathbf1\mathbf1^{\mathsf T},\qquad
+ \delta_L=\sum_{\rho}m_\rho\widehat\tau_L(\gamma_\rho)-\mathcal R(\tau_L),
+ \quad\gamma_\rho=(\rho-\tfrac12)/i.
+\end{equation}
+The scalar is independent of $N$. A mollified-tent limit proves $\delta_L=0$, recovering the exact finite dictionary. Appendix~\ref{M:tent} includes the dictionary kernels, summability and all four explicit-formula limit channels. The rank-one all-ones channel in \eqref{eq:C26:scalardefect} is different from an identity-matrix normalization shift. No positivity conclusion follows from this representation identity. \citep{ScalarDefect2026}
+
+\subsection{Legal finite detection and exact persistence}\label{C26:detection}
+
+Use $\widehat f(z)=\int f(x)e^{izx}\dd x$ and the complete sesquilinear form
+\begin{equation}\label{eq:C26:Weil}
+ \mathcal W(f,g)=\sum_\rho m_\rho\widehat f(\gamma_\rho)
+              \overline{\widehat g(\overline{\gamma_\rho})}.
+\end{equation}
+The conjugated spectral argument is essential off the critical line. The complete spectral multiset is invariant under complex conjugation, with multiplicities preserved. Absolute convergence therefore makes $\mathcal W$ Hermitian and its self-values real, so their signs are well defined. For support in $[-L,L]$, the inverse-square zero mass
+$S_\zeta=\sum_\rho m_\rho/(1+|\gamma_\rho|^2)<\infty$ gives
+\begin{equation}\label{eq:C26:Weilbound}
+ |\mathcal W(f,g)|\le e^L S_\zeta
+ (\|f\|_1+\|f''\|_1)\|g\|_1
+ \quad(f\in C_c^2, g\in C_c).
+\end{equation}
+The exact cross identity
+$\mathcal W(p,p)-\mathcal W(h,h)=\mathcal W(p-h,p)+\mathcal W(h,p-h)$
+then controls strict negative values in the two-error topology
+$\|p-h\|_1+\|(p-h)''\|_1$.
+
+For centered coefficients $u=(u_{-N},\ldots,u_N)$ define
+\[
+ M_j(u)=\sum_{n=-N}^Nn^ju_n,\qquad
+ V_N=\{u:M_0(u)=M_1(u)=M_2(u)=0\},
+\]
+and the hard-window test
+$p_{N,L,u}(x)=\ind{0\le x\le L}L^{-1/2}\sum_{n=-N}^Nu_ne^{2\pi inx/L}$.
+The three moments make its value and first two derivatives vanish at both endpoints, so this test is globally $C^2$. Every $C_c^2$ test supported strictly inside $(0,L)$ can be approximated by such legal tests in the two-error topology. The explicit correction in modes $-1,0,1$ is proved in Appendix~\ref{M:detection}; it enforces exact legality after the Fourier approximation.
+
+\begin{theorem}[Source-scoped finite detection and nesting]\label{thm:C26:detection}
+For the canonical direct-source matrix $A_{N,L}$ and its exact boundary-flat dictionary, a strict negative complete test supported inside $(0,L)$ yields a nonzero $u\in V_N$ with $u^*A_{N,L}u<0$ for some $N\ge2$. The complete-detector input of the earlier detection paper supplies such a test from a hypothetical off-critical zero. Centered zero extension from $N$ to any $M\ge N$ preserves every centered moment, the physical test, the Euclidean norm and the exact quadratic value. Thus one bad size at a fixed aperture gives an infinite bad tail.
+\end{theorem}
+
+The proof is quantitative in the approximation error, but supplies no effective upper bound on the required mode count. The moment map has rank three for $N\ge1$, so $\dim_{\mathbb C}V_N=2N-2$; $V_1$ is zero. Under the earlier paper's exact canonical dictionary and complete-detector theorem, nonnegativity on every $V_N$ at every aperture is equivalent to the critical-line statement. This equivalence does not establish its nonnegativity premise. The current repository's abstract legal-approximation theorem similarly requires an actual negative source direction and arbitrarily accurate legal approximants. \src{PermanssonResearch/Specialized/FiniteDetection.lean}{exists_legal_negative_of_approximation} \citep{PersistentDetection2026}
+
+\subsection{First-bad shells and genuine secular equations}\label{C26:firstbad}
+
+At the least bad centered size for a fixed aperture, write the successor size as $N+1$, $N\ge1$. Reversal symmetry splits $V_N$ into even and odd sectors of dimension $N-1$. Both predecessor forms are nonnegative by global minimality. Each successor parity is the orthogonal sum of its inherited predecessor space $W_p$ and a one-dimensional shell generated by a nonzero canonical cubic component $c_p$. A negative successor Rayleigh direction therefore gives a genuine negative compressed eigenmode with nonzero shell component.
+
+For one parity, let $T$ be its successor compression, $H=P_WT|_W\ge0$, and $b=P_WTc$. If $\lambda<0$, then $H-\lambda I$ is invertible and the canonical trial vector
+\begin{equation}\label{eq:C26:trial}
+ u(\lambda)=c-(H-\lambda I)^{-1}b
+\end{equation}
+is nonzero. Its predecessor residual vanishes. The full residual therefore lies in the one-dimensional shell and has a unique coordinate
+\begin{equation}\label{eq:C26:secular}
+ (T-\lambda I)u(\lambda)=F(\lambda)c,
+ \qquad
+ F(\lambda)=\frac{\ip{Tc}{c}-\lambda\|c\|^2-
+  \ip{(H-\lambda I)^{-1}b}{b}}{\|c\|^2}.
+\end{equation}
+The last expression is real by self-adjointness; this removes the conjugation that appears in the intermediate complex inner-product orientation. Its zeros are equivalent to nonzero eigenmodes at $\lambda<0$, because every such eigenmode can be normalized to shell component $c$ and its predecessor equation then forces \eqref{eq:C26:trial}. This is a full residual argument, not the assertion that one arbitrary inner product detects every vector residual. \citep{CubicRigidity2026}
+
+The repository preserves the arbitrary finite shell in its block theorem. For
+$T=\begin{pmatrix}H&B\\B^{\mathsf T}&C\end{pmatrix}$ with $H\ge0$ and $\lambda<0$, the shell equation is the full vector equation
+\begin{equation}\label{eq:C26:Schur}
+ [C-\lambda I-B^{\mathsf T}(H-\lambda I)^{-1}B]w=0.
+\end{equation}
+Only a one-dimensional shell permits a scalar equation. The determinant factors into $\det(H-\lambda I)$ times the determinant of this Schur complement. To state the real finite one-shell derivative with explicit normalization, put $e=c/\|c\|$, $b_e=P_WTe=b/\|c\|$ and $\theta=\ip{e}{Te}$. The preceding $F$ is then $\theta-\lambda-\ip{b_e}{(H-\lambda I)^{-1}b_e}$. The current source proves the genuine inverse derivative and
+\begin{equation}\label{eq:C26:derivative}
+ F'(\lambda)=-1-\|(H-\lambda I)^{-1}b_e\|^2
+ =-1-\frac{\|(H-\lambda I)^{-1}b\|^2}{\|c\|^2}<0.
+\end{equation}
+This sharpened profile is explicitly stronger than the earlier paper's decision not to assert monotonicity; it does not exclude a negative root. \src{PermanssonResearch/Specialized/ShellSchur.lean}{shell_equations_iff} \src{PermanssonResearch/Specialized/ShellResolvent.lean}{scalarShellSecular_hasDerivAt}.
+
+\subsection{Cubic parity transfer and direct zero-shift rigidity}\label{C26:zerosource}
+
+In the concrete canonical hierarchy, centered-index multiplication $D$ is an algebraic equivalence from the even boundary-flat sector to the odd one. It is not assumed isometric. If $d^j=(n^j)_n$, let $g=P_-d^3\ne0$ and let $n^2$ denote $d^2$ orthogonalized against $d^0$. The exact source-normal decomposition gives
+\begin{equation}\label{eq:C26:cubicdefect}
+ T_-Dv-DT_+v=\Phi(v)g,
+ \qquad \Phi(v)=\frac{\ip{n^2}{A_{N+1,L}v}}{\|n^2\|^2}.
+\end{equation}
+This proves rank at most one, without proving that $\Phi$ is nonzero. Write
+$Dc_+=d+c_-$ and $g=a+c_-$ with $d,a\in W_-$. The predecessor correction in the first identity cannot be omitted. At a common safe negative shift, exact predecessor correction yields
+\begin{equation}\label{eq:C26:transfer}
+ F_-(\lambda)=\alpha(\lambda)F_+(\lambda)
+   +\Gamma(\lambda)\Phi(u_+(\lambda)),
+ \qquad
+ \Gamma(\lambda)=\frac{\ip{u_-(\lambda)}{g}}{\|c_-\|^2}.
+\end{equation}
+At an even root only the source term remains; at an odd root the right side equals zero. Division by $\alpha$, $\Gamma$ or $\Phi(u_+)$ needs an additional nonzero premise. Appendix~\ref{M:parity} defines both coefficients and proves the identity.
+
+At zero shift, self-adjointness gives $W=\ker H\oplus\operatorname{ran}H$. If $b\in\operatorname{ran}H$, choose $Hx_0=b$; the scalar $\ip{x_0}{b}$ is independent of that choice and the zero-shift shell response is well-defined. At a first-bad negative root its real part is strictly negative. If $P_{\ker H}b\ne0$, the genuine shifted inverse instead satisfies
+\begin{equation}\label{eq:C26:pole}
+ (-\lambda)P_{\ker H}(H-\lambda I)^{-1}b=P_{\ker H}b.
+\end{equation}
+The identity retains the entire kernel component, regardless of kernel dimension. \src{PermanssonResearch/Specialized/SingularCompatibility.lean}{negative_resolvent_kernel_projection}.
+
+The local zero-shift source theorem assumes explicit preimages $H_\pm x_\pm=b_\pm$ and sets $u_\pm=c_\pm-x_\pm$. With
+\[
+ \alpha_0=1-\frac{\ip{x_-}{d}}{\|c_-\|^2},\qquad
+ \Gamma_0=1-\frac{\ip{x_-}{a}}{\|c_-\|^2},
+\]
+it proves directly
+\begin{equation}\label{eq:C26:zerotransfer}
+ \sigma_- =\alpha_0\sigma_+ +\Gamma_0\Phi(u_+),
+ \qquad \Gamma_0\Phi(z)=0\quad(z\in\ker H_+).
+\end{equation}
+Here $T_\pm u_\pm=\sigma_\pm c_\pm$. No inverse of a singular predecessor is used. If $\Gamma_0\ne0$, the production source functional annihilates the entire even kernel; if one kernel vector is source-visible, $\Gamma_0=0$. The coefficient has the overlap expression $\Gamma_0=\ip{u_-}{g}/\|c_-\|^2$. The individual coefficients may depend on the chosen odd preimage. Appendix~\ref{M:zero} retains the full projected compatibility and the pole--archimedean--prime cancellation. Neither zero-shift solvability nor coefficient nondegeneracy is automatic. \src{PermanssonResearch/Specialized/SingularCompatibility.lean}{denominator_free_kernel_rigidity} \citep{ZeroShift2026}
+
+\subsection{Gram witnesses, masking and conditional regime interfaces}\label{C26:gram}
+
+For real response vectors $x,y$ and $c>0$, let
+\[
+ B=c(xx^{\mathsf T}-yy^{\mathsf T}),\quad
+ \Delta=\|x\|^2\|y\|^2-\ip{x}{y}^2,\quad
+ w=\|x\|^2y-\ip{x}{y}x.
+\]
+Direct expansion gives
+\begin{equation}\label{eq:C26:Gram}
+ \ip{x}{w}=0,\quad \ip{y}{w}=\Delta,\quad
+ \|w\|^2=\|x\|^2\Delta,\quad \ip{w}{Bw}=-c\Delta^2.
+\end{equation}
+If $\Delta>0$, this is a strict negative witness with normalized margin $c\Delta/\|x\|^2$. It separates $B$ from the entire cone of finite nonnegative real rank-one sums. The isolated block has one positive and one negative eigenvalue, with all remaining eigenvalues zero. A symmetric perturbation of operator norm less than the normalized margin preserves the witness. For a positive background $P$, negativity of this same direction is equivalent to $\ip{w}{Pw}<c\Delta^2$; a background contribution $2c\Delta^2$ instead makes the full value positive. Thus finite visibility of one off-critical pair does not alone establish negativity of the complete zero population. \src{PermanssonResearch/Specialized/GramSeparation.lean}{gram_operator_perturbation_negative} \src{PermanssonResearch/Specialized/E05FullGramMaskingCountermodel.lean}{original_signed_negative_but_total_positive}.
+
+Finally, let a declared path-law feature $\mathcal A(\Lambda)$ take values in real matrices or operators. If the actual baseline--intervention feature difference is $\delta(y)\mathbf1\mathbf1^{\mathsf T}$, then evaluation at a fixed vector $v$ gives actual constitutive effect $|\delta(y)|(\sum_i v_i)^2$ and original margin
+\[
+ \left(\sum_i v_i\right)^2\inf_{y\in B_1}|\delta(y)|.
+\]
+If instead that actual feature difference has the signed Gram quadratic representation, evaluation at $w$ gives effect $c\Delta^2$. A legal approximation of a strictly negative bilinear feature difference likewise gives a positive actual effect, under its stated continuity bound. These are conditional source-to-property interfaces. They require the feature identity for the actual canonical laws and an admitted strategic intervention; they do not turn the zeta matrix, an arbitrary signed form or a numerical eigenvalue into a universal GR or PR. \src{PermanssonResearch/Specialized/SeamReduction.lean}{constitutiveMargin_commonMode} \src{PermanssonResearch/Specialized/GramSeparation.lean}{constitutiveEffect_gram_witness} \src{PermanssonResearch/Specialized/FiniteDetection.lean}{actual_effect_pos_of_legal_approximation}.

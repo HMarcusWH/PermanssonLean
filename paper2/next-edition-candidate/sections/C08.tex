@@ -1,0 +1,96 @@
+\section{Exact finite GR and property-specific PR characterizations}\label{sec:C08}
+
+The finite occupation theorem yields necessary and sufficient conditions for the original definitions, not merely a sufficient replacement certificate. In this section $Y=S\times X$ is finite and nonempty with its discrete structures, $K$ is the actual kernel of the fixed strategic-world model, and the convergence mode is literally almost-sure weak occupation convergence. The descriptor space is such that weak limits in $\mathcal P(H)$ are unique; the formal theorem assumes $\mathcal P(H)$ is Hausdorff. Original reference-measure and nontriviality assumptions remain visible.
+
+\begin{theorem}[Original exact GR if and only if the reachable target is common]\label{thm:C08-exactGR}
+Fix $\Sigma=(B,B_0,h,\nu,c)$ with $c$ the canonical almost-sure weak mode and a reference measure $m$. Assume the original Assumption~4.1 and exact invariance of $B$. Then
+\begin{equation}\label{eq:C08-exactGR}
+ \GR(K,\Sigma,m)
+ \quad\Longleftrightarrow\quad
+ h_\#\pi_i=\nu\ \text{for every }i\in\mathcal R_K(B_0).
+\end{equation}
+Equivalently, $\mathcal F_{K,h}(B_0)=\{\nu\}$. Without presupposing the gates, the full equivalence is between original exact GR and the conjunction of Assumption~4.1, exact invariance and the displayed common-target condition.
+\end{theorem}
+\begin{proof}
+For sufficiency, Theorem~\ref{thm:C07-random-limit} proves that the observed empirical limit is $h_\#\pi_I$ almost surely from any admissible initial law. Every selected class with positive probability is reachable from some point in the support of that law, hence from the frozen basin. The common-target condition makes that limit $\nu$. Canonical well-posedness and the separately assumed gates supply every remaining conjunct of original exact GR.
+
+For necessity, suppose $i$ is reachable from some $y\in B_0$. Its selector event has positive $\Prob_y^K$-probability. The finite occupation theorem gives limit $h_\#\pi_i$ on that event, while original exact GR, applied to the admissible Dirac initial law at $y$, gives limit $\nu$ almost surely. The intersection of these two full-measure conclusions with the positive-probability selector event is nonempty. Uniqueness of weak limits forces $h_\#\pi_i=\nu$. Finally, $\mathcal R_K(B_0)$ is nonempty, so equality of every member with $\nu$ is equivalent to the sharp-family equality, including membership of the specified target.
+\end{proof}
+
+The target is frozen: a sharp family with one element different from $\nu$ fails \eqref{eq:C08-exactGR}. A nonempty family with two observed class targets also fails, even if its barycenter happens to be $\nu$. Conversely, multiple physical recurrent classes cause no failure when their descriptor stationary laws coincide. These are necessary distinctions, not choices of terminology.
+\src{PermanssonResearch/MultipleLimit/FiniteExactGRCharacterization.lean}{exactGR_iff_common_reachable_target};
+\src{PermanssonResearch/MultipleLimit/FiniteExactGRCharacterization.lean}{exactGR_iff_exists_gates_common_reachable_target};
+\src{PermanssonResearch/MultipleLimit/SharpFamilyExactGRBridge.lean}{exactGR_iff_sharp_singleton}.
+
+\subsection{A Boolean tail property and the opposing classes}
+
+Now let $h:Y\to\{0,1\}$ be a frozen Boolean descriptor and define the measurable tail event
+\begin{equation}\label{eq:C08-event}
+ A_h=\{w:\exists N\ \forall n\ge N,\ h(w_n)=1\}.
+\end{equation}
+The property of a path law is $\psi(Q)=Q(A_h)\in[0,1]$, with ordinary absolute-distance metric. This is eventual permanent truth, not a one-time hitting event and not merely a positive limiting frequency.
+
+For any finite kernel $L$, call a recurrent class all-true if $h$ is one on every state in it. Every state of an irreducible recurrent class is visited infinitely often almost surely. Therefore a trajectory satisfies $A_h$ exactly when its selected recurrent class is all-true, up to a canonical null set. In particular,
+\begin{equation}\label{eq:C08-true-mass}
+ \Prob_y^L(A_h)=\sum_{i:\ C_i(L)\text{ all-true}}q_i^L(y).
+\end{equation}
+Under an original baseline exact GR, Theorem~\ref{thm:C08-exactGR} forces the following dichotomy on every basin start:
+\begin{equation}\label{eq:C08-baseline-dichotomy}
+ \Prob_y^K(A_h)=
+ \begin{cases}1,&\nu=\delta_1,\\0,&\nu\ne\delta_1.\end{cases}
+\end{equation}
+Indeed, class stationary probabilities are strictly positive at every class state, so $h_\#\pi_i=\delta_1$ is equivalent to the class being all-true. A mixed Boolean target can therefore have substantial true frequency while giving probability zero to eventual permanent truth.
+
+Let $J$ be the frozen admissible strategic intervention and put $L=K^J$. Define its opposing classes relative to the baseline target by
+\begin{equation}\label{eq:C08-opposing}
+ \mathcal O_J=\begin{cases}
+ \{i:C_i(L)\text{ is not all-true}\},&\nu=\delta_1,\\
+ \{i:C_i(L)\text{ is all-true}\},&\nu\ne\delta_1,
+ \end{cases}
+ \qquad o_J(y)=\sum_{i\in\mathcal O_J}q_i^L(y).
+\end{equation}
+These are classes of the actual intervened kernel, not baseline classes reused after their transitions have changed.
+
+\begin{theorem}[Exact opposing-mass effect and finite uniform margin]\label{thm:C08-opposing}
+Assume baseline original exact GR for the Boolean specification and fix an admissible comparison set $B_1$. Then, for every $y\in B_1$,
+\begin{equation}\label{eq:C08-effect}
+ \abs{\psi(\Prob_y^K)-\psi(\Prob_y^L)}=o_J(y).
+\end{equation}
+The mass $o_J(y)$ is positive exactly when some opposing recurrent class of $L$ is reachable from $y$. Moreover the original uniform constitutive margin is attained:
+\begin{equation}\label{eq:C08-margin}
+ \mathfrak m_{\psi,J}(B_1)=\min_{y\in B_1}o_J(y).
+\end{equation}
+Consequently original uniform relative PR for this frozen property and protocol holds if and only if the baseline is original exact GR and every $y\in B_1$ can reach an opposing recurrent class under $L$. When the baseline gate is already assumed, this is also equivalent to original pointwise constitution on $B_1$.
+\end{theorem}
+\begin{proof}
+If $\nu=\delta_1$, the baseline property equals one and the treated property is the total selection mass of all-true classes. Their difference is the mass of the complementary classes. If $\nu\ne\delta_1$, the baseline property equals zero and the treated value is exactly the all-true-class mass. These are precisely the two cases in \eqref{eq:C08-opposing}, proving \eqref{eq:C08-effect}. A finite sum of nonnegative class weights is positive exactly when one included weight is positive, and Theorem~\ref{thm:C07-class-selection} equates this with reachability. The set $B_1$ is finite and nonempty, so the infimum of its finitely many effects is a minimum. If every effect is positive, their attained minimum is positive; a positive minimum conversely bounds each effect away from zero. Joining this equivalence to the unchanged exact-GR and intervention-admissibility gates proves the original uniform relative PR equivalence.
+\end{proof}
+
+The repository statements prove the equality to an actual event probability, exact equality of effect and opposing mass, attainment, and the original-predicate equivalence in that order:
+\src{PermanssonResearch/MultipleLimit/OppositeClassConstitutiveMargin.lean}{opposingMass_eq_event_probability};
+\src{PermanssonResearch/MultipleLimit/OppositeClassConstitutiveMargin.lean}{effect_eq_opposingMass};
+\src{PermanssonResearch/MultipleLimit/OppositeClassConstitutiveMargin.lean}{finite_opposingMargin_attained};
+\src{PermanssonResearch/MultipleLimit/OppositeClassConstitutiveMargin.lean}{original_uniformRelativePR_iff_opposingReachability}.
+This characterization is property-specific. It does not characterize every real-valued occupation functional, every intervention family, or grounded confirmatory PR without the latter's additional gates.
+
+\subsection{Support determines possibility, not quantitative mass}
+
+\begin{proposition}[Exact support transport]\label{prop:C08-support}
+Suppose finite kernels $L$ and $\widetilde L$ have identical positive singleton supports:
+\[
+ L(y,\{z\})>0\quad\Longleftrightarrow\quad\widetilde L(y,\{z\})>0
+ \quad\text{for all }y,z.
+\]
+Then their reachability relations, communicating classes, closed recurrent classes, and all-true class labels for the same $h$ coincide. Relative to the same fixed baseline target, existence of a reachable opposing class is the same for the two kernels. It follows that the qualitative criterion in Theorem~\ref{thm:C08-opposing} is unchanged when its other baseline and typed-protocol assumptions are independently satisfied. The class weights and the numerical constitutive margin need not be unchanged.
+\end{proposition}
+\begin{proof}
+A finite graph path uses only positive edges, so equality of edge supports gives equality of reachability and hence communication. Closedness means absence of an edge leaving a class, so it too is support determined. All-true labeling depends only on the class's states and the frozen descriptor. These observations give the asserted opposing-class reachability equivalence. They do not constrain products or sums of the positive edge weights along paths, which determine selection probabilities.
+\end{proof}
+
+For example, replacing the branch probability $p$ in Example~\ref{ex:C07-branching} by any other number in $(0,1)$ preserves every positive edge and every reachable class, while changing the probability of selecting $a$. The same phenomenon changes an opposing mass from $p$ to $p'$ and its margin accordingly. Equal support also does not preserve the stationary probabilities inside an irreducible class and therefore does not preserve an arbitrary prescribed non-Boolean descriptor target. A support theorem must not be promoted to equality of path laws, equality of typed generators, or unrestricted exact-GR invariance.
+\src{PermanssonResearch/MultipleLimit/ObservedSupportInvariance.lean}{SamePositiveSupport};
+\src{PermanssonResearch/MultipleLimit/ObservedSupportInvariance.lean}{recurrentClasses_eq};
+\src{PermanssonResearch/MultipleLimit/ObservedSupportInvariance.lean}{goodReachability_iff};
+\src{PermanssonResearch/MultipleLimit/ObservedSupportInvariance.lean}{badReachability_iff}.
+
+The finite minimum argument is also a genuine finiteness result. On an infinite comparison set, effects can all be positive while tending to zero, as in Section~\ref{sec:C05}; qualitative pointwise constitution then fails to imply a uniform margin. The finite theorem resolves that gap precisely under its stated state-space and property assumptions.

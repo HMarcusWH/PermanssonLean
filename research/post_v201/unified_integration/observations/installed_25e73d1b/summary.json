@@ -1,0 +1,194 @@
+{
+  "format": "Permansson.PartialArtifactObservationSummary.v2",
+  "status": "PARTIAL_ARTIFACT_OBSERVATION_WITH_UNOBSERVED_FINAL_COMPLETION",
+  "source": {
+    "clean": true,
+    "commit": "25e73d1b71648808f9dc56c5ff8d23b7c69fdfe9",
+    "commit_time": 1796842593,
+    "tree": "e669cf4622e96ba2d0018bc0eb25003c6cf947ee"
+  },
+  "original_raw_observation_sha256": "045f2fcd2f49522a67ddd995939d9866c494dd2875eb1d14e0d055b7f87557a4",
+  "original_source_suite": {
+    "bytes": 202404,
+    "counts": {
+      "PASS": 986
+    },
+    "discovered": 986,
+    "excluded": [],
+    "loader_errors": [],
+    "nonpass_methods": {},
+    "path": "/tmp/permansson-artifact-observation-25e73d1b/candidate/source-suite/suite.json",
+    "ran": 986,
+    "sha256": "6d9ccd341e47a11b82628ea0d46eac9768abd2260fb00108e182cf36955b9d43"
+  },
+  "routes": [
+    {
+      "route": "builder_wheel/linux-x86_64-cpython-3.12",
+      "suite": {
+        "ran": 985,
+        "discovered": 986,
+        "excluded": [
+          "test_packaging_metadata.PackagingMetadataTests.test_version_and_description_do_not_overstate"
+        ],
+        "counts": {
+          "ERROR": 1,
+          "PASS": 966,
+          "SKIPPED": 18
+        },
+        "nonpass_methods": {
+          "test_build_distributions.BuildToolTests.test_two_builds_are_byte_identical": "SKIPPED",
+          "test_docs_registry.DocsRegistryTests.test_every_bridge_module_is_documented": "SKIPPED",
+          "test_end_to_end_script.EndToEndScriptTests.test_axiom_audit_rejects_untrusted_records": "SKIPPED",
+          "test_end_to_end_script.EndToEndScriptTests.test_source_tree_app_is_not_accepted_as_installed": "SKIPPED",
+          "test_end_to_end_script.EndToEndScriptTests.test_timeout_kills_the_whole_process_group": "SKIPPED",
+          "test_inventory.InventoryTests.test_absent_row_needs_a_valid_disposition": "SKIPPED",
+          "test_inventory.InventoryTests.test_command_line_check": "SKIPPED",
+          "test_inventory.InventoryTests.test_dangling_supersession_and_related_files_rejected": "SKIPPED",
+          "test_inventory.InventoryTests.test_historical_planning_counts_are_frozen": "SKIPPED",
+          "test_inventory.InventoryTests.test_historical_record_cannot_become_evidence": "SKIPPED",
+          "test_inventory.InventoryTests.test_manifest_passes_its_inventory_check": "SKIPPED",
+          "test_inventory.InventoryTests.test_numeric_key_spread_record_rejected": "SKIPPED",
+          "test_inventory.InventoryTests.test_only_build_products_may_be_excluded_as_generated": "SKIPPED",
+          "test_inventory.InventoryTests.test_stale_current_inventory_detected": "SKIPPED",
+          "test_inventory.InventoryTests.test_tracked_file_without_row_detected": "SKIPPED",
+          "test_inventory.InventoryTests.test_tracked_row_cannot_claim_an_absent_disposition": "SKIPPED",
+          "test_inventory.InventoryTests.test_tracked_row_cannot_claim_ci_evidence": "SKIPPED",
+          "test_inventory.InventoryTests.test_vendored_fixtures_keep_their_upstream_digests": "SKIPPED",
+          "test_nonfinite_evidence_v2.NonfiniteEvidenceV2Tests.test_literal_source_paths_and_source_contexts_are_recorded": "ERROR"
+        }
+      },
+      "literal_fixtures_pass": 47,
+      "literal_fixtures_recorded": 47,
+      "registered_literal_fixture_count": 47,
+      "suite_contract": {
+        "reason": "A complete source or installed suite did not pass",
+        "status": "NOT_EXECUTED"
+      }
+    },
+    {
+      "route": "builder_wheel/linux-x86_64-cpython-3.13",
+      "suite": {
+        "ran": 985,
+        "discovered": 986,
+        "excluded": [
+          "test_packaging_metadata.PackagingMetadataTests.test_version_and_description_do_not_overstate"
+        ],
+        "counts": {
+          "ERROR": 1,
+          "PASS": 966,
+          "SKIPPED": 18
+        },
+        "nonpass_methods": {
+          "test_build_distributions.BuildToolTests.test_two_builds_are_byte_identical": "SKIPPED",
+          "test_docs_registry.DocsRegistryTests.test_every_bridge_module_is_documented": "SKIPPED",
+          "test_end_to_end_script.EndToEndScriptTests.test_axiom_audit_rejects_untrusted_records": "SKIPPED",
+          "test_end_to_end_script.EndToEndScriptTests.test_source_tree_app_is_not_accepted_as_installed": "SKIPPED",
+          "test_end_to_end_script.EndToEndScriptTests.test_timeout_kills_the_whole_process_group": "SKIPPED",
+          "test_inventory.InventoryTests.test_absent_row_needs_a_valid_disposition": "SKIPPED",
+          "test_inventory.InventoryTests.test_command_line_check": "SKIPPED",
+          "test_inventory.InventoryTests.test_dangling_supersession_and_related_files_rejected": "SKIPPED",
+          "test_inventory.InventoryTests.test_historical_planning_counts_are_frozen": "SKIPPED",
+          "test_inventory.InventoryTests.test_historical_record_cannot_become_evidence": "SKIPPED",
+          "test_inventory.InventoryTests.test_manifest_passes_its_inventory_check": "SKIPPED",
+          "test_inventory.InventoryTests.test_numeric_key_spread_record_rejected": "SKIPPED",
+          "test_inventory.InventoryTests.test_only_build_products_may_be_excluded_as_generated": "SKIPPED",
+          "test_inventory.InventoryTests.test_stale_current_inventory_detected": "SKIPPED",
+          "test_inventory.InventoryTests.test_tracked_file_without_row_detected": "SKIPPED",
+          "test_inventory.InventoryTests.test_tracked_row_cannot_claim_an_absent_disposition": "SKIPPED",
+          "test_inventory.InventoryTests.test_tracked_row_cannot_claim_ci_evidence": "SKIPPED",
+          "test_inventory.InventoryTests.test_vendored_fixtures_keep_their_upstream_digests": "SKIPPED",
+          "test_nonfinite_evidence_v2.NonfiniteEvidenceV2Tests.test_literal_source_paths_and_source_contexts_are_recorded": "ERROR"
+        }
+      },
+      "literal_fixtures_pass": 47,
+      "literal_fixtures_recorded": 47,
+      "registered_literal_fixture_count": 47,
+      "suite_contract": {
+        "reason": "A complete source or installed suite did not pass",
+        "status": "NOT_EXECUTED"
+      }
+    },
+    {
+      "route": "normalized_sdist_wheel/linux-x86_64-cpython-3.12",
+      "suite": {
+        "ran": 985,
+        "discovered": 986,
+        "excluded": [
+          "test_packaging_metadata.PackagingMetadataTests.test_version_and_description_do_not_overstate"
+        ],
+        "counts": {
+          "ERROR": 1,
+          "PASS": 966,
+          "SKIPPED": 18
+        },
+        "nonpass_methods": {
+          "test_build_distributions.BuildToolTests.test_two_builds_are_byte_identical": "SKIPPED",
+          "test_docs_registry.DocsRegistryTests.test_every_bridge_module_is_documented": "SKIPPED",
+          "test_end_to_end_script.EndToEndScriptTests.test_axiom_audit_rejects_untrusted_records": "SKIPPED",
+          "test_end_to_end_script.EndToEndScriptTests.test_source_tree_app_is_not_accepted_as_installed": "SKIPPED",
+          "test_end_to_end_script.EndToEndScriptTests.test_timeout_kills_the_whole_process_group": "SKIPPED",
+          "test_inventory.InventoryTests.test_absent_row_needs_a_valid_disposition": "SKIPPED",
+          "test_inventory.InventoryTests.test_command_line_check": "SKIPPED",
+          "test_inventory.InventoryTests.test_dangling_supersession_and_related_files_rejected": "SKIPPED",
+          "test_inventory.InventoryTests.test_historical_planning_counts_are_frozen": "SKIPPED",
+          "test_inventory.InventoryTests.test_historical_record_cannot_become_evidence": "SKIPPED",
+          "test_inventory.InventoryTests.test_manifest_passes_its_inventory_check": "SKIPPED",
+          "test_inventory.InventoryTests.test_numeric_key_spread_record_rejected": "SKIPPED",
+          "test_inventory.InventoryTests.test_only_build_products_may_be_excluded_as_generated": "SKIPPED",
+          "test_inventory.InventoryTests.test_stale_current_inventory_detected": "SKIPPED",
+          "test_inventory.InventoryTests.test_tracked_file_without_row_detected": "SKIPPED",
+          "test_inventory.InventoryTests.test_tracked_row_cannot_claim_an_absent_disposition": "SKIPPED",
+          "test_inventory.InventoryTests.test_tracked_row_cannot_claim_ci_evidence": "SKIPPED",
+          "test_inventory.InventoryTests.test_vendored_fixtures_keep_their_upstream_digests": "SKIPPED",
+          "test_nonfinite_evidence_v2.NonfiniteEvidenceV2Tests.test_literal_source_paths_and_source_contexts_are_recorded": "ERROR"
+        }
+      },
+      "literal_fixtures_pass": 7,
+      "literal_fixtures_recorded": 7,
+      "registered_literal_fixture_count": 47,
+      "suite_contract": {
+        "reason": "A complete source or installed suite did not pass",
+        "status": "NOT_EXECUTED"
+      }
+    }
+  ],
+  "initial_checker_false_rejection": "Requires-Python canonical ordering; fixed with bound-preservation regression controls",
+  "original_first_head_test_failure": "test_nonfinite_evidence_v2 literal source path uses mirror ancestors",
+  "original_first_head_unintended_skips": 3,
+  "targeted_corrected_harness_replay": "4 affected methods PASS on each actual3.12.16 and3.13.5 installed wheel; separate test hashes retained",
+  "original_controller_final_receipt_observed": false,
+  "original_in_flight_phases": [
+    "normalized_sdist_wheel/linux-x86_64-cpython-3.12/fixture/composed_interval_numeric",
+    "route/normalized_sdist_wheel/linux-x86_64-cpython-3.12"
+  ],
+  "four_route_agreement_established": false,
+  "execution_note": "Tool session was lost. Some later file updates were observed; no terminal receipt was subsequently observed. In-flight state is retained without claiming timeout enforcement or completion.",
+  "cancelled_duplicate_attempt": {
+    "path": "/tmp/permansson-artifact-observation-25e73d1b/normalized-resume-1",
+    "tool_exit_code": 130,
+    "used_for_any_pass_claim": false,
+    "source_and_reports_disjoint": true
+  },
+  "unexecuted_gates": {
+    "full_unified_qualification": "NOT_EXECUTED",
+    "historical_generalized_full_gate": "NOT_EXECUTED",
+    "hosted_execution_authentication": "NOT_EXECUTED",
+    "receiving_lean": "NOT_EXECUTED",
+    "release_gate": "NOT_EXECUTED"
+  },
+  "authority": {
+    "active_registry_change": false,
+    "external_process_provider_admission": false,
+    "independent_acceptance": false,
+    "origin_authenticated": false,
+    "production_qualified": false,
+    "release_authorized": false
+  },
+  "historical_application_selected_lanes": {
+    "3.12.16": "PASS",
+    "3.13.5": "FAIL_BEFORE_TESTS_ENSUREPIP_UNAVAILABLE",
+    "3.13.18": "PASS_IN_ADDITIVE_SUPPLEMENT"
+  },
+  "independent_acceptance": false,
+  "release_authorized": false
+}

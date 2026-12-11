@@ -1,0 +1,225 @@
+{
+  "format": "Permansson.OptionalScopeNativeObservation.v1",
+  "status": "FAILED",
+  "command": [
+    "/workspace/library-files/permansson-recovery-runtime-20261209/lean-4.34.0-linux/bin/lean",
+    "--trust=1",
+    "-j1",
+    "-M4500",
+    "/workspace/scratch/33099d706912/math-work/OptionalScopeAudit.lean"
+  ],
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_before": {
+    "PermanssonResearch.ContinuousTime.ExtendedClock.Scope": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingLaw": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+    "PermanssonResearch.PartialObservation.AdvancedControl.Scope": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableBellman": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8"
+  },
+  "source_after": {
+    "PermanssonResearch.ContinuousTime.ExtendedClock.Scope": "b302528e48a5a557a18722dba79d1a855ad7fd0de10eb3c935ed607993c94029",
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingLaw": "5e06a8179bb61c9d812119ac54a2b0c0d0014645a1ad820bfcad52e6c2ff2f9d",
+    "PermanssonResearch.PartialObservation.AdvancedControl.Scope": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableBellman": "431e3708a2a7c2ec6d9b743ba1c68cea465e416eb5f9ceedd3dcde9167aface8"
+  },
+  "audit_source_sha256": "41950351c9d2c9254f3216faddfd8fc190024fa6fca2b9be5dc8e75ad2ce1fd7",
+  "audit_log_sha256": "03ec2519a6353d52e240ee47922a3907b7ba8c68f04eed72a8462b26fccb7609",
+  "return_code": 0,
+  "seconds": 111.64474892616272,
+  "declaration_count": 38,
+  "axioms": {
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_lower": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_upper": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_increasing": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.nonexplosion": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.through_iff": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.at_zero": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.at_arrival": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.first_arrival_distinguishes": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_arrival": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_clock": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_at": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_through": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.holdingLaw_interval": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.measurable_path": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.physicalLaw_probability": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.physicalLaw_apply": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.retention_eq_tick_event": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.count_le_of_arrival_le": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.retention_antitone_clock": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.arrival_error": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.ContinuousTime.ExtendedClock.HoldingModel.first_exit_retention": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.seed_feasible": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_seed": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_score": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_supremum": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.score_bounded": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.supremum_bounded": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.action_le_supremum": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.exists_near": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.choose_spec": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.CountableMenu.measurable_choose": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.measurable_value": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.value_bounded": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.selectedAction_feasible": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.measurable_selectedAction": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.policyReturn_le_value": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.selected_le_value": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ],
+    "PermanssonResearch.PartialObservation.AdvancedControl.selected_near_value": [
+      "propext",
+      "Classical.choice.{u}",
+      "Quot.sound.{u}"
+    ]
+  },
+  "working_tree_head": "d760aa11dc30e6bc982ee5980d369234abac7ac6",
+  "working_tree_dirty": true,
+  "independent_review": false,
+  "release_authority": false
+}

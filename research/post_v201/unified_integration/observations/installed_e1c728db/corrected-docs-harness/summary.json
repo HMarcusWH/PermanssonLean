@@ -1,0 +1,14 @@
+[
+  {
+    "minor": "3.12",
+    "error": null,
+    "log_sha256": "03663a78004cb047c774bef15e1d45209a1ab4e027db304353c266691665e8fb",
+    "result_sha256": "491647e0fec3e0b31d49c04611d59fce9837153aae0ffd04d13e6e370a7be7f4"
+  },
+  {
+    "minor": "3.13",
+    "error": null,
+    "log_sha256": "402bbcf814869d7ecf6235de5ca33f159e83215e9422d19c470e3d3d3df230de",
+    "result_sha256": "713d2ef8a3e092c2e53987d51db66db59ae42127357bc4124ee309891910daf1"
+  }
+]

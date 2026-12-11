@@ -1,0 +1,832 @@
+{
+  "format": "Permansson.XComp.AcceptanceMatrix.v2",
+  "active": false,
+  "receiver_repository": "HMarcusWH/PermanssonLean",
+  "receiver_selection": "Exact clean HEAD commit/tree, dependency locks, package and working bytes frozen by qualify_v2 before execution.",
+  "selected_sources": {
+    "Z": {
+      "repository": "HMarcusWH/zeta-23-lean",
+      "commit": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+      "tree": "89aef9e06243f00bd8c904f26c28a6906a3539d9"
+    },
+    "ZP": {
+      "repository": "HMarcusWH/PermanssonLean",
+      "commit": "17c315f7df7abf457eb94d393bd526d46da6f6f4",
+      "tree": "1bd1c31a67d28c97b82d6234d6c013b31336a0fd"
+    },
+    "E1": {
+      "repository": "HMarcusWH/Riemann-Encabulator",
+      "commit": "1b8d6de69ccd97002cb3cc40a3371183bd6850ec",
+      "tree": "dd17ee483ce1f95a9e893584b18a3e6e225e5314"
+    },
+    "E2": {
+      "repository": "HMarcusWH/Riemann-Encabulator-2",
+      "commit": "488b503371d1d573824d6c4b9493afd468dec7fa",
+      "tree": "24cbf774bccb938875b2f7c09977b2480762d5e1"
+    },
+    "F": {
+      "repository": "HMarcusWH/FFBBP",
+      "commit": "f6bd525dfb7c477fdbd7cd40738c2e1e48c86792",
+      "tree": "da22071caeaddb48346d16eb49cab775f2dd57ff"
+    },
+    "ZE": {
+      "repository": "HMarcusWH/zeta-23-lean",
+      "commit": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+      "tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2"
+    },
+    "ZG": {
+      "repository": "HMarcusWH/zeta-23-lean",
+      "commit": "a8f2c5930e79a26657fffeabb6833f68ba0d917b",
+      "tree": "9d20fb60fd48d0645dce3ba6ea985081c782ae8e"
+    },
+    "F_NATIVE": {
+      "commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
+      "tree": "5c0028f97585351d8604110c0b97fda9c2197f6d",
+      "repository": "HMarcusWH/FFBBP"
+    },
+    "F_HISTORY": {
+      "repository": "HMarcusWH/FFBBP",
+      "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+      "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363"
+    },
+    "F_IDENTIFICATION": {
+      "repository": "HMarcusWH/FFBBP",
+      "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+      "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363"
+    }
+  },
+  "source_observation_policy": "Historical roles and explicit selected revisions, not current-main claims.",
+  "platforms": [
+    {
+      "system": "Linux",
+      "architecture": "x86_64",
+      "implementation": "CPython",
+      "python": "3.12"
+    },
+    {
+      "system": "Linux",
+      "architecture": "x86_64",
+      "implementation": "CPython",
+      "python": "3.13"
+    }
+  ],
+  "stage_order": [
+    {
+      "id": "S0",
+      "label": "Source/rights and selected scope frozen",
+      "prerequisites": []
+    },
+    {
+      "id": "S1",
+      "label": "Schema, expected-goal and receiver policy ready",
+      "prerequisites": [
+        "S0"
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Native replay or scoped numeric checker execution",
+      "prerequisites": [
+        "S1"
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Required receiving-side semantic correspondence and candidate regression",
+      "prerequisites": [
+        "S2"
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Candidate policy and release tuple reviewed/authorized if activation selected",
+      "prerequisites": [
+        "S3"
+      ]
+    },
+    {
+      "id": "S5",
+      "label": "Authorized integration, genuine merged-source replay and installed artifact tests",
+      "prerequisites": [
+        "S4"
+      ]
+    },
+    {
+      "id": "S6",
+      "label": "Separate release decision and publication at exact qualified scope",
+      "prerequisites": [
+        "S5"
+      ]
+    }
+  ],
+  "tuples": [
+    {
+      "id": "opica-historical",
+      "slice": "XC-T01",
+      "title": "Historical OPICA Permansson provider retention",
+      "mode": "source_lean",
+      "profile": null,
+      "source_roles": [
+        "ZP",
+        "Z"
+      ],
+      "scope": "No repin, new provider admission or host theorem authority.",
+      "depends_on_slices": [],
+      "mandatory_controls": [
+        "XC-T01:historical_pin_and_expected_type_replay",
+        "XC-T01:foreign_olean_rejected",
+        "XC-T01:changed_transitive_lock_rejected",
+        "XC-T01:policy_adapter_only_preserved",
+        "XC-T01:additional_1"
+      ],
+      "evidence_roles": {
+        "native": {
+          "mode": "source_lean",
+          "source_role": "ZP",
+          "stage": "S2"
+        },
+        "legacy_consumer": {
+          "mode": "source_lean",
+          "source_role": "Z",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": false,
+      "source_redistribution_selected": false,
+      "source_use": "PINNED_OPERATOR_PROVIDER_NO_VENDORED_SOURCE",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T01",
+        "source:ZP",
+        "source:Z"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "wire-v2",
+      "slice": "XC-T02",
+      "title": "Exact wire and labeled object exchange",
+      "mode": "data_only",
+      "profile": null,
+      "source_roles": [],
+      "scope": "Data correspondence only; no native proof or release claim.",
+      "depends_on_slices": [],
+      "mandatory_controls": [
+        "XC-T02:native_wire_roundtrip",
+        "XC-T02:unicode_key_order",
+        "XC-T02:duplicate_key_rejected",
+        "XC-T02:typed_bool_and_int_distinct",
+        "XC-T02:native_hash_and_semantic_hash_distinct",
+        "XC-T02:zero_row_shape_preserved",
+        "XC-T02:additional_1",
+        "XC-T02:additional_2"
+      ],
+      "evidence_roles": {},
+      "aggregate_runtime_required": false,
+      "source_redistribution_selected": false,
+      "source_use": "PINNED_OPERATOR_PROVIDER_NO_VENDORED_SOURCE",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T02"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "count-law-v2",
+      "slice": "XC-T03",
+      "title": "Finite count law / probability correspondence",
+      "mode": "receiving_lean",
+      "profile": null,
+      "source_roles": [
+        "F"
+      ],
+      "scope": "Requires native proof replay XCOMP-05 for theorem claims and rights clearance for source use; raw zero mass stays distinct.",
+      "depends_on_slices": [
+        "XC-T02"
+      ],
+      "mandatory_controls": [
+        "XC-T03:repeated_atom_aggregation",
+        "XC-T03:positive_scale_and_split_law_equality",
+        "XC-T03:zero_mass_not_normalized",
+        "XC-T03:subprobability_mass_preserved",
+        "XC-T03:complete_support_and_half_l1",
+        "XC-T03:additional_1",
+        "XC-T03:additional_2"
+      ],
+      "evidence_roles": {
+        "receiving": {
+          "mode": "receiving_lean",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": false,
+      "source_redistribution_selected": false,
+      "source_use": "INDEPENDENT_RECEIVING_MATHEMATICS_SOURCE_REFERENCES_ONLY",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T03",
+        "source:F"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "history-v2",
+      "slice": "XC-T04",
+      "title": "Finite observation, chronology and event binding",
+      "mode": "receiving_lean",
+      "profile": null,
+      "source_roles": [
+        "F_HISTORY"
+      ],
+      "scope": "No blanket standard-Borel or general hidden-event theorem.",
+      "depends_on_slices": [
+        "XC-T03"
+      ],
+      "mandatory_controls": [
+        "XC-T04:observe_first_exact_history_law",
+        "XC-T04:impossible_atomic_branch",
+        "XC-T04:signed_reward_complete_feasibility",
+        "XC-T04:blind_none_not_zero",
+        "XC-T04:selected_terminal_law",
+        "XC-T04:same_channel_vs_changed_channel",
+        "XC-T04:iid_vs_dependent_history",
+        "XC-T04:future_information_rejected",
+        "XC-T04:additional_1",
+        "XC-T04:additional_2"
+      ],
+      "evidence_roles": {
+        "receiving": {
+          "mode": "receiving_lean",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": false,
+      "source_redistribution_selected": false,
+      "source_use": "INDEPENDENT_RECEIVING_MATHEMATICS_SOURCE_REFERENCES_ONLY",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T04",
+        "source:F_HISTORY"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "identification-v2",
+      "slice": "XC-T05",
+      "title": "Structural identifiability and uncertainty evidence",
+      "mode": "receiving_lean",
+      "profile": null,
+      "source_roles": [
+        "F_IDENTIFICATION"
+      ],
+      "scope": "No statistical coverage or identification without actual additional premises.",
+      "depends_on_slices": [
+        "XC-T03",
+        "XC-T04"
+      ],
+      "mandatory_controls": [
+        "XC-T05:actual_observation_fiber",
+        "XC-T05:missing_explicit_quotient_premise",
+        "XC-T05:empty_compatible_set",
+        "XC-T05:opposite_signed_effects",
+        "XC-T05:sample_not_exhaustive",
+        "XC-T05:coverage_and_selection_separate",
+        "XC-T05:additional_1"
+      ],
+      "evidence_roles": {
+        "receiving": {
+          "mode": "receiving_lean",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": false,
+      "source_redistribution_selected": false,
+      "source_use": "INDEPENDENT_RECEIVING_MATHEMATICS_SOURCE_REFERENCES_ONLY",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T05",
+        "source:F_IDENTIFICATION"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "lp-v2",
+      "slice": "XC-T06",
+      "title": "Original-coordinate exact LP certificates",
+      "mode": "receiving_lean",
+      "profile": null,
+      "source_roles": [
+        "E2"
+      ],
+      "scope": "Node proposal/Rust replay/native Lean modes distinct; XCOMP-05 for theorem promotion; unbounded mode not in old Permansson receipts.",
+      "depends_on_slices": [
+        "XC-T02"
+      ],
+      "mandatory_controls": [
+        "XC-T06:original_max_min_offset",
+        "XC-T06:unique_slack_inverse",
+        "XC-T06:tied_fractional_optimum",
+        "XC-T06:strict_farkas",
+        "XC-T06:foreign_equal_objective",
+        "XC-T06:normalized_shape_cap",
+        "XC-T06:unbounded_status_not_old_receipt",
+        "XC-T06:additional_1",
+        "XC-T06:additional_2"
+      ],
+      "evidence_roles": {
+        "native": {
+          "mode": "native_closed",
+          "source_role": "E2",
+          "stage": "S2"
+        },
+        "independent": {
+          "mode": "native_numeric",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        },
+        "receiving": {
+          "mode": "receiving_lean",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": true,
+      "source_redistribution_selected": false,
+      "source_use": "PINNED_OPERATOR_PROVIDER_NO_VENDORED_SOURCE",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T06",
+        "source:E2",
+        "resource:aggregate",
+        "runtime:encabulator",
+        "wire:encabulator"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "arithmetic-i64",
+      "slice": "XC-T07",
+      "title": "Bounded native arithmetic v1 and v2 (separate tuples)",
+      "mode": "native_numeric",
+      "profile": "i64",
+      "source_roles": [
+        "E1",
+        "ZE"
+      ],
+      "scope": "One entry per generation/profile; common supported domain only; independent checker retained.",
+      "depends_on_slices": [
+        "XC-T02"
+      ],
+      "mandatory_controls": [
+        "XC-T07:common_domain_exact_rational_and_matrix",
+        "XC-T07:row_column_order",
+        "XC-T07:checked_overflow_not_value",
+        "XC-T07:unsupported_narrowing",
+        "XC-T07:generation_identity_and_independent_checker",
+        "XC-T07:additional_1"
+      ],
+      "evidence_roles": {
+        "native": {
+          "mode": "native_numeric",
+          "source_role": "E1",
+          "stage": "S2"
+        },
+        "independent": {
+          "mode": "native_numeric",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        },
+        "legacy_consumer": {
+          "mode": "source_lean",
+          "source_role": "ZE",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": true,
+      "source_redistribution_selected": false,
+      "source_use": "PINNED_OPERATOR_PROVIDER_NO_VENDORED_SOURCE",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T07",
+        "source:E1",
+        "resource:aggregate",
+        "runtime:encabulator",
+        "wire:encabulator",
+        "source:ZE"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "arithmetic-i128",
+      "slice": "XC-T07",
+      "title": "Bounded native arithmetic v1 and v2 (separate tuples)",
+      "mode": "native_numeric",
+      "profile": "i128",
+      "source_roles": [
+        "E2",
+        "ZE"
+      ],
+      "scope": "One entry per generation/profile; common supported domain only; independent checker retained.",
+      "depends_on_slices": [
+        "XC-T02"
+      ],
+      "mandatory_controls": [
+        "XC-T07:common_domain_exact_rational_and_matrix",
+        "XC-T07:row_column_order",
+        "XC-T07:checked_overflow_not_value",
+        "XC-T07:unsupported_narrowing",
+        "XC-T07:generation_identity_and_independent_checker",
+        "XC-T07:additional_1"
+      ],
+      "evidence_roles": {
+        "native": {
+          "mode": "native_numeric",
+          "source_role": "E2",
+          "stage": "S2"
+        },
+        "independent": {
+          "mode": "native_numeric",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        },
+        "legacy_consumer": {
+          "mode": "source_lean",
+          "source_role": "ZE",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": true,
+      "source_redistribution_selected": false,
+      "source_use": "PINNED_OPERATOR_PROVIDER_NO_VENDORED_SOURCE",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T07",
+        "source:E2",
+        "resource:aggregate",
+        "runtime:encabulator",
+        "wire:encabulator",
+        "source:ZE"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "arithmetic-i128-to-i64",
+      "slice": "XC-T07",
+      "title": "Bounded native arithmetic v1 and v2 (separate tuples)",
+      "mode": "native_numeric",
+      "profile": "i128-to-i64",
+      "source_roles": [
+        "E2",
+        "ZE"
+      ],
+      "scope": "One entry per generation/profile; common supported domain only; independent checker retained.",
+      "depends_on_slices": [
+        "XC-T02"
+      ],
+      "mandatory_controls": [
+        "XC-T07:common_domain_exact_rational_and_matrix",
+        "XC-T07:row_column_order",
+        "XC-T07:checked_overflow_not_value",
+        "XC-T07:unsupported_narrowing",
+        "XC-T07:generation_identity_and_independent_checker",
+        "XC-T07:additional_1"
+      ],
+      "evidence_roles": {
+        "native": {
+          "mode": "native_numeric",
+          "source_role": "E2",
+          "stage": "S2"
+        },
+        "independent": {
+          "mode": "native_numeric",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        },
+        "legacy_consumer": {
+          "mode": "source_lean",
+          "source_role": "ZE",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": true,
+      "source_redistribution_selected": false,
+      "source_use": "PINNED_OPERATOR_PROVIDER_NO_VENDORED_SOURCE",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T07",
+        "source:E2",
+        "resource:aggregate",
+        "runtime:encabulator",
+        "wire:encabulator",
+        "source:ZE"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "arithmetic-metered",
+      "slice": "XC-T07",
+      "title": "Bounded native arithmetic v1 and v2 (separate tuples)",
+      "mode": "native_numeric",
+      "profile": "metered",
+      "source_roles": [
+        "E2",
+        "ZE"
+      ],
+      "scope": "One entry per generation/profile; common supported domain only; independent checker retained.",
+      "depends_on_slices": [
+        "XC-T02"
+      ],
+      "mandatory_controls": [
+        "XC-T07:common_domain_exact_rational_and_matrix",
+        "XC-T07:row_column_order",
+        "XC-T07:checked_overflow_not_value",
+        "XC-T07:unsupported_narrowing",
+        "XC-T07:generation_identity_and_independent_checker",
+        "XC-T07:additional_1"
+      ],
+      "evidence_roles": {
+        "native": {
+          "mode": "native_numeric",
+          "source_role": "E2",
+          "stage": "S2"
+        },
+        "independent": {
+          "mode": "native_numeric",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        },
+        "legacy_consumer": {
+          "mode": "source_lean",
+          "source_role": "ZE",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": true,
+      "source_redistribution_selected": false,
+      "source_use": "PINNED_OPERATOR_PROVIDER_NO_VENDORED_SOURCE",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T07",
+        "source:E2",
+        "resource:aggregate",
+        "runtime:encabulator",
+        "wire:encabulator",
+        "source:ZE"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "conditional-v2",
+      "slice": "XC-T08",
+      "title": "Native conditional proof receipt interoperability",
+      "mode": "native_conditional",
+      "profile": null,
+      "source_roles": [
+        "E2",
+        "ZE"
+      ],
+      "scope": "Only selected native rule grammar. Local Lean entailment requires XCOMP-05 and receiving proof.",
+      "depends_on_slices": [
+        "XC-T02"
+      ],
+      "mandatory_controls": [
+        "XC-T08:independent_native_goal_policy",
+        "XC-T08:conditional_used_antecedents",
+        "XC-T08:closed_vs_conditional_status",
+        "XC-T08:missing_discharge_rejected",
+        "XC-T08:wrong_rule_registry",
+        "XC-T08:aggregate_resource_limit",
+        "XC-T08:additional_1"
+      ],
+      "evidence_roles": {
+        "native": {
+          "mode": "native_conditional",
+          "source_role": "E2",
+          "stage": "S2"
+        },
+        "independent": {
+          "mode": "native_numeric",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        },
+        "legacy_consumer": {
+          "mode": "source_lean",
+          "source_role": "ZE",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": true,
+      "source_redistribution_selected": false,
+      "source_use": "PINNED_OPERATOR_PROVIDER_NO_VENDORED_SOURCE",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T08",
+        "source:E2",
+        "source:ZE",
+        "resource:aggregate",
+        "runtime:encabulator",
+        "wire:encabulator"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "exp-v2",
+      "slice": "XC-T09",
+      "title": "Validated scalar exponential enclosure",
+      "mode": "receiving_lean",
+      "profile": null,
+      "source_roles": [
+        "E2"
+      ],
+      "scope": "Scalar enclosure only, not CT process law. Lean correspondence requires XCOMP-05.",
+      "depends_on_slices": [
+        "XC-T02"
+      ],
+      "mandatory_controls": [
+        "XC-T09:exp_zero",
+        "XC-T09:exp_strict_ratio_boundary",
+        "XC-T09:negative_reciprocal_order",
+        "XC-T09:coarse_negative_interval",
+        "XC-T09:capacity_failure",
+        "XC-T09:threshold_straddle_unresolved",
+        "XC-T09:additional_1"
+      ],
+      "evidence_roles": {
+        "native": {
+          "mode": "native_numeric",
+          "source_role": "E2",
+          "stage": "S2"
+        },
+        "independent": {
+          "mode": "native_numeric",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        },
+        "receiving": {
+          "mode": "receiving_lean",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": true,
+      "source_redistribution_selected": false,
+      "source_use": "PINNED_OPERATOR_PROVIDER_NO_VENDORED_SOURCE",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T09",
+        "source:E2",
+        "resource:aggregate",
+        "runtime:encabulator",
+        "wire:encabulator"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    },
+    {
+      "id": "ct-interval-v2",
+      "slice": "XC-T10",
+      "title": "Continuous-time interval property composition",
+      "mode": "receiving_lean",
+      "profile": null,
+      "source_roles": [
+        "E2"
+      ],
+      "scope": "Requires native CT-01/02 actual law, CT-03 as applicable, full CT-05 and relevant R7 interval gates; never inferred from scalar exp alone.",
+      "depends_on_slices": [
+        "XC-T09"
+      ],
+      "mandatory_controls": [
+        "XC-T10:ct_actual_path_law_bound",
+        "XC-T10:normalization_and_omitted_mass",
+        "XC-T10:signed_score_tail",
+        "XC-T10:endpoint_not_retention",
+        "XC-T10:independent_interval_check",
+        "XC-T10:no_partial_pipeline_pass",
+        "XC-T10:additional_1"
+      ],
+      "evidence_roles": {
+        "receiving": {
+          "mode": "receiving_lean",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        },
+        "independent": {
+          "mode": "native_numeric",
+          "source_role": "RECEIVER",
+          "stage": "S3"
+        }
+      },
+      "aggregate_runtime_required": true,
+      "source_redistribution_selected": false,
+      "source_use": "PINNED_OPERATOR_PROVIDER_NO_VENDORED_SOURCE",
+      "native_and_semantic_hashes": "Bound separately by each pre-frozen authority_v2 policy and its actual Observation; native bytes must not substitute for semantic subjects.",
+      "dependency_keys": [
+        "receiver:source",
+        "receiver:lock",
+        "receiver:package",
+        "receiver:registry",
+        "policy:foundation",
+        "wire:permansson",
+        "bridge:XC-T10",
+        "source:E2",
+        "resource:aggregate",
+        "runtime:encabulator",
+        "wire:encabulator"
+      ],
+      "status": "CANDIDATE_NOT_EXECUTED_NOT_ADMITTED",
+      "release_authorized": false
+    }
+  ],
+  "unresolved_authority": [
+    "S4 activation and scope-specific review",
+    "S5 merged-source and installed artifact replay",
+    "S6 exact-scope release decision"
+  ],
+  "portfolio_policy": "All selected tuples and their dependency closure must satisfy every applicable obligation. A controls-only report never qualifies a tuple."
+}

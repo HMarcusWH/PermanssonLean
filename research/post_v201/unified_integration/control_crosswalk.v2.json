@@ -1,0 +1,3712 @@
+{
+  "authority": {
+    "aggregate_containment_qualified": false,
+    "compiled": false,
+    "independent_acceptance": false,
+    "installed_qualified": false,
+    "release_authorized": false
+  },
+  "format": "Permansson.UnifiedControlCrosswalk.v2",
+  "planning_source": "workorders.v2.json",
+  "rows": [
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_source_census.UnifiedSourceCensusTests.test_stale_commit_or_synthetic_tree_rejected",
+          "path": "verification/research/test_unified_source_census.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I00.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I00",
+      "requirement": "stale main or synthetic tree",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_source_census.UnifiedSourceCensusTests.test_changed_protected_object_rejected",
+          "path": "verification/research/test_unified_source_census.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I00.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I00",
+      "requirement": "protected object modified",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_source_census.UnifiedSourceCensusTests.test_historical_gate_rejects_enlarged_or_wrong_source",
+          "path": "verification/research/test_unified_source_census.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I00.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I00",
+      "requirement": "historical runner executed against enlarged source",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_source_census.UnifiedSourceCensusTests.test_same_test_count_different_method_rejected",
+          "path": "verification/research/test_unified_source_census.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I00.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I00",
+      "requirement": "missing mandatory test hidden by count",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_source_census.UnifiedSourceCensusTests.test_source_presence_cannot_become_execution_or_acceptance",
+          "path": "verification/research/test_unified_source_census.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I00.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I00",
+      "requirement": "old proof existence treated as independent acceptance",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_provider_census.UnifiedProviderCensusTests.test_wrong_historical_role_even_when_source_blob_agrees",
+          "path": "verification/research/test_unified_provider_census.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I01.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I01",
+      "requirement": "wrong historical source role",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_provider_census.UnifiedProviderCensusTests.test_same_target_blob_does_not_authorize_changed_dependency_tree",
+          "path": "verification/research/test_unified_provider_census.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I01.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I01",
+      "requirement": "same blob different dependency closure",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_provider_census.UnifiedProviderCensusTests.test_latest_ref_or_truncated_tree_is_not_an_immutable_pin",
+          "path": "verification/research/test_unified_provider_census.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I01.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I01",
+      "requirement": "latest ref used as immutable pin",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_provider_census.UnifiedProviderCensusTests.test_unresolved_rights_cannot_self_promote",
+          "path": "verification/research/test_unified_provider_census.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I01.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I01",
+      "requirement": "unresolved rights silently treated as permission",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_provider_census.UnifiedProviderCensusTests.test_old_native_replay_is_not_new_installed_archive_qualification",
+          "path": "verification/research/test_unified_provider_census.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I01.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I01",
+      "requirement": "prior native replay treated as new package qualification",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.TypedExchangeTests.test_invalid_unicode_duplicate_keys_noncanonical_and_floats",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.TypedExchangeTests.test_scalar_reduction_sign_and_type",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I02.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I02",
+      "requirement": "duplicate keys and noncanonical rationals",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.TypedExchangeTests.test_native_profiles_preserve_their_different_unicode_order",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.TypedExchangeTests.test_invalid_unicode_duplicate_keys_noncanonical_and_floats",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I02.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I02",
+      "requirement": "UTF-16 vs codepoint order and invalid Unicode",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.TypedExchangeTests.test_zero_row_dimensions_are_not_erased",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.TypedExchangeTests.test_complete_label_permutations_and_no_implicit_axis",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I02.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I02",
+      "requirement": "zero-row dimensions or changed axes",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.TypedExchangeTests.test_missing_null_extra_and_boolean_integer_are_distinct",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I02.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I02",
+      "requirement": "null vs absence, Boolean vs integer",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.TypedExchangeTests.test_raw_mass_and_repeated_count_atoms_stay_literal",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.TypedExchangeTests.test_zero_mass_is_not_probability",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I02.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I02",
+      "requirement": "raw mass silently normalized",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.AuthorityV2Tests.test_conditional_cannot_be_relabelled_closed",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.AuthorityV2Tests.test_ffbbp_empty_foundation_cannot_be_weakened",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I02.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I02",
+      "requirement": "conditional claimed closed or strict FFBBP nonempty axioms",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_subject_binding_v2.SubjectBindingV2Tests.test_I03_D01_source_goal_receipt_and_generated_artifact_substitution",
+          "path": "apps/permansson/application-successor/tests/test_subject_binding_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.AuthorityV2Tests.test_logs_evidence_and_policy_flags_are_actual_bytes",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I03.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I03",
+      "requirement": "forged source or log with valid numeric receipt",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_subject_binding_v2.SubjectBindingV2Tests.test_I03_D02_equal_numeric_answer_cannot_substitute_goal",
+          "path": "apps/permansson/application-successor/tests/test_subject_binding_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I03.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I03",
+      "requirement": "wrong proposition with equal answer",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_subject_binding_v2.SubjectBindingV2Tests.test_wrong_attempt_job_checkout_and_stale_run",
+          "path": "apps/permansson/application-successor/tests/test_subject_binding_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_provider_origin_v2.ProviderOriginV2Tests.test_I03_D03_expired_revoked_wrong_nonce_and_wrong_purpose_are_rejected",
+          "path": "apps/permansson/application-successor/tests/test_provider_origin_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_provider_origin_v2.ProviderOriginV2Tests.test_I03_D06_signed_intake_is_read_only_and_consumes_nonce_once",
+          "path": "apps/permansson/application-successor/tests/test_provider_origin_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I03.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I03",
+      "requirement": "stale attempt, expired/revoked key, nonce reuse",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_subject_binding_v2.SubjectBindingV2Tests.test_I03_D04_dropped_premise_type_wrong_universe_and_axiom",
+          "path": "apps/permansson/application-successor/tests/test_subject_binding_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_typed_exchange_v2.AuthorityV2Tests.test_missing_or_changed_used_premise_rejected",
+          "path": "apps/permansson/application-successor/tests/test_typed_exchange_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I03.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I03",
+      "requirement": "conditional dependency dropped",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_subject_binding_v2.SubjectBindingV2Tests.test_I03_D05_compiler_failure_cannot_be_a_semantic_negative",
+          "path": "apps/permansson/application-successor/tests/test_subject_binding_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I03.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I03",
+      "requirement": "false rejection from missing compiler",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_provider_origin_v2.ProviderOriginV2Tests.test_I03_D06_signed_intake_is_read_only_and_consumes_nonce_once",
+          "path": "apps/permansson/application-successor/tests/test_provider_origin_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_subject_binding_v2.SubjectBindingV2Tests.test_transcript_consistency_is_not_observed_execution_or_independent_acceptance",
+          "path": "apps/permansson/application-successor/tests/test_subject_binding_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I03.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I03",
+      "requirement": "signed data origin treated as permission or independent review",
+      "scope": "Literal receiving boundary tests; signature tests verify real ephemeral Ed25519 keys around synthetic proof transcripts, without compiler/hosted/review/release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_provider_replay_v2.ProviderReplayV2Tests.test_I04_D01_cross_version_or_build_object",
+          "path": "verification/research/test_provider_replay_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I04.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I04",
+      "requirement": "cross-version .olean",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_provider_replay_v2.ProviderReplayV2Tests.test_I04_D02_shadow_ambient_and_stale_provider_imports",
+          "path": "verification/research/test_provider_replay_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I04.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I04",
+      "requirement": "ambient or shadow imports",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_provider_replay_v2.ProviderReplayV2Tests.test_I04_D03_fixed_historical_manifest_and_toolchain_matrix",
+          "path": "verification/research/test_provider_replay_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I04.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I04",
+      "requirement": "changed manifest or wrong compiler alias",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_provider_replay_v2.ProviderReplayV2Tests.test_I04_D04_missing_runtime_cannot_use_stale_stdout",
+          "path": "verification/research/test_provider_replay_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I04.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I04",
+      "requirement": "stale stdout/no compiler",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_provider_replay_v2.ProviderReplayV2Tests.test_I04_D05_ZE_ZG_ZP_roles_cannot_be_substituted",
+          "path": "verification/research/test_provider_replay_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I04.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I04",
+      "requirement": "wrong ZE/ZG/ZP role",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_provider_replay_v2.ProviderReplayV2Tests.test_I04_D06_strict_FFBBP_policy_cannot_be_weakened",
+          "path": "verification/research/test_provider_replay_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I04.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I04",
+      "requirement": "FFBBP strict policy weakened",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I05.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I05",
+      "requirement": "two workers individually below but jointly above limit",
+      "runtime_kernel_harness": {
+        "control_id": "I05.D01",
+        "execution": "DETACHED_REAL_KERNEL_OBSERVATION_REQUIRED",
+        "path": "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "production_admitted": false,
+        "qualified_by_default_test_discovery": false
+      },
+      "scope": "Standalone privileged probes cover the runtime supervisor inside the enclosing whole-run domain. They require detached real-host execution; default-suite tests support source contracts only. Actual kernel enforcement, provider replay and backend admission remain unqualified.",
+      "standalone_candidate_probe": {
+        "broader_I05_gate_satisfied": false,
+        "controls": [
+          "joint_cpu_usage_exceeds_single_run_budget",
+          "joint_memory_peak_exceeds_single_run_budget"
+        ],
+        "execution": "NOT_QUALIFIED_BY_DEFAULT_TEST_DISCOVERY",
+        "fixture": "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "path": "verification/research/static_supervisor_kernel_qualification_v2.py"
+      },
+      "status": "REQUIRES_REAL_KERNEL_INFRASTRUCTURE",
+      "supporting_tests": [
+        {
+          "area": "application",
+          "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_two_workers_joint_cpu_is_cumulative_not_per_process",
+          "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_joint_memory_and_kernel_resource_events_exhaust",
+          "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        }
+      ]
+    },
+    {
+      "actual_tests": [],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I05.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I05",
+      "requirement": "child survives cancellation",
+      "runtime_kernel_harness": {
+        "control_id": "I05.D02",
+        "execution": "DETACHED_REAL_KERNEL_OBSERVATION_REQUIRED",
+        "path": "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "production_admitted": false,
+        "qualified_by_default_test_discovery": false
+      },
+      "scope": "Standalone privileged probes cover the runtime supervisor inside the enclosing whole-run domain. They require detached real-host execution; default-suite tests support source contracts only. Actual kernel enforcement, provider replay and backend admission remain unqualified.",
+      "standalone_candidate_probe": {
+        "broader_I05_gate_satisfied": false,
+        "controls": [
+          "descendant_survives_leader_exit_is_killed",
+          "cancellation_kills_all_descendants",
+          "supervisor_death_kills_all_descendants"
+        ],
+        "execution": "NOT_QUALIFIED_BY_DEFAULT_TEST_DISCOVERY",
+        "fixture": "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "path": "verification/research/static_supervisor_kernel_qualification_v2.py"
+      },
+      "status": "REQUIRES_REAL_KERNEL_INFRASTRUCTURE",
+      "supporting_tests": [
+        {
+          "area": "application",
+          "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_cancellation_is_terminal_without_inventing_cleanup",
+          "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_stage_cannot_finish_while_descendants_remain",
+          "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_parent_death_kills_stopped_pre_attachment_launcher",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
+        }
+      ]
+    },
+    {
+      "actual_tests": [],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I05.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I05",
+      "requirement": "child process attempts forbidden expansion",
+      "runtime_kernel_harness": {
+        "control_id": "I05.D03",
+        "execution": "DETACHED_REAL_KERNEL_OBSERVATION_REQUIRED",
+        "path": "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "production_admitted": false,
+        "qualified_by_default_test_discovery": false
+      },
+      "scope": "Standalone privileged probes cover the runtime supervisor inside the enclosing whole-run domain. They require detached real-host execution; default-suite tests support source contracts only. Actual kernel enforcement, provider replay and backend admission remain unqualified.",
+      "standalone_candidate_probe": {
+        "broader_I05_gate_satisfied": false,
+        "controls": [
+          "fork_expansion_hits_pids_max"
+        ],
+        "execution": "NOT_QUALIFIED_BY_DEFAULT_TEST_DISCOVERY",
+        "fixture": "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "path": "verification/research/static_supervisor_kernel_qualification_v2.py"
+      },
+      "status": "REQUIRES_REAL_KERNEL_INFRASTRUCTURE",
+      "supporting_tests": [
+        {
+          "area": "application",
+          "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_joint_memory_and_kernel_resource_events_exhaust",
+          "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_fork_clone_cannot_create_namespaces_or_trace",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
+        }
+      ]
+    },
+    {
+      "actual_tests": [],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I05.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I05",
+      "requirement": "nested budget reset",
+      "runtime_kernel_harness": {
+        "control_id": "I05.D04",
+        "execution": "DETACHED_REAL_KERNEL_OBSERVATION_REQUIRED",
+        "path": "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "production_admitted": false,
+        "qualified_by_default_test_discovery": false
+      },
+      "scope": "Standalone privileged probes cover the runtime supervisor inside the enclosing whole-run domain. They require detached real-host execution; default-suite tests support source contracts only. Actual kernel enforcement, provider replay and backend admission remain unqualified.",
+      "standalone_candidate_probe": {
+        "broader_I05_gate_satisfied": false,
+        "controls": [
+          "worker_cannot_reset_accounting_or_limits",
+          "failed_attempt_usage_remains_charged"
+        ],
+        "execution": "NOT_QUALIFIED_BY_DEFAULT_TEST_DISCOVERY",
+        "fixture": "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "path": "verification/research/static_supervisor_kernel_qualification_v2.py"
+      },
+      "status": "REQUIRES_REAL_KERNEL_INFRASTRUCTURE",
+      "supporting_tests": [
+        {
+          "area": "application",
+          "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_nested_attempt_counter_reset_and_foreign_cgroup_fail",
+          "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_failed_attempt_cannot_reset_total_cpu",
+          "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_failed_attempt_streams_share_one_ledger",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
+        }
+      ]
+    },
+    {
+      "actual_tests": [],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I05.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I05",
+      "requirement": "combined output overflow",
+      "runtime_kernel_harness": {
+        "control_id": "I05.D05",
+        "execution": "DETACHED_REAL_KERNEL_OBSERVATION_REQUIRED",
+        "path": "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "production_admitted": false,
+        "qualified_by_default_test_discovery": false
+      },
+      "scope": "Standalone privileged probes cover the runtime supervisor inside the enclosing whole-run domain. They require detached real-host execution; default-suite tests support source contracts only. Actual kernel enforcement, provider replay and backend admission remain unqualified.",
+      "standalone_candidate_probe": {
+        "broader_I05_gate_satisfied": false,
+        "controls": [
+          "combined_stream_and_artifact_output_exhaustion"
+        ],
+        "execution": "NOT_QUALIFIED_BY_DEFAULT_TEST_DISCOVERY",
+        "fixture": "verification/research/fixtures/static_supervisor_probe_v2.c",
+        "path": "verification/research/static_supervisor_kernel_qualification_v2.py"
+      },
+      "status": "REQUIRES_REAL_KERNEL_INFRASTRUCTURE",
+      "supporting_tests": [
+        {
+          "area": "application",
+          "method": "test_aggregate_budget_v2.AggregateBudgetV2Tests.test_all_outputs_and_failed_attempts_share_one_byte_budget",
+          "path": "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_failed_attempt_streams_share_one_ledger",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
+        }
+      ]
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_provider_process_tree.ProviderProcessTreeAdmissionTests.test_no_environment_switch_can_enable_unsupported_process_execution",
+          "path": "verification/research/test_provider_process_tree.py"
+        },
+        {
+          "area": "research",
+          "method": "test_provider_process_tree.ProviderProcessTreeAdmissionTests.test_ordinary_files_cannot_impersonate_a_kernel_cgroup",
+          "path": "verification/research/test_provider_process_tree.py"
+        },
+        {
+          "area": "research",
+          "method": "test_provider_process_tree.ProviderProcessTreeAdmissionTests.test_unqualified_kernel_observation_stays_blocked",
+          "path": "verification/research/test_provider_process_tree.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I05.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I05",
+      "requirement": "unsupported platform falsely qualified",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": [
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_actual_unprivileged_or_unsealed_host_refuses_before_fork",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_static_supervisor_candidate_v2.StaticSupervisorCandidateTests.test_candidate_cannot_change_production_admission_or_authority",
+          "path": "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py"
+        }
+      ]
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D05_overflow_or_timeout_never_means_infeasible",
+          "path": "verification/research/test_external_certificate_scope_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I05.D07",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I05",
+      "requirement": "failed provider promoted to infeasible or accepted",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D01_expanded_variables_are_bounded_after_slack_addition",
+          "path": "verification/research/test_external_certificate_scope_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I06.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I06",
+      "requirement": "6+20=26 expanded variables outside Node cap 24",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D02_equal_objective_or_reordered_model_is_not_the_same_LP",
+          "path": "verification/research/test_external_certificate_scope_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I06.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I06",
+      "requirement": "reordered/equal-objective wrong LP",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D03_slack_sign_offset_and_omitted_constraint",
+          "path": "verification/research/test_external_certificate_scope_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I06.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I06",
+      "requirement": "slack/sign/offset/constraint omission",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D04_false_Farkas_and_nonimproving_ray",
+          "path": "verification/research/test_external_certificate_scope_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I06.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I06",
+      "requirement": "false Farkas or improving ray",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D05_overflow_or_timeout_never_means_infeasible",
+          "path": "verification/research/test_external_certificate_scope_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I06.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I06",
+      "requirement": "overflow or timeout promoted to infeasible",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D06_Gram_coordinates_mask_norm_and_zero_gap",
+          "path": "verification/research/test_external_certificate_scope_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I06.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I06",
+      "requirement": "wrong Gram mask or norm",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_certificate_scope_v2.ExternalCertificateScopeV2Tests.test_I06_D07_missing_planner_or_runtime_has_no_fallback",
+          "path": "verification/research/test_external_certificate_scope_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I06.D07",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I06",
+      "requirement": "missing planner/runtime treated as supported",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_zero_is_exact_for_selected_term_extremes",
+          "path": "verification/research/test_external_exp_enclosure.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I07.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I07",
+      "requirement": "zero not enclosed exactly",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_negative_reciprocal_reverses_endpoints",
+          "path": "verification/research/test_external_exp_enclosure.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I07.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I07",
+      "requirement": "negative reciprocal reversed",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_coarse_negative_branch_keeps_zero_lower",
+          "path": "verification/research/test_external_exp_enclosure.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I07.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I07",
+      "requirement": "coarse lower zero asserted positive",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_positive_taylor_has_exact_first_omitted_tail",
+          "path": "verification/research/test_external_exp_enclosure.py"
+        },
+        {
+          "area": "research",
+          "method": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_wrong_truncation_or_tail_result_rejected",
+          "path": "verification/research/test_external_exp_enclosure.py"
+        },
+        {
+          "area": "research",
+          "method": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_tail_ratio_must_be_strict",
+          "path": "verification/research/test_external_exp_enclosure.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I07.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I07",
+      "requirement": "wrong truncation index or tail ratio",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_threshold_straddling_remains_unresolved",
+          "path": "verification/research/test_external_exp_enclosure.py"
+        },
+        {
+          "area": "research",
+          "method": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_threshold_equality_is_not_strict",
+          "path": "verification/research/test_external_exp_enclosure.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I07.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I07",
+      "requirement": "interval straddles strict threshold",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_unrepresentable_final_bracket_is_capacity_failure",
+          "path": "verification/research/test_external_exp_enclosure.py"
+        },
+        {
+          "area": "research",
+          "method": "test_external_exp_enclosure.ExternalExpEnclosureTests.test_native_error_is_not_an_enclosure",
+          "path": "verification/research/test_external_exp_enclosure.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I07.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I07",
+      "requirement": "overflow treated as a valid interval",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_zero_measure_cannot_be_normalized",
+          "path": "verification/research/test_finite_law_correspondence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I08.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I08",
+      "requirement": "all-zero normalization",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_duplicate_raw_atoms_and_complete_zero_labels_preserved",
+          "path": "verification/research/test_finite_law_correspondence_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_scaled_and_split_counts_agree_as_laws_but_not_data",
+          "path": "verification/research/test_finite_law_correspondence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I08.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I08",
+      "requirement": "duplicates dropped",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_wrong_denominator_and_missing_label_cannot_replay",
+          "path": "verification/research/test_finite_law_correspondence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I08.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I08",
+      "requirement": "missing label or changed denominator",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_survival_mass_remains_subprobability",
+          "path": "verification/research/test_finite_law_correspondence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I08.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I08",
+      "requirement": "survival subprobability renormalized",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_full_l1_is_not_event_total_variation",
+          "path": "verification/research/test_finite_law_correspondence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I08.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I08",
+      "requirement": "full L1 mislabeled TV",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_finite_law_correspondence_v2.FiniteLawV2Tests.test_dependent_joint_law_not_replaced_by_marginals",
+          "path": "verification/research/test_finite_law_correspondence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I08.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I08",
+      "requirement": "dependent history treated as IID",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d01_changed_observation_timing_fails",
+          "path": "verification/research/test_xcomp_observation_history_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I09.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I09",
+      "requirement": "changed observation timing",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d02_same_readout_does_not_erase_hidden_menu_or_monitor",
+          "path": "verification/research/test_xcomp_observation_history_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I09.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I09",
+      "requirement": "same readout different hidden menu or monitor",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d03_hidden_or_future_read_cannot_enter_policy",
+          "path": "verification/research/test_xcomp_observation_history_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I09.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I09",
+      "requirement": "future/hidden read",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d04_null_default_is_not_a_posterior",
+          "path": "verification/research/test_xcomp_observation_history_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I09.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I09",
+      "requirement": "null default promoted to posterior",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d05_missing_labels_or_monitor_rows_are_not_zero_error",
+          "path": "verification/research/test_xcomp_observation_history_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I09.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I09",
+      "requirement": "missing label treated as zero error",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d06_absent_blind_value_is_none",
+          "path": "verification/research/test_xcomp_observation_history_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I09.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I09",
+      "requirement": "blind absent treated as zero",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_observation_history_v2.ObservationHistoryV2Tests.test_i09_d07_correct_optimum_does_not_validate_wrong_terminal_law",
+          "path": "verification/research/test_xcomp_observation_history_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I09.D07",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I09",
+      "requirement": "correct optimum wrong selected terminal law",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d01_same_observation_law_does_not_identify_effect",
+          "path": "verification/research/test_xcomp_identification_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I10.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I10",
+      "requirement": "equal baseline observation claimed causal identity",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d02_count_scaling_preserves_the_represented_fiber",
+          "path": "verification/research/test_xcomp_identification_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I10.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I10",
+      "requirement": "wrong count scale distinction",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d03_primitive_quotient_premises_are_not_silently_supplied",
+          "path": "verification/research/test_xcomp_identification_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I10.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I10",
+      "requirement": "omitted quotient premise",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d04_finite_samples_do_not_establish_exhaustiveness",
+          "path": "verification/research/test_xcomp_identification_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I10.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I10",
+      "requirement": "finite sample declared exhaustive",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d05_opposite_signs_with_positive_gap_have_no_direction",
+          "path": "verification/research/test_xcomp_identification_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I10.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I10",
+      "requirement": "opposite signs declared directional",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d06_empty_fiber_has_no_extrema_or_positive_gap",
+          "path": "verification/research/test_xcomp_identification_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I10.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I10",
+      "requirement": "empty set positive margin",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_identification_v2.IdentificationAssuranceV2Tests.test_i10_d07_postselection_cannot_claim_prospective_coverage",
+          "path": "verification/research/test_xcomp_identification_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I10.D07",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I10",
+      "requirement": "post-selection claimed prospective",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_composition_graph_v2.CompositionGraphV2Tests.test_rehashed_parent_and_promoted_result_cannot_replay",
+          "path": "apps/permansson/application-successor/tests/test_composition_graph_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I11.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I11",
+      "requirement": "role or parent digest substitution",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_composition_graph_v2.CompositionGraphV2Tests.test_wrong_role_property_horizon_and_label_are_rejected",
+          "path": "apps/permansson/application-successor/tests/test_composition_graph_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I11.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I11",
+      "requirement": "changed property/start/horizon/label",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_composition_graph_v2.CompositionGraphV2Tests.test_custom_rule_cycle_and_missing_start_are_rejected",
+          "path": "apps/permansson/application-successor/tests/test_composition_graph_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I11.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I11",
+      "requirement": "incomplete transported starts",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_composition_graph_v2.CompositionGraphV2Tests.test_custom_rule_cycle_and_missing_start_are_rejected",
+          "path": "apps/permansson/application-successor/tests/test_composition_graph_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I11.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I11",
+      "requirement": "cycle and unregistered rule",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_composition_graph_v2.CompositionGraphV2Tests.test_installed_graph_preserves_physical_law_and_parent_edges",
+          "path": "apps/permansson/application-successor/tests/test_composition_graph_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_native_finite_graph.NativeGraphTests.test_integrated_missing_blind_and_absent_policy",
+          "path": "verification/research/test_native_finite_graph.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I11.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I11",
+      "requirement": "false positive via absent continuation",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_composition_graph_v2.CompositionGraphV2Tests.test_two_arithmetic_passes_cannot_reset_the_allowance",
+          "path": "apps/permansson/application-successor/tests/test_composition_graph_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I11.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I11",
+      "requirement": "two passes with reset work budget",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_equilibrium_path_v2.MarkedR6Tests.test_exact_survival_specialization_both_legs_and_complete_starts",
+          "path": "verification/research/test_equilibrium_path_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I12.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I12",
+      "requirement": "both nonzero role errors",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_equilibrium_path_v2.MarkedR6Tests.test_changed_intervention_physical_role_rejected",
+          "path": "verification/research/test_equilibrium_path_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I12.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I12",
+      "requirement": "changed held-fixed roles",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_equilibrium_path_v2.MarkedR6Tests.test_bound_and_authority_forgery_rejected",
+          "path": "verification/research/test_equilibrium_path_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I12.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I12",
+      "requirement": "false original margin",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_equilibrium_path_v2.MarkedR6Tests.test_all_tied_needs_no_positive_gap_and_unknown_gap_rejected",
+          "path": "verification/research/test_equilibrium_path_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I12.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I12",
+      "requirement": "all ties vs missing gap",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_equilibrium_path_v2.MarkedR6Tests.test_i12_d05_equal_marginals_do_not_replace_the_reference_joint_policy",
+          "path": "verification/research/test_equilibrium_path_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I12.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I12",
+      "requirement": "correlated equal marginals",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_equilibrium_path_v2.MarkedR6Tests.test_i12_d06_separate_best_response_projections_do_not_imply_nash",
+          "path": "verification/research/test_equilibrium_path_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I12.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I12",
+      "requirement": "both players independently projected claimed Nash",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_equilibrium_path_v2.MarkedR6Tests.test_dropped_start_and_role_swaps_fail_receipt",
+          "path": "verification/research/test_equilibrium_path_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_equilibrium_path_v2.MarkedR6Tests.test_property_and_horizon_cannot_be_substituted",
+          "path": "verification/research/test_equilibrium_path_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I12.D07",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I12",
+      "requirement": "omitted start or wrong comparator",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_clock_margin_v2.ClockMarginTests.test_killed_path_differs_from_endpoint_when_reentry_possible",
+          "path": "verification/research/test_clock_margin_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I13.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I13",
+      "requirement": "endpoint substituted for killed event",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_clock_margin_v2.ClockMarginTests.test_zero_time_and_self_loops_are_literal",
+          "path": "verification/research/test_clock_margin_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I13.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I13",
+      "requirement": "time zero outside region",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_clock_margin_v2.ClockMarginTests.test_missing_start_or_model_leg_and_forged_authority_fail",
+          "path": "verification/research/test_clock_margin_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_clock_margin_v2.ClockMarginTests.test_changed_roles_clock_or_property_cannot_replay",
+          "path": "verification/research/test_clock_margin_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I13.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I13",
+      "requirement": "missing start or altered rate",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_clock_margin_v2.ClockMarginTests.test_signed_cancellation_before_absolute_and_minimum",
+          "path": "verification/research/test_clock_margin_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_clock_margin_v2.ClockMarginTests.test_bad_clock_invalid_ratio_and_unbounded_score_rejected",
+          "path": "verification/research/test_clock_margin_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I13.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I13",
+      "requirement": "signed omitted score treated as probability",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_clock_margin_v2.ClockMarginTests.test_crossing_threshold_is_unresolved",
+          "path": "verification/research/test_clock_margin_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_clock_margin_v2.ClockMarginTests.test_absolute_interval_outward_all_signs",
+          "path": "verification/research/test_clock_margin_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I13.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I13",
+      "requirement": "negative margin or zero lower bound rounded positive",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_clock_margin_v2.ClockMarginTests.test_changed_roles_clock_or_property_cannot_replay",
+          "path": "verification/research/test_clock_margin_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_clock_margin_v2.ClockMarginTests.test_independent_interval_receiver_is_not_optional",
+          "path": "verification/research/test_clock_margin_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I13.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I13",
+      "requirement": "valid scalar interval wrong original process",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_history_quotient_reflection_v2.HistoryReflectionV2.test_baseline_match_does_not_erase_intervention",
+          "path": "verification/research/test_history_quotient_reflection_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I14.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I14",
+      "requirement": "baseline matches but intervention differs",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_history_quotient_reflection_v2.HistoryReflectionV2.test_one_tick_signature_equality_does_not_imply_stability",
+          "path": "verification/research/test_history_quotient_reflection_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_history_quotient_reflection_v2.HistoryReflectionV2.test_skipped_refinement_round_is_rejected",
+          "path": "verification/research/test_history_quotient_reflection_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I14.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I14",
+      "requirement": "one-tick equality not stable",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_history_quotient_reflection_v2.HistoryReflectionV2.test_same_laws_with_different_readout_remain_distinct",
+          "path": "verification/research/test_history_quotient_reflection_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I14.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I14",
+      "requirement": "same future laws different readout",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_history_quotient_reflection_v2.HistoryReflectionV2.test_off_support_restart_is_rejected",
+          "path": "verification/research/test_history_quotient_reflection_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I14.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I14",
+      "requirement": "off-support restart",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_history_quotient_reflection_v2.HistoryReflectionV2.test_monitor_must_factor_through_declared_readout",
+          "path": "verification/research/test_history_quotient_reflection_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I14.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I14",
+      "requirement": "monitor not factored through quotient",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_history_quotient_reflection_v2.HistoryReflectionV2.test_forward_or_persistent_richness_is_not_inferred",
+          "path": "verification/research/test_history_quotient_reflection_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I14.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I14",
+      "requirement": "pointwise richness claimed persistent",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_belief_receiving_v2.BeliefReceivingV2.test_finite_null_branch_does_not_claim_nonatomic_impossibility",
+          "path": "verification/research/test_belief_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I15.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I15",
+      "requirement": "null singleton classified impossible",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_belief_receiving_v2.BeliefReceivingV2.test_changed_marginal_cannot_reuse_posterior_evidence",
+          "path": "verification/research/test_belief_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I15.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I15",
+      "requirement": "changed observation marginal reuses old a.e. proof",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_belief_receiving_v2.BeliefReceivingV2.test_empty_common_menu_proves_policy_absence",
+          "path": "verification/research/test_belief_receiving_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_belief_receiving_v2.BeliefReceivingV2.test_hidden_state_policy_and_unknown_menu_are_rejected",
+          "path": "verification/research/test_belief_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I15.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I15",
+      "requirement": "unknown or empty common menu",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_belief_receiving_v2.BeliefReceivingV2.test_hidden_state_policy_and_unknown_menu_are_rejected",
+          "path": "verification/research/test_belief_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I15.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I15",
+      "requirement": "hidden state read",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_belief_receiving_v2.BeliefReceivingV2.test_terminal_law_chronology_and_authority_swap_fail",
+          "path": "verification/research/test_belief_receiving_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_belief_receiving_v2.BeliefReceivingV2.test_existing_full_law_and_both_chronology_phases",
+          "path": "verification/research/test_belief_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I15.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I15",
+      "requirement": "terminal law or chronology swapped",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_belief_receiving_v2.BeliefReceivingV2.test_absent_blind_value_remains_none",
+          "path": "verification/research/test_belief_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I15.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I15",
+      "requirement": "absent blind value becomes zero",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_identified_set_receiving_v2.IdentifiedSetReceivingV2Tests.test_missing_model_or_start_cannot_reuse_literal_evidence",
+          "path": "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I16.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I16",
+      "requirement": "missing compatible model or start",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_identified_set_receiving_v2.IdentifiedSetReceivingV2Tests.test_complete_cartesian_model_start_table_and_opposite_signs",
+          "path": "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I16.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I16",
+      "requirement": "opposite signs with nonzero absolute gap",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_identified_set_receiving_v2.IdentifiedSetReceivingV2Tests.test_empty_compatible_family_has_no_fabricated_extrema",
+          "path": "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I16.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I16",
+      "requirement": "empty compatible set",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_identified_set_receiving_v2.IdentifiedSetReceivingV2Tests.test_arbitrarily_small_positive_gap_is_not_rounded_to_zero",
+          "path": "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I16.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I16",
+      "requirement": "arbitrarily small positive effects",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_identified_set_receiving_v2.IdentifiedSetReceivingV2Tests.test_wrong_sample_size_and_dependent_design_are_rejected",
+          "path": "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I16.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I16",
+      "requirement": "wrong sample size/dependent design",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_identified_set_receiving_v2.IdentifiedSetReceivingV2Tests.test_after_known_freeze_is_descriptive_without_coverage_source",
+          "path": "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_identified_set_receiving_v2.IdentifiedSetReceivingV2Tests.test_coverage_retains_actual_count_law_and_freeze_authentication",
+          "path": "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I16.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I16",
+      "requirement": "after-known freeze or mislabelled confidence",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_identified_set_receiving_v2.IdentifiedSetReceivingV2Tests.test_changed_table_or_causal_authority_rejected",
+          "path": "apps/permansson/application-successor/tests/test_identified_set_receiving_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I16.D07",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I16",
+      "requirement": "coverage mistaken for causal identification",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_benchmark_installed_v2.InstalledBenchmarkStandalone.test_source_and_claim_substitution_are_rejected",
+          "path": "verification/research/test_benchmark_installed_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_benchmark_installed_v2.InstalledBenchmarkStandalone.test_full_x1_tables_and_occupation_targets",
+          "path": "verification/research/test_benchmark_installed_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I17.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I17",
+      "requirement": "wrong fixed table or missing comparison start",
+      "scope": "Mutants change fixed matrix or drop a comparison value; exact eight18-state models,2592transition cells,576value cells and occupation targets are checked.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_benchmark_installed_v2.InstalledBenchmarkStandalone.test_source_and_claim_substitution_are_rejected",
+          "path": "verification/research/test_benchmark_installed_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I17.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I17",
+      "requirement": "two-world reduction substituted for full model",
+      "scope": "Two-world mutant truncates original18-state matrix to2x2; receipt replay rejects it.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_benchmark_installed_v2.InstalledBenchmarkStandalone.test_ae_dimensions_units_and_modes_remain_closed",
+          "path": "verification/research/test_benchmark_installed_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I17.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I17",
+      "requirement": "wrong learner/equilibrium mode",
+      "scope": "Rejects caller learner=global and widened/foreign state or comparison fields under original AE parser.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_benchmark_installed_v2.InstalledBenchmarkStandalone.test_outside_kite_cannot_be_promoted_to_repair",
+          "path": "verification/research/test_benchmark_installed_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I17.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I17",
+      "requirement": "outside kite and fake repair",
+      "scope": "Actually computes OUTSIDE_KITE/no output then rejects forged UNCHANGED repair branch.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_benchmark_installed_v2.InstalledBenchmarkStandalone.test_missing_resource_is_not_checkout_fallback",
+          "path": "verification/research/test_benchmark_installed_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_benchmark_installed_v2.InstalledBenchmarkStandalone.test_hostile_ambient_research_module_cannot_execute",
+          "path": "verification/research/test_benchmark_installed_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_benchmark_installed_v2.InstalledBenchmarkStandalone.test_modified_packaged_source_is_rejected_before_import",
+          "path": "verification/research/test_benchmark_installed_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I17.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I17",
+      "requirement": "missing packaged resource or foreign checkout",
+      "scope": "Deletes packaged resource, poisons ambient verification module and mutates exact source bundle; no code executes or checkout fallback. This suite is installation-layout replay; wheel/sdist gates remain separate.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_benchmark_installed_v2.InstalledBenchmarkStandalone.test_ae_dimensions_units_and_modes_remain_closed",
+          "path": "verification/research/test_benchmark_installed_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_benchmark_installed_v2.InstalledBenchmarkStandalone.test_requests_keep_original_limits_and_atomic_failure",
+          "path": "verification/research/test_benchmark_installed_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I17.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I17",
+      "requirement": "silent widened dimensions or changed payoff units",
+      "scope": "Rejects17-coordinate widening, payoff2 outside normalized bound, extra horizon/checkout input and oversize request; original source/checker retains payoff units.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_nonfinite_evidence_v2.NonfiniteEvidenceV2Tests.test_I18_D01_bare_declaration_is_not_a_pinned_theorem_request",
+          "path": "apps/permansson/application-successor/tests/test_nonfinite_evidence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I18.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I18",
+      "requirement": "bare declaration name",
+      "scope": "Pinned catalogue/typed-premise guard with sealed model-bound evidence; signed fixtures authenticate origin only and explicitly report no local or target theorem execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_nonfinite_evidence_v2.NonfiniteEvidenceV2Tests.test_I18_D02_missing_moment_or_regular_premise_stays_unproved",
+          "path": "apps/permansson/application-successor/tests/test_nonfinite_evidence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I18.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I18",
+      "requirement": "missing moment/regularity/existence premise",
+      "scope": "Pinned catalogue/typed-premise guard with sealed model-bound evidence; signed fixtures authenticate origin only and explicitly report no local or target theorem execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_nonfinite_evidence_v2.NonfiniteEvidenceV2Tests.test_I18_D03_wrong_actual_measure_or_model_proof_is_rejected",
+          "path": "apps/permansson/application-successor/tests/test_nonfinite_evidence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I18.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I18",
+      "requirement": "wrong measure/model proof",
+      "scope": "Pinned catalogue/typed-premise guard with sealed model-bound evidence; signed fixtures authenticate origin only and explicitly report no local or target theorem execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_nonfinite_evidence_v2.NonfiniteEvidenceV2Tests.test_I18_D04_forged_full_type_source_universe_or_attempt",
+          "path": "apps/permansson/application-successor/tests/test_nonfinite_evidence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I18.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I18",
+      "requirement": "forged type or source",
+      "scope": "Pinned catalogue/typed-premise guard with sealed model-bound evidence; signed fixtures authenticate origin only and explicitly report no local or target theorem execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_nonfinite_evidence_v2.NonfiniteEvidenceV2Tests.test_I18_D05_unbounded_models_and_proposition_inputs_are_rejected",
+          "path": "apps/permansson/application-successor/tests/test_nonfinite_evidence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I18.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I18",
+      "requirement": "unbounded input",
+      "scope": "Pinned catalogue/typed-premise guard with sealed model-bound evidence; signed fixtures authenticate origin only and explicitly report no local or target theorem execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_nonfinite_evidence_v2.NonfiniteEvidenceV2Tests.test_I18_D06_catalogue_and_signed_origin_are_not_compiled_proofs",
+          "path": "apps/permansson/application-successor/tests/test_nonfinite_evidence_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I18.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I18",
+      "requirement": "evidence lookup labelled compiled proof",
+      "scope": "Pinned catalogue/typed-premise guard with sealed model-bound evidence; signed fixtures authenticate origin only and explicitly report no local or target theorem execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_future_and_unresolved_known_at_never_selected",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_timezone_is_explicit_and_offsets_compare_as_instants",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_future_revision_does_not_replace_available_revision",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I19.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I19",
+      "requirement": "future leak or timezone ambiguity",
+      "scope": "Future or unknown knowledge excluded; offset comparison uses actual instants; naive timestamp rejected; future revision cannot displace available data.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_duplicate_rows_and_record_versions_fail",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_receiver_roles_are_mandatory_and_exact",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I19.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I19",
+      "requirement": "duplicate row or wrong artifact role",
+      "scope": "Duplicate source rows/record revisions rejected and receiver-owned role inventory must exactly match all sources.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_source_and_full_row_digests_are_separate",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_bundle_rechecks_selected_bytes_and_never_executes_members",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I19.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I19",
+      "requirement": "modified source bytes",
+      "scope": "Changed bytes, changed row hash and added substituted metadata rejected; bundle rechecks selected source bytes and never executes archive members.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_exact_zero_missing_and_censoring_are_distinct",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_unknown_units_and_censoring_remain_unresolved",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I19.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I19",
+      "requirement": "missingness treated as zero",
+      "scope": "Zero, empty missing and censored values remain different; unknown unit/censoring remain unresolved.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_prospective_lane_requires_prior_freeze_and_actual_event_scope",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I19.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I19",
+      "requirement": "retrospective data promoted to prospective",
+      "scope": "Prospective lane requires prior specification freeze and actual event scope; successful chronology still does not authenticate prospective design.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_all_six_existing_importers_remain_evidence_only",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_domain_lineage_v2.DomainLineageV2Tests.test_no_code_transform_or_parser_from_manifest",
+          "path": "apps/permansson/application-successor/tests/test_domain_lineage_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I19.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I19",
+      "requirement": "descriptive import promoted to identified model",
+      "scope": "All six legacy importers retain false causal/scientific authority; identified-model format and executable parser/transform rejected.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_successor_dispatch_v2.SuccessorDispatchV2Tests.test_wildcards_unknown_and_non_string_selectors",
+          "path": "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I20.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I20",
+      "requirement": "wildcard profile accepted",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_successor_dispatch_v2.SuccessorDispatchV2Tests.test_legacy_requests_are_not_implicitly_upgraded",
+          "path": "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I20.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I20",
+      "requirement": "legacy request silently routed to new mode",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_successor_dispatch_v2.SuccessorDispatchV2Tests.test_interval_receiving_source_is_not_compiled_or_exact",
+          "path": "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py"
+        },
+        {
+          "area": "application",
+          "method": "test_successor_dispatch_v2.SuccessorDispatchV2Tests.test_conditional_and_source_only_dimensions_remain_distinct",
+          "path": "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I20.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I20",
+      "requirement": "numeric/interval or proof status conflation",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_successor_dispatch_v2.SuccessorDispatchV2Tests.test_unsupported_platform_is_refused_before_execution",
+          "path": "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I20.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I20",
+      "requirement": "unsupported platform or unqualified provider",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "application",
+          "method": "test_successor_dispatch_v2.SuccessorDispatchV2Tests.test_caller_cannot_activate_a_registry_or_choose_executable",
+          "path": "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I20.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I20",
+      "requirement": "new registry active via caller field",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_installed_qualification.UnifiedInstalledControls.test_candidate_metadata_cannot_reuse_release_version_or_change_source",
+          "path": "verification/research/test_unified_installed_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I20.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I20",
+      "requirement": "same released version with changed distributed bytes",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_installed_qualification.UnifiedInstalledControls.test_same_actual_python_minor_cannot_count_twice",
+          "path": "verification/research/test_unified_installed_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I21.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I21",
+      "requirement": "same minor interpreter used twice",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_installed_qualification.UnifiedInstalledControls.test_import_must_be_inside_actual_environment_not_checkout_or_prefix_collision",
+          "path": "verification/research/test_unified_installed_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I21.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I21",
+      "requirement": "package imports source checkout",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_installed_qualification.UnifiedInstalledControls.test_normalized_route_payload_substitution_and_missing_resource_fail",
+          "path": "verification/research/test_unified_installed_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I21.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I21",
+      "requirement": "sdist wheel payload differs",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_installed_qualification.UnifiedInstalledControls.test_normalized_route_payload_substitution_and_missing_resource_fail",
+          "path": "verification/research/test_unified_installed_qualification.py"
+        },
+        {
+          "area": "application",
+          "method": "test_build_distributions.BuildToolTests.test_only_the_locked_tools_are_accepted",
+          "path": "apps/permansson/application-successor/tests/test_build_distributions.py"
+        },
+        {
+          "area": "application",
+          "method": "test_packaging_metadata.PackagingMetadataTests.test_runtime_dependencies_match_the_runtime_lock",
+          "path": "apps/permansson/application-successor/tests/test_packaging_metadata.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I21.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I21",
+      "requirement": "missing lock dependency or fixture",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_installed_qualification.UnifiedInstalledControls.test_receipt_and_generated_proof_cannot_borrow_another_request",
+          "path": "verification/research/test_unified_installed_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I21.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I21",
+      "requirement": "proof source from different request",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_installed_qualification.UnifiedInstalledControls.test_combined_output_wall_and_original_group_children_are_bounded",
+          "path": "verification/research/test_unified_installed_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I21.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I21",
+      "requirement": "unbounded output/child leak",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_installed_qualification.UnifiedInstalledControls.test_unqualified_platform_or_aggregate_support_cannot_be_promoted",
+          "path": "verification/research/test_unified_installed_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I21.D07",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I21",
+      "requirement": "unqualified platform marked supported",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_integration_v2.XCompIntegrationV2Tests.test_I22_D01_failed_tuple_or_previous_attempt_cannot_be_reused",
+          "path": "verification/research/test_xcomp_integration_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I22.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I22",
+      "requirement": "failed tuple reused",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_integration_v2.XCompIntegrationV2Tests.test_I22_D02_native_result_and_semantic_subject_have_separate_expected_hashes",
+          "path": "verification/research/test_xcomp_integration_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I22.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I22",
+      "requirement": "wrong native/semantic digest",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_integration_v2.XCompIntegrationV2Tests.test_I22_D03_complete_actual_used_premises_and_success_are_required",
+          "path": "verification/research/test_xcomp_integration_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I22.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I22",
+      "requirement": "unobserved or missing premise",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_integration_v2.XCompIntegrationV2Tests.test_I22_D04_receiver_lock_mapping_and_transitive_consumers_invalidate",
+          "path": "verification/research/test_xcomp_integration_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I22.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I22",
+      "requirement": "changed receiver pin/lock or mapping",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_integration_v2.XCompIntegrationV2Tests.test_I22_D05_reverse_native_consumer_cannot_be_replaced_by_control_success",
+          "path": "verification/research/test_xcomp_integration_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I22.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I22",
+      "requirement": "legacy consumer bypass",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_integration_v2.XCompIntegrationV2Tests.test_I22_D06_removed_controls_and_missing_or_skipped_results_cannot_pass",
+          "path": "verification/research/test_xcomp_integration_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I22.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I22",
+      "requirement": "unapproved scope reduced after failure",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_xcomp_integration_v2.XCompIntegrationV2Tests.test_I22_D07_numeric_observation_cannot_be_relabelled_receiving_lean",
+          "path": "verification/research/test_xcomp_integration_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I22.D07",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I22",
+      "requirement": "numeric-only result marked Lean established",
+      "scope": "Receiver input/binding/numeric test control; does not establish native provider replay, aggregate containment, independent review or release authority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_policy_transition_v2.UnifiedPolicyTransition.test_exact_inactive_policy_keeps_all26_active_workflows_and_gate",
+          "path": "verification/research/test_unified_policy_transition_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I23.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I23",
+      "requirement": "legacy 26-profile gate relaxed",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_policy_transition_v2.UnifiedPolicyTransition.test_fake_owner_or_reviewer_fields_cannot_activate",
+          "path": "verification/research/test_unified_policy_transition_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I23.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I23",
+      "requirement": "fake reviewer or owner flags",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_policy_transition_v2.UnifiedPolicyTransition.test_required_context_collision_or_additional_job_is_rejected",
+          "path": "verification/research/test_unified_policy_transition_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I23.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I23",
+      "requirement": "same context name collides with required check",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_policy_transition_v2.UnifiedPolicyTransition.test_wrong_artifact_run_attempt_head_or_job_cannot_be_borrowed",
+          "path": "verification/research/test_unified_policy_transition_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I23.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I23",
+      "requirement": "wrong artifact run/attempt",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_policy_transition_v2.UnifiedPolicyTransition.test_unknown_action_pin_write_permission_or_extra_trigger_rejected",
+          "path": "verification/research/test_unified_policy_transition_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I23.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I23",
+      "requirement": "unknown or changed action pin",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_policy_transition_v2.UnifiedPolicyTransition.test_candidate_qualification_does_not_require_policy_activation",
+          "path": "verification/research/test_unified_policy_transition_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I23.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I23",
+      "requirement": "policy must activate itself to qualify",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_historical_case_dossier_v2.HistoricalDossier.test_omitted_case_is_not_complete",
+          "path": "verification/research/test_historical_case_dossier_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I24.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I24",
+      "requirement": "omitted case",
+      "scope": "Dossier and detached real-signature control; synthetic reviewer fixtures do not create an actual review.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_historical_case_dossier_v2.HistoricalDossier.test_dashed_original_and_later_ids_cannot_be_conflated",
+          "path": "verification/research/test_historical_case_dossier_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I24.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I24",
+      "requirement": "case IDs conflated",
+      "scope": "Dossier and detached real-signature control; synthetic reviewer fixtures do not create an actual review.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_historical_case_dossier_v2.HistoricalDossier.test_source_present_cannot_be_marked_reviewed",
+          "path": "verification/research/test_historical_case_dossier_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I24.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I24",
+      "requirement": "source present marked reviewed",
+      "scope": "Dossier and detached real-signature control; synthetic reviewer fixtures do not create an actual review.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_historical_case_dossier_v2.DetachedReviewIdentity.test_wrong_pr_attempt_scope_or_reviewer_role_fails",
+          "path": "verification/research/test_historical_case_dossier_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I24.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I24",
+      "requirement": "wrong PR/attempt or reviewer scope",
+      "scope": "Dossier and detached real-signature control; synthetic reviewer fixtures do not create an actual review.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_historical_case_dossier_v2.DetachedReviewIdentity.test_self_review_and_unassessed_independence_fail",
+          "path": "verification/research/test_historical_case_dossier_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I24.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I24",
+      "requirement": "self-review claimed independent",
+      "scope": "Dossier and detached real-signature control; synthetic reviewer fixtures do not create an actual review.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_historical_case_dossier_v2.DetachedReviewIdentity.test_revocation_supersession_and_withdrawal_are_effective",
+          "path": "verification/research/test_historical_case_dossier_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I24.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I24",
+      "requirement": "review withdrawn but accepted",
+      "scope": "Dossier and detached real-signature control; synthetic reviewer fixtures do not create an actual review.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_novelty_catalog_integrity_v2.NoveltyCatalogIntegrityV2.test_definition_cannot_be_relabelled_a_theorem",
+          "path": "verification/research/test_novelty_catalog_integrity_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I25.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I25",
+      "requirement": "definition counted as theorem",
+      "scope": "Literal statement/literature/crosswalk integrity; does not decide mathematical priority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_novelty_catalog_integrity_v2.NoveltyCatalogIntegrityV2.test_duplicate_replacement_cannot_hide_missing_statement",
+          "path": "verification/research/test_novelty_catalog_integrity_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I25.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I25",
+      "requirement": "duplicate statement ID or mismatched manuscript label",
+      "scope": "Literal statement/literature/crosswalk integrity; does not decide mathematical priority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_novelty_catalog_integrity_v2.NoveltyCatalogIntegrityV2.test_known_substrate_cannot_be_promoted_by_a_new_class_label",
+          "path": "verification/research/test_novelty_catalog_integrity_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I25.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I25",
+      "requirement": "known substrate relabeled novel",
+      "scope": "Literal statement/literature/crosswalk integrity; does not decide mathematical priority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_novelty_catalog_integrity_v2.NoveltyCatalogIntegrityV2.test_bibliographic_discovery_does_not_count_as_full_text",
+          "path": "verification/research/test_novelty_catalog_integrity_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I25.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I25",
+      "requirement": "bibliographic discovery claimed full comparison",
+      "scope": "Literal statement/literature/crosswalk integrity; does not decide mathematical priority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_novelty_catalog_integrity_v2.NoveltyCatalogIntegrityV2.test_unreviewed_priority_and_unknown_classes_fail",
+          "path": "verification/research/test_novelty_catalog_integrity_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I25.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I25",
+      "requirement": "unreviewed priority claim",
+      "scope": "Literal statement/literature/crosswalk integrity; does not decide mathematical priority.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_novelty_catalog_integrity_v2.NoveltyCatalogIntegrityV2.test_changed_assumptions_break_literal_binding",
+          "path": "verification/research/test_novelty_catalog_integrity_v2.py"
+        },
+        {
+          "area": "research",
+          "method": "test_next_edition_concordance.NextEditionConcordance.test_source_name_must_exist_for_new_candidate_route",
+          "path": "verification/research/test_next_edition_concordance.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I26.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I26",
+      "requirement": "prose exceeds theorem hypotheses",
+      "scope": "Rejects changed assumptions in frozen statement binding and invented source names. Full prose-versus-elaborated-type semantic review remains an explicit separate obligation.",
+      "status": "PARTIAL_AUTOMATED_CONTROL_WITH_SEPARATE_REVIEW",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_next_edition_concordance.NextEditionConcordance.test_review_and_active_support_cannot_be_invented_in_catalog",
+          "path": "verification/research/test_next_edition_concordance.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I26.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I26",
+      "requirement": "paper claims active unsupported app capability",
+      "scope": "Rejects active support inference in candidate source catalog. Candidate prose marks each support claim conditional on actual tuple qualification; comprehensive semantic review remains separate.",
+      "status": "PARTIAL_AUTOMATED_CONTROL_WITH_SEPARATE_REVIEW",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_next_edition_concordance.NextEditionConcordance.test_historical_chapter_bytes_cannot_be_rewritten",
+          "path": "verification/research/test_next_edition_concordance.py"
+        },
+        {
+          "area": "research",
+          "method": "test_next_edition_concordance.NextEditionConcordance.test_missing_full_guide_body_fails",
+          "path": "verification/research/test_next_edition_concordance.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I26.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I26",
+      "requirement": "historical edition bytes changed",
+      "scope": "Exact archive manuscript and retained-guide body preservation.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_next_edition_concordance.NextEditionConcordance.test_source_name_must_exist_for_new_candidate_route",
+          "path": "verification/research/test_next_edition_concordance.py"
+        },
+        {
+          "area": "research",
+          "method": "test_historical_case_dossier_v2.HistoricalDossier.test_dashed_original_and_later_ids_cannot_be_conflated",
+          "path": "verification/research/test_historical_case_dossier_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I26.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I26",
+      "requirement": "wrong source/case label",
+      "scope": "Rejects missing candidate source name and conflated historical case namespaces.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_next_edition_concordance.NextEditionConcordance.test_dangling_manuscript_reference_fails",
+          "path": "verification/research/test_next_edition_concordance.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I26.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I26",
+      "requirement": "missing link or failed visual QA",
+      "scope": "Rejects dangling manuscript reference; PDF font/link/boundary checks and all-page visual inspection are recorded separately in the publication artifact, never inferred from this unit test.",
+      "status": "PARTIAL_AUTOMATED_CONTROL_WITH_SEPARATE_REVIEW",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_next_edition_concordance.NextEditionConcordance.test_review_and_active_support_cannot_be_invented_in_catalog",
+          "path": "verification/research/test_next_edition_concordance.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I26.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I26",
+      "requirement": "review/publication status invented",
+      "scope": "Rejects invented publication approval and independent-review metadata.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_qualification.UnifiedQualificationTests.test_i27_d01_moved_head_and_synthetic_tree_rejected",
+          "path": "verification/research/test_unified_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I27.D01",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I27",
+      "requirement": "stale synthetic source or moved branch",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_qualification.UnifiedQualificationTests.test_i27_d02_equal_count_cannot_replace_or_duplicate_a_method",
+          "path": "verification/research/test_unified_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I27.D02",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I27",
+      "requirement": "test discovery count equals expected but wrong methods",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_qualification.UnifiedQualificationTests.test_i27_d03_skip_xfail_and_subtest_fail_are_not_pass",
+          "path": "verification/research/test_unified_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I27.D03",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I27",
+      "requirement": "skip/xfail treated as pass",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_qualification.UnifiedQualificationTests.test_i27_d04_source_hash_is_not_a_compiled_theorem_record",
+          "path": "verification/research/test_unified_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I27.D04",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I27",
+      "requirement": "uncompiled theorem type fingerprint",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_qualification.UnifiedQualificationTests.test_i27_d05_changed_source_and_reused_output_rejected",
+          "path": "verification/research/test_unified_qualification.py"
+        },
+        {
+          "area": "research",
+          "method": "test_unified_installed_qualification.UnifiedInstalledControls.test_receipt_and_generated_proof_cannot_borrow_another_request",
+          "path": "verification/research/test_unified_installed_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I27.D05",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I27",
+      "requirement": "changed source or package under prior receipt",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_unified_qualification.UnifiedQualificationTests.test_i27_d06_local_pass_cannot_discharge_provider_review_or_release",
+          "path": "verification/research/test_unified_qualification.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I27.D06",
+      "independent_acceptance": false,
+      "optional_research": false,
+      "package": "I27",
+      "requirement": "missing provider or external review treated complete",
+      "scope": "Exact input, independent arithmetic, receipt or source-policy control at the named method scope. Kernel, installed, hosted and external decisions require their separate observed execution.",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_extended_clock_scope.ExtendedClockScopeTests.test_changed_clock_is_not_common_clock",
+          "path": "verification/research/test_extended_clock_scope.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I28.D01",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I28",
+      "requirement": "changed clock reused as common clock",
+      "scope": "Exact rational semantic discriminator for the selected deterministic state-dependent holding-law subclass; actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_extended_clock_scope.ExtendedClockScopeTests.test_nonexplosion_requires_uniform_positive_dwell",
+          "path": "verification/research/test_extended_clock_scope.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I28.D02",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I28",
+      "requirement": "nonexplosion assumed from finite sampled time",
+      "scope": "Exact rational semantic discriminator for the selected deterministic state-dependent holding-law subclass; actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_extended_clock_scope.ExtendedClockScopeTests.test_sampled_endpoint_is_not_through_time",
+          "path": "verification/research/test_extended_clock_scope.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I28.D03",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I28",
+      "requirement": "sampled membership claimed through-time",
+      "scope": "Exact rational semantic discriminator for the selected deterministic state-dependent holding-law subclass; actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_extended_clock_scope.ExtendedClockScopeTests.test_state_dependent_dwell_law_is_not_tick_frequency",
+          "path": "verification/research/test_extended_clock_scope.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I28.D04",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I28",
+      "requirement": "state-dependent dwell law replaced by tick frequency",
+      "scope": "Exact rational semantic discriminator for the selected deterministic state-dependent holding-law subclass; actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_advanced_belief_scope.AdvancedBeliefScopeTests.test_measurable_selector_is_explicit_not_pointwise_choice",
+          "path": "verification/research/test_advanced_belief_scope.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I29.D01",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I29",
+      "requirement": "measurable maximizer asserted from pointwise existence",
+      "scope": "Exact rational semantic discriminator for pointwise feasible countable menus and measurable positive-epsilon selection; this does not assert general compact selection or exact attainment. Actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_advanced_belief_scope.AdvancedBeliefScopeTests.test_supremum_is_not_mislabeled_attained",
+          "path": "verification/research/test_advanced_belief_scope.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I29.D02",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I29",
+      "requirement": "supremum mislabeled attained",
+      "scope": "Exact rational semantic discriminator for pointwise feasible countable menus and measurable positive-epsilon selection; this does not assert general compact selection or exact attainment. Actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_advanced_belief_scope.AdvancedBeliefScopeTests.test_pointwise_feasibility_includes_null_observation_states",
+          "path": "verification/research/test_advanced_belief_scope.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I29.D03",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I29",
+      "requirement": "hidden feasibility assumed from a.e. support",
+      "scope": "Exact rational semantic discriminator for pointwise feasible countable menus and measurable positive-epsilon selection; this does not assert general compact selection or exact attainment. Actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_advanced_belief_scope.AdvancedBeliefScopeTests.test_measurability_does_not_assert_weak_continuity",
+          "path": "verification/research/test_advanced_belief_scope.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I29.D04",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I29",
+      "requirement": "weak continuity inferred from disintegration",
+      "scope": "Exact rational semantic discriminator for pointwise feasible countable menus and measurable positive-epsilon selection; this does not assert general compact selection or exact attainment. Actual theorem compilation and source-bound qualification are separate.",
+      "status": "SCOPED_CANDIDATE_DISCRIMINATOR_MAPPED",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_identified_outer_set_v2.IdentifiedOuterSetTests.test_empty_domain_cannot_supply_a_primal_witness",
+          "path": "verification/research/test_identified_outer_set_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I30.D01",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I30",
+      "requirement": "empty set positive certificate",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_identified_outer_set_v2.IdentifiedOuterSetTests.test_grid_membership_does_not_replace_certificates",
+          "path": "verification/research/test_identified_outer_set_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I30.D02",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I30",
+      "requirement": "sample coverage of continuum",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_identified_outer_set_v2.IdentifiedOuterSetTests.test_nonlinear_effect_is_rejected",
+          "path": "verification/research/test_identified_outer_set_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I30.D03",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I30",
+      "requirement": "nonlinear objective treated as affine",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_identified_outer_set_v2.IdentifiedOuterSetTests.test_opposite_signs_do_not_produce_absolute_or_directional_certainty",
+          "path": "verification/research/test_identified_outer_set_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I30.D04",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I30",
+      "requirement": "sign certainty from absolute margin",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    },
+    {
+      "actual_tests": [
+        {
+          "area": "research",
+          "method": "test_identified_outer_set_v2.IdentifiedOuterSetTests.test_compatible_inclusion_and_coverage_are_not_self_declared",
+          "path": "verification/research/test_identified_outer_set_v2.py"
+        }
+      ],
+      "execution": "DETACHED_CURRENT_SOURCE_OBSERVATION_REQUIRED",
+      "id": "I30.D05",
+      "independent_acceptance": false,
+      "optional_research": true,
+      "package": "I30",
+      "requirement": "misspecified structural model treated covered",
+      "scope": "executable exact finite numerical, receipt-substitution and source-generation controls; not kernel replay",
+      "status": "CONTROL_IMPLEMENTED_REQUIRES_CURRENT_SOURCE_EXECUTION",
+      "supporting_tests": []
+    }
+  ],
+  "selection_policy": "Every planned discriminator retained. Exact area+method identities are selected, never method counts. Accounting-only or source-string tests do not establish native kernel enforcement or mathematical acceptance."
+}

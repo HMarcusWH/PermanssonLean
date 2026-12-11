@@ -1,0 +1,56 @@
+{
+  "model": "BM-FG-TURN-0.005-v0.4",
+  "arithmetic": "Python integers and fractions.Fraction; no floating-point comparisons",
+  "price_grid": {
+    "numerators": [
+      0,
+      600
+    ],
+    "denominator": 200
+  },
+  "trigger_pairs_enumerated": 361201,
+  "unique_optimal_trigger_indices": [
+    387,
+    430
+  ],
+  "optimal_prices": [
+    "387/200",
+    "43/20"
+  ],
+  "optimal_profits": [
+    "193113/160000",
+    "3053/4000"
+  ],
+  "best_off_target_b_profit": "122057/160000",
+  "compliance_gap": "63/160000",
+  "second_best_a_profit": "9653/8000",
+  "algorithm_selection_gap": "53/160000",
+  "discount": "19/20",
+  "root_one_shot_gap": "19133/64000000",
+  "intervention_trigger_indices": [
+    200,
+    200
+  ],
+  "intervention_settled_indices": [
+    210,
+    229
+  ],
+  "intervention_settled_prices": [
+    "21/20",
+    "229/200"
+  ],
+  "root_states": 361201,
+  "response_states": 361201,
+  "all_states": 722402,
+  "high_root_states": 90601,
+  "high_response_states": 54304,
+  "region_states": 144905,
+  "baseline_survival_on_B1": "1",
+  "intervened_survival_on_B1": "0",
+  "uniform_survival_gap": "1",
+  "threshold_interval": {
+    "left_open": "21/20",
+    "right_closed": "387/200"
+  },
+  "scope": "Exact arithmetic and structural calculations in the declared finite deterministic game; not independent theorem-prover replay or an empirical certificate."
+}

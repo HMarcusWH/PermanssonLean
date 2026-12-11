@@ -1,0 +1,14 @@
+{
+  "format": "Permansson.PartialArtifactObservedFailure.v2",
+  "status": "OBSERVED_CHECKER_FALSE_REJECTION",
+  "source_commit": "25e73d1b71648808f9dc56c5ff8d23b7c69fdfe9",
+  "failed_phase": "candidate_payload_metadata",
+  "exception_type": "ValueError",
+  "message": "installed candidate metadata/version differs from overlay",
+  "raw_log_sha256": "16b8ce79e5bd031b4474a6f770dceb36f9f22f055b3919304bc02fffa2ddab90",
+  "project_requires_python": ">=3.12,<3.14",
+  "wheel_requires_python": "<3.14,>=3.12",
+  "name_and_version_equal": true,
+  "application_source_changed": false,
+  "publication_authorized": false
+}

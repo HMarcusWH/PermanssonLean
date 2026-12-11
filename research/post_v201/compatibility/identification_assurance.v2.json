@@ -1,0 +1,349 @@
+{
+  "format": "Permansson.Research.IdentificationAssurance.v2",
+  "provider_source_role": "CURRENT_PUBLIC_SOURCE_ONLY_SEPARATE_FROM_HISTORICAL_NATIVE_REPLAY",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "entries": [
+    {
+      "declaration": "FFBBP.StructuralFoundations.Identifiable",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/Structural.lean",
+        "blob": "eea2612c1545242c695249d6da2b517e42672f99",
+        "sha256": "30d0642b56a90a27b6fa008864b2bf0c61f88a105c224f3ccc131ea1464a6a43"
+      },
+      "lexical_context": [
+        "import Init",
+        "namespace FFBBP.StructuralFoundations",
+        "universe u v w x"
+      ],
+      "declaration_header": "def Identifiable {Θ : Type u} {L : Type v} {V : Type w}\n    (O : Θ → L) (q : Θ → V) : Prop",
+      "header_sha256": "49ab4b4c5a12a7ff2a63a4c0fb22fcb12e242bcecf86c38dce131d41d69b5d0d",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.StructuralFoundations.IdentifiedSet",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/Structural.lean",
+        "blob": "eea2612c1545242c695249d6da2b517e42672f99",
+        "sha256": "30d0642b56a90a27b6fa008864b2bf0c61f88a105c224f3ccc131ea1464a6a43"
+      },
+      "lexical_context": [
+        "import Init",
+        "namespace FFBBP.StructuralFoundations",
+        "universe u v w x"
+      ],
+      "declaration_header": "def IdentifiedSet {Θ : Type u} {L : Type v} {V : Type w}\n    (O : Θ → L) (q : Θ → V) (law : L) (value : V) : Prop",
+      "header_sha256": "775e3819f3a452994835ce1cadfbb420a60f998448121dab5cce2c03e5a5d841",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.StructuralFoundations.m01_observationLawFactorization",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/Structural.lean",
+        "blob": "eea2612c1545242c695249d6da2b517e42672f99",
+        "sha256": "30d0642b56a90a27b6fa008864b2bf0c61f88a105c224f3ccc131ea1464a6a43"
+      },
+      "lexical_context": [
+        "import Init",
+        "namespace FFBBP.StructuralFoundations",
+        "universe u v w x"
+      ],
+      "declaration_header": "theorem m01_observationLawFactorization\n    {Θ : Type u} {L : Type v} {V : Type w}\n    (O : Θ → L) (q : Θ → V) :\n    (Identifiable O q →\n      ∃ f : ObservationQuotient O → V,\n        (∀ a, f (observationClass O a) = q a) ∧\n        (∀ g : ObservationQuotient O → V,\n          (∀ a, g (observationClass O a) = q a) → ∀ z, g z = f z)) ∧\n    ((∀ a b, O a = O b → observationClass O a = observationClass O b) →\n      (∃ f : ObservationQuotient O → V,\n        ∀ a, f (observationClass O a) = q a) →\n      Identifiable O q)",
+      "header_sha256": "f6e2ed597a576497412bbe8819892885da9f26183ca64c5fd3785ab8d2ec1d83",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.StructuralFoundations.m03_orbitQuotientMap",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/Structural.lean",
+        "blob": "eea2612c1545242c695249d6da2b517e42672f99",
+        "sha256": "30d0642b56a90a27b6fa008864b2bf0c61f88a105c224f3ccc131ea1464a6a43"
+      },
+      "lexical_context": [
+        "import Init",
+        "namespace FFBBP.StructuralFoundations",
+        "universe u v w x"
+      ],
+      "declaration_header": "theorem m03_orbitQuotientMap\n    {G : Type x} {Θ : Type u} {L : Type v}\n    (act : G → Θ → Θ) (O : Θ → L)\n    (preserves : ∀ g a, O (act g a) = O a) :\n    (∀ a b, OrbitRelated act a b → O a = O b) ∧\n    ((∀ a b, O a = O b → observationClass O a = observationClass O b) →\n      ∃ f : OrbitQuotient act → ObservationQuotient O,\n        (∀ a, f (orbitClass act a) = observationClass O a) ∧\n        (∀ z : ObservationQuotient O, ∃ y : OrbitQuotient act, f y = z) ∧\n        ((∀ a b, OrbitRelated act a b → orbitClass act a = orbitClass act b) →\n          (∀ a b, orbitClass act a = orbitClass act b → OrbitRelated act a b) →\n          ((∀ y z : OrbitQuotient act, f y = f z → y = z) ↔\n            (∀ a b, O a = O b → OrbitRelated act a b))))",
+      "header_sha256": "3c79042b07e37dc0e5332d967e6c9af9df8408759df8d3eaaf4b3bbf2a813d9f",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.StructuralFoundations.m13_identifiedSetCharacterization",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/Structural.lean",
+        "blob": "eea2612c1545242c695249d6da2b517e42672f99",
+        "sha256": "30d0642b56a90a27b6fa008864b2bf0c61f88a105c224f3ccc131ea1464a6a43"
+      },
+      "lexical_context": [
+        "import Init",
+        "namespace FFBBP.StructuralFoundations",
+        "universe u v w x"
+      ],
+      "declaration_header": "theorem m13_identifiedSetCharacterization\n    {Θ : Type u} {L : Type v} {V : Type w}\n    (O : Θ → L) (q : Θ → V) (law : L) :\n    ((∃ v : V, ∀ w : V, IdentifiedSet O q law w ↔ w = v) ↔\n      (∃ a : Θ, O a = law) ∧\n      (∀ a b : Θ, O a = law → O b = law → q a = q b)) ∧\n    ((∃ v w : V, IdentifiedSet O q law v ∧ IdentifiedSet O q law w ∧ v ≠ w) ↔\n      (∃ a b : Θ, O a = law ∧ O b = law ∧ q a ≠ q b)) ∧\n    ((∀ v : V, ¬ IdentifiedSet O q law v) ↔ ¬ (∃ a : Θ, O a = law))",
+      "header_sha256": "745844192162c488076c662403dc91740234350c1cb699ccf65582d96826ebce",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.StructuralFoundations.m14_coarseningInclusion",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/Structural.lean",
+        "blob": "eea2612c1545242c695249d6da2b517e42672f99",
+        "sha256": "30d0642b56a90a27b6fa008864b2bf0c61f88a105c224f3ccc131ea1464a6a43"
+      },
+      "lexical_context": [
+        "import Init",
+        "namespace FFBBP.StructuralFoundations",
+        "universe u v w x"
+      ],
+      "declaration_header": "theorem m14_coarseningInclusion\n    {Θ : Type u} {L : Type v} {V : Type w} {C : Type x}\n    (O : Θ → L) (q : Θ → V) (K : L → C) (law : L) :\n    (∀ a : Θ, O a = law → K (O a) = K law) ∧\n    (∀ v : V, IdentifiedSet O q law v →\n      IdentifiedSet (fun a => K (O a)) q (K law) v)",
+      "header_sha256": "6a0aeba0747b70bcfca07b85fc13a698e10ebdc085da23e0eeed55d924cdf577",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.StatisticalLimits.m11_binaryCommonLimitBound",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/StatisticalLimits.lean",
+        "blob": "359838c41381028b0b5b3d38333c09a94d30e901",
+        "sha256": "461f379f9fac3d50b771f85ce18a6fa5b1eb8816133560459fe365baa5c1e12e"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.FiniteProbability",
+        "namespace FFBBP.StatisticalLimits"
+      ],
+      "declaration_header": "theorem m11_binaryCommonLimitBound (d eps a b r s : Nat)\n    (hd : 0 < d) (hsum : a + b = d)\n    (hr : r ≤ a + eps) (hs : s ≤ b + eps) (hrd : r ≤ d) (hsd : s ≤ d) :\n    0 < d ∧ (errorBound 2 d eps r ∨ errorBound 2 d eps s) ∧\n    (1 : Nat) + 1 = 2",
+      "header_sha256": "8cfbc7a130aba07d8428e1b7cf0cbecc887e02ad628ef27ca878ae4e04cfe69a",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.StatisticalLimits.m12_commonLimitScoreBound",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/StatisticalLimits.lean",
+        "blob": "359838c41381028b0b5b3d38333c09a94d30e901",
+        "sha256": "461f379f9fac3d50b771f85ce18a6fa5b1eb8816133560459fe365baa5c1e12e"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.FiniteProbability",
+        "namespace FFBBP.StatisticalLimits"
+      ],
+      "declaration_header": "theorem m12_commonLimitScoreBound (x : ScoreRow) (xs : List ScoreRow)\n    (d eps : Nat) (hd : 0 < d) (hsum : commonScoreSum (x :: xs) = d)\n    (hp : ∀ r, occurs r (x :: xs) → r.2 ≤ r.1 + eps ∧ r.2 ≤ d) :\n    0 < d ∧ 0 < (x :: xs).length ∧\n    1 + ((x :: xs).length - 1) = (x :: xs).length ∧\n    (∃ r, occurs r (x :: xs) ∧\n      (x :: xs).length * r.2 ≤ d + (x :: xs).length * eps ∧\n      errorBound (x :: xs).length d eps r.2)",
+      "header_sha256": "f17756fdd247c10415d9ae386f8504c6169e26d3ac5539452bbbae3eb8efb2c7",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.StatisticalLimits.m15_coverageDiameterCounts",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/StatisticalLimits.lean",
+        "blob": "359838c41381028b0b5b3d38333c09a94d30e901",
+        "sha256": "461f379f9fac3d50b771f85ce18a6fa5b1eb8816133560459fe365baa5c1e12e"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.FiniteProbability",
+        "namespace FFBBP.StatisticalLimits"
+      ],
+      "declaration_header": "theorem m15_coverageDiameterCounts\n    (rows : List ScoreRow) (onlyA onlyB neither d alpha g outside : Nat)\n    (hd : 0 < d) (half : 2 * alpha < d)\n    (htotal : FiniteProbability.estimateMass rows + onlyA + onlyB + neither = d)\n    (hA : onlyB + neither ≤ alpha) (hB : onlyA + neither ≤ alpha)\n    (hdiam : ∀ r, occurs r rows → g ≤ r.1) :\n    0 < d ∧ 2 * alpha < d ∧\n    d - 2 * alpha ≤ FiniteProbability.estimateMass rows ∧\n    (d - 2 * alpha) * g ≤ diameterNumerator rows + outside",
+      "header_sha256": "7f2ae3a44ac2f6589e68e998249b79f9d2c5b0845a1311216f263d4b163c1e34",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.SignedScalarIntervals.oneCompatibleIff",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/SignedScalarIntervals.lean",
+        "blob": "fadd70e515005f22a20a224a319da4f91de135a0",
+        "sha256": "1177493a8ec33dad31a4a6c208d6a254b52095302aeb0de8354b80c356413a51"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.Structural",
+        "import Init.Data.Int.Order",
+        "import FFBBP.Foundations.StrictIntArithmetic",
+        "namespace FFBBP.SignedScalarIntervals"
+      ],
+      "declaration_header": "theorem oneCompatibleIff (a B t : Int) :\n    OneCompatible a B t ↔ InInterval (a-B) (a+B) t",
+      "header_sha256": "e818d7c1a9a9d2144648ba8a0180ee65365364f2fa560f68a5a91f079b5d5766",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.SignedScalarIntervals.twoCompatibleIff",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/SignedScalarIntervals.lean",
+        "blob": "fadd70e515005f22a20a224a319da4f91de135a0",
+        "sha256": "1177493a8ec33dad31a4a6c208d6a254b52095302aeb0de8354b80c356413a51"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.Structural",
+        "import Init.Data.Int.Order",
+        "import FFBBP.Foundations.StrictIntArithmetic",
+        "namespace FFBBP.SignedScalarIntervals"
+      ],
+      "declaration_header": "theorem twoCompatibleIff (a d B C t : Int) :\n    TwoCompatible a d B C t ↔\n      InInterval (a-B) (a+B) t ∧ InInterval (a-d-C) (a-d+C) t",
+      "header_sha256": "9e717f9689cb3ad592f63359febb2b0e1f107983862acd1a1900a1f3b3452b84",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.SignedScalarIntervals.twoModelCorrespondence",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/SignedScalarIntervals.lean",
+        "blob": "fadd70e515005f22a20a224a319da4f91de135a0",
+        "sha256": "1177493a8ec33dad31a4a6c208d6a254b52095302aeb0de8354b80c356413a51"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.Structural",
+        "import Init.Data.Int.Order",
+        "import FFBBP.Foundations.StrictIntArithmetic",
+        "namespace FFBBP.SignedScalarIntervals"
+      ],
+      "declaration_header": "theorem twoModelCorrespondence (a d B C t : Int) :\n    StructuralFoundations.IdentifiedSet\n      (fun m : TwoModel B C => (m.target+m.offset,m.offset+m.auxiliary))\n      (fun m => m.target) (a,d) t ↔ TwoCompatible a d B C t",
+      "header_sha256": "64f694c9158c42a77382f572f43d4d8aa8d0f181979dee04836e1d67325b481e",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.SignedScalarIntervals.twoNonempty",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/SignedScalarIntervals.lean",
+        "blob": "fadd70e515005f22a20a224a319da4f91de135a0",
+        "sha256": "1177493a8ec33dad31a4a6c208d6a254b52095302aeb0de8354b80c356413a51"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.Structural",
+        "import Init.Data.Int.Order",
+        "import FFBBP.Foundations.StrictIntArithmetic",
+        "namespace FFBBP.SignedScalarIntervals"
+      ],
+      "declaration_header": "theorem twoNonempty (a d B C : Int) (hB : 0≤B) (hC : 0≤C) :\n    (∃ t, TwoCompatible a d B C t) ↔ InCap (B+C) d",
+      "header_sha256": "e64a009780e7fc7d7d72ec095d6a4f263d847ad83db6386a3bb9ef6c178a8c2c",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    },
+    {
+      "declaration": "FFBBP.SignedScalarIntervals.twoDiameter",
+      "source": {
+        "repository": "HMarcusWH/FFBBP",
+        "commit": "fe4a5acfa0e3ee914499cf028563ac6837c7900f",
+        "tree": "57ad39d1b945ddbf01e8b7ca8b648fe92ebbc363",
+        "path": "FFBBP/Foundations/SignedScalarIntervals.lean",
+        "blob": "fadd70e515005f22a20a224a319da4f91de135a0",
+        "sha256": "1177493a8ec33dad31a4a6c208d6a254b52095302aeb0de8354b80c356413a51"
+      },
+      "lexical_context": [
+        "import FFBBP.Foundations.Structural",
+        "import Init.Data.Int.Order",
+        "import FFBBP.Foundations.StrictIntArithmetic",
+        "namespace FFBBP.SignedScalarIntervals"
+      ],
+      "declaration_header": "theorem twoDiameter (a d B C : Int) (hB : 0≤B) (hC : 0≤C)\n    (h : InCap (B+C) d) :\n    (∀ x y, TwoCompatible a d B C x → TwoCompatible a d B C y →\n      x-y≤widthExpr d B C) ∧\n    TwoCompatible a d B C (upperEndpoint a d B C) ∧\n    TwoCompatible a d B C (lowerEndpoint a d B C) ∧\n    upperEndpoint a d B C-lowerEndpoint a d B C=widthExpr d B C",
+      "header_sha256": "d56b42fc3d74e77520ba2836ac74391557f73e6016c623b12af28979f9af3f39",
+      "type_representation": "EXACT_SOURCE_HEADER_NOT_ELABORATED_KERNEL_TYPE",
+      "kernel_type": null,
+      "universe_context_export": null,
+      "axiom_export": null,
+      "native_replay_status": "NOT_EXECUTED_FOR_THIS_CURRENT_SOURCE_SNAPSHOT"
+    }
+  ],
+  "authority": {
+    "native_provider_replayed": false,
+    "receiving_lean_executed": false,
+    "licensed_source_vendored": false,
+    "scientific_exhaustiveness": false
+  },
+  "implemented_receiver": {
+    "module": "permansson_app.federation.identification_assurance_v2",
+    "population_fiber": "complete literal I16 hidden prior/transition/sensor family, normalized represented probabilities over every declared observation row",
+    "count_scale": "raw count changes alter input identity but do not split equal represented-law fibers",
+    "domain": "all enumerated models times all transported starts; no empirical exhaustiveness inferred",
+    "quotient": "finite explicit complete partition checked; foreign primitive quotient soundness, orbit soundness and orbit exactness are not discharged",
+    "coarsening": "same complete deterministic label map on every model and population target; exact compatible-model inclusion checked",
+    "sampling": "categorical acceptance region remains separate from population fiber and posterior; prospective coverage conditional on actual sampling law, truth membership and authenticated prespecification",
+    "sign": "signed lower/upper, actual attained absolute minimum and all signs are separate; empty set has no gap",
+    "integer_interval_scope": "source references concern Int-valued capped models; no unrestricted real-scalar minimax claim",
+    "receiving_module": "PermanssonResearch.Compatibility.FFBBPIdentification"
+  }
+}

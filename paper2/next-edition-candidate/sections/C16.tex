@@ -1,0 +1,121 @@
+\section{Exact and approximate intervention-compatible quotients}\label{sec:C16}
+
+Compression is mathematically useful when it preserves the distinctions used by the claim. Exact kernel lumpability addresses the baseline process. Preservation of a constitutive regime additionally concerns the intervention family, the property, the comparison starts and the frozen regime semantics. Approximate compression has a different conclusion: controlled discrepancies of declared observables, under quantitative row or history premises.
+
+\subsection{The exact semantic certificate}\label{C16:exact}
+
+A type-respecting compression is a measurable surjection
+\[
+ q:S\times X\to\bar S\times\bar X,
+ \qquad q(s,x)=(q_S(s),q_X(x)),
+\]
+with measurable surjective coordinate maps. Let $q^{\N}$ act coordinatewise on paths. A fine kernel $K$ and coarse kernel $\bar K$ intertwine when
+\begin{equation}\label{eq:C16:intertwine}
+ q_\push K(y,\cdot)=\bar K(q(y),\cdot)
+ \quad\text{for every fine state }y.
+\end{equation}
+Their actual canonical path laws then satisfy
+\begin{equation}\label{eq:C16:path}
+ (q^{\N})_\push\Prob^K_\mu=\Prob^{\bar K}_{q_\push\mu}.
+\end{equation}
+The proof identifies all finite-prefix distributions by kernel integration, then invokes uniqueness on the product sigma-algebra. No primitive factorization identity beyond the induced-kernel intertwining is needed for this path-law statement. \src{PermanssonLean/Quotient/PathLaw.lean}{pathLaw_map_eq_of_kernelIntertwines}.
+
+For a full constitutive comparison, fix an equivalence $e$ between the fine and coarse intervention labels. Corresponding interventions must have the same target type, and \eqref{eq:C16:intertwine} must hold for the baseline and for every matched pair of intervened kernels. The frozen specifications must satisfy
+\begin{equation}\label{eq:C16:spec}
+ B=q^{-1}(\bar B),\quad B_0=q^{-1}(\bar B_0),\quad
+ h=\bar h\circ q,\quad\nu=\bar\nu.
+\end{equation}
+The comparison-set certificate uses $B_1=q^{-1}(\bar B_1)$, which, with surjectivity, gives $q(B_1)=\bar B_1$. The properties satisfy the global factorization
+\begin{equation}\label{eq:C16:property}
+ \psi(\Lambda)=\bar\psi((q^{\N})_\push\Lambda)
+ \quad\text{for every fine path probability law }\Lambda.
+\end{equation}
+The convergence modes must be compatible under path pushforward. This is an explicit premise because a user-specified convergence mode can be an arbitrary predicate. Every admissible coarse initial law must have an admissible fine lift. Finally, the ex ante nontriviality assumptions are supplied independently on both representations. Surjectivity alone does not preserve topological interior, reference-measure positivity or every nontriviality witness.
+
+\begin{theorem}[Exact quotient preservation]\label{thm:C16:exact}
+Under the preceding certificate, Exact GR status is equivalent in the two representations. For every fine intervention label $\ell$ and every start $y$, the corresponding constitutive effects are equal:
+\[
+ e_\ell(y)=\bar e_{e(\ell)}(q(y)),\qquad
+ \kappa_\ell(B_1)=\bar\kappa_{e(\ell)}(\bar B_1).
+\]
+Consequently strategic constitution, uniform strategic constitution and existence of such a witness in the matched frozen families are equivalent. Their conjunctions with Exact GR give equivalence of the corresponding frozen-family PR notions.
+\end{theorem}
+
+\begin{proof}
+The preimage identity for $B$ and \eqref{eq:C16:intertwine} equate all one-step region-survival probabilities. Surjectivity gives both directions of exact invariance. Equation~\eqref{eq:C16:path}, descriptor factorization and convergence-mode compatibility transport the occupation assertion for a fine initial law to its pushforward. Admissible lifts give the converse universal quantification over coarse initial laws. The supplied nontriviality gates complete Exact GR equivalence. Apply \eqref{eq:C16:path} and \eqref{eq:C16:property} separately to baseline and intervention to equate their values. Comparison-set surjectivity makes the sets of effect values equal, hence their infima agree. Finally the label equivalence transports existential witness statements in both directions.
+\end{proof}
+
+\src{PermanssonLean/Quotient/Preservation.lean}{InterventionCompatibleStateQuotient} \src{PermanssonLean/Quotient/Preservation.lean}{quotient_frozenFamilyUniformPR_iff}. Confirmatory descriptor nondegeneracy is also preserved when the descriptor-law identities are used. Grounded variants additionally require the relevance observation to factor as $g=\bar g\circ q$; this equates the relevant path-law pushforwards and transports grounded family properties. \src{PermanssonLean/Quotient/GroundedPreservation.lean}{quotient_groundedFrozenFamilyUniformPR_iff}.
+
+\subsection{Geometric approximate compression}\label{C16:geometric}
+
+Suppose exact intertwining is replaced by the uniform projected-row defect
+\begin{equation}\label{eq:C16:defect}
+ \TV(q_\push K(y,\cdot),\bar K(q(y),\cdot))\le\eta,
+ \qquad 0\le\eta\le1.
+\end{equation}
+The projected fine process need not be Markov. Assume the source condition \code{CountableOrCountablyGenerated} for fine input $Y$ and coarse output $\bar Y$; a countably generated coarse sigma-algebra is sufficient. The measurable common-part and Radon--Nikodym construction then permits a fine-space common subkernel $R$ such that
+\begin{equation}\label{eq:C16:subkernel}
+ R(y,\cdot)\le K(y,\cdot),\quad
+ q_\push R(y,\cdot)\le\bar K(q(y),\cdot),\quad
+ R(y,Y)\ge1-\eta.
+\end{equation}
+Appendix~\ref{app:I} constructs it explicitly by lifting a density of the common projected mass. This is stronger than merely postulating a scalar ``retention rate'': the actual fine measure and its projected domination are proved.
+
+\begin{theorem}[Projected-prefix bound]\label{thm:C16:geometric}
+Under \eqref{eq:C16:subkernel}, the $T$-transition canonical prefixes from matching starts satisfy
+\begin{equation}\label{eq:C16:prefix}
+ \TV\left((q^{0:T})_\push\Law^K_y(Y_0,\ldots,Y_T),
+               \Law^{\bar K}_{q(y)}(\bar Y_0,\ldots,\bar Y_T)\right)
+ \le1-(1-\eta)^T.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Propagate the fine common submeasure through $R$ along the actual fine histories. It is dominated by the fine prefix law, and its projection is dominated by the coarse prefix law by \eqref{eq:C16:subkernel}. Its mass is at least $(1-\eta)^T$. Apply the common-mass inequality on the coarse prefix space. No transition kernel for the projected fine process is introduced.
+\end{proof}
+
+\src{PermanssonResearch/Quotient/GeometricQuotient.lean}{approxQuotient_prefix_tv_le_geometric}. The earlier additive estimate $\min\{1,T\eta\}$ remains a valid weaker envelope. The geometric estimate retains the chronological common mass rather than summing all possible losses.
+
+Let a coarse-prefix law functional $F$ be $C_F$-Lipschitz for event TV and use its pullback as the fine path-law property. For separately certified baseline and intervened defects $\eta_0,\eta_J$, and exactly matched comparison image $\bar B_1=q(B_1)$,
+\begin{equation}\label{eq:C16:margin}
+ |\kappa-\bar\kappa|
+ \le C_F\{1-(1-\eta_0)^T+1-(1-\eta_J)^T\}.
+\end{equation}
+The proof applies \eqref{eq:C16:prefix} to each actual model pair and uses the same infimum argument as before. A strict margin gap implies positivity in the other representation. To conclude a pair of PR statements, the source separately requires both Exact-GR certificates. To conclude grounded confirmatory PR statements, it separately requires both confirmatory and grounding certificates. Approximate kernel intertwining does not produce these exact semantic gates. \src{PermanssonResearch/Quotient/GeometricMargin.lean}{geometricQuotient_margin_abs_le}.
+
+\subsection{Nonstationary projected histories and initial mismatch}\label{C16:nonstationary}
+
+Let fine histories $H_n$ and coarse histories $G_n$ have measurable maps $q_n:H_n\to G_n$. Let $K_n$ and $L_n$ be their actual evolution kernels. Suppose finite fine subkernels $R_n$ satisfy
+\[
+ R_n(h,\cdot)\le K_n(h,\cdot),\qquad
+ (q_{n+1})_\push R_n(h,\cdot)\le L_n(q_n(h),\cdot),\qquad
+ R_n(h,H_{n+1})\ge1-\eta_n.
+\]
+Assume $\epsilon,\eta_n\in[0,1]$. At time zero require a fine submeasure $\xi_0\le\mu_0$ with $(q_0)_\push\xi_0\le\bar\mu_0$ and mass at least $1-\epsilon$. Its fine-space location is part of the premise: $\mu_0$ and $\bar\mu_0$ need not even live on the same space.
+
+\begin{theorem}[Nonstationary projected-history transport]\label{thm:C16:nonstationary}
+For the actual evolved laws,
+\begin{equation}\label{eq:C16:nonstationary}
+ \TV((q_n)_\push\mu_n,\bar\mu_n)
+ \le1-(1-\epsilon)\prod_{t<n}(1-\eta_t).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $\xi_{n+1}=\xi_nR_n$. Fine domination follows by kernel monotonicity. For a measurable coarse set $C$, projected domination follows from
+\[
+ (q_{n+1})_\push\xi_{n+1}(C)
+ \le\int L_n(q_n(h),C)\,\xi_n(\dd h)
+ \le\int L_n(g,C)\,\bar\mu_n(\dd g)=\bar\mu_{n+1}(C).
+\]
+The mass induction is unchanged. Apply the common-mass bound to the projected $\xi_n$.
+\end{proof}
+
+\src{PermanssonResearch/Quotient/NonstationaryProjectedTransport.lean}{projected_evolution_tv_le_product}. This general result is a theorem about histories and measures. Full-path or discounted original-margin conclusions additionally require the corresponding canonical-prefix identifications, score definition and original comparison-set bridge. The discounted canonical source construction supplies those obligations for matched Dirac starts, whose initial mismatch is exactly zero. It carries separate baseline and treated source witnesses, each covering all rows, including intervention-reachable ones. The broader nonzero-initial-mismatch output estimate does not silently enlarge that point-start original-margin theorem. \src{PermanssonResearch/Quotient/DiscountedCanonicalMarginClosure.lean}{actual_canonical_discounted_original_margin}.
+
+\subsection{Failures outside the stated scope}\label{C16:boundaries}
+
+Non-lumpability already occurs for a deterministic fine system on $\{0,1,2\}$: observe only whether the state is $1$, and let $0\mapsto1$ while $1,2\mapsto0$. States $0$ and $2$ have the same current observation but different next observations. No autonomous deterministic coarse map represents every fine start. This does not assert that every chosen projected initial-law process is non-Markov; it proves the precise uniform descent failure. \src{PermanssonResearch/Quotient/Q01NonLumpableProjectionCountermodel.lean}{no_autonomous_coarse_transition}.
+
+Approximate intertwining also need not preserve exact invariance. A fine chain that stays at $0$ is exactly invariant in $\{0\}$; a coarse chain that refreshes with probability $\varepsilon>0$ to $1$ has row defect only $\varepsilon$ but leaks from that region. No strictly positive defect threshold proves exact invariance in this example. \src{PermanssonResearch/Quotient/ApproxAdversaries.lean}{small_defect_does_not_preserve_invariance}. Finally, baseline lumpability without intervention intertwining can identify the observed baseline process while erasing or changing its constitutive effect. The family-wide premise of Theorem~\ref{thm:C16:exact} excludes that failure directly.

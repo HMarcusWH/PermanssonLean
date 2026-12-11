@@ -1,0 +1,177 @@
+"""Exact scope, observed execution and source-drift controls for I27."""
+from copy import deepcopy
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from verification.research import unified_integration_qualification as q
+
+
+class UnifiedQualificationTests(unittest.TestCase):
+    def methods(self):
+        return ["test_neutral.Scope.test_source", "test_neutral.Scope.test_result"]
+
+    def record(self):
+        return {"format": "Permansson.UnifiedTestMethods.v2", "discovered": self.methods(),
+                "outcomes": dict.fromkeys(self.methods(), "PASS"), "errors": []}
+
+    def test_i27_d01_moved_head_and_synthetic_tree_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL).decode().strip()
+            git("init", "-q"); git("config", "user.name", "Neutral Scope Control")
+            git("config", "user.email", "control@example.invalid")
+            (root / "source").write_text("one")
+            git("add", "."); git("commit", "-qm", "neutral initial source")
+            head, tree = git("rev-parse", "HEAD"), git("rev-parse", "HEAD^{tree}")
+            with patch.object(q, "BASE", head):
+                self.assertEqual(q.clean_source(root, head, tree), {"commit": head, "tree": tree})
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    q.clean_source(root, head, "0" * 40)
+                (root / "source").write_text("two")
+                git("add", "."); git("commit", "-qm", "changed source")
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    q.clean_source(root, head, tree)
+
+    def test_i27_d02_equal_count_cannot_replace_or_duplicate_a_method(self):
+        q.observed_methods(self.methods(), self.record())
+        for ids in ([self.methods()[0], "test_wrong.Scope.test_result"],
+                    [self.methods()[0]] * 2, self.methods()[:-1]):
+            record = self.record(); record["discovered"] = ids
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                q.observed_methods(self.methods(), record)
+
+    def test_hidden_index_flags_and_filtered_working_bytes_cannot_claim_clean_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL).decode().strip()
+            git("init", "-q"); git("config", "user.name", "Neutral Source Control")
+            git("config", "user.email", "control@example.invalid")
+            (root / "runtime_input.mjs").write_text("original runtime input")
+            git("add", "."); git("commit", "-qm", "neutral executable input")
+            head, tree = git("rev-parse", "HEAD"), git("rev-parse", "HEAD^{tree}")
+            before = q.source_inventory(root, head)
+            self.assertIn("runtime_input.mjs", before)
+            git("update-index", "--assume-unchanged", "runtime_input.mjs")
+            (root / "runtime_input.mjs").write_text("changed but hidden input")
+            self.assertFalse(git("status", "--porcelain"))
+            with patch.object(q, "BASE", head), self.assertRaisesRegex(ValueError, "hidden"):
+                q.clean_source(root, head, tree)
+            with self.assertRaisesRegex(ValueError, "canonical Git blob"):
+                q.source_inventory(root, head)
+
+    def test_kernel_records_require_complete_literal_type_universe_and_axiom_inventory(self):
+        record = {"module": "PermanssonResearch.Neutral", "theorem": "Neutral.fact", "type": "neutral",
+                  "universes": "[]", "axioms": []}
+        for field, value in (("type", []), ("universes", []), ("axioms", ""),
+                             ("axioms", ["propext", "propext"])):
+            changed = {**record, field: value}
+            with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, "kernel record"):
+                q.observed_kernel(["PermanssonResearch.Neutral"], [changed])
+
+    def test_pinned_internal_symbolic_source_links_are_checked_without_blanket_rejection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"; root.mkdir()
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL).decode().strip()
+            git("init", "-q"); git("config", "user.name", "Neutral Link Control")
+            git("config", "user.email", "control@example.invalid")
+            (root / "real.txt").write_text("tracked target")
+            (root / "alias.txt").symlink_to("real.txt")
+            git("add", "."); git("commit", "-qm", "neutral pinned internal link")
+            head = git("rev-parse", "HEAD")
+            self.assertEqual(set(q.source_inventory(root, head)), {"real.txt", "alias.txt"})
+            (root / "alias.txt").unlink()
+            outside = Path(tmp) / "outside.txt"; outside.write_text("tracked target")
+            (root / "alias.txt").symlink_to(outside)
+            with self.assertRaisesRegex(ValueError, "escapes"):
+                q.source_inventory(root, head)
+
+    def test_operator_timeout_terminates_ordinary_child_without_claiming_aggregate_enforcement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            code = ("import subprocess,sys,time; "
+                    "p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)']); "
+                    "print(p.pid,flush=True); time.sleep(60)")
+            with patch.object(q, "ROOT", root):
+                result = q._command([sys.executable, "-I", "-c", code], root, "timeout", timeout=0.5,
+                                    env={"PATH": os.defpath})
+            self.assertEqual(result["status"], "TIMEOUT")
+            self.assertEqual(result["enforcement"], "OPERATOR_PROCESS_GROUP_CLEANUP_NOT_AGGREGATE_CONTAINMENT")
+            child = int((root / "timeout.log").read_text().strip())
+            status = Path(f"/proc/{child}/status")
+            if status.exists():
+                # The namespace reaper may not yet have collected the exited
+                # child. A zombie is terminated, never a running descendant.
+                states = [line for line in status.read_text().splitlines() if line.startswith("State:")]
+                self.assertEqual(len(states), 1)
+                self.assertIn("Z", states[0])
+
+    def test_i27_d03_skip_xfail_and_subtest_fail_are_not_pass(self):
+        for status in ("SKIPPED", "EXPECTED_FAILURE", "UNEXPECTED_SUCCESS", "FAIL", "ERROR"):
+            record = self.record(); record["outcomes"][self.methods()[0]] = status
+            with self.subTest(status=status), self.assertRaises(ValueError):
+                q.observed_methods(self.methods(), record)
+        record = self.record(); record["errors"] = [{"method": self.methods()[0], "traceback": "subtest failure"}]
+        with self.assertRaises(ValueError): q.observed_methods(self.methods(), record)
+        record = self.record(); record["outcomes"].pop(self.methods()[0])
+        with self.assertRaises(ValueError): q.observed_methods(self.methods(), record)
+
+    def test_i27_d04_source_hash_is_not_a_compiled_theorem_record(self):
+        for value in ([], {"source_sha256": "a" * 64}, "a" * 64):
+            with self.assertRaisesRegex(ValueError, "kernel declaration"):
+                q.observed_kernel(["PermanssonResearch.Neutral"], value)
+        record = {"module": "PermanssonResearch.Neutral", "theorem": "Neutral.fact", "type": "neutral",
+                  "universes": "[]", "axioms": ["sorryAx"]}
+        with self.assertRaisesRegex(ValueError, "axiom"):
+            q.observed_kernel(["PermanssonResearch.Neutral"], [record])
+        record["axioms"] = []
+        with self.assertRaisesRegex(ValueError, "no elaborated theorem"):
+            q.observed_kernel(["PermanssonResearch.Neutral", "PermanssonResearch.Missing"], [record])
+
+    def test_i27_d05_changed_source_and_reused_output_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "scope.json").write_text("one")
+            first = q.digest(root / "scope.json")
+            (root / "scope.json").write_text("two")
+            self.assertNotEqual(first, q.digest(root / "scope.json"))
+            with self.assertRaises(ValueError): q.external_output(root / "scope.json", repo=root / "other")
+            with self.assertRaises(ValueError): q.external_output(root / "new", repo=root)
+
+    def test_i27_d06_local_pass_cannot_discharge_provider_review_or_release(self):
+        observations = {k: {"status": "PASS"} for k in (*q.TARGETS, "kernel_types", *q.AREAS)}
+        external = {g: {"status": "REQUIRES_SEPARATE_SOURCE_BOUND_EXECUTION"} for g in q.EXTERNAL_GATES}
+        result = q.completion(observations, external)
+        self.assertTrue(result["local_complete"])
+        self.assertFalse(result["release_complete"])
+        self.assertTrue(all(v is False for v in result["authority"].values()))
+        forged = {g: {"status": "PASS", "independent_acceptance": True} for g in q.EXTERNAL_GATES}
+        self.assertFalse(q.completion(observations, forged)["release_complete"])
+        external.pop("historical_case_review")
+        with self.assertRaises(ValueError): q.completion(observations, external)
+        observations.pop("kernel_types")
+        self.assertFalse(q.completion(observations, forged)["local_complete"])
+
+    def test_frozen_scope_cannot_drop_types_methods_or_authority_dimensions(self):
+        frozen = {"format": q.FORMAT, "status": "FROZEN_BEFORE_EXECUTION", "authority": dict(q.AUTHORITY),
+                  "lean_targets": list(q.TARGETS), "external_gates": list(q.EXTERNAL_GATES),
+                  "test_methods": {a: self.methods() for a in q.AREAS},
+                  "new_theorem_modules": ["PermanssonResearch.Neutral"],
+                  "kernel_fingerprints": {"PermanssonResearch.Neutral": {"declarations": 1, "sha256": "a" * 64}}}
+        q.verify_freeze(frozen, check_source=False)
+        for key in ("kernel_fingerprints", "test_methods", "authority"):
+            changed = deepcopy(frozen); changed[key] = {}
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                q.verify_freeze(changed, check_source=False)
+
+
+if __name__ == "__main__":
+    unittest.main()
