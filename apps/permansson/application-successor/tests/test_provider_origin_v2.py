@@ -3,7 +3,9 @@
 The signature tests authenticate ephemeral test-key statements; the fixtures do
 not represent actual compiler events or independently certified mathematics.
 """
+from contextlib import closing
 from copy import deepcopy
+import sqlite3
 from pathlib import Path
 import tempfile
 import unittest
@@ -50,17 +52,36 @@ class ProviderOriginV2Tests(unittest.TestCase):
     def test_I03_D06_signed_intake_is_read_only_and_consumes_nonce_once(self):
         manifest = self.manifest()
         envelope = self.receiver.envelope(manifest)
-        with patch("permansson_app.proof.receiving_execution_v2.run_local",
-                   side_effect=AssertionError("intake attempted to execute source")):
-            result = self.verify(manifest, envelope)
-        self.assertTrue(result["origin_authenticated"])
-        self.assertEqual(result["status"], "SIGNED_RECEIVING_EVIDENCE_MATCHED_REVIEW_REQUIRED")
-        self.assertFalse(result["hosted_run_authenticated"])
-        self.assertFalse(result["permission_to_execute"])
-        self.assertFalse(result["independent_math_certification"])
-        self.assertFalse(result["application_release_authorized"])
-        with self.assertRaisesRegex(AppError, "already consumed"):
-            self.verify(manifest, envelope)
+        # Observe real SQLite connections, rather than mocking transactions.
+        # Both successful consumption and the rejected replay must close.
+        connect = sqlite3.connect
+        connections = []
+        def tracked(*args, **kwargs):
+            connection = connect(*args, **kwargs)
+            connections.append(connection)
+            self.addCleanup(connection.close)
+            return connection
+        with patch("permansson_app.federation.origin.sqlite3.connect", side_effect=tracked):
+            with patch("permansson_app.proof.receiving_execution_v2.run_local",
+                       side_effect=AssertionError("intake attempted to execute source")):
+                result = self.verify(manifest, envelope)
+            self.assertTrue(result["origin_authenticated"])
+            self.assertEqual(result["status"], "SIGNED_RECEIVING_EVIDENCE_MATCHED_REVIEW_REQUIRED")
+            self.assertFalse(result["hosted_run_authenticated"])
+            self.assertFalse(result["permission_to_execute"])
+            self.assertFalse(result["independent_math_certification"])
+            self.assertFalse(result["application_release_authorized"])
+            with self.assertRaisesRegex(AppError, "already consumed"):
+                self.verify(manifest, envelope)
+        self.assertEqual(len(connections), 2)
+        for connection in connections:
+            with self.assertRaisesRegex(sqlite3.ProgrammingError, "closed database"):
+                connection.execute("SELECT 1")
+        # A separate real connection must see the committed first use and no
+        # extra row from the rejected replay. Close this test connection too.
+        with closing(connect(self.receiver.receiver / "seen.sqlite3")) as db:
+            self.assertEqual(db.execute("SELECT audience, nonce FROM seen").fetchall(),
+                             [(envelope["statement"]["audience"], envelope["statement"]["nonce"])])
 
     def test_valid_signature_does_not_fix_wrong_goal_source(self):
         (self.root / "Instance.lean").write_text("theorem unrelated : True := trivial\n")
