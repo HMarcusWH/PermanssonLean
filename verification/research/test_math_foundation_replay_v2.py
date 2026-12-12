@@ -81,7 +81,7 @@ class MathematicalNegativeBoundaryTests(unittest.TestCase):
             "maximum recursion depth has been reached; use set_option maxRecDepth",
             "maximum number of heartbeats has been reached", "memory_exception",
             "object file dependency.olean does not exist", "unknown module prefix 'Missing'",
-            "stack overflow", "(deterministic) timeout",
+            "stack overflow", "(deterministic) timeout", "failed to read file 'Dependency.olean.private'",
         ):
             with self.subTest(message=message):
                 result = self.reject(mutant_output=self.transcript(message=message))

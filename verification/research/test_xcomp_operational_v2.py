@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -350,6 +351,24 @@ class OperationalCliControls(unittest.TestCase):
                         "--output", str(root / "output")])
             self.assertEqual(freeze.call_args.kwargs["policies"], {})
             self.assertEqual(freeze.call_args.kwargs["provider_roots"], {"E1": root / "provider"})
+
+            # Exercise __main__ with a real operational plan. An in-process
+            # call to q.main alone misses duplicate FrozenSelection classes.
+            plan_path = root / "wire-plan.json"
+            plan_path.write_bytes(q.encoded({"format": op.FORMAT, "jobs": {}}))
+            plan = op.load_plan(plan_path, selected=["wire-v2"], catalog=q.load_catalog())
+            selection = q.freeze(tuples=["wire-v2"], execution_plan=op.plan_binding(plan))
+            argv = [str(q.__file__), "--mode", "candidate", "--tuple", "wire-v2",
+                    "--execution-plan", str(plan_path), "--prepare-policies",
+                    "--output", str(root / "cli")]
+            with patch.object(sys, "argv", argv), patch.object(q, "freeze", return_value=selection), \
+                 patch("sys.stdout", new_callable=io.StringIO), self.assertRaises(SystemExit) as result:
+                runpy.run_path(str(q.__file__), run_name="__main__")
+            self.assertEqual(result.exception.code, 0)
+            prepared = json.loads((root / "cli/preparation/execution.json").read_bytes())
+            self.assertTrue(prepared["preparation_only"])
+            self.assertEqual(prepared["selection_sha256"], selection.identity)
+            self.assertFalse(prepared["release_authorized"])
 
     def test_output_inside_source_and_duplicate_roots_rejected(self):
         with self.assertRaisesRegex(ValueError, "outside receiver source"):

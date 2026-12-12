@@ -56,7 +56,7 @@ _DIAGNOSTIC = re.compile(
 _RESOURCE_OR_LOAD = re.compile(
     r"unknown module|object file .* does not exist|memory_exception|excessive memory|"
     r"out of memory|allocation failed|stack overflow|invalid header|failed to open|"
-    r"failed to load|maximum (?:number of heartbeats|recursion depth)|maxRecDepth|"
+    r"failed to load|failed to read file|maximum (?:number of heartbeats|recursion depth)|maxRecDepth|"
     r"heartbeats? (?:limit|exhausted)|resource (?:limit|exhausted)|segmentation fault|"
     r"\(deterministic\) timeout|timed? out|interrupted by signal", re.I)
 _ELABORATION_FAILURE = re.compile(

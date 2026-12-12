@@ -713,4 +713,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # Under python -m this file is executed as __main__. The adapter imports
+    # the package module and requires that exact FrozenSelection class.
+    # Construct and consume both the selection and evidence in that module.
+    from verification.research.xcomp import qualify_v2 as driver
+    raise SystemExit(driver.main())

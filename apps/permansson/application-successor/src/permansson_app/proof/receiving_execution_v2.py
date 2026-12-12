@@ -205,6 +205,10 @@ def _source_snapshot(repo, head, tree):
 
 def _command(compiler, args, cwd, env, log, *, timeout=450):
     """Pinned compiler only; requested limits are per-process, not aggregate."""
+    # Lean 4.34 reserves 1 GiB per worker stack on this target. Bind the
+    # smaller stack in the recorded argv so imports fit the same 8 GiB limit.
+    if "-j1" in args:
+        args = ["-s65536", *args]
     launcher = (
         "import ctypes,os,sys;"
         "libc=ctypes.CDLL(None);"

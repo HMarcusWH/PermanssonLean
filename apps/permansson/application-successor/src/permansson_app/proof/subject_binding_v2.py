@@ -116,7 +116,7 @@ def semantic_rejection(code, raw, selected):
            "unexpected token", "syntax error", "out of memory", "memory_exception",
            "excessive memory", "stack overflow", "heartbeat", "timeout", "timed out",
            "failed to synthesize", "maximum recursion", "segmentation fault", "invalid header",
-           "failed to open", "failed to load")
+           "failed to open", "failed to load", "failed to read file")
     require(not any(term in lower for term in bad), "mutation failed for infrastructure or interface reasons")
     errors = re.findall(r"(?m)^([^\r\n]+\.lean):(\d+):\d+: error(?:\([^)]*\))?:", log)
     all_errors = re.findall(r"(?i)\berror(?:\([^)]*\))?:", log)

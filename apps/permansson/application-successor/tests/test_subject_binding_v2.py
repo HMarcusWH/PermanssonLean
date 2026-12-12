@@ -245,7 +245,8 @@ class SubjectBindingV2Tests(unittest.TestCase):
                 binding.semantic_rejection(code, log, selected)
         # A genuine expected error cannot conceal a later resource or loader failure.
         for fault in (b"memory_exception", b"excessive memory", b"stack overflow",
-                      b"maximum recursion depth", b"invalid header", b"failed to load object"):
+                      b"maximum recursion depth", b"invalid header", b"failed to load object",
+                      b"failed to read file 'Dependency.olean.private'"):
             with self.subTest(fault=fault), self.assertRaises(AppError):
                 binding.semantic_rejection(1, artifacts["negative.log"] + b"\n" + fault, selected)
         bad = deepcopy(artifacts)
@@ -262,6 +263,21 @@ class SubjectBindingV2Tests(unittest.TestCase):
                 execution.run_local(DESCRIPTOR, repo, Path(work) / "missing/lean", output,
                                     head="1" * 40, tree="2" * 40, compiler_sha256="3" * 64)
             self.assertFalse(output.exists())
+
+            # The compiler gets the recorded stack bound. Keep the existing
+            # process and Lean caps, and leave the caller's arguments intact.
+            with patch.object(execution.subprocess, "Popen") as start, \
+                    patch.object(execution.os, "killpg", create=True):
+                start.return_value.wait.return_value = 0
+                args = ["-j1", "-M2600", "Audit.lean"]
+                result = execution._command(Path("/fixture/lean"), args, repo, {}, output)
+            self.assertEqual(args, ["-j1", "-M2600", "Audit.lean"])
+            actual = start.call_args.args[0]
+            expected = [str(Path("/fixture/lean")), "-s65536", *args]
+            self.assertIn("--as=8589934592:8589934592", actual)
+            self.assertIn("--cpu=450:450", actual)
+            self.assertEqual(actual[-len(expected):], expected)
+            self.assertEqual(result["argv_sha256"], execution.digest(canonical_bytes(expected)))
 
     def test_I03_D04_dropped_premise_type_wrong_universe_and_axiom(self):
         selected, artifacts, expected = fixture()
