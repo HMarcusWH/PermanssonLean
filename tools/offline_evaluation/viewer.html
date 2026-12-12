@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@JSHASH@@'; style-src 'sha256-@@CSSHASH@@'; connect-src 'none'; media-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permansson · 47 recorded examples</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header class="mast"><div class="wrap row">
+ <div class="brand"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 25V7h11l10 9-10 9H5L16 7v18L5 7m11 18 10-9H11"/><circle cx="5" cy="7" r="2.3" fill="currentColor"/><circle cx="26" cy="16" r="2.3" fill="currentColor"/><circle cx="5" cy="25" r="2.3" fill="currentColor"/></svg>Permansson</div>
+ <div class="stamp">Offline · Read only <code>@@SHORT@@</code></div>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <div class="row"><h1>Recorded examples</h1><div class="stats"><b>47</b> examples<span class="sep">/</span><b>20</b> profiles<span class="sep">/</span><b>6</b> modes</div></div>
+  <p>These are fixed receipts from commit <code>@@SHORT@@</code>. This viewer runs no models, providers or Lean proofs. It grants no approval.</p>
+ </div>
+ <noscript><p>Open this file in a browser with local JavaScript enabled to browse the embedded records. No connection is needed.</p></noscript>
+ <div class="layout" id="app" hidden>
+  <aside class="library" aria-label="Example index">
+   <div class="filters">
+    <div class="row"><h3>Browse examples</h3><button class="linklike" id="reset">Clear filters</button></div>
+    <label class="search"><span class="sr">Search example names, IDs, modes and profiles</span>
+     <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18 18"/></svg>
+     <input type="search" id="query" placeholder="Find an example or ID" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="filterpair">
+     <label><span class="minor">Profile</span><select id="profile"><option value="">All profiles</option></select></label>
+     <label><span class="minor">Mode</span><select id="mode"><option value="">All modes</option></select></label>
+    </div>
+    <label class="mobile"><span class="minor">Example</span><select id="picker"></select></label>
+   </div>
+   <div class="count" id="count" role="status"></div>
+   <nav id="list" class="list" aria-label="Matching examples"></nav>
+  </aside>
+  <section class="record" aria-label="Selected record">
+   <section id="empty" class="empty" hidden><h2>No matching examples</h2><p class="fine">Try another term or broaden the profile and mode filters.</p><button id="showAll">Show all 47 examples</button></section>
+   <article id="details" aria-labelledby="name">
+    <div class="casehead">
+     <div class="kicker"><span id="number" class="serial"></span><span id="badge" class="badge"></span><span id="profileName"></span></div>
+     <div class="nav"><button id="prev" aria-label="Previous matching example">← Previous</button><button id="next" aria-label="Next matching example">Next →</button></div>
+    </div>
+    <h2 id="name"></h2>
+    <p class="note" id="summary"></p>
+    <div class="filename"><code id="filename"></code></div>
+    <dl id="metrics" class="metrics" aria-label="Selected fields from the recorded result"></dl>
+    <div class="notice"><strong>Recorded scope</strong> <span id="scope"></span><br><span id="boundary"></span></div>
+    <div class="tabstrip" role="group" id="views" aria-label="Record view">
+     <button data-view="result" aria-pressed="true" aria-controls="content">Result</button>
+     <button data-view="request" aria-pressed="false" aria-controls="content">Request</button>
+     <button data-view="receipt" aria-pressed="false" aria-controls="content">Receipt</button>
+     <button data-view="source" id="source" aria-pressed="false" aria-controls="content" hidden>Lean source</button>
+    </div>
+    <div class="opts">
+     <label id="fieldLabel">Field<select id="field" aria-label="Select a top-level result field"></select></label>
+     <div class="group">
+      <label id="rawLabel" hidden><input type="checkbox" id="raw"> Original text</label>
+      <label><input id="wrap" type="checkbox" checked> Wrap lines</label>
+      <button id="selectText">Select text</button>
+     </div>
+    </div>
+    <p id="panelHint" class="panelhint"></p>
+    <pre id="content" tabindex="0" role="region" aria-label="Recorded JSON" aria-describedby="panelHint"></pre>
+    <details id="metadata">
+     <summary>Record details and SHA-256 digests</summary>
+     <p class="fine">The digests refer to the original files, including whitespace. The local delivery record binds these files to the listed revision. Independent review, origin authentication and release approval remain open.</p>
+     <dl id="meta" class="meta"></dl>
+    </details>
+    <p class="sr" id="announcement" role="status"></p>
+   </article>
+  </section>
+ </div>
+</main>
+<footer class="wrap">Local archive · Linux x86-64 · CPython 3.13 · Builder wheel<br>No network connection, file upload or installation is required.</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>
