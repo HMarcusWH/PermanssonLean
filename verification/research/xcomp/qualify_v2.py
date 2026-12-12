@@ -203,6 +203,15 @@ def load_catalog(root=ROOT):
         require(consumer["native_evidence_role"] == "legacy_consumer", "reverse execution obligation changed")
         require(consumer["slices"] == (["XC-T01"] if consumer["id"] == "zeta-opica-legacy" else ["XC-T07", "XC-T08"]),
                 "historical reverse scope narrowed")
+        # A replay requires both the historical source and its host, even
+        # when the numeric producer is a different generation (E1 i64).
+        roles = {"ZP", "Z"} if consumer["id"] == "zeta-opica-legacy" else {"ZE", "E2"}
+        keys = {"source:" + role for role in roles}
+        require(keys <= set(consumer["dependency_keys"]), "reverse replay source dependency removed")
+        for row in rows:
+            if row["slice"] in consumer["slices"]:
+                require(roles <= set(row["source_roles"]) and keys <= set(row["dependency_keys"]),
+                        "reverse replay source or invalidation dependency missing: " + row["id"])
     _closure(rows, ids)  # also rejects cycles
     return {"matrix": matrix, "fixtures": fixtures, "release": release}
 
@@ -704,4 +713,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # Under python -m this file is executed as __main__. The adapter imports
+    # the package module and requires that exact FrozenSelection class.
+    # Construct and consume both the selection and evidence in that module.
+    from verification.research.xcomp import qualify_v2 as driver
+    raise SystemExit(driver.main())

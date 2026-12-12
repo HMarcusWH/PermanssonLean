@@ -18,6 +18,7 @@ import re
 import shutil
 import stat
 import sys
+import tempfile
 import zipfile
 
 from verification.research.unified_installed_qualification import (
@@ -33,6 +34,11 @@ ACTIVATION_PATH = ".github/workflows/unified-qualification-v2.yml"
 WORKFLOW_NAME = "Unified candidate v2 qualification"
 PRODUCER_JOB = "unified candidate v2 qualification"
 VERIFIER_JOB = "unified candidate v2 artifact check"
+INVENTORY_NAME = "artifact_inventory.v2.json"
+MAX_ARTIFACT_MEMBERS = 10_000
+MAX_EXPANDED_BYTES = 128 * 1024**2
+MAX_EVIDENCE_FILE_BYTES = 64 * 1024**2
+MAX_ARCHIVE_BYTES = 64 * 1024**2
 ACTION_PINS = (
     "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
     "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
@@ -142,14 +148,17 @@ def capture_producer(repo, head):
 
 def export_evidence(output, producer):
     """Export evidence bytes only; omit interpreter environments and source mirrors."""
+    from verification.research.successor_release_candidate import safe_parts
     output = Path(output)
     need((output / "qualification.json").is_file() and not (output / "failure.json").exists(),
          "incomplete qualification cannot produce a success artifact")
     destination = output / "delivery"
-    destination.mkdir()
-    selected = []
+    need(not destination.exists() and not destination.is_symlink(), "evidence destination must be new")
+    reserved = output / INVENTORY_NAME
+    need(not reserved.exists() and not reserved.is_symlink(), "generated inventory path is reserved")
+    selected, directories, size = [], set(), 0
     for path in sorted(output.rglob("*")):
-        if not path.is_file() or path.is_relative_to(destination): continue
+        if not path.is_file(): continue
         relative = path.relative_to(output)
         if any(part in {"venv", "build-env", "source-overlay", "test-mirror", "__pycache__"} for part in relative.parts):
             continue
@@ -157,20 +166,35 @@ def export_evidence(output, producer):
             continue
         if path.suffix not in {".json", ".log", ".request", ".receipt", ".checked", ".lean", ".whl", ".gz"}:
             continue
-        need(not path.is_symlink() and path.stat().st_size <= 64 * 1024 * 1024, "unsafe/oversized evidence file")
-        selected.append((relative, path))
-    need(len(selected) <= 10000 and sum(p.stat().st_size for _, p in selected) <= 128 * 1024 * 1024,
-         "evidence artifact exceeds bounded intake")
-    rows = []
-    for relative, path in selected:
-        target = destination / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(path, target)
-        rows.append({"path": relative.as_posix(), "bytes": target.stat().st_size, "sha256": digest(target)})
-    report = decode((destination / "qualification.json").read_bytes())
-    inventory = {"format": "Permansson.UnifiedCandidateArtifact.v2", "source": report["source"],
-                 "producer": producer, "rows": rows, "authority": AUTHORITY}
-    (destination / "artifact_inventory.v2.json").write_text(json.dumps(inventory, indent=2, sort_keys=True) + "\n")
+        safe_parts(relative.as_posix())
+        length = path.stat().st_size
+        need(not path.is_symlink() and length <= MAX_EVIDENCE_FILE_BYTES, "unsafe/oversized evidence file")
+        selected.append((relative, length))
+        # A ZIP may explicitly include every parent below delivery/. Reserve
+        # one additional regular member for the generated inventory itself.
+        directories.update(relative.parents[:-1])
+        need(len(selected) + len(directories) + 1 <= MAX_ARTIFACT_MEMBERS, "excessive evidence members")
+        size += length
+        need(size <= MAX_EXPANDED_BYTES, "evidence artifact exceeds bounded intake")
+
+    with tempfile.TemporaryDirectory(dir=output) as tmp:
+        staged = Path(tmp) / "delivery"
+        rows = []
+        for relative, length in selected:
+            target = staged / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(output / relative, target)
+            need(target.stat().st_size == length, "evidence file size changed during export")
+            rows.append({"path": relative.as_posix(), "bytes": length, "sha256": digest(target)})
+        report = decode((staged / "qualification.json").read_bytes())
+        inventory = {"format": "Permansson.UnifiedCandidateArtifact.v2", "source": report["source"],
+                     "producer": producer, "rows": rows, "authority": AUTHORITY}
+        raw = (json.dumps(inventory, indent=2, sort_keys=True) + "\n").encode("utf-8")
+        need(len(raw) <= MAX_EVIDENCE_FILE_BYTES, "oversized evidence inventory")
+        need(size + len(raw) <= MAX_EXPANDED_BYTES, "inventory exceeds artifact expansion budget")
+        decode(raw)  # Apply the same bounded JSON decoder used by intake.
+        (staged / INVENTORY_NAME).write_bytes(raw)
+        staged.rename(destination)
     return inventory
 
 
@@ -186,7 +210,7 @@ def validate_api_binding(run, job, artifact, *, run_id, attempt, head, name):
     need(name == artifact_name(run_id, attempt, head) and artifact.get("name") == name and
          artifact.get("expired") is False and artifact.get("workflow_run", {}).get("id") == run_id and
          artifact["workflow_run"].get("head_sha") == head and type(artifact.get("id")) is int and artifact["id"] > 0 and
-         type(artifact.get("size_in_bytes")) is int and 0 < artifact["size_in_bytes"] <= 64 * 1024 * 1024 and
+         type(artifact.get("size_in_bytes")) is int and 0 < artifact["size_in_bytes"] <= MAX_ARCHIVE_BYTES and
          type(artifact.get("digest")) is str and re.fullmatch(r"sha256:[0-9a-f]{64}", artifact["digest"]),
          "artifact is from another producing run, attempt or source")
     try:
@@ -199,31 +223,32 @@ def validate_api_binding(run, job, artifact, *, run_id, attempt, head, name):
 
 def unpack_verified_artifact(raw, destination, *, expected_digest):
     from verification.research.successor_release_candidate import safe_parts
-    need(type(raw) is bytes and 0 < len(raw) <= 64 * 1024 * 1024 and sha(raw) == expected_digest,
+    need(type(raw) is bytes and 0 < len(raw) <= MAX_ARCHIVE_BYTES and sha(raw) == expected_digest,
          "downloaded artifact differs from GitHub digest")
     need(not destination.exists(), "artifact destination must be new")
     files, size, seen = {}, 0, set()
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         for member in archive.infolist():
             parts = safe_parts(member.filename)
-            need(parts not in seen and len(seen) < 10000, "duplicate or excessive artifact members")
+            need(parts not in seen and len(seen) < MAX_ARTIFACT_MEMBERS, "duplicate or excessive artifact members")
             seen.add(parts)
             if member.is_dir():
                 need(member.file_size == 0 and stat.S_IFMT(member.external_attr >> 16) in (0, stat.S_IFDIR),
                      "nonempty or malformed artifact directory")
                 continue
             need(stat.S_IFMT(member.external_attr >> 16) in (0, stat.S_IFREG), "artifact has non-regular members")
+            need(member.file_size <= MAX_EVIDENCE_FILE_BYTES, "oversized evidence member")
             size += member.file_size
-            need(size <= 128 * 1024 * 1024, "artifact expansion budget exceeded")
+            need(size <= MAX_EXPANDED_BYTES, "artifact expansion budget exceeded")
             files[member.filename] = archive.read(member)
-    need("artifact_inventory.v2.json" in files and "qualification.json" in files, "artifact inventory/report missing")
-    inventory = decode(files["artifact_inventory.v2.json"])
+    need(INVENTORY_NAME in files and "qualification.json" in files, "artifact inventory/report missing")
+    inventory = decode(files[INVENTORY_NAME])
     need(inventory.get("format") == "Permansson.UnifiedCandidateArtifact.v2" and
          inventory.get("authority") == AUTHORITY and all(v is False for v in inventory["authority"].values()),
          "artifact inventory overstates authority")
     rows = inventory["rows"]
     need(type(rows) is list and len(rows) + 1 == len(files) and len({r["path"] for r in rows}) == len(rows) and
-         {r["path"] for r in rows} == set(files) - {"artifact_inventory.v2.json"}, "artifact inventory omitted or added a file")
+         {r["path"] for r in rows} == set(files) - {INVENTORY_NAME}, "artifact inventory omitted or added a file")
     for row in rows:
         need(set(row) == {"path", "bytes", "sha256"} and type(row["bytes"]) is int and
              len(files[row["path"]]) == row["bytes"] and sha(files[row["path"]]) == row["sha256"],

@@ -144,7 +144,7 @@ for p in (root/'data').rglob('*') if p.is_file()},
     row["suite"] = suite_summary(folder / "suite/suite.json")
     if source_suite is not None and installed_suite is not None:
         row["suite_contract"] = observer.phase(label + "/suite-contract",
-            lambda: q.validate_suite(source_suite, installed_suite))
+            lambda: q.validate_suite(source_suite, installed_suite, repo=repo))
     else:
         row["suite_contract"] = {"status": "NOT_EXECUTED",
                                  "reason": "A complete source or installed suite did not pass"}

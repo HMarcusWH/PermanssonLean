@@ -6,7 +6,9 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from verification.research import unified_integration_qualification as q
@@ -107,12 +109,20 @@ class UnifiedQualificationTests(unittest.TestCase):
             self.assertEqual(result["enforcement"], "OPERATOR_PROCESS_GROUP_CLEANUP_NOT_AGGREGATE_CONTAINMENT")
             child = int((root / "timeout.log").read_text().strip())
             status = Path(f"/proc/{child}/status")
-            if status.exists():
-                # The namespace reaper may not yet have collected the exited
-                # child. A zombie is terminated, never a running descendant.
-                states = [line for line in status.read_text().splitlines() if line.startswith("State:")]
+            # wait() reaps the group leader only. The kernel can still be
+            # delivering the same SIGKILL to its child when the parent exits.
+            deadline = time.monotonic() + 2
+            while True:
+                try:
+                    text = status.read_text()
+                except (FileNotFoundError, ProcessLookupError):
+                    break
+                states = [line for line in text.splitlines() if line.startswith("State:")]
                 self.assertEqual(len(states), 1)
-                self.assertIn("Z", states[0])
+                if states[0].split()[1] == "Z":
+                    break
+                self.assertLess(time.monotonic(), deadline, "child survived cleanup: " + states[0])
+                time.sleep(0.01)
 
     def test_i27_d03_skip_xfail_and_subtest_fail_are_not_pass(self):
         for status in ("SKIPPED", "EXPECTED_FAILURE", "UNEXPECTED_SUCCESS", "FAIL", "ERROR"):
@@ -125,6 +135,15 @@ class UnifiedQualificationTests(unittest.TestCase):
         with self.assertRaises(ValueError): q.observed_methods(self.methods(), record)
 
     def test_i27_d04_source_hash_is_not_a_compiled_theorem_record(self):
+        # A prebuilt import still needs its transitive selected objects.
+        # Only the selected sources are freshly compiled, in dependency order.
+        graph = {"A": ["B", "C"], "B": ["Z"], "C": ["B"], "Z": []}
+        self.assertEqual(q.selected_build_order(["A", "Z"], graph.__getitem__), ["Z", "A"])
+        self.assertEqual(q.selected_build_order(["A", "C", "Z"], graph.__getitem__), ["Z", "C", "A"])
+        graph["B"] = ["C"]
+        with self.assertRaisesRegex(ValueError, "cyclic"):
+            q.selected_build_order(["A", "Z"], graph.__getitem__)
+
         for value in ([], {"source_sha256": "a" * 64}, "a" * 64):
             with self.assertRaisesRegex(ValueError, "kernel declaration"):
                 q.observed_kernel(["PermanssonResearch.Neutral"], value)
@@ -135,6 +154,60 @@ class UnifiedQualificationTests(unittest.TestCase):
         record["axioms"] = []
         with self.assertRaisesRegex(ValueError, "no elaborated theorem"):
             q.observed_kernel(["PermanssonResearch.Neutral", "PermanssonResearch.Missing"], [record])
+
+        # Preserve the frozen method ID. Exercise the large owner inventory
+        # without treating a test double as a compiler observation.
+        api = q.historical_kernel_api()
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            modules = [f"PermanssonResearch.Owner{i}" for i in range(137)]
+            small = q._kernel_probes(api, modules[:16], output)
+            self.assertEqual(len(small), 1)
+            self.assertEqual(small[0][1].name, "KernelInventory.lean")
+            self.assertTrue(small[0][1].read_text().startswith(api.probe(modules[:16])))
+            with self.assertRaisesRegex(ValueError, "excessive"):
+                q._kernel_probes(api, [f"M{i}" for i in range(257)], output)
+            probes = q._kernel_probes(api, modules, output)
+            self.assertEqual(len(probes), 18)
+            self.assertEqual([m for owners, _, _ in probes for m in owners], modules)
+            for owners, source, pin in probes:
+                text = source.read_text()
+                self.assertEqual([l[7:] for l in text.splitlines() if l.startswith("import ")],
+                                 ["Lean", *modules])
+                self.assertIn("let wanted : Array String := #" + json.dumps(owners), text)
+                self.assertEqual(q.digest(source), pin)
+
+            def observe(fault=""):
+                def compiler(_, args, cwd, env, log):
+                    self.assertEqual(args[:3], ["--trust=1", "-j1", "-M4500"])
+                    owners = next(o for o, p, _ in probes if p == Path(args[-1]))
+                    imports = ["Lean", *modules]
+                    lines = [api.PREFIX + json.dumps({**record, "module": m, "theorem": m + ".fact"})
+                             for m in owners]
+                    if owners == probes[1][0]:
+                        if fault == "imports": imports.append("Other")
+                        if fault == "dropped": lines.pop()
+                        if fault == "foreign": lines[0] = lines[0].replace(owners[0], modules[0])
+                        if fault == "exit": return {"exit_code": -25}
+                    lines.append(q.IMPORT_PREFIX + json.dumps(imports))
+                    log.write_text("\n".join(lines) + "\n")
+                    return {"exit_code": 0, "log_sha256": q.digest(log) if fault != "log" else "0" * 64}
+                binding = SimpleNamespace(_command=compiler)
+                return q._observe_kernel_probes(api, binding, Path("lean"), {}, modules, probes, "discovery")
+
+            names, rows, evidence = observe()
+            self.assertEqual(names, ["Lean", *modules])
+            self.assertEqual(set(q.observed_kernel(modules, rows)), set(modules))
+            self.assertEqual(sum(r["record_count"] for r in evidence["batches"]), len(modules))
+            for batch in evidence["batches"]:
+                self.assertEqual(q.digest(output / batch["log"]), batch["command"]["log_sha256"])
+                self.assertEqual(q.digest(output / batch["source"]), batch["source_sha256"])
+            for fault in ("imports", "dropped", "foreign", "exit", "log"):
+                with self.subTest(fault=fault), self.assertRaises(ValueError):
+                    observe(fault)
+            probes[0][1].write_text("import Lean\n")
+            with self.assertRaisesRegex(ValueError, "source changed"):
+                observe()
 
     def test_i27_d05_changed_source_and_reused_output_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -78,6 +78,10 @@ class HistoricalDossier(unittest.TestCase):
         self.assertEqual(probe.count("\n#print axioms "), 259)
         self.assertEqual(sum(line.startswith("import ") for line in probe.splitlines()), 137)
         self.assertIn("set_option pp.all true", probe)
+        self.assertIn("set_option format.width 120", probe)
+        self.assertNotIn("pp.maxDepth", probe)
+        self.assertNotIn("pp.width", probe)
+        self.assertEqual(probe.count("set_option pp.universes false in\n#print axioms "), 259)
         owners = {(r["source"], r["declaration"]) for c in self.dossier["cases"]
                   for r in c["historical_required_declarations"]}
         transcript = "".join("PERMANSSON_TYPE_BEGIN " + name + "\n" +
@@ -87,7 +91,14 @@ class HistoricalDossier(unittest.TestCase):
         self.assertEqual(len(parsed["declarations"]), 259)
         self.assertFalse(parsed["kernel_execution_authenticated"])
         self.assertFalse(parsed["independent_case_accepted"])
+        name = sorted(owners)[0][1]
+        display = "@" + name + ".{u_1,\n    u_2} : True"
+        explicit = transcript.replace(name + " : True", display, 1)
+        record = h.parse_type_transcript(explicit.encode(), self.dossier)["declarations"][0]
+        self.assertEqual(record["elaborated_type_display"], display)
         for mutant in (transcript.replace(" : True", " : ⋯", 1),
+                       transcript.replace(name + " : True", name + "Other : True", 1),
+                       explicit.replace(".{u_1,", ".{", 1).replace("u_2}", "u_2", 1),
                        transcript.replace("does not depend on any axioms", "depends on axioms: [sorryAx]", 1),
                        "error: missing module\n" + transcript,
                        transcript[:-50]):

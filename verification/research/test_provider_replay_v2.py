@@ -38,6 +38,20 @@ class ProviderReplayV2Tests(unittest.TestCase):
             own.write_bytes(header())
             found = closure.loaded_closure(["FFBBP.Selected"], roots, ("FFBBP.",), BANNER)
             self.assertFalse(found["native_execution_observed"])
+            signature = own.with_suffix(".ir.sig")
+            signature.write_bytes(b"first")
+            def observe(**kwargs):
+                return closure.loaded_closure(["FFBBP.Selected"], roots, ("FFBBP.",), BANNER,
+                                              include_ir_signatures=True, **kwargs)
+            pinned = observe()["imports"]
+            self.assertIn(".ir.sig", pinned["FFBBP.Selected"]["files"])
+            self.assertEqual(found, closure.loaded_closure(["FFBBP.Selected"], roots, ("FFBBP.",), BANNER))
+            signature.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "loaded object bytes"):
+                observe(expected=pinned)
+            signature.unlink()
+            with self.assertRaisesRegex(ValueError, "loaded object bytes"):
+                observe(expected=pinned)
             shadow = roots["package"] / "FFBBP/Selected.olean"
             shadow.write_bytes(header())
             with self.assertRaises(ValueError):

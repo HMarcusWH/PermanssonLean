@@ -255,6 +255,85 @@ def changed_theorem_modules(head):
         repo.close()
 
 
+def selected_build_order(modules, local_imports):
+    """Order selected modules through all local imports, including prebuilt bridges."""
+    selected = set(modules)
+    remaining = set(selected)
+    dependencies = {}
+    while remaining:
+        module = remaining.pop()
+        dependencies[module] = set(local_imports(module))
+        remaining.update(dependencies[module] - dependencies.keys())
+    completed, order = set(), []
+    while len(completed) < len(dependencies):
+        ready = sorted(m for m in dependencies.keys() - completed if dependencies[m] <= completed)
+        require(ready, "cyclic local source dependency")
+        order.extend(m for m in ready if m in selected)
+        completed.update(ready)
+    return order
+
+
+def _kernel_probes(api, modules, output):
+    """Keep the original single probe for the 16-module freeze and smaller runs.
+
+    The 137-owner inventory prints *every* theorem, including generated ones.
+    Bound each process as before. Partition the owner list before execution,
+    never the import environment, and never retry a failed compiler process.
+    """
+    batch_size, max_batches = 8, 32
+    require(0 < len(modules) <= batch_size * max_batches and len(modules) == len(set(modules)),
+            "invalid or excessive kernel owner list")
+    groups = ([modules] if len(modules) <= 16 else
+              [modules[i:i + batch_size] for i in range(0, len(modules), batch_size)])
+
+    def header(owners):
+        return "import Lean\n" + "".join("import " + name + "\n" for name in owners)
+
+    suffix = ('\nrun_cmd do\n  let env ← getEnv\n  IO.println ("' + IMPORT_PREFIX +
+              '" ++ (toJson (env.header.moduleNames.map Name.toString)).compress)\n')
+    probes = []
+    for index, owners in enumerate(groups):
+        # Reuse the unchanged historical command and declaration filtering.
+        text = api.probe(owners)
+        require(text.startswith(header(owners)), "unexpected historical probe header")
+        source = header(modules) + text[len(header(owners)):] + suffix
+        tag = "" if len(groups) == 1 else f"_{index:02d}"
+        path = output / ("KernelInventory" + tag + ".lean")
+        path.write_bytes(source.encode())
+        probes.append((owners, path, sha256(source.encode()).hexdigest()))
+    return probes
+
+
+def _observe_kernel_probes(api, binding, compiler, env, modules, probes, phase):
+    """Observe identical full imports and exact disjoint owner coverage per pass."""
+    require([m for owners, _, _ in probes for m in owners] == modules,
+            "kernel probe owners differ from selection")
+    names, records, batches = None, [], []
+    for index, (owners, source, pin) in enumerate(probes):
+        tag = "" if len(probes) == 1 else f"_{index:02d}"
+        log = source.parent / (phase + ".kernel" + tag + ".log")
+        require(digest(source) == pin, "kernel probe source changed")
+        command = binding._command(compiler, ["--trust=1", "-j1", "-M4500", str(source)], ROOT, env, log)
+        require(command["exit_code"] == 0, "explicit compiler kernel inventory failed: " + log.name)
+        raw = log.read_bytes()
+        require(digest(source) == pin and sha256(raw).hexdigest() == command["log_sha256"],
+                "kernel probe source or log changed")
+        lines = raw.decode("utf-8").splitlines()
+        loaded = [json.loads(line[len(IMPORT_PREFIX):]) for line in lines if line.startswith(IMPORT_PREFIX)]
+        require(len(loaded) == 1 and type(loaded[0]) is list and set(modules) <= set(loaded[0]),
+                "one full compiler module inventory is required")
+        require(names is None or names == loaded[0], "compiler imports differ across kernel probes")
+        names = loaded[0]
+        part = [json.loads(line[len(api.PREFIX):]) for line in lines if line.startswith(api.PREFIX)]
+        if len(probes) > 1:
+            observed_kernel(owners, part)  # Reject missing or foreign records within a part.
+        records.extend(part)
+        batches.append({"owners": owners, "source": source.name, "source_sha256": pin,
+                        "log": log.name, "command": command, "record_count": len(part)})
+    evidence = {"command": batches[0]["command"]} if len(probes) == 1 else {"batches": batches}
+    return names, records, evidence
+
+
 def replay_compiled_scope(modules, runtime, output, *, expected_types=None, expected_closure=None):
     """Recompile changed modules, then observe full compiler-loaded closure.
 
@@ -271,9 +350,9 @@ def replay_compiled_scope(modules, runtime, output, *, expected_types=None, expe
     # Independent copies prevent a later cache write from mutating this run's
     # own objects. This does not claim their source was rebuilt in this stage.
     for source in original.rglob("*"):
-        if source.is_file() and source.name.endswith((".olean", ".olean.server", ".olean.private", ".ir")):
+        if source.is_file() and source.name.endswith((".olean", ".olean.server", ".olean.private", ".ir", ".ir.sig")):
             relative = source.relative_to(original)
-            name = relative.as_posix().split(".olean", 1)[0].removesuffix(".ir").replace("/", ".")
+            name = relative.as_posix().split(".olean", 1)[0].removesuffix(".ir.sig").removesuffix(".ir").replace("/", ".")
             if name in selected: continue
             require(not source.is_symlink() and source.resolve().is_relative_to(original), "object escapes explicit build root")
             target = objects / relative; target.parent.mkdir(parents=True, exist_ok=True)
@@ -284,8 +363,7 @@ def replay_compiled_scope(modules, runtime, output, *, expected_types=None, expe
     base_env = runtime_environment(runtime)
     # Ask the compiler for actual direct dependencies. Source parsing does not
     # establish import scope and is not used as an authority-bearing closure.
-    dependencies, commands = {}, {}
-    for module in modules:
+    def local_imports(module):
         source = ROOT / (module.replace(".", "/") + ".lean")
         log = output / (module + ".deps.log")
         result = binding._command(Path(runtime["compiler"]), ["--deps", str(source)], ROOT, base_env, log, timeout=60)
@@ -299,24 +377,19 @@ def replay_compiled_scope(modules, runtime, output, *, expected_types=None, expe
             require(len(matches) == 1, "ambient or ambiguous direct dependency")
             if matches[0][0] == "fresh":
                 direct.append(matches[0][1].with_suffix("").as_posix().replace("/", "."))
-        dependencies[module] = set(direct) & selected
-    completed = set()
-    while len(completed) < len(selected):
-        ready = sorted(m for m in selected - completed if dependencies[m] <= completed)
-        require(ready, "cyclic selected source dependency")
-        for module in ready:
-            relative = Path(*module.split("."))
-            target = (objects / relative).with_suffix(".olean")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            source = (ROOT / relative).with_suffix(".lean")
-            result = binding._command(Path(runtime["compiler"]), ["--trust=1", "-j1", "-M4500", "-R", str(ROOT),
-                                      "-o", str(target), str(source)], ROOT, env, output / (module + ".compile.log"))
-            require(result["exit_code"] == 0 and target.is_file(), "fresh selected-source compilation failed: " + module)
-            commands[module] = {**result, "source_sha256": digest(source), "object_sha256": digest(target)}
-            completed.add(module)
-    probe = output / "KernelInventory.lean"
-    text = api.probe(modules) + '\nrun_cmd do\n  let env ← getEnv\n  IO.println ("' + IMPORT_PREFIX + '" ++ (toJson (env.header.moduleNames.map Name.toString)).compress)\n'
-    probe.write_text(text)
+        return direct
+
+    commands = {}
+    for module in selected_build_order(modules, local_imports):
+        relative = Path(*module.split("."))
+        target = (objects / relative).with_suffix(".olean")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        source = (ROOT / relative).with_suffix(".lean")
+        result = binding._command(Path(runtime["compiler"]), ["--trust=1", "-j1", "-M4500", "-R", str(ROOT),
+                                  "-o", str(target), str(source)], ROOT, env, output / (module + ".compile.log"))
+        require(result["exit_code"] == 0 and target.is_file(), "fresh selected-source compilation failed: " + module)
+        commands[module] = {**result, "source_sha256": digest(source), "object_sha256": digest(target)}
+    probes = _kernel_probes(api, modules, output)
     version = output / "version.log"
     version_result = binding._command(Path(runtime["compiler"]), ["--version"], ROOT, env, version, timeout=30)
     require(version_result["exit_code"] == 0 and version.read_text().strip() == runtime["compiler_banner"],
@@ -324,15 +397,10 @@ def replay_compiled_scope(modules, runtime, output, *, expected_types=None, expe
     observations = []
     prior = None
     for phase in ("discovery", "observed"):
-        log = output / (phase + ".kernel.log")
-        result = binding._command(Path(runtime["compiler"]), ["--trust=1", "-j1", "-M4500", str(probe)], ROOT, env, log)
-        require(result["exit_code"] == 0, "explicit compiler kernel inventory failed")
-        lines = log.read_text().splitlines()
-        raw_names = [json.loads(line[len(IMPORT_PREFIX):]) for line in lines if line.startswith(IMPORT_PREFIX)]
-        require(len(raw_names) == 1, "one full compiler module inventory is required")
-        names = raw_names[0]
-        closure = loaded_closure(names, roots, ("PermanssonLean.", "PermanssonResearch."), runtime["compiler_banner"], expected=prior)
-        records = [json.loads(line[len(api.PREFIX):]) for line in lines if line.startswith(api.PREFIX)]
+        names, records, evidence = _observe_kernel_probes(
+            api, binding, Path(runtime["compiler"]), env, modules, probes, phase)
+        closure = loaded_closure(names, roots, ("PermanssonLean.", "PermanssonResearch."),
+                                 runtime["compiler_banner"], expected=prior, include_ir_signatures=True)
         fingerprints = observed_kernel(modules, records)
         if expected_types is not None: require(fingerprints == expected_types, "actual kernel fingerprints changed")
         if phase == "discovery":
@@ -342,7 +410,7 @@ def replay_compiled_scope(modules, runtime, output, *, expected_types=None, expe
         else:
             require(names == observations[0]["modules"] and fingerprints == observations[0]["fingerprints"],
                     "compiler import inventory or types changed between probes")
-        observations.append({"modules": names, "fingerprints": fingerprints, "command": result})
+        observations.append({"modules": names, "fingerprints": fingerprints, **evidence})
     # The observed-phase loaded_closure above already rehashes every imported
     # object after the accepting probe. A third identical hash pass adds no
     # additional execution evidence.
@@ -350,7 +418,9 @@ def replay_compiled_scope(modules, runtime, output, *, expected_types=None, expe
     (output / "compiled_closure.json").write_bytes(canonical(closure["imports"]) + b"\n")
     return {"records": records, "fingerprints": fingerprints, "closure": closure["imports"],
             "closure_sha256": closure["imports_sha256"], "fresh_source_compilations": commands,
-            "probe_source_sha256": digest(probe), "observations": observations,
+            **({"probe_source_sha256": probes[0][2]} if len(probes) == 1 else
+               {"probe_source_hashes": {path.name: pin for _, path, pin in probes}}),
+            "observations": observations,
             "import_trust_level": 1,
             "source_correspondence_scope": "ADDED_OR_MODIFIED_MODULES_FRESHLY_COMPILED; OTHER_IMPORTS_PINNED_PRECOMPILED_DEPENDENCIES",
             "aggregate_enforcement_qualified": False}

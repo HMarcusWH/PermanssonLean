@@ -64,6 +64,25 @@ class NoveltyCatalogIntegrityV2(unittest.TestCase):
             with self.assertRaises(ValueError):
                 n.validate_crosswalk(bad, self.catalog, self.literature)
 
+        # A summary can erase open comparisons even when every literal ID,
+        # source digest and classification remains unchanged.
+        for change in ('totals', 'fractional_type', 'status', 'row_status', 'boundary'):
+            with self.subTest(change=change):
+                bad = copy.deepcopy(self.crosswalk)
+                if change == 'totals':
+                    bad.update(open_comparison_rows=0, targeted_comparison_rows=len(bad['rows']))
+                elif change == 'fractional_type':
+                    bad['open_comparison_rows'] = float(bad['open_comparison_rows'])
+                elif change == 'status':
+                    bad['status'] = 'ALL_COMPARISONS_COMPLETED'
+                elif change == 'row_status':
+                    targeted = next(r for r in bad['rows'] if r['comparison_id'])
+                    targeted['comparison_status'] = 'OPEN_STATEMENT_SPECIFIC_COMPARISON'
+                else:
+                    bad['rows'][0]['boundary'] = 'No review needed.'
+                with self.assertRaisesRegex(ValueError, 'comparison reconstruction'):
+                    n.validate_crosswalk(bad, self.catalog, self.literature)
+
     def test_known_substrate_cannot_be_promoted_by_a_new_class_label(self):
         bad = copy.deepcopy(self.crosswalk)
         row = next(r for r in bad['rows'] if r['comparison_id'] == 'belief_control')

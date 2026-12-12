@@ -72,7 +72,7 @@ def audit(pdf_path, output):
             'pdf_sha256':sha(pdf_path.read_bytes()),'page_count':len(doc),'raster_dpi':100,
             'all_pages_rendered':True,'pages':pages,'fonts':list(fonts.values()),
             'all_fonts_embedded':all(f['embedded'] for f in fonts.values()),
-            'text_outside_page':overflow,'links':links,
+            'text_outside_page':overflow,'links':links,'links_checked':len(links),
             'invalid_link_count':sum(not l['valid'] for l in links),
             'external_link_contents_verified':False,
             'contact_sheets':contact,'human_visual_inspection_record':None,

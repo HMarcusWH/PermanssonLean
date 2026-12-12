@@ -119,6 +119,17 @@ class ClockMarginTests(unittest.TestCase):
             self.assertIn("mixB0_identity", source)
             self.assertIn("domain_boundsD", source)
             self.assertIn("actual_killed_enclosure" if kind == "killed" else "actual_endpoint_enclosure", source)
+            if kind == "killed":
+                self.assertNotIn("Matrix.one_mulVec g", source)
+            else:
+                lines = source.splitlines()
+                score = next(line for line in lines if line.startswith("noncomputable def g "))
+                for alias in "BJCD":
+                    with self.subTest(kind=kind, role=alias):
+                        value = f"v{alias}0"
+                        self.assertIn(score.replace("def g ", f"def {value} "), lines)
+                        self.assertIn(f"private theorem values{alias}0 : ((typedMatrix w{alias})^0).mulVec g = {value} := by\n"
+                                      "  rw [pow_zero]; exact Matrix.one_mulVec g\n", source)
             self.assertNotIn("sorry", source)
             self.assertNotIn("native_decide", source)
             self.assertEqual(meta["native_lean"], "NOT_EXECUTED")

@@ -37,7 +37,7 @@ def object_version(path, banner):
     return {"version": version, "compiler_commit": commit}
 
 
-def loaded_closure(names, roots, own_prefixes, banner, *, expected=None):
+def loaded_closure(names, roots, own_prefixes, banner, *, expected=None, include_ir_signatures=False):
     """Resolve an actual compiler inventory with no ambient/shadow path fallback."""
     legacy.require(type(names) is list and 0 < len(names) <= 20000
                    and len(names) == len(set(names))
@@ -49,6 +49,13 @@ def loaded_closure(names, roots, own_prefixes, banner, *, expected=None):
     legacy.require(len({str(p) for p in frozen.values()}) == len(frozen)
                    and all(p.is_dir() for p in frozen.values()), "duplicate or missing import root")
     imports = legacy.objects(names, frozen, own_prefixes)
+    # Lean 4.34 also maps .ir.sig files. Historical provider inventories
+    # retain their original four-part format and exact recorded digests.
+    if include_ir_signatures:
+        for row in imports.values():
+            path = (frozen[row["root"]] / row["path"]).with_suffix(".ir.sig")
+            if path.exists() or path.is_symlink():
+                row["files"][".ir.sig"] = legacy.sha(path)
     if expected is not None:
         legacy.require(imports == expected, "loaded object bytes differ from selected inventory")
     for row in imports.values():

@@ -81,6 +81,11 @@ class RegisteredGraphV2Tests(unittest.TestCase):
         self.assertEqual(selected.declarations[-1], "PermanssonResearch.ApplicationBridge.ReifiedCompositionV2.checked_graph")
         self.assertIn(b"actual_marked_margin_transport", selected.source)
         self.assertIn(b"actual_complete_domain_margin", selected.source)
+        self.assertEqual(selected.source.count(b"  rw [pow_zero]; exact Matrix.one_mulVec g\n"), 4)
+        self.assertIn(selected.source, selected.audit)
+        self.assertTrue(selected.mutation.startswith(selected.source))
+        self.assertEqual(selected.mutation.splitlines()[selected.mutation_line - 1],
+                         b"  exact " + selected.declarations[0].encode())
         self.assertEqual(receipt["status"]["lean_execution"], "NOT_EXECUTED")
 
     def test_graph_retains_interval_status_of_its_common_clock_child(self):

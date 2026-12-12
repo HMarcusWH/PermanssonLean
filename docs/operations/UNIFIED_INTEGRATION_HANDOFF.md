@@ -105,10 +105,22 @@ python -B -m verification.research.unified_integration_qualification run \
   --output /absolute/external/path/local-qualification
 ```
 
+Build both roots first. Ensure every pinned dependency has its actual object
+directory. With a selective Mathlib cache, run `lake build Cli` if that
+dependency was absent. Use the same verified Lean and Python installations
+for the freeze and replay. Read `qualification.json` even after a zero exit.
+Require the all-phase result, five passing observations, the exact selected
+methods and `local_complete=true`. External gates keep `release_complete=false`.
+
 The freeze compiles the changed theorem modules into a separate object tree,
 imports their actual declarations, records elaborated types and transitive
 axioms, and binds the exact compiler, shared libraries and loaded module
-closure. Execution checks both roots and the complete selected method vectors.
+closure. Scheduling follows local imports through precompiled intermediates.
+Current receiver inventories include Lean IR signature files when present.
+Recreate older freezes and expected policies before replay with this verifier.
+Historical provider inventory formats and pins remain unchanged.
+
+Execution checks both roots and the complete selected method vectors.
 The source seal and reports live outside the source checkout, avoiding a
 self-referential commit identity. The runtime binds the Python launcher path
 separately from its resolved binary hash, records both Python prefixes and the
@@ -125,6 +137,27 @@ candidate distribution metadata. It tests Python 3.12 and 3.13, both the direct
 wheel and normalized-sdist wheel, installed resource completeness, the full
 application suite, all literal examples and exact emitted receiving subjects.
 All dependencies come from an explicitly provisioned hash-locked wheelhouse.
+
+Choose a fresh output directory with **no Git checkout among its ancestors**.
+The metadata overlay rejects even a sibling directory inside a larger checkout.
+The orchestrator needs pip and the locked build and test dependencies, including
+packaging. The builder uses the selected CPython's offline ensurepip so the
+unchanged PR155 runner can invoke pip. Consumer environments remain pip-free.
+Compare both source and installed discovery against the exact application
+method list in `qualification_scope.v2.json`.
+
+Keep the following two compiler checks separate.
+
+- The installed qualifier binds each registered generated subject after all
+  four artifact routes agree. It compiles the positive instance, audits the
+  declarations and requires rejection of an added false conclusion. The
+  subject receipt records direct imported objects.
+- The [foundation replay](../../verification/research/math_foundation_replay_v2.py)
+  checks eight specific fixtures with a positive instance, an exact-negation
+  witness and a semantic mutation. Run it separately from the repository root
+  with `python -B -m verification.research.math_foundation_replay_v2 --repo . --compiler "$COMPILER" --output "$OUT/foundation"`.
+  Check the source hashes for each claimed correspondence. Additional literal
+  semantic or transitive-closure claims require their own evidence.
 
 For diagnosing installed artifacts before the full historical and receiving
 proof gates are available, `verification.research.unified_installed_observation`

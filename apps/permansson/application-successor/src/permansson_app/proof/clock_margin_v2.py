@@ -72,7 +72,9 @@ def emit_source(raw, evidence):
                         "  " + body, "  " + cases("y") + numeric]
             else:
                 if k == 0:
-                    body = f"simp [{v}, g]"
+                    # The two unapplied score functions have definitionally
+                    # equal bodies. Check that equality when applying the identity.
+                    body = "rw [pow_zero]; exact Matrix.one_mulVec g"
                 else:
                     body = (f"rw [pow_succ' (typedMatrix w{alias}) {k-1}, ← Matrix.mulVec_mulVec, values{alias}{k-1}]\n"
                             f"  funext y\n  {cases('y')}norm_num [typedMatrix, w{alias}, {v}, v{alias}{k-1}, "

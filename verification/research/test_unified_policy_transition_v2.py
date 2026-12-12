@@ -6,6 +6,7 @@ from pathlib import Path
 import stat
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from verification.research import unified_policy_transition_v2 as p
@@ -112,6 +113,68 @@ class UnifiedPolicyTransition(unittest.TestCase):
                 bad = self.archive(**kwargs)
                 with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                     p.unpack_verified_artifact(bad, root / str(index), expected_digest=q.sha(bad))
+            self.check_export_bounds(root)
+
+    def check_export_bounds(self, root):
+        def fixture(name):
+            folder = root / name
+            nested = folder / "route" / "suite"
+            nested.mkdir(parents=True)
+            (folder / "qualification.json").write_bytes(b'{"source":{}}\n')
+            for log in ("a.log", "b.log"):
+                (nested / log).write_bytes(b"fixture\n")
+            return folder
+
+        # Three files share two directory entries. The sixth entry is the
+        # generated inventory, whose actual JSON bytes also count at intake.
+        original = fixture("original")
+        expected = p.export_evidence(original, {})
+        delivery = original / "delivery"
+        size = sum(path.stat().st_size for path in delivery.rglob("*") if path.is_file())
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w") as archive:
+            for path in sorted(delivery.rglob("*")):
+                archive.write(path, path.relative_to(delivery).as_posix())
+            self.assertEqual(len(archive.infolist()), 6)
+        raw = stream.getvalue()
+        with patch.multiple(p, MAX_ARTIFACT_MEMBERS=6, MAX_EXPANDED_BYTES=size):
+            self.assertEqual(p.export_evidence(fixture("exact"), {}), expected)
+            self.assertEqual(p.unpack_verified_artifact(raw, root / "exact-intake",
+                                                       expected_digest=q.sha(raw)), expected)
+        for label, members, budget in (("directory", 5, size), ("inventory", 6, size - 1)):
+            folder = fixture(label)
+            with self.subTest(label=label), patch.multiple(p, MAX_ARTIFACT_MEMBERS=members,
+                                                          MAX_EXPANDED_BYTES=budget):
+                with self.assertRaises(ValueError):
+                    p.export_evidence(folder, {})
+                self.assertFalse((folder / "delivery").exists())
+                with self.assertRaises(ValueError):
+                    p.unpack_verified_artifact(raw, root / (label + "-intake"), expected_digest=q.sha(raw))
+        reserved = fixture("reserved")
+        # A compressible member can exceed the per-file limit while leaving
+        # the aggregate expanded size and the archive itself within budget.
+        bounded = fixture("single-file")
+        (bounded / "route" / "suite" / "a.log").write_bytes(b"x" * 4096)
+        with patch.object(p, "MAX_EVIDENCE_FILE_BYTES", 4096):
+            manifest = p.export_evidence(bounded, {})
+            archive_bytes = io.BytesIO()
+            with zipfile.ZipFile(archive_bytes, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                for path in sorted((bounded / "delivery").rglob("*")):
+                    archive.write(path, path.relative_to(bounded / "delivery").as_posix())
+            payload = archive_bytes.getvalue()
+            self.assertLess(len(payload), 4095)
+            self.assertEqual(p.unpack_verified_artifact(payload, root / "bounded",
+                                                       expected_digest=q.sha(payload)), manifest)
+        with patch.object(p, "MAX_EVIDENCE_FILE_BYTES", 4095):
+            with self.assertRaisesRegex(ValueError, "oversized evidence member"):
+                p.unpack_verified_artifact(payload, root / "too-big", expected_digest=q.sha(payload))
+            self.assertFalse((root / "too-big").exists())
+        (reserved / "artifact_inventory.v2.json").write_bytes(b"preexisting")
+        with self.assertRaisesRegex(ValueError, "reserved"):
+            p.export_evidence(reserved, {})
+        self.assertFalse((reserved / "delivery").exists())
+        with self.assertRaisesRegex(ValueError, "must be new"):
+            p.export_evidence(original, {})
 
 
 if __name__ == "__main__": unittest.main()

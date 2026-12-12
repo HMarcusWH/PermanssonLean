@@ -245,7 +245,8 @@ class SubjectBindingV2Tests(unittest.TestCase):
                 binding.semantic_rejection(code, log, selected)
         # A genuine expected error cannot conceal a later resource or loader failure.
         for fault in (b"memory_exception", b"excessive memory", b"stack overflow",
-                      b"maximum recursion depth", b"invalid header", b"failed to load object"):
+                      b"maximum recursion depth", b"invalid header", b"failed to load object",
+                      b"failed to read file 'Dependency.olean.private'"):
             with self.subTest(fault=fault), self.assertRaises(AppError):
                 binding.semantic_rejection(1, artifacts["negative.log"] + b"\n" + fault, selected)
         bad = deepcopy(artifacts)
@@ -262,6 +263,24 @@ class SubjectBindingV2Tests(unittest.TestCase):
                 execution.run_local(DESCRIPTOR, repo, Path(work) / "missing/lean", output,
                                     head="1" * 40, tree="2" * 40, compiler_sha256="3" * 64)
             self.assertFalse(output.exists())
+
+            # Pin synchronous elaboration and Lean's internal -M4500 for every
+            # control. Check the unchanged OS caps and recorded stack bound.
+            for role, filename in (("positive", "Instance.lean"), ("audit", "Audit.lean"),
+                                   ("negative", "Mutation.lean")):
+                with self.subTest(role=role), patch.object(execution.subprocess, "Popen") as start, \
+                        patch.object(execution.os, "killpg", create=True):
+                    start.return_value.wait.return_value = 0
+                    args = execution._control_args(role, Path(filename))
+                    result = execution._command(Path("/fixture/lean"), args, repo, {}, repo / (role + ".log"))
+                    self.assertEqual(args, ["-j1", "-M4500", "-DElab.async=false", filename])
+                    actual = start.call_args.args[0]
+                    expected = [str(Path("/fixture/lean")), "-s65536", *args]
+                    self.assertIn("--as=8589934592:8589934592", actual)
+                    self.assertIn("--cpu=450:450", actual)
+                    self.assertIn("--fsize=4194304:4194304", actual)
+                    self.assertEqual(actual[-len(expected):], expected)
+                    self.assertEqual(result["argv_sha256"], execution.digest(canonical_bytes(expected)))
 
     def test_I03_D04_dropped_premise_type_wrong_universe_and_axiom(self):
         selected, artifacts, expected = fixture()
@@ -291,6 +310,34 @@ class SubjectBindingV2Tests(unittest.TestCase):
         meta["enforcement"] = "aggregate_cgroup_qualified"
         with self.assertRaises(AppError):
             execution.assess({**artifacts, "Execution.json": canonical_bytes(meta)}, selected, expected)
+
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work).resolve()
+            compiler, project = root / "lean", root / "project"
+            compiler.mkdir()
+            project.mkdir()
+            init, other, shadow = compiler / "Init.olean", project / "Example.olean", project / "Init.olean"
+            for path in (init, other, shadow):
+                path.write_bytes(b"fixture")
+
+            def inventory(*paths):
+                raw = "".join(str(path) + "\n" for path in paths).encode()
+                return execution._objects(raw, (project,), compiler)
+
+            # Lean 4.34 --deps reports the implicit Init twice before explicit imports.
+            snapshot = inventory(init, init, other)
+            self.assertEqual(snapshot, inventory(init, other))
+            self.assertEqual([r["resolved_path"] for r in json.loads(snapshot)["objects"]],
+                             [str(init), str(other)])
+            for paths in ((init, init, init, other), (other, init, init), (init, init, other, other),
+                          (other, other), (shadow, shadow, other), (init, compiler / ".." / "lean" / init.name)):
+                with self.subTest(paths=paths), self.assertRaises(AppError):
+                    inventory(*paths)
+            init.write_bytes(b"changed")
+            self.assertNotEqual(snapshot, inventory(init, init, other))
+            init.unlink()
+            with self.assertRaises(FileNotFoundError):
+                inventory(init, init, other)
 
     def test_atomic_publication_does_not_replace_existing_directory(self):
         with tempfile.TemporaryDirectory() as work:

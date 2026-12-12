@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -188,6 +189,67 @@ class OperationalPlanControls(unittest.TestCase):
         self.assertFalse((self.root / "execution/ct-interval-v2--independent/receipt.json").exists())
         self.assertTrue((self.root / "execution/ct-interval-v2--independent/failure.json").is_file())
 
+        # A late write failure must not leak a receipt, policy or usable evidence.
+        original_write = Path.write_bytes
+        def fail_log(target, data):
+            if target.name == "observation.log":
+                raise OSError("injected observation log write failure")
+            return original_write(target, data)
+        for prepare in (False, True):
+            output = self.root / ("failed-prepare" if prepare else "failed-execution")
+            with self.subTest(prepare=prepare), patch.object(Path, "write_bytes", fail_log), \
+                 patch.object(q, "source_snapshot", return_value=frozen.data()["source"]), \
+                 patch.object(op, "_candidate_observation", return_value=(event, None)):
+                evidence, report = op.execute_plan(frozen, plan, output, prepare=prepare)
+                self.assertEqual(report["jobs"][key]["status"], "EXECUTION_FAILED")
+                self.assertIn("injected observation", report["jobs"][key]["reason"])
+                self.assertEqual(evidence, {})
+                if prepare:
+                    self.assertEqual(json.loads((output / "prepared_policies.json").read_bytes()), {})
+                self.assertFalse((output / "ct-interval-v2--independent/receipt.json").exists())
+
+        # Large literal inventories must remain intact outside the wire envelope.
+        full = {"closure": {"imports": {"Fixture": "x" * (q.authority.MAX_BYTES + 1)}},
+                "instance": {}, "fresh_source_compilations": {}}
+        binding = op._instance_evidence(self.root, full)
+        self.assertLess(len(binding), q.authority.MAX_BYTES)
+        path = self.root / "instance-evidence.json"
+        self.assertEqual(path.read_bytes(), q.encoded(full) + b"\n")
+        self.assertEqual(json.loads(binding)["files"], {path.name: q.digest(path.read_bytes())})
+        with self.assertRaises(FileExistsError):
+            op._instance_evidence(self.root, full)
+        with patch.object(Path, "read_bytes", return_value=b"changed"), self.assertRaisesRegex(
+                ValueError, "detached instance evidence differs"):
+            op._instance_evidence(output, full)
+
+        # A detached historical replay can exceed the 1 MiB wire limit.
+        # Its complete on-disk contents must still equal the live observation.
+        observed = {"operation": "signed-gram", "fixture": "x" * (q.authority.MAX_BYTES + 1)}
+        path = self.root / "replay/result.v2.json"
+        path.parent.mkdir()
+        path.write_bytes(q.encoded(observed) + b"\n")
+        binding = op._replay_evidence(self.root, observed)
+        self.assertLess(len(binding), q.authority.MAX_BYTES)
+        self.assertEqual(json.loads(binding)["files"]["replay/result.v2.json"], q.digest(path.read_bytes()))
+        path.write_bytes(q.encoded(observed))
+        with self.assertRaisesRegex(ValueError, "detached replay result differs"):
+            op._replay_evidence(self.root, observed)
+
+        # The independent probe supplies actual level names for the pinned
+        # OPICA declarations. Never infer them from the old seven-field audit.
+        row = {"declaration": "Fixture.poly", "type": "type", "proof": "proof",
+               "axioms": ["propext"], "universes": ["u", "v"]}
+        expected = [{"declaration": row["declaration"], "type_sha256": q.digest(b"type"),
+                     "proof_sha256": q.digest(b"proof"), "axioms": row["axioms"]}]
+        def export(record):
+            return op._opica_exports("XCOMP_OPICA " + json.dumps(record), expected)
+        self.assertEqual(export(row), [row])
+        for bad in (dict(row, declaration="Fixture.other"), dict(row, type="changed"),
+                    dict(row, proof="changed"), dict(row, axioms=[]), dict(row, universes=None),
+                    dict(row, universes=["u", "u"]), {k: v for k, v in row.items() if k != "universes"}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                export(bad)
+
     def test_changed_plan_is_rejected_before_adapter(self):
         key = "ct-interval-v2:independent"
         plan = self.plan({key: {"adapter": "receiver_candidate", "request": self.pinned("request")}})
@@ -289,6 +351,24 @@ class OperationalCliControls(unittest.TestCase):
                         "--output", str(root / "output")])
             self.assertEqual(freeze.call_args.kwargs["policies"], {})
             self.assertEqual(freeze.call_args.kwargs["provider_roots"], {"E1": root / "provider"})
+
+            # Exercise __main__ with a real operational plan. An in-process
+            # call to q.main alone misses duplicate FrozenSelection classes.
+            plan_path = root / "wire-plan.json"
+            plan_path.write_bytes(q.encoded({"format": op.FORMAT, "jobs": {}}))
+            plan = op.load_plan(plan_path, selected=["wire-v2"], catalog=q.load_catalog())
+            selection = q.freeze(tuples=["wire-v2"], execution_plan=op.plan_binding(plan))
+            argv = [str(q.__file__), "--mode", "candidate", "--tuple", "wire-v2",
+                    "--execution-plan", str(plan_path), "--prepare-policies",
+                    "--output", str(root / "cli")]
+            with patch.object(sys, "argv", argv), patch.object(q, "freeze", return_value=selection), \
+                 patch("sys.stdout", new_callable=io.StringIO), self.assertRaises(SystemExit) as result:
+                runpy.run_path(str(q.__file__), run_name="__main__")
+            self.assertEqual(result.exception.code, 0)
+            prepared = json.loads((root / "cli/preparation/execution.json").read_bytes())
+            self.assertTrue(prepared["preparation_only"])
+            self.assertEqual(prepared["selection_sha256"], selection.identity)
+            self.assertFalse(prepared["release_authorized"])
 
     def test_output_inside_source_and_duplicate_roots_rejected(self):
         with self.assertRaisesRegex(ValueError, "outside receiver source"):

@@ -1,6 +1,6 @@
 # Primary-source comparison for the unified candidate
 
-This is a statement-level comparison record with explicit open entries. It contains no accepted priority claims. The catalog preserves 147 numbered manuscript items (including 51 theorems, 40 propositions, 16 lemmas, 6 corollaries, 15 definitions, 17 examples, one counterexample and one construction), 24 formal-core interpretations, the separate 56 case/claim entries, the 16 newly written manuscript items under their own namespace, and all newly discovered source declarations. The new manuscript items retain their actual definition, proposition, example or counterexample kinds; they are not counted as sixteen new theorems. Source declarations are lexical entries until a separately authenticated kernel type receipt is attached.
+This is a statement-level comparison record with explicit open entries. It contains no accepted priority claims. The catalog preserves 147 numbered manuscript items (including 51 theorems, 40 propositions, 16 lemmas, 6 corollaries, 15 definitions, 17 examples, one counterexample and one construction), 24 formal-core interpretations, the separate 56 case/claim entries, 18 new manuscript items in their own namespace, and 186 candidate source declarations. The 18 additions comprise 11 propositions, four examples, two definitions and one counterexample. Source declarations are lexical entries until a separately authenticated kernel type receipt is attached.
 
 ## Comparisons actually supported by inspected primary passages
 
@@ -15,6 +15,25 @@ The raw primary PDFs are not redistributed. Their URLs and retrieved byte digest
 ## Historical reconciliations
 
 The catalogue retains five earlier-edition comparison gaps and three incomplete guide reconciliations as eight open rows, with precise source families and clause references. The separate completion-interval wording clarification remains preserved rather than treated as a general distance theorem. Availability of v0.1.3, v0.1.6 or v0.1.7 files does not establish an exhaustive comparison of their complete hypotheses, examples and exclusions. These outstanding semantic reviews are not replaced by parser success.
+
+### Chapter 27 uses a variant of the stochastic witness
+
+The [earlier Theorem 7.3](../../paper/Permansson_Regimes_Strategic_Dynamics_Beyond_Equilibrium_v0.1.8_SUBMISSION_FINAL_2026-09-23.tex)
+sets the action to 1 and takes the limsup of time-averaged expected world coordinates.
+The [retained example in §27.2](../../paper2/next-edition-candidate/sections/C27.tex)
+sets the action to 0 and measures the probability of world 1 after the first transition.
+
+| Protocol | Baseline in B | Treated value in B | Absolute change in A | Absolute change in B |
+| --- | ---: | ---: | ---: | ---: |
+| Theorem 7.3 | 1/2 | 1 | 0 | 1/2 |
+| Chapter 27 variant | 1/2 | 0 | 0 | 1/2 |
+
+In A the world ignores the action. In B it copies the action, so the two
+protocols move the outcome in opposite directions. Each establishes the
+existence of a separation with the same absolute gap. A literal reproduction
+must preserve both the intervention and the property map. Include this
+clarification with the retained chapter at editorial review. The historical
+texts and independent review dispositions remain unchanged.
 
 ## Update procedure
 
