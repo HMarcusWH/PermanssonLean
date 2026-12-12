@@ -16,7 +16,11 @@ The second edition brings the original generated-regime and constitution framewo
 | [Checksums](v2.0.1/SHA256SUMS) | SHA-256 of the three assets and seven reviewed index copies |
 | [BibTeX citation](v2.0.1/CITATION.bib) | Edition-specific citation |
 
-**Subsequent research candidate:** [Approximate equilibrium and regime transport v0.1.0](addenda/approximate-equilibrium-v0.1.0/README.md) adds research-only regret, discounted-residual and finite-prefix transport certificates. It does not revise the pinned v2.0.1 manuscript, v1.1.1 guide or application release; its proof candidates require exact-revision verification.
+**After the reviewed edition.** The [December candidate](next-edition-candidate/README.md)
+retains the November material. Use the [chapter map](../docs/UNIFIED_INTEGRATION.md#read-the-new-chapters)
+for chapters 32–37 and [Volume G](../docs/reference/next-edition-candidate/unified_volume.md)
+for worked examples. The [approximate-equilibrium addendum](addenda/approximate-equilibrium-v0.1.0/README.md)
+remains available under its own source pin.
 
 
 ## Reading routes

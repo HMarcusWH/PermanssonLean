@@ -1,33 +1,44 @@
 # Documentation index
 
-[Repository home](../README.md) · [Current getting started](paper2/GETTING_STARTED.md) · [Current glossary](paper2/GLOSSARY.md)
-
-## Current manuscript and source documentation — v2.0.1
-
-The [reviewed second-edition manuscript](../paper2/README.md) is the current integrated exposition. Its [documentation index](paper2/README.md) leads to the [47-destination mathematical map](paper2/MATHEMATICAL_CROSSWALK.md), [earlier-paper concordance](paper2/EARLIER_PAPER_CONCORDANCE.md), [guide-to-paper map](paper2/GUIDE_TO_PAPER.md), [current residual status](paper2/RESIDUAL_STATUS.md), [correction/compatibility note](paper2/COMPATIBILITY_AND_CORRECTIONS.md) and [application compatibility](paper2/APPLICATION_COMPATIBILITY.md).
-
-Use the [publication manifest](../paper2/v2.0.1/PUBLICATION_MANIFEST.json) for the exact assets and identity, [version lineage](paper2/VERSION_LINEAGE.md) for historical document roles, and [documentation review](paper2/DOCUMENTATION_REVIEW.md) for checks performed on this documentation change. All source and acceptance qualifications remain explicit.
-
-**Subsequent research candidate:** [Approximate equilibrium and regime transport v0.1.0](../paper2/addenda/approximate-equilibrium-v0.1.0/README.md) adds research-only regret, discounted-residual and finite-prefix transport certificates. It does not revise the pinned v2.0.1 manuscript, v1.1.1 guide or application release; its proof candidates require exact-revision verification.
-
-
-## Complete mathematical reference (proofread v1.1.1)
-
-The [full PDF](reference/Permansson_Mathematical_Reference_Guide_v1.1.1.pdf), [editable source](reference/Permansson_Mathematical_Reference_Guide_v1.1.1.md), [module guide](reference/README.md), [46-chapter source map](reference/CHAPTER_SOURCE_CROSSWALK.md), [56-case routes](reference/CASE_SOURCE_CROSSWALK.md) and [all tracked-file/module manifest](reference/MODULE_MANIFEST_v1.1.1.json) provide an integrated, source-pinned reading path. Exact citations and suggested family navigation are deliberately distinct. The guide does not change the independent certification decisions.
+[Repository home](../README.md) · [Glossary](paper2/GLOSSARY.md) · [Version lineage](paper2/VERSION_LINEAGE.md) · [Operations](operations/README.md)
 
 ## Choose a reading path
 
-**Reader:** start with the [current manuscript](../paper2/README.md), [reading routes](paper2/GETTING_STARTED.md) and [current glossary](paper2/GLOSSARY.md). Reading the PDF needs no installation. Use the [original paper guide](../paper/README.md) for the frozen v0.1.8 edition.
+| I want to… | Start here | Then check |
+|---|---|---|
+| Understand what distinguishes GR from PR | [An oscillating system and an intervention](PROOF_GUIDE.md#follow-a-core-proof) | [Reviewed definitions](paper2/GLOSSARY.md) and [formalization ledger](FORMALIZATION_MAP.md) |
+| Read the December changes | [Unified integration map](UNIFIED_INTEGRATION.md) | [Chapters 32–37](../paper2/next-edition-candidate/README.md) and [Volume G](reference/next-edition-candidate/unified_volume.md) |
+| Calculate a result and test a changed input | [Candidate walkthrough](APPLICATION_WALKTHROUGH.md) | [20 profiles and examples](UNIFIED_INTEGRATION.md#select-a-candidate-profile) and [proof guide](PROOF_GUIDE.md#trace-a-calculation-to-the-theorem) |
+| Use the published application | [Installation and quick start](../apps/permansson/application-successor/README.md#quick-start) | [26 numeric profiles](../apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md) and [reviewer guide](../apps/permansson/application-successor/docs/REVIEWER_GUIDE.md) |
+| Replay a native finite proof | [C10 intervention](../apps/permansson/closure-successor/README.md) or [C11 stationary families](../apps/permansson/closure-successor-c11/README.md) | [Supported inputs and evidence](paper2/APPLICATION_COMPATIBILITY.md#native-c10-and-c11) |
+| Validate an application report | [Setup and first example](GETTING_STARTED.md) | [Seven fixtures](../application/examples/README.md), [standard](../application/APPLICATION_STANDARD.md) and [validator](../application/validator/README.md) |
+| Build or review mathematics | [Proof guide](PROOF_GUIDE.md) and [Lean builds](RESEARCH_BUILD.md) | [Generalized dynamics](research/GENERALIZED_DYNAMICS_CROSSWALK.md), [uniqueness](research/UNIQUENESS_CROSSWALK.md) and [remaining obligations](UNIFIED_INTEGRATION.md#what-remains-to-verify) |
+| Reproduce, operate or contribute | [Checkout verification](VERIFYING_A_CHECKOUT.md) | [Integration handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md), [workflow history](operations/README.md) and [contribution rules](../CONTRIBUTING.md) |
 
-**Application-report author:** identify the applicable contract through [application compatibility](paper2/APPLICATION_COMPATIBILITY.md). For the historical reporting standard, follow the preserved [setup and first example](GETTING_STARTED.md), [seven fixtures](../application/examples/README.md) and [canonical standard](../application/APPLICATION_STANDARD.md). Contract validation and empirical identification remain separate.
+## Current manuscript and source documentation — v2.0.1
 
-**Proof-replay user:** consult the native [C10 six-state](../apps/permansson/closure-successor/README.md) or [C11 finite stationary-family](../apps/permansson/closure-successor-c11/README.md) routes, or the [successor application's guide](../apps/permansson/application-successor/README.md). Their supported objects, compiler evidence and output fields retain their own scope.
+The [reviewed November manuscript](../paper2/README.md) has its own
+[publication manifest](../paper2/v2.0.1/PUBLICATION_MANIFEST.json).
+Use its [reading routes](paper2/GETTING_STARTED.md), [section map](paper2/MATHEMATICAL_CROSSWALK.md),
+[earlier-paper concordance](paper2/EARLIER_PAPER_CONCORDANCE.md),
+[corrections](paper2/COMPATIBILITY_AND_CORRECTIONS.md), [application map](paper2/APPLICATION_COMPATIBILITY.md)
+and [residual ledger](paper2/RESIDUAL_STATUS.md) for that edition.
 
-**Proof reviewer or research mathematician:** use the [current mathematical crosswalk](paper2/MATHEMATICAL_CROSSWALK.md), [residual status](paper2/RESIDUAL_STATUS.md) and [research build guide](RESEARCH_BUILD.md). The [original v0.1.8 ledger](FORMALIZATION_MAP.md#source-to-lean-theorem-and-definition-ledger), [Lean provenance](../verification/lean/README.md), [dated integration index](V020_IMPLEMENTATION_INDEX.md) and [closure scope records](../research/paper_closures/README.md) keep their historical authority; the current maps explain later source routes and the remaining reconciliation requirements.
+Subsequent work includes [approximate equilibrium](../paper2/addenda/approximate-equilibrium-v0.1.0/README.md),
+[generalized dynamics](../paper2/addenda/generalized-dynamics-candidate/README.md)
+and the [December integration candidate](UNIFIED_INTEGRATION.md).
+For the frozen original, see the [v0.1.8 paper](../paper/README.md) and
+[historical glossary](GLOSSARY.md).
 
-**Reproducer or contributor:** follow [current reproduction](paper2/VERIFICATION.md) and [contribution routes](paper2/GETTING_STARTED.md#contribute-to-the-current-documentation), alongside the preserved [contribution requirements](../CONTRIBUTING.md). Choose the operation corresponding to the claim being checked and record its actual source and result.
+## Complete mathematical reference (proofread v1.1.1)
 
-**Repository operator:** use the [current operations index](operations/README.md) for the owner-engineering archive policy, installed workflow profile and the distinction between executed CI, live branch enforcement and independent acceptance. It routes older PR #113 instructions to their dated source and current successors.
+Use the [46-chapter guide](reference/README.md), its [PDF](reference/Permansson_Mathematical_Reference_Guide_v1.1.1.pdf)
+or [editable source](reference/Permansson_Mathematical_Reference_Guide_v1.1.1.md)
+with the [chapter-to-source map](reference/CHAPTER_SOURCE_CROSSWALK.md),
+[guide-to-paper map](paper2/GUIDE_TO_PAPER.md), [56 case routes](reference/CASE_SOURCE_CROSSWALK.md)
+and [pinned inventory](reference/MODULE_MANIFEST_v1.1.1.json). For the extended
+54-chapter candidate, use the [new guide](reference/next-edition-candidate/README.md)
+and [its source catalog](reference/next-edition-candidate/source_catalog.json).
 
 ## Reference map
 
@@ -43,7 +54,7 @@ The [full PDF](reference/Permansson_Mathematical_Reference_Guide_v1.1.1.pdf), [e
 | [Future theory roadmap](FUTURE_THEORY_ROADMAP.md) | Which directions are research, not v0.1.8 results? |
 | [v0.2.0 mathematical integration contract](PERMANSSON_V020_MATHEMATICAL_INTEGRATION_SPEC.md) | Full new equations, hypotheses, proofs-to-build, Lean targets, counterexamples and release conditions |
 | [Next-generation research architecture](PERMANSSON_RESEARCH_ARCHITECTURE.md) | How are lanes A/B/C/D specified, wired, proved and independently tested? |
-| [Research library build guide](RESEARCH_BUILD.md) | Current manuscript source inventory and separate build routes, followed by preserved October 19 and earlier compiler/CI checkpoints |
+| [Research library build guide](RESEARCH_BUILD.md) | December source coverage, manuscript pin and earlier compiler checkpoints |
 | [Current operations index](operations/README.md) | Current 26-workflow owner-engineering profile, historical 25-workflow handoffs, inactive 30-workflow proposal, observed CI and separate enforcement/review boundaries |
 | [C10 v0.1.0 proof-replay application](../apps/permansson/closure-successor/README.md) | Frozen six-state model only; exact arithmetic and real Lean replay, with unreconciled draft status metadata |
 | [C11 v0.2.0 proof-replay application](../apps/permansson/closure-successor-c11/README.md) | Reified 1–6-state rational stationary families; not a strategic or empirical certificate |
@@ -82,4 +93,4 @@ The v0.1.7 sketch and historical PASS reports remain unchanged as records of the
 own stages. They do not redefine the frozen v0.1.8 paper, a later application contract,
 or the current manuscript. The [version-lineage page](paper2/VERSION_LINEAGE.md) identifies the date and role of each preserved roadmap or contract.
 
-The [September documentation review](DOCUMENTATION_REVIEW.md) retains its historical usability findings. The [current documentation review](paper2/DOCUMENTATION_REVIEW.md) records the v2.0.1 publication/navigation change and its actual checks.
+The [September documentation review](DOCUMENTATION_REVIEW.md) retains its historical usability findings. The [November documentation review](paper2/DOCUMENTATION_REVIEW.md) records the v2.0.1 publication/navigation change and its actual checks.
