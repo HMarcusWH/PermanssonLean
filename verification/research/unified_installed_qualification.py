@@ -425,8 +425,14 @@ print(json.dumps({'subject_sha256':selected.subject_sha256,'goal_sha256':selecte
 
 def fresh_environment(python, folder, app, wheelhouse, *, builder=False):
     env = safe_environment(wheelhouse)
-    run_bounded([python, "-I", "-m", "venv", "--without-pip", folder], cwd=folder.parent, env=env)
+    # PR155 runs under the builder and calls sys.executable -Im pip --python.
+    # Seed only that venv via CPython's offline ensurepip. Consumer venvs
+    # continue to use the orchestrator for all installation operations.
+    options = [] if builder else ["--without-pip"]
+    run_bounded([python, "-I", "-m", "venv", *options, folder], cwd=folder.parent, env=env)
     vpy = folder / "bin/python"
+    if builder:
+        run_bounded([vpy, "-Im", "pip", "--version"], cwd=folder.parent, env=env)
     locks = [app / "requirements-test.lock", app / "requirements-build.lock"]
     for lock in locks:
         run_bounded([sys.executable, "-I", "-m", "pip", "--python", vpy, "install", "--no-index",
@@ -499,11 +505,18 @@ def run_suite(python, app, folder, repo, *, installed_prefix=None):
     return decode(output.read_bytes())
 
 
-def validate_suite(source, installed):
+def validate_suite(source, installed, *, repo=ROOT):
+    # Comparing two discoveries alone misses the same omission in both runs.
+    # Bind each discovery to the application methods selected at this source.
+    from verification.research.unified_integration_qualification import exact_methods
+    expected = decode((repo / AREA / "qualification_scope.v2.json").read_bytes())["test_methods"]["application"]
     need(type(source) is dict and type(installed) is dict and not source["excluded"] and
          installed["excluded"] == [VERSION_TEST] and
-         set(source["discovered"]) == set(installed["discovered"]) and
          not source["loader_errors"] and not installed["loader_errors"], "suite discovery/exclusions differ")
+    for record in (source, installed):
+        exact_methods(expected, record["discovered"])
+        need(type(record.get("ran")) is int and record["ran"] == len(expected) - len(record["excluded"]),
+             "suite execution count differs from selected methods")
     need(all(status == "PASS" for status in source["outcomes"].values()),
          "source contract suite has missing, skipped or failing methods")
     need(set(source["outcomes"]) == set(source["discovered"]) and
@@ -545,7 +558,7 @@ print(json.dumps({'location':str(root/'__init__.py'),'version':version('permanss
     for path in (mirror / "src/permansson_app").rglob("*.py"):
         path.unlink()
     installed_suite = run_suite(vpy, mirror, folder / "suite", repo, installed_prefix=folder / "venv")
-    suite_summary = validate_suite(source_suite, installed_suite)
+    suite_summary = validate_suite(source_suite, installed_suite, repo=repo)
     observed = {}
     for name, request in verify_cases(examples, registry).items():
         req, receipt, checked = (folder / (name + suffix) for suffix in (".request", ".receipt", ".checked"))

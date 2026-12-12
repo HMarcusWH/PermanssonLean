@@ -91,6 +91,23 @@ class UnifiedInstalledControls(unittest.TestCase):
         bad["historical_preservation_sha256"].pop(q.PRESERVATION_PATHS[0])
         with self.assertRaises(ValueError): q.validate_scope(bad)
 
+        # The unchanged PR155 runner calls its own interpreter with
+        # "-Im pip --python <installed>". Reproduce that boundary offline.
+        if run_in_locked_environment(self, require_pip=True):
+            return
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            wheels = root / "wheels"
+            wheels.mkdir()
+            for lock in ("requirements-build.lock", "requirements-test.lock"):
+                (root / lock).write_text("# Empty offline fixture\n")
+            builder = q.fresh_environment(sys.executable, root / "builder", root, wheels, builder=True)
+            consumer = q.fresh_environment(sys.executable, root / "consumer", root, wheels)
+            env = q.safe_environment(wheels)
+            q.run_bounded([builder, "-Im", "pip", "--python", consumer, "check"], cwd=root, env=env)
+            with self.assertRaisesRegex(ValueError, "No module named pip"):
+                q.run_bounded([consumer, "-Im", "pip", "--version"], cwd=root, env=env)
+
     def test_same_actual_python_minor_cannot_count_twice(self):  # I21.D01
         actual = interpreter_identity(Path(sys.executable))
         with self.assertRaises(ValueError): q.validate_matrix([actual, actual])
@@ -267,16 +284,29 @@ class UnifiedInstalledControls(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError): q.validate_platform_matrix(bad)
 
     def test_suite_cannot_hide_a_method_count_skip_or_version_change(self):
-        ids = [q.VERSION_TEST, "test_neutral.Control.test_one"]
-        source = {"discovered": ids, "excluded": [], "outcomes": dict.fromkeys(ids, "PASS"), "loader_errors": []}
-        installed = {"discovered": ids, "excluded": [q.VERSION_TEST], "outcomes": {ids[1]: "PASS"}, "loader_errors": []}
+        ids = q.decode((q.ROOT / q.AREA / "qualification_scope.v2.json").read_bytes())["test_methods"]["application"]
+        tested = set(ids) - {q.VERSION_TEST}
+        method = min(tested - q.SOURCE_ONLY_METHODS)
+        source = {"discovered": ids, "excluded": [], "outcomes": dict.fromkeys(ids, "PASS"),
+                  "loader_errors": [], "ran": len(ids)}
+        installed = {"discovered": list(reversed(ids)), "excluded": [q.VERSION_TEST],
+                     "outcomes": dict.fromkeys(tested, "PASS"), "loader_errors": [], "ran": len(tested)}
         q.validate_suite(source, installed)
-        for change in ("same_count_different_method", "unknown_skip", "omit_version_contract"):
+        for change in ("same_count_different_method", "unknown_skip", "omit_version_contract", "wrong_count", "duplicate"):
             bad = copy.deepcopy(installed)
-            if change == "same_count_different_method": bad["outcomes"] = {"test_other.Control.test_two": "PASS"}
-            if change == "unknown_skip": bad["outcomes"][ids[1]] = "SKIPPED"
+            if change == "same_count_different_method":
+                bad["outcomes"]["test_other.Control.test_two"] = bad["outcomes"].pop(method)
+            if change == "unknown_skip": bad["outcomes"][method] = "SKIPPED"
             if change == "omit_version_contract": bad["excluded"] = []
+            if change == "wrong_count": bad["ran"] -= 1
+            if change == "duplicate": bad["discovered"].append(method)
             with self.subTest(change=change), self.assertRaises(ValueError): q.validate_suite(source, bad)
+        for record in (source, installed):
+            record["discovered"].remove(method)
+            del record["outcomes"][method]
+            record["ran"] -= 1
+        with self.assertRaisesRegex(ValueError, "missing, duplicated or substituted"):
+            q.validate_suite(source, installed)
 
 
 if __name__ == "__main__": unittest.main()
