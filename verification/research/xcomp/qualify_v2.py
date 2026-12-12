@@ -40,6 +40,10 @@ CATALOG_FILES = ("acceptance_matrix.v2.json", "fixture_manifest.v2.json",
 EXPECTED_SLICES = tuple(f"XC-T{i:02}" for i in range(1, 11))
 STAGES = tuple(f"S{i}" for i in range(7))
 MODES = {"python-controls", "candidate"}
+# Pin the reviewed assignment of all 73 controls and their reverse-consumer
+# requirements, including the additional signed-Gram method. A catalogue change
+# needs a matching review of the method map, independent of JSON order or prose.
+CONTROL_MAP_SHA256 = "138700e255d8baa66e296c37f28db6426b88bef5d9be147e244d4c330fcfd786"
 
 # Receiver-owned minimum execution contracts. A modified JSON catalogue cannot
 # erase a native/Lean role, turn off containment, or relabel source use.
@@ -199,6 +203,14 @@ def load_catalog(root=ROOT):
             _method_exists(root, "verification/research/" + name.split(".")[0] + ".py", name)
     require({c["id"] for c in fixtures["reverse_consumers"]} ==
             {"zeta-opica-legacy", "zeta-signed-gram-legacy"}, "historical reverse consumer removed")
+    # _required_tests deduplicates methods shared by several tuples. Check the
+    # mapping before that step so aliasing or dropping a method cannot go unseen.
+    assignments = {
+        "controls": sorted((c["id"], c["test_id"], c["path"], c["kind"]) for c in controls.values()),
+        "reverse": sorted((c["id"], sorted(c.get("required_control_ids", [])),
+                           sorted(c.get("required_test_ids", []))) for c in fixtures["reverse_consumers"]),
+    }
+    require(digest(assignments) == CONTROL_MAP_SHA256, "mandatory control assignment changed")
     for consumer in fixtures["reverse_consumers"]:
         require(consumer["native_evidence_role"] == "legacy_consumer", "reverse execution obligation changed")
         require(consumer["slices"] == (["XC-T01"] if consumer["id"] == "zeta-opica-legacy" else ["XC-T07", "XC-T08"]),
@@ -287,6 +299,8 @@ class FrozenSelection:
 @dataclass(frozen=True)
 class BoundEvidence:
     """Only a trusted receiver execution path may supply the observation."""
+    selection_sha256: str
+    role_key: str
     policy: dict
     observation: authority.Observation
     receipt: dict
@@ -391,11 +405,13 @@ def _role_policy(role, policy, sources, receiver):
 def bind_evidence(frozen, identifier, role_name, evidence):
     require(type(frozen) is FrozenSelection and type(evidence) is BoundEvidence,
             "trusted frozen selection and in-memory evidence required")
+    require(evidence.selection_sha256 == frozen.identity, "stale evidence from another frozen selection")
     data = frozen.data()
     require(identifier in data["selected_tuples"], "unselected evidence tuple")
     row = next(r for r in data["catalog"]["matrix"]["tuples"] if r["id"] == identifier)
     require(role_name in row["evidence_roles"], "unknown evidence role")
     key = identifier + ":" + role_name
+    require(evidence.role_key == key, "evidence belongs to another tuple role")
     require(key in data["policies"] and encoded(evidence.policy) == encoded(data["policies"][key]),
             "expected goal, semantic/native result, premise, source or policy changed after freeze")
     _role_policy(row["evidence_roles"][role_name], evidence.policy,
@@ -623,13 +639,16 @@ def qualify(frozen, controls, *, evidence=None):
                                    "evidence_roles": role_results, "candidate_S3_qualified": stages["S3"]["status"] == "PASS",
                                    "release_authorized": False}
             pending.remove(row)
+    selected_passed = (bool(results) and set(results) == set(data["selected_tuples"])
+                       and all(r["candidate_S3_qualified"] for r in results.values()))
     return {"format": "Permansson.XComp.QualificationReport.v2", "selection_sha256": frozen.identity,
             "attempt_id": data["attempt_id"], "receiver": data["source"], "source_unchanged": unchanged,
             "selected_tuples": data["selected_tuples"], "mode": data["mode"],
             "control_results": list(controls.records), "control_log_sha256": digest(controls.log),
             "platform": actual_platform, "tuples": results,
             "changed_provider_sources": changed_providers,
-            "portfolio_candidate_S3_qualified": all(r["candidate_S3_qualified"] for r in results.values()),
+            "selected_candidate_S3_qualified": selected_passed,
+            "portfolio_candidate_S3_qualified": selected_passed and set(results) == set(TUPLE_CONTRACTS),
             "hosted_run_authenticated": False, "independent_acceptance": False, "release_authorized": False,
             "production_registry_changed": False}
 
@@ -703,11 +722,12 @@ def main(argv=None):
     print(json.dumps({"report": str(output / "report.json"), "tuples": len(report["tuples"]),
                       "controls_passed": sum(r["status"] == "PASS" for r in run.records),
                       "controls_not_passed": sum(r["status"] != "PASS" for r in run.records),
+                      "selected_candidate_S3_qualified": report["selected_candidate_S3_qualified"],
                       "portfolio_candidate_S3_qualified": report["portfolio_candidate_S3_qualified"],
                       "release_authorized": False}, sort_keys=True))
     # A candidate run with green unit controls and missing native/Lean/runtime
     # evidence must be nonzero. Controls-only remains an explicitly narrower CLI.
-    succeeded = (report["portfolio_candidate_S3_qualified"] if args.mode == "candidate" else
+    succeeded = (report["selected_candidate_S3_qualified"] if args.mode == "candidate" else
                  all(r["status"] == "PASS" for r in run.records))
     return 0 if succeeded else 2
 

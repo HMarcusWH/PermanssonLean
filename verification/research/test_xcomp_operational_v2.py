@@ -174,6 +174,8 @@ class OperationalPlanControls(unittest.TestCase):
              patch.object(op, "_candidate_observation", return_value=(event, None)):
             evidence, report = op.execute_plan(frozen, plan, self.root / "execution")
         self.assertIsInstance(evidence[key], q.BoundEvidence)
+        self.assertEqual(evidence[key].selection_sha256, frozen.identity)
+        self.assertEqual(evidence[key].role_key, key)
         self.assertEqual(report["jobs"][key]["status"], "OBSERVATION_BOUND")
         self.assertFalse(any(evidence[key].receipt["authority"].values()))
 
@@ -330,18 +332,33 @@ class OperationalCliControls(unittest.TestCase):
         base = q.freeze(tuples=["wire-v2"])
         controls = q.ControlRun(base.identity, tuple({"test_id": name, "status": "PASS"}
                                     for name in q._required_tests(base.data())), b"synthetic CLI routing", True)
-        report = {"tuples": {"wire-v2": {}}, "portfolio_candidate_S3_qualified": False}
+        report = {"tuples": {"wire-v2": {}}, "selected_candidate_S3_qualified": False,
+                  "portfolio_candidate_S3_qualified": False}
         with tempfile.TemporaryDirectory() as temporary, patch.object(q, "freeze", return_value=base), \
              patch.object(q, "execute_controls", return_value=controls), patch.object(q, "qualify", return_value=report), \
              patch("sys.stdout", new_callable=io.StringIO):
             output = Path(temporary)
             self.assertEqual(q.main(["--mode", "candidate", "--tuple", "wire-v2", "--output", str(output / "candidate")]), 2)
             self.assertEqual(q.main(["--mode", "python-controls", "--tuple", "wire-v2", "--output", str(output / "controls")]), 0)
+            report["selected_candidate_S3_qualified"] = True
+            self.assertEqual(q.main(["--mode", "candidate", "--tuple", "wire-v2", "--output", str(output / "wire")]), 0)
+
+        # Exercise the report itself in memory, independent of the CLI mocks.
+        data = base.data()
+        data["mode"] = "candidate"
+        data["source"]["clean"] = True
+        data["platform"] = data["catalog"]["matrix"]["platforms"][0]
+        candidate = q.FrozenSelection(q.encoded(data), q.ROOT)
+        with patch.object(q, "source_snapshot", return_value=data["source"]):
+            report = q.qualify(candidate, replace(controls, selection_sha256=candidate.identity))
+        self.assertTrue(report["selected_candidate_S3_qualified"])
+        self.assertFalse(report["portfolio_candidate_S3_qualified"])
+        self.assertFalse(report["release_authorized"])
 
     def test_provider_roots_and_policies_reach_freeze(self):
         base = q.freeze(tuples=["wire-v2"])
         controls = q.ControlRun(base.identity, (), b"synthetic CLI plumbing", True)
-        report = {"tuples": {}, "portfolio_candidate_S3_qualified": False}
+        report = {"tuples": {}, "selected_candidate_S3_qualified": False, "portfolio_candidate_S3_qualified": False}
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); policies = root / "policies.json"; policies.write_text("{}")
             with patch.object(q, "freeze", return_value=base) as freeze, \

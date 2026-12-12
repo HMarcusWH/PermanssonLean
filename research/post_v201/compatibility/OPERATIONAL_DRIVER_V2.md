@@ -159,7 +159,12 @@ The receiving policy still binds the actual import digest. The wire size limit
 is unchanged. Log or output write failures exclude the job from policy
 preparation, acceptance and subsequent native checks.
 
-Candidate mode exits zero only when every selected tuple passes through S3.
+An accepting candidate run exits zero only when every selected tuple and its
+dependencies pass through S3. The CLI summary and `report.json` record this
+as `selected_candidate_S3_qualified`. The separate field
+`portfolio_candidate_S3_qualified` requires all thirteen tuples to pass in the
+same attempt. A wire-only candidate can therefore exit zero with the first
+field true and the second false.
 Green unit controls with missing provider, Lean or aggregate-containment
 observations return a nonzero exit. Controls-only mode reports its narrower
 test execution result separately. Neither mode can grant S4 activation, S5

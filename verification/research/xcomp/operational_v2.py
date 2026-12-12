@@ -665,8 +665,8 @@ def execute_plan(frozen, plan, output, *, prepare=False):
             q._role_policy(row["evidence_roles"][role], policy,
                            data["catalog"]["matrix"]["selected_sources"], data["source"])
             receipt = q.authority.observed_receipt(policy, observation)
-            bound = q.BoundEvidence(policy, observation, receipt)
             if not prepare:
+                bound = q.BoundEvidence(frozen.identity, key, policy, observation, receipt)
                 q.bind_evidence(frozen, identifier, role, bound)
             for name, raw in (("goal.bin", observation.goal), ("subject.bin", observation.subject),
                               ("result.bin", observation.result), ("evidence.json", observation.evidence)):

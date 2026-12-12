@@ -10,7 +10,9 @@ numeric profiles plus separate C10/C11 contract remain unchanged.
 `verification/research/xcomp/qualify_v2.py` validates every original mandatory
 control against its actual unittest method, includes additional mandatory
 controls, and expands every selected tuple to its complete slice dependency
-closure. It freezes the catalogue, exact receiver HEAD/tree, working-file and
+closure. The receiver pins the mapping of all 73 control IDs to methods, paths
+and execution kinds, along with the reverse requirements that bring the total
+to 74 methods. It freezes the catalogue, exact receiver HEAD/tree, working-file and
 index bytes, dependency locks, platform, expected authority policies and method
 inventory before executing controls. Hidden index flags, duplicate JSON keys,
 missing methods, changed source, dropped controls and stale attempt results do
@@ -24,9 +26,11 @@ controls as NOT_EXECUTED; it never substitutes a schema fixture or numeric
 calculation for those compiler runs. Native provider execution, independent
 numeric replay and exact receiving Lean evidence are separate tuple roles.
 
-Trusted receiver execution code may pass `BoundEvidence` containing an actual
-in-memory `authority_v2.Observation`, the policy frozen before execution, and the
-candidate receipt. The installed authority binder rechecks goal and semantic
+Trusted receiver execution code may pass `BoundEvidence` containing the
+frozen selection digest, the exact tuple and role key, an in-memory
+`authority_v2.Observation`, the policy frozen before execution and the candidate
+receipt. The qualifier rejects observations from another attempt or role even
+when their policies match. The installed authority binder rechecks goal and semantic
 subject bytes, native result bytes, complete source and executable environment,
 used premise bytes, exact Lean type/universes and observed axioms. The qualifier
 has no receipt-JSON-to-Observation importer. A conditional native result retains
