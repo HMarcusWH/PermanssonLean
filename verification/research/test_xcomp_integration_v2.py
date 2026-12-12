@@ -126,6 +126,12 @@ class XCompIntegrationV2Tests(unittest.TestCase):
         self.assertIn("exp-v2", changed["invalidated_tuples"])
         self.assertIn("ct-interval-v2", changed["invalidated_tuples"])
         self.assertNotIn("wire-v2", changed["invalidated_tuples"])
+        # i64 computes with E1 but replays the ZE signed-Gram consumer on E2.
+        self.assertEqual(q.invalidate(self.catalog, ["source:E1"])["invalidated_tuples"], ["arithmetic-i64"])
+        e2 = q.invalidate(self.catalog, ["source:E2"])
+        self.assertIn("arithmetic-i64", e2["invalidated_tuples"])
+        self.assertIn("zeta-signed-gram-legacy", e2["required_reverse_consumers"])
+        self.assertNotIn("wire-v2", e2["invalidated_tuples"])
         unknown = q.invalidate(self.catalog, ["unregistered:closure"])
         self.assertEqual(unknown["invalidated_tuples"], all_ids)
         self.assertEqual(len(unknown["required_reverse_consumers"]), 2)
@@ -144,6 +150,20 @@ class XCompIntegrationV2Tests(unittest.TestCase):
         change = q.invalidate(self.catalog, ["source:ZE"])
         self.assertIn("zeta-signed-gram-legacy", change["required_reverse_consumers"])
         self.assertIn("conditional-v2", change["invalidated_tuples"])
+        frozen, controls, evidence = self.selection(["arithmetic-i64"])
+        report = self.report(frozen, controls, evidence)
+        blockers = report["tuples"]["arithmetic-i64"]["stages"]["S0"]["blockers"]
+        self.assertIn("EXACT_PROVIDER_SOURCE_NOT_OBSERVED:E2", blockers)
+        for field, value in (("source_roles", "E2"), ("dependency_keys", "source:E2")):
+            altered = deepcopy(self.catalog["matrix"])
+            row = next(r for r in altered["tuples"] if r["id"] == "arithmetic-i64")
+            row[field].remove(value)
+            original_read = q._read_json
+            def read(path):
+                return altered if path.name == "acceptance_matrix.v2.json" else original_read(path)
+            with self.subTest(field=field), patch.object(q, "_read_json", side_effect=read), \
+                    self.assertRaisesRegex(ValueError, "reverse replay"):
+                q.load_catalog()
 
     def test_I22_D06_removed_controls_and_missing_or_skipped_results_cannot_pass(self):
         frozen, run, _ = self.selection(["wire-v2"])

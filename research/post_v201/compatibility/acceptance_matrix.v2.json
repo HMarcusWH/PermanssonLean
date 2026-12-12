@@ -416,6 +416,7 @@
       "profile": "i64",
       "source_roles": [
         "E1",
+        "E2",
         "ZE"
       ],
       "scope": "One entry per generation/profile; common supported domain only; independent checker retained.",
@@ -460,6 +461,7 @@
         "wire:permansson",
         "bridge:XC-T07",
         "source:E1",
+        "source:E2",
         "resource:aggregate",
         "runtime:encabulator",
         "wire:encabulator",

@@ -289,7 +289,7 @@ def _scope_observation(frozen, key, job, folder):
                 if line.startswith("XCOMP_SCOPE_MODULES ")]
     q.require(len(imported) == 1, "missing actual scope compiler module inventory")
     loaded_closure(imported[0], roots, ("PermanssonLean.", "PermanssonResearch."),
-                   runtime["compiler_banner"], expected=observed["closure"])
+                   runtime["compiler_banner"], expected=observed["closure"], include_ir_signatures=True)
     q.require(kernel.runtime_context(job["compiler"], data["source"]["commit"], data["source"]["tree"]) == runtime,
               "receiving runtime changed during execution")
     pin = data["source"]
@@ -308,6 +308,77 @@ def _scope_observation(frozen, key, job, folder):
         environment=environment, used={}, lean=records[0]), None
 
 
+def _opica_exports(log, expected):
+    """Match the receiver's fresh compiler rows to the same three native exports."""
+    from .closure_audit_v2 import exact_exports
+    rows = [json.loads(line.removeprefix("XCOMP_OPICA ")) for line in log.splitlines()
+            if line.startswith("XCOMP_OPICA ")]
+    exact_exports(rows, expected)
+    for row in rows:
+        _exact(row, {"declaration", "type", "proof", "axioms", "universes"}, "OPICA export")
+        names = row["universes"]
+        q.require(type(names) is list and all(type(n) is str and n for n in names)
+                  and len(names) == len(set(names)), "invalid OPICA universe parameters")
+    return rows
+
+
+def _opica_probe(native, prefix, source, closure, folder):
+    """The immutable OPICA audit omits universe names. Observe them in its own world."""
+    from . import replay_v2 as replay
+    from .closure_audit_v2 import loaded_closure
+    matrix, scenarios = replay.policies()
+    profile, reference = matrix["profiles"]["opica"], scenarios["opica"]
+    legacy = replay.legacy
+    legacy.toolchain(prefix, profile)
+    packages = legacy.package_paths(source, profile["lock_sha256"])
+    roots = {"fresh": native / "verify/objects", **packages, "sysroot": prefix / "lib/lean"}
+    folder.mkdir()
+    env = legacy.environment(prefix, folder, roots)
+    probe = folder / "UniverseAudit.lean"
+    # Preserve the selected consumer's imports exactly. Recheck even the proof
+    # value before associating any universe context with a historical row.
+    probe.write_text("""import PermanssonResearch.ReverseSolver.ComputableFiniteMonitor
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+open Lean Elab Command
+run_cmd do
+  for declaration in #""" + json.dumps(reference["selected_apis"]) + """ do
+    let name := declaration.toName
+    let info ← getConstInfo name
+    unless info.isTheorem do throwError "expected OPICA theorem"
+    let some proof := info.value? (allowOpaque := true) | throwError "missing OPICA proof"
+    let axioms ← collectAxioms name
+    IO.println ("XCOMP_OPICA " ++ (Json.mkObj [
+      ("declaration", toJson declaration), ("type", toJson (reprStr info.type)),
+      ("proof", toJson (reprStr proof)), ("universes", toJson (info.levelParams.map Name.toString)),
+      ("axioms", toJson (axioms.map Name.toString))]).compress)
+  let env ← getEnv
+  IO.println ("XCOMP_MODULES " ++ (toJson (env.header.moduleNames.map Name.toString)).compress)
+""", encoding="utf-8")
+    log = legacy.invoke([prefix / "bin/lean", "--trust=1", "-j1", "-M4500", probe],
+                        folder, env, folder, "opica-universes").read_text(encoding="utf-8")
+    rows = _opica_exports(log, reference["exports"])
+    loaded_closure(legacy.modules(log), roots, ("PermanssonLean.", "PermanssonResearch."),
+                   reference["compiler"], expected=closure["imports"])
+    legacy.toolchain(prefix, profile)
+    q.require(legacy.package_paths(source, profile["lock_sha256"]) == packages,
+              "OPICA package roots changed during the universe audit")
+    return rows
+
+
+def _replay_evidence(folder, observed):
+    """Keep the full object inventory detached and bind its exact persisted bytes."""
+    path = folder / "replay/result.v2.json"
+    raw = q.encoded(observed) + b"\n"
+    q.require(_ordinary(path).read_bytes() == raw, "detached replay result differs from the live observation")
+    files = {"replay/result.v2.json": q.digest(raw)}
+    if observed["operation"] == "opica":
+        for name in ("UniverseAudit.lean", "opica-universes.command.json",
+                     "opica-universes.stdout", "opica-universes.stderr"):
+            files["audit/" + name] = _hash_file(_ordinary(folder / "audit" / name))
+    return q.encoded({"format": "Permansson.XComp.SourceReplayEvidence.v2", "files": files})
+
+
 def _source_observation(frozen, key, job, folder):
     from . import replay_v2 as replay
     data = frozen.data(); identifier, role = key.split(":", 1)
@@ -321,8 +392,9 @@ def _source_observation(frozen, key, job, folder):
                              receiver_tree=data["source"]["tree"], node=job["node"])
     native = folder / "replay/native"
     payload = q._read_json(native / "result.json")
-    raw_records = (q._read_json(native / "verify/result.json")["audits"] if operation == "opica"
-                   else payload["evidence"]["exports"])
+    raw_records = (_opica_probe(native, inputs["toolchain"], inputs["source"],
+                                observed["native"]["closure"], folder / "audit")
+                   if operation == "opica" else payload["evidence"]["exports"])
     records = []
     for row in raw_records:
         records.append({"declaration": row.get("declaration", row.get("name")),
@@ -337,7 +409,8 @@ def _source_observation(frozen, key, job, folder):
     environment = _environment(pin, toolchain=payload["compiler"],
         closure=observed["native"]["closure"]["imports_sha256"],
         executable=_hash_file(Path(job["toolchain"]) / "bin/lean"),
-        verifier=_hash_file(Path(replay.__file__)), registry=q.digest(reference),
+        verifier=q.digest({"replay": _hash_file(Path(replay.__file__)), "adapter": _hash_file(Path(__file__))}),
+        registry=q.digest(reference),
         resources=q.digest({"scope": "LOCAL_FIXED_HISTORICAL_REPLAY", "aggregate": False}))
     goal = q.encoded({"operation": operation, "scope": reference["scope"], "selected_exports": reference["exports"]})
     subject = q.encoded({"source": data["catalog"]["matrix"]["selected_sources"][source_role],
@@ -345,7 +418,7 @@ def _source_observation(frozen, key, job, folder):
     logs = [(p.relative_to(native).as_posix(), p.read_bytes().decode("utf-8", "replace"))
             for p in sorted(native.glob("*.stdout"))]
     return q.authority.Observation(mode="source_lean", goal=goal, subject=subject,
-        result=q.encoded(records), evidence=q.encoded(observed), log=q.encoded(logs), succeeded=True,
+        result=q.encoded(records), evidence=_replay_evidence(folder, observed), log=q.encoded(logs), succeeded=True,
         environment=environment, used={}, lean=records[0]), None
 
 
@@ -399,7 +472,7 @@ def _subject_observation(frozen, key, job, folder, plan):
         q.require(len(names) == 1 and set(modules) <= set(names[0]),
                   "receiving instance omits selected correspondence modules")
         closure = loaded_closure(names[0], roots, ("PermanssonLean.", "PermanssonResearch."),
-                                 runtime["compiler_banner"], expected=prior)
+                                 runtime["compiler_banner"], expected=prior, include_ir_signatures=True)
         actual = subject_records(log, selected)
         q.require(q.encoded(actual) == q.encoded(report["declarations"]),
                   "instance declarations changed during full closure replay")

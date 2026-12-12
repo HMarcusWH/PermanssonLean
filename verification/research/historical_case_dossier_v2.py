@@ -287,11 +287,14 @@ def make_type_probe(dossier):
               for r in c["historical_required_declarations"]}
     need(len(owners) == 259, "incomplete type probe target")
     lines = ["import " + p[:-5].replace("/", ".") for p in sorted({p for p, _ in owners})]
-    lines += ["set_option pp.all true", "set_option pp.maxDepth 1000000", "set_option pp.width 120"]
+    lines += ["set_option pp.all true", "set_option pp.deepTerms true",
+              "set_option pp.maxSteps 1000000", "set_option format.width 120"]
     for _, name in sorted(owners):
         need(FQN.fullmatch(name) is not None, "invalid probe declaration")
+        # Keep universe arguments on the type. The axiom allowlist compares
+        # declaration names, so request bare names for this command alone.
         lines += ['#eval IO.println "PERMANSSON_TYPE_BEGIN ' + name + '"',
-                  "#check @" + name, "#print axioms " + name,
+                  "#check @" + name, "set_option pp.universes false in", "#print axioms " + name,
                   '#eval IO.println "PERMANSSON_TYPE_END ' + name + '"']
     return "\n".join(lines) + "\n"
 
@@ -324,7 +327,9 @@ def parse_type_transcript(raw, dossier):
                                  r"' does not depend on any axioms\s*", body, re.S)
         need(match is not None, "missing complete named type/axiom record")
         printed = match.group(1).strip()
-        need(printed.startswith(name) and ":" in printed and
+        # Lean 4.34 prints @ for implicit binders and can wrap universe lists.
+        head = r"@?" + re.escape(name) + r"(?:\.\{\s*\w+(?:\s*,\s*\w+)*\s*\})?\s*:\s*\S"
+        need(re.match(head, printed) is not None and
              "⋯" not in printed and "..." not in printed and
              not re.search(r"(?mi)^.*(?:error:|warning:|sorryAx)", printed),
              "invalid or truncated full type display")

@@ -105,7 +105,7 @@ def execute(*, head, tree, compiler, compiler_sha256, output):
             h.need(command["exit_code"] == 0, "historical compiler export failed: " + phase)
             parsed, names = parse_observation(log.read_bytes(), dossier)
             closure = loaded_closure(names, roots, ("PermanssonLean.", "PermanssonResearch."),
-                                     runtime["compiler_banner"], expected=prior)
+                                     runtime["compiler_banner"], expected=prior, include_ir_signatures=True)
             if selected is not None:
                 h.need(parsed == selected, "types or transitive axioms changed between probes")
             prior, selected = closure["imports"], parsed

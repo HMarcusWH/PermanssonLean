@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -107,12 +108,20 @@ class UnifiedQualificationTests(unittest.TestCase):
             self.assertEqual(result["enforcement"], "OPERATOR_PROCESS_GROUP_CLEANUP_NOT_AGGREGATE_CONTAINMENT")
             child = int((root / "timeout.log").read_text().strip())
             status = Path(f"/proc/{child}/status")
-            if status.exists():
-                # The namespace reaper may not yet have collected the exited
-                # child. A zombie is terminated, never a running descendant.
-                states = [line for line in status.read_text().splitlines() if line.startswith("State:")]
+            # wait() reaps the group leader only. The kernel can still be
+            # delivering the same SIGKILL to its child when the parent exits.
+            deadline = time.monotonic() + 2
+            while True:
+                try:
+                    text = status.read_text()
+                except (FileNotFoundError, ProcessLookupError):
+                    break
+                states = [line for line in text.splitlines() if line.startswith("State:")]
                 self.assertEqual(len(states), 1)
-                self.assertIn("Z", states[0])
+                if states[0].split()[1] == "Z":
+                    break
+                self.assertLess(time.monotonic(), deadline, "child survived cleanup: " + states[0])
+                time.sleep(0.01)
 
     def test_i27_d03_skip_xfail_and_subtest_fail_are_not_pass(self):
         for status in ("SKIPPED", "EXPECTED_FAILURE", "UNEXPECTED_SUCCESS", "FAIL", "ERROR"):
@@ -125,6 +134,15 @@ class UnifiedQualificationTests(unittest.TestCase):
         with self.assertRaises(ValueError): q.observed_methods(self.methods(), record)
 
     def test_i27_d04_source_hash_is_not_a_compiled_theorem_record(self):
+        # A prebuilt import still needs its transitive selected objects.
+        # Only the selected sources are freshly compiled, in dependency order.
+        graph = {"A": ["B", "C"], "B": ["Z"], "C": ["B"], "Z": []}
+        self.assertEqual(q.selected_build_order(["A", "Z"], graph.__getitem__), ["Z", "A"])
+        self.assertEqual(q.selected_build_order(["A", "C", "Z"], graph.__getitem__), ["Z", "C", "A"])
+        graph["B"] = ["C"]
+        with self.assertRaisesRegex(ValueError, "cyclic"):
+            q.selected_build_order(["A", "Z"], graph.__getitem__)
+
         for value in ([], {"source_sha256": "a" * 64}, "a" * 64):
             with self.assertRaisesRegex(ValueError, "kernel declaration"):
                 q.observed_kernel(["PermanssonResearch.Neutral"], value)

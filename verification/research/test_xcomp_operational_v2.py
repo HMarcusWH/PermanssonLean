@@ -188,6 +188,34 @@ class OperationalPlanControls(unittest.TestCase):
         self.assertFalse((self.root / "execution/ct-interval-v2--independent/receipt.json").exists())
         self.assertTrue((self.root / "execution/ct-interval-v2--independent/failure.json").is_file())
 
+        # A detached historical replay can exceed the 1 MiB wire limit.
+        # Its complete on-disk contents must still equal the live observation.
+        observed = {"operation": "signed-gram", "fixture": "x" * (q.authority.MAX_BYTES + 1)}
+        path = self.root / "replay/result.v2.json"
+        path.parent.mkdir()
+        path.write_bytes(q.encoded(observed) + b"\n")
+        binding = op._replay_evidence(self.root, observed)
+        self.assertLess(len(binding), q.authority.MAX_BYTES)
+        self.assertEqual(json.loads(binding)["files"]["replay/result.v2.json"], q.digest(path.read_bytes()))
+        path.write_bytes(q.encoded(observed))
+        with self.assertRaisesRegex(ValueError, "detached replay result differs"):
+            op._replay_evidence(self.root, observed)
+
+        # The independent probe supplies actual level names for the pinned
+        # OPICA declarations. Never infer them from the old seven-field audit.
+        row = {"declaration": "Fixture.poly", "type": "type", "proof": "proof",
+               "axioms": ["propext"], "universes": ["u", "v"]}
+        expected = [{"declaration": row["declaration"], "type_sha256": q.digest(b"type"),
+                     "proof_sha256": q.digest(b"proof"), "axioms": row["axioms"]}]
+        def export(record):
+            return op._opica_exports("XCOMP_OPICA " + json.dumps(record), expected)
+        self.assertEqual(export(row), [row])
+        for bad in (dict(row, declaration="Fixture.other"), dict(row, type="changed"),
+                    dict(row, proof="changed"), dict(row, axioms=[]), dict(row, universes=None),
+                    dict(row, universes=["u", "u"]), {k: v for k, v in row.items() if k != "universes"}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                export(bad)
+
     def test_changed_plan_is_rejected_before_adapter(self):
         key = "ct-interval-v2:independent"
         plan = self.plan({key: {"adapter": "receiver_candidate", "request": self.pinned("request")}})

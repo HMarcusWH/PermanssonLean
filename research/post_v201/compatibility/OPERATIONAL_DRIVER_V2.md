@@ -15,6 +15,10 @@ Having an old commit object somewhere in a newer checkout is insufficient.
 The source and runtime must be provisioned before execution; the runner never
 clones a repository, downloads a compiler or installs a dependency.
 
+For `arithmetic-i64`, supply all three roots. E1 produces the numeric
+result. The historical signed-Gram replay uses ZE as its source and E2
+as its host, so changing E2 invalidates this tuple too.
+
 Source pins authenticate content. They do not grant redistribution rights or
 authenticate a GitHub account. The selected catalogue retains reference-only
 FFBBP correspondence and does not vendor or execute private FFBBP assets.
@@ -85,6 +89,14 @@ does not identify an empirical model or assert a theorem about a supplied
 numeric instance. Use the registered instance route when that is the intended
 receiving subject. The expected policy separately binds native result bytes,
 semantic subject, complete expected type and allowed axioms.
+
+For each OPICA role, replay the pinned producer and verifier, then use the
+receiver's universe probe on the verifier objects. The historical export omits
+universe names. The probe checks the type, proof, axioms and imported object
+hashes before attaching the observed names. Keep the entire `replay/` directory
+and, for OPICA, `audit/` alongside the digest inventory. The import list can
+exceed the wire size limit. Verify detached file digests before using these
+records for review. Prepare fresh policies after a verifier change.
 
 The pipeline provision schema belongs to
 `permansson_app.federation.registered_pipeline_v2.load_provision`. A provision
