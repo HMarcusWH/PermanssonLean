@@ -114,10 +114,12 @@
           "test_id": "verification.research.test_next03_stochastic_lean.StochasticWrongX1Literal.test_actual_kernel_equality_rejects_normalized_wrong_row",
           "path": "verification/research/test_next03_stochastic_lean.py",
           "method": "test_actual_kernel_equality_rejects_normalized_wrong_row",
-          "role": "SEMANTIC_NEGATIVE",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "2c6cdfdc9da55bd96c94b5e23ea2be09787a870624b5b3d8a478d740fa506777",
           "source_line": 24,
-          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "SEMANTIC_NEGATIVE",
+          "scope_note": "The separate Python row and the Lean corner equality use different coordinates."
         },
         {
           "test_id": "verification.research.test_paper_x1_matrix_lean.X1LiteralMatrixClosure.test_source_bound_transitive_audit",
@@ -127,13 +129,42 @@
           "source_sha256": "49856ede357f1f24ad314d7c3be248bbf17605375338d2ffd5c7e691e91f6c44",
           "source_line": 36,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.InterventionAtoms.test_x01_all_eight_kernels_match_complete_rows",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_x01_all_eight_kernels_match_complete_rows",
+          "role": "EXACT_CHECK",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 20,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.InterventionAtoms.test_x01_normalized_substitution_changes_the_same_row",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_x01_normalized_substitution_changes_the_same_row",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 27,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_x1_normalized_literal_mutation.X1NormalizedLiteralMutation.test_complete_stochastic_mutation_live_lean",
+          "path": "verification/research/test_x1_normalized_literal_mutation.py",
+          "method": "test_complete_stochastic_mutation_live_lean",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "d2709a4e8db85bb509583a8852a26cbb7b5beac850abff2588bbd1daf17c2abb",
+          "source_line": 351,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
-        "verification.research.test_paper_x1_matrix_lean.X1LiteralMatrixClosure.test_source_bound_transitive_audit"
+        "verification.research.test_paper_x1_matrix_lean.X1LiteralMatrixClosure.test_source_bound_transitive_audit",
+        "verification.research.test_historical_direct_controls_v2.InterventionAtoms.test_x01_all_eight_kernels_match_complete_rows"
       ],
       "negative_control_candidates": [
-        "verification.research.test_next03_stochastic_lean.StochasticWrongX1Literal.test_actual_kernel_equality_rejects_normalized_wrong_row"
+        "verification.research.test_historical_direct_controls_v2.InterventionAtoms.test_x01_normalized_substitution_changes_the_same_row",
+        "verification.research.test_x1_normalized_literal_mutation.X1NormalizedLiteralMutation.test_complete_stochastic_mutation_live_lean"
       ],
       "historical_objections": [
         "R2-A01: emitted-literal corruption is not stochasticity-preserving.",
@@ -726,10 +757,12 @@
           "test_id": "verification.research.test_paper_x1_lean_closure.X1LeanClosure.test_new_world_learning",
           "path": "verification/research/test_paper_x1_lean_closure.py",
           "method": "test_new_world_learning",
-          "role": "SEMANTIC_NEGATIVE",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "a331bd7e89665b49083f3522d8e401d5fec2274ce7d4335580ffd4e891a8e24e",
           "source_line": 197,
-          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "SEMANTIC_NEGATIVE",
+          "scope_note": "The driver changes the update input, but its per-method trace changes the learner flag."
         },
         {
           "test_id": "verification.research.test_paper_x1_lean_closure.X1LeanClosure.test_swapped_update_protocol",
@@ -748,15 +781,34 @@
           "source_sha256": "c87c65a238f0ffcb97e61ecc2381c1e0b95552c95139f2cd968f6d1c9fde693c",
           "source_line": 96,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.InterventionAtoms.test_x05_learner_reset_changes_only_next_memory",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_x05_learner_reset_changes_only_next_memory",
+          "role": "EXACT_CHECK",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 38,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.InterventionAtoms.test_x05_wrong_world_reset_timing_or_component",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_x05_wrong_world_reset_timing_or_component",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 45,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
-        "verification.research.test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_X_05_original_source_positive"
+        "verification.research.test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_X_05_original_source_positive",
+        "verification.research.test_historical_direct_controls_v2.InterventionAtoms.test_x05_learner_reset_changes_only_next_memory"
       ],
       "negative_control_candidates": [
         "verification.research.test_paper_x1_lean_closure.X1LeanClosure.test_reset_before_action",
-        "verification.research.test_paper_x1_lean_closure.X1LeanClosure.test_new_world_learning",
-        "verification.research.test_paper_x1_lean_closure.X1LeanClosure.test_swapped_update_protocol"
+        "verification.research.test_paper_x1_lean_closure.X1LeanClosure.test_swapped_update_protocol",
+        "verification.research.test_historical_direct_controls_v2.InterventionAtoms.test_x05_wrong_world_reset_timing_or_component"
       ],
       "historical_objections": [
         "Exact-head compiler and transitive-axiom receipts, source-bound semantic tests and independent case review are pending."
@@ -2871,27 +2923,69 @@
           "test_id": "verification.research.test_a2_primitive_tv.A2PrimitiveTests.test_a2_15_seeded_exact_rational_primitive_rows",
           "path": "verification/research/test_a2_primitive_tv.py",
           "method": "test_a2_15_seeded_exact_rational_primitive_rows",
-          "role": "EXACT_CHECK",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "0b771048e3fba586f9a8b21d3cd897a8fe49a9bd5fd3ff3d019d804d64483512",
           "source_line": 332,
-          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "EXACT_CHECK",
+          "scope_note": "Seeded primitive inequalities do not check saturation on the dependent history."
         },
         {
           "test_id": "verification.research.test_final_actual_product_reporting_false_lean.OriginalConditionalMassAndErrorNegatives.test_Q_03_false_independent_error_mass",
           "path": "verification/research/test_final_actual_product_reporting_false_lean.py",
           "method": "test_Q_03_false_independent_error_mass",
-          "role": "SEMANTIC_NEGATIVE",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "b91fca6b3e024af1337064c40ae31ad45512a2a83cd974f1e25983fc4f6d4722",
           "source_line": 46,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "SEMANTIC_NEGATIVE",
+          "scope_note": "9/20 is the additive complement, not the product of unconditional marginals."
+        },
+        {
+          "test_id": "verification.research.test_next03_dependent_three_stage.DependentThreeStage.test_all_256_events_and_half_l1_equal_exact_tv",
+          "path": "verification/research/test_next03_dependent_three_stage.py",
+          "method": "test_all_256_events_and_half_l1_equal_exact_tv",
+          "role": "EXACT_CHECK",
+          "source_sha256": "136af0c1701e475af11f0d9f75fd72788bd0507ce9e9fab7b37c525e017bc626",
+          "source_line": 42,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_next03_dependent_three_stage.DependentThreeStage.test_realized_good_history_and_retained_product",
+          "path": "verification/research/test_next03_dependent_three_stage.py",
+          "method": "test_realized_good_history_and_retained_product",
+          "role": "EXACT_CHECK",
+          "source_sha256": "136af0c1701e475af11f0d9f75fd72788bd0507ce9e9fab7b37c525e017bc626",
+          "source_line": 37,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.SequentialDefects.test_q03_unconditional_independence_loses_retained_mass",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_q03_unconditional_independence_loses_retained_mass",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 68,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_cert_tranche10_five_case_scope_addendum.Tranche10CaseCompilerReceipts.test_q03_dependent_actual_measure_event_tv",
+          "path": "verification/research/test_cert_tranche10_five_case_scope_addendum.py",
+          "method": "test_q03_dependent_actual_measure_event_tv",
+          "role": "COMPILER_SOURCE",
+          "source_sha256": "61d8b1f81537fff97e58071046daa6f74b9acfe16457c5081f0676d7506dbc69",
+          "source_line": 188,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
         "verification.research.test_next03_dependent_three_stage.DependentThreeStage.test_true_conditional_history_dependence",
-        "verification.research.test_a2_primitive_tv.A2PrimitiveTests.test_a2_15_seeded_exact_rational_primitive_rows"
+        "verification.research.test_next03_dependent_three_stage.DependentThreeStage.test_all_256_events_and_half_l1_equal_exact_tv",
+        "verification.research.test_next03_dependent_three_stage.DependentThreeStage.test_realized_good_history_and_retained_product",
+        "verification.research.test_cert_tranche10_five_case_scope_addendum.Tranche10CaseCompilerReceipts.test_q03_dependent_actual_measure_event_tv"
       ],
       "negative_control_candidates": [
-        "verification.research.test_final_actual_product_reporting_false_lean.OriginalConditionalMassAndErrorNegatives.test_Q_03_false_independent_error_mass"
+        "verification.research.test_historical_direct_controls_v2.SequentialDefects.test_q03_unconditional_independence_loses_retained_mass"
       ],
       "historical_objections": [
         "ANA-01: routed executable tests the old additive primitive budget, not product saturation.",
@@ -2992,27 +3086,59 @@
           "test_id": "verification.research.test_next04_original_margin.Tests.test_both_error_sides",
           "path": "verification/research/test_next04_original_margin.py",
           "method": "test_both_error_sides",
-          "role": "EXACT_CHECK",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "9b639a2b9dd2dbdacda4ef74088f6691728c7a0b85c6e32911b816726897ac84",
           "source_line": 24,
-          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "EXACT_CHECK",
+          "scope_note": "A scalar reporting budget does not measure intervention visits."
         },
         {
           "test_id": "verification.research.test_final_actual_product_reporting_false_lean.OriginalConditionalMassAndErrorNegatives.test_Q_04_false_zero_intervention_report_error",
           "path": "verification/research/test_final_actual_product_reporting_false_lean.py",
           "method": "test_Q_04_false_zero_intervention_report_error",
-          "role": "SEMANTIC_NEGATIVE",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "b91fca6b3e024af1337064c40ae31ad45512a2a83cd974f1e25983fc4f6d4722",
           "source_line": 55,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "SEMANTIC_NEGATIVE",
+          "scope_note": "The false reporting inequality does not omit a treated visit."
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.SequentialDefects.test_q04_treated_path_pays_the_only_defect",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_q04_treated_path_pays_the_only_defect",
+          "role": "EXACT_CHECK",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 102,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.SequentialDefects.test_q04_baseline_visits_cannot_pay_treated_error",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_q04_baseline_visits_cannot_pay_treated_error",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 105,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_cert_tranche10_five_case_scope_addendum.Tranche10CaseCompilerReceipts.test_q04_intervention_reaches_bad_row",
+          "path": "verification/research/test_cert_tranche10_five_case_scope_addendum.py",
+          "method": "test_q04_intervention_reaches_bad_row",
+          "role": "COMPILER_SOURCE",
+          "source_sha256": "61d8b1f81537fff97e58071046daa6f74b9acfe16457c5081f0676d7506dbc69",
+          "source_line": 191,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
         "verification.research.test_localized_prefix_compiler.LocalizedCompilerIntegration.test_actual_final_source_and_semantic_mutations",
-        "verification.research.test_next04_original_margin.Tests.test_both_error_sides"
+        "verification.research.test_historical_direct_controls_v2.SequentialDefects.test_q04_treated_path_pays_the_only_defect",
+        "verification.research.test_cert_tranche10_five_case_scope_addendum.Tranche10CaseCompilerReceipts.test_q04_intervention_reaches_bad_row"
       ],
       "negative_control_candidates": [
-        "verification.research.test_final_actual_product_reporting_false_lean.OriginalConditionalMassAndErrorNegatives.test_Q_04_false_zero_intervention_report_error"
+        "verification.research.test_historical_direct_controls_v2.SequentialDefects.test_q04_baseline_visits_cannot_pay_treated_error"
       ],
       "historical_objections": [
         "ANA-02: selected localized visit/original-margin/reporting integration missing.",
@@ -3218,10 +3344,12 @@
           "test_id": "verification.research.test_q05_actual_source_lean.ActualQ05SourceCompiler.test_wrong_original_effect_cannot_compile",
           "path": "verification/research/test_q05_actual_source_lean.py",
           "method": "test_wrong_original_effect_cannot_compile",
-          "role": "SEMANTIC_NEGATIVE",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "8197bf1449341ad93864edd492810f7ab2d8374223cb7c1d59c9e8ff9ab7c525",
           "source_line": 58,
-          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "SEMANTIC_NEGATIVE",
+          "scope_note": "A wrong discounted effect does not test the forever-survival event."
         },
         {
           "test_id": "verification.research.test_q05_original_margin_adapter_lean.Q05OriginalMarginAdapterCompiler.test_exact_original_margin_type_and_axiom_dependencies",
@@ -3236,10 +3364,12 @@
           "test_id": "verification.research.test_q05_original_margin_adapter_lean.Q05OriginalMarginAdapterCompiler.test_unproved_source_domination_cannot_be_ignored",
           "path": "verification/research/test_q05_original_margin_adapter_lean.py",
           "method": "test_unproved_source_domination_cannot_be_ignored",
-          "role": "SEMANTIC_NEGATIVE",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "90e9f2c3f5c2601fa53e3735a066e94b64f93cb64697c5b412ae95049ab5b77d",
           "source_line": 50,
-          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "SEMANTIC_NEGATIVE",
+          "scope_note": "A domination premise does not test transfer of exact invariance."
         },
         {
           "test_id": "verification.research.test_q05_actual_atom_closure_lean.Q05UnconditionalSourceClosure.test_all_original_kernel_atoms_pointwitness_and_margin_compiler",
@@ -3254,9 +3384,29 @@
           "test_id": "verification.research.test_q05_actual_atom_closure_lean.Q05UnconditionalSourceClosure.test_actual_baseline_nonzero_atom_cannot_be_erased",
           "path": "verification/research/test_q05_actual_atom_closure_lean.py",
           "method": "test_actual_baseline_nonzero_atom_cannot_be_erased",
-          "role": "SEMANTIC_NEGATIVE",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "b71db340225e59bcd5f114e5497bbe2c1b78fa8d1d29ed5ba24140c1d35635de",
           "source_line": 60,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "SEMANTIC_NEGATIVE",
+          "scope_note": "A single baseline atom does not test repeated leakage."
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.SequentialDefects.test_q05_discounted_charge_for_tiny_leakage",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_q05_discounted_charge_for_tiny_leakage",
+          "role": "EXACT_CHECK",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 110,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.SequentialDefects.test_q05_small_row_tv_does_not_transfer_forever_survival",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_q05_small_row_tv_does_not_transfer_forever_survival",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 117,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
@@ -3265,12 +3415,11 @@
         "verification.research.test_q05_nonidentity_source_fixture.ProposedNonidentitySourceFixture.test_exact_canonical_discounted_values_for_both_original_starts",
         "verification.research.test_q05_actual_source_lean.ActualQ05SourceCompiler.test_actual_typed_primitive_models_and_axioms",
         "verification.research.test_q05_original_margin_adapter_lean.Q05OriginalMarginAdapterCompiler.test_exact_original_margin_type_and_axiom_dependencies",
-        "verification.research.test_q05_actual_atom_closure_lean.Q05UnconditionalSourceClosure.test_all_original_kernel_atoms_pointwitness_and_margin_compiler"
+        "verification.research.test_q05_actual_atom_closure_lean.Q05UnconditionalSourceClosure.test_all_original_kernel_atoms_pointwitness_and_margin_compiler",
+        "verification.research.test_historical_direct_controls_v2.SequentialDefects.test_q05_discounted_charge_for_tiny_leakage"
       ],
       "negative_control_candidates": [
-        "verification.research.test_q05_actual_source_lean.ActualQ05SourceCompiler.test_wrong_original_effect_cannot_compile",
-        "verification.research.test_q05_original_margin_adapter_lean.Q05OriginalMarginAdapterCompiler.test_unproved_source_domination_cannot_be_ignored",
-        "verification.research.test_q05_actual_atom_closure_lean.Q05UnconditionalSourceClosure.test_actual_baseline_nonzero_atom_cannot_be_erased"
+        "verification.research.test_historical_direct_controls_v2.SequentialDefects.test_q05_small_row_tv_does_not_transfer_forever_survival"
       ],
       "historical_objections": [
         "ANA-04: generic discounted/whole-law results are proved; a quotient-native original-margin application must still supply its actual bindings.",
@@ -5650,10 +5799,12 @@
           "test_id": "verification.research.test_d2_residence.RobustAndRiskTests.test_deterministic_robust_value_zero",
           "path": "verification/research/test_d2_residence.py",
           "method": "test_deterministic_robust_value_zero",
-          "role": "EXACT_CHECK",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "b3df9a134acb45ead4687b500f47e2d43fdad3d9333f7003bcc6d32976fb51c2",
           "source_line": 214,
-          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "EXACT_CHECK",
+          "scope_note": "A static robust value does not compute survival under leakage."
         },
         {
           "test_id": "verification.research.test_pr113_semantic_boundary_candidates.OriginalBoundaryNegativeCandidates.test_D_07_finite_survival_does_not_imply_infinite_safety",
@@ -5663,14 +5814,33 @@
           "source_sha256": "de60a9a54010f4c6e8b0f0a28bdd83a0b0584f893ed68afa067b6c44b553bfe8",
           "source_line": 46,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.SafetyAndAdmission.test_d07_safe_prefixes_match_geometric_bellman_values",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_d07_safe_prefixes_match_geometric_bellman_values",
+          "role": "EXACT_CHECK",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 133,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.SafetyAndAdmission.test_d07_finite_survival_is_not_a_fixed_point",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_d07_finite_survival_is_not_a_fixed_point",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 146,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
         "verification.research.test_paper_infinite_safety_lean.InfiniteSafetyLeanAudit.test_actual_infinite_safety_audit",
-        "verification.research.test_d2_residence.RobustAndRiskTests.test_deterministic_robust_value_zero"
+        "verification.research.test_historical_direct_controls_v2.SafetyAndAdmission.test_d07_safe_prefixes_match_geometric_bellman_values"
       ],
       "negative_control_candidates": [
-        "verification.research.test_pr113_semantic_boundary_candidates.OriginalBoundaryNegativeCandidates.test_D_07_finite_survival_does_not_imply_infinite_safety"
+        "verification.research.test_pr113_semantic_boundary_candidates.OriginalBoundaryNegativeCandidates.test_D_07_finite_survival_does_not_imply_infinite_safety",
+        "verification.research.test_historical_direct_controls_v2.SafetyAndAdmission.test_d07_finite_survival_is_not_a_fixed_point"
       ],
       "historical_objections": [
         "Exact-head compiler and transitive-axiom receipts, source-bound semantic tests and independent case review are pending."
@@ -5787,17 +5957,48 @@
           "test_id": "verification.research.test_next06_d08_joint_only_compiler.JointOnlyCompilerAcceptance.test_actual_original_margin_control_and_false_mutant",
           "path": "verification/research/test_next06_d08_joint_only_compiler.py",
           "method": "test_actual_original_margin_control_and_false_mutant",
-          "role": "COMPILER_SOURCE",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "c706979b2b0f6062dd97ddc2bbe2f366d948dc622ca646e6e4f3e81dfce65e32",
           "source_line": 41,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "COMPILER_SOURCE",
+          "scope_note": "Only the joint has positive OR margin in the fine grammar. This is separate from admission."
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.SafetyAndAdmission.test_d08_admitted_overlap_and_update_rows",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_d08_admitted_overlap_and_update_rows",
+          "role": "EXACT_CHECK",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 175,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.SafetyAndAdmission.test_d08_illegal_and_conflicting_selections_have_no_certified_row",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_d08_illegal_and_conflicting_selections_have_no_certified_row",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 183,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_cert_tranche9_d08_d06_scope_addendum.Tranche9CaseCompilerReceipts.test_d08_certified_overlap_and_restricted_admission",
+          "path": "verification/research/test_cert_tranche9_d08_d06_scope_addendum.py",
+          "method": "test_d08_certified_overlap_and_restricted_admission",
+          "role": "COMPILER_SOURCE",
+          "source_sha256": "7d3ec1786b2312aff5aed5899ad78a0a357a80fe32c7b72d9050f361440e45b9",
+          "source_line": 161,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
-        "verification.research.test_next06_d08_joint_only_compiler.JointOnlyCompilerAcceptance.test_actual_original_margin_control_and_false_mutant"
+        "verification.research.test_historical_direct_controls_v2.SafetyAndAdmission.test_d08_admitted_overlap_and_update_rows",
+        "verification.research.test_cert_tranche9_d08_d06_scope_addendum.Tranche9CaseCompilerReceipts.test_d08_certified_overlap_and_restricted_admission"
       ],
       "negative_control_candidates": [
-        "verification.research.test_final_d08_admission.D08Admission.test_false_frozen_joint_admission_is_semantic_mutant"
+        "verification.research.test_final_d08_admission.D08Admission.test_false_frozen_joint_admission_is_semantic_mutant",
+        "verification.research.test_historical_direct_controls_v2.SafetyAndAdmission.test_d08_illegal_and_conflicting_selections_have_no_certified_row"
       ],
       "historical_objections": [
         "SR-A02: concrete typed compatible-overlap and joint-only certified block fixture missing.",
@@ -5951,19 +6152,23 @@
           "test_id": "verification.research.test_final_d09_multichain.D09Classwise.test_exact_expected_score_not_score_of_expected_law",
           "path": "verification/research/test_final_d09_multichain.py",
           "method": "test_exact_expected_score_not_score_of_expected_law",
-          "role": "EXACT_CHECK",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "ef8559801d2359cdc8e66ebc51f5790c125ae5146f2ce5718743d3c5a7b3a509",
           "source_line": 28,
-          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "EXACT_CHECK",
+          "scope_note": "The nonlinear comparison uses different descriptor values for the two classes."
         },
         {
           "test_id": "verification.research.test_final06_phaseblind_original.NativePhaseBlindOriginalTests.test_exact_policy_scores_not_just_orbit_table",
           "path": "verification/research/test_final06_phaseblind_original.py",
           "method": "test_exact_policy_scores_not_just_orbit_table",
-          "role": "EXACT_CHECK",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "8cc5afd398d7c900432b7e1c0dadfb63fa4644516dcef3fef4218f1a697643ef",
           "source_line": 45,
-          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "EXACT_CHECK",
+          "scope_note": "The phase-blind policy comparison uses a different model."
         },
         {
           "test_id": "verification.research.test_final_d09_multichain.D09Classwise.test_compiled_distinct_physical_classes_and_nonlinear_lemma",
@@ -5978,19 +6183,48 @@
           "test_id": "verification.research.test_final_d09_multichain.D09Classwise.test_wrong_single_mixed_canonical_score_cannot_be_five_sixths",
           "path": "verification/research/test_final_d09_multichain.py",
           "method": "test_wrong_single_mixed_canonical_score_cannot_be_five_sixths",
-          "role": "SEMANTIC_NEGATIVE",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "ef8559801d2359cdc8e66ebc51f5790c125ae5146f2ce5718743d3c5a7b3a509",
           "source_line": 68,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "SEMANTIC_NEGATIVE",
+          "scope_note": "The mixed-law score does not test loss of physical identity under a shared descriptor."
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.BooleanClassScores.test_d09_shared_targets_keep_both_physical_classes",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_d09_shared_targets_keep_both_physical_classes",
+          "role": "EXACT_CHECK",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 228,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.BooleanClassScores.test_d09_descriptor_key_collision_discards_class_mass",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_d09_descriptor_key_collision_discards_class_mass",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 238,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_cert_tranche8_f01_d09_scope_addendum.Tranche8CaseCompilerReceipts.test_d09_physical_classes_and_distinct_phaseblind_model",
+          "path": "verification/research/test_cert_tranche8_f01_d09_scope_addendum.py",
+          "method": "test_d09_physical_classes_and_distinct_phaseblind_model",
+          "role": "COMPILER_SOURCE",
+          "source_sha256": "9dc1dad373ea05c80bda1116146e6a351a4817ce982e2f948022a0ef2878e52d",
+          "source_line": 154,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
-        "verification.research.test_final_d09_multichain.D09Classwise.test_exact_expected_score_not_score_of_expected_law",
-        "verification.research.test_final06_phaseblind_original.NativePhaseBlindOriginalTests.test_exact_policy_scores_not_just_orbit_table",
-        "verification.research.test_final_d09_multichain.D09Classwise.test_compiled_distinct_physical_classes_and_nonlinear_lemma"
+        "verification.research.test_final_d09_multichain.D09Classwise.test_compiled_distinct_physical_classes_and_nonlinear_lemma",
+        "verification.research.test_historical_direct_controls_v2.BooleanClassScores.test_d09_shared_targets_keep_both_physical_classes",
+        "verification.research.test_cert_tranche8_f01_d09_scope_addendum.Tranche8CaseCompilerReceipts.test_d09_physical_classes_and_distinct_phaseblind_model"
       ],
       "negative_control_candidates": [
-        "verification.research.test_final_d09_multichain.D09Classwise.test_wrong_single_mixed_canonical_score_cannot_be_five_sixths"
+        "verification.research.test_historical_direct_controls_v2.BooleanClassScores.test_d09_descriptor_key_collision_discards_class_mass"
       ],
       "historical_objections": [
         "SR-A01: concrete ExactClassFunctional and two-state5/6-versus1 regression missing.",
@@ -7574,17 +7808,38 @@
           "test_id": "verification.research.test_final_closure_existing_false_semantics_lean.OriginalNegativeSemanticBranches.test_E_04_false_zero_shift_inverse",
           "path": "verification/research/test_final_closure_existing_false_semantics_lean.py",
           "method": "test_E_04_false_zero_shift_inverse",
-          "role": "SEMANTIC_NEGATIVE",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "3c8d69c875b47f81ef033aa717f6bd46ab122110dad1da05e271685e1f4e0543",
           "source_line": 81,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "SEMANTIC_NEGATIVE",
+          "scope_note": "A singular zero-shift inverse is the E-03 boundary."
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.SingularCompatibility.test_e04_compatible_preimages_and_positive_block",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_e04_compatible_preimages_and_positive_block",
+          "role": "EXACT_CHECK",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 247,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.SingularCompatibility.test_e04_missing_range_and_exceptional_cancellation",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_e04_missing_range_and_exceptional_cancellation",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 256,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
-        "verification.research.test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_E_04_original_source_positive"
+        "verification.research.test_final_closure_missing_original_positives.HistoricalPositiveCompilerControls.test_E_04_original_source_positive",
+        "verification.research.test_historical_direct_controls_v2.SingularCompatibility.test_e04_compatible_preimages_and_positive_block"
       ],
       "negative_control_candidates": [
-        "verification.research.test_final_closure_existing_false_semantics_lean.OriginalNegativeSemanticBranches.test_E_04_false_zero_shift_inverse"
+        "verification.research.test_historical_direct_controls_v2.SingularCompatibility.test_e04_missing_range_and_exceptional_cancellation"
       ],
       "historical_objections": [
         "Exact-head compiler and transitive-axiom receipts, source-bound semantic tests and independent case review are pending."
@@ -8899,17 +9154,38 @@
           "test_id": "verification.research.test_final06_c11_evaluator.C11BooleanEvaluator.test_false_stationarity_accepted_mutant_rejected",
           "path": "verification/research/test_final06_c11_evaluator.py",
           "method": "test_false_stationarity_accepted_mutant_rejected",
-          "role": "SEMANTIC_NEGATIVE",
+          "role": "SCOPE_BOUNDARY",
           "source_sha256": "dd8c34cf34bbe6529894a3a81455dfc71b61ec4eda23cf97f96752f99834ccd8",
           "source_line": 44,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW",
+          "historical_role": "SEMANTIC_NEGATIVE",
+          "scope_note": "The corrupted receipt tests stationarity before nonlinear evaluation."
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.BooleanClassScores.test_n3_periodic_score_from_stationary_weights",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_n3_periodic_score_from_stationary_weights",
+          "role": "EXACT_CHECK",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 209,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_direct_controls_v2.BooleanClassScores.test_n3_stationary_mass_or_barycenter_is_not_the_score",
+          "path": "verification/research/test_historical_direct_controls_v2.py",
+          "method": "test_n3_stationary_mass_or_barycenter_is_not_the_score",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+          "source_line": 212,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
-        "verification.research.test_final06_c11_evaluator.C11BooleanEvaluator.test_named_compiler_and_transitive_axioms"
+        "verification.research.test_final06_c11_evaluator.C11BooleanEvaluator.test_named_compiler_and_transitive_axioms",
+        "verification.research.test_historical_direct_controls_v2.BooleanClassScores.test_n3_periodic_score_from_stationary_weights"
       ],
       "negative_control_candidates": [
-        "verification.research.test_final06_c11_evaluator.C11BooleanEvaluator.test_false_stationarity_accepted_mutant_rejected"
+        "verification.research.test_historical_direct_controls_v2.BooleanClassScores.test_n3_stationary_mass_or_barycenter_is_not_the_score"
       ],
       "historical_objections": [
         "Applies to the typed rational finite class family; must not score the stationary barycenter instead of classes."

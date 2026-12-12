@@ -787,6 +787,7 @@
       "optional_research": false,
       "scope": "Fifty-six historical dossiers, detached scoped-review verifier and native 259-declaration exporter implemented. The exporter freshly compiles all 137 owning modules, repeats literal type/axiom export and binds the actual loaded closure. Actual export at the selected source and independent case decisions remain execution/review gates.",
       "source_paths": [
+        "research/paper_closures/spec/certificates/x1_exact_tables.json",
         "research/post_v201/unified_integration/case_evidence_crosswalk.v2.json",
         "research/post_v201/unified_integration/certification_target.v2.json",
         "research/post_v201/unified_integration/review_decision_schema.v2.json",
@@ -794,8 +795,12 @@
         "verification/research/historical_case_execution_v2.py",
         "verification/research/test_historical_case_dossier_v2.py",
         "verification/research/test_historical_case_execution_v2.py",
+        "verification/research/test_historical_direct_controls_v2.py",
         "verification/research/test_historical_qm_controls_v2.py",
-        "verification/research/test_next05_kernel_exact.py"
+        "verification/research/test_next03_dependent_three_stage.py",
+        "verification/research/test_next05_kernel_exact.py",
+        "verification/research/x1_commons.py",
+        "verification/research/x1_normalized_literal_data.py"
       ],
       "title": "Engineering dossier for all 45+11 historical criteria"
     },

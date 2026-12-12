@@ -76,6 +76,81 @@ LATER_CONTROLS = {
            ("test_final_d09_multichain", "test_wrong_single_mixed_canonical_score_cannot_be_five_sixths", "SEMANTIC_NEGATIVE")],
 }
 
+# The source map is immutable. Keep its references and record narrower
+# relevance here so a related check cannot discharge the literal criterion.
+LIMITED_CONTROLS = {
+    ("original_45/X-01", "test_actual_kernel_equality_rejects_normalized_wrong_row"):
+        "The separate Python row and the Lean corner equality use different coordinates.",
+    ("original_45/X-05", "test_new_world_learning"):
+        "The driver changes the update input, but its per-method trace changes the learner flag.",
+    ("original_45/Q-03", "test_a2_15_seeded_exact_rational_primitive_rows"):
+        "Seeded primitive inequalities do not check saturation on the dependent history.",
+    ("original_45/Q-03", "test_Q_03_false_independent_error_mass"):
+        "9/20 is the additive complement, not the product of unconditional marginals.",
+    ("original_45/Q-04", "test_both_error_sides"):
+        "A scalar reporting budget does not measure intervention visits.",
+    ("original_45/Q-04", "test_Q_04_false_zero_intervention_report_error"):
+        "The false reporting inequality does not omit a treated visit.",
+    ("original_45/Q-05", "test_wrong_original_effect_cannot_compile"):
+        "A wrong discounted effect does not test the forever-survival event.",
+    ("original_45/Q-05", "test_unproved_source_domination_cannot_be_ignored"):
+        "A domination premise does not test transfer of exact invariance.",
+    ("original_45/Q-05", "test_actual_baseline_nonzero_atom_cannot_be_erased"):
+        "A single baseline atom does not test repeated leakage.",
+    ("original_45/D-07", "test_deterministic_robust_value_zero"):
+        "A static robust value does not compute survival under leakage.",
+    ("original_45/D-08", "test_actual_original_margin_control_and_false_mutant"):
+        "Only the joint has positive OR margin in the fine grammar. This is separate from admission.",
+    ("original_45/D-09", "test_exact_policy_scores_not_just_orbit_table"):
+        "The phase-blind policy comparison uses a different model.",
+    ("original_45/D-09", "test_exact_expected_score_not_score_of_expected_law"):
+        "The nonlinear comparison uses different descriptor values for the two classes.",
+    ("original_45/D-09", "test_wrong_single_mixed_canonical_score_cannot_be_five_sixths"):
+        "The mixed-law score does not test loss of physical identity under a shared descriptor.",
+    ("original_45/E-04", "test_E_04_false_zero_shift_inverse"):
+        "A singular zero-shift inverse is the E-03 boundary.",
+    ("later_11/N3", "test_false_stationarity_accepted_mutant_rejected"):
+        "The corrupted receipt tests stationarity before nonlinear evaluation.",
+}
+
+# Each pair selects an exact positive and a distinct semantic negative.
+DIRECT_CONTROLS = {
+    "original_45/X-01": ("test_x01_all_eight_kernels_match_complete_rows",
+                         "test_x01_normalized_substitution_changes_the_same_row"),
+    "original_45/X-05": ("test_x05_learner_reset_changes_only_next_memory",
+                         "test_x05_wrong_world_reset_timing_or_component"),
+    "original_45/Q-03": ("test_realized_good_history_and_retained_product",
+                         "test_q03_unconditional_independence_loses_retained_mass"),
+    "original_45/Q-04": ("test_q04_treated_path_pays_the_only_defect",
+                         "test_q04_baseline_visits_cannot_pay_treated_error"),
+    "original_45/Q-05": ("test_q05_discounted_charge_for_tiny_leakage",
+                         "test_q05_small_row_tv_does_not_transfer_forever_survival"),
+    "original_45/D-07": ("test_d07_safe_prefixes_match_geometric_bellman_values",
+                         "test_d07_finite_survival_is_not_a_fixed_point"),
+    "original_45/D-08": ("test_d08_admitted_overlap_and_update_rows",
+                         "test_d08_illegal_and_conflicting_selections_have_no_certified_row"),
+    "original_45/D-09": ("test_d09_shared_targets_keep_both_physical_classes",
+                         "test_d09_descriptor_key_collision_discards_class_mass"),
+    "original_45/E-04": ("test_e04_compatible_preimages_and_positive_block",
+                         "test_e04_missing_range_and_exceptional_cancellation"),
+    "later_11/N3": ("test_n3_periodic_score_from_stationary_weights",
+                    "test_n3_stationary_mass_or_barycenter_is_not_the_score"),
+}
+DIRECT_FILE = "verification/research/test_historical_direct_controls_v2.py"
+STAGES_FILE = "verification/research/test_next03_dependent_three_stage.py"
+CASE_REPLAYS = {
+    "original_45/X-01": ("test_x1_normalized_literal_mutation", "test_complete_stochastic_mutation_live_lean",
+                         "SEMANTIC_NEGATIVE"),
+    "original_45/Q-03": ("test_cert_tranche10_five_case_scope_addendum",
+                         "test_q03_dependent_actual_measure_event_tv", "COMPILER_SOURCE"),
+    "original_45/Q-04": ("test_cert_tranche10_five_case_scope_addendum",
+                         "test_q04_intervention_reaches_bad_row", "COMPILER_SOURCE"),
+    "original_45/D-08": ("test_cert_tranche9_d08_d06_scope_addendum",
+                         "test_d08_certified_overlap_and_restricted_admission", "COMPILER_SOURCE"),
+    "original_45/D-09": ("test_cert_tranche8_f01_d09_scope_addendum",
+                         "test_d09_physical_classes_and_distinct_phaseblind_model", "COMPILER_SOURCE"),
+}
+
 
 class DossierError(ValueError):
     pass
@@ -232,6 +307,22 @@ def build_dossier(root=ROOT):
             controls = [method_ref(root, "verification/research/" + p + ".py", m, role)
                         for p, m, role in LATER_CONTROLS[cid]]
             objections = [case["frozen_limitation"]]
+        for control in controls:
+            note = LIMITED_CONTROLS.get((key, control["method"]))
+            if note:
+                control.update(historical_role=control["role"], role="SCOPE_BOUNDARY", scope_note=note)
+        if key in DIRECT_CONTROLS:
+            good, bad = DIRECT_CONTROLS[key]
+            if key == "original_45/Q-03":
+                controls.append(method_ref(root, STAGES_FILE, "test_all_256_events_and_half_l1_equal_exact_tv",
+                                           "EXACT_CHECK"))
+            controls.append(method_ref(root, STAGES_FILE if key == "original_45/Q-03" else DIRECT_FILE,
+                                       good, "EXACT_CHECK"))
+            controls.append(method_ref(root, DIRECT_FILE, bad, "SEMANTIC_NEGATIVE"))
+        if key in CASE_REPLAYS:
+            module, name, role = CASE_REPLAYS[key]
+            controls.append(method_ref(root, "verification/research/" + module + ".py", name, role))
+        need(len({c["test_id"] for c in controls}) == len(controls), "duplicate control for " + key)
         all_names.update((r["source"], r["declaration"]) for r in required)
         negative = [c["test_id"] for c in controls if c["role"] == "SEMANTIC_NEGATIVE"]
         positive = [c["test_id"] for c in controls if c["role"] in ("COMPILER_SOURCE", "EXACT_CHECK")]

@@ -25,15 +25,15 @@
   },
   "current_inventory": {
     "computed_by": "scripts/inventory.py --write-current (recomputed from git ls-files; see --check)",
-    "manifest_rows": 838,
-    "unique_paths": 838,
+    "manifest_rows": 839,
+    "unique_paths": 839,
     "rows_by_candidate_state": {
       "ADDITIVE_IMPORTS_LOCAL_PINNED_LEAN_BUILD_PENDING_EXACT_HEAD_CI": 1,
       "DOCUMENTATION": 50,
       "DOCUMENTATION_UPDATED_FOR_LEAN_BRIDGES": 1,
       "EXISTING_MAIN_PRESERVED": 10,
       "HASH_PINNED_FROM_PYPI_DIGESTS_LOCAL_REQUIRE_HASHES_INSTALL_PASSED": 3,
-      "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI": 155,
+      "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI": 156,
       "LOCAL_FOCUSED_TESTED_NUMERIC_NO_LEAN": 11,
       "LOCAL_FOCUSED_TESTED_PENDING_GITHUB_LEAN": 2,
       "LOCAL_PINNED_LEAN_11_OF_11_PASSED_PENDING_EXACT_HEAD_CI": 2,
@@ -64,7 +64,7 @@
       "VENDORED_OFFICIAL_VECTORS_COMMIT_32a48195": 1,
       "VENDORED_THIRD_PARTY_TEST_FIXTURE": 12
     },
-    "tracked_rows": 640,
+    "tracked_rows": 641,
     "absent_rows": 198,
     "absent_rows_by_disposition": {
       "DEFERRED_ALTERNATE_LAYOUT": 70,
@@ -20416,7 +20416,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "f04e5e4780d5da034bcea5a422f089ee8303737731d1cb222901a735d670acb9",
+        "sha256": "fa802a6281d9f9da213e951545ae75fb72727c864405fb577e7c0a20fd5f1cef",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20549,7 +20549,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "c439ba8dded17b33b5b429688674688f86f1ab5bfdfee31968c53341cd9bea51",
+        "sha256": "216a987d82008a2225b46b0cd5a70b9b30146163ac25bfc0752eb71f1ff5d081",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20682,7 +20682,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "3fec6bba91e1868fdd64310c5d7d528df6462db9c685499bf3708fc47c725bcb",
+        "sha256": "9bfd2e5c3f1b60f531dec8b3374df744cae891b9777d7e2904dd5dc4e421e65e",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21706,6 +21706,30 @@
       }
     },
     {
+      "path": "verification/research/test_historical_direct_controls_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "research/paper_closures/spec/certificates/x1_exact_tables.json",
+        "verification/research/test_next03_dependent_three_stage.py",
+        "verification/research/x1_commons.py",
+        "verification/research/x1_normalized_literal_data.py"
+      ],
+      "work_items": [
+        "I24"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "2b990e296743e0b3eddcc37264dd43c08b1e0f0a71c38a3cd288c7f3eb997911",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
       "path": "verification/research/test_historical_qm_controls_v2.py",
       "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
       "classification": "versioned unified integration candidate",
@@ -21765,5 +21789,5 @@
       }
     }
   ],
-  "current_dependency_sha256": "11515c6da55ef10700ed5f416ca338f17f6e16b9c3c65e22ae4689012d2712aa"
+  "current_dependency_sha256": "ca29967dec7e7fa036a914b32b8ae345d11e3c336b3049fd7e4ab3984be9d063"
 }
