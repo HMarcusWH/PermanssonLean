@@ -203,6 +203,13 @@ def _source_snapshot(repo, head, tree):
     return manifest, canonical_bytes(dependencies), tuple(path.resolve(strict=True) for path in paths)
 
 
+def _control_args(role, source):
+    # Elaborate all three controls synchronously to bound worker stacks.
+    # Lean uses -M4500 internally. The OS caps remain 8 GiB of address
+    # space, 450 CPU seconds and 4 MiB per file in _command.
+    return ["-j1", "-M4500", "-DElab.async=false", str(source)]
+
+
 def _command(compiler, args, cwd, env, log, *, timeout=450):
     """Pinned compiler only; requested limits are per-process, not aggregate."""
     # Lean 4.34 reserves 1 GiB per worker stack on this target. Bind the
@@ -253,7 +260,14 @@ def _objects(raw, paths, compiler_lib):
         raise ValueError("invalid compiler dependency output") from exc
     require(bool(lines) and len(lines) <= 1024, "invalid direct import inventory")
     values, seen = [], set()
-    allowed = (*paths, compiler_lib.resolve(strict=True))
+    compiler_lib = compiler_lib.resolve(strict=True)
+    allowed = (*paths, compiler_lib)
+    # Lean 4.34 --deps emits the implicit Init twice even with no imports.
+    # Keep the raw log. Count this exact prelude prefix once, then validate
+    # and hash it along with every explicit import, rejecting other repeats.
+    init = compiler_lib / "Init.olean"
+    if lines[:2] == [str(init), str(init)] and not init.is_symlink():
+        lines = lines[1:]
     for line in lines:
         candidate = Path(line)
         path = (candidate if candidate.is_absolute() else paths[0].parents[3] / candidate).resolve(strict=True)
@@ -317,7 +331,7 @@ def run_local(descriptor, repo, compiler, output, *, head, tree, compiler_sha256
         (folder / "objects.json").write_bytes(object_bytes)
         commands = {}
         for role, filename in (("positive", "Instance.lean"), ("audit", "Audit.lean"), ("negative", "Mutation.lean")):
-            commands[role] = _command(compiler, ["-j1", "-M2600", str(folder / filename)],
+            commands[role] = _command(compiler, _control_args(role, folder / filename),
                                       repo, env, folder / (role + ".log"))
             require(commands[role]["exit_code"] == (1 if role == "negative" else 0),
                     role + " compiler control failed; no proof receipt was published")
