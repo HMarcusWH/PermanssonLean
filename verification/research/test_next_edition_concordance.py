@@ -1,6 +1,7 @@
 """I26 source/prose contract and preservation controls; semantic review stays separate."""
 import copy
 import json
+import runpy
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -51,6 +52,19 @@ class NextEditionConcordance(unittest.TestCase):
         with patch.object(Path,'read_text',read):
             with self.assertRaisesRegex(ValueError,'unresolved_references'):
                 n.inventory()
+
+        # A zero-error summary cannot hide a missing or invalid link record.
+        validate = runpy.run_path(str(n.ROOT/n.PAPER/'update_manifest.py'))['verified_link_count']
+        for kind in ('manuscript', 'guide'):
+            receipt = json.loads((n.ROOT/n.PAPER/'validation'/f'{kind}_pdf_audit.json').read_text())
+            self.assertEqual(validate(receipt), len(receipt['links']))
+        self.assertEqual(validate(dict(links=[], links_checked=0, invalid_link_count=0)), 0)
+        for override in ({'links_checked': None}, {'links_checked': True}, {'links_checked': 0},
+                         {'links': [{'valid': False}]}, {'links': [{}]}, {'invalid_link_count': 1}):
+            audit = dict(links=[{'valid': True}], links_checked=1, invalid_link_count=0)
+            audit.update(override)
+            with self.subTest(override=override), self.assertRaisesRegex(ValueError, 'PDF link evidence'):
+                validate(audit)
 
     def test_missing_full_guide_body_fails(self):
         original=Path.read_text;selected=n.ROOT/n.GUIDE/'README.md'

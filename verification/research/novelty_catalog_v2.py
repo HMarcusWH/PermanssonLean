@@ -358,6 +358,10 @@ def validate_crosswalk(value: dict, catalog: dict, literature: dict) -> None:
             raise ValueError("unknown comparison status")
         if not isinstance(row.get("boundary"), str) or not row["boundary"].strip():
             raise ValueError("missing statement-specific scope boundary")
+    # Bind the reported totals and scope prose to the same literal rows the
+    # generator selected. JSON encoding distinguishes integers from floats.
+    if canonical(value) != canonical(_derive_crosswalk(catalog, literature)):
+        raise ValueError("crosswalk differs from complete comparison reconstruction")
 
 
 def write_catalog(root: Path = ROOT) -> dict:
@@ -406,7 +410,7 @@ TARGETED_ITEMS = {
 }
 
 
-def build_crosswalk(catalog: dict, literature: dict) -> dict:
+def _derive_crosswalk(catalog: dict, literature: dict) -> dict:
     rows = []
     for statement in catalog["rows"]:
         sid, kind = statement["id"], statement["kind"]
@@ -443,6 +447,11 @@ def build_crosswalk(catalog: dict, literature: dict) -> dict:
               "targeted_comparison_rows": sum(x["comparison_status"] == "TARGETED_PRIMARY_TEXT_COMPARISON" for x in rows),
               "open_comparison_rows": sum(x["comparison_status"] == "OPEN_STATEMENT_SPECIFIC_COMPARISON" for x in rows),
               "priority_accepted": False, "independent_scholarly_review": None}
+    return result
+
+
+def build_crosswalk(catalog: dict, literature: dict) -> dict:
+    result = _derive_crosswalk(catalog, literature)
     validate_crosswalk(result, catalog, literature)
     return result
 

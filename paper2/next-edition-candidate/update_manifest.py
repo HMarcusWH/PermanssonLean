@@ -32,6 +32,17 @@ def binding(path):
             'sha256':digest(path), 'bytes':path.stat().st_size}
 
 
+def verified_link_count(audit):
+    links = audit.get('links')
+    count = audit.get('links_checked')
+    invalid = audit.get('invalid_link_count')
+    if (not isinstance(links, list) or type(count) is not int or count != len(links)
+            or type(invalid) is not int or invalid != 0
+            or any(not isinstance(link, dict) or link.get('valid') is not True for link in links)):
+        raise ValueError('Missing, inconsistent or invalid PDF link evidence')
+    return count
+
+
 def make_manifest():
     catalog = read(ROOT/'research/novelty/statement_catalog.v2.json')
     novelty = read(ROOT/'research/novelty/theorem_crosswalk.v2.json')
@@ -62,7 +73,7 @@ def make_manifest():
         if audit['pdf_sha256'] != identity or visual[kind]['pdf_sha256'] != identity:
             raise ValueError('Audit or visual inspection describes another PDF')
         if (not audit['all_pages_rendered'] or not audit['all_fonts_embedded'] or
-                audit['text_outside_page'] or audit['invalid_link_count']):
+                audit['text_outside_page']):
             raise ValueError('A mechanical document check remains unresolved')
         artifacts.append(dict(binding(path), document=kind,
             page_count=audit['page_count'], two_clean_builds_identical=True,
@@ -73,7 +84,7 @@ def make_manifest():
             visual_review=binding(VALIDATION/'visual_review.json'),
             all_pages_rendered=True, all_fonts_embedded=True,
             text_outside_physical_page_count=0, invalid_internal_or_syntax_link_count=0,
-            links_checked=audit['links_checked'],
+            links_checked=verified_link_count(audit),
             external_link_contents_verified=False))
     evidence = [binding(p) for p in sorted(VALIDATION.iterdir()) if p.is_file()]
     catalog_paths = [
