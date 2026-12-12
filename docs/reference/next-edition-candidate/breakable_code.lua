@@ -24,3 +24,13 @@ function Str(element)
     return breakable(element, 'BreakableText')
   end
 end
+
+-- Pandoc derives PDF outline text from the original Markdown heading inlines.
+-- A raw-inline replacement there would drop code or a slash-delimited phrase
+-- from the outer bookmark string. Preserve headings and transform body text.
+return {{
+  traverse = 'topdown',
+  Header = function(header) return header, false end,
+  Code = Code,
+  Str = Str
+}}

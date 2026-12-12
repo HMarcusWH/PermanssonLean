@@ -3997,7 +3997,7 @@
       "source_name": "killed_total_is_event_mass",
       "source_sha256": "801529fca8141a94078daf76397731d64dba2451d23546300810c905b5752351",
       "manuscript_file": "sections/C32.tex",
-      "manuscript_line": 26,
+      "manuscript_line": 30,
       "nearest_preceding_label": "prop:C32-law-agreement",
       "source_role": "CANDIDATE_SOURCE",
       "literal_source_name_found": true,
@@ -4009,7 +4009,7 @@
       "source_name": "checked_refinement",
       "source_sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4",
       "manuscript_file": "sections/C32.tex",
-      "manuscript_line": 59,
+      "manuscript_line": 63,
       "nearest_preceding_label": "prop:C32-descent",
       "source_role": "CANDIDATE_SOURCE",
       "literal_source_name_found": true,
@@ -4081,7 +4081,7 @@
       "source_name": "CompleteLawGuarantee",
       "source_sha256": "272d54877d7468db0a6ab5fc15b4555d17bb604d5fd1c0e7a86e4c7a93778550",
       "manuscript_file": "sections/C35.tex",
-      "manuscript_line": 35,
+      "manuscript_line": 42,
       "nearest_preceding_label": "prop:C35-complete",
       "source_role": "CANDIDATE_SOURCE",
       "literal_source_name_found": true,
@@ -4093,7 +4093,7 @@
       "source_name": "measurable_choose",
       "source_sha256": "01bfa6bfa50b43a85a7d769fc6bf1a5e8b2792e1286941082c0b9ddff5f66604",
       "manuscript_file": "sections/C35.tex",
-      "manuscript_line": 56,
+      "manuscript_line": 63,
       "nearest_preceding_label": "prop:C35-countable",
       "source_role": "CANDIDATE_SOURCE",
       "literal_source_name_found": true,
@@ -6970,7 +6970,7 @@
   "manuscript_source_files": [
     {
       "path": "paper2/next-edition-candidate/main.tex",
-      "sha256": "d3ab4267622e8c0da260547222a4eb76131f259c19997441a86c6e889e8ae561"
+      "sha256": "1d7f65a0de1a818bea7e4e36a731be192343c8fd2907c0d4876eb9f436856bcc"
     },
     {
       "path": "paper2/next-edition-candidate/abstract.tex",
@@ -7102,7 +7102,7 @@
     },
     {
       "path": "paper2/next-edition-candidate/sections/C32.tex",
-      "sha256": "777ad0432c76ab15e6ea1651c3256d942b4257e0fd88295bac01c2a6a08fe09d"
+      "sha256": "5fb0b3ce3bce61e7893efd9572dd8549cf7dd221c2c1e66ef3868a6c782e79f9"
     },
     {
       "path": "paper2/next-edition-candidate/sections/C33.tex",
@@ -7114,11 +7114,11 @@
     },
     {
       "path": "paper2/next-edition-candidate/sections/C35.tex",
-      "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe"
+      "sha256": "ec1712d0bd9c8d67d2939d8e0b93e96488ec046cc3869c81680827caf3bd375e"
     },
     {
       "path": "paper2/next-edition-candidate/sections/C36.tex",
-      "sha256": "585989ec54f2692f9ddf2bc3c23111b76648c894af75f2be6615b6ff7b9281e4"
+      "sha256": "ce727ccfdf7b334b0be22d6c8dc516ed40165eaecbfaadcd71c3dce5ee85cb99"
     },
     {
       "path": "paper2/next-edition-candidate/sections/C37.tex",

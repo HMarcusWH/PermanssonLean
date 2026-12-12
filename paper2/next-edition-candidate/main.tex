@@ -15,6 +15,9 @@
 \vspace{12mm}
 {\large Unified integration edition candidate\par}
 {Review candidate -- 9 December 2026\par}
+
+{\small\bfseries Private editorial preview for review only\par}
+
 \vfill
 \begin{minipage}{.9\textwidth}
 \small
@@ -26,6 +29,7 @@ The retained chapters and appendices reproduce the reviewed version 2.0.1 source
 \vspace{12mm}
 \end{titlepage}
 \pagenumbering{roman}
+\phantomsection
 \input{abstract}
 \tableofcontents
 \clearpage
@@ -35,6 +39,13 @@ The retained chapters and appendices reproduce the reviewed version 2.0.1 source
 \missinginput{sections/C02.tex}
 \missinginput{sections/C03.tex}
 \missinginput{sections/C04.tex}
+
+\subsection*{Editorial note on the historical quasi-regime condition}
+Definition~\ref{def:C04-quasi} gives the finite-persistence certificate. In the earlier paper \citep[Section~4.4]{PRT2026}, the term \emph{quasi-regime} additionally excludes an Exact GR for the frozen specification. The formal predicate \code{IsQuasiRegime} records finite persistence alone. The exclusion therefore needs a separate argument when using the historical term. An unproved Exact GR claim does not establish its negation.
+
+The predicate \code{IsQSDCertifiedQuasiRegime} pairs region-wide finite persistence with the killed-kernel eigenmeasure condition in Definition~\ref{def:C04-QSD}. Both hold for the two-cycle in Example~\ref{ex:periodic-original}. It survives every finite horizon and the fair measure has eigenvalue one. Yet the same occupation specification gives an Exact GR, so the historical exclusion fails. Conversely, adding a third in-region state that exits immediately leaves the fair eigenmeasure on the cycle intact but defeats the region-wide one-step bound with zero tolerance, even if the basin contains only the two cycling states.
+\SourceNote{See \code{IsFinitePersistent} in \code{PermanssonLean/Regime/Persistence.lean}. Both quasi-regime predicates appear in \code{PermanssonLean/Regime/QuasiStationary.lean}.}
+
 \missinginput{sections/C05.tex}
 \missinginput{sections/C06.tex}
 \partbreak{Occupation, classification and transition}
@@ -56,12 +67,35 @@ The retained chapters and appendices reproduce the reviewed version 2.0.1 source
 \missinginput{sections/C20.tex}
 \missinginput{sections/C21.tex}
 \missinginput{sections/C22.tex}
+% Keep the two short fixture citations intact across the page boundary.
+\let\previewOriginalSource\src
+\renewcommand{\src}[2]{%
+  \ifstrequal{#1}{PermanssonResearch/X1/TiedStartDomainFixture.lean}%
+    {\mbox{\previewOriginalSource{#1}{#2}}}{\previewOriginalSource{#1}{#2}}}
 \missinginput{sections/C23.tex}
+\let\src\previewOriginalSource
+% Keep subsection destinations on the page of the printed heading.
+\let\previewOriginalSubsection\subsection
+\renewcommand{\subsection}{\Needspace{8\baselineskip}\previewOriginalSubsection}
 \missinginput{sections/C24.tex}
+\let\subsection\previewOriginalSubsection
 \missinginput{sections/C25.tex}
 \partbreak{Specialized theory and complete casebook}
 \missinginput{sections/C26.tex}
 \missinginput{sections/C27.tex}
+
+\subsection*{Editorial correction to Example~\ref{ex:bernoulli-factorization}}
+Read the retained caption as \emph{A one-step variant of the stochastic factorization witness}. The two factorizations come from Theorem~7.2 of the earlier paper. Theorem~7.3 there uses a different intervention and property \citep[Section~7.3]{PRT2026}. The distinction matters for the direction of the effect.
+
+Keep the same two models, both feasible actions, the global bit descriptor, the fair target and the whole two-point space as region, basin and comparison domain. Use counting measure, almost-sure weak occupation convergence and absolute distance on $[0,1]$. The baseline strong-law argument in Example~\ref{ex:bernoulli-factorization} applies. The historical action replacement sets the action to one in both models. Its property is
+\[
+  \psi_\infty(\mu)=\limsup_{T\to\infty}
+    \frac{1}{T}\sum_{t=0}^{T-1}\int X_t\,\dd\mu .
+\]
+Each finite average is continuous for the weak topology on path laws because the coordinate functions are bounded and continuous. The limsup is therefore Borel. From $X_0=x$, the baseline average is $(x+(T-1)/2)/T$. After replacement, model A keeps this average and model B gives $(x+T-1)/T$. The limits in B move from $1/2$ to one for both starts.
+
+The signed change in B is thus $+1/2$ in the historical protocol and $-1/2$ in the retained action-zero example. Both have absolute effects zero in A and $1/2$ in B. A law concentrated on $(0,1,0,0,\ldots)$ gives $\Pr(X_1=1)=1$ and $\psi_\infty=0$, so the properties themselves differ. The action-zero replacement also leaves A's baseline rule unchanged. If both action rules must change, use the historical action-one protocol. The deterministic formal witness discussed in Section~\ref{subsec:C05-witness} has a separate survival property and convergence convention.
+
 \missinginput{sections/C28.tex}
 \partbreak{Algorithms, evidence and research boundaries}
 \missinginput{sections/C29.tex}
@@ -90,6 +124,15 @@ The retained chapters and appendices reproduce the reviewed version 2.0.1 source
 \clearpage
 \missinginput{appendices/F_grammar.tex}
 \clearpage
+\subsection*{Editorial correction to the output bound in Theorem~\ref{thm:G:summable}}
+The final sentence requires every target score
+$\widetilde g_n\colon V_n\to[0,1]$ to be measurable for the declared $\sigma$-algebra on $V_n$ and the Borel sets of $[0,1]$. This permits integration against the output laws and the bounded-score total variation estimate. The preceding assertions about path scores and their expectation errors stand as written.
+
+Measurability of $g_n=\widetilde g_n\circ o_n$ alone cannot justify that last step. On Borel paths in $[0,1]$, let the first post-initial coordinate $X_1$ be uniform on $[0,1/2]$ under $P$ and on $[1/2,1]$ under $Q$. Set all other coordinates to zero. Let $o_1=X_1$ take values in $V_1=[0,1]$ with the countable or co-countable $\sigma$-algebra. This output is measurable. Both laws give mass zero to countable sets and one to their complements, so their output total variation is zero.
+
+The target score $\widetilde g_1=\mathbf{1}_{(1/2,1]}$ is not measurable on $V_1$, although its composition with $X_1$ is Borel on path space. With $w_1=1$, all other weights and scores zero, and all other outputs constant, the expectation gap is one and the output budget is zero.
+\SourceNote{The formal declaration \code{summable_output_score_error} in \code{PermanssonResearch/Probability/SummablePathScores.lean} already requires target measurability in the hypothesis \code{hg}.}
+
 \missinginput{appendices/G_path_transport.tex}
 \clearpage
 \missinginput{appendices/H_metric_occupation.tex}

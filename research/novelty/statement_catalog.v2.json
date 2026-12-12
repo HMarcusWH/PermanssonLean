@@ -9899,7 +9899,7 @@
       "literal_label": "def:C32-law",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C32.tex",
-        "sha256": "777ad0432c76ab15e6ea1651c3256d942b4257e0fd88295bac01c2a6a08fe09d",
+        "sha256": "5fb0b3ce3bce61e7893efd9572dd8549cf7dd221c2c1e66ef3868a6c782e79f9",
         "line": 11
       },
       "literal_statement_tex": "\\begin{definition}[Represented finite probability law]\\label{def:C32-law}\nIf $M_r>0$, the represented law is $p_r(e)=C_r(e)/M_r$. Its canonical atomic measure is $\\mu_r=\\sum_{e\\in E}p_r(e)\\delta_e$. A raw-data equality compares the original entries and their declared metadata. A represented-law equality compares every atom on the same complete labelled carrier. The second equality does not imply the first.\n\\end{definition}",
@@ -9918,7 +9918,7 @@
       "literal_label": "prop:C32-law-agreement",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C32.tex",
-        "sha256": "777ad0432c76ab15e6ea1651c3256d942b4257e0fd88295bac01c2a6a08fe09d",
+        "sha256": "5fb0b3ce3bce61e7893efd9572dd8549cf7dd221c2c1e66ef3868a6c782e79f9",
         "line": 15
       },
       "literal_statement_tex": "\\begin{proposition}[Scale, split, and atomic agreement]\\label{prop:C32-law-agreement}\nMultiplying every raw mass by the same positive rational number preserves $p_r$. Splitting an entry into entries with the same label and the same total mass also preserves $p_r$. Equality of represented atoms on $E$ implies equality of the canonical atomic measures and of the probability of every event in $E$.\n\\end{proposition}",
@@ -9937,8 +9937,8 @@
       "literal_label": "ex:C32-joint",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C32.tex",
-        "sha256": "777ad0432c76ab15e6ea1651c3256d942b4257e0fd88295bac01c2a6a08fe09d",
-        "line": 40
+        "sha256": "5fb0b3ce3bce61e7893efd9572dd8549cf7dd221c2c1e66ef3868a6c782e79f9",
+        "line": 44
       },
       "literal_statement_tex": "\\begin{example}[Equal marginals with different histories]\\label{ex:C32-joint}\nOn $\\{0,1\\}^2$, put probability $1/2$ at each of $(0,0),(1,1)$ for $p$, and at each of $(0,1),(1,0)$ for $q$. Each single-coordinate marginal is a fair bit in both models. Nevertheless the joint supports are disjoint, $d_{\\mathrm{TV}}(p,q)=1$, and the equality event has probabilities one and zero. Multiplying the marginal laws would discard the dependence that defines this example.\n\\end{example}",
       "literal_local_context_tex": "\\subsection{Killed mass, conditioning, and dependence}\nFor a probability row $p$ and a declared event $A$, the killed mass $q(e)=p(e)\\ind{e\\in A}$ has total $p(A)\\le1$. This is a subprobability object. When $p(A)>0$, conditioning produces a different object, $p(e\\mid A)=q(e)/p(A)$. The killed object records survival probability; the conditional object records the distribution among survivors. Renormalizing without a conditioning declaration erases the lost mass. \\candsrc{PermanssonResearch/Compatibility/FiniteLawCorrespondenceV2.lean}{killed_total_is_event_mass}.\n\nThe convention for finite total variation is\n\\[\n d_{\\mathrm{TV}}(p,q)=\\frac12\\sum_{e\\in E}|p(e)-q(e)|.\n\\]\nFor any common stochastic channel $K$, the triangle inequality and nonnegative row sums give\n\\[\n \\sum_z|(pK)(z)-(qK)(z)|\n \\le\\sum_e|p(e)-q(e)|\\sum_zK(e,z)\n =\\sum_e|p(e)-q(e)|.\n\\]\nThus a common channel contracts total variation. Different channels require an additional channel discrepancy term. A common name or output dimension does not establish that the channels agree.\n\n",
@@ -9956,8 +9956,8 @@
       "literal_label": "prop:C32-descent",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C32.tex",
-        "sha256": "777ad0432c76ab15e6ea1651c3256d942b4257e0fd88295bac01c2a6a08fe09d",
-        "line": 53
+        "sha256": "5fb0b3ce3bce61e7893efd9572dd8549cf7dd221c2c1e66ef3868a6c782e79f9",
+        "line": 57
       },
       "literal_statement_tex": "\\begin{proposition}[Marked-law descent through a checked stable partition]\\label{prop:C32-descent}\nSuppose a partition refines the readout partition and its members have equal joint mark-and-next-block mass under every intervention label. For any finite fixed label schedule, starts in the same block have the same law of all emitted marks and the terminal readout. Consequently every real score of that finite record has equal expectation at those starts.\n\\end{proposition}",
       "literal_local_context_tex": "\\subsection{Intervention-sensitive history signatures}\nLet $S$ be a finite restart-state set, $J$ a finite intervention-label set and $M$ a finite mark set. A protocol supplies a current readout $h:S\\to H$ and, for each $j,s$, a stochastic row $P_j(s;m,s')$ over $M\\times S$. It represents the joint emitted mark and successor, not two separately specified marginals. A signature compares supported restarts through the current readout and future mark laws for the declared intervention scope.\n\nStart with the partition induced by $h$. Given a partition represented by a code $c:S\\to S$, refine it using the complete family\n\\[\n \\left(h(s),c(s),\\left(\\sum_{s':c(s')=b}P_j(s;m,s')\\right)_{j,m,b}\\right).\n\\]\nThe refinement is finite. Each strict refinement increases the number of blocks, so a fixed partition is reached after finitely many strict changes. Repeating the final partition or merely observing equal one-step readouts does not establish coarseness: the receipt supplies the actual chain from the readout partition and checks every refinement equivalence.\n\n",
@@ -10089,7 +10089,7 @@
       "literal_label": "prop:C35-filter",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C35.tex",
-        "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe",
+        "sha256": "ec1712d0bd9c8d67d2939d8e0b93e96488ec046cc3869c81680827caf3bd375e",
         "line": 12
       },
       "literal_statement_tex": "\\begin{proposition}[Unnormalized endpoint identity]\\label{prop:C35-filter}\nFor a finite observation-action word $w$, let $F_w(z)$ be its recursively accumulated unnormalized endpoint mass. Let $\\ell(w)$ be the product of successive observation probabilities and $b_w$ the corresponding posterior, with the declared null-branch convention. Then $F_w(z)=\\ell(w)b_w(z)$ for every endpoint. Multiplying by the policy's probabilities of the successive chosen actions gives the actual joint law of the word and hidden endpoint.\n\\end{proposition}",
@@ -10108,11 +10108,11 @@
       "literal_label": "ex:C35-none-zero",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C35.tex",
-        "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe",
-        "line": 23
+        "sha256": "ec1712d0bd9c8d67d2939d8e0b93e96488ec046cc3869c81680827caf3bd375e",
+        "line": 25
       },
       "literal_statement_tex": "\\begin{example}[Zero reward and no policy differ]\\label{ex:C35-none-zero}\nWith one legal action at every stage and terminal reward identically zero, a complete policy exists and its value is zero. Now let two hidden states have disjoint legal action sets and let the observation fail to distinguish them while both have positive posterior mass. No single blind root action is legal for that belief. Reporting zero for this second input would incorrectly turn infeasibility into an attainable optimum.\n\\end{example}",
-      "literal_local_context_tex": "\\subsection{Feasibility must include the continuation}\nA control can be legal at the current belief and still lead with positive probability to a future belief where no blind action is legal. A complete feasible policy must have legal continuations at every reachable observation branch. The candidate uses an option-valued result: absence of a complete policy and a complete policy with reward zero have different values.\n\n",
+      "literal_local_context_tex": "\\subsection{Feasibility must include the continuation}\nA control can be legal at the current belief and still lead with positive probability to a future belief where no blind action is legal. A complete feasible policy must have legal continuations at every reachable observation branch. The candidate uses an option-valued result: absence of a complete policy and a complete policy with reward zero have different values.\n\nFor the following comparison assume at least one decision remains. At a supported history the chosen action distribution must assign mass one to the intersection of the legal menus of all hidden states with positive posterior mass. A randomized choice cannot repair an empty intersection.\n\n",
       "status": "WRITTEN_CANDIDATE_KERNEL_AND_SEMANTIC_REVIEW_SEPARATE",
       "scope": "Read the whole chapter and exact referenced source contracts; a written proof is not an authenticated compiler record or a scholarly priority decision.",
       "source_route_semantic_equivalence_certified": false,
@@ -10127,11 +10127,11 @@
       "literal_label": "prop:C35-complete",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C35.tex",
-        "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe",
-        "line": 29
+        "sha256": "ec1712d0bd9c8d67d2939d8e0b93e96488ec046cc3869c81680827caf3bd375e",
+        "line": 36
       },
       "literal_statement_tex": "\\begin{proposition}[Complete policy receipt guarantee]\\label{prop:C35-complete}\nFor the declared finite model, prior, horizon, state-dependent admissibility and terminal reward, suppose the complete-tree checks establish an exact option value $\\mathrm{some}(D)$ and a selected legal policy tree with terminal row $p$. Then the tree attains $D$, every admissible behavioral observation policy in the specified complete class has expected reward at most $D$, and $p$ is the actual terminal law of the selected chronological policy.\n\\end{proposition}",
-      "literal_local_context_tex": "\\subsection{Feasibility must include the continuation}\nA control can be legal at the current belief and still lead with positive probability to a future belief where no blind action is legal. A complete feasible policy must have legal continuations at every reachable observation branch. The candidate uses an option-valued result: absence of a complete policy and a complete policy with reward zero have different values.\n\n\\begin{example}[Zero reward and no policy differ]\\label{ex:C35-none-zero}\nWith one legal action at every stage and terminal reward identically zero, a complete policy exists and its value is zero. Now let two hidden states have disjoint legal action sets and let the observation fail to distinguish them while both have positive posterior mass. No single blind root action is legal for that belief. Reporting zero for this second input would incorrectly turn infeasibility into an attainable optimum.\n\\end{example}\n\nA policy tree records its action at each observation history and a continuation for every declared observation. A checker reconstructs the branch law, supported hidden states, available actions and continuation feasibility from the original primitives. It does not merely compare the root action or the reported optimal value. Negative rewards are allowed within the declared bounded score scope; an absent policy is not assigned the numerical default zero.\n\n",
+      "literal_local_context_tex": "\\subsection{Feasibility must include the continuation}\nA control can be legal at the current belief and still lead with positive probability to a future belief where no blind action is legal. A complete feasible policy must have legal continuations at every reachable observation branch. The candidate uses an option-valued result: absence of a complete policy and a complete policy with reward zero have different values.\n\nFor the following comparison assume at least one decision remains. At a supported history the chosen action distribution must assign mass one to the intersection of the legal menus of all hidden states with positive posterior mass. A randomized choice cannot repair an empty intersection.\n\n\\begin{example}[Zero reward and no policy differ]\\label{ex:C35-none-zero}\nWith one legal action at every stage and terminal reward identically zero, a complete policy exists and its value is zero. Now let two hidden states have disjoint legal action sets and let the observation fail to distinguish them while both have positive posterior mass. No single blind root action is legal for that belief. Reporting zero for this second input would incorrectly turn infeasibility into an attainable optimum.\n\\end{example}\n\nA policy tree records its action at each observation history and a continuation for every declared observation. A checker reconstructs the branch law, supported hidden states, available actions and continuation feasibility from the original primitives. It does not merely compare the root action or the reported optimal value. Negative rewards are allowed within the declared bounded score scope; an absent policy is not assigned the numerical default zero.\n\n\\paragraph{Chronology of the receipt.}\nThe following guarantee uses the observe-first finite rational input, a nonempty action carrier and the exact declared menus. An initial sensor reads the prior state before any physical move. With prior $b$ and initial sensor $O_0$, the unnormalized root for observation $o$ has weights $b(z)O_0(z,o)$. The receipt supplies one tree of depth $h$ for each such observation. The chronological law has length $h+1$ because its first index uses a dummy action and leaves the hidden state unchanged. The remaining $h$ indices each apply a physical transition and then the next sensor. At $h=0$ only the initial observation occurs. Summing the unnormalized root contributions already incorporates their observation probabilities.\n\nThe exact menu check is \\code{AdmittedExactly}. The predicate \\code{CompleteTreeChecks} checks the option value, the sum of the selected tree values, legality at every declared root and every entry of the terminal law for those same trees. A null branch carries zero mass and retains the declared legality convention. The set of feasible trees can depend on belief support. A maximum over a common family of trees for every belief would require a separate proof that the family is admissible throughout that domain.\n\n",
       "status": "WRITTEN_CANDIDATE_KERNEL_AND_SEMANTIC_REVIEW_SEPARATE",
       "scope": "Read the whole chapter and exact referenced source contracts; a written proof is not an authenticated compiler record or a scholarly priority decision.",
       "source_route_semantic_equivalence_certified": false,
@@ -10146,8 +10146,8 @@
       "literal_label": "prop:C35-countable",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C35.tex",
-        "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe",
-        "line": 45
+        "sha256": "ec1712d0bd9c8d67d2939d8e0b93e96488ec046cc3869c81680827caf3bd375e",
+        "line": 52
       },
       "literal_statement_tex": "\\begin{proposition}[Countable feasible selection]\\label{prop:C35-countable}\nLet $B$ be a measurable space, let the feasible sections above be measurable, and let every $q_a:B\\to\\mathbb R$ be measurable with $|q_a(b)|\\le D$ uniformly in $a,b$. Write $v(b)=\\sup_{a\\in A(b)}q_a(b)$. For every $\\varepsilon>0$ there is a measurable $\\pi_\\varepsilon:B\\to\\mathbb N$ such that, for every $b$,\n\\[\n \\pi_\\varepsilon(b)\\in A(b),\\qquad\n v(b)-\\varepsilon<q_{\\pi_\\varepsilon(b)}(b)\\le v(b).\n\\]\nThe construction makes no assertion that the supremum is attained.\n\\end{proposition}",
       "literal_local_context_tex": "\\subsection{Measurable positive-error selection from countable menus}\nA separate optional slice permits countably many action indices and a state-dependent feasible menu. The measurable structure is explicit: for every index $a\\in\\mathbb N$, the section $\\{b:a\\in A(b)\\}$ is measurable, and $A(b)$ is nonempty at every declared state. This is a pointwise policy contract, including states that are null under a particular initial distribution.\n\n",
@@ -10165,10 +10165,10 @@
       "literal_label": "ex:C36-sign",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C36.tex",
-        "sha256": "585989ec54f2692f9ddf2bc3c23111b76648c894af75f2be6615b6ff7b9281e4",
+        "sha256": "ce727ccfdf7b334b0be22d6c8dc516ed40165eaecbfaadcd71c3dce5ee85cb99",
         "line": 12
       },
-      "literal_statement_tex": "\\begin{example}[Absolute magnitude without a direction]\\label{ex:C36-sign}\nSuppose two models have exactly the same declared observational law but intervention effects $-1$ and $1$. Their signed range is $[-1,1]$ and their minimum absolute effect is one. The data and family support a nonzero magnitude at this scope while leaving the direction unresolved. Replacing the two effects by their mean would produce zero and would answer a different question about a probability distribution over models.\n\\end{example}",
+      "literal_statement_tex": "\\begin{example}[Absolute magnitude without a direction]\\label{ex:C36-sign}\nSuppose two models have exactly the same declared observational law but intervention effects $-1$ and $1$. The attainable signed effects are $\\{-1,+1\\}$. Their smallest enclosing interval is $[-1,1]$. The minimum absolute effect across the two models is one. The enclosing interval alone would allow zero. The data and family support a nonzero magnitude at this scope while leaving the direction unresolved. Replacing the two effects by their mean would produce zero and would answer a different question about a probability distribution over models.\n\\end{example}",
       "literal_local_context_tex": "\\subsection{What an identified set contains}\nA structural model specifies an observational law and a response to each declared intervention. The observational constraints retain those models whose implied observed laws match the supplied information. This produces a set of compatible structural models. It is distinct from a posterior distribution on models, a confidence procedure, or an arbitrary collection of sampled parameter values.\n\nFix a finite enumerated family $\\mathcal M=\\{m_1,\\ldots,m_n\\}$ and a nonempty finite comparison-start set $D$. Let $\\mathcal C\\subseteq\\mathcal M$ satisfy the exact observation or declared count constraints. For each $(m,y)$ in $\\mathcal C\\times D$, write $d(m,y)$ for the signed intervention effect. The finite receiver can report\n\\[\n L=\\min_{m,y}d(m,y),\\quad U=\\max_{m,y}d(m,y),\\quad\n A=\\min_{m,y}|d(m,y)|.\n\\]\nThese extrema require $\\mathcal C\\ne\\varnothing$. An empty compatible family is an incompatibility result and supplies no positive constitutive conclusion through a vacuous universal quantifier.\n\n",
       "status": "WRITTEN_CANDIDATE_KERNEL_AND_SEMANTIC_REVIEW_SEPARATE",
       "scope": "Read the whole chapter and exact referenced source contracts; a written proof is not an authenticated compiler record or a scholarly priority decision.",
@@ -10184,7 +10184,7 @@
       "literal_label": "prop:C36-coverage",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C36.tex",
-        "sha256": "585989ec54f2692f9ddf2bc3c23111b76648c894af75f2be6615b6ff7b9281e4",
+        "sha256": "ce727ccfdf7b334b0be22d6c8dc516ed40165eaecbfaadcd71c3dce5ee85cb99",
         "line": 23
       },
       "literal_statement_tex": "\\begin{proposition}[Simultaneous retention from cellwise bounds]\\label{prop:C36-coverage}\nSuppose a true model $m_*$ belongs to the structural family and, for each of $k$ registered constraints, its false-exclusion event $E_i$ has probability at most $\\alpha_i$. Then the probability that at least one registered constraint excludes $m_*$ is at most $\\sum_{i=1}^k\\alpha_i$.\n\\end{proposition}",
@@ -10203,7 +10203,7 @@
       "literal_label": "prop:C36-outer",
       "source": {
         "path": "paper2/next-edition-candidate/sections/C36.tex",
-        "sha256": "585989ec54f2692f9ddf2bc3c23111b76648c894af75f2be6615b6ff7b9281e4",
+        "sha256": "ce727ccfdf7b334b0be22d6c8dc516ed40165eaecbfaadcd71c3dce5ee85cb99",
         "line": 35
       },
       "literal_statement_tex": "\\begin{proposition}[Primal-dual outer bounds]\\label{prop:C36-outer}\nSuppose feasible rational points $x^-,x^+$ in the declared outer domain have matching feasible primal-dual certificates for minimizing and maximizing $a_0+c\\cdot x$. Then every real point in that outer domain has affine value between the values at $x^-$ and $x^+$. If a nonempty compatible set is explicitly included in that domain, the same bounds hold for every member of the compatible set.\n\\end{proposition}",

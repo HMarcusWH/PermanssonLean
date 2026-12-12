@@ -35,5 +35,8 @@
     }
   ],
   "theorem_prover_execution": false,
-  "empirical_identification": false
+  "empirical_identification": false,
+  "interpreter": "3.13.18",
+  "command_pattern": "python -B <script> in a new directory with a copy of computations/",
+  "date": "2026-12-12"
 }

@@ -6,9 +6,9 @@
       "document": "manuscript",
       "attempt": 1,
       "clean_directory": true,
-      "pdf": "/workspace/scratch/33099d706912/publication-work/rebuild03/manuscript-1/main.pdf",
-      "pdf_sha256": "165ad96470bbcec08beea7af98efa1a5c052759cd999f78a03adb1d65c4b59a5",
-      "bytes": 1675989,
+      "pdf": "/tmp/permansson-publication-v2/manuscript/manuscript-1/main.pdf",
+      "pdf_sha256": "543a752b97fd4ba896800a1d7ce3319b599f1b9909e92d7cfce7108dafdd0ec2",
+      "bytes": 1688366,
       "commands": [
         {
           "command": [
@@ -16,17 +16,17 @@
             "-pdf",
             "-interaction=nonstopmode",
             "-halt-on-error",
-            "-outdir=/workspace/scratch/33099d706912/publication-work/rebuild03/manuscript-1",
+            "-outdir=/tmp/permansson-publication-v2/manuscript/manuscript-1",
             "main.tex"
           ],
-          "cwd": "/workspace/scratch/33099d706912/PermanssonLean/paper2/next-edition-candidate",
+          "cwd": "/tmp/permansson-publication-v2/source/paper2/next-edition-candidate",
           "exit_code": 0,
-          "log": "/workspace/scratch/33099d706912/publication-work/rebuild03/manuscript-1/build.log",
-          "log_sha256": "8c8575887b22baaa6271554d24198210c37dcd5ebed7b699c9f946ad9599fffc"
+          "log": "/tmp/permansson-publication-v2/manuscript/manuscript-1/build.log",
+          "log_sha256": "bbcb5c8f2b7c33bf3622cc037447320b1b5afaf015df5abe99e2b6c0de41c55c"
         }
       ],
       "layout_warning_lines": [],
-      "tex_log_sha256": "3498fd10ad18a7689b62e966383494bb415a73357d48f3848c7f47fe568dd3cf",
+      "tex_log_sha256": "e7dda20162e9e9bed7d6d4d2f2392ca70bbaff00189a58e159727f7d3a4b1a2a",
       "source_inventory": [
         {
           "path": "paper2/next-edition-candidate/abstract.tex",
@@ -106,7 +106,7 @@
         },
         {
           "path": "paper2/next-edition-candidate/main.tex",
-          "sha256": "d3ab4267622e8c0da260547222a4eb76131f259c19997441a86c6e889e8ae561"
+          "sha256": "1d7f65a0de1a818bea7e4e36a731be192343c8fd2907c0d4876eb9f436856bcc"
         },
         {
           "path": "paper2/next-edition-candidate/preamble.tex",
@@ -238,7 +238,7 @@
         },
         {
           "path": "paper2/next-edition-candidate/sections/C32.tex",
-          "sha256": "777ad0432c76ab15e6ea1651c3256d942b4257e0fd88295bac01c2a6a08fe09d"
+          "sha256": "5fb0b3ce3bce61e7893efd9572dd8549cf7dd221c2c1e66ef3868a6c782e79f9"
         },
         {
           "path": "paper2/next-edition-candidate/sections/C33.tex",
@@ -250,11 +250,11 @@
         },
         {
           "path": "paper2/next-edition-candidate/sections/C35.tex",
-          "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe"
+          "sha256": "ec1712d0bd9c8d67d2939d8e0b93e96488ec046cc3869c81680827caf3bd375e"
         },
         {
           "path": "paper2/next-edition-candidate/sections/C36.tex",
-          "sha256": "585989ec54f2692f9ddf2bc3c23111b76648c894af75f2be6615b6ff7b9281e4"
+          "sha256": "ce727ccfdf7b334b0be22d6c8dc516ed40165eaecbfaadcd71c3dce5ee85cb99"
         },
         {
           "path": "paper2/next-edition-candidate/sections/C37.tex",
@@ -271,9 +271,9 @@
       "document": "manuscript",
       "attempt": 2,
       "clean_directory": true,
-      "pdf": "/workspace/scratch/33099d706912/publication-work/rebuild03/manuscript-2/main.pdf",
-      "pdf_sha256": "165ad96470bbcec08beea7af98efa1a5c052759cd999f78a03adb1d65c4b59a5",
-      "bytes": 1675989,
+      "pdf": "/tmp/permansson-publication-v2/manuscript/manuscript-2/main.pdf",
+      "pdf_sha256": "543a752b97fd4ba896800a1d7ce3319b599f1b9909e92d7cfce7108dafdd0ec2",
+      "bytes": 1688366,
       "commands": [
         {
           "command": [
@@ -281,17 +281,17 @@
             "-pdf",
             "-interaction=nonstopmode",
             "-halt-on-error",
-            "-outdir=/workspace/scratch/33099d706912/publication-work/rebuild03/manuscript-2",
+            "-outdir=/tmp/permansson-publication-v2/manuscript/manuscript-2",
             "main.tex"
           ],
-          "cwd": "/workspace/scratch/33099d706912/PermanssonLean/paper2/next-edition-candidate",
+          "cwd": "/tmp/permansson-publication-v2/source/paper2/next-edition-candidate",
           "exit_code": 0,
-          "log": "/workspace/scratch/33099d706912/publication-work/rebuild03/manuscript-2/build.log",
-          "log_sha256": "d80c877c2ac8375af46908d319823e9ef1e1cae1dfdb7a8dbac9713b956a3f34"
+          "log": "/tmp/permansson-publication-v2/manuscript/manuscript-2/build.log",
+          "log_sha256": "a9b18804fe7275f34159668aea3dc528cc17c288b5f2e59a58bf10ad487d66dc"
         }
       ],
       "layout_warning_lines": [],
-      "tex_log_sha256": "18aa400a793c70b3ec9062e22a57df198fa99e2772f4ab88c17e8c031b70e15b",
+      "tex_log_sha256": "102d81de467d1a67361747c0a0d29dcf36e516fda214411f9e5b9c27a93b0e21",
       "source_inventory": [
         {
           "path": "paper2/next-edition-candidate/abstract.tex",
@@ -371,7 +371,7 @@
         },
         {
           "path": "paper2/next-edition-candidate/main.tex",
-          "sha256": "d3ab4267622e8c0da260547222a4eb76131f259c19997441a86c6e889e8ae561"
+          "sha256": "1d7f65a0de1a818bea7e4e36a731be192343c8fd2907c0d4876eb9f436856bcc"
         },
         {
           "path": "paper2/next-edition-candidate/preamble.tex",
@@ -503,7 +503,7 @@
         },
         {
           "path": "paper2/next-edition-candidate/sections/C32.tex",
-          "sha256": "777ad0432c76ab15e6ea1651c3256d942b4257e0fd88295bac01c2a6a08fe09d"
+          "sha256": "5fb0b3ce3bce61e7893efd9572dd8549cf7dd221c2c1e66ef3868a6c782e79f9"
         },
         {
           "path": "paper2/next-edition-candidate/sections/C33.tex",
@@ -515,11 +515,11 @@
         },
         {
           "path": "paper2/next-edition-candidate/sections/C35.tex",
-          "sha256": "4e0d4ad1967285e17a18243d2d01cad1f536b3227997124bed7524c48fcd12fe"
+          "sha256": "ec1712d0bd9c8d67d2939d8e0b93e96488ec046cc3869c81680827caf3bd375e"
         },
         {
           "path": "paper2/next-edition-candidate/sections/C36.tex",
-          "sha256": "585989ec54f2692f9ddf2bc3c23111b76648c894af75f2be6615b6ff7b9281e4"
+          "sha256": "ce727ccfdf7b334b0be22d6c8dc516ed40165eaecbfaadcd71c3dce5ee85cb99"
         },
         {
           "path": "paper2/next-edition-candidate/sections/C37.tex",
@@ -537,8 +537,8 @@
     "manuscript": {
       "pdf_bytes_identical": true,
       "sha256": [
-        "165ad96470bbcec08beea7af98efa1a5c052759cd999f78a03adb1d65c4b59a5",
-        "165ad96470bbcec08beea7af98efa1a5c052759cd999f78a03adb1d65c4b59a5"
+        "543a752b97fd4ba896800a1d7ce3319b599f1b9909e92d7cfce7108dafdd0ec2",
+        "543a752b97fd4ba896800a1d7ce3319b599f1b9909e92d7cfce7108dafdd0ec2"
       ]
     }
   },

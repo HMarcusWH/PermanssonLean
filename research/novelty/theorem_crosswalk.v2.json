@@ -1,7 +1,7 @@
 {
   "format": "Permansson.Novelty.TheoremCrosswalk.v2",
   "status": "COMPLETE_INVENTORY_TARGETED_COMPARISONS_WITH_EXPLICIT_OPEN_ROWS",
-  "catalog_sha256": "e0379fbbf1c56353958a3048d93ecd44e0e28a3fae7ee5fde1694c0127562a11",
+  "catalog_sha256": "fba186b8cbd0315f955a14d9cdd13775aea98c5b3f589295c6a03bab2d2b8f9d",
   "literature_sha256": "96b27ff5023816dc886f37ec8067ba5daa0e182e9fa75db52a2b688341476d36",
   "comparisons": {
     "intervention_transport": {
@@ -2795,7 +2795,7 @@
     {
       "statement_id": "paper_candidate/def:C32-law",
       "literal_kind": "definition",
-      "literal_statement_sha256": "faeac5bf4ebbe5dbf3ff347654bbc10764c149778d02a1842da68d85467cc67d",
+      "literal_statement_sha256": "55f5f703221355b27accd6f79b080a44a877bdd9a95088e0d9752d9ebfd78329",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2807,7 +2807,7 @@
     {
       "statement_id": "paper_candidate/prop:C32-law-agreement",
       "literal_kind": "proposition",
-      "literal_statement_sha256": "38e7467d64e447446bad17eed324bb14d4830a2b3c4d7c0facef42b0d570dfd7",
+      "literal_statement_sha256": "d585af241e6ccaa9bac75143720d3f5aca7cb62638b1c32d13fb6ab83dc4034e",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2819,7 +2819,7 @@
     {
       "statement_id": "paper_candidate/ex:C32-joint",
       "literal_kind": "example",
-      "literal_statement_sha256": "6fc78e186f97c414ef5f337b5011769cfab77bb9c8887500d420e017d45ed58a",
+      "literal_statement_sha256": "702674ead1f04202a5aef88147134aaec0ed3e5cc267ab23a72fe3ae9ee26b2f",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2831,7 +2831,7 @@
     {
       "statement_id": "paper_candidate/prop:C32-descent",
       "literal_kind": "proposition",
-      "literal_statement_sha256": "214ed6f173aa030b49faf19edeab815d262d949ba18dcd80db0c066a60fbba9b",
+      "literal_statement_sha256": "4fcc36e13b5a7cdb454f2a48e1cad8c07c5bb4316439534e88874574334c3c6c",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2915,7 +2915,7 @@
     {
       "statement_id": "paper_candidate/prop:C35-filter",
       "literal_kind": "proposition",
-      "literal_statement_sha256": "6bc19f2289c6f85e38de00c0c407af6f0797c266edec6d154dcb66c55c839463",
+      "literal_statement_sha256": "d6137ad35964bb9f5f7fb6d7d9a87cd6e4f218911db21eb0d2c69f1fb5839b72",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2927,7 +2927,7 @@
     {
       "statement_id": "paper_candidate/ex:C35-none-zero",
       "literal_kind": "example",
-      "literal_statement_sha256": "e0ee5112c190e97bcf1bc9558d0c067024d7083962ca763f9f567b7408c59841",
+      "literal_statement_sha256": "4a4dfeb2b29cc8b686dc440a3f93095d553f59e678fa2baa679a48995e5a2a7a",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2939,7 +2939,7 @@
     {
       "statement_id": "paper_candidate/prop:C35-complete",
       "literal_kind": "proposition",
-      "literal_statement_sha256": "473414e326b883e3b4c702bbdf2c40502fbfcd94131a97e4965ce356a8c0fc6d",
+      "literal_statement_sha256": "01de98602aa4b992ee1efcfd3c306fbe3c6168c2d8df6908da40de3ef8887b72",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2951,7 +2951,7 @@
     {
       "statement_id": "paper_candidate/prop:C35-countable",
       "literal_kind": "proposition",
-      "literal_statement_sha256": "dce08facb20965b450c12ab2e5848645684278b9129dfe7e4382fc1be9b07357",
+      "literal_statement_sha256": "16d36c05290f520476fbfb968d57ea176c6d4b6703e82d73567c360a14e827b0",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2963,7 +2963,7 @@
     {
       "statement_id": "paper_candidate/ex:C36-sign",
       "literal_kind": "example",
-      "literal_statement_sha256": "9463e2217ad1f6f0faee88701fa741459a1d06fcbaf37bf78790183c56598c51",
+      "literal_statement_sha256": "4b69bb4c722bd9efa1d73c7abe5e32bfc1a7939957510f64974f3aa853d2a319",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2975,7 +2975,7 @@
     {
       "statement_id": "paper_candidate/prop:C36-coverage",
       "literal_kind": "proposition",
-      "literal_statement_sha256": "e0f0f5e3bca2fa4469e36f4f34e434d7f9b0b9c378792b22e9ca9078f9b9f900",
+      "literal_statement_sha256": "9d9aa545709c6bb149c0c2b7f0d746deda8ad6993541e248f0a8719fd63772cb",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2987,7 +2987,7 @@
     {
       "statement_id": "paper_candidate/prop:C36-outer",
       "literal_kind": "proposition",
-      "literal_statement_sha256": "52aeae601bb3d98eda183e6d2f786f9136937cd7f2b821c260cb89d474667348",
+      "literal_statement_sha256": "02e2fbe99c451c47053ee43effa53af670898362c5f5e056d104208ff170db2f",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],

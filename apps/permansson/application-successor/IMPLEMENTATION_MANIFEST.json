@@ -1100,7 +1100,7 @@
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "b5fdce8a3d32957ecc4fdfb39ffce0688dc824f5a607589fbd7968401e5adcab",
+        "sha256": "c9edac439c0c7098ffb99dcb4256124afc1f1b68e5059fddcc5f2a6b5adc1e7b",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       },
