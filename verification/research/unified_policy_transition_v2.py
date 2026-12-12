@@ -23,7 +23,7 @@ import zipfile
 
 from verification.research.unified_installed_qualification import (
     ROOT, AREA, APP_REL, ANCHOR, AUTHORITY, PLATFORMS, SCOPE, VERSION_PREFIX,
-    decode, digest, git, need, sha, validate_scope,
+    ANCHOR_TREE, decode, digest, git, need, sha, source_identity, validate_scope,
 )
 
 DIRECTORY = "docs/operations/unified_workflow_candidate/"
@@ -39,14 +39,71 @@ MAX_ARTIFACT_MEMBERS = 10_000
 MAX_EXPANDED_BYTES = 128 * 1024**2
 MAX_EVIDENCE_FILE_BYTES = 64 * 1024**2
 MAX_ARCHIVE_BYTES = 64 * 1024**2
+# An edited workflow plus a matching edited manifest is not a new selection.
+STAGED_WORKFLOW_SHA256 = "fc3c0681883ace847e3b80b0aa63fe982eb695b1d78e401338d02e5a1cc729ae"
 ACTION_PINS = (
     "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
     "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
     "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
-    "leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6",
+)
+ACTION_SOURCE_DIGESTS = (
+    "6188f6991491ed38977347cdaad0b0cd921a6d6232892363c91f433c22954f4f",
+    "0acca40eee6f548ea8269ece66fd625fe9deb1f61f31f0b58562068fc083eb37",
+    "29b21270ff44638a165ea12abb4481796770c629e513217af7b4df1aa3821177",
 )
 FORBIDDEN_CONTEXTS = {"build", "research", "executable-verification", "application", "integrity",
                       "release build", "release qualify linux-cpython-3.12", "release qualify linux-cpython-3.13"}
+
+
+def check_interpreters():
+    """Observe the actual launchers and verify the locks before any download."""
+    from verification.research.locked_test_environment import _check_locks
+    from verification.research.successor_release_candidate import interpreter_identity
+    _check_locks()
+    paths = [Path(os.environ[key]) for key in ("QUALIFY_PY312", "QUALIFY_PY313")]
+    need(all(p.is_absolute() for p in paths) and paths[0].samefile(sys.executable) and
+         tuple(interpreter_identity(p)["platform"] for p in paths) == PLATFORMS,
+         "expected the selected CPython 3.12 driver and distinct CPython 3.13 launcher")
+
+
+def selected_toolchain(repo):
+    """Select the receiver's seven binaries and dependency lock at PR155."""
+    path = "research/post_v201/compatibility/toolchain_matrix.v1.json"
+    raw = git(repo, "show", ANCHOR + ":" + path)
+    profile = decode(raw)["profiles"]["opica"]
+    need((repo / path).read_bytes() == raw and
+         (repo / "lean-toolchain").read_text().strip() == profile["toolchain"] == "leanprover/lean4:v4.34.0" and
+         digest(repo / "lake-manifest.json") == profile["lock_sha256"],
+         "receiver toolchain selection or dependency lock differs from the historical anchor")
+    return profile
+
+
+def check_toolchain(*, prepared=False):
+    """Verify before building, then recheck the complete prepared source roots."""
+    from verification.research.xcomp.provider_replay import toolchain
+    prefix = Path(os.environ["RUNNER_TEMP"]) / "unified-lean"
+    profile = selected_toolchain(ROOT)
+    toolchain(prefix, profile)
+    for binary in ("lean", "lake"):
+        need(shutil.which(binary) == str(prefix / "bin" / binary), "wrong PATH selection for " + binary)
+    if prepared:
+        from verification.research.unified_integration_qualification import runtime_context
+        historical = prefix.parent / "unified-historical"
+        source_identity(historical, ANCHOR, ANCHOR_TREE, historical=True)
+        need(selected_toolchain(historical) == profile and
+             (historical / ".lake/packages").samefile(ROOT / ".lake/packages"),
+             "historical checkout must share the selected dependency tree")
+        runtime_context(prefix / "bin/lean", os.environ["GITHUB_SHA"],
+                        git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip())
+    return profile["linux_x86_64_binaries"]["bin/lean"]
+
+
+def check_action_sources(sources):
+    expected = [{"action": pin, "source_url": "https://github.com/" + pin.replace("@", "/blob/") + "/action.yml",
+                 "action_yaml_sha256": digest, "declared_runtime": "node20",
+                 "review_status": "PINNED_SOURCE_OBSERVED_RUNTIME_MIGRATION_NOT_APPROVED"}
+                for pin, digest in zip(ACTION_PINS, ACTION_SOURCE_DIGESTS, strict=True)]
+    need(sources == expected, "action source or runtime review record changed")
 
 
 def artifact_name(run_id, attempt, head):
@@ -84,16 +141,38 @@ def validate_policy(policy, scope):
     need(policy["action_runtime_review"]["status"] == "PENDING_SEPARATE_RUNTIME_MIGRATION_REVIEW" and
          policy["required_historical_gate"] == {"commit": ANCHOR, "runner": "verification/research/successor_release_candidate.py", "unchanged": True},
          "historic gate or action review obligation was changed")
+    need(policy["review_roles"] == ["engineering", "mathematical", "scholarly", "empirical"] and
+         policy["scope_qualification"].get("full_release") ==
+         "BLOCKED_KERNEL_AGGREGATE_EXTERNAL_PROVIDER_AND_INDEPENDENT_SCOPE_GATES" and
+         policy["artifact_binding"] == [
+             "repository", "event", "source_commit", "source_tree", "workflow_sha256", "run_id", "run_attempt",
+             "successful_producer_job_id", "artifact_id", "artifact_sha256", "complete_member_inventory",
+             "literal_request_receipt_goal_bytes"],
+         "review, release block or required evidence binding changed")
+    check_action_sources(policy["action_runtime_review"].get("sources"))
     return policy
 
 
 def validate_workflow_bytes(raw, manifest):
+    need(type(manifest) is dict and set(manifest) == {
+        "format", "status", "path", "activation_target", "candidate_workflow_sha256", "active",
+        "check_context_names", "action_pins", "action_runtime_sources", "active_workflows_preserved_sha256",
+        "permissions", "triggers", "artifact_name", "activation_status", "historical_release_claims_changed"},
+        "unexpected or missing workflow manifest field")
     need(type(raw) is bytes and sha(raw) == manifest.get("candidate_workflow_sha256"), "staged workflow hash differs")
     text = raw.decode("utf-8")
     need(manifest.get("format") == "Permansson.UnifiedWorkflowCandidateManifest.v2" and
          manifest.get("status") == "INACTIVE_NOT_INSTALLED" and manifest.get("path") == WORKFLOW and
          manifest.get("activation_target") == ACTIVATION_PATH and manifest.get("active") is False,
          "candidate workflow incorrectly marked active")
+    check_action_sources(manifest.get("action_runtime_sources"))
+    need(manifest.get("triggers") == ["workflow_dispatch"] and
+         manifest.get("artifact_name") == "unified-candidate-v2-{run_id}-{run_attempt}-{source_commit}" and
+         manifest.get("permissions") == {"default": {"contents": "read"},
+                                         "artifact_verifier": {"contents": "read", "actions": "read"}} and
+         manifest.get("activation_status") == "REQUIRES_SEPARATE_OWNER_AND_INDEPENDENT_SCOPE_REVIEW" and
+         manifest.get("historical_release_claims_changed") is False,
+         "manifest changed permissions, trigger or activation obligations")
     pins = re.findall(r"(?m)^\s*-?\s*uses:\s*([^\s#]+)", text)
     need(set(pins) == set(ACTION_PINS) and manifest.get("action_pins") == list(ACTION_PINS),
          "unknown or altered action pin")
@@ -112,11 +191,13 @@ def validate_workflow_bytes(raw, manifest):
          "additional trigger or write permission")
     need("release_gate.py publish" not in text and "gh release" not in text and "twine upload" not in text,
          "candidate workflow cannot publish a distribution")
+    need(sha(raw) == STAGED_WORKFLOW_SHA256, "workflow differs from independently pinned staged bytes")
     return manifest
 
 
 def validate_staging(repo=ROOT):
     repo = Path(repo)
+    selected_toolchain(repo)
     scope = validate_scope(decode((repo / SCOPE).read_bytes()), repo)
     policy = validate_policy(decode((repo / POLICY).read_bytes()), scope)
     manifest = decode((repo / MANIFEST).read_bytes())
@@ -268,6 +349,7 @@ def authenticate_artifact(api, *, run_id, attempt, head, output):
     path. The current policy stays inactive even when API provenance succeeds.
     """
     manifest = decode((ROOT / MANIFEST).read_bytes())
+    validate_workflow_bytes((ROOT / WORKFLOW).read_bytes(), manifest)
     expected_workflow = manifest["candidate_workflow_sha256"]
     name = artifact_name(run_id, attempt, head)
     run = api.json(f"/actions/runs/{run_id}/attempts/{attempt}")
@@ -287,9 +369,11 @@ def authenticate_artifact(api, *, run_id, attempt, head, output):
          "producing workflow differs from selected staged bytes")
     tree = api.json("/git/commits/" + head)["tree"]["sha"]
     raw = api.bytes(f"/actions/artifacts/{artifact['id']}/zip")
+    need(len(raw) == artifact["size_in_bytes"], "downloaded archive size differs from GitHub metadata")
     inventory = unpack_verified_artifact(raw, Path(output), expected_digest=artifact["digest"].split(":", 1)[1])
     context = inventory["producer"]["context"]
     need(inventory["producer"]["status"] == "OBSERVED_CI_CONTEXT_REQUIRES_API_AUTHENTICATION" and
+         context["repository"] == run["repository"]["full_name"] and
          context["event"] == "workflow_dispatch" and context["checked_sha"] == head and context["checked_tree"] == tree and
          context["run_id"] == run_id and context["run_attempt"] == attempt and
          inventory["source"]["commit"] == head and inventory["source"]["tree"] == tree,
@@ -300,6 +384,10 @@ def authenticate_artifact(api, *, run_id, attempt, head, output):
          report.get("source") == inventory["source"],
          "artifact has no matching selected qualification result")
     return {"status": "GITHUB_API_ARTIFACT_PROVENANCE_VERIFIED_NOT_RELEASE_AUTHORIZATION",
+            "repository": context["repository"], "event": run["event"], "workflow": run["path"],
+            "workflow_sha256": expected_workflow, "artifact_name": name, "archive_bytes": len(raw),
+            "job_started_at": found[0]["started_at"], "job_completed_at": found[0]["completed_at"],
+            "artifact_created_at": artifact["created_at"],
             "run_id": run_id, "run_attempt": attempt, "job_id": found[0]["id"],
             "artifact_id": artifact["id"], "artifact_sha256": sha(raw), "head": head, "tree": tree,
             "authority": AUTHORITY}

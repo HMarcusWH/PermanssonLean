@@ -3,7 +3,7 @@
   "status": "INACTIVE_NOT_INSTALLED",
   "path": "docs/operations/unified_workflow_candidate/qualification.yml",
   "activation_target": ".github/workflows/unified-qualification-v2.yml",
-  "candidate_workflow_sha256": "56c99ad064a2eff3a7b869f212cca245b40bbba3321101011593394bb2e218ca",
+  "candidate_workflow_sha256": "fc3c0681883ace847e3b80b0aa63fe982eb695b1d78e401338d02e5a1cc729ae",
   "active": false,
   "check_context_names": [
     "unified candidate v2 qualification",
@@ -12,8 +12,7 @@
   "action_pins": [
     "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
     "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
-    "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
-    "leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6"
+    "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
   ],
   "action_runtime_sources": [
     {
@@ -35,13 +34,6 @@
       "source_url": "https://github.com/actions/upload-artifact/blob/ea165f8d65b6e75b540449e92b4886f43607fa02/action.yml",
       "action_yaml_sha256": "29b21270ff44638a165ea12abb4481796770c629e513217af7b4df1aa3821177",
       "declared_runtime": "node20",
-      "review_status": "PINNED_SOURCE_OBSERVED_RUNTIME_MIGRATION_NOT_APPROVED"
-    },
-    {
-      "action": "leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6",
-      "source_url": "https://github.com/leanprover/lean-action/blob/24581d74d674803a25a81b10b059c5c0cdd344c6/action.yml",
-      "action_yaml_sha256": "2d7b3c6f245dc144fbb349d17b1b742595a51658b84fdec9fef3b789d26ebdb8",
-      "declared_runtime": "composite",
       "review_status": "PINNED_SOURCE_OBSERVED_RUNTIME_MIGRATION_NOT_APPROVED"
     }
   ],

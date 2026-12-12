@@ -106,6 +106,10 @@ The historical checkout must also contain the exact anchor and the dependency
 objects required by its unchanged gate. Sharing an already pinned dependency
 checkout is allowed; both original dependency verification and the new
 receiving snapshot still inspect their own declared revisions and objects.
+The outer CPython 3.12 driver needs the locked build and test dependencies,
+including `packaging==26.3` for wheel metadata checks. Prepare it in a fresh
+virtual environment outside the checkout using the same offline wheelhouse.
+Invoke that environment's launcher directly so it retains its package paths.
 
 ```bash
 python3.12 -B -m verification.research.unified_installed_qualification \
@@ -121,9 +125,10 @@ python3.12 -B -m verification.research.unified_installed_qualification \
   --output /path/to/new-output-directory
 ```
 
-`qualification.json` is written only after all selected steps finish. A failure
-produces `failure.json` and retained literal diagnostics, without a successful
-evidence inventory. Successful evidence is exported under `delivery/` with an
+`qualification.json` is written only after all selected replay steps finish.
+Failures after output setup produce `failure.json` and retained diagnostics.
+Input validation can fail before the output directory exists.
+Successful evidence is exported under `delivery/` with an
 exact member inventory; virtual environments, source mirrors and build working
 copies are excluded. The exported inventory is not self-authenticating.
 
@@ -132,8 +137,8 @@ copies are excluded. The exported inventory is not self-authenticating.
 The maximum successful status of this runner is
 `SELECTED_NATIVE_INSTALLED_EXECUTED_FULL_RELEASE_BLOCKED`.
 
-The aggregate external-process backend is not implemented or qualified. The
-I05 ledger and platform probe are accounting/admission foundations. A cgroup
+The I05 supervisor candidates still require isolated host qualification and
+independent review. The public gate admits no aggregate backend. A cgroup
 CPU rate is not a cumulative CPU budget, process-group cleanup does not contain
 arbitrary detached descendants, and sampling does not establish a hard joint
 memory/CPU limit. Provider escape prevention, cancellation and supervisor-death
@@ -155,19 +160,45 @@ all 26 preserved active workflow hashes, immutable action pins, unique proposed
 job names, permissions and trigger. There are no publishing commands or write
 permissions. Candidate qualification itself does not require policy activation.
 
-The staged workflow uses `workflow_dispatch`, read-only checkout credentials,
-two explicit interpreter setups, a visible hash-locked dependency download
-step, pinned Lean preparation and an offline qualification step. It uploads
-only the complete evidence directory, under a name containing the actual run,
-attempt and full event commit. Failure diagnostics use a separate name and
-never masquerade as a success inventory.
+The staged workflow uses `workflow_dispatch` and read-only permissions. It
+checks the two real interpreter paths and all three lock files before
+downloading wheels. It then installs the outer driver from the wheelhouse
+with hash verification and the index disabled.
+
+The producer checks the [Linux x86_64 Lean archive](https://github.com/leanprover/lean4/releases/tag/v4.34.0)
+and [audit script](https://github.com/leanprover/lean-action/blob/24581d74d674803a25a81b10b059c5c0cdd344c6/scripts/run_axiom_audit.sh)
+against fixed SHA-256 values before extraction or execution. This removes
+the moving elan installer. The PR155 matrix selects Lean, Lake, five shared
+libraries and the dependency lock. The build downloads the Mathlib cache for
+imports in both roots, builds Cli and PermanssonResearch and runs the pinned
+axiom audit. Before offline replay the producer rechecks the binaries, exact
+historical checkout, shared package sources and required object directories.
+The compiler digest passed to the runner comes from the historical matrix.
+The validator separately pins the entire staged workflow.
+
+The producer's step limits total 346 of 360 minutes including diagnostics,
+with 245 minutes for offline replay. These are proposed limits. The historical
+commands alone allow 520 minutes in aggregate. The job logs disk and memory
+snapshots and measures replay with GNU time. Measure a complete cold run on
+the actual runner before activation, including peak storage, memory and the
+20-minute verifier. A timeout blocks qualification. A split run would need
+separate binding and review of evidence across jobs.
+
+The success artifact contains only the complete evidence directory and uses
+the actual run, attempt and full event commit in its name. A producer failure
+records the individual step outcomes even before Python setup completes. A
+separate 14-day upload includes those outcomes and any `failure.json`. Runner
+loss or cancellation can still prevent upload.
 
 A separate read-only verifier uses the GitHub API to obtain the exact run
 attempt, successful producing job, workflow bytes, commit tree and artifact
 metadata. It checks creation time against that job, checks GitHub's artifact
 digest, rejects unsafe archives, and rechecks every member against the
 inventory. It binds the embedded source/event/run/attempt context to those
-independently fetched facts. Passing caller-written JSON to the pure validators
+independently fetched facts. The verifier retains a separate receipt with
+selected API fields, workflow hash, job times, archive size and digest.
+Both successful artifacts have 30-day retention. Preserve original API
+observations separately for independent review. Passing caller-written JSON to the pure validators
 does not authenticate a run. Even API-verified provenance does not authorize a
 release or authenticate a reviewer.
 
@@ -184,10 +215,8 @@ Inspection of the immutable `action.yml` sources confirms that the selected
 [checkout pin](https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/action.yml),
 [setup-python pin](https://github.com/actions/setup-python/blob/a26af69be951a213d495a4c3e4e4022e16d87065/action.yml),
 and [upload-artifact pin](https://github.com/actions/upload-artifact/blob/ea165f8d65b6e75b540449e92b4886f43607fa02/action.yml)
-declare `node20`. The selected
-[Lean action pin](https://github.com/leanprover/lean-action/blob/24581d74d674803a25a81b10b059c5c0cdd344c6/action.yml)
-is composite; this candidate disables its optional GitHub cache actions.
-The manifest records the retrieved action-source digests and URLs.
+declare `node20`. The manifest records the retrieved action-source digests
+and URLs. The staged producer runs the verified audit script directly.
 
 Runtime support and migration remain a separate unresolved activation review.
 This change neither substitutes an unreviewed newer action nor claims those

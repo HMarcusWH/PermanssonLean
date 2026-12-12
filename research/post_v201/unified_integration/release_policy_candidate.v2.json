@@ -249,7 +249,7 @@
   ],
   "action_runtime_review": {
     "status": "PENDING_SEPARATE_RUNTIME_MIGRATION_REVIEW",
-    "observation": "The three selected GitHub JavaScript actions declare node20 at these immutable source pins. Lean action is composite; its optional cache actions are disabled. Runtime support and migration are a separate activation review; no active pin is changed here.",
+    "observation": "The three JavaScript actions declare node20 at these immutable source pins. The staged workflow separately pins the Lean archive and the axiom audit script. Runtime support and migration still require review before activation.",
     "sources": [
       {
         "action": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
@@ -270,13 +270,6 @@
         "source_url": "https://github.com/actions/upload-artifact/blob/ea165f8d65b6e75b540449e92b4886f43607fa02/action.yml",
         "action_yaml_sha256": "29b21270ff44638a165ea12abb4481796770c629e513217af7b4df1aa3821177",
         "declared_runtime": "node20",
-        "review_status": "PINNED_SOURCE_OBSERVED_RUNTIME_MIGRATION_NOT_APPROVED"
-      },
-      {
-        "action": "leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6",
-        "source_url": "https://github.com/leanprover/lean-action/blob/24581d74d674803a25a81b10b059c5c0cdd344c6/action.yml",
-        "action_yaml_sha256": "2d7b3c6f245dc144fbb349d17b1b742595a51658b84fdec9fef3b789d26ebdb8",
-        "declared_runtime": "composite",
         "review_status": "PINNED_SOURCE_OBSERVED_RUNTIME_MIGRATION_NOT_APPROVED"
       }
     ]

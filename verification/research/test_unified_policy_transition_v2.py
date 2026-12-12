@@ -1,12 +1,15 @@
 """Inactive-policy adversaries; synthetic API shapes are never real reviews."""
-import copy
+import base64
 import io
 import json
+import os
 from pathlib import Path
+import re
 import stat
+import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import zipfile
 
 from verification.research import unified_policy_transition_v2 as p
@@ -28,6 +31,37 @@ class UnifiedPolicyTransition(unittest.TestCase):
         with self.assertRaises(ValueError): p.validate_policy(policy, self.scope())
         policy = self.policy(); policy["required_historical_gate"]["unchanged"] = False
         with self.assertRaises(ValueError): p.validate_policy(policy, self.scope())
+        policy = self.policy(); policy["action_runtime_review"]["sources"].pop()
+        with self.assertRaisesRegex(ValueError, "runtime review"): p.validate_policy(policy, self.scope())
+        self.check_selected_prerequisites()
+
+    def check_selected_prerequisites(self):
+        # A duplicated real launcher must fail before any package download.
+        with patch.dict(os.environ, QUALIFY_PY312=sys.executable, QUALIFY_PY313=sys.executable):
+            with self.assertRaisesRegex(ValueError, "distinct CPython"): p.check_interpreters()
+        profile = p.selected_toolchain(q.ROOT)
+        binaries = profile["linux_x86_64_binaries"]
+        self.assertEqual(len(binaries), 7)
+        self.assertEqual(binaries["bin/lean"], "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550")
+        # Tiny fixture files are only hashed and located, never executed.
+        with tempfile.TemporaryDirectory() as tmp:
+            prefix = Path(tmp).resolve() / "unified-lean"
+            for name in binaries:
+                path = prefix / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(name.encode())
+                path.chmod(0o755)
+            fixture = {"linux_x86_64_binaries": {name: q.sha(name.encode()) for name in binaries}}
+            with patch.dict(os.environ, RUNNER_TEMP=str(prefix.parent), PATH=str(prefix / "bin")), \
+                    patch.object(p, "selected_toolchain", return_value=fixture):
+                self.assertEqual(p.check_toolchain(), q.sha(b"bin/lean"))
+                for name in binaries:
+                    (prefix / name).write_bytes(b"substitution")
+                    with self.subTest(name=name), self.assertRaisesRegex(ValueError, "wrong toolchain"):
+                        p.check_toolchain()
+                    (prefix / name).write_bytes(name.encode())
+                with patch.dict(os.environ, PATH=str(prefix)):
+                    with self.assertRaisesRegex(ValueError, "PATH selection"): p.check_toolchain()
 
     def test_fake_owner_or_reviewer_fields_cannot_activate(self):  # I23.D02
         for field in ("owner_decision_reference", "independent_scope_review_reference"):
@@ -37,6 +71,14 @@ class UnifiedPolicyTransition(unittest.TestCase):
         with self.assertRaises(ValueError): p.validate_policy(policy, self.scope())
         policy = self.policy(); policy["authority"]["release_authorized"] = True
         with self.assertRaises(ValueError): p.validate_policy(policy, self.scope())
+        for field in ("artifact_binding", "review_roles"):
+            policy = self.policy(); policy[field].pop()
+            with self.subTest(field=field), self.assertRaises(ValueError): p.validate_policy(policy, self.scope())
+        policy = self.policy(); policy["scope_qualification"]["full_release"] = "APPROVED"
+        with self.assertRaises(ValueError): p.validate_policy(policy, self.scope())
+        manifest = self.manifest(); manifest["approved"] = True
+        with self.assertRaises(ValueError):
+            p.validate_workflow_bytes((q.ROOT / p.WORKFLOW).read_bytes(), manifest)
 
     def test_required_context_collision_or_additional_job_is_rejected(self):  # I23.D03
         raw = (q.ROOT / p.WORKFLOW).read_bytes()
@@ -68,6 +110,49 @@ class UnifiedPolicyTransition(unittest.TestCase):
             values = list(self.binding()[:3]); values[which][key] = value
             with self.subTest(which=which, key=key), self.assertRaises(ValueError):
                 p.validate_api_binding(*values, **expected)
+        self.check_verifier_receipt()
+
+    def check_verifier_receipt(self):
+        # Exercise intake offline against synthetic API responses. No real
+        # observation or authority survives the temporary fixture.
+        run, job, artifact, args = self.binding()
+        args.pop("name")
+        workflow = (q.ROOT / p.WORKFLOW).read_bytes()
+        source = {"commit": args["head"], "tree": "d" * 40}
+        report = {"source": source, "status": "SELECTED_NATIVE_INSTALLED_EXECUTED_FULL_RELEASE_BLOCKED",
+                  "authority": q.AUTHORITY}
+        context = {"event": run["event"], "repository": run["repository"]["full_name"],
+                   "checked_sha": args["head"], "checked_tree": source["tree"],
+                   "run_id": args["run_id"], "run_attempt": args["attempt"]}
+        producer = {"status": "OBSERVED_CI_CONTEXT_REQUIRES_API_AUTHENTICATION", "context": context}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "qualification.json").write_text(json.dumps(report))
+            p.export_evidence(root, producer)
+            data = io.BytesIO()
+            with zipfile.ZipFile(data, "w") as archive:
+                for path in (root / "delivery").iterdir():
+                    archive.write(path, path.name)
+            raw = data.getvalue()
+            artifact.update(size_in_bytes=len(raw), digest="sha256:" + q.sha(raw))
+            def receive(folder):
+                api = Mock()
+                api.json.side_effect = [run, {"total_count": 1, "jobs": [job]},
+                                        {"total_count": 1, "artifacts": [artifact]},
+                                        {"encoding": "base64", "content": base64.b64encode(workflow)},
+                                        {"tree": {"sha": source["tree"]}}]
+                api.bytes.return_value = raw
+                return p.authenticate_artifact(api, output=root / folder, **args)
+            receipt = receive("good")
+            self.assertEqual(receipt["workflow_sha256"], q.sha(workflow))
+            self.assertEqual(receipt["artifact_name"], artifact["name"])
+            self.assertEqual(receipt["artifact_created_at"], artifact["created_at"])
+            self.assertFalse(any(receipt["authority"].values()))
+            artifact["size_in_bytes"] += 1
+            with self.assertRaisesRegex(ValueError, "archive size"): receive("size")
+            artifact["size_in_bytes"] -= 1
+            workflow += b"\n"
+            with self.assertRaisesRegex(ValueError, "producing workflow"): receive("workflow")
 
     def test_unknown_action_pin_write_permission_or_extra_trigger_rejected(self):  # I23.D05
         raw = (q.ROOT / p.WORKFLOW).read_bytes()
@@ -76,6 +161,31 @@ class UnifiedPolicyTransition(unittest.TestCase):
                         raw.replace(b"  workflow_dispatch:\n", b"  workflow_dispatch:\n  pull_request_target:\n")):
             manifest = self.manifest(); manifest["candidate_workflow_sha256"] = q.sha(changed)
             with self.assertRaises(ValueError): p.validate_workflow_bytes(changed, manifest)
+        for field in ("permissions", "action_runtime_sources", "triggers", "activation_status", "artifact_name"):
+            manifest = self.manifest()
+            manifest[field] = None
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                p.validate_workflow_bytes(raw, manifest)
+        for before, after in ((b'--require-hashes', b'--no-deps'),
+                              (b'"$outer" -B -m', b'"$QUALIFY_PY312" -B -m'),
+                              (b'check_toolchain(prepared=True)', b'check_toolchain()'),
+                              (b'caaa9835', b'deadbeef'), (b'd1198185', b'deadbeef'),
+                              (b'persist-credentials: false', b'persist-credentials: true'),
+                              (b'if-no-files-found: error', b'if-no-files-found: warn')):
+            changed = raw.replace(before, after, 1)
+            self.assertNotEqual(changed, raw)
+            manifest = self.manifest(); manifest["candidate_workflow_sha256"] = q.sha(changed)
+            with self.subTest(before=before), self.assertRaisesRegex(ValueError, "independently pinned"):
+                p.validate_workflow_bytes(changed, manifest)
+        producer = raw.decode().split("\n  unified-candidate-v2-artifact:", 1)[0]
+        limits = [int(x) for x in re.findall(r"(?m)^        timeout-minutes: (\d+)$", producer)]
+        self.assertEqual(len(limits), producer.count("\n      - "))
+        self.assertLessEqual(sum(limits), 350)
+        marker = producer.split("<<'JSON'\n", 1)[1].split("\n          JSON", 1)[0]
+        early = json.loads(marker)
+        self.assertEqual(early.pop("status"), "PRODUCER_FAILED")
+        ids = re.findall(r"(?m)^        id: (\w+)$", producer)
+        self.assertEqual(early, {key: "${{ steps." + key + ".outcome }}" for key in ids})
 
     def test_candidate_qualification_does_not_require_policy_activation(self):  # I23.D06
         policy = self.policy(); p.validate_policy(policy, self.scope())
