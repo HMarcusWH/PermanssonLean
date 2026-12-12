@@ -170,6 +170,29 @@ def receiving_api():
     return receiving_execution_v2
 
 
+def python_runtime_identity():
+    """Keep the launch path: resolving a venv symlink loses its environment."""
+    launcher = Path(sys.executable).absolute()
+    binary = launcher.resolve(strict=True)
+    require(binary.is_file() and os.access(launcher, os.X_OK), "Python launcher is unavailable")
+    prefix, base_prefix = Path(sys.prefix).absolute(), Path(sys.base_prefix).absolute()
+    configuration = prefix / "pyvenv.cfg"
+    require(prefix == base_prefix or configuration.is_file(), "virtual-environment configuration missing")
+    return {"python": str(launcher), "python_binary": str(binary), "python_sha256": digest(binary),
+            "python_prefix": str(prefix), "python_base_prefix": str(base_prefix),
+            "python_venv_config_sha256": digest(configuration) if configuration.is_file() else None,
+            "python_version": sys.version}
+
+
+def observe_python_runtime(runtime):
+    """Observe the actual child launcher using the execution environment."""
+    program = ("import json; from verification.research.unified_integration_qualification "
+               "import python_runtime_identity; print(json.dumps(python_runtime_identity(), sort_keys=True))")
+    raw = subprocess.check_output([runtime["python"], "-B", "-c", program], cwd=ROOT,
+                                  env=runtime_environment(runtime), timeout=30)
+    return json.loads(raw)
+
+
 def runtime_context(compiler, head, tree):
     """Select explicit installed tools and pinned dependency roots, allowing
     provisioned package/build symlinks only through their recorded resolution.
@@ -196,13 +219,15 @@ def runtime_context(compiler, head, tree):
     roots = {"fresh": str(paths[0]), **{p["name"]: str(path) for p, path in zip(lock["packages"], paths[1:], strict=True)},
              "sysroot": str((prefix / "lib/lean").resolve(strict=True))}
     require(len(set(roots.values())) == len(roots), "overlapping compiled-object root aliases")
-    python = Path(sys.executable).resolve(strict=True)
-    return {"format": "Permansson.UnifiedReceivingRuntime.v2", "compiler": str(compiler),
+    python = python_runtime_identity()
+    context = {"format": "Permansson.UnifiedReceivingRuntime.v2", "compiler": str(compiler),
             "lake": str(prefix / "bin/lake"), "toolchain": profile["toolchain"],
             "compiler_banner": profile["linux_x86_64_version"],
-            "binaries": profile["linux_x86_64_binaries"], "python": str(python), "python_sha256": digest(python),
+            "binaries": profile["linux_x86_64_binaries"], **python,
             "manifest_sha256": sha256(manifest).hexdigest(), "dependencies_sha256": sha256(dependencies).hexdigest(),
             "packages": packages, "roots": roots}
+    require(observe_python_runtime(context) == python, "child Python launcher or environment differs from selected runtime")
+    return context
 
 
 def runtime_environment(runtime, *, roots=None):
@@ -420,7 +445,7 @@ def freeze(head, tree, output, *, compiler):
     methods = {}
     for area in AREAS:
         record = output / (area + ".discovery.json")
-        subprocess.run([sys.executable, "-B", "-m", __spec__.name, "_suite", "--area", area,
+        subprocess.run([runtime["python"], "-B", "-m", __spec__.name, "_suite", "--area", area,
                         "--output", str(record)], cwd=ROOT, check=True, timeout=300, env=runtime_environment(runtime))
         methods[area] = json.loads(record.read_bytes())["methods"]
     scope_bytes = (AREA / "qualification_scope.v2.json").read_bytes()
