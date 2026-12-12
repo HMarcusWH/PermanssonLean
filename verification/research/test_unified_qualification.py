@@ -146,6 +146,35 @@ class UnifiedQualificationTests(unittest.TestCase):
             with self.assertRaises(ValueError): q.external_output(root / "scope.json", repo=root / "other")
             with self.assertRaises(ValueError): q.external_output(root / "new", repo=root)
 
+        # Preserve the frozen method ID and extend its source/runtime drift
+        # control with actual independent virtual-environment subprocesses.
+        import venv
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            identities = []
+            for name in ("first", "second"):
+                folder = root / name
+                venv.EnvBuilder(with_pip=False, symlinks=True).create(folder)
+                launcher = folder / "bin/python"
+                context = {"python": str(launcher), "compiler": str(root / "unused/bin/lean"), "roots": {}}
+                observed = q.observe_python_runtime(context)
+                self.assertTrue(launcher.is_symlink())
+                self.assertEqual(observed["python"], str(launcher))
+                self.assertEqual(observed["python_prefix"], str(folder))
+                self.assertEqual(observed["python_binary"], str(launcher.resolve()))
+                self.assertEqual(observed["python_sha256"], q.digest(launcher))
+                self.assertEqual(q.observe_python_runtime({**context, **observed}), observed)
+                resolved = q.observe_python_runtime({**context, "python": observed["python_binary"]})
+                self.assertNotEqual(resolved["python_prefix"], observed["python_prefix"])
+                identities.append(observed)
+            self.assertEqual(identities[0]["python_sha256"], identities[1]["python_sha256"])
+            self.assertNotEqual(identities[0], identities[1])
+            config = root / "first/pyvenv.cfg"
+            config.write_bytes(config.read_bytes() + b"\n# neutral runtime identity control\n")
+            changed = q.observe_python_runtime({"python": identities[0]["python"], "compiler": str(root / "unused/bin/lean"), "roots": {}})
+            self.assertEqual(changed["python_prefix"], identities[0]["python_prefix"])
+            self.assertNotEqual(changed["python_venv_config_sha256"], identities[0]["python_venv_config_sha256"])
+
     def test_i27_d06_local_pass_cannot_discharge_provider_review_or_release(self):
         observations = {k: {"status": "PASS"} for k in (*q.TARGETS, "kernel_types", *q.AREAS)}
         external = {g: {"status": "REQUIRES_SEPARATE_SOURCE_BOUND_EXECUTION"} for g in q.EXTERNAL_GATES}

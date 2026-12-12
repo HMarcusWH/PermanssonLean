@@ -110,7 +110,12 @@ imports their actual declarations, records elaborated types and transitive
 axioms, and binds the exact compiler, shared libraries and loaded module
 closure. Execution checks both roots and the complete selected method vectors.
 The source seal and reports live outside the source checkout, avoiding a
-self-referential commit identity.
+self-referential commit identity. The runtime binds the Python launcher path
+separately from its resolved binary hash, records both Python prefixes and the
+virtual-environment configuration digest, and observes an actual child using
+the same sanitized execution environment. A virtual-environment launcher must
+not be replaced by its base interpreter during test replay. These fields are
+not a complete attestation of every installed Python dependency.
 
 ## Installed artifacts and predecessor anchors
 
