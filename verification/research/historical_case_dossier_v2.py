@@ -47,12 +47,18 @@ CASE_KEYS = {"original_45/" + k for k in ORIGINAL_CASE_IDS} | {
 
 # These are candidate relevance mappings, never reports that a test ran.
 LATER_CONTROLS = {
-    "Q1": [("test_final04_source_lean", "test_canonical_source_and_full_margin", "COMPILER_SOURCE")],
-    "Q2": [("test_final04_source_lean", "test_canonical_source_and_full_margin", "COMPILER_SOURCE")],
-    "Q3": [("test_final04_source_lean", "test_actual_kernel_witness_examples_and_axioms", "COMPILER_SOURCE")],
-    "M1": [("test_final05_measurable_lean", "test_full_original_margin_compiler_axioms", "COMPILER_SOURCE")],
-    "M2": [("test_final05_measurable_lean", "test_full_original_margin_compiler_axioms", "COMPILER_SOURCE")],
-    "M3": [("test_final05_measurable_lean", "test_matched_asymmetric_source_witnesses", "COMPILER_SOURCE")],
+    "Q1": [("test_final04_source_lean", "test_canonical_source_and_full_margin", "COMPILER_SOURCE"),
+           ("test_historical_qm_controls_v2", "test_q1_missing_initial_or_row_domination", "SEMANTIC_NEGATIVE")],
+    "Q2": [("test_final04_source_lean", "test_canonical_source_and_full_margin", "COMPILER_SOURCE"),
+           ("test_historical_qm_controls_v2", "test_q2_incomplete_image_or_one_arm_budget", "SEMANTIC_NEGATIVE")],
+    "Q3": [("test_final04_source_lean", "test_actual_kernel_witness_examples_and_axioms", "COMPILER_SOURCE"),
+           ("test_historical_qm_controls_v2", "test_q3_wrong_literal_or_nonintertwining_source", "SEMANTIC_NEGATIVE")],
+    "M1": [("test_final05_measurable_lean", "test_full_original_margin_compiler_axioms", "COMPILER_SOURCE"),
+           ("test_historical_qm_controls_v2", "test_m1_wrong_opponent_or_correlated_actions", "SEMANTIC_NEGATIVE")],
+    "M2": [("test_final05_measurable_lean", "test_full_original_margin_compiler_axioms", "COMPILER_SOURCE"),
+           ("test_historical_qm_controls_v2", "test_m2_dirac_substitution_or_missing_minimizer", "SEMANTIC_NEGATIVE")],
+    "M3": [("test_final05_measurable_lean", "test_matched_asymmetric_source_witnesses", "COMPILER_SOURCE"),
+           ("test_historical_qm_controls_v2", "test_m3_changed_world_or_missing_swap_pullback", "SEMANTIC_NEGATIVE")],
     "N1": [("test_final06_native_class_lean", "test_real_native_class_source_signatures_and_axioms", "COMPILER_SOURCE"),
            ("test_final06_native_class_lean", "test_false_transition_arc_rejected_semantically", "SEMANTIC_NEGATIVE")],
     "N2": [("test_final06_actual_score_lean", "test_source_signatures_and_axioms", "COMPILER_SOURCE"),
@@ -229,6 +235,8 @@ def build_dossier(root=ROOT):
         all_names.update((r["source"], r["declaration"]) for r in required)
         negative = [c["test_id"] for c in controls if c["role"] == "SEMANTIC_NEGATIVE"]
         positive = [c["test_id"] for c in controls if c["role"] in ("COMPILER_SOURCE", "EXACT_CHECK")]
+        need(positive and negative and set(positive).isdisjoint(negative),
+             "separate positive and semantic-negative sources required: " + key)
         rows.append({
             "case_key": key, "family": family, "case_id": cid,
             "frozen_status": case["frozen_status"], "effective_status": case["frozen_status"],
@@ -247,8 +255,7 @@ def build_dossier(root=ROOT):
                 "Retain attributable positive and semantic-negative executions with raw source/log/artifact hashes; infrastructure failure is not semantic rejection.",
                 "Review each control's relevance to this exact literal criterion and original objections.",
                 "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject.",
-            ] + ([] if positive else ["No explicit positive control is mapped yet."])
-              + ([] if negative else ["No distinct semantic-negative method is mapped yet; a named negative theorem is not a recorded negative execution."]),
+            ],
             "execution_evidence": [], "detached_reviews": [],
             "review_readiness": "SOURCE_DOCKET_READY_EXECUTION_AND_INDEPENDENT_REVIEW_PENDING",
             "independent_case_accepted": False, "independent_acceptance_changed": False,

@@ -25,15 +25,15 @@
   },
   "current_inventory": {
     "computed_by": "scripts/inventory.py --write-current (recomputed from git ls-files; see --check)",
-    "manifest_rows": 837,
-    "unique_paths": 837,
+    "manifest_rows": 838,
+    "unique_paths": 838,
     "rows_by_candidate_state": {
       "ADDITIVE_IMPORTS_LOCAL_PINNED_LEAN_BUILD_PENDING_EXACT_HEAD_CI": 1,
       "DOCUMENTATION": 50,
       "DOCUMENTATION_UPDATED_FOR_LEAN_BRIDGES": 1,
       "EXISTING_MAIN_PRESERVED": 10,
       "HASH_PINNED_FROM_PYPI_DIGESTS_LOCAL_REQUIRE_HASHES_INSTALL_PASSED": 3,
-      "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI": 154,
+      "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI": 155,
       "LOCAL_FOCUSED_TESTED_NUMERIC_NO_LEAN": 11,
       "LOCAL_FOCUSED_TESTED_PENDING_GITHUB_LEAN": 2,
       "LOCAL_PINNED_LEAN_11_OF_11_PASSED_PENDING_EXACT_HEAD_CI": 2,
@@ -64,7 +64,7 @@
       "VENDORED_OFFICIAL_VECTORS_COMMIT_32a48195": 1,
       "VENDORED_THIRD_PARTY_TEST_FIXTURE": 12
     },
-    "tracked_rows": 639,
+    "tracked_rows": 640,
     "absent_rows": 198,
     "absent_rows_by_disposition": {
       "DEFERRED_ALTERNATE_LAYOUT": 70,
@@ -398,7 +398,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "38a656410a38e3931566846bc76237958080df06786448cd9145053f0302f38e"
       },
       "classification": "Only if separately reviewed source-specific workflow profile transition is accepted",
       "conditional": true,
@@ -421,7 +422,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "5de749bf9deb22d4c9b0a3cd25db191f76a74d77ae668240f5adf9ea6f4eb6fd"
       },
       "classification": "Only if separately reviewed source-specific workflow profile transition is accepted",
       "conditional": true,
@@ -445,7 +447,7 @@
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
         "state": "ADDITIVE_IMPORTS_LOCAL_PINNED_LEAN_BUILD_PENDING_EXACT_HEAD_CI",
-        "sha256": "272cfa14aafc8e2e4d695f282eedf22b40fc91c227b7f7ba0134533b0379899c",
+        "sha256": "671e859f328b342d6a1372f74852114a9fec83788e86dd714c1a4c583811fdeb",
         "proof": "NOT_APPLICABLE",
         "trust": "LOCAL_SOURCE_AND_PINNED_COMPILER_NOT_INDEPENDENT_CERTIFICATION"
       },
@@ -1098,7 +1100,7 @@
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "4c0290d2b23298ded138a54de9fce2eeb1658f49382db735563075ff21e4b77b",
+        "sha256": "b5fdce8a3d32957ecc4fdfb39ffce0688dc824f5a607589fbd7968401e5adcab",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       },
@@ -1153,9 +1155,7 @@
     {
       "base_state": "NOT_IMPLEMENTED",
       "candidate": {
-        "git_blob_sha1": "f35f21d3d9d1c982575024ff492b32c3ff33fef3",
         "proof": "NOT_EXECUTED",
-        "sha256": "be43ee8f66e7742dd7ff662191ed43ff6d0e69266c986519d03d26a0e560af38",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
         "trust": "LOCAL_SOURCE_ONLY_NOT_INDEPENDENT_ACCEPTANCE"
       },
@@ -1183,7 +1183,7 @@
       "base_state": "RECOVERED_SOURCE_REVIEW_PENDING",
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "1815ff4d143e18870bdd21918331f72ec35c7678b44b43eef1bbeebddddb90bc",
+        "sha256": "c48681b28da9dbf1a37b6321b5fd6c45484a05560c7c003aadc9c63fc51c9388",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       },
@@ -2272,7 +2272,7 @@
       "base_state": "NOT_IMPLEMENTED",
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "d3cac0a5fe6884d3c0dd78c35e4b092645c4b09efd248d2497ac0ecac0ee43d4",
+        "sha256": "33022759349687dbdba3e95895765592706196b6d2d182b9b7d986e1abae2dd8",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       },
@@ -2299,7 +2299,7 @@
       "candidate": {
         "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
         "sha256": "37f7a75436aa940baac0938f6f936883b2a83f1a9e197cea554589a546f9077b",
-        "git_blob_sha": "3f908d56ebd94288cfbfa5d1c25f81fc48c343de",
+        "git_blob_sha": "d5e4c2c187fed4c3621db1abfe16ff55b2415a2e",
         "proof": "NOT_EXECUTED_FOR_THIS_CANDIDATE",
         "trust": "LOCAL_NUMERIC_AND_GOVERNANCE_TESTS_NO_RELEASE_ACCEPTANCE"
       },
@@ -2644,7 +2644,7 @@
     {
       "base_state": "RECOVERED_SOURCE_REVIEW_PENDING",
       "candidate": {
-        "git_blob_sha1": "13f3853b12ce802888ce3010da2b6bfc6fee1837",
+        "git_blob_sha1": "a9467c642f52e628dadf00259f9939c39a6f6280",
         "proof": "NOT_EXECUTED",
         "sha256": "71c4ca36f2835e22cefb09df6717d6d51fac5892bbd5af99f67b896e7183301c",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -4036,7 +4036,8 @@
         "git_blob_sha1": "5f4720e76ac7f4ddf9808329645d838b69d2d2cd",
         "proof": "NOT_EXECUTED",
         "trust": "LOCAL_NUMERIC_TESTS_NOT_INDEPENDENT_ACCEPTANCE",
-        "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH"
+        "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH",
+        "sha256": "9cd518669deba5627f91e79230d3a44dde3a24f31466bcc300a252b981fffe79"
       },
       "classification": "Full Draft 2020-12 schema; semantics enforced separately",
       "conditional": false,
@@ -6123,7 +6124,8 @@
         "git_blob_sha1": "57116afda33d6c723190cd5f53f2eaba47624735",
         "proof": "NOT_EXECUTED",
         "trust": "LOCAL_NUMERIC_TESTS_NOT_INDEPENDENT_ACCEPTANCE",
-        "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH"
+        "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH",
+        "sha256": "be8b885ffd1c1d5a11b0e4b8838f876990d0555cfc339485f9232573ebf93f9f"
       },
       "classification": "python_engine",
       "conditional": false,
@@ -6528,7 +6530,7 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "46b57a283cd5d631128705b3147461e20e8dbcfb",
+        "git_blob_sha1": "dfb97cf4240e9d4aa033d2f27dfb6710aef4353b",
         "proof": "NOT_EXECUTED",
         "sha256": "e80ff5d9977038859559addddd6ad1159ab014c11fd7ec655787451ee1fae823",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -7368,7 +7370,7 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "930b8ebaa3066ea749880024b32157e64163dcbe",
+        "git_blob_sha1": "aba8601c8290fa597106af6e50e634e0ba0b29b9",
         "proof": "NOT_EXECUTED",
         "sha256": "6e823d6964de705d2e50ae8504e67a3da78bf8013a15a0c7462e3f27c9414030",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -7418,7 +7420,7 @@
     {
       "base_state": "NOT_IMPLEMENTED",
       "candidate": {
-        "git_blob_sha1": "ac60cb0cec435cf8b14fd8e264641c6130a7726d",
+        "git_blob_sha1": "d3d2ab17b37c23e67a46bfbdb388cc65d53d29c7",
         "proof": "NOT_EXECUTED",
         "sha256": "b22ef236d194ba9f621ef482803125f628092fb567b882c16e1b2cfa0de9a41f",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -8010,7 +8012,7 @@
     {
       "base_state": "NOT_IMPLEMENTED",
       "candidate": {
-        "git_blob_sha1": "3882273d0c685ef242da3acfb04c69903b4879b0",
+        "git_blob_sha1": "24889047b018aaaa1f73daceaaeeb9fab19de3f4",
         "proof": "NOT_EXECUTED",
         "sha256": "c61c347ef4091473c1d24a3066f1140a857fa41d1b0e4b29f8bb3415a06d17e3",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -8052,7 +8054,7 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "a52b8b86ca5b1b80ce3095ecc3cf09bcf4ca1dfb",
+        "git_blob_sha1": "677fcba252b5e3a968de2f56653cbfc7d5ecc77c",
         "proof": "NOT_EXECUTED",
         "sha256": "98391a9a3fa32dddd900e3a5ecf1cdc2683acfe82dbebb774481c0a5cd544170",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -8149,7 +8151,7 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "19a6cbd2c8e38714a3f5ca9b1984e9f5e625f74f",
+        "git_blob_sha1": "c3cad655eb488c17d1ba22cf691ea93766005700",
         "proof": "NOT_EXECUTED",
         "sha256": "db232793edb29e3e07d360eb5165f5bcd76aeab8983b8db7b99e99144bd9ab22",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -8174,7 +8176,7 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "f0dfb6f99541fad8bf1af40a9c35236e1474dc38",
+        "git_blob_sha1": "550c26641726b45b976f3de7b7886e10b06b8060",
         "proof": "NOT_EXECUTED",
         "sha256": "814a7f8fc9bf3003050d2b238235e063cd41a4ada67ee53c84008df4aae8fbb3",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -8199,7 +8201,7 @@
     {
       "base_state": "NOT_IMPLEMENTED",
       "candidate": {
-        "git_blob_sha1": "bbd99ec0b94d737f0ac26ee84e29e94cc3df511d",
+        "git_blob_sha1": "c7ad8cad210df6282e6d503f2e9d980698e8a8eb",
         "proof": "NOT_EXECUTED",
         "sha256": "9fbd4d3c2784873a408e49e91634e2f61c4f66179f8983725e3e105623929064",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -8264,7 +8266,7 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "0dc74b9f2fe8c17bc16ff8ffe4a3a97c95ad8825",
+        "git_blob_sha1": "9701877723fe1e363e34de8012956d2d7e95efbb",
         "proof": "NOT_EXECUTED",
         "sha256": "a77d9be477b27d4018574977ef2e101e48dcf71e4c6b45f48c410cf3428e8f61",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -8289,7 +8291,7 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "a238f5bec4336d9938c71b2e5c21b5d80ed4feb6",
+        "git_blob_sha1": "28df2ae58895fecc4207a7a8a8e9afef409bb064",
         "proof": "NOT_EXECUTED",
         "sha256": "82eb922de1bac0a24eb81e9f1d23fc03042d23dc798b5d18b655b6b2e7670605",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -8483,7 +8485,7 @@
     {
       "base_state": "RECOVERED_SOURCE_REVIEW_PENDING",
       "candidate": {
-        "git_blob_sha1": "0cbd32bbaac6ac8be1cfaf8972ddaa7f3d9a53e0",
+        "git_blob_sha1": "56977bca2deb15676614b169c7232c8ebe3f090f",
         "proof": "NOT_EXECUTED",
         "sha256": "fa75114334df1115d22a752aa97f65a60bb8e0964ceb9eae8c8f8c39003ed3df",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -8526,7 +8528,7 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "a08ae36969e87038ff30845fa8bec31ec41f28db",
+        "git_blob_sha1": "20b1818ebd78bd17bbef44ba5a4a1126b3d746f0",
         "proof": "NOT_EXECUTED",
         "sha256": "30ca7ca7a1bdb5fc09eed4e116565d91ed9fa4c4009cfd1c469314368d0810cc",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -8627,7 +8629,7 @@
     {
       "base_state": "RECOVERED_SOURCE_REVIEW_PENDING",
       "candidate": {
-        "git_blob_sha1": "d12cd40393818934e4a6a2f53715066a09f551d3",
+        "git_blob_sha1": "9a43f7327cac218a9f858b40b2f731f028b9eb91",
         "proof": "NOT_EXECUTED",
         "sha256": "a31e0623426c73c6380bf3aa8f61fefb553fe1f80f2f9e9b43b13b84e6100ad6",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -8787,7 +8789,8 @@
         "git_blob_sha1": "fbe3df0cc95eb5badbf58777264545554941511f",
         "proof": "NOT_EXECUTED",
         "trust": "LOCAL_NUMERIC_TESTS_NOT_INDEPENDENT_ACCEPTANCE",
-        "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH"
+        "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH",
+        "sha256": "363d8a7b7c500b21b99141f2eb14a4963b4fa0befe855e3178076f64df7b2b0d"
       },
       "classification": "Positive/negative semantic and numerical fixtures for belief.py",
       "conditional": false,
@@ -9161,7 +9164,7 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "e3a38db7e9a302fdd8adf6680fe4ebe940921652",
+        "git_blob_sha1": "f2413e8ae8d5048a0d7fbd29e59018401361f73f",
         "proof": "NOT_EXECUTED",
         "sha256": "73d2fd42fa84969117c97494af3025f608c767a9f45851c89bce1e08977ccbc4",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -9636,7 +9639,7 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "cb95dcd8dbf1bf5c485954a0e4c53c2d49fa971c",
+        "git_blob_sha1": "cae643029e96f1dfc6f6656172d097f2bb807644",
         "proof": "NOT_EXECUTED",
         "sha256": "723ea92121958c2821a08708299f2b839a70fcde0bdfe2417445bb3805884622",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
@@ -10128,7 +10131,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "EXISTING_MAIN_PRESERVED"
+        "state": "EXISTING_MAIN_PRESERVED",
+        "sha256": "19335fff01943f578b24e92bdcd2439f53eb77d4b1d5b738ffb78cc48bca1dee"
       },
       "classification": "existing documentation",
       "conditional": false,
@@ -10157,7 +10161,7 @@
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "810288e83a98d9434e3cac972af066be49950e29f65b561bd354f8f4a8aaec63",
+        "sha256": "bed958a1bc6a1658fff4cb321cb97ab436f52537ac8eecb7591289a724c22563",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       },
@@ -10187,7 +10191,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "EXISTING_MAIN_PRESERVED"
+        "state": "EXISTING_MAIN_PRESERVED",
+        "sha256": "ca7d3830961033d92a399a11119ab0a6e0fd85d7d7ecebc4d8123a1390aa7dec"
       },
       "classification": "existing documentation",
       "conditional": false,
@@ -11768,7 +11773,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "96131ba19504bddc02b5ce980ef39c877bc9e2cb92809b6fc75896b3e27b729c"
       },
       "classification": "Only if separately reviewed source-specific workflow profile transition is accepted",
       "conditional": true,
@@ -11791,7 +11797,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "000b9d116b5ef24573d3d07825d1ae65ff23120d36bda56d2549a8f20174cf77"
       },
       "classification": "conditional CI migration surface",
       "conditional": true,
@@ -11821,7 +11828,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "1911b7d70a544822061ec92a4a073f1101056b4f67dfb2293b7a63b1393ca4e8"
       },
       "classification": "conditional CI migration surface",
       "conditional": true,
@@ -11852,7 +11860,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "f409fa39424d04461b441e55ba4a9319e7feefd77eaaf7efac3755f0ec08638e"
       },
       "classification": "conditional CI migration surface",
       "conditional": true,
@@ -12599,7 +12608,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "EXISTING_MAIN_PRESERVED"
+        "state": "EXISTING_MAIN_PRESERVED",
+        "sha256": "50c02cfd866c37bba8e42e951556772123c921570bcffcdfeaec6eca9e16739e"
       },
       "classification": "Only if separately reviewed source-specific workflow profile transition is accepted",
       "conditional": false,
@@ -12622,7 +12632,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "EXISTING_MAIN_PRESERVED"
+        "state": "EXISTING_MAIN_PRESERVED",
+        "sha256": "9a67625bb4f9904f1354c201507c13e8b3b2b5d9e01a1300f366400eeadf37cf"
       },
       "classification": "Only if separately reviewed source-specific workflow profile transition is accepted",
       "conditional": false,
@@ -12645,7 +12656,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "EXISTING_MAIN_PRESERVED"
+        "state": "EXISTING_MAIN_PRESERVED",
+        "sha256": "bf2a8700b7593d24606908a80c7e5e90996e5f6dd41bb4073ffb687b5b4357e8"
       },
       "classification": "Only if separately reviewed source-specific workflow profile transition is accepted",
       "conditional": false,
@@ -12668,7 +12680,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "EXISTING_MAIN_PRESERVED"
+        "state": "EXISTING_MAIN_PRESERVED",
+        "sha256": "a4502b0be7173f26da22ce7ed236608182adeeadacc7c1d2a2b4712bd6e50e10"
       },
       "classification": "Only if separately reviewed source-specific workflow profile transition is accepted",
       "conditional": false,
@@ -12691,7 +12704,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "EXISTING_MAIN_PRESERVED"
+        "state": "EXISTING_MAIN_PRESERVED",
+        "sha256": "94d87e27e674737271725bd82b40a95ac91f34c57321befbb5477abe4cff1067"
       },
       "classification": "Only if separately reviewed source-specific workflow profile transition is accepted",
       "conditional": false,
@@ -12714,7 +12728,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "EXISTING_MAIN_PRESERVED"
+        "state": "EXISTING_MAIN_PRESERVED",
+        "sha256": "6516edd4b871a1807269df3e817a28b6e4e1e4ef4d9576b6f367a73a2d156d60"
       },
       "classification": "Only if separately reviewed source-specific workflow profile transition is accepted",
       "conditional": false,
@@ -12737,7 +12752,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "EXISTING_MAIN_PRESERVED"
+        "state": "EXISTING_MAIN_PRESERVED",
+        "sha256": "2def26c8b91703cc71e512bff2136ca3ff172019b1ab122529a3c2c437cb08ef"
       },
       "classification": "Only if separately reviewed source-specific workflow profile transition is accepted",
       "conditional": false,
@@ -12760,7 +12776,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "EXISTING_MAIN_PRESERVED"
+        "state": "EXISTING_MAIN_PRESERVED",
+        "sha256": "845fe0b06190264eeb6efb55b6400ea3b773de5f505b3b5897d34f5459eeaa4e"
       },
       "classification": "Only if separately reviewed source-specific workflow profile transition is accepted",
       "conditional": false,
@@ -12783,7 +12800,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "f870fbc8a024cf681b1606c2532c8030fc907f42f529b282cf220842521da442"
       },
       "classification": "conditional CI source/test routing",
       "conditional": true,
@@ -12815,7 +12833,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "d9feac247e1814495a8fb158e08e6c67b6d8deb0169c49790bb2bce64db98e69"
       },
       "classification": "conditional CI source/test routing",
       "conditional": true,
@@ -12847,7 +12866,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "3a40aab21a414f699bc1046df1db47a24e0c4375bedef20692d642e1e7f1c873"
       },
       "classification": "conditional CI source/test routing",
       "conditional": true,
@@ -12879,7 +12899,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "ef063f056f2d232798c82c0d80cd381bfd947f44743a359290f2113bff9c0c38"
       },
       "classification": "conditional CI source/test routing",
       "conditional": true,
@@ -12911,7 +12932,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "30bd95ae2460975a9a7520c2866be4bf2f68243d32060500f8eaff6ad125bc29"
       },
       "classification": "conditional CI source/test routing",
       "conditional": true,
@@ -12943,7 +12965,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "d2472b44f5e753e713af0cb281a956532f8ed8865cca5ce9125e28ff0a274c50"
       },
       "classification": "conditional CI source/test routing",
       "conditional": true,
@@ -12975,7 +12998,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "98a33bf6cceed6cd6bd0e85094170d168ebbc9a568c6cbb3f233fb07916d4159"
       },
       "classification": "conditional CI source/test routing",
       "conditional": true,
@@ -13007,7 +13031,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "7cfab92dc370242c8b2b1ce67fb77f3eade3f855e2359a285c61e000f65543e5"
       },
       "classification": "conditional CI source/test routing",
       "conditional": true,
@@ -13039,7 +13064,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "d3777bf1f509f2735c4938ef88e01d6e1d2f339ef36f411afe96fde9e547d16d"
       },
       "classification": "conditional CI source/test routing",
       "conditional": true,
@@ -13071,7 +13097,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "58b37bae787a94aad855bda6f6ea95dc34b40dc6acf225e09e6f8cbe1f43fd48"
       },
       "classification": "conditional CI migration surface",
       "conditional": true,
@@ -13102,7 +13129,8 @@
     {
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
-        "state": "NOT_ACTIVATED_REVIEW_GATED"
+        "state": "NOT_ACTIVATED_REVIEW_GATED",
+        "sha256": "4c0f14645dd370197203988d2dc2679ce29cfe212d5801c0eaf3d8ed63c6b28d"
       },
       "classification": "conditional CI migration surface",
       "conditional": true,
@@ -13707,7 +13735,8 @@
         "git_blob_sha1": "2de038c84f062abb9f637eb3f55bb3ef6e4e49db",
         "proof": "NOT_EXECUTED",
         "trust": "LOCAL_NUMERIC_TESTS_NOT_INDEPENDENT_ACCEPTANCE",
-        "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH"
+        "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH",
+        "sha256": "3408b2c8d090b9febbd89c4329663050173b3998fb6d1ae2782c85b634af8233"
       }
     },
     {
@@ -13727,7 +13756,8 @@
         "git_blob_sha1": "66fc619c21c386b0c818035b0a0054e4a7017b08",
         "proof": "NOT_EXECUTED",
         "trust": "LOCAL_NUMERIC_TESTS_NOT_INDEPENDENT_ACCEPTANCE",
-        "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH"
+        "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH",
+        "sha256": "f315779b1e87969c6a9762e881e1620f5dcbe499457341e690c07ae149dec092"
       }
     },
     {
@@ -13783,7 +13813,7 @@
       "candidate": {
         "state": "LOCAL_TESTED_NUMERIC_IMPLEMENTATION",
         "sha256": "e135b1038afc051e95fe775c9bc590d0dddbc731d9c342ea05e3bbc24bdf1627",
-        "git_blob_sha1": "245819fae632e9880326fd6543b3dc2ad77628f6",
+        "git_blob_sha1": "b385b730fb01c81163694774bd6cbba2568f2a6b",
         "proof": "NOT_EXECUTED",
         "trust": "LOCAL_NUMERIC_TESTS_NOT_INDEPENDENT_ACCEPTANCE",
         "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH"
@@ -13804,7 +13834,7 @@
       "candidate": {
         "state": "LOCAL_TESTED_NUMERIC_IMPLEMENTATION",
         "sha256": "ad18507a3e3f243c819b397abd38115b50c519acb5872a45f7daefc9de29b8b1",
-        "git_blob_sha1": "94dd8fbef81c958815a3123b245e83b56b69ad93",
+        "git_blob_sha1": "d2f1d915bdc2d47b0649186b7a5e9e106795c6ee",
         "proof": "NOT_EXECUTED",
         "trust": "LOCAL_NUMERIC_TESTS_NOT_INDEPENDENT_ACCEPTANCE",
         "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH"
@@ -13867,7 +13897,7 @@
       "candidate": {
         "state": "LOCAL_TESTED_NUMERIC_IMPLEMENTATION",
         "sha256": "15326d2d4e97772163abe70fc4ede590d3e8ebf54aaf1153a36d0b67b8f3f97c",
-        "git_blob_sha1": "7437390a257abfd625609f1bd326c4edbe289503",
+        "git_blob_sha1": "f5033f6669e124da03d9b3ee5fea57e4064e88a4",
         "proof": "NOT_EXECUTED",
         "trust": "LOCAL_NUMERIC_TESTS_NOT_INDEPENDENT_ACCEPTANCE",
         "source_ref": "BRANCH_COMMIT_TO_BE_BOUND_AFTER_PUSH"
@@ -13931,7 +13961,7 @@
       "protected_root": false,
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "a398ad025154674284415374c31c17cbc2d7c0041a283babb2cf5ee030c7b85e",
+        "sha256": "9da2844c111cf0885907f9087a27bea3441e74b50ec9cd1061e5cc7729f87310",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       }
@@ -14451,7 +14481,7 @@
       "protected_root": false,
       "candidate": {
         "state": "LOCAL_TESTED_LINUX_CPYTHON_3_13_REQUIRE_HASHES_PENDING_EXACT_HEAD_CI",
-        "sha256": "6617a7801431378b89089048c6c5aaed8596555075bc50f56cedbedccd64ad1e",
+        "sha256": "a620962fc9e065910a58b08d142a72952c5afb3d3e9bbac96afc49f5cde00b20",
         "proof": "NOT_APPLICABLE",
         "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
       }
@@ -17318,7 +17348,7 @@
       "protected_root": false,
       "candidate": {
         "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
-        "sha256": "5caec92b433fafd58756eb6db7abf44364e0661fa874382e4a7db126258c2154",
+        "sha256": "317735b97b31b085b0b28f58dab16beea3c91e0572e8c8b139be838c35e0b1ec",
         "proof": "NOT_EXECUTED",
         "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
       }
@@ -17395,7 +17425,7 @@
       "protected_root": false,
       "candidate": {
         "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
-        "sha256": "d62edbb1f511876abc40fc8241c4b9fadd34e575813e1405f92c0ae3f75d2037",
+        "sha256": "08b0a4a78379389d590258b7a00d3802441e789dee027495957e2e72c3298cba",
         "proof": "NOT_EXECUTED",
         "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
       }
@@ -17769,7 +17799,7 @@
       "protected_root": false,
       "candidate": {
         "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
-        "sha256": "da5bc32e7339541ed30fe4cec75b1ab594ab9cefac6051347c2346d243fd785d",
+        "sha256": "1ecfbcba3a11ecbefc84a76052bdacb14b47242a82714f3a6afa43fe985e2237",
         "proof": "NOT_EXECUTED",
         "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
       }
@@ -17788,7 +17818,7 @@
       "protected_root": false,
       "candidate": {
         "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
-        "sha256": "09e57aaaca8dfff00d9aa4a113c667d2cf48b05da01526a6bdc8e07c1910409e",
+        "sha256": "1923e798072c8ae3d361f460e7b0d04d9ad0b530d8968dfcbdd5d39ddc27b93f",
         "proof": "NOT_EXECUTED",
         "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
       }
@@ -18124,7 +18154,7 @@
       "protected_root": false,
       "candidate": {
         "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
-        "sha256": "a90522abc958a261c98a1807aa10f5f74ba17d3013a856a1698ba76f41ad6777",
+        "sha256": "a61cd26aa7be1256f50d829c4d187d479a1ea232e314c54b8b07b9f6fe1d013b",
         "proof": "NOT_EXECUTED",
         "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
       }
@@ -19037,7 +19067,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "d8616e14e88990e2d4a25d486f6e4637c20ce12daa394c0f32969bd6f98f2c4f",
+        "sha256": "a1b29c3ad1fef8be7d8527f1d67e1998b7c6646de1c7296d18c254bd1681ffd4",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -19360,7 +19390,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "5e69c167c003701f0b683c6353d5b54eed994d6c4021806ccc72da214127a8be",
+        "sha256": "156036d96c9b531b5f6339bce2ac1c0be557ac69ceeef0c1e1531e3a2d08b0fc",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -19854,7 +19884,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "f2d387ea354bb35e5a78c63fab58610b12ec24e258f428324a3023e5c418db59",
+        "sha256": "7ab3b7531d80ab4b8d18939db5dc59970fe516bafbf650d85c1aa4cae90d6237",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -19892,7 +19922,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "12d52198e8010ab2027d18d93198f7b88f48dfe15b762b49d61b4bc8bbf16cda",
+        "sha256": "b02aaa62d7c2a6656b3a8af12d77dcdd2f420306705b3c927137d26fb3fbd387",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -19930,7 +19960,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "61aecc87d7ef903b0c65fe436268507ed1d8e719bd7533ca2c9803e70d39d52f",
+        "sha256": "00b41724eb2cbbbc1ef23633540b8172930d4eebbd059318e47ed29fb2f64c51",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -19968,7 +19998,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "e87f896b182838d5b34f31c6c7c5a2f1ff979bd18b71dece5ed3546bb9e414f3",
+        "sha256": "4c7c70e3df9ceefc95bb2734c5e226f30bc3749b91a35c659d6379d778501e52",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20006,7 +20036,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "198a0a915273a78a12fcaa23bfe11628cbed38e4f1a487cde3981a0e792b58a6",
+        "sha256": "30249270256e438f932bffbb009738ee8022b298e10d250bbdf21cc7e995dbde",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20044,7 +20074,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "668c0c588751edae3e4b4de54a3c0a60e3b2cf62aba8b75f86d03f90e3989264",
+        "sha256": "719198c4d028eb3dbe4d31f6a4a226d35645da68d25da1cb802384538a1ce10f",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20082,7 +20112,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "e0768c8e354871f4a683ecd01e8405e438e4691d034146ef0377f11c96297a31",
+        "sha256": "53c02d5f8b934f0fc10da0489f2148d48b8d920e62b660a100792b664f662e96",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20101,7 +20131,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "c800a0eebee87950cf58c89b94a351b220f102f1b7b6047a230c4f19d332f0a2",
+        "sha256": "e38cd31869a40994666437dc50684438b69253767acbf090ba90febf54ab7804",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20120,7 +20150,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "56c99ad064a2eff3a7b869f212cca245b40bbba3321101011593394bb2e218ca",
+        "sha256": "fc3c0681883ace847e3b80b0aa63fe982eb695b1d78e401338d02e5a1cc729ae",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20386,7 +20416,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "8caad11ffb5ccc4f6fb63d5b7e539defb5bf8fd974ceafc92c9d19898ac8686a",
+        "sha256": "f04e5e4780d5da034bcea5a422f089ee8303737731d1cb222901a735d670acb9",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20462,7 +20492,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "506f0e071bce6feb6cd2e9c50fad180229070ffe7e6920958e0b6c48a7a9476c",
+        "sha256": "e49de0b89eff885f125054a3f8442bf2682e3c30b78de77c13c83e4b5c1ed33e",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20519,7 +20549,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "8a3753f3429b3bbf658898b453026e02316a652c3a63bd3150835e454311ee6c",
+        "sha256": "c439ba8dded17b33b5b429688674688f86f1ab5bfdfee31968c53341cd9bea51",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20557,7 +20587,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "9f88f8e4d6fbc26bccdfaa15fda4f0e21e502592b3f7b7c9c8e1564c37c0d68c",
+        "sha256": "37840a7b335cda256067dd503d64b5669927c121a801d2bdf72ef50950b0fcee",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20595,7 +20625,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "190bc1940ab824ad3bb8bc46502ea566e65583409d470b83ec332a6ea8c67569",
+        "sha256": "e39c1510f3b6fe7c579c8ca64f822700263c5b8d0e1ca4b733d178171342c44e",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20652,7 +20682,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "e2fdb5ec8f4b8ee80f3ed7b5ddb04af999791a65d80fdbabc01e493b22cb52c9",
+        "sha256": "3fec6bba91e1868fdd64310c5d7d528df6462db9c685499bf3708fc47c725bcb",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20709,7 +20739,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "fccc73bd22c92499563e9135dcfe382bf73757db65c7db4e27ed247d6ede0b29",
+        "sha256": "757c0bce20fcff7577f0c2bddb24672edbf9c86208923dd26709e9ba574860ef",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20766,7 +20796,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "051f76d04aa7a66ffc1c5a90a5914ac547848cd7fc3f77ebba654425cc9e90eb",
+        "sha256": "75b050af2aff59c740151b67acf5f49b525e5ad20392550e78373e8f8eb81aa3",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20785,7 +20815,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "6de9668ea5bc92b95b2e0ff1dd9ec17d842aebbd518e916626dff00da5c8e32d",
+        "sha256": "4a5bb0c09786706f830aead61d9cdfe42261c2ed083d2b507561739b8884d40c",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20804,7 +20834,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "dd0e8d87a1d195ff0598fec92dfad09c85c124b5fd661dee8fdd5a5a2201d869",
+        "sha256": "84140512de5b2168adc45909e8ac3fc0c1031472ab3882ad6f9697ac4c97f440",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20880,7 +20910,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "a463263dedb85d8a9d8ee34bac5d8206983a54603b9107f6ae4f39af4c8859e7",
+        "sha256": "21ffbaa4ba30f4d973a7616bd7fd8f20e666835eeb2612ff698834011e2719d6",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20899,7 +20929,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "8c3b67929809c4bbf161446ecb405c4827ab7c599f2ac34a6f9995936d352c90",
+        "sha256": "93822b6824b7e56a1e4963dd6bc0a58513c6db16da3fdd9eb060f649fa9b0595",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20956,7 +20986,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "1383e34d6857e035b5e42309e9780ebdcb9fde4a14cc13be7261b275886597b4",
+        "sha256": "86c35fd79f93b3d138653abc556943f555093e4971b6781575aa8349fe3dffce",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21015,7 +21045,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "3314fdfc082012c20b611d6e61b579f68149bb786f5ba087b59a9fb76984be24",
+        "sha256": "ca7c616f6df4c92d1431385a1ca52aea8b14f8353f989326758952f9646fbe0a",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21036,7 +21066,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "7aacf8fee283435586ba7ec72783eb084087958696f0721ce6a72184580d22dc",
+        "sha256": "c4c6940eeb836abaab2f853b14941a72581cfccff4e8df9de66b8b0d07a600e8",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21099,7 +21129,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "05e16ddcc491221d187cffb1c8e611bcaad1b2487ef5631db56a812db96a0afc",
+        "sha256": "88766de79fdb328c5169832b955f21b2a0a311b1889a610278bfc981f695c00f",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21120,7 +21150,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "46129922922a3253398581a0519b2d019d255b4017f20f3ca74ac7c58d5a7848",
+        "sha256": "b738bc9920904270993f3bab94885bcbc8723489825499fe4aec9857c033a91f",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21613,7 +21643,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "67eeb23c7ab0aa737ad409cdc8a6498404951e46f49de129f1f1737a43fe5e6e",
+        "sha256": "95780694093b880acefe2001d735e57e3a416c257fab897a51a4cd80e996bf66",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21670,7 +21700,28 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "9eeddc1d010155a6a09c694bd14964b3525dbdd722478c1b43176af142ffb61d",
+        "sha256": "8c0852c5ba0192eabd18c2c569f466c95c3cbbf4b353de1f50fc2b5e8fa9a673",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "verification/research/test_historical_qm_controls_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "verification/research/test_next05_kernel_exact.py"
+      ],
+      "work_items": [
+        "I24"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "90bda98d2e0cb11477eb357dd28d95be47fd90c5a462f4769c1588b9226c825a",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21689,7 +21740,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "f16a9dc6e6bfc45ae1e09af220158b6532763f4b38d6c79abe37a68309fe0679",
+        "sha256": "abd107144eac37e40230b8ca7c8f4c0d8614f643004fdc78d3e3eac2511e0a1f",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21708,10 +21759,11 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "d9bc8555e3f867430754fad266ddb4317e8ed8835a233a33b4c883cb5256c151",
+        "sha256": "ab63f557a3411a96584c5d9d5ff0589cd914feff8fca52d615a0e8ed61e9d295",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
     }
-  ]
+  ],
+  "current_dependency_sha256": "11515c6da55ef10700ed5f416ca338f17f6e16b9c3c65e22ae4689012d2712aa"
 }

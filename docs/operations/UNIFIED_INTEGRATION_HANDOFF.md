@@ -73,18 +73,25 @@ all process cleanup precedes the externally visible commit operation.
 
 Finish implementation and document edits before selecting the scope. Stage all
 new source files so that the tracked-file inventory includes them. Reconcile
-new application rows in `IMPLEMENTATION_MANIFEST.json`, then run:
+new application rows in `IMPLEMENTATION_MANIFEST.json`, then regenerate the
+catalogues and review their changes before refreshing the source digests.
 
 ```bash
-python -B apps/permansson/application-successor/scripts/inventory.py --write-current
-python -B apps/permansson/application-successor/scripts/inventory.py --check
 python -B -m verification.research.novelty_catalog_v2 --write
 python -B -m verification.research.next_edition_concordance --write
 python -B -m verification.research.unified_scope_catalog_v2 --write
 python -B -m verification.research.unified_scope_catalog_v2
 python -B paper2/next-edition-candidate/update_manifest.py --write
 python -B paper2/next-edition-candidate/update_manifest.py
+python -B apps/permansson/application-successor/scripts/inventory.py --write-current
+python -B apps/permansson/application-successor/scripts/inventory.py --write-digests
+python -B apps/permansson/application-successor/scripts/inventory.py --check
 ```
+
+The inventory binds each tracked candidate and the declared direct dependency
+links. Planned paths retain their dispositions. Upstream fixtures and locks
+require separate review if their pins change. The manifest's own digest belongs
+in the detached post-commit receipt because a file cannot include its own hash.
 
 Rebuild both documents when their rendered inputs change. Code-only changes
 require a refreshed publication source inventory; the manifest updater checks

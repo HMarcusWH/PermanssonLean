@@ -8,6 +8,9 @@ The manifest keeps three things apart:
   (`--write-current` refreshes them; `--check` fails when they are stale);
 * `entries` — one row per inventoried path. A path that is not tracked
   carries a `disposition_current` from `DISPOSITIONS` with its reason.
+  `--write-digests` refreshes tracked candidate hashes and the digest of
+  declared dependency paths after source review. It leaves absent-path
+  records, provenance, upstream fixtures and dependency locks intact.
 
 A tracked file cannot contain the commit that contains it, so the exact head
 SHA, trees and manifest digest go into a detached post-commit receipt
@@ -17,13 +20,14 @@ recorded by CI, not here.
 
     python scripts/inventory.py --check
     python scripts/inventory.py --write-current
+    python scripts/inventory.py --write-digests
     python scripts/inventory.py --receipt /tmp/inventory-receipt.json
 """
 from __future__ import annotations
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
-from hashlib import sha256
+from hashlib import sha1, sha256
 import json
 from pathlib import Path
 import re
@@ -33,6 +37,9 @@ import sys
 APP = Path(__file__).resolve().parents[1]
 MANIFEST = APP / 'IMPLEMENTATION_MANIFEST.json'
 APP_PREFIX = 'apps/permansson/application-successor/'
+SELF = APP_PREFIX + 'IMPLEMENTATION_MANIFEST.json'
+DETACHED = 'DETACHED_POSTCOMMIT_RECEIPT'
+BLOB_KEYS = ('git_blob_sha', 'git_blob_sha1')
 FORMAT = 'Permansson.App.ImplementationManifest.v2'
 DISPOSITIONS = {
     'EXCLUDED_GENERATED_BUILD_PRODUCT': 'generated build output (build/lib); never committed',
@@ -77,7 +84,27 @@ def load(path: Path = MANIFEST) -> dict:
 
 
 def dump(manifest: dict, path: Path = MANIFEST):
-    path.write_text(json.dumps(manifest, indent=2, ensure_ascii=True) + '\n', encoding='utf-8')
+    path.write_text(json.dumps(manifest, indent=2, ensure_ascii=True) + '\n', encoding='utf-8', newline='\n')
+
+
+def crlf_checkouts(repo: Path) -> set[str]:
+    """Only undo a configured LF-index to CRLF-text checkout conversion."""
+    auto = git(repo, 'config', '--default', 'false', '--get', 'core.autocrlf').strip().lower()
+    eol = git(repo, 'config', '--default', 'native', '--get', 'core.eol').strip().lower()
+    native_crlf = eol == 'crlf' or (eol == 'native' and sys.platform == 'win32')
+    selected = set()
+    for row in git(repo, 'ls-files', '--eol', '-z').split('\0'):
+        if not row:
+            continue
+        meta, path = row.split('\t', 1)
+        index, worktree, attr = meta.split(maxsplit=2)
+        if (index != 'i/lf' or worktree != 'w/crlf' or attr.startswith('attr/-text')
+                or 'eol=lf' in attr):
+            continue
+        if ('eol=crlf' in attr or auto in {'true', 'yes', 'on', '1'}
+                or (auto != 'input' and 'text' in attr and native_crlf)):
+            selected.add(path)
+    return selected
 
 
 def compute_current(repo: Path, manifest: dict) -> dict:
@@ -108,7 +135,82 @@ def compute_current(repo: Path, manifest: dict) -> dict:
     }
 
 
-def check(repo: Path, manifest: dict) -> list[str]:
+def source_digests(repo: Path, manifest: dict, files: set[str], *, refresh=False) -> list[str]:
+    """Compare tracked worktree bytes and bind each declared dependency once.
+
+    Dependencies include reciprocal links and proposed paths. Hash direct
+    references with either the target's bytes or its recorded disposition.
+    The manifest row and references to it use the detached receipt policy
+    because including its own digest here would be circular.
+    """
+    problems = []
+    rows = {e['path']: e for e in manifest['entries']}
+    if SELF not in rows or manifest.get('head_identity', {}).get('policy') != DETACHED:
+        problems.append('missing detached manifest identity policy or row')
+    edges = []
+    for path, entry in rows.items():
+        deps = entry.get('dependency_paths')
+        if (not isinstance(deps, list) or not all(isinstance(d, str) for d in deps)
+                or len(set(deps)) != len(deps)):
+            problems.append(f'{path}: invalid or duplicate dependency paths')
+            continue
+        for dep in deps:
+            if dep not in files and dep not in rows:
+                problems.append(f'{path}: unknown dependency {dep}')
+            else:
+                edges.append((path, dep))
+
+    targets = {SELF: DETACHED}
+    converted = None
+    for path in sorted((set(rows) | {dep for _, dep in edges}) & files):
+        source = repo / path
+        if not source.is_file() or source.resolve() != source:
+            problems.append(f'{path}: expected an ordinary tracked source file')
+            continue
+        if path == SELF:
+            candidate = rows.get(SELF, {}).get('candidate', {})
+            for key in ('sha256', *BLOB_KEYS):
+                if refresh:
+                    candidate.pop(key, None)
+                elif key in candidate:
+                    problems.append(f'{path}: self digest belongs in the detached receipt')
+            continue
+        raw = source.read_bytes()
+        # A byte-pinned CRLF fixture alone need not trigger an EOL scan.
+        if (converted is None and b'\r\n' in raw
+                and not git(repo, 'check-attr', 'text', '--', path).strip().endswith(': unset')):
+            converted = crlf_checkouts(repo)
+        if converted and path in converted:
+            raw = raw.replace(b'\r\n', b'\n')
+        targets[path] = sha256(raw).hexdigest()
+        if path not in rows:
+            continue
+        entry = rows[path]
+        candidate = entry['candidate']
+        expected = {'sha256': targets[path]}
+        for key in BLOB_KEYS:
+            if key in candidate:
+                blob = b'blob ' + str(len(raw)).encode() + b'\0' + raw
+                expected[key] = sha1(blob, usedforsecurity=False).hexdigest()
+        fixed = (entry.get('provenance') or entry.get('protected_root') or path.endswith('.lock')
+                 or candidate['state'].startswith(('VENDORED_', 'PUBLISHED_VECTORS_', 'HASH_PINNED_')))
+        if refresh and not fixed:
+            candidate.update(expected)
+        for key, value in expected.items():
+            if candidate.get(key) != value:
+                problems.append(f'{path}: missing or stale candidate {key}')
+
+    links = [(path, dep, targets.get(dep, rows.get(dep, {}).get('disposition_current')))
+             for path, dep in sorted(edges)]
+    digest = sha256(json.dumps(links, separators=(',', ':')).encode()).hexdigest()
+    if refresh:
+        manifest['current_dependency_sha256'] = digest
+    elif manifest.get('current_dependency_sha256') != digest:
+        problems.append('stale declared dependency paths or source bytes')
+    return problems
+
+
+def check(repo: Path, manifest: dict, *, refresh_digests=False) -> list[str]:
     """Every invariant the inventory promises; an empty list means it holds."""
     problems = []
     if manifest.get('format') != FORMAT:
@@ -143,6 +245,7 @@ def check(repo: Path, manifest: dict) -> list[str]:
     paths = [e['path'] for e in manifest.get('entries', [])]
     if len(paths) != len(set(paths)):
         problems.append('duplicate manifest paths')
+    problems.extend(source_digests(repo, manifest, files, refresh=refresh_digests))
     rows = set(paths)
     for p in sorted(f for f in files if f.startswith(APP_PREFIX) and f not in rows):
         problems.append(f'tracked application file without a manifest row: {p}')
@@ -180,7 +283,10 @@ def receipt(repo: Path) -> dict:
     if git(repo, 'status', '--porcelain', '--untracked-files=no').strip():
         raise InventoryError('commit first: the receipt describes a clean committed head')
     head = git(repo, 'rev-parse', 'HEAD').strip()
-    committed = git(repo, 'show', f'{head}:{APP_PREFIX}IMPLEMENTATION_MANIFEST.json').encode('utf-8')
+    committed = subprocess.check_output(['git', '-C', str(repo), 'show', f'{head}:{SELF}'], timeout=120)
+    problems = check(repo, json.loads(committed))
+    if problems:
+        raise InventoryError('stale committed inventory: ' + problems[0])
     return {
         'format': 'Permansson.App.InventoryReceipt.v1',
         'head_sha': head,
@@ -199,6 +305,7 @@ def main(argv=None) -> int:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--check', action='store_true')
     mode.add_argument('--write-current', action='store_true')
+    mode.add_argument('--write-digests', action='store_true')
     mode.add_argument('--receipt', type=Path)
     args = parser.parse_args(argv)
     try:
@@ -213,7 +320,9 @@ def main(argv=None) -> int:
             args.receipt.write_text(json.dumps(receipt(repo), indent=2) + '\n', encoding='utf-8')
             print(json.dumps({'receipt': str(args.receipt)}))
             return 0
-        problems = check(repo, manifest)
+        problems = check(repo, manifest, refresh_digests=args.write_digests)
+        if args.write_digests and not problems:
+            dump(manifest)
         print(json.dumps({'status': 'PASS' if not problems else 'FAIL', 'problems': problems}, indent=2))
         return 0 if not problems else 1
     except InventoryError as exc:

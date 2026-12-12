@@ -13,6 +13,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 APP=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(APP/'scripts'))
@@ -104,6 +105,15 @@ class InventoryTests(unittest.TestCase):
         entry=next(e for e in bad['entries'] if e.get('disposition_current')=='DEFERRED_ALTERNATE_LAYOUT')
         entry['related_implemented']=[]
         self.assertTrue(any('related_implemented' in p for p in self.problems(bad)))
+        # A foreign path and a valid but unrelated tracked dependency
+        # both fail, even though neither changes the inventory counts.
+        for dep, reason in [('missing-file.py', 'unknown dependency'),
+                            ('README.md', 'stale declared dependency')]:
+            bad=deepcopy(self.manifest)
+            row=next(e for e in bad['entries'] if e['path'].endswith('/scripts/inventory.py'))
+            row['dependency_paths']=[dep]
+            with self.subTest(dep=dep):
+                self.assertTrue(any(reason in p for p in self.problems(bad)))
 
     def test_only_build_products_may_be_excluded_as_generated(self):
         bad=deepcopy(self.manifest)
@@ -115,6 +125,18 @@ class InventoryTests(unittest.TestCase):
         bad=deepcopy(self.manifest)
         bad['current_inventory']['research_bridge_modules']=2
         self.assertTrue(any('stale' in p for p in self.problems(bad)))
+        bad=deepcopy(self.manifest)
+        rows={e['path']:e['candidate'] for e in bad['entries']}
+        rows[inventory.APP_PREFIX+'scripts/inventory.py'].pop('sha256')
+        init=rows[inventory.APP_PREFIX+'src/permansson_app/__init__.py']
+        init.update(sha256='0'*64,git_blob_sha1='0'*40)
+        rows[inventory.SELF]['sha256']='0'*64
+        failures=self.problems(bad)
+        self.assertEqual(sum('stale candidate sha256' in p for p in failures),2)
+        self.assertTrue(any('stale candidate git_blob_sha1' in p for p in failures))
+        self.assertTrue(any('self digest' in p for p in failures))
+        self.assertEqual(inventory.check(REPO,bad,refresh_digests=True),[])
+        self.assertEqual(bad,self.manifest)
 
     def test_vendored_fixtures_keep_their_upstream_digests(self):
         rows=[e for e in self.manifest['entries'] if e['candidate']['state']=='VENDORED_THIRD_PARTY_TEST_FIXTURE']
@@ -122,11 +144,25 @@ class InventoryTests(unittest.TestCase):
         for row in rows:
             self.assertEqual(row['provenance']['commit'],'32a48195b9b20fe67b1795e39e4509f14d860b45')
             self.assertEqual(row['provenance']['license'],'Apache-2.0')
+        bad=deepcopy(self.manifest)
+        for row in bad['entries']:
+            if row['path'] in (rows[0]['path'],inventory.APP_PREFIX+'requirements-runtime.lock'):
+                row['candidate']['sha256']='0'*64
+        problems=inventory.check(REPO,bad,refresh_digests=True)
+        self.assertEqual(sum('stale candidate sha256' in p for p in problems),2)
 
     def test_command_line_check(self):
         p=subprocess.run([sys.executable,'-B',str(APP/'scripts/inventory.py'),'--check'],cwd=APP,text=True,
                          capture_output=True,timeout=120)
         self.assertEqual(p.returncode,0,p.stdout[-2000:]+p.stderr[-2000:])
+        # Git's --eol metadata distinguishes a text checkout from changed
+        # raw bytes, mixed endings, and a file already stored with CRLF.
+        eol=('i/lf w/crlf attr/\tauto\0i/lf w/crlf attr/text eol=crlf\texplicit\0'
+             'i/lf w/crlf attr/text eol=lf\tforced-lf\0i/lf w/crlf attr/-text\tfixture\0'
+             'i/crlf w/crlf attr/\tstored-crlf\0i/lf w/mixed attr/\tmixed\0')
+        for mode,expected in [('true',{'auto','explicit'}),('false',{'explicit'})]:
+            with patch.object(inventory,'git',side_effect=[mode,'native',eol]):
+                self.assertEqual(inventory.crlf_checkouts(REPO),expected)
 
 
 if __name__=='__main__':

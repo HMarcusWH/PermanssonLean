@@ -41,7 +41,7 @@ def synthetic_policy(row, role_name, source, sources):
                                          evidence=b"synthetic witness fixture", log=b"", succeeded=True,
                                          environment=deepcopy(policy["environment"]), used=used, lean=lean)
     receipt = q.authority.observed_receipt(policy, observation)
-    return q.BoundEvidence(policy, observation, receipt)
+    return policy, observation, receipt
 
 
 class XCompIntegrationV2Tests(unittest.TestCase):
@@ -55,16 +55,19 @@ class XCompIntegrationV2Tests(unittest.TestCase):
         # mode: even success here cannot qualify any candidate tuple.
         data = self.base.data()
         data["selected_tuples"] = q._closure(data["catalog"]["matrix"]["tuples"], identifiers)
-        policies, evidence = {}, {}
+        policies, events = {}, {}
         for row in data["catalog"]["matrix"]["tuples"]:
             if row["id"] in data["selected_tuples"]:
                 for role in row["evidence_roles"]:
                     key = row["id"] + ":" + role
-                    bound = synthetic_policy(row, role, data["source"], data["catalog"]["matrix"]["selected_sources"])
-                    evidence[key] = bound
-                    policies[key] = bound.policy
+                    policy, observation, receipt = synthetic_policy(
+                        row, role, data["source"], data["catalog"]["matrix"]["selected_sources"])
+                    policies[key] = policy
+                    events[key] = (observation, receipt)
         data["policies"] = policies
         frozen = q.FrozenSelection(q.encoded(data), q.ROOT)
+        evidence = {key: q.BoundEvidence(frozen.identity, key, policies[key], observation, receipt)
+                    for key, (observation, receipt) in events.items()}
         records = tuple({"test_id": name, "status": "PASS"} for name in q._required_tests(data))
         run = q.ControlRun(frozen.identity, records, b"synthetic stage-control fixture, not test execution", True)
         return frozen, run, evidence
@@ -79,6 +82,8 @@ class XCompIntegrationV2Tests(unittest.TestCase):
         self.assertEqual(len(self.catalog["matrix"]["tuples"]), 13)
         self.assertEqual({r["slice"] for r in self.catalog["matrix"]["tuples"]}, set(q.EXPECTED_SLICES))
         self.assertEqual(len(self.catalog["fixtures"]["controls"]), 73)
+        portfolio = {"catalog": self.catalog, "selected_tuples": self.catalog["release"]["tuple_ids"]}
+        self.assertEqual(len(q._required_tests(portfolio)), 74)
         self.assertEqual(q._closure(self.catalog["matrix"]["tuples"], ["ct-interval-v2"])[-1], "ct-interval-v2")
         self.assertIn("exp-v2", q._closure(self.catalog["matrix"]["tuples"], ["ct-interval-v2"]))
 
@@ -92,6 +97,20 @@ class XCompIntegrationV2Tests(unittest.TestCase):
         data = frozen.data(); data["attempt_id"] = "another-attempt"
         with self.assertRaisesRegex(ValueError, "stale control run"):
             self.report(q.FrozenSelection(q.encoded(data), q.ROOT), run)
+
+        # Matching policy bytes do not make a prior event fresh or transferable.
+        frozen, run, evidence = self.selection(["count-law-v2", "history-v2"])
+        count = evidence["count-law-v2:receiving"]
+        self.assertEqual(count.policy, evidence["history-v2:receiving"].policy)
+        with self.assertRaisesRegex(ValueError, "another tuple role"):
+            q.bind_evidence(frozen, "history-v2", "receiving", count)
+        data = frozen.data()
+        data["attempt_id"] = "next-attempt"
+        later = q.FrozenSelection(q.encoded(data), q.ROOT)
+        report = self.report(later, replace(run, selection_sha256=later.identity), evidence)
+        rejected = report["tuples"]["count-law-v2"]["evidence_roles"]["receiving"]
+        self.assertEqual(rejected["status"], "REJECTED")
+        self.assertIn("stale evidence", rejected["reason"])
 
     def test_I22_D02_native_result_and_semantic_subject_have_separate_expected_hashes(self):
         frozen, _, evidence = self.selection(["arithmetic-i64"])
@@ -212,6 +231,32 @@ class XCompIntegrationV2Tests(unittest.TestCase):
         with patch.object(q, "_read_json", side_effect=read), self.assertRaisesRegex(ValueError, "reverse consumer removed"):
             q.load_catalog()
 
+        for change in ("alias", "swap", "kind", "reverse", "additional"):
+            fixtures = deepcopy(self.catalog["fixtures"])
+            matrix = deepcopy(self.catalog["matrix"])
+            controls = fixtures["controls"]
+            first, second = controls[:2]
+            if change == "alias":
+                second.update({k: first[k] for k in ("path", "test_id", "kind")})
+            elif change == "swap":
+                first["id"], second["id"] = second["id"], first["id"]
+            elif change == "kind":
+                next(c for c in controls if c["kind"] == "receiving_lean")["kind"] = "python"
+            elif change == "reverse":
+                gram = next(c for c in fixtures["reverse_consumers"] if c["id"] == "zeta-signed-gram-legacy")
+                gram["required_test_ids"].clear()
+            else:
+                extra = "XC-T03:additional_1"
+                fixtures["controls"] = [c for c in controls if c["id"] != extra]
+                next(r for r in matrix["tuples"] if r["id"] == "count-law-v2")["mandatory_controls"].remove(extra)
+            def read(path):
+                if path.name == "fixture_manifest.v2.json":
+                    return fixtures
+                return matrix if path.name == "acceptance_matrix.v2.json" else original_read(path)
+            with self.subTest(change=change), patch.object(q, "_read_json", side_effect=read), \
+                    self.assertRaisesRegex(ValueError, "mandatory control assignment changed"):
+                q.load_catalog()
+
     def test_runner_distinguishes_subtest_failure_and_unexpected_success(self):
         class Fixture(unittest.TestCase):
             def test_subtest(self):
@@ -239,6 +284,7 @@ class XCompIntegrationV2Tests(unittest.TestCase):
         self.assertGreaterEqual(len(controls.records), 8)
         self.assertTrue(all(r["status"] == "PASS" for r in controls.records), controls.log.decode())
         report = q.qualify(frozen, controls)
+        self.assertFalse(report["selected_candidate_S3_qualified"])
         self.assertFalse(report["portfolio_candidate_S3_qualified"])
         self.assertFalse(report["release_authorized"])
         self.assertFalse(report["production_registry_changed"])

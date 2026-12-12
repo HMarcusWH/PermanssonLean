@@ -55,7 +55,9 @@ SUPPLEMENTAL_PATHS = {
             "verification/research/test_xcomp_operational_v2.py",
             "research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md"],
     "I24": ["verification/research/historical_case_execution_v2.py",
-            "verification/research/test_historical_case_execution_v2.py"],
+            "verification/research/test_historical_case_execution_v2.py",
+            "verification/research/test_historical_qm_controls_v2.py",
+            "verification/research/test_next05_kernel_exact.py"],
     "I29": ["paper2/addenda/countable-control-candidate/README.md"],
 }
 

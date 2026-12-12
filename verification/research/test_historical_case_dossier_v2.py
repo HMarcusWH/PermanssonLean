@@ -44,6 +44,28 @@ class HistoricalDossier(unittest.TestCase):
         self.assertEqual({c["case_key"] for c in recorded["cases"]}, h.CASE_KEYS)
         self.assertEqual(sum(len(c["control_candidates"]) for c in recorded["cases"]
                              if c["family"] == "original_45"), 154)
+        # Pin the six added negatives to their own case and to the actual
+        # research test selection. A neighboring positive cannot stand in.
+        by_key = {case["case_key"]: case for case in recorded["cases"]}
+        expected = {
+            "Q1": "CanonicalDiscount.test_q1_missing_initial_or_row_domination",
+            "Q2": "CanonicalDiscount.test_q2_incomplete_image_or_one_arm_budget",
+            "Q3": "CanonicalDiscount.test_q3_wrong_literal_or_nonintertwining_source",
+            "M1": "MatchedTransport.test_m1_wrong_opponent_or_correlated_actions",
+            "M2": "MatchedTransport.test_m2_dirac_substitution_or_missing_minimizer",
+            "M3": "MatchedTransport.test_m3_changed_world_or_missing_swap_pullback",
+        }
+        for case, method in expected.items():
+            row = by_key["later_11/" + case]
+            self.assertEqual(row["negative_control_candidates"],
+                             ["verification.research.test_historical_qm_controls_v2." + method])
+        selected = h.read_json((ROOT / h.AREA / "qualification_scope.v2.json").read_bytes())
+        methods = {"verification.research." + name for name in selected["test_methods"]["research"]}
+        for case in recorded["cases"]:
+            positive = set(case["positive_control_candidates"])
+            negative = set(case["negative_control_candidates"])
+            self.assertTrue(positive and negative and positive.isdisjoint(negative), case["case_key"])
+            self.assertLessEqual(positive | negative, methods)
 
     def test_omitted_case_is_not_complete(self):  # I24.D01
         changed = copy.deepcopy(self.dossier)
