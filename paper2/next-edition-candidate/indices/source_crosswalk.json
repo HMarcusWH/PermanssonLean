@@ -6970,7 +6970,7 @@
   "manuscript_source_files": [
     {
       "path": "paper2/next-edition-candidate/main.tex",
-      "sha256": "1d7f65a0de1a818bea7e4e36a731be192343c8fd2907c0d4876eb9f436856bcc"
+      "sha256": "d42984da7534b3796d2141534c84bea3cab48452363b92f61df5278ae90e491a"
     },
     {
       "path": "paper2/next-edition-candidate/abstract.tex",

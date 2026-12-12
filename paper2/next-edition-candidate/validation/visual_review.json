@@ -11,11 +11,12 @@
   "mathematical_correctness_certified": false,
   "publication_approved": false,
   "remaining_observed_layout_defects": [
-    "Guide pages 45, 91, 141 and 185 illustrate wide heading spacing or awkward word breaks in narrow columns. Guide page 116 contains one sentence. These remain legible."
+    "Guide pages 45, 91, 141 and 185 illustrate wide heading spacing or awkward word breaks in narrow columns. Guide page 116 contains one sentence. These remain legible.",
+    "Manuscript pages 36 and 169 each contain one short editorial note before a new part or appendix, leaving most of each page empty."
   ],
   "manuscript": {
-    "pdf_sha256": "543a752b97fd4ba896800a1d7ce3319b599f1b9909e92d7cfce7108dafdd0ec2",
-    "pages": 239,
+    "pdf_sha256": "ad57a2046b581a6adcdb33c34c8c89317b7845b83e7404060d34fbe0e9e6205c",
+    "pages": 242,
     "all_pages_contact_sheet_inspected": true,
     "selected_full_size_pages": [
       1,
@@ -23,29 +24,27 @@
       3,
       16,
       24,
-      58,
-      94,
-      95,
-      101,
+      36,
+      52,
+      79,
+      89,
+      92,
+      93,
+      96,
       102,
-      113,
-      114,
-      135,
-      137,
-      142,
-      143,
-      145,
-      164,
-      178,
-      179,
-      200,
-      204,
-      221,
-      239
+      103,
+      115,
+      116,
+      125,
+      169,
+      175,
+      181,
+      189,
+      242
     ],
     "contact_sheets_inspected": [
       {
-        "sha256": "97d3f666637c2a15ddbc50a692b5caa9b96867a73224b186ec4965478eb42f7d",
+        "sha256": "818d9606f0ae5a39b426eafacae67421ab7d6ff08ae19e0c5321d01d8fd2c749",
         "pages": [
           1,
           2,
@@ -87,7 +86,7 @@
         ]
       },
       {
-        "sha256": "ce10d28618c52fc747c48babf615763b149ecc0702c28b4de268df1a77165e37",
+        "sha256": "378d94f74c8692ee187157a429aafb9ef885b51d631aae06d5ff1d84aa6063a3",
         "pages": [
           33,
           34,
@@ -108,7 +107,7 @@
         ]
       },
       {
-        "sha256": "beefe79d911958dcdf7d36266f9bb120c9dd5b3ce142d6fbc94333c7faa352f4",
+        "sha256": "980ae084fcd4abd6806a5614a891a50d43436136fdc400c2a8c2d00e718bab1d",
         "pages": [
           49,
           50,
@@ -129,7 +128,7 @@
         ]
       },
       {
-        "sha256": "294d26caee2acf7b2db9feace715e0aed7b0eecb5e190acefad73d42d4ba7ad9",
+        "sha256": "6a58033618e256f36ecc3ec88671a7e9780e52fc1eebe9e2adf19e8936985bda",
         "pages": [
           65,
           66,
@@ -150,7 +149,7 @@
         ]
       },
       {
-        "sha256": "3b063acae17bd151ed9791dde307fe19b68e5fada755569c0fcf6077e7d04a4a",
+        "sha256": "09b9fa418644cc49bb801f8e266e550313311e6f9d3f11feed43ae4fc3897d33",
         "pages": [
           81,
           82,
@@ -171,7 +170,7 @@
         ]
       },
       {
-        "sha256": "d680ffdcc8603d70cf884f94434fc7bf8b43e9e3df37a570174b7fc0d43098c9",
+        "sha256": "ca8ae924f65eea19bb06e8350e9965784fd1ab11193e7bd9a014ba0714915c12",
         "pages": [
           97,
           98,
@@ -192,7 +191,7 @@
         ]
       },
       {
-        "sha256": "770a45ddc3a45885aa4d9154c7eb2d04e278489c30cc2704e7463ae4859a60e2",
+        "sha256": "954efc23c1dfc055f44d5763e8d999e301817a7893b98b4ec36db470efd270e0",
         "pages": [
           113,
           114,
@@ -213,7 +212,7 @@
         ]
       },
       {
-        "sha256": "73ebf001686d3aa614e6e2533346325efd6c84a60dba62edcc870d1de1eb9be5",
+        "sha256": "5d009ce9b4314b2aa80bb0e796ce21284e795e8e703ced06e16b0ee0b07c610c",
         "pages": [
           129,
           130,
@@ -234,7 +233,7 @@
         ]
       },
       {
-        "sha256": "d74cf6b990cea3109e0a7d8a7e6594dc22fe705e6c1f49ece18f3a6507c0bc7f",
+        "sha256": "4262d7fac548cedc07d0ce8ed5f0fa9a4790f5443e3f445e1bb8fce1e7c07689",
         "pages": [
           145,
           146,
@@ -255,7 +254,7 @@
         ]
       },
       {
-        "sha256": "816f0801cf9d655529086e69f92ac7beddf0741d9a85afeff1e8a854b4239ef2",
+        "sha256": "560703b4b2b97d163e117d4d37c88964ba97d94b070ac918fdf6b7fabc4df00f",
         "pages": [
           161,
           162,
@@ -276,7 +275,7 @@
         ]
       },
       {
-        "sha256": "bab5aeef6935531bf69b9c800ed71275dc871a495d0ba5a7997948ae55693762",
+        "sha256": "a9ed6b8c5a268f2ca7da6ae0593c2a503868be20f70f99ad77d3a9519dece8bb",
         "pages": [
           177,
           178,
@@ -297,7 +296,7 @@
         ]
       },
       {
-        "sha256": "c8d82793bb150521cdff3eea56b2d4ac6ba0ebea31bbaa0898617075092411d0",
+        "sha256": "065cb34e82742068b2d5b4b33027728b19a974644848469b8134ccb598b7ea49",
         "pages": [
           193,
           194,
@@ -318,7 +317,7 @@
         ]
       },
       {
-        "sha256": "97ad2f990b81466c19de4e7186db9ddd7a3de9c947508efcfad2abafc58e3070",
+        "sha256": "14fddff72612dc68fc2c6abb0d06e30d18e95d128c1fe3ac9c31a5bb5985abe2",
         "pages": [
           209,
           210,
@@ -339,7 +338,7 @@
         ]
       },
       {
-        "sha256": "9e1b3a9500a8b901fc9501e0481b05ae4bf71d33578b50c4125c9f002a24d3c2",
+        "sha256": "cfd6ee16d5c1a865e5eb6fd9020fd0b9ae6a4acd31037d8d8d450d5953e9362c",
         "pages": [
           225,
           226,
@@ -355,7 +354,15 @@
           236,
           237,
           238,
-          239
+          239,
+          240
+        ]
+      },
+      {
+        "sha256": "39843da2884fb9df4acaed5515bf0f459cc6ad268884820fa3e1701c8bbb091b",
+        "pages": [
+          241,
+          242
         ]
       }
     ],

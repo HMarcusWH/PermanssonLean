@@ -24,7 +24,7 @@ November manuscript and the released numeric application keep their own identiti
 | Goal | Start with |
 |---|---|
 | Understand the framework | [Reading routes](docs/paper2/GETTING_STARTED.md) and [glossary](docs/paper2/GLOSSARY.md) |
-| Read the editorial preview (review only) | [Candidate manuscript, 239 pages](paper2/next-edition-candidate/Permansson_Unified_Integration_Manuscript_Candidate_2026-12-09.pdf) · [Candidate reference, 204 pages](docs/reference/next-edition-candidate/Permansson_Unified_Integration_Reference_Candidate_2026-12-09.pdf) · [Chapter map](docs/UNIFIED_INTEGRATION.md#read-the-new-chapters) |
+| Read the editorial preview (review only) | [Candidate manuscript, 242 pages](paper2/next-edition-candidate/Permansson_Unified_Integration_Manuscript_Candidate_2026-12-09.pdf) · [Candidate reference, 204 pages](docs/reference/next-edition-candidate/Permansson_Unified_Integration_Reference_Candidate_2026-12-09.pdf) · [Chapter map](docs/UNIFIED_INTEGRATION.md#read-the-new-chapters) |
 | Use a released numeric tool | [Install the 0.2.0 application](apps/permansson/application-successor/README.md#install-the-published-release) and browse its [26 exact profiles](apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md) |
 | Try the candidate from source | [Calculate and replay a receipt](docs/APPLICATION_WALKTHROUGH.md) or choose from [20 opt-in profiles](docs/UNIFIED_INTEGRATION.md#select-a-candidate-profile) |
 | Check a theorem or an application report | [Trace a proof](docs/PROOF_GUIDE.md) or [validate a report](#draft-application-reporting-standard) |
