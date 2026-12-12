@@ -190,6 +190,7 @@ def export_evidence(output, producer):
         inventory = {"format": "Permansson.UnifiedCandidateArtifact.v2", "source": report["source"],
                      "producer": producer, "rows": rows, "authority": AUTHORITY}
         raw = (json.dumps(inventory, indent=2, sort_keys=True) + "\n").encode("utf-8")
+        need(len(raw) <= MAX_EVIDENCE_FILE_BYTES, "oversized evidence inventory")
         need(size + len(raw) <= MAX_EXPANDED_BYTES, "inventory exceeds artifact expansion budget")
         decode(raw)  # Apply the same bounded JSON decoder used by intake.
         (staged / INVENTORY_NAME).write_bytes(raw)
@@ -236,6 +237,7 @@ def unpack_verified_artifact(raw, destination, *, expected_digest):
                      "nonempty or malformed artifact directory")
                 continue
             need(stat.S_IFMT(member.external_attr >> 16) in (0, stat.S_IFREG), "artifact has non-regular members")
+            need(member.file_size <= MAX_EVIDENCE_FILE_BYTES, "oversized evidence member")
             size += member.file_size
             need(size <= MAX_EXPANDED_BYTES, "artifact expansion budget exceeded")
             files[member.filename] = archive.read(member)

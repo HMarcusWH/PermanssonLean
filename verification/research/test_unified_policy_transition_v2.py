@@ -151,6 +151,24 @@ class UnifiedPolicyTransition(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     p.unpack_verified_artifact(raw, root / (label + "-intake"), expected_digest=q.sha(raw))
         reserved = fixture("reserved")
+        # A compressible member can exceed the per-file limit while leaving
+        # the aggregate expanded size and the archive itself within budget.
+        bounded = fixture("single-file")
+        (bounded / "route" / "suite" / "a.log").write_bytes(b"x" * 4096)
+        with patch.object(p, "MAX_EVIDENCE_FILE_BYTES", 4096):
+            manifest = p.export_evidence(bounded, {})
+            archive_bytes = io.BytesIO()
+            with zipfile.ZipFile(archive_bytes, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                for path in sorted((bounded / "delivery").rglob("*")):
+                    archive.write(path, path.relative_to(bounded / "delivery").as_posix())
+            payload = archive_bytes.getvalue()
+            self.assertLess(len(payload), 4095)
+            self.assertEqual(p.unpack_verified_artifact(payload, root / "bounded",
+                                                       expected_digest=q.sha(payload)), manifest)
+        with patch.object(p, "MAX_EVIDENCE_FILE_BYTES", 4095):
+            with self.assertRaisesRegex(ValueError, "oversized evidence member"):
+                p.unpack_verified_artifact(payload, root / "too-big", expected_digest=q.sha(payload))
+            self.assertFalse((root / "too-big").exists())
         (reserved / "artifact_inventory.v2.json").write_bytes(b"preexisting")
         with self.assertRaisesRegex(ValueError, "reserved"):
             p.export_evidence(reserved, {})
