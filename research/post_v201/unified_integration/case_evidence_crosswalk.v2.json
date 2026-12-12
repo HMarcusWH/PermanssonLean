@@ -7800,12 +7800,23 @@
           "source_sha256": "eebaeae0b6df7f8544ce6a8df83778834db97fefa40c7c8532cb60cb99fd9381",
           "source_line": 25,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_qm_controls_v2.CanonicalDiscount.test_q1_missing_initial_or_row_domination",
+          "path": "verification/research/test_historical_qm_controls_v2.py",
+          "method": "test_q1_missing_initial_or_row_domination",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "90bda98d2e0cb11477eb357dd28d95be47fd90c5a462f4769c1588b9226c825a",
+          "source_line": 25,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
         "verification.research.test_final04_source_lean.Final04CompilerTests.test_canonical_source_and_full_margin"
       ],
-      "negative_control_candidates": [],
+      "negative_control_candidates": [
+        "verification.research.test_historical_qm_controls_v2.CanonicalDiscount.test_q1_missing_initial_or_row_domination"
+      ],
       "historical_objections": [
         "No uniform general quotient error bound without the actual-kernel witness premises."
       ],
@@ -7817,8 +7828,7 @@
         "Compile complete required declarations at the reviewed source and retain full types, premises and transitive axiom receipts.",
         "Retain attributable positive and semantic-negative executions with raw source/log/artifact hashes; infrastructure failure is not semantic rejection.",
         "Review each control's relevance to this exact literal criterion and original objections.",
-        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject.",
-        "No distinct semantic-negative method is mapped yet; a named negative theorem is not a recorded negative execution."
+        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject."
       ],
       "execution_evidence": [],
       "detached_reviews": [],
@@ -7897,12 +7907,23 @@
           "source_sha256": "eebaeae0b6df7f8544ce6a8df83778834db97fefa40c7c8532cb60cb99fd9381",
           "source_line": 25,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_qm_controls_v2.CanonicalDiscount.test_q2_incomplete_image_or_one_arm_budget",
+          "path": "verification/research/test_historical_qm_controls_v2.py",
+          "method": "test_q2_incomplete_image_or_one_arm_budget",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "90bda98d2e0cb11477eb357dd28d95be47fd90c5a462f4769c1588b9226c825a",
+          "source_line": 66,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
         "verification.research.test_final04_source_lean.Final04CompilerTests.test_canonical_source_and_full_margin"
       ],
-      "negative_control_candidates": [],
+      "negative_control_candidates": [
+        "verification.research.test_historical_qm_controls_v2.CanonicalDiscount.test_q2_incomplete_image_or_one_arm_budget"
+      ],
       "historical_objections": [
         "PointWitness/source and full B1 premises are not automatically satisfied by arbitrary compression."
       ],
@@ -7916,8 +7937,7 @@
         "Compile complete required declarations at the reviewed source and retain full types, premises and transitive axiom receipts.",
         "Retain attributable positive and semantic-negative executions with raw source/log/artifact hashes; infrastructure failure is not semantic rejection.",
         "Review each control's relevance to this exact literal criterion and original objections.",
-        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject.",
-        "No distinct semantic-negative method is mapped yet; a named negative theorem is not a recorded negative execution."
+        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject."
       ],
       "execution_evidence": [],
       "detached_reviews": [],
@@ -8018,12 +8038,23 @@
           "source_sha256": "eebaeae0b6df7f8544ce6a8df83778834db97fefa40c7c8532cb60cb99fd9381",
           "source_line": 32,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_qm_controls_v2.CanonicalDiscount.test_q3_wrong_literal_or_nonintertwining_source",
+          "path": "verification/research/test_historical_qm_controls_v2.py",
+          "method": "test_q3_wrong_literal_or_nonintertwining_source",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "90bda98d2e0cb11477eb357dd28d95be47fd90c5a462f4769c1588b9226c825a",
+          "source_line": 118,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
         "verification.research.test_final04_source_lean.Final04CompilerTests.test_actual_kernel_witness_examples_and_axioms"
       ],
-      "negative_control_candidates": [],
+      "negative_control_candidates": [
+        "verification.research.test_historical_qm_controls_v2.CanonicalDiscount.test_q3_wrong_literal_or_nonintertwining_source"
+      ],
       "historical_objections": [
         "A fixture is an existence/control example, not a universal quotient theorem."
       ],
@@ -8035,8 +8066,7 @@
         "Compile complete required declarations at the reviewed source and retain full types, premises and transitive axiom receipts.",
         "Retain attributable positive and semantic-negative executions with raw source/log/artifact hashes; infrastructure failure is not semantic rejection.",
         "Review each control's relevance to this exact literal criterion and original objections.",
-        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject.",
-        "No distinct semantic-negative method is mapped yet; a named negative theorem is not a recorded negative execution."
+        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject."
       ],
       "execution_evidence": [],
       "detached_reviews": [],
@@ -8115,12 +8145,23 @@
           "source_sha256": "819f50fa9259684afeeb42cf55b01970364dd44e0aac7bdb5f6ded1a55b8037e",
           "source_line": 10,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_qm_controls_v2.MatchedTransport.test_m1_wrong_opponent_or_correlated_actions",
+          "path": "verification/research/test_historical_qm_controls_v2.py",
+          "method": "test_m1_wrong_opponent_or_correlated_actions",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "90bda98d2e0cb11477eb357dd28d95be47fd90c5a462f4769c1588b9226c825a",
+          "source_line": 221,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
         "verification.research.test_final05_measurable_lean.MatchedCompiler.test_full_original_margin_compiler_axioms"
       ],
-      "negative_control_candidates": [],
+      "negative_control_candidates": [
+        "verification.research.test_historical_qm_controls_v2.MatchedTransport.test_m1_wrong_opponent_or_correlated_actions"
+      ],
       "historical_objections": [
         "Conditional-product subclass only: do not infer unrestricted correlated strategic generators."
       ],
@@ -8135,8 +8176,7 @@
         "Compile complete required declarations at the reviewed source and retain full types, premises and transitive axiom receipts.",
         "Retain attributable positive and semantic-negative executions with raw source/log/artifact hashes; infrastructure failure is not semantic rejection.",
         "Review each control's relevance to this exact literal criterion and original objections.",
-        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject.",
-        "No distinct semantic-negative method is mapped yet; a named negative theorem is not a recorded negative execution."
+        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject."
       ],
       "execution_evidence": [],
       "detached_reviews": [],
@@ -8259,12 +8299,23 @@
           "source_sha256": "819f50fa9259684afeeb42cf55b01970364dd44e0aac7bdb5f6ded1a55b8037e",
           "source_line": 10,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_qm_controls_v2.MatchedTransport.test_m2_dirac_substitution_or_missing_minimizer",
+          "path": "verification/research/test_historical_qm_controls_v2.py",
+          "method": "test_m2_dirac_substitution_or_missing_minimizer",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "90bda98d2e0cb11477eb357dd28d95be47fd90c5a462f4769c1588b9226c825a",
+          "source_line": 245,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
         "verification.research.test_final05_measurable_lean.MatchedCompiler.test_full_original_margin_compiler_axioms"
       ],
-      "negative_control_candidates": [],
+      "negative_control_candidates": [
+        "verification.research.test_historical_qm_controls_v2.MatchedTransport.test_m2_dirac_substitution_or_missing_minimizer"
+      ],
       "historical_objections": [
         "Requires matching intervention and comparison-set premises; not free representation invariance."
       ],
@@ -8277,8 +8328,7 @@
         "Compile complete required declarations at the reviewed source and retain full types, premises and transitive axiom receipts.",
         "Retain attributable positive and semantic-negative executions with raw source/log/artifact hashes; infrastructure failure is not semantic rejection.",
         "Review each control's relevance to this exact literal criterion and original objections.",
-        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject.",
-        "No distinct semantic-negative method is mapped yet; a named negative theorem is not a recorded negative execution."
+        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject."
       ],
       "execution_evidence": [],
       "detached_reviews": [],
@@ -8379,12 +8429,23 @@
           "source_sha256": "819f50fa9259684afeeb42cf55b01970364dd44e0aac7bdb5f6ded1a55b8037e",
           "source_line": 28,
           "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
+        },
+        {
+          "test_id": "verification.research.test_historical_qm_controls_v2.MatchedTransport.test_m3_changed_world_or_missing_swap_pullback",
+          "path": "verification/research/test_historical_qm_controls_v2.py",
+          "method": "test_m3_changed_world_or_missing_swap_pullback",
+          "role": "SEMANTIC_NEGATIVE",
+          "source_sha256": "90bda98d2e0cb11477eb357dd28d95be47fd90c5a462f4769c1588b9226c825a",
+          "source_line": 277,
+          "status": "SOURCE_RESOLVED_NOT_EXECUTION_OR_RELEVANCE_REVIEW"
         }
       ],
       "positive_control_candidates": [
         "verification.research.test_final05_measurable_lean.MatchedCompiler.test_matched_asymmetric_source_witnesses"
       ],
-      "negative_control_candidates": [],
+      "negative_control_candidates": [
+        "verification.research.test_historical_qm_controls_v2.MatchedTransport.test_m3_changed_world_or_missing_swap_pullback"
+      ],
       "historical_objections": [
         "Do not equate the examples with all heterogeneous information or multiagent protocols."
       ],
@@ -8397,8 +8458,7 @@
         "Compile complete required declarations at the reviewed source and retain full types, premises and transitive axiom receipts.",
         "Retain attributable positive and semantic-negative executions with raw source/log/artifact hashes; infrastructure failure is not semantic rejection.",
         "Review each control's relevance to this exact literal criterion and original objections.",
-        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject.",
-        "No distinct semantic-negative method is mapped yet; a named negative theorem is not a recorded negative execution."
+        "Obtain independently authorized role-scoped decisions over the exact source, PR, run, attempt and evidence subject."
       ],
       "execution_evidence": [],
       "detached_reviews": [],

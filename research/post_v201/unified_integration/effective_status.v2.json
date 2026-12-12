@@ -793,7 +793,9 @@
         "verification/research/historical_case_dossier_v2.py",
         "verification/research/historical_case_execution_v2.py",
         "verification/research/test_historical_case_dossier_v2.py",
-        "verification/research/test_historical_case_execution_v2.py"
+        "verification/research/test_historical_case_execution_v2.py",
+        "verification/research/test_historical_qm_controls_v2.py",
+        "verification/research/test_next05_kernel_exact.py"
       ],
       "title": "Engineering dossier for all 45+11 historical criteria"
     },
