@@ -434,6 +434,16 @@ def _native_observation(frozen, key, job, folder, plan):
     return observation, run
 
 
+def _instance_evidence(folder, observed):
+    """Bind the complete literal observation without truncating large import maps."""
+    path = folder / "instance-evidence.json"
+    raw = q.encoded(observed) + b"\n"
+    with path.open("xb") as stream:
+        stream.write(raw)
+    q.require(_ordinary(path).read_bytes() == raw, "detached instance evidence differs from the live observation")
+    return q.encoded({"format": "Permansson.XComp.InstanceEvidence.v2", "files": {path.name: q.digest(raw)}})
+
+
 def _subject_observation(frozen, key, job, folder, plan):
     from permansson_app.proof import receiving_execution_v2 as receiving
     from permansson_app.proof.subject_binding_v2 import subject
@@ -484,7 +494,7 @@ def _subject_observation(frozen, key, job, folder, plan):
         registry=q.digest({"profile": selected.profile, "modules": RECEIVING_SCOPES[key.split(":", 1)[0]]}),
         resources=q.digest({"enforcement": receiving.ENFORCEMENT, "aggregate": False}))
     return q.authority.Observation(mode="receiving_lean", goal=selected.source, subject=selected.descriptor,
-        result=q.encoded(report["declarations"]), evidence=q.encoded({"instance": report, "closure": closure,
+        result=q.encoded(report["declarations"]), evidence=_instance_evidence(folder, {"instance": report, "closure": closure,
               "fresh_source_compilations": compiled["fresh_source_compilations"]}),
         log=(bundle / "audit.log").read_bytes(), succeeded=True, environment=environment,
         used={}, lean=report["declarations"][0]), None
@@ -658,11 +668,6 @@ def execute_plan(frozen, plan, output, *, prepare=False):
             bound = q.BoundEvidence(policy, observation, receipt)
             if not prepare:
                 q.bind_evidence(frozen, identifier, role, bound)
-                evidence[key] = bound
-            prepared[key] = policy
-            if native is not None:
-                native_runs[key] = native
-            (folder / "receipt.json").write_bytes(q.encoded(receipt) + b"\n")
             for name, raw in (("goal.bin", observation.goal), ("subject.bin", observation.subject),
                               ("result.bin", observation.result), ("evidence.json", observation.evidence)):
                 (folder / name).write_bytes(raw)
@@ -673,9 +678,20 @@ def execute_plan(frozen, plan, output, *, prepare=False):
                 if native.native_policy:
                     (folder / "native-policy.json").write_bytes(native.native_policy)
             (folder / "observation.log").write_bytes(observation.log)
-            observations[key] = {"status": "PREPARATION_ONLY" if prepare else "OBSERVATION_BOUND",
+            outcome = {"status": "PREPARATION_ONLY" if prepare else "OBSERVATION_BOUND",
                 "adapter": job["adapter"], "receipt_sha256": q.digest(q.encoded(receipt)),
                 "policy_sha256": q.digest(policy), "mode": observation.mode}
+            # Keep failed writes out of qualification, policy preparation and
+            # downstream native consumers. Publish the receipt last.
+            pending = folder / "receipt.pending"
+            pending.write_bytes(q.encoded(receipt) + b"\n")
+            pending.rename(folder / "receipt.json")
+            observations[key] = outcome
+            if not prepare:
+                evidence[key] = bound
+            prepared[key] = policy
+            if native is not None:
+                native_runs[key] = native
         except Exception as error:
             observations[key] = {"status": "EXECUTION_FAILED", "adapter": job["adapter"],
                                  "error_type": type(error).__name__, "reason": str(error)}

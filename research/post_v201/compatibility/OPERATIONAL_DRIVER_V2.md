@@ -78,7 +78,7 @@ and closed import path from this same explicit receiving runtime. An ambient
 | Adapter | Fields after `adapter` | Allowed role and execution |
 |---|---|---|
 | `receiving_scope` | `compiler: {path, sha256}` | Receiving role for the fixed complete correspondence modules of count law, history, identification, LP, exponential enclosure or common-clock interval scope. Fresh source compilation, all theorem types/universes/axioms and the full compiler-loaded object closure are observed. |
-| `receiving_subject` | `compiler`, `descriptor: {path, sha256}` | Receiving role for a fixed registered receiver-generated subject. Runs the positive proof, exact falsified conclusion and audit; then replays the actual instance with a complete loaded-object inventory and verifies that the required correspondence modules are present. |
+| `receiving_subject` | `compiler`, `descriptor: {path, sha256}` | Receiving role for a fixed registered receiver-generated subject. Runs the positive proof, an attempted proof of False and the declaration audit, then replays the actual instance with a complete loaded-object inventory and verifies that the required correspondence modules are present. |
 | `source_replay` | `toolchain: path`, `node: null` or `{path, sha256}` | OPICA native/historical consumer roles, or selected signed-Gram historical reverse consumers. Reuses the fixed source/toolchain recipes and exact historical proof/type/closure checks. |
 | `native_pipeline` | `provision: {path, sha256}`, `request: {path, sha256}` | Registered native role for the selected arithmetic, LP, conditional or scalar-exp tuple. Invokes the receiver-selected pipeline, whose platform and actual adapter requirements must be satisfied. |
 | `independent_native` | `native_role: "same-tuple:native"` | Independent role consuming only the fresh candidate retained by the same invocation's native job. Conditional proof roles bind the actual separate reference-program report from that run, retaining the foreign script's source and all used antecedents. No old result file can substitute for the producer. |
@@ -150,6 +150,14 @@ retain the actual goal, subject, result, evidence, log and bound receipt.
 Failures retain their specific exception classification and any adapter output
 already written. They are never promoted to an observed receipt. Missing jobs
 remain missing evidence roles in the stage report.
+
+For a literal receiving job, retain `instance-evidence.json` alongside
+`evidence.json`. Check its exact file digest, including the final newline,
+against the `files` entry in the latter. The detached file contains the
+instance report, full observed import inventory and fresh compilation records.
+The receiving policy still binds the actual import digest. The wire size limit
+is unchanged. Log or output write failures exclude the job from policy
+preparation, acceptance and subsequent native checks.
 
 Candidate mode exits zero only when every selected tuple passes through S3.
 Green unit controls with missing provider, Lean or aggregate-containment

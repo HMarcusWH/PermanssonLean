@@ -188,6 +188,39 @@ class OperationalPlanControls(unittest.TestCase):
         self.assertFalse((self.root / "execution/ct-interval-v2--independent/receipt.json").exists())
         self.assertTrue((self.root / "execution/ct-interval-v2--independent/failure.json").is_file())
 
+        # A late write failure must not leak a receipt, policy or usable evidence.
+        original_write = Path.write_bytes
+        def fail_log(target, data):
+            if target.name == "observation.log":
+                raise OSError("injected observation log write failure")
+            return original_write(target, data)
+        for prepare in (False, True):
+            output = self.root / ("failed-prepare" if prepare else "failed-execution")
+            with self.subTest(prepare=prepare), patch.object(Path, "write_bytes", fail_log), \
+                 patch.object(q, "source_snapshot", return_value=frozen.data()["source"]), \
+                 patch.object(op, "_candidate_observation", return_value=(event, None)):
+                evidence, report = op.execute_plan(frozen, plan, output, prepare=prepare)
+                self.assertEqual(report["jobs"][key]["status"], "EXECUTION_FAILED")
+                self.assertIn("injected observation", report["jobs"][key]["reason"])
+                self.assertEqual(evidence, {})
+                if prepare:
+                    self.assertEqual(json.loads((output / "prepared_policies.json").read_bytes()), {})
+                self.assertFalse((output / "ct-interval-v2--independent/receipt.json").exists())
+
+        # Large literal inventories must remain intact outside the wire envelope.
+        full = {"closure": {"imports": {"Fixture": "x" * (q.authority.MAX_BYTES + 1)}},
+                "instance": {}, "fresh_source_compilations": {}}
+        binding = op._instance_evidence(self.root, full)
+        self.assertLess(len(binding), q.authority.MAX_BYTES)
+        path = self.root / "instance-evidence.json"
+        self.assertEqual(path.read_bytes(), q.encoded(full) + b"\n")
+        self.assertEqual(json.loads(binding)["files"], {path.name: q.digest(path.read_bytes())})
+        with self.assertRaises(FileExistsError):
+            op._instance_evidence(self.root, full)
+        with patch.object(Path, "read_bytes", return_value=b"changed"), self.assertRaisesRegex(
+                ValueError, "detached instance evidence differs"):
+            op._instance_evidence(output, full)
+
         # A detached historical replay can exceed the 1 MiB wire limit.
         # Its complete on-disk contents must still equal the live observation.
         observed = {"operation": "signed-gram", "fixture": "x" * (q.authority.MAX_BYTES + 1)}
