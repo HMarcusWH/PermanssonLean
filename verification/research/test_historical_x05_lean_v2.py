@@ -5,8 +5,10 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 NS = "PermanssonResearch.X1.WorldTimingProbe"
@@ -84,9 +86,10 @@ def digest(path):
 
 
 def run_audit(out):
-    # Research discovery places this directory on sys.path. Reuse its
-    # exact-path, single-error diagnostic parser and restricted axiom audit.
-    import test_x1_normalized_literal_mutation as audit
+    # The X1 diagnostic parser imports its data module as a sibling. Match
+    # research discovery for this import only, including direct module runs.
+    with patch.object(sys, "path", [str(Path(__file__).resolve().parent), *sys.path]):
+        import test_x1_normalized_literal_mutation as audit
 
     out.mkdir(exist_ok=False)
     timeout = int(os.environ.get("PERMANSSON_X1_CHECK_TIMEOUT", "600"))

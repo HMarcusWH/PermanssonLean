@@ -8,7 +8,9 @@ from fractions import Fraction as F
 from itertools import product
 from pathlib import Path
 from runpy import run_path
+import sys
 import unittest
+from unittest.mock import patch
 
 from verification.research import test_next03_dependent_three_stage as stages
 from verification.research import x1_commons as x1
@@ -66,8 +68,11 @@ class LiteralTerminalTables(unittest.TestCase):
 
 class StationaryReports(unittest.TestCase):
     def test_c11_02_replace_bottom_class_by_transient_state(self):
-        from c11_stationary_execution import execute, StationaryError
-        from c11_verify_stationary import verify_report
+        # The original standalone C11 scripts import each other as siblings.
+        # Scope the discovery path to the import when running a dotted test ID.
+        with patch.object(sys, "path", [str(Path(__file__).resolve().parent), *sys.path]):
+            from c11_stationary_execution import execute, StationaryError
+            from c11_verify_stationary import verify_report
         report = execute({"n": 3, "matrix": [["0", "1/3", "2/3"], ["0", "1", "0"], ["0", "0", "1"]],
                           "descriptor": [False, True, False]})
         self.assertTrue(verify_report(report))
