@@ -1,5 +1,65 @@
 # Unified integration handoff
 
+## Rehearsing the candidate
+
+In an isolated environment with the candidate wheel installed, run the
+following commands from outside the source tree. Use a fresh output path
+for each invocation.
+
+```sh
+python -I -B -m permansson_app.successor_examples_v2 --list
+python -I -B -m permansson_app.successor_examples_v2 --case scalar_exp --output one-example
+python -I -B -m permansson_app.successor_examples_v2 --all --output all-examples
+```
+
+The last command computes and verifies the packaged requests and writes a
+summary only after the entire selection agrees. The receipt records that
+Lean has yet to run. Use the installed qualifier for compiler checks and
+comparison of both wheel routes on both Python minors. Public dispatch,
+the current release and the set of enabled backends remain unchanged.
+
+After the research and application methods both pass, the unified runner
+writes `control_execution.v2.json` alongside `qualification.json`. Match
+the recorded digests to the method files and the frozen selection. Review
+each row's assertion and scope before drawing conclusions. The five real
+kernel controls need separate observations. A method shared by several
+rows supplies evidence only for the assertions it actually exercises.
+
+* [Historical case intake](HISTORICAL_CASE_REVIEW_V2.md) binds each
+  review to the actual merge and prior PR context. A draft rehearsal cannot
+  issue a post-merge decision.
+* [Provider review](XCOMP_BACKEND_REVIEW_V2.md) describes the evidence
+  needed to use a reviewed backend for candidate qualification.
+* [Replay timing](UNIFIED_REPLAY_BUDGET_V2.md) separates the configured
+  limits from a measured cold run. The proposed workflow remains inactive.
+* [Publication review](PUBLICATION_SEMANTIC_REVIEW_V2.md) records the scope
+  of the mathematical statements and remaining primary-source comparisons.
+
+### Reading the shared assertions
+
+The 225 direct links in the [control map](../../research/post_v201/unified_integration/control_crosswalk.v2.json)
+name 212 distinct methods. Each pair below shares exactly one method.
+Use the separate assertions below when assessing that method's reach.
+Other methods on the same rows remain required. The 178 ordinary rows
+record the scope exercised, three rows need additional review and five
+depend on a real kernel. The counts describe the selection before execution.
+
+| First control | Assertion exercised | Second control | Assertion exercised |
+| --- | --- | --- | --- |
+| I02.D01 | Duplicate object keys fail decoding. A second test handles rational reduction. | I02.D02 | A lone surrogate and invalid UTF-8 fail. Ordering has its own test. |
+| I03.D03 | Reusing a consumed nonce fails. | I03.D06 | A valid signature leaves execution and independent review unauthorized. |
+| I05.D07 | Failed execution yields no result or accepted certificate. | I06.D05 | Overflow and timeout leave infeasibility undecided. |
+| I11.D03 | A shortened transported prior fails. | I11.D04 | An injected self-edge, rule list or executable fails. This tests the fixed graph interface. |
+| I13.D03 | A changed clock rate invalidates replay. | I13.D06 | Changing the original transition weights breaks the process correspondence. |
+| I15.D03 | An unknown selected action fails. | I15.D04 | Attaching an action map indexed by the hidden state fails. |
+| I17.D01 | Changing a matrix cell or dropping the last comparison value fails. | I17.D02 | Cutting a full matrix down to two states fails. |
+| I17.D03 | Substituting the global learner fails. | I17.D06 | A 17th component or an out-of-range payoff fails. |
+| I21.D03 | Substituting wheel payload bytes fails. | I21.D04 | Omitting a packaged resource fails. Two additional checks cover locks. |
+| I21.D05 | The same receipt fails after a one-byte request change. | I27.D05 | Changing generated source or the receiving goal digest breaks replay. |
+| I24.D02 | Replacing the later D8 key with the original D-08 key fails. | I26.D04 | The two criterion digests differ. Printed labels need separate inspection. |
+| I26.D01 | A fabricated C32 theorem name fails lookup. The actual hypotheses require comparison. | I26.D04 | The incorrect C32 source label fails inventory construction. |
+| I26.D02 | Inserting active application support into the crosswalk fails. | I26.D06 | Adding fabricated review or publication approval also fails. |
+
 ## Candidate scope
 
 This integration recovers the original local checkpoint, preserves the exact
@@ -101,15 +161,16 @@ dirty checkout, hidden index flags, stale source/tree identity, missing methods
 and altered compiled dependencies. Supply the actual pinned Lean executable:
 
 ```bash
+EVIDENCE=$(mktemp -d)
 candidate_head=$(git rev-parse HEAD)
 candidate_tree=$(git rev-parse 'HEAD^{tree}')
 python -B -m verification.research.unified_integration_qualification freeze \
   --head "$candidate_head" --tree "$candidate_tree" \
   --compiler /absolute/path/to/pinned/lean \
-  --output /absolute/external/path/source-freeze
+  --output "$EVIDENCE/freeze"
 python -B -m verification.research.unified_integration_qualification run \
-  --frozen /absolute/external/path/source-freeze/freeze.json \
-  --output /absolute/external/path/local-qualification
+  --frozen "$EVIDENCE/freeze/freeze.json" --phase all \
+  --output "$EVIDENCE/run"
 ```
 
 Build both roots first. Ensure every pinned dependency has its actual object
@@ -265,7 +326,7 @@ python -B -m verification.research.historical_case_execution_v2 \
   --head "$candidate_head" --tree "$candidate_tree" \
   --compiler /absolute/path/to/pinned/lean \
   --compiler-sha256 ACTUAL_COMPILER_SHA256 \
-  --output /absolute/external/path/historical-native-export
+  --output "$EVIDENCE/hist"
 ```
 
 The complete manuscript and guide are under `paper2/next-edition-candidate/`
