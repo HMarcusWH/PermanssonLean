@@ -17,6 +17,7 @@ import sys
 import time
 
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/'apps/permansson/application-successor/src'))
 from permansson_app.errors import AppError
 from permansson_app.federation.aggregate_budget_v2 import AggregateLimits
@@ -26,6 +27,8 @@ from permansson_app.federation.static_supervisor_candidate_v2 import AUTHORITY, 
 
 OK=sha256(b'OK\n').hexdigest()
 C_SOURCE=ROOT/'verification/research/fixtures/static_supervisor_probe_v2.c'
+CPU_LIMIT_US=300_000
+OUTPUT_LIMIT_BYTES=1024
 
 
 def require(value,message):
@@ -81,8 +84,8 @@ def closed_observation(run):
 def ordinary_case(args,name):
     program=selected_program(args)
     limits={'wall_ns':10_000_000_000,'memory_bytes':96*1024**2,'pids':8}
-    if name in ('joint_cpu_usage_exceeds_single_run_budget','failed_attempt_usage_remains_charged'):limits['cpu_us']=300_000
-    if name=='combined_stream_and_artifact_output_exhaustion':limits['output_bytes']=1024
+    if name in ('joint_cpu_usage_exceeds_single_run_budget','failed_attempt_usage_remains_charged'):limits['cpu_us']=CPU_LIMIT_US
+    if name=='combined_stream_and_artifact_output_exhaustion':limits['output_bytes']=OUTPUT_LIMIT_BYTES
     run=supervisor(args,**limits); failure=None; result=None; details={}
     try:
         if name=='joint_cpu_usage_exceeds_single_run_budget':result=attempt(run,program,'joint-cpu')
@@ -123,25 +126,42 @@ def ordinary_case(args,name):
             raw=asdict(run.domain.observe())
             cleanup=closed_observation(run)
         else:raw={'populated':False,'pids_current':0};cleanup=None
-    require(not raw['populated'] and raw['pids_current']==0,'kernel domain still populated')
+    row={'status':'OBSERVED_PASS_STATIC_SCOPE_ONLY','result':result,'failure':failure,'accounting':snapshot,
+         'kernel_after_cleanup':raw,'cleanup_error':cleanup,'details':details,**AUTHORITY}
+    check_ordinary_observation(name,row)
+    return row
+
+
+def check_ordinary_observation(name,row):
+    """Apply the same per-control predicates at capture and receiver intake."""
+    raw,snapshot,details=row['kernel_after_cleanup'],row['accounting'],row['details']
+    failure,result=row['failure'],row['result']
+    def counter(value):
+        require(type(value) is int and value>=0,'invalid observation counter')
+        return value
+    require(raw['populated'] is False and counter(raw['pids_current'])==0,'kernel domain still populated')
+    require(row['cleanup_error'] is None,'cleanup guard failed')
     negatives={'joint_cpu_usage_exceeds_single_run_budget','joint_memory_peak_exceeds_single_run_budget',
                'fork_expansion_hits_pids_max','failed_attempt_usage_remains_charged','combined_stream_and_artifact_output_exhaustion'}
     if name in negatives:
         require(failure is not None and failure['code']=='AGGREGATE_EXHAUSTED','actual resource exhaustion was not observed')
         if name in ('joint_cpu_usage_exceeds_single_run_budget','failed_attempt_usage_remains_charged'):
-            require(raw['cpu_us']>limits['cpu_us'],'cumulative CPU did not exceed the one-run ceiling')
-        if name=='joint_memory_peak_exceeds_single_run_budget':require(raw['memory_max_events']>0 or raw['oom_events']>0,'no kernel memory event')
-        if name=='fork_expansion_hits_pids_max':require(raw['pids_max_events']>0,'no real kernel pids event')
-        if name=='combined_stream_and_artifact_output_exhaustion':require(snapshot['output_bytes']>1024,'combined output did not exhaust')
+            require(counter(raw['cpu_us'])>CPU_LIMIT_US,'cumulative CPU did not exceed the one-run ceiling')
+        if name=='joint_memory_peak_exceeds_single_run_budget':require(max(counter(raw['memory_max_events']),counter(raw['oom_events']))>0,'no kernel memory event')
+        if name=='fork_expansion_hits_pids_max':require(counter(raw['pids_max_events'])>0,'no real kernel pids event')
+        if name=='combined_stream_and_artifact_output_exhaustion':require(counter(snapshot['output_bytes'])>OUTPUT_LIMIT_BYTES,'combined output did not exhaust')
         if name=='failed_attempt_usage_remains_charged':
-            require(snapshot['attempts'][1]['cpu_start_us']>=details['after_failed_attempt']['cpu_us']>0,'failed CPU charge reset')
+            require(counter(snapshot['attempts'][1]['cpu_start_us'])>=counter(details['after_failed_attempt']['cpu_us'])>0,'failed CPU charge reset')
     elif name=='descendant_survives_leader_exit_is_killed':
         require(failure is None and result['reason']=='DESCENDANTS_AFTER_LEADER_EXIT','no actual surviving descendant was detected')
-        require(cleanup is None,'cleanup guard failed')
     else:
-        require(failure is None and result['status']=='LITERAL_OBSERVED_PASS' and cleanup is None,'literal protection control failed')
-    return {'status':'OBSERVED_PASS_STATIC_SCOPE_ONLY','result':result,'failure':failure,'accounting':snapshot,
-            'kernel_after_cleanup':raw,'cleanup_error':cleanup,'details':details,**AUTHORITY}
+        require(failure is None and result['status']=='LITERAL_OBSERVED_PASS','literal protection control failed')
+        if name=='atomic_publication_only_after_quiescent_success':
+            publication=details['publication']
+            require(publication['accounting']==snapshot and tuple(x['role'] for x in publication['attempts'])==ROLES and
+                    all(x['status']=='LITERAL_OBSERVED_PASS' for x in publication['attempts']) and
+                    publication['attempts'][-1]==result and Path(details['published_path']).name=='published-'+snapshot['run_id'],
+                    'incomplete atomic publication')
 
 
 def lifecycle_child(args):
@@ -239,12 +259,15 @@ def main():
         if observed['eligible_for_explicit_static_probe']:report['status']='PREFLIGHT_ONLY_NOT_EXECUTED'
         save();print(json.dumps({'status':report['status'],'executed_controls':0,**AUTHORITY}));return
     selected_program(args)
+    from verification.research.xcomp.backend_review_v2 import context
+    report['execution_context'] = context(args, args.probe_sha256)
     for name in (*REQUIRED_KERNEL_CONTROLS,'stopped_supervisor_wall_budget'):
         try:
             value=lifecycle_case(args,name) if name in ('cancellation_kills_all_descendants','supervisor_death_kills_all_descendants','stopped_supervisor_wall_budget') else ordinary_case(args,name)
         except Exception as exc:value={'status':'FAIL','exception_type':type(exc).__name__,'message':str(exc)[:3000]}
         report['controls' if name in REQUIRED_KERNEL_CONTROLS else 'supplemental'][name]=value;save()
     passed=all(row['status']=='OBSERVED_PASS_STATIC_SCOPE_ONLY' for group in ('controls','supplemental') for row in report[group].values())
+    require(report['execution_context'] == context(args, args.probe_sha256), 'static observation context changed')
     report['status']='LOCAL_STATIC_KERNEL_CONTROLS_OBSERVED_REVIEW_REQUIRED' if passed else 'STATIC_KERNEL_CONTROLS_FAILED'
     save();print(json.dumps({'status':report['status'],**AUTHORITY}))
 

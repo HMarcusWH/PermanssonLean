@@ -20,6 +20,9 @@ ROOT, AREA = q.ROOT, q.AREA
 APP = "apps/permansson/application-successor/"
 RUNTIME_KERNEL_HARNESS = "verification/research/runtime_pipeline_kernel_qualification_v2.py"
 KERNEL_DISCRIMINATORS = tuple(f"I05.D{i:02d}" for i in range(1, 6))
+# Pin the reviewed routing independently of the generated inventory. A real
+# test in a different row is just as invalid as a test that does not exist.
+CONTROL_MAP_SHA256 = "50efb77741ce3117550d4ed5fc0d70dcd9350817e12601f8ba9da3d118b64388"
 
 
 def kernel_harness_mapping(control_id):
@@ -32,6 +35,9 @@ def kernel_harness_mapping(control_id):
 # A standalone kernel probe is not a default-suite pass or backend admission.
 SUPPLEMENTAL_PATHS = {
     "I05": [
+        "verification/research/xcomp/backend_review_v2.py",
+        "verification/research/test_xcomp_backend_review_v2.py",
+        "docs/operations/XCOMP_BACKEND_REVIEW_V2.md",
         APP + "src/permansson_app/federation/static_supervisor_candidate_v2.py",
         APP + "tests/test_static_supervisor_candidate_v2.py",
         APP + "docs/STATIC_SUPERVISOR_CANDIDATE.md",
@@ -51,13 +57,42 @@ SUPPLEMENTAL_PATHS = {
         APP + "tests/test_registered_pipeline_v2.py",
         APP + "docs/NATIVE_PIPELINE_CANDIDATE.md",
     ],
-    "I22": ["verification/research/xcomp/operational_v2.py",
+    "I20": [APP + "src/permansson_app/successor_examples_v2.py",
+            APP + "tests/test_successor_examples_v2.py"],
+    "I22": ["verification/research/xcomp/backend_review_v2.py",
+            "verification/research/test_xcomp_backend_review_v2.py",
+            "docs/operations/XCOMP_BACKEND_REVIEW_V2.md",
+            "verification/research/xcomp/operational_v2.py",
             "verification/research/test_xcomp_operational_v2.py",
             "research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md"],
+    "I23": ["verification/research/unified_replay_budget_v2.py",
+            "verification/research/test_unified_replay_budget_v2.py",
+            "docs/operations/UNIFIED_REPLAY_BUDGET_V2.md"],
     "I24": ["verification/research/historical_case_execution_v2.py",
+            "verification/research/historical_case_review_intake_v2.py",
+            "verification/research/test_historical_case_review_intake_v2.py",
+            "docs/operations/HISTORICAL_CASE_REVIEW_V2.md",
+            "verification/research/test_historical_x05_lean_v2.py",
+            "verification/research/c11_stationary_execution.py",
+            "verification/research/c11_verify_stationary.py",
+            "verification/research/a01_finite_kr_fixture.json",
+            "verification/research/test_x1_normalized_literal_mutation.py",
+            "research/paper_closures/spec/verification/exact_checks.py",
+            "research/paper_closures/spec/verification/validate_spec.py",
             "verification/research/test_historical_case_execution_v2.py",
+            "verification/research/test_historical_direct_controls_v2.py",
+            "verification/research/test_next03_dependent_three_stage.py",
+            "verification/research/x1_commons.py",
+            "verification/research/x1_normalized_literal_data.py",
+            "research/paper_closures/spec/certificates/x1_exact_tables.json",
             "verification/research/test_historical_qm_controls_v2.py",
             "verification/research/test_next05_kernel_exact.py"],
+    "I25": ["docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md",
+            "verification/research/test_publication_semantic_review_v2.py"],
+    "I26": ["docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md",
+            "verification/research/test_publication_semantic_review_v2.py"],
+    "I27": ["verification/research/test_unified_scope_catalog_v2.py",
+            "verification/research/unified_scope_catalog_v2.py"],
     "I29": ["paper2/addenda/countable-control-candidate/README.md"],
 }
 
@@ -102,10 +137,10 @@ PACKAGE_SCOPE = {
     "I21": "Offline two-interpreter, wheel/sdist-route qualification and literal receiving proof runner implemented; full source-bound observation required.",
     "I22": "Ten compatibility slices, thirteen exact tuples, S0-S6 evidence and reverse-consumer invalidation implemented. The operational driver freezes real provider roots, plans and policies, executes fixed native/receiving/reference adapters and records failures. A full thirteen-tuple execution, installed-artifact observations and independent review remain separate requirements.",
     "I23": "Inactive workflow/release transition policy and authenticated artifact binding implemented; no workflow activation.",
-    "I24": "Fifty-six historical dossiers, detached scoped-review verifier and native 259-declaration exporter implemented. The exporter freshly compiles all 137 owning modules, repeats literal type/axiom export and binds the actual loaded closure. Actual export at the selected source and independent case decisions remain execution/review gates.",
+    "I24": "Fifty-six historical dossiers, detached role review and case-level intake, and native 259-declaration exporter implemented. Fresh export from 137 owning modules and current independent decisions are required for the selected source.",
     "I25": "Complete statement/source crosswalk and targeted primary-text comparisons implemented; unreviewed literature rows remain open.",
     "I26": "Full next-edition manuscript and reference guide, concordance, numeric companions and separate candidate publication manifest implemented.",
-    "I27": "Exact method/source/runtime/compiled-closure freeze and local observation runner implemented; hosted, historical, independent and merged-main gates remain distinct.",
+    "I27": "The freeze binds methods, source, runtime and compiled closure. Execution maps both complete method records to the planned controls. Host, historical, independent and merged-main evidence remain separate.",
     "I28": "Selected optional deterministic state-dependent holding-law subclass: positive uniform dwell bound, embedded renewal arrivals, nonexplosion, measurable physical path pushforward, source-space through-time retention, first exit and clock comparisons. Embedded self-transitions are not asserted to be visible jumps; no general semi-Markov or PDMP solver is claimed.",
     "I29": "Selected optional countable-action subclass: measurable feasible sections, pointwise nonempty menus, measurable positive-epsilon selection, bounded finite-horizon kernel values and accumulated policy error. Exact attainment, weak continuity, compact-action generality and unrestricted POMDP identification are not inferred.",
     "I30": "Bounded real affine-polytope outer-set certificates and receiving proofs implemented; no claim that finite enumeration represents an arbitrary continuum.",
@@ -132,6 +167,8 @@ def discover(*, python=None):
 
 
 def check_controls(work, crosswalk, methods):
+    q.require(sha256(q.canonical(crosswalk)).hexdigest() == CONTROL_MAP_SHA256,
+              "control routes or evidence scope differ from the reviewed mapping")
     expected = [(p["id"], d) for p in work["work_packages"] for d in p["mandatory_discriminators"]]
     rows = crosswalk["rows"]
     q.require(len(rows) == len(expected) and len({r["id"] for r in rows}) == len(expected), "control inventory missing or duplicated")
@@ -148,6 +185,41 @@ def check_controls(work, crosswalk, methods):
             expected_path = q.AREAS[item["area"]] + "/" + item["method"].split(".")[0] + ".py"
             q.require(item["path"] == expected_path and (ROOT / expected_path).is_file(), "mapped source path differs")
     return rows
+
+
+def selected_controls(policy):
+    """Recheck the mapping when freezing and consuming the actual selection."""
+    q.require(policy["control_crosswalk_sha256"] == q.digest(AREA / "control_crosswalk.v2.json"),
+              "selection uses a different control crosswalk")
+    rows = check_controls(load("workorders.v2.json"), load("control_crosswalk.v2.json"),
+                          policy["test_methods"])
+    q.require(policy["control_ids"] == [r["id"] for r in rows], "control selection changed")
+    return rows
+
+
+def control_execution(source, policy, records):
+    """Bind successful method observations to their limited scope, never to approval."""
+    rows = selected_controls(policy)
+    q.require(set(records) == set(q.AREAS), "both execution areas are required")
+    for area in q.AREAS:
+        q.observed_methods(policy["test_methods"][area], records[area])
+    def observed(items):
+        return [{**item, "outcome": records[item["area"]]["outcomes"][item["method"]]}
+                for item in items]
+    result = []
+    for row in rows:
+        outcome = "MAPPED_METHODS_OBSERVED"
+        if row["id"] in KERNEL_DISCRIMINATORS:
+            outcome = "REAL_KERNEL_OBSERVATION_REQUIRED"
+        elif row["status"] == "PARTIAL_AUTOMATED_CONTROL_WITH_SEPARATE_REVIEW":
+            outcome = "PARTIAL_METHODS_OBSERVED_REVIEW_REQUIRED"
+        result.append({"id": row["id"], "package": row["package"], "scope": row["scope"],
+                       "requirement": row["requirement"], "status": outcome,
+                       "actual_tests": observed(row["actual_tests"]),
+                       "supporting_tests": observed(row["supporting_tests"])})
+    return {"format": "Permansson.UnifiedControlExecution.v2", "source": source,
+            "control_crosswalk_sha256": policy["control_crosswalk_sha256"],
+            "rows": result, "authority": dict(q.AUTHORITY)}
 
 
 def selected_modules():

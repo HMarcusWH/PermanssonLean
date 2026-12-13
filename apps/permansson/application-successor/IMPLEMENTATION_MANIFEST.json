@@ -25,15 +25,15 @@
   },
   "current_inventory": {
     "computed_by": "scripts/inventory.py --write-current (recomputed from git ls-files; see --check)",
-    "manifest_rows": 838,
-    "unique_paths": 838,
+    "manifest_rows": 853,
+    "unique_paths": 853,
     "rows_by_candidate_state": {
       "ADDITIVE_IMPORTS_LOCAL_PINNED_LEAN_BUILD_PENDING_EXACT_HEAD_CI": 1,
       "DOCUMENTATION": 50,
       "DOCUMENTATION_UPDATED_FOR_LEAN_BRIDGES": 1,
       "EXISTING_MAIN_PRESERVED": 10,
       "HASH_PINNED_FROM_PYPI_DIGESTS_LOCAL_REQUIRE_HASHES_INSTALL_PASSED": 3,
-      "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI": 155,
+      "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI": 170,
       "LOCAL_FOCUSED_TESTED_NUMERIC_NO_LEAN": 11,
       "LOCAL_FOCUSED_TESTED_PENDING_GITHUB_LEAN": 2,
       "LOCAL_PINNED_LEAN_11_OF_11_PASSED_PENDING_EXACT_HEAD_CI": 2,
@@ -64,7 +64,7 @@
       "VENDORED_OFFICIAL_VECTORS_COMMIT_32a48195": 1,
       "VENDORED_THIRD_PARTY_TEST_FIXTURE": 12
     },
-    "tracked_rows": 640,
+    "tracked_rows": 655,
     "absent_rows": 198,
     "absent_rows_by_disposition": {
       "DEFERRED_ALTERNATE_LAYOUT": 70,
@@ -75,7 +75,7 @@
       "REVIEW_GATED": 18,
       "SUPERSEDED_BY_IMPLEMENTED_EQUIVALENT": 32
     },
-    "application_tracked_files": 484,
+    "application_tracked_files": 486,
     "application_tracked_files_without_row": 0,
     "registered_exact_profiles": 26,
     "registered_native_capabilities": 2,
@@ -20416,7 +20416,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "f04e5e4780d5da034bcea5a422f089ee8303737731d1cb222901a735d670acb9",
+        "sha256": "311d1f595b1f14f1aa6d05e03e162f8d9f071293e398ee5cebb9bc8aa7b363a2",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20549,7 +20549,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "c439ba8dded17b33b5b429688674688f86f1ab5bfdfee31968c53341cd9bea51",
+        "sha256": "b6cde11557feb56c6fef9f7563298c14d7c18ce76d842850ced2fb008c3800d1",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -20682,7 +20682,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "3fec6bba91e1868fdd64310c5d7d528df6462db9c685499bf3708fc47c725bcb",
+        "sha256": "c3027545bd56420440b9453dcd9b20afa7cb0c6e20df71bf4fa3570fef954142",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21354,7 +21354,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "b6b0dc3b8d7125c6e752dda493eba6507db5db8535fbea474b97ab75a5447e7e",
+        "sha256": "c894ee5d4b6035392fbb78f5a3ec176555a68a650a405111c8008193ec318907",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21706,6 +21706,30 @@
       }
     },
     {
+      "path": "verification/research/test_historical_direct_controls_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "research/paper_closures/spec/certificates/x1_exact_tables.json",
+        "verification/research/test_next03_dependent_three_stage.py",
+        "verification/research/x1_commons.py",
+        "verification/research/x1_normalized_literal_data.py"
+      ],
+      "work_items": [
+        "I24"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "6af002b40f6206d7b56334695c5bc1f0ba2c42782f7c558fa72828417b9f87de",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
       "path": "verification/research/test_historical_qm_controls_v2.py",
       "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
       "classification": "versioned unified integration candidate",
@@ -21763,7 +21787,322 @@
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/successor_examples_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "apps/permansson/application-successor/src/permansson_app/candidate_registry_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/successor_candidate_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/strict_json.py",
+        "apps/permansson/application-successor/src/permansson_app/errors.py",
+        "apps/permansson/application-successor/src/permansson_app/data/successor_candidate_examples.v2.json",
+        "apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json"
+      ],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "bd2a3c0bd8b2e73377c1f9ac6197e6a4e486e25e5fd43a7ff67b3c0ff3b92d42",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_successor_examples_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "apps/permansson/application-successor/src/permansson_app/successor_examples_v2.py"
+      ],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "55225892d250fac2b493cab603d8886e95f5515bb8e9a2cacb53f2ef06768869",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "verification/research/test_historical_x05_lean_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "PermanssonResearch/X1/InterventionNumericalBridge.lean",
+        "PermanssonResearch/X1/InterventionNumerics.lean"
+      ],
+      "work_items": [
+        "I24"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "ea8ec9d01e30acb2978f26c7ebd35acbfc04031c4d0b570d216e95155d2894e6",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "verification/research/historical_case_review_intake_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "verification/research/historical_case_dossier_v2.py",
+        "verification/research/historical_case_execution_v2.py",
+        "verification/research/unified_integration_qualification.py",
+        "verification/research/xcomp/provider_replay.py"
+      ],
+      "work_items": [
+        "I24"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "9c87e60045d84eeb95e5334019ca242cc82f79eb3b78f94220f3cafdff264046",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "verification/research/test_historical_case_review_intake_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "verification/research/historical_case_review_intake_v2.py"
+      ],
+      "work_items": [
+        "I24"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "569a4da62b7f3f02f4a0699adfb4722b8866704643742c246ff858eadc1c2422",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "docs/operations/HISTORICAL_CASE_REVIEW_V2.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "verification/research/historical_case_review_intake_v2.py"
+      ],
+      "work_items": [
+        "I24"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "7d9a68f108e6764c1fd9e1d99e7a0c378677b9d54e0a9c35199267fbf94d392d",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "verification/research/unified_replay_budget_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "verification/research/unified_installed_qualification.py",
+        "verification/research/unified_policy_transition_v2.py"
+      ],
+      "work_items": [
+        "I23"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "bb2cfd9819aaf145f785123531e96eb7bf824c2c19499dc2751272841d1e966b",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "verification/research/test_unified_replay_budget_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "verification/research/unified_replay_budget_v2.py"
+      ],
+      "work_items": [
+        "I23"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "c873ebd12bfac712b4011ed1f9b48e38f923a79c8e774d813636c5989eab40f6",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "docs/operations/UNIFIED_REPLAY_BUDGET_V2.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "verification/research/unified_replay_budget_v2.py"
+      ],
+      "work_items": [
+        "I23"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "9f1a6e2a47853d0899aa14d347f506171b7496ea65d11427584454c5bacfa7cb",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "verification/research/xcomp/backend_review_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "verification/research/xcomp/qualify_v2.py",
+        "verification/research/runtime_pipeline_kernel_qualification_v2.py",
+        "verification/research/static_supervisor_kernel_qualification_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/origin.py",
+        "apps/permansson/application-successor/src/permansson_app/federation/platform_contract_v2.py"
+      ],
+      "work_items": [
+        "I05",
+        "I22"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "afec05086885c3cad23c420f84f5b48d523fc4801aa977f5a4c66dcc08b88c60",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "verification/research/test_xcomp_backend_review_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "verification/research/xcomp/backend_review_v2.py"
+      ],
+      "work_items": [
+        "I05",
+        "I22"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "44fd8102787c5e695f3b1473f02796fa8153651d021567fb679ed236f2d8b6b1",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "docs/operations/XCOMP_BACKEND_REVIEW_V2.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "verification/research/xcomp/backend_review_v2.py"
+      ],
+      "work_items": [
+        "I05",
+        "I22"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "effdefc6703958ea1cb9d09ef20c4f4ab8d83e70ed920d8978e88b4a319557bf",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "verification/research/novelty_catalog_v2.py",
+        "verification/research/next_edition_concordance.py"
+      ],
+      "work_items": [
+        "I25",
+        "I26"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "0d6d537bd2a943b1a38181d5d13fa4593773721405e71b317c06e626779b2802",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
+    },
+    {
+      "path": "verification/research/test_publication_semantic_review_v2.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "versioned unified integration candidate",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": true,
+      "dependency_paths": [
+        "docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md",
+        "verification/research/next_edition_concordance.py"
+      ],
+      "work_items": [
+        "I25",
+        "I26"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "d47ad8ceb63186a8c994c24d788eccdc8efe8dc7495f3df3572228265d0b3c6c",
+        "proof": "NOT_QUALIFIED",
+        "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
+      }
     }
   ],
-  "current_dependency_sha256": "11515c6da55ef10700ed5f416ca338f17f6e16b9c3c65e22ae4689012d2712aa"
+  "current_dependency_sha256": "61f4be6b00a4c4df2cdb19d2af9025989b297266ae07147b49576e6461ffea43"
 }

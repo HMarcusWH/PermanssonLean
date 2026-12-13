@@ -392,6 +392,8 @@ def freeze(root=ROOT, *, tuples=None, mode="python-controls", policies=None, pro
                 set(execution_plan) == {"plan_sha256", "resolved_jobs_sha256", "inputs"},
                 "invalid frozen execution plan binding")
         payload["execution_plan"] = execution_plan
+    from .backend_review_v2 import snapshot
+    payload["candidate_backend_review"] = snapshot(payload)
     return FrozenSelection(encoded(payload), root)
 
 
@@ -565,6 +567,8 @@ def qualify(frozen, controls, *, evidence=None):
     methods = {c["id"]: c["test_id"] for c in data["catalog"]["fixtures"]["controls"]}
     outcomes = {r["test_id"]: r["status"] for r in controls.records}
     actual_platform = inspect_platform()
+    from .backend_review_v2 import APPROVED, recheck
+    reviewed_backend = recheck(data)
     unchanged = controls.source_unchanged and source_snapshot(frozen.root) == data["source"]
     changed_providers = provider_sources_unchanged(data)
     results = {}
@@ -614,7 +618,8 @@ def qualify(frozen, controls, *, evidence=None):
                         role_results[name] = {"status": "REJECTED", "reason": str(error)}
                     else:
                         role_results[name] = {"status": "OBSERVATION_BOUND", "receipt": receipt}
-            if row["aggregate_runtime_required"] and actual_platform["aggregate_enforcement_qualified"] is not True:
+            if row["aggregate_runtime_required"] and not (
+                    reviewed_backend["status"] == APPROVED and identifier in reviewed_backend["tuples"]):
                 blockers["S2"].append("AGGREGATE_KERNEL_BACKEND_NOT_QUALIFIED")
             for dependency in row["depends_on_slices"]:
                 for upstream in rows:
@@ -646,6 +651,7 @@ def qualify(frozen, controls, *, evidence=None):
             "selected_tuples": data["selected_tuples"], "mode": data["mode"],
             "control_results": list(controls.records), "control_log_sha256": digest(controls.log),
             "platform": actual_platform, "tuples": results,
+            "candidate_backend_review": reviewed_backend,
             "changed_provider_sources": changed_providers,
             "selected_candidate_S3_qualified": selected_passed,
             "portfolio_candidate_S3_qualified": selected_passed and set(results) == set(TUPLE_CONTRACTS),

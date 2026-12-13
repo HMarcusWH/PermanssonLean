@@ -806,6 +806,8 @@ def execute(args, save):
             report["status"] = "PREFLIGHT_ONLY_NOT_EXECUTED"
         save(report)
         return report
+    from verification.research.xcomp.backend_review_v2 import context
+    report["execution_context"] = context(args, observed["runtime"]["probe_sha256"])
     for control_id in CONTROLS:
         try:
             value = run_control(args, control_id)
@@ -814,6 +816,8 @@ def execute(args, save):
                      "mathematical_result": None, **AUTHORITY}
         report["controls"][control_id].update(value)
         save(report)
+    require(report["execution_context"] == context(args, observed["runtime"]["probe_sha256"]),
+            "runtime observation context changed")
     report["status"] = ("LOCAL_RUNTIME_PIPELINE_CONTROLS_OBSERVED_REVIEW_REQUIRED"
         if all(value["status"] == PASS for value in report["controls"].values()) else "RUNTIME_PIPELINE_KERNEL_CONTROLS_FAILED")
     save(report)
