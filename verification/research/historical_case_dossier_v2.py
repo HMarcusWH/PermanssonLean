@@ -152,6 +152,101 @@ CASE_REPLAYS = {
 }
 
 
+# Further case-specific evidence. Preserve historical methods and scope notes.
+SUPPLEMENTAL_CONTROLS = {
+    "original_45/X-02": (
+        ("test_benchmark_installed_v2",
+         "test_full_x1_tables_and_occupation_targets", "EXACT_CHECK"),
+        ("test_historical_direct_controls_v2",
+         "test_x02_literal_initial_and_successor_equations", "EXACT_CHECK"),
+        ("test_historical_direct_controls_v2",
+         "test_x02_unchanged_inputs_reject_bad_initial_and_successor_cells", "SEMANTIC_NEGATIVE"),
+    ),
+    "original_45/X-03": (
+        ("test_historical_direct_controls_v2",
+         "test_x03_literal_effects_minima_and_all_attainers", "EXACT_CHECK"),
+    ),
+    "original_45/X-04": (
+        ("test_historical_direct_controls_v2",
+         "test_x04_equal_minimum_does_not_authorize_lost_tied_start", "SEMANTIC_NEGATIVE"),
+    ),
+    "original_45/X-05": (
+        ("test_historical_x05_lean_v2",
+         "test_x05_fixed_learner_false_world_timing_live_lean", "SEMANTIC_NEGATIVE"),
+    ),
+    "original_45/F-01": (
+        ("test_cert_tranche8_f01_d09_scope_addendum",
+         "test_f01_original_swap_private_updates_and_fin3", "COMPILER_SOURCE"),
+    ),
+    "original_45/F-02": (
+        ("test_endogenous_clock",
+         "test_retained_clock_actual_treated_action", "EXACT_CHECK"),
+    ),
+    "original_45/F-05": (
+        ("test_final_f05_positive_scm_lean",
+         "test_compiled_positive_nonvacuous_identification_and_axioms", "COMPILER_SOURCE"),
+    ),
+    "original_45/Q-02": (
+        ("test_e1_approx_quotient",
+         "test_horizon_zero", "EXACT_CHECK"),
+        ("test_e1_approx_quotient",
+         "test_initial_law_lift_is_needed", "SEMANTIC_NEGATIVE"),
+        ("test_e1_approx_quotient",
+         "test_zero_defect", "EXACT_CHECK"),
+        ("test_e1_approx_quotient",
+         "test_exact_prefix_tv_and_bounds", "EXACT_CHECK"),
+        ("test_e1_approx_quotient",
+         "test_defect_equals_eps", "EXACT_CHECK"),
+        ("test_e1_approx_quotient",
+         "test_zero_prefix_tv_every_horizon", "EXACT_CHECK"),
+    ),
+    "original_45/Q-05": (
+        ("test_paper_infinite_safety_lean",
+         "test_actual_infinite_safety_audit", "COMPILER_SOURCE"),
+    ),
+    "original_45/C11-01": (
+        ("test_lane_c11_stationary",
+         "test_01_one_state", "EXACT_CHECK"),
+        ("test_lane_c11_stationary",
+         "test_04_two_absorbers_and_transient_split", "EXACT_CHECK"),
+    ),
+    "original_45/C11-02": (
+        ("test_historical_direct_controls_v2",
+         "test_c11_02_replace_bottom_class_by_transient_state", "SEMANTIC_NEGATIVE"),
+        ("test_lane_c11_stationary",
+         "test_08_forged_balance_after_hash_repair", "SEMANTIC_NEGATIVE"),
+        ("test_lane_c11_stationary",
+         "test_16_same_length_duplicate_replaces_missing_class", "SEMANTIC_NEGATIVE"),
+    ),
+    "original_45/B-02": (
+        ("test_cert_tranche10_five_case_scope_addendum",
+         "test_b02_incomparable_minima_and_local_transport", "COMPILER_SOURCE"),
+    ),
+    "original_45/M-02": (
+        ("test_cert_tranche10_five_case_scope_addendum",
+         "test_m02_actual_marked_history_and_autonomy", "COMPILER_SOURCE"),
+    ),
+    "original_45/D-05": (
+        ("test_cert_tranche10_five_case_scope_addendum",
+         "test_d05_actual_rectangular_game_value", "COMPILER_SOURCE"),
+    ),
+    "original_45/D-06": (
+        ("test_cert_tranche9_d08_d06_scope_addendum",
+         "test_d06_reachable_augmented_belief_and_information_scope", "COMPILER_SOURCE"),
+    ),
+    "original_45/A-01": (
+        ("test_a01_finite_kr_complementarity",
+         "test_literal_primal_and_dual", "EXACT_CHECK"),
+        ("test_a01_finite_kr_complementarity",
+         "test_gap_identity_for_whole_rational_grid", "EXACT_CHECK"),
+    ),
+    "original_45/D-02": (
+        ("test_d2_residence",
+         "test_entry_deadline_and_completion_deadline_differ", "EXACT_CHECK"),
+    ),
+}
+
+
 class DossierError(ValueError):
     pass
 
@@ -270,6 +365,8 @@ def build_dossier(root=ROOT):
                                       "elaborated_type": None, "transitive_axioms": None}}
     rows = []
     all_names = set()
+    need(set(SUPPLEMENTAL_CONTROLS) <= {"original_45/" + cid for cid in originals},
+         "supplemental control outside original cases")
     for case in cases:
         cid, key, family = case["id"], case["key"], case["family"]
         need(key == family + "/" + cid, "case namespace or spelling changed")
@@ -321,6 +418,8 @@ def build_dossier(root=ROOT):
             controls.append(method_ref(root, DIRECT_FILE, bad, "SEMANTIC_NEGATIVE"))
         if key in CASE_REPLAYS:
             module, name, role = CASE_REPLAYS[key]
+            controls.append(method_ref(root, "verification/research/" + module + ".py", name, role))
+        for module, name, role in SUPPLEMENTAL_CONTROLS.get(key, ()):
             controls.append(method_ref(root, "verification/research/" + module + ".py", name, role))
         need(len({c["test_id"] for c in controls}) == len(controls), "duplicate control for " + key)
         all_names.update((r["source"], r["declaration"]) for r in required)

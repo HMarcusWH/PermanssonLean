@@ -108,6 +108,69 @@ class HistoricalDossier(unittest.TestCase):
             self.assertLessEqual(positive | negative, methods)
             self.assertLessEqual({c["test_id"] for c in case["control_candidates"]}, methods)
 
+    def test_supplemental_controls_preserve_exact_case_method_and_role(self):
+        rows = {c["case_key"]: c for c in self.dossier["cases"]}
+        links = sorted((key, ref["test_id"], ref["role"])
+                       for key, row in rows.items() for ref in row["control_candidates"])
+        # Freeze all associations, including the 11 later cases, independently
+        # of the builder. Line numbers and source digests may change.
+        self.assertEqual(h.object_digest(links),
+                         "b729de892edef8669f3093b3399a91b8594aa561bf83c6114791281cb21f1d6e")
+        self.assertEqual((len(links), len({name for _, name, _ in links})), (235, 220))
+        exact, compiler, negative = "EXACT_CHECK", "COMPILER_SOURCE", "SEMANTIC_NEGATIVE"
+        required = {
+            "X-02": {exact: ["test_full_x1_tables_and_occupation_targets",
+                             "test_x02_literal_initial_and_successor_equations"],
+                     negative: ["test_x02_unchanged_inputs_reject_bad_initial_and_successor_cells"]},
+            "X-05": {negative: ["test_x05_fixed_learner_false_world_timing_live_lean"],
+                     "SCOPE_BOUNDARY": ["test_new_world_learning"]},
+            "Q-02": {exact: ["test_horizon_zero", "test_zero_defect", "test_exact_prefix_tv_and_bounds",
+                             "test_time_varying_initial_and_row_budget"],
+                     negative: ["test_initial_law_lift_is_needed"]},
+            "F-01": {compiler: ["test_f01_original_swap_private_updates_and_fin3"]},
+            "C11-01": {exact: ["test_01_one_state", "test_02_periodic_alternation",
+                               "test_04_two_absorbers_and_transient_split"],
+                       negative: ["test_C11_01_zero_dimensional_family_is_rejected"]},
+            "Q-05": {compiler: ["test_actual_infinite_safety_audit"]},
+            "D-07": {compiler: ["test_actual_infinite_safety_audit"]},
+        }
+        for cid, roles in required.items():
+            row = rows["original_45/" + cid]
+            for role, methods in roles.items():
+                for method in methods:
+                    with self.subTest(case=cid, method=method):
+                        self.assertEqual([c["role"] for c in row["control_candidates"]
+                                          if c["method"] == method], [role])
+        declarations = rows["original_45/X-02"]["historical_required_declarations"]
+        self.assertLessEqual({"table_zero", "table_step", "original_property_eq_table"},
+                             {r["declaration"].split(".")[-1] for r in declarations})
+
+    def test_supplemental_controls_reject_corrupt_associations(self):
+        for action in ("omit", "duplicate", "substitute", "cross_family", "misclassify"):
+            changed = copy.deepcopy(self.dossier)
+            rows = {c["case_key"]: c for c in changed["cases"]}
+            source = rows["original_45/X-02"]["control_candidates"]
+            ref = next(c for c in source if c["method"] == "test_x02_literal_initial_and_successor_equations")
+            if action == "omit":
+                source.remove(ref)
+            elif action == "duplicate":
+                source.append(dict(ref))
+            elif action == "substitute":
+                ref.update(rows["original_45/X-03"]["control_candidates"][-1])
+            elif action == "cross_family":
+                source.remove(ref)
+                rows["later_11/Q2"]["control_candidates"].append(ref)
+            else:
+                ref["role"] = "SEMANTIC_NEGATIVE"
+            # Repair the derived lists too. A self-consistent wrong link still fails.
+            for row in rows.values():
+                row["positive_control_candidates"] = [
+                    r["test_id"] for r in row["control_candidates"] if r["role"] in ("COMPILER_SOURCE", "EXACT_CHECK")]
+                row["negative_control_candidates"] = [
+                    r["test_id"] for r in row["control_candidates"] if r["role"] == "SEMANTIC_NEGATIVE"]
+            with self.subTest(action=action), self.assertRaises(h.DossierError):
+                h.validate_dossier(changed)
+
     def test_omitted_case_is_not_complete(self):  # I24.D01
         changed = copy.deepcopy(self.dossier)
         changed["cases"].pop()

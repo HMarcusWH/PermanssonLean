@@ -3,9 +3,11 @@
 Each calculation uses exact probabilities and preserves the unchanged
 hypotheses of its counterexample. Compiler controls remain separate.
 """
+from copy import deepcopy
 from fractions import Fraction as F
 from itertools import product
 from pathlib import Path
+from runpy import run_path
 import unittest
 
 from verification.research import test_next03_dependent_three_stage as stages
@@ -14,6 +16,67 @@ from verification.research.x1_normalized_literal_data import FLAGS, read_certifi
 
 ROOT = Path(__file__).resolve().parents[2]
 CERT = ROOT / "research/paper_closures/spec/certificates/x1_exact_tables.json"
+
+
+class LiteralTerminalTables(unittest.TestCase):
+    """Check the committed values against the sealed specification's independent DP."""
+
+    @classmethod
+    def setUpClass(cls):
+        verification = CERT.parents[1] / "verification"
+        # Load scripts by path without adding bytecode to the sealed spec.
+        cls.check = staticmethod(run_path(str(verification / "exact_checks.py"))["validate_candidate_tables"])
+        cls.data = run_path(str(verification / "validate_spec.py"))["strict_json"](CERT)
+
+    def test_x02_literal_initial_and_successor_equations(self):
+        self.assertTrue(self.check(self.data))
+        rows = [model["values"] for model in self.data["models"].values()]
+        self.assertEqual(sum(len(v[0]) for v in rows), 144)
+        self.assertEqual(sum(len(row) for v in rows for row in v[1:]), 432)
+
+    def test_x02_unchanged_inputs_reject_bad_initial_and_successor_cells(self):
+        for model, horizon, state, reason in (
+                ("E/baseline", 0, 0, "E_INITIAL_SCORE"), ("L/joint", 3, 17, "E_DP_EQUATION")):
+            bad = deepcopy(self.data)
+            row = bad["models"][model]["values"][horizon]
+            row[state] = "1" if F(row[state]) == 0 else "0"
+            with self.subTest(model=model), self.assertRaisesRegex(ValueError, "^" + reason + "$"):
+                self.check(bad)
+
+    def test_x03_literal_effects_minima_and_all_attainers(self):
+        self.assertTrue(self.check(self.data))
+        margins = self.data["margins"]
+        self.assertEqual(len(margins), 6)
+        self.assertEqual(sum(len(m["rows"]) for m in margins.values()), 54)
+        for key, record in margins.items():
+            effects = [(r["state"], abs(F(r["intervened"]) - F(r["baseline"]))) for r in record["rows"]]
+            minimum = min(e for _, e in effects)
+            self.assertEqual(F(record["infimum"]), minimum, key)
+            self.assertEqual(record["attainers"], [s for s, e in effects if e == minimum], key)
+
+    def test_x04_equal_minimum_does_not_authorize_lost_tied_start(self):
+        bad = deepcopy(self.data)
+        record = bad["margins"]["E/action"]
+        record["rows"].pop()
+        record["attainers"].pop()
+        self.assertEqual(min(F(r["absolute_effect"]) for r in record["rows"]), F(record["infimum"]))
+        with self.assertRaisesRegex(ValueError, "^E_COMPARISON_STARTS$"):
+            self.check(bad)
+
+
+class StationaryReports(unittest.TestCase):
+    def test_c11_02_replace_bottom_class_by_transient_state(self):
+        from c11_stationary_execution import execute, StationaryError
+        from c11_verify_stationary import verify_report
+        report = execute({"n": 3, "matrix": [["0", "1/3", "2/3"], ["0", "1", "0"], ["0", "0", "1"]],
+                          "descriptor": [False, True, False]})
+        self.assertTrue(verify_report(report))
+        self.assertEqual([c["states"] for c in report["classes"]], [[1], [2]])
+        # Preserve the number of classes, order, all-state vector length and
+        # descriptor share of the replacement. Only a genuine bottom class is admissible.
+        report["classes"][0] = {"states": [0], "stationary": ["1", "0", "0"], "true_share": "0"}
+        with self.assertRaisesRegex(StationaryError, "^wrong/missing/extra or reordered class$"):
+            verify_report(report)
 
 
 class InterventionAtoms(unittest.TestCase):
