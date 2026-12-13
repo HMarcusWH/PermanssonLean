@@ -1,8 +1,11 @@
 # Permansson v0.2.0 — Master Implementation Index
 
-**Role:** the authoritative *live* integration index for the v0.2.0 research
-build. Every v0.2.0 mathematical deliverable has a persistent anchor ID below.
-Each PR that touches an anchor must update its row in the same PR.
+**Role:** historical v0.2.0 integration index, retaining its October 16–17
+anchor IDs and accepted-source evidence. Later PRs have their own source and
+execution records. Use the [current integration map](UNIFIED_INTEGRATION.md)
+and [later bounded-provider crosswalk](research/README.md#later-bounded-providers)
+for the December state; the OPEN and draft rows below describe their original
+checkpoint rather than a current source-absence claim.
 
 **Created:** 16 October 2026, on `main@6191a1acbf00867042a21c8e6c4a532af43017bc`
 (PRs #1–#68 merged; Lean 4.34.0; mathlib `5ed2965256430c3649e86755f9576b54eca72435`).

@@ -1,8 +1,11 @@
 # CQ-1 finite constitutive certificate — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_CQ1.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** ANA-01 (CQ-1), `feature/application-successor-full`,
 PR #115. `finite-cq1` computes region-wide killed survival, prefix-survival
-effects on the comparison set and their minimum (see `NUMERIC_CQ1.md`);
+effects on the comparison set and their minimum (see [NUMERIC_CQ1.md](NUMERIC_CQ1.md));
 `receipts.cq1` independently rechecks the receipt.
 
 ## Mathematical contract
@@ -49,10 +52,10 @@ Scope: the shared literal reflection bound, horizon 0..6.
 
 ```bash
 python3 -B -m permansson_app finite-cq1 request.json --output /tmp/cq1
-python3 -B -m permansson_app.proof.cq1_emit request.json \
-  /tmp/cq1/cq1_receipt.json --output /tmp/permansson-cq1-instance
-python3 -B -m permansson_app.proof.control_source_check --family cq1 \
-  request.json /tmp/cq1/cq1_receipt.json /tmp/permansson-cq1-instance
+permansson-app lean-emit --family cq1 request.json /tmp/cq1/cq1_receipt.json \
+  --output /tmp/permansson-cq1-instance
+permansson-app lean-recheck --family cq1 request.json /tmp/cq1/cq1_receipt.json \
+  --candidate /tmp/permansson-cq1-instance
 lake env lean /tmp/permansson-cq1-instance/ReifiedCQ1.lean
 ```
 

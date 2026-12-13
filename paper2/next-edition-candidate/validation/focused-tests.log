@@ -10,6 +10,8 @@ test_exact56_preserves_full259_not_only_selected136 (verification.research.test_
 test_full_kernel_probe_and_transcript_remain_unauthenticated (verification.research.test_historical_case_dossier_v2.HistoricalDossier.test_full_kernel_probe_and_transcript_remain_unauthenticated) ... ok
 test_omitted_case_is_not_complete (verification.research.test_historical_case_dossier_v2.HistoricalDossier.test_omitted_case_is_not_complete) ... ok
 test_source_present_cannot_be_marked_reviewed (verification.research.test_historical_case_dossier_v2.HistoricalDossier.test_source_present_cannot_be_marked_reviewed) ... ok
+test_supplemental_controls_preserve_exact_case_method_and_role (verification.research.test_historical_case_dossier_v2.HistoricalDossier.test_supplemental_controls_preserve_exact_case_method_and_role) ... ok
+test_supplemental_controls_reject_corrupt_associations (verification.research.test_historical_case_dossier_v2.HistoricalDossier.test_supplemental_controls_reject_corrupt_associations) ... ok
 test_bibliographic_discovery_does_not_count_as_full_text (verification.research.test_novelty_catalog_integrity_v2.NoveltyCatalogIntegrityV2.test_bibliographic_discovery_does_not_count_as_full_text) ... ok
 test_changed_assumptions_break_literal_binding (verification.research.test_novelty_catalog_integrity_v2.NoveltyCatalogIntegrityV2.test_changed_assumptions_break_literal_binding) ... ok
 test_definition_cannot_be_relabelled_a_theorem (verification.research.test_novelty_catalog_integrity_v2.NoveltyCatalogIntegrityV2.test_definition_cannot_be_relabelled_a_theorem) ... ok
@@ -27,6 +29,6 @@ test_review_and_active_support_cannot_be_invented_in_catalog (verification.resea
 test_source_name_must_exist_for_new_candidate_route (verification.research.test_next_edition_concordance.NextEditionConcordance.test_source_name_must_exist_for_new_candidate_route) ... ok
 
 ----------------------------------------------------------------------
-Ran 27 tests in 6.556s
+Ran 29 tests in 7.566s
 
 OK

@@ -33,3 +33,9 @@ state frequencies. It does not cover random unbounded holding laws, Zeno
 paths, controlled anticipation of future waits, diffusion, PDMP flow, or
 general SDE/ODE dynamics. The Python controls are exact rational boundary
 checks; execution of those controls is separate from Lean compilation.
+
+## Integrated chapter and evidence routes
+
+Read [candidate C34](../../next-edition-candidate/sections/C34.tex) and [guide G05](../../../docs/reference/next-edition-candidate/unified_volume.md#g05-common-clock-intervals-and-uniform-absolute-margins). The path and clock constructions are in [ExtendedClock/Scope.lean](../../../PermanssonResearch/ContinuousTime/ExtendedClock/Scope.lean), and the law, first-exit and clock-comparison results are in [HoldingLaw.lean](../../../PermanssonResearch/ContinuousTime/ExtendedClock/HoldingLaw.lean). [Exact clock scope controls](../../../verification/research/test_extended_clock_scope.py) cover the stated rational boundary examples separately from compiler execution.
+
+The [candidate source crosswalk](../../next-edition-candidate/indices/source_crosswalk.json), [semantic review](../../../docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) and [current replay handoff](../../../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md) identify source, interpretation and executed evidence separately. The [residual map](../../../docs/paper2/RESIDUAL_STATUS.md#later-bounded-extensions-and-current-evidence) retains the broader continuous-time programme.

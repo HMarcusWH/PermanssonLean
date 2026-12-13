@@ -5,6 +5,9 @@ receiver-owned expected policies, exact source selection, fresh execution,
 mandatory controls, evidence binding and S0–S6 reporting. The thirteen tuple
 identities and all original controls remain the selected contract.
 
+[Compatibility index](README.md) · [Policy and stage definitions](COMPATIBILITY_POLICY_V2.md) ·
+[Source freeze and local replay](../../../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
+
 ## Source and input contract
 
 Provision each required provider as a separate clean checkout at the exact
@@ -137,6 +140,14 @@ its schema is validated by `authority_v2.validate_policy` and each source/mode
 must match the tuple's fixed evidence role. No CLI path loads an `Observation`
 from disk. The only accepting objects come from a fresh fixed adapter in the
 receiver process.
+
+For the eight aggregate routes, follow the [backend review sequence](../../../docs/operations/XCOMP_BACKEND_REVIEW_V2.md):
+collect the real static and dynamic observations on the selected host, provision
+the receiver-owned store, prepare the exact scope, obtain the separate genuine
+review, and start a fresh accepting run with matching inputs. A
+`PREPARATION_ONLY` record and a reviewed backend alone do not satisfy a tuple's
+native, independent or receiving roles. A changed source, host or provision
+invalidates that review's scope.
 
 Preparation does not approve an expected scientific claim. The actual closed
 checker or Lean kernel supplies the computation/proof evidence, and later

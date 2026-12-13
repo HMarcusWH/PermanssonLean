@@ -1,4 +1,4 @@
-# Current glossary: manuscript v2.0.1
+# Edition-scoped glossary: v2.0.1 and the December candidate
 
 [Current documentation](README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Compatibility and corrections](COMPATIBILITY_AND_CORRECTIONS.md)
 
@@ -9,7 +9,7 @@ This glossary is a reading aid for the reviewed second edition. The exact paper 
 | **Strategic-world model** | The typed process with action-selection kernel α, physical world kernel P and strategic update kernel U, composed in that chronological order. The strategic generator is the declared pair (α, U). | [§3](MATHEMATICAL_CROSSWALK.md#c03); `sec:C03` |
 | **Frozen regime specification** | The declared region, basin, descriptor, reference data and convergence requirement used to classify a process. The mathematical input does not establish when an analyst selected it. | [§4](MATHEMATICAL_CROSSWALK.md#c04); `eq:C04-spec` |
 | **Exact generated regime (GR)** | The original process-relative classification combining its nontriviality assumptions, exact region invariance and the stated descriptor-occupation limit from the declared basin. | [§4](MATHEMATICAL_CROSSWALK.md#c04); `def:C04-GR` |
-| **Finite persistence and quasi-regime** | A finite-horizon retention assertion with its declared failure tolerance and start domain. Its finite scope does not supply exact invariance or an infinite-horizon conclusion. | [§4](MATHEMATICAL_CROSSWALK.md#c04); `def:C04-quasi` |
+| **Finite persistence and quasi-regime** | A finite-horizon retention assertion with its declared failure tolerance and start domain. The historical quasi-regime term also excludes Exact GR; the formal finite-persistence predicate alone does not. See the [candidate correction](CANDIDATE_CORRECTIONS.md). | [§4](MATHEMATICAL_CROSSWALK.md#c04); `def:C04-quasi` |
 | **Quasi-stationary distribution (QSD)** | A law whose killed-process evolution is proportional to itself. Its survival statement is law-specific; uniform finite persistence over an entire region needs its own hypotheses. | [§4](MATHEMATICAL_CROSSWALK.md#c04); `def:C04-QSD` |
 | **Permansson regime (PR)** | A regime equipped with a legal strategic intervention and a change in the declared property over the required comparison domain. Its meaning is relative to the intervention family and property. | [§5](MATHEMATICAL_CROSSWALK.md#c05); `def:C05-PR` |
 | **Grounded property** | A property related through measurable grounding maps under the stated comparison law. Nuisance padding cannot manufacture the grounded change excluded by the theorem. | [§5](MATHEMATICAL_CROSSWALK.md#c05); `eq:C05-groundingmaps` |
@@ -37,3 +37,18 @@ This glossary is a reading aid for the reviewed second edition. The exact paper 
 Section 28.1 uses nine **distinct reporting coordinates** for the scientific certificate. Distinct coordinate fields are not an assertion that their contents, errors or estimates are statistically independent. The [Application Standard](../../application/APPLICATION_STANDARD.md) remains the authority for the older draft reporting contract and its wire vocabulary; the [application compatibility page](APPLICATION_COMPATIBILITY.md) describes the relation to current application outputs.
 
 The preserved [earlier glossary](../GLOSSARY.md) describes its historical paper/contract context. Its unqualified section references should be read in that edition. Use the current glossary and [version lineage](VERSION_LINEAGE.md) for this manuscript.
+
+## December candidate vocabulary
+
+These entries refer to the [candidate chapters and Volume G](../UNIFIED_INTEGRATION.md#read-the-new-chapters). They extend the reading aid without relabeling the reviewed edition's source claims.
+
+| Term | Candidate meaning | Reading route |
+|---|---|---|
+| Represented finite law | Normalized aggregated mass on the declared carrier; raw entries, count total and provenance remain separate. | [G02](../reference/next-edition-candidate/unified_volume.md#g02-counts-probabilities-and-killed-mass) |
+| Normalized receiving score | A score in `[0,1]`, as required by the literal `actual_value`/`actual_effect` and R6 interfaces; the finite signed-score paper consequence is a separate argument. | [C33/G04 source clarification](CANDIDATE_CORRECTIONS.md#c33-and-g04-normalized-formal-scores-and-a-finite-signed-score-argument) |
+| Full comparison domain | Every declared comparison start participates in the uniform minimum absolute effect or interval margin. | [G05](../reference/next-edition-candidate/unified_volume.md#g05-common-clock-intervals-and-uniform-absolute-margins) |
+| Common clock and positive holding clock | A shared Poisson clock and the separate bounded deterministic state-dependent holding construction have different premises; endpoint retention differs from through-time survival. | [G05](../reference/next-edition-candidate/unified_volume.md#g05-common-clock-intervals-and-uniform-absolute-margins) |
+| Complete feasible policy | A policy with legal continuations on every required observation branch; no complete policy differs from an attained value of zero. | [G06](../reference/next-edition-candidate/unified_volume.md#g06-complete-belief-policy-laws) |
+| Compatible structural family | Models satisfying declared observations/design; the set has no implicit probability distribution and may have unidentified sign despite a positive minimum absolute effect. | [G07](../reference/next-edition-candidate/unified_volume.md#g07-identified-sets-count-coverage-and-real-outer-domains) |
+| Source identity | Exact file or commit identity; it does not establish semantic equivalence, compiler execution or independent acceptance. | [Semantic review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) and [replay order](../operations/UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order) |
+| CQ1 failure tolerance `eta` | Probability tolerance in `min_survival >= 1 - eta`; the positive constitutive margin `kappa` is a separate computed quantity. | [D06.4 erratum](CANDIDATE_CORRECTIONS.md#d064-eta-is-a-failure-tolerance) |

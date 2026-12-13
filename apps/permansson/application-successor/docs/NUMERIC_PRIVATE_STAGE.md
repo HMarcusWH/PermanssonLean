@@ -1,5 +1,8 @@
 # One-stage private-control robust value — numerical profile v1
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 **Source:** `PermanssonResearch/ReverseSolver/PrivateControlStageModel.lean`
 (`stagePayoff`, `privateValue`, the actual draw order `stageLaw`) and
 `PrivateControlStageOptimizer.lean` (`solvePrivateStage`,

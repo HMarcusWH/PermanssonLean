@@ -1,5 +1,8 @@
 # Exact LP certificates — genuine source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_FOUNDATIONS.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** S03L, `feature/application-successor-full`, PR #115.
 The application already independently verifies rational primal/dual optimality
 and strict Farkas certificates for its affine-normalized finite LP problem.
@@ -36,10 +39,10 @@ Use the *actual source* and actual original certificate receipt, not a solver
 summary or a human-edited instance:
 
 ```bash
-python3 -B -m permansson_app.proof.lp_emit original_lp.json verified_receipt.json \
+permansson-app lean-emit --family lp original_lp.json verified_receipt.json \
   --output /tmp/permansson-lp-instance
-python3 -B -m permansson_app.proof.lp_source_check original_lp.json verified_receipt.json \
-  /tmp/permansson-lp-instance
+permansson-app lean-recheck --family lp original_lp.json verified_receipt.json \
+  --candidate /tmp/permansson-lp-instance
 ```
 
 These commands return **`NOT_EXECUTED`**, not kernel proof. The external

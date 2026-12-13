@@ -1,5 +1,7 @@
 # C10 source-bound release evidence
 
+This guide retains the C10 v2 evidence contract and its dated execution records. The ephemeral artifact recorded below had a retention deadline of **13 November 2026**; the digest remains historical and download availability is not asserted. For a new source, follow [current checkout verification](VERIFYING_A_CHECKOUT.md) and [historical-case intake](operations/HISTORICAL_CASE_REVIEW_V2.md). The four-workflow statements below belong to their named checkpoint.
+
 [Documentation index](README.md) ·
 [C10 research ledger](LANE_C10_EXACT_CONSTITUTIVE_EXECUTION.md) ·
 [Frozen audited v1.1 requirements](PR61_C10_Exact_Constitutive_Execution_Spec_v1.1_AUDITED.md)

@@ -1,5 +1,99 @@
 # Mathematical paper closures
 
+[Current research index](../../docs/research/README.md) · [Verification scope guides](../../verification/research/README.md#mathematical-scope-guides) ·
+[Current integration map](../../docs/UNIFIED_INTEGRATION.md) · [Replay runbook](../../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
+
+## Current navigation and historical boundaries
+
+The source descriptions and saved local observations below document their
+original paper-closure work. The supplied `spec/` subtree and old evidence are
+preserved. Their `NOT_LEAN_VERIFIED`, pending-review and pre-merge statements
+must be read at the named checkpoint. A later source build does not rewrite
+that history. For a new candidate, use the current replay runbook and retain
+new source-bound reports separately.
+
+| Reading task | Route |
+| --- | --- |
+| Original supplied requirements and authority | [Specification entry](spec/README.md), [source register](spec/SOURCE_REGISTER.md), [original input atlas](spec/sources/input_atlas.md), [assembled specification](spec/MATHEMATICAL_BUILD_SPEC.md) and [PDF](spec/MATHEMATICAL_BUILD_SPEC.pdf) |
+| Inspect the thirteen source chapters | [Scope](spec/chapters/00_scope.md), [X1](spec/chapters/01_x1.md), [strategies](spec/chapters/02_strategies.md), [autonomy](spec/chapters/03_autonomy.md), [robustness](spec/chapters/04_robustness.md), [long run](spec/chapters/05_long_run.md), [solver](spec/chapters/06_solver.md), [stationary families](spec/chapters/07_stationary_families.md), [grammar and economic witness](spec/chapters/08_grammar_economic.md), [specialized theory](spec/chapters/09_specialized.md), [build acceptance](spec/chapters/10_build_acceptance.md), [coverage](spec/chapters/11_coverage.md), [exact appendix](spec/chapters/12_exact_appendix.md) |
+| Read source review boundaries | [Selected mathematical scope](SELECTED_SCOPE_REVIEW.md), [A3/strategy/path scope](A3_STRATEGY_Q_SELECTED_SCOPE_REVIEW.md), [solver and stationary scope](SOLVER_SELECTED_SCOPE_REVIEW.md), [measurable natural clocks](MEASURABLE_NAT_CLOCK_SCOPE.md) |
+| Interpret saved 45-case evidence | [Acceptance guide](ACCEPTANCE_EVIDENCE_GUIDE.md), [ledger](acceptance_evidence.md) |
+| Follow later dated closure stages | [Post-PR #102](post_merge_102/README.md), [post-PR #112](post_merge_112/README.md), [current research history](../../docs/research/README.md) |
+| Revisit inherited publication boundaries | [Candidate corrections](../../docs/paper2/CANDIDATE_CORRECTIONS.md), [semantic review](../../docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md), [novelty comparisons](../novelty/README.md) |
+
+The broader atlas target, a selected theorem, its local compiler evidence and
+independent acceptance are different objects. The current historical export
+selects 45 original plus 11 later cases and 259 declarations; it does not turn
+the original 42-target atlas into 42 completed general claims. See the
+[historical review intake](../../docs/operations/HISTORICAL_CASE_REVIEW_V2.md)
+for genuine merged-source context and reviewer decisions.
+
+## Dated closure records and reconciliations
+
+These records preserve the claim, implementation and evidence available at their
+named stage. Their pending, draft and pre-merge instructions are historical
+records, not new authorization requirements. The supplied [agent build directive](spec/AGENT_BUILD_DIRECTIVE.md)
+is part of the frozen original specification; use the current replay runbook
+for a new execution rather than treating that directive as current status.
+
+### Work following PR #79
+
+| Record | Scope recorded |
+| --- | --- |
+| [A2-P02 next-build specification](post_merge_79/A2_P02_BUILD_SPEC.md) | Exact proposed build obligations |
+| [NEXT-03 part 1](post_merge_79/NEXT03_PART1_ACCEPTANCE.md) | Selected concrete semantic adversaries |
+| [F-01 asymmetric common component](post_merge_79/NEXT03_F01_ASYMMETRIC_COMMON.md) | Actual asymmetric player swap |
+| [M-02 marked coupling](post_merge_79/NEXT03_M02_MARKED_COUPLING.md) | Marked versus unmarked law correspondence |
+| [F-05 finite SCM](post_merge_79/NEXT03_PART2_F05.md) | Finite positive-support structural causal model |
+| [Q-03 dependent history](post_merge_79/NEXT03_Q03_DEPENDENT_HISTORY_SCOPE.md) | Conditional three-stage history saturation |
+| [X-04 tied domain](post_merge_79/NEXT03_X04_TIED_DOMAIN.md) | Tied X1 comparison starts |
+| [Discounted output](post_merge_79/NEXT04_DISCOUNTED_OUTPUT_SCOPE.md) | Actual-law discounted projected outputs |
+| [Finite adversaries](post_merge_79/NEXT04_FINITE_ADVERSARIES.md) | Time-varying projected-history arithmetic |
+| [Nonstationary transport](post_merge_79/NEXT04_NONSTATIONARY_SCOPE.md) | Fine/coarse common-history transport |
+| [Measurable two-player interface](post_merge_79/NEXT05_MEASURABLE_TWO_SCOPE.md) | Arbitrary measurable coordinates in the selected interface |
+| [B-01 overlap](post_merge_79/NEXT06_B01_OVERLAP.md) | Boolean overlap proof fixture |
+| [D-05 chronology](post_merge_79/NEXT06_D05_CHRONOLOGICAL_SCOPE.md) | Actual two-stage path-law separation |
+| [D-06 reachable beliefs](post_merge_79/NEXT06_D06_REACHABLE_BELIEF_SCOPE.md) | Two reachable histories from one fixed initial law |
+| [D-08 joint-only block](post_merge_79/NEXT06_D08_JOINT_ONLY_SCOPE.md) | Joint-only Boolean-block criterion |
+| [D-09 nonlinear boundary](post_merge_79/NEXT06_D09_NONLINEAR_BOUNDARY.md) | Constructed nonlinear policy boundary |
+| [Local order](post_merge_79/NEXT06_LOCAL_ORDER_SCOPE.md) | Non-global B-02 order fixture |
+
+### Work following PR #102 and PR #112
+
+Read these with the [post-#102 overview](post_merge_102/README.md) and
+[post-#112 snapshot](post_merge_112/README.md); the scopes and versions remain
+separate even where their topic names overlap.
+
+| Record | Scope recorded |
+| --- | --- |
+| [Original margin, wave 1](post_merge_102/NEXT04_ORIGINAL_MARGIN_SCOPE.md) | First canonical source bridge |
+| [Original margin, v2](post_merge_102/NEXT04_ORIGINAL_MARGIN_V2_SCOPE.md) | Discount property and original B1 margin |
+| [Measurable full recovery](post_merge_102/NEXT05_FULL_RECOVERY_SCOPE.md) | Two-player update and full induced-kernel bridge |
+| [Full recovery, v2](post_merge_102/NEXT05_FULL_RECOVERY_V2_SCOPE.md) | Subsequent selected candidate implementation |
+| [Full margin, v2](post_merge_102/NEXT05_FULL_MARGIN_V2_SCOPE.md) | Full-path original-margin matched-protocol adapter |
+| [Canonical occupation](post_merge_102/NEXT06_CANONICAL_OCCUPATION_SCOPE.md) | Native phase-model implementation |
+| [Entire-path residual](post_merge_102/NEXT06_NATIVE_PATHLAW_RESIDUAL.md) | Original entire-path supplement and remaining scope |
+| [Native policy, v2](post_merge_102/NEXT06_NATIVE_POLICY_V2_SCOPE.md) | Nonlinear native policy-class analysis |
+| [21 October pre-merge packet](post_merge_112/PREMERGE_REVIEW_PACKET_2026-10-21.md) | PR #113 reviewer packet as issued before that merge |
+| [Q-05 nonidentity witness](post_merge_112/Q05_NONIDENTITY_SOURCE_SCOPE.md) | Exact numerical candidate |
+| [Acceptance obligation queue](post_merge_112/acceptance_obligations_report.md) | Original PR #113 acceptance work queue |
+
+### Reconciliations after reviewed v2.0.1
+
+| Record | Scope recorded |
+| --- | --- |
+| [Finite KR](post_v201/A01_FINITE_KR_RECONCILIATION.md) | M-07/original A-01 finite attainment and complementary equality |
+| [Abstract KR](post_v201/A01_ABSTRACT_KR_RECONCILIATION.md) | M-08a/c first-moment dual attainment and conditional abstract equality |
+| [Primal attainment](post_v201/A01_PRIMAL_ATTAINMENT_RECONCILIATION.md) | A-01/M-08b candidate |
+| [Four-process comparison](post_v201/A04_RECONCILIATION.md) | M-04/original A-04 candidate |
+| [Gram degeneracy](post_v201/E05_RECONCILIATION.md) | M-02/E-05 exact degeneracy |
+| [Endogenous clocks](post_v201/F02_RECONCILIATION.md) | M-03/F-02 deterministic reconciliation and finite clocks |
+| [Reactive marked history](post_v201/M02_RECONCILIATION.md) | M-05/historical M-02 fixed-reactive candidate |
+| [Initial mismatch](post_v201/Q1_RECONCILIATION.md) | M-06/later Q1 actual canonical-law candidate |
+| [X-01](post_v201/X01_RECONCILIATION.md) | Post-v2.0.1 R2-A01 candidate |
+
+## Historical implementation description and build recipe
+
 This additive implementation follows the supplied 2026-10-18 build package at
 audited main `39279799834ae536bda715dedecdc11a32bf6c82`. The unchanged package is
 under `spec/`; its historical `NOT_LEAN_VERIFIED` labels are retained verbatim.
@@ -107,8 +201,12 @@ one. A fixed-leakage example has positive finite safety and zero infinite safety
 Adaptive grammar control is linked to the original admissible typed rows through
 explicit rational atom certificates and a measurable finite-state coding.
 
-Reproducible checks use the repository's existing Lean toolchain and pinned
-dependency manifest; no dependency update is required:
+The original build recipe used the repository's Lean toolchain and pinned
+dependency manifest. It is retained below as a historical command inventory.
+Some drivers write local logs or the tracked acceptance ledger; do not run the
+whole list after freezing a new candidate. Use the [current replay runbook](../../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
+and the [detached acceptance-guide example](ACCEPTANCE_EVIDENCE_GUIDE.md) for a
+new observation. No dependency update is implied by this list:
 
 ```text
 lake build PermanssonLean PermanssonResearch
@@ -155,7 +253,8 @@ or explicit information/interface gates. These evidence types remain distinct.
 Durable receipt and raw-log copies retain their measured bytes; the discovered
 artifact-link tests check that their saved hashes survive publication.
 
-The [local combined build](local_integration_build.json) passed all 4,456 jobs
+The preserved [local combined build](local_integration_build.json) records its
+historical source snapshot and passed all 4,456 jobs
 for the original core and 628-module research root, with its measured source
 snapshot unchanged during compilation. Final Git source-head and synthetic-
 merge CI evidence is recorded separately on the pull request.

@@ -8,8 +8,8 @@ mathematics behind the finite computation and reflection routes. Use the
 [versioned publication hub](https://github.com/HMarcusWH/PermanssonLean/blob/39f97d409e2731d286bbf5b835a8ae6acc038667/paper2/README.md)
 for its PDF, source/concordance package, review record and citation.
 
-The [complete paper-to-application compatibility map](https://github.com/HMarcusWH/PermanssonLean/blob/40f52036f7f65a08318c9aa7553dacd582029a60/docs/paper2/APPLICATION_COMPATIBILITY.md)
-is authoritative for the reading correspondence. This page is its concise
+The [complete paper-to-application compatibility map for v2.0.1](https://github.com/HMarcusWH/PermanssonLean/blob/40f52036f7f65a08318c9aa7553dacd582029a60/docs/paper2/APPLICATION_COMPATIBILITY.md)
+is the source-qualified reading correspondence for that edition. This page is its concise
 application-local projection. It gives topic routes, while the existing
 [capability scopes](CAPABILITY_SCOPES.md), linked bridge documents and actual
 registry remain the implementation contracts. The table does not assert an
@@ -23,7 +23,7 @@ independent equivalence proof for every mapped paper statement.
 4. **§29.5 and §30:** legacy contracts, release evidence, negative controls and
    source concordance.
 5. **Appendix P:** the precise residual obligations; use the
-   [current residual ledger](https://github.com/HMarcusWH/PermanssonLean/blob/40f52036f7f65a08318c9aa7553dacd582029a60/docs/paper2/RESIDUAL_STATUS.md)
+   [reviewed-edition residual ledger](https://github.com/HMarcusWH/PermanssonLean/blob/40f52036f7f65a08318c9aa7553dacd582029a60/docs/paper2/RESIDUAL_STATUS.md)
    for their source/evidence distinctions.
 
 Paper labels are resolved through the
@@ -94,6 +94,16 @@ Lean families and the separate native replay routes keep their existing
 evidence meanings. A paper link does not update a report or grant independent
 research-case acceptance.
 
-All external links on this page are pinned GitHub URLs so this documentation
-continues to work when the application is copied or installed without the rest
-of the repository. The publication and central-doc commits have distinct roles.
+## December continuation
+
+Use the [V2 guide](UNIFIED_INTEGRATION_V2.md) for the later 20-profile candidate,
+47 examples and receiving interfaces. The
+[current integration map](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/UNIFIED_INTEGRATION.md)
+connects the candidate manuscript's chapters 32–37 and reference Volume G to
+their source and execution routes. Those sections supplement the reviewed
+edition; they do not renumber the profile table above or change its evidence.
+
+Historical publication links remain pinned to their original commits. The
+current integration-map link follows the maintained documentation and is not
+an execution receipt. HTTPS repository links keep these routes usable when
+the application is copied without the rest of the repository.

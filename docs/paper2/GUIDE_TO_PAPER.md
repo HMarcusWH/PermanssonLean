@@ -4,6 +4,10 @@
 
 This is a new editorial reading map between two preserved editions. **Every paper route below is topic navigation, not an assertion of statement equivalence or a change in case acceptance.** Use the mathematical crosswalk, actual source declaration and stated hypotheses for a claim-level comparison. Guide chapter IDs such as `C01` are a separate namespace from paper section labels such as `sec:C01`.
 
+## December candidate additions
+
+The map below joins the preserved 46-chapter guide to the 31-chapter reviewed manuscript. For the later 54-chapter guide and 37-chapter manuscript, use the [C32–C37/G01–G08 chapter map](../UNIFIED_INTEGRATION.md#read-the-new-chapters), [Volume G](../reference/next-edition-candidate/unified_volume.md) and [candidate source catalog](../reference/next-edition-candidate/source_catalog.json). The [candidate correction index](CANDIDATE_CORRECTIONS.md) identifies qualifications written around retained chapters, including C27, G04/C33 and D06.4. These later routes preserve all original chapter, case and source-catalog namespaces below.
+
 ## Edition identity
 
 - Guide: **v1.1.1**, 126 pages, 46 chapters; mathematical/source inventory commit `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`.

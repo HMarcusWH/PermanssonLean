@@ -1,5 +1,8 @@
 # Exact finite grammar and induced-Markov quotient — numeric contracts
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 These are **two bounded numerical/checker capabilities**, not new mathematical certificates. They never claim a kernel-checked Lean proof, independently accepted mathematical closure, an empirically identified strategic generator, Exact GR/PR status or an authorized release. Their strong scientific certificate fields remain unassessed.
 
 ## Explicit admitted-block intervention grammar

@@ -3,7 +3,7 @@
 **Proofread technical reference** (20 November 2026). The guide is six volumes, 46 chapters and 126 A4 pages. It documents the frozen core, evolving research library, finite numerical applications, exact verification and bounded real-world casebook. No independent mathematical case-acceptance is asserted by the documentation itself.
 
 - [Read the complete PDF](Permansson_Mathematical_Reference_Guide_v1.1.1.pdf)
-- [Read/edit the Markdown](Permansson_Mathematical_Reference_Guide_v1.1.1.md)
+- [Read the preserved Markdown](Permansson_Mathematical_Reference_Guide_v1.1.1.md)
 - [Navigate 46 chapters to exact cited files](CHAPTER_SOURCE_CROSSWALK.md)
 - [Navigate all 56 certification cases through their 166 source catalog entries](CASE_SOURCE_CROSSWALK.md)
 - [Inspect every tracked source/module, with Git blob SHAs and suggested reading paths](MODULE_MANIFEST_v1.1.1.json)
@@ -12,7 +12,7 @@
 
 The [reviewed manuscript v2.0.1](../../paper2/README.md) is the integrated scientific exposition for this edition. This v1.1.1 guide remains the preserved 46-chapter technical reference with its original hashes, source pins and case dispositions. Use the [new guide-to-paper map](../paper2/GUIDE_TO_PAPER.md) to navigate all 46 chapters, all 56 literal cases and the 166 source-catalog identifiers into the manuscript's actual section/appendix structure.
 
-The paper's section IDs and the guide's chapter IDs are separate namespaces. Editorial topic routes, source correspondence and independent acceptance remain separate. The guide's 2,332-file inventory stays pinned to c5a; the later f0 repository snapshot has 2,338 tracked paths because it includes this guide publication. Neither count is a fresh compiler result. See [version lineage](../paper2/VERSION_LINEAGE.md) and [current residual status](../paper2/RESIDUAL_STATUS.md).
+The paper's section IDs and the guide's chapter IDs are separate namespaces. Editorial topic routes, source correspondence and independent acceptance remain separate. The guide's 2,332-file inventory stays pinned to c5a; the later f0 repository snapshot has 2,338 tracked paths because it includes this guide publication. Neither count is a fresh compiler result. See [version lineage](../paper2/VERSION_LINEAGE.md) and [November residual obligations and later bounded extensions](../paper2/RESIDUAL_STATUS.md).
 
 **After the reviewed edition.** The [December candidate](../../paper2/next-edition-candidate/README.md)
 retains the November material. Use the [chapter map](../UNIFIED_INTEGRATION.md#read-the-new-chapters)
@@ -20,6 +20,12 @@ for chapters 32–37 and [Volume G](../reference/next-edition-candidate/unified_
 for worked examples. The [approximate-equilibrium addendum](../../paper2/addenda/approximate-equilibrium-v0.1.0/README.md)
 remains available under its own source pin.
 
+
+## Editorial note for D06.4
+
+In the preserved D06.4 sentence calling `eta` a “positive margin parameter,” read `eta` as the finite-persistence failure tolerance in `[0,1]`. The persistence check is `min_survival >= 1 - eta`; the computed uniform absolute comparison margin `kappa` is checked separately for strict positivity. The [CQ1 profile contract](../../apps/permansson/application-successor/docs/NUMERIC_CQ1.md), [engine](../../apps/permansson/application-successor/src/permansson_app/engines/cq1.py) and [independent checker](../../apps/permansson/application-successor/src/permansson_app/receipts/cq1.py) already use that contract.
+
+The [candidate guide's opening notes](next-edition-candidate/README.md#editorial-notes-for-the-retained-reference) carry the same correction without changing the historical body. The [candidate correction index](../paper2/CANDIDATE_CORRECTIONS.md) also routes the existing C27 and output-measurability clarifications. For current source and replay status, follow the [integration map](../UNIFIED_INTEGRATION.md), [semantic review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) and [replay handoff](../operations/UNIFIED_INTEGRATION_HANDOFF.md).
 
 ## Pinned edition and source
 
@@ -35,7 +41,7 @@ remains available under its own source pin.
 
 | Kind | Meaning |
 |---|---|
-| Exact chapter reference | The guide actually names this current-tree path or a uniquely resolvable filename in that chapter. |
+| Exact chapter reference | The preserved guide names this path at its pinned source, or a uniquely resolvable filename in that chapter. |
 | Module-family navigation | A reading suggestion derived from the source directory (not proof ownership or a theorem dependency). |
 | Appendix J S-number | One of 166 exact source-catalog references; it resolves to a tracked file. |
 | Case source route | A literal join from a frozen case to catalog S-numbers; it does not confer acceptance. |

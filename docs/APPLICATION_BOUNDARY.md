@@ -1,11 +1,14 @@
 # Application contract versus formal verification
 
+[Documentation](README.md) · [Current candidate](UNIFIED_INTEGRATION.md) · [Verification lanes](../verification/research/README.md)
+
 The [Application Standard](../application/README.md) is a separately versioned draft
 serialization/validation layer for v0.1.8 Sections 10.5-10.7. Its
 [rule crosswalk](../application/APPLICATION_STANDARD.md#1-authority-and-source-crosswalk)
 separates source-derived requirements from implementation conventions.
 
-This is a fourth verification concern, not added Lean coverage:
+The following table describes the original reporting contract and its surrounding
+verification layers:
 
 | Check | What it establishes | What it does not establish |
 |---|---|---|
@@ -20,6 +23,20 @@ to a certified PR. The paper's nine orthogonal certificate dimensions are retain
 A well-formed record may report INVALID or STRUCTURALLY_UNRESOLVED; robust pointwise
 PR may retain direction ambiguity or an unresolved uniform gap.
 
-The [future theory roadmap](FUTURE_THEORY_ROADMAP.md) remains research, not v0.1.8.
-No changes are made to the paper PDF/TeX, Lean source/import graph/toolchain,
-CITATION.cff, frozen run artifacts, release hashes or Appendix E status.
+The historical addition of this reporting contract left the original paper,
+frozen formalization, citation and release evidence unchanged. Later research
+and candidate implementations have their own scope:
+
+| Current candidate layer | What to inspect |
+|---|---|
+| Numeric/interval receipt | Exact request, selected profile/mode, result and independently recomputed receipt |
+| Receiving source | Generated Lean subject and theorem hypotheses; generation leaves compiler execution outstanding |
+| Source qualification | Selected commit/tree, compiler, exact methods and all-phase observations |
+| Installed qualification | Actual wheel/sdist bytes, interpreter routes and receiving executions |
+| Provider review | Selected backend and host controls, plus its separate reviewed evidence |
+| Historical case/publication decision | The applicable review record and its source/run/reviewer bindings |
+
+Use the [walkthrough](APPLICATION_WALKTHROUGH.md) and
+[canonical handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md) for those checks.
+The [historical roadmap](FUTURE_THEORY_ROADMAP.md) and
+[later-source crosswalk](research/README.md) keep their mathematical scope distinct.

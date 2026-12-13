@@ -7,7 +7,7 @@
 
 ## Research source after the unified integration
 
-At [the #156 merge](https://github.com/HMarcusWH/PermanssonLean/commit/8b941518261b9b0031ab7a3fb2328784007a2274),
+At [the #162 merge](https://github.com/HMarcusWH/PermanssonLean/commit/77e990cdd780df9a717ce207e7ad2ea90fe3c610),
 [PermanssonResearch.lean](../PermanssonResearch.lean) directly imports all 862
 research files. The [candidate inventory](../paper2/next-edition-candidate/indices/source_crosswalk.json)
 counts 928 Lean files across the two libraries, including 64 frozen-core files
@@ -32,7 +32,13 @@ To focus on a single candidate declaration after setup, run
 The [proof guide](PROOF_GUIDE.md#reproduce-the-checks) shows how to inspect
 a type and its transitive axioms. The [checkout guide](VERIFYING_A_CHECKOUT.md)
 covers Python dependencies, source identity, research regressions and CI.
-For detached proof and artifact qualification use the [operator handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md).
+For detached proof and artifact qualification use the [operator handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md#prepare-the-replay-environment).
+Prepare both roots before its source freeze, which itself compiles selected
+theorems. Record the real compiler path, binary digest and any prepopulated caches.
+Run heavy compiler lanes sequentially when memory is limited. The
+[research index](research/README.md) separates earlier lane status from the
+current providers; the [verification index](../verification/research/README.md)
+identifies each replay's evidence and limits.
 
 ## Current manuscript source and navigation — 20 November 2026
 

@@ -1,5 +1,8 @@
 # Adaptive admitted-block control — numerical profile v1
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 **Source:** `PermanssonResearch/ReverseSolver/AdaptiveGrammarControl.lean`
 (timing: the whole patch block is chosen before each α → P → U stage, and the
 history may choose a different block next time), `FiniteMonitor.lean`

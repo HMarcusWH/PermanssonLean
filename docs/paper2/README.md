@@ -17,10 +17,10 @@ remains available under its own source pin.
 
 ## Choose a route
 
-| Reader's task | Current guide |
+| Reader's task | Reviewed-edition guide |
 |---|---|
 | Read the paper or reproduce the manuscript | [Getting started](GETTING_STARTED.md) |
-| Locate definitions and distinguish similar terms | [Current glossary](GLOSSARY.md) |
+| Locate definitions and distinguish similar terms | [Edition-scoped glossary](GLOSSARY.md) |
 | Follow a paper claim into source | [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) |
 | See what was carried forward from earlier papers | [Earlier-paper concordance](EARLIER_PAPER_CONCORDANCE.md) |
 | Move between the 46-chapter guide and the paper | [Guide-to-paper map](GUIDE_TO_PAPER.md) |
@@ -30,7 +30,9 @@ remains available under its own source pin.
 | Distinguish versions and historical documents | [Version lineage](VERSION_LINEAGE.md) |
 | Run the check appropriate to a claim | [Verification and reproduction](VERIFICATION.md) |
 | Connect a paper section to an application profile | [Application compatibility](APPLICATION_COMPATIBILITY.md) |
-| Inspect the documentation implementation review | [Documentation review](DOCUMENTATION_REVIEW.md) |
+| Inspect the November documentation implementation review | [Historical documentation review](DOCUMENTATION_REVIEW.md) |
+| Read the later candidate editorial notes | [Candidate correction index](CANDIDATE_CORRECTIONS.md) |
+| Inspect the December repository documentation audit | [December documentation review](../DOCUMENTATION_REVIEW_2026-12-13.md) |
 
 ## What the maps cover
 
@@ -40,6 +42,6 @@ The earlier-paper concordance retains **51 obligations and 201 required-content 
 
 ## How to interpret evidence
 
-Source existence, a literal citation, a grouped reading route, a manuscript proof, a Lean compiler run, an exact calculation, independent acceptance and empirical identification are separate fields. The [residual-status page](RESIDUAL_STATUS.md) is the current scientific-status authority in this documentation layer. Historical case ledgers, guide edition files and release receipts retain their own identities and are not silently updated by a new chapter or link.
+Source existence, a literal citation, a grouped reading route, a manuscript proof, a Lean compiler run, an exact calculation, independent acceptance and empirical identification are separate fields. The [residual-status page](RESIDUAL_STATUS.md) preserves the November manuscript obligations and separately maps later bounded extensions. Current candidate source and execution routes are in the [integration map](../UNIFIED_INTEGRATION.md), [semantic review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) and [replay handoff](../operations/UNIFIED_INTEGRATION_HANDOFF.md); those records do not replace historical scientific decisions. Historical case ledgers, guide edition files and release receipts retain their own identities and are not silently updated by a new chapter or link.
 
 The [seven exposed edition indexes](../../paper2/v2.0.1/indices/) are exact copies from the reviewed source/concordance package. Larger extraction inventories remain inside that package. The [verification guide](VERIFICATION.md) explains how to check them and the limits of each check.

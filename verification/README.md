@@ -13,7 +13,8 @@ A PASS in one layer does not replace a check in another.
 | Application contract | `verification/application_gate.py` plus application tests | Declared structure and reporting consistency, not scientific truth |
 | Executable destructive/regression suite | `verification/destructive/suite/run_all.py` | The tested numerical/structural cases pass, not a general proof |
 | Repository integrity | `verification/repository_gate.py` | Specified source, artifact, metadata, and documentation synchronization |
-| Deductive Lean | `lake build` and the Lean CI audits | The encoded declarations check on the pinned toolchain |
+| Deductive Lean | `lake build PermanssonLean PermanssonResearch` and the Lean CI audits | The encoded declarations in the selected roots check on the pinned toolchain |
+| Current research and unified candidate | [Research verification guide](research/README.md) and [operator handoff](../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md) | Exact selected source, methods, compiler and installed lanes; each keeps its own result predicate |
 | Release package | Run 34 in its original external package | The specified historical artifact/build contract passes |
 
 The repository includes the final PDF but does not duplicate the frozen ZIP release artifacts.
@@ -47,7 +48,7 @@ gate and from the general application layer. With CPython 3.13 from
 the repository root, run:
 
 ```bash
-python3 -m unittest discover -s verification/research -p 'test_*.py' -v
+python3 -m unittest verification.research.test_d0_frozen_menu verification.research.test_d0_certificate -v
 python3 verification/research/d0_golden.py /tmp/permannsson-d0-finite
 python3 verification/research/d0_recheck_certificate.py /tmp/permannsson-d0-finite/python_three_state.json
 ```
@@ -67,6 +68,21 @@ not a Lean-certified Python execution, authenticated data, or a solution
 outside the frozen menu. The only report scope is
 `EXACT_FINITE_MENU_CALCULATION`. D0-F CI uploads run-specific disposable
 golden records and does not overwrite the historical evidence.
+
+## Current research and unified candidate
+
+The full `verification/research` discovery is broader than D0. It includes the
+later paper closures, composition, compatibility, publication checks and unified
+qualification contracts. Use the [research verification index](research/README.md)
+to select a lane, provision its dependencies and interpret its actual result.
+Complete discovery requires the documented environment and both built Lean
+roots. Its method count can change with the selected source; a historical count
+is not an expected count for an arbitrary later checkout.
+
+A current local replay starts with the [environment and source freeze](../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md#prepare-the-replay-environment).
+Run writing catalogues and publication updates before the final source commit.
+After the freeze, retain evidence outside Git checkouts and verify the exact
+source identity in every applicable report.
 
 ## Reproduce the current destructive suite
 
@@ -116,7 +132,8 @@ then run:
 
 ```bash
 lake exe cache get
-lake build
+lake build Cli
+lake build PermanssonLean PermanssonResearch
 ```
 
 The [Lean workflow](../.github/workflows/lean.yml) additionally runs its root axiom

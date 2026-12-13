@@ -1,5 +1,8 @@
 # Nonlinear classwise occupation objective — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_RESIDENCE_NONLINEAR.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** OPT-10 (nonlinear functional of the random occupation
 limit), `feature/application-successor-full`, PR #115.
 `nonlinear-stationary` evaluates, for every declared feasible deterministic
@@ -44,10 +47,10 @@ bound and at most 16 policies.
 
 ```bash
 python3 -B -m permansson_app nonlinear-stationary request.json --output /tmp/nl
-python3 -B -m permansson_app.proof.nonlinear_emit request.json \
-  /tmp/nl/nonlinear_receipt.json --output /tmp/permansson-nonlinear-instance
-python3 -B -m permansson_app.proof.control_source_check --family nonlinear \
-  request.json /tmp/nl/nonlinear_receipt.json /tmp/permansson-nonlinear-instance
+permansson-app lean-emit --family nonlinear request.json /tmp/nl/nonlinear_receipt.json \
+  --output /tmp/permansson-nonlinear-instance
+permansson-app lean-recheck --family nonlinear request.json /tmp/nl/nonlinear_receipt.json \
+  --candidate /tmp/permansson-nonlinear-instance
 lake env lean /tmp/permansson-nonlinear-instance/ReifiedNonlinear.lean
 ```
 

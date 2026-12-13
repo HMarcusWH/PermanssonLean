@@ -1,12 +1,30 @@
 # Packaged examples and their limits
 
-Every packaged example lives in `src/permansson_app/data/examples/`. Each one
-validates against its request schema, runs through its command, passes its
-independent checker and, where a bridge exists, compiles as a Lean candidate
-in the live replays. The examples are small, distinguishing models chosen to
-make one effect visible. They are not data and say nothing empirical.
+[Guide index](README.md) · [Numeric profiles](CAPABILITY_SCOPES.md) · [Compiler replay](NATIVE_PROOF_REPLAY.md)
 
-## Examples added for the newest profiles
+## Choose the example collection
+
+| Collection | Runner | Scope |
+| --- | --- | --- |
+| Released numeric interface and separate C10/C11 examples | `scripts/end_to_end.py` | 25 primary numeric fixtures plus three native requests; `lp-check` also consumes the extracted LP proposal certificate |
+| December V2 catalogue | `python -B -m permansson_app.successor_examples_v2` | 47 cases across 20 profiles and 30 profile/mode pairs |
+
+Use the [V2 setup and list/case/all instructions](UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples)
+for the second collection. Its request, receipt, checked receipt and optional
+Lean files have their own output contract. Its complete summary records
+`lean_execution=NOT_EXECUTED`, `installed_qualification=false` and
+`release_authorized=false`; failed attempts may leave diagnostics.
+
+The numeric fixtures described below live in
+`src/permansson_app/data/examples/`. They validate against their request schemas
+and have profile-specific independent checks. Eligible reflected instances have
+separate live compiler replays; the four larger examples listed below remain
+numeric-only in the walkthrough. The models are small synthetic examples,
+not empirical data.
+
+<a id="examples-added-for-the-newest-profiles"></a>
+
+## Examples added for the 0.2.0 profiles
 
 | Example | Command | What it shows |
 | --- | --- | --- |
@@ -18,13 +36,20 @@ make one effect visible. They are not data and say nothing empirical.
 The earlier examples are described in each profile's `NUMERIC_*.md`
 document, including [`NUMERIC_FOUNDATIONS.md`](NUMERIC_FOUNDATIONS.md).
 
-`scripts/end_to_end.py` runs every packaged example. Four of them exceed
+`scripts/end_to_end.py` runs the numeric/native fixture collection. Four primary examples exceed
 their family's Lean reflection bound and are reported as numeric-only:
 `finite_safety.v1.json`, `finite_perturbation.v1.json`, `residence.v1.json`
 and `robust_nature.v1.json`. Those bridges are exercised by in-bound
 fixtures in their live replays.
 
-## Limits that apply everywhere
+<a id="limits-that-apply-everywhere"></a>
+
+## Limits for the released numeric profiles
+
+These are the limits of the 26-profile numeric contract. Consult the
+[V2 execution boundary](UNIFIED_INTEGRATION_V2.md#execution-boundary) for the
+candidate worker, and the [native pipeline](NATIVE_PIPELINE_CANDIDATE.md) for
+the distinct external-provider boundary.
 
 - **Bounded and exact.** Dimensions, horizons and rational bit sizes are
   capped per profile (see each registry `scope` and

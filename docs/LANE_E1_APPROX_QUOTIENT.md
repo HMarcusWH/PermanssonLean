@@ -1,5 +1,7 @@
 # E1 — Approximate type-respecting quotients
 
+**Historical PR #71 scope.** The linear prefix bound and geometric-bound OPEN row below retain their original checkpoint. The [later geometric providers](research/README.md#later-bounded-providers) use actual common-part and measurability assumptions, with independent original GR and grounding gates.
+
 **Branch:** `claude/zen-einstein-ub8zgr-e1`, stacked on PR #69 (it updates the
 implementation index created there; no mathematical dependency on C69/C70).
 **Anchors:** E1.1–E1.5 in [V020_IMPLEMENTATION_INDEX.md](V020_IMPLEMENTATION_INDEX.md).

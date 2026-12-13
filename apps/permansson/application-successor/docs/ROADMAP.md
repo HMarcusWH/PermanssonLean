@@ -3,13 +3,36 @@
 Developed on branch `feature/application-successor-full` (pull requests #115 and
 #117, both merged). Version 0.2.0 was released on 2026-11-01 as
 `permansson-app-v0.2.0`; [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md) is
-the release record. This page records what has been built against the
-original plans, what was decided, and what is deliberately out of scope.
+the release record. The original-plan tables and decisions below retain that
+development history. The December continuation maps later bounded interfaces
+separately, without enlarging the published release.
 
 It is not an acceptance record. The distinct gates in
-[`ACCEPTANCE_STATUS.md`](ACCEPTANCE_STATUS.md) stay authoritative, and nothing
+[`ACCEPTANCE_STATUS.md`](ACCEPTANCE_STATUS.md) describe the November release, and nothing
 here asserts independent certification or empirical identification.
 **A completed engineering step is not application acceptance.**
+
+## December continuation after merged PR #162
+
+Use the [V2 guide](UNIFIED_INTEGRATION_V2.md) for the current 20-profile,
+47-case candidate and the
+[operator handoff](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
+for source and installed qualification. The following additions supersede
+earlier absence descriptions only within their stated scopes:
+
+| Earlier work item | Later source interface | Remaining distinction |
+| --- | --- | --- |
+| S01/P2 cross-profile contracts | V2 `typed_exchange` data correspondence and `composition_graph` for the registered R6/R7 actual-law graph | This is a fixed registered composition, not arbitrary composition of all profiles or a universal legacy importer. |
+| S02/P3 proof evidence | Source/receiving evidence and the selected first-moment [signed execution consumer](../src/permansson_app/proof/evidence_consumer.py) | A consumed signed execution is bound to its receiver-selected subject. Ordinary numeric/example receipts remain `NOT_EXECUTED`; independent review and release are separate. |
+| S04/P5 FIX-01 | V2 `benchmark`: fixed X1 and four approximate-equilibrium operations | Bounded candidate calculations do not add a profile to the published 0.2.0 registry. |
+| S11/P5 ADV-01 | V2 `nonfinite_evidence` catalogue lookup and `nonfinite_dirac` receiving source for a constructed real first-moment instance | No general nonfinite numerical solver or universal model-identification claim is made. |
+| S12/P6 domain and federation | [Six source-specific archive inventories](DOMAIN_IMPORTS.md), V2 `source_lineage`, typed exchange and explicit sampling/identification-assurance interfaces | Evidence roles and conditional coverage retain their assumptions; they do not identify external causal `α/P/U`. |
+| External native execution | [Registered pipeline qualification](NATIVE_PIPELINE_CANDIDATE.md) and reviewed candidate-backend route | Exact host/runtime observations and independent review remain required; production admission is unchanged. |
+| P7 installed delivery | Development overlay `0.3.0.dev20261209+g<full-source-head>` and separate installed qualification | Neither the overlay nor the 47-case runner authorizes a new public release. |
+
+The earlier generalized module remains documented under its
+[own request format](GENERALIZED_DYNAMICS_CANDIDATE.md). Actual run results
+must be read at their recorded commit, tree, artifact and environment.
 
 ## Evidence tiers kept separate
 
@@ -22,12 +45,14 @@ here asserts independent certification or empirical identification.
 | Release | the owner-dispatched release workflow and its gate, under the owner-engineering policy | 0.2.0, see [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md) |
 | Independent acceptance, empirical identification | outside this work | independent review only |
 
-## Built so far
+<a id="built-so-far"></a>
+
+## Built for the original numeric release
 
 - **Numeric profiles.** 26 additive exact profiles are registered in
   `data/capabilities.json`, next to the two closed native providers (C10,
   C11).
-- **Lean bridges.** 24 source-bound bridge modules sit under
+- **Lean bridges.** The original 24 source-bound bridge modules sit under
   `PermanssonResearch/ApplicationBridge/`. Each has an emitter, a byte
   recheck family and a pinned-Lean live replay with semantic mutations; see
   [`CAPABILITY_SCOPES.md`](CAPABILITY_SCOPES.md). `permansson-app lean-emit`
@@ -35,13 +60,17 @@ here asserts independent certification or empirical identification.
 - **Inventory.** `IMPLEMENTATION_MANIFEST.json` (v2) separates fixed
   historical facts from a current inventory recomputed by
   `scripts/inventory.py`. Every untracked planned path carries a disposition.
-- **Walkthrough.** `scripts/end_to_end.py` checks every packaged example end
+- **Walkthrough.** `scripts/end_to_end.py` checks the numeric/native fixture collection end
   to end and fails closed on any unexpected checker or CLI status.
 
-Local and CI evidence for each commit is recorded on the pull request, not
-here, so this page cannot go stale against the head.
+Local and CI evidence remains tied to the commit and run that produced it.
+The original counts above are not a census of all later candidate modules.
 
 ## Status against the original plans
+
+These retained planning dispositions describe the original scope. The
+December continuation above identifies later implementations and does not
+rewrite their historical release or acceptance status.
 
 ### Build plan batches (v2 build plan, S00–S14)
 
@@ -73,8 +102,9 @@ here, so this page cannot go stale against the head.
 
 ### Final engineering round (R0–R6)
 
-These steps were a short sprint inside the phases above. They do not
-complete P2, P3, P6 or P7.
+These steps were a short sprint inside the phases above. That sprint did not
+complete P2, P3, P6 or P7. P7 was subsequently completed for the selected
+0.2.0 numeric release by the separate release procedure recorded above.
 
 | Step | Work item | Content | Status |
 | --- | --- | --- | --- |

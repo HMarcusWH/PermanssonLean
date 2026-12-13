@@ -1,5 +1,8 @@
 # Finite Bellman control tables — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_FOUNDATIONS.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** OPT-01/OPT-02 (fully observed finite-horizon hitting
 control), `feature/application-successor-full`, PR #115.
 The application's `finite-bellman` profile computes exact rational Bellman
@@ -46,10 +49,10 @@ Scope: at most two strategic states, two world states and two actions, and
 1..6 transitions. Larger valid problems remain numeric-only.
 
 ```bash
-python3 -B -m permansson_app.proof.control_emit problem.json receipt.json \
+permansson-app lean-emit --family control-table problem.json receipt.json \
   --output /tmp/permansson-control-instance
-python3 -B -m permansson_app.proof.control_source_check problem.json receipt.json \
-  /tmp/permansson-control-instance
+permansson-app lean-recheck --family control-table problem.json receipt.json \
+  --candidate /tmp/permansson-control-instance
 lake build PermanssonResearch
 lake env lean /tmp/permansson-control-instance/ReifiedControlTable.lean
 ```

@@ -1,9 +1,12 @@
 # Adaptive admitted-block control — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_ADAPTIVE.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** OPT-09 (adaptive grammar control),
 `feature/application-successor-full`, PR #115. `finite-adaptive-grammar`
 computes the exact adaptive optimum over the admitted blocks of a patch grammar
-(see `NUMERIC_ADAPTIVE.md`); `receipts.adaptive` checks it independently.
+(see [NUMERIC_ADAPTIVE.md](NUMERIC_ADAPTIVE.md)); `receipts.adaptive` checks it independently.
 
 ## Mathematical contract
 

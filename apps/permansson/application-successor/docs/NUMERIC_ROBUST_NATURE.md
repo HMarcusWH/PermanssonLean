@@ -1,5 +1,8 @@
 # Finite rectangular versus committed nature — numerical profile v1
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 **Source:** `PermanssonResearch/ReverseSolver/RectangularFiniteGame.lean`,
 `RectangularGameLaw.lean`, and `CommittedVsRectangularPathFixture.lean`.
 This application module is a bounded exact-rational implementation. A bounded

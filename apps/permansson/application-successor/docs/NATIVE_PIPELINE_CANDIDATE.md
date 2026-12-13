@@ -7,6 +7,15 @@ candidate. The active application still calls the source-owned aggregate
 admission gate, whose admitted set is empty. No JSON field, environment variable
 or matching executable digest changes that gate.
 
+This external-provider route is distinct from the
+[20-profile single-worker V2 application](UNIFIED_INTEGRATION_V2.md) and the
+[native C10/C11 wrappers](../README.md#native-c10--c11-numeric-execution).
+The [current operator handoff](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
+connects its source, installed and host-evidence lanes. The separately
+[reviewed XCOMP candidate-backend route](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/XCOMP_BACKEND_REVIEW_V2.md)
+can satisfy a candidate qualification condition with exact real observations
+and independent review. It does not populate the production admission registry.
+
 ## Executed stage graph
 
 The registered profiles are `encabulator-v2-i64`, `encabulator-v2-i128`,
@@ -105,8 +114,12 @@ Source presence alone is not a recorded successful build or native run.
 The upstream API was checked at E2 commit
 `488b503371d1d573824d6c4b9493afd468dec7fa`: `Interval::exp(self, terms: u16)`,
 `Interval::new`, `endpoints` and the `Rational128` reexport agree with the
-adapter. This host has neither `cargo`/`rustc` nor the complete selected E2
-checkout. The adapter's current build status is **SOURCE_ONLY_NOT_BUILT**.
+adapter. The authoring-host note retained in the
+[merged #162 documentation snapshot](https://github.com/HMarcusWH/PermanssonLean/blob/77e990cdd780df9a717ce207e7ad2ea90fe3c610/apps/permansson/application-successor/docs/NATIVE_PIPELINE_CANDIDATE.md)
+(13 December 2026) records no `cargo`/`rustc` or complete selected E2 checkout,
+and status **SOURCE_ONLY_NOT_BUILT**. That is a historical host observation.
+For a new replay, record the actual selected source, compiler, adapter bytes,
+build log and installed executable identity before claiming a successful build.
 
 ## Enclosing resource and lifetime boundary
 
@@ -153,13 +166,22 @@ and confirms network/new-image rejection. Stage doubles are explicitly
 synthetic and are never treated as successful native execution or kernel
 qualification.
 
-This development host lacks the required privileged delegated cgroup v2
-environment. Whole-pipeline native execution, dynamic runtime qualification,
-the complete lifetime/resource control matrix and provider build provenance
-therefore still require execution on the intended qualification host. The
-static fixture harness remains available for its narrower twelve-control
-scope. The enclosing dynamic-runtime harness described below is implemented;
-its real kernel controls remain unexecuted on this development host.
+The same retained authoring-host note records unavailable privileged cgroup v2
+delegation and no execution of the real dynamic controls on that host. A new
+host must be assessed from its own preflight and execution records; neither
+that earlier limitation nor a local unit-test pass determines its result.
+
+| Required observation | Reproduction route |
+| --- | --- |
+| Static fixture containment | [Static supervisor harness](STATIC_SUPERVISOR_CANDIDATE.md#executable-qualification-harness): twelve enumerated controls and the separate stopped-supervisor check |
+| Enclosing dynamic containment | Eighteen real controls below: five I05 discriminators plus thirteen supplemental controls |
+| Native mathematical execution | Exact provision, producer/native/reference outputs, used antecedents and source/runtime identities for the selected registered pipeline |
+| Candidate backend review | [XCOMP backend-review procedure](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/XCOMP_BACKEND_REVIEW_V2.md), retaining the host/context and raw-report bindings |
+
+The [static harness source](https://github.com/HMarcusWH/PermanssonLean/blob/77e990cdd780df9a717ce207e7ad2ea90fe3c610/verification/research/static_supervisor_kernel_qualification_v2.py)
+and [dynamic harness source](https://github.com/HMarcusWH/PermanssonLean/blob/77e990cdd780df9a717ce207e7ad2ea90fe3c610/verification/research/runtime_pipeline_kernel_qualification_v2.py)
+at the audited merge state the actual selected controls. Follow the current
+handoff for a later selected source and retain its exact report identities.
 Every candidate report keeps aggregate admission, production qualification,
 independent acceptance and release authority false.
 

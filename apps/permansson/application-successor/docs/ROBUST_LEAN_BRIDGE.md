@@ -1,5 +1,8 @@
 # Rectangular vs committed nature — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_ROBUST_NATURE.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** OPT-06 (robust chronological games),
 `feature/application-successor-full`, PR #115. `finite-robust-nature`
 evaluates, by remaining steps, the max-min value when nature observes the
@@ -49,10 +52,10 @@ horizon 0..6.
 
 ```bash
 python3 -B -m permansson_app finite-robust-nature request.json --output /tmp/nature
-python3 -B -m permansson_app.proof.robust_emit request.json \
-  /tmp/nature/nature_receipt.json --output /tmp/permansson-robust-instance
-python3 -B -m permansson_app.proof.control_source_check --family robust-nature \
-  request.json /tmp/nature/nature_receipt.json /tmp/permansson-robust-instance
+permansson-app lean-emit --family robust-nature request.json /tmp/nature/nature_receipt.json \
+  --output /tmp/permansson-robust-instance
+permansson-app lean-recheck --family robust-nature request.json /tmp/nature/nature_receipt.json \
+  --candidate /tmp/permansson-robust-instance
 lake env lean /tmp/permansson-robust-instance/ReifiedRobustNature.lean
 ```
 

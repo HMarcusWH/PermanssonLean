@@ -13,7 +13,10 @@ Use a clean checkout with full history for the source and preservation checks.
 If `git rev-parse --is-shallow-repository` prints `true`, fetch the missing
 history with `git fetch --unshallow origin`. A source archive lacks the Git
 objects required to identify the baseline. Keep the output directory outside
-the checkout and keep this shell open for the following sections.
+every Git ancestor and keep this shell open for the following sections. A directory
+outside this checkout can still be inside a parent repository; detached evidence
+writers reject that location. A normal `/tmp` directory is suitable when it has
+no Git ancestor and enough space for the selected run.
 
 ```bash
 git status --short
@@ -27,7 +30,7 @@ python3.13 -B -m verification.integrity.preservation \
   --repo . --candidate "$head_sha" --report "$work/preservation.json"
 ```
 
-Check the exit codes and read both reports. At the [#156 merge](https://github.com/HMarcusWH/PermanssonLean/commit/8b941518261b9b0031ab7a3fb2328784007a2274)
+Check the exit codes and read both reports. At the [#162 merge](https://github.com/HMarcusWH/PermanssonLean/commit/77e990cdd780df9a717ce207e7ad2ea90fe3c610)
 the census should show `protected_source` as `PRESERVED`, 862 research modules
 and 31 work packages. The preservation check compares Git objects against
 the accepted inventory. Neither command compiles Lean. If a historical object
@@ -121,7 +124,16 @@ cat "$work/game/independent_check.json"
 
 Expect `PASS`, `BOTH_SIDES_CHECKED` and `lean_status=NOT_EXECUTED`. For the
 **separate V2 candidate**, [run the two-part example](APPLICATION_WALKTHROUGH.md)
-and try the deliberate input mismatch. A source test leaves wheel and
+and try the deliberate input mismatch, or reproduce its packaged collection:
+
+```bash
+PYTHONPATH="$PWD/$app/src" "$py" -B -m permansson_app.successor_examples_v2 --list
+PYTHONPATH="$PWD/$app/src" "$py" -B -m permansson_app.successor_examples_v2 \
+  --all --output "$work/v2-examples"
+```
+
+The 47-case summary records computation/receipt agreement and leaves Lean
+execution and installed qualification false. A source test leaves wheel and
 source-distribution qualification to the [installed runner](operations/UNIFIED_INTEGRATION_HANDOFF.md#installed-artifacts-and-predecessor-anchors).
 
 ## Check proofs and CI
@@ -145,7 +157,7 @@ match the event, commit, job, attempt and conclusion. A pull request checks
 a synthetic merge with base and head identities. Read the push runs on the
 actual merge commit separately. The [source context](../verification/integrity/ci_context.py)
 records those distinctions. Six workflows cover ordinary pull requests into
-`main` and pushes to `main` at the #156 checkpoint.
+`main` and pushes to `main` at the #162 checkpoint.
 
 | Workflow | Inspect |
 |---|---|
@@ -155,6 +167,28 @@ records those distinctions. Six workflows cover ordinary pull requests into
 | [Executable verification](../.github/workflows/verification.yml) | Runs 17–30, repository gate and historical script syntax |
 | [Research integrity](../.github/workflows/research-integrity.yml) | Protected objects, TeX export and historical archive replay |
 | [Integrity portability](../.github/workflows/research-integrity-portability.yml) | Windows Git, preservation and isolated import tests |
+
+## Qualify the final selected source
+
+For a new documentation/replay PR, finish all source, catalogue, PDF and manifest
+edits before selecting its commit. Use the [canonical replay order](operations/UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order)
+and [environment preparation](operations/UNIFIED_INTEGRATION_HANDOFF.md#prepare-the-replay-environment)
+for source, foundation, installed and historical-case execution. Both Lean roots
+must be built before freeze. All writing generators run before the final commit.
+
+For the source qualifier, require the exact selected commit/tree, `phase=all`,
+`local_complete=true`, and exactly five PASS observations: `PermanssonLean`,
+`PermanssonResearch`, `kernel_types`, `research`, `application`. Inspect selected
+method identities and the retained hashes. Its process can exit zero after
+recording a failed or blocked observation; the top-level status alone is not
+the success predicate. The [verification index](../verification/research/README.md)
+states the distinct contracts for the other lanes.
+
+Keep the final evidence detached from the selected commit. Committing a new
+receipt changes the head, so a later tracked edit requires a newly selected
+source and matching replay. Record PR source and eventual merged-source CI
+separately. Actual host/provider limitations and independent review decisions
+remain explicit in their own records.
 
 For a handoff, record the commit and tree, platform, interpreter and compiler
 versions, exact commands, exit codes and links to completed runs. Distinguish

@@ -1,7 +1,7 @@
 {
   "format": "Permansson.Novelty.TheoremCrosswalk.v2",
   "status": "COMPLETE_INVENTORY_TARGETED_COMPARISONS_WITH_EXPLICIT_OPEN_ROWS",
-  "catalog_sha256": "fba186b8cbd0315f955a14d9cdd13775aea98c5b3f589295c6a03bab2d2b8f9d",
+  "catalog_sha256": "8d6956518353b6881d576c27d1319780df5644226953198f6068f85eebed053d",
   "literature_sha256": "96b27ff5023816dc886f37ec8067ba5daa0e182e9fa75db52a2b688341476d36",
   "comparisons": {
     "intervention_transport": {
@@ -2843,7 +2843,7 @@
     {
       "statement_id": "paper_candidate/prop:C33-atom-reflection",
       "literal_kind": "proposition",
-      "literal_statement_sha256": "377a2a642fc2cb27e011904f306a7731f3d25d432bfd6a499bde6a93574a713d",
+      "literal_statement_sha256": "7442e2628db4dc89b374d0f5467a460f20fe74b425eb00c32dd194b379f67dd7",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2855,7 +2855,7 @@
     {
       "statement_id": "paper_candidate/ex:C33-state-mark",
       "literal_kind": "counterexample",
-      "literal_statement_sha256": "440731d6750c96822fde5f126c3dfd8ad93c9ff269a89d8ac06ba95f1fbd49b6",
+      "literal_statement_sha256": "d7f02db9fef4ba0a1b46899124246c7d1392beb7202c746bc2f5ae684dd90661",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],
@@ -2867,7 +2867,7 @@
     {
       "statement_id": "paper_candidate/prop:C33-two-leg",
       "literal_kind": "proposition",
-      "literal_statement_sha256": "24a257870f0cf3c879931f8d1c2a249a0cc6f07e443a64764c9ddbee3daf31ae",
+      "literal_statement_sha256": "3eaad4f7cc9749ea3db7d2b779da75260e1a6b7da64a71055d5a254718a5046e",
       "classification": "UNRESOLVED_PRIOR_ART_REVIEW",
       "comparison_id": null,
       "comparison_source_ids": [],

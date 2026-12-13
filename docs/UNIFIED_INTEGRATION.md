@@ -2,11 +2,22 @@
 
 [Documentation](README.md) · [Run an example](APPLICATION_WALKTHROUGH.md) · [Trace a proof](PROOF_GUIDE.md) · [Verify a checkout](VERIFYING_A_CHECKOUT.md)
 
-[PR #156](https://github.com/HMarcusWH/PermanssonLean/pull/156) merged the
-9 December candidate at [`8b941518`](https://github.com/HMarcusWH/PermanssonLean/commit/8b941518261b9b0031ab7a3fb2328784007a2274).
-This guide uses that source for its counts. The merge made the code and
-documents available for review. The [release policy](../research/post_v201/unified_integration/release_policy_candidate.v2.json)
-remains inactive.
+The source baseline for this guide is the [PR #162 merge](https://github.com/HMarcusWH/PermanssonLean/commit/77e990cdd780df9a717ce207e7ad2ea90fe3c610)
+of 13 December 2026. [PR #156](https://github.com/HMarcusWH/PermanssonLean/pull/156)
+originally integrated the 9 December candidate; later work added exact control
+bindings, the example runner, historical-case intake and candidate-backend review.
+The candidate's edition date stays 9 December. The
+[release policy](../research/post_v201/unified_integration/release_policy_candidate.v2.json)
+remains inactive. Counts below describe source scope, while a replay is identified
+by its own selected commit/tree and retained results.
+
+| Question | Current route |
+|---|---|
+| Run a bounded example | [List, select or reproduce all 47 cases](APPLICATION_WALKTHROUGH.md#run-the-example-collection) |
+| Qualify a selected source or installed artifact | [Canonical handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md) and [verification lanes](../verification/research/README.md) |
+| Review mathematical correspondence | [Proof guide](PROOF_GUIDE.md), [candidate semantic review](../research/novelty/README.md) and the chapter routes below |
+| Interpret an earlier status | [Research chronology](research/README.md) and [dated observations](../research/post_v201/unified_integration/observations/README.md) |
+| Review historical cases or a provider | [Case intake](operations/HISTORICAL_CASE_REVIEW_V2.md) and [compatibility policy](../research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md) |
 
 ## Read the new chapters
 
@@ -41,11 +52,12 @@ and runs via `python -m permansson_app.successor_candidate_v2`. These are two
 interfaces with overlapping mathematical subjects. Their counts cannot be added
 to measure release coverage.
 
-Use the [walkthrough](APPLICATION_WALKTHROUGH.md) for a complete run. To try
-a different request, select a key in the `cases` object of the
-[47-example collection](../apps/permansson/application-successor/src/permansson_app/data/successor_candidate_examples.v2.json).
-Save that one request as JSON and keep the exact bytes for replay. The table
-gives one key per profile. A change of mode may require a different subject.
+Use the [example runner](APPLICATION_WALKTHROUGH.md#run-the-example-collection)
+to list, select or reproduce the [47-example collection](../apps/permansson/application-successor/src/permansson_app/data/successor_candidate_examples.v2.json).
+The [worked walkthrough](APPLICATION_WALKTHROUGH.md#1-select-one-request) also
+shows how to save a request and inspect its exact bytes. There are 20 profiles,
+30 registered profile/mode pairs and six modes. The table gives one key per
+profile; a change of mode may require a different subject.
 
 | Profile | Supported modes | Example key | What to inspect |
 |---|---|---|---|
@@ -97,7 +109,9 @@ for the tests associated with a particular requirement.
 
 - **Code and artifacts.** The [manifest](../research/post_v201/unified_integration/candidate_manifest.v2.json)
   lists 186 controls. Five (I05.D01–I05.D05) require a separate host-level
-  execution test. The public external provider gate remains closed. Source
+  execution test. The public external provider gate remains closed; the
+  [reviewed candidate-backend route](../research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md)
+  has its own evidence and scope. Source
   replay alone cannot qualify a wheel, a distribution built from source or a provider.
 - **Mathematics.** The [certification target](../research/post_v201/unified_integration/certification_target.v2.json)
   covers 259 distinct declarations in 137 modules. The 56 cases retain

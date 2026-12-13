@@ -1,6 +1,6 @@
 # Paper v2.0.1 and application compatibility
 
-[Current documentation](README.md) · [Reviewed manuscript](../../paper2/README.md) · [Current residual status](RESIDUAL_STATUS.md)
+[Current documentation](README.md) · [Reviewed manuscript](../../paper2/README.md) · [Edition-scoped residual status](RESIDUAL_STATUS.md)
 
 This is the authoritative **paper-to-application reading map** for the reviewed
 manuscript v2.0.1. The application contracts remain defined by their actual
@@ -19,6 +19,10 @@ For work after this edition, see the [separate V2 profile map](../UNIFIED_INTEGR
 and [run a candidate request](../APPLICATION_WALKTHROUGH.md). Those profiles
 use a different entry point and receipt format. The three routes below belong
 to manuscript v2.0.1.
+
+## Separate December candidate route
+
+The matrix below describes the reviewed v2.0.1 manuscript and the released **26 exact profiles plus separate C10/C11 routes**. The later opt-in candidate has **20 V2 profiles and 47 packaged examples** under a distinct registry and request contract. Its [current guide](../../apps/permansson/application-successor/docs/UNIFIED_INTEGRATION_V2.md), [candidate registry](../../apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json) and [C32–C37/G01–G08 map](../UNIFIED_INTEGRATION.md#read-the-new-chapters) are the appropriate routes for that scope. These counts describe different interfaces and are not additive release-profile counts.
 
 ## Three application routes
 
@@ -384,21 +388,20 @@ records no new compiler, release, independent-case or empirical acceptance resul
 
 ## Remaining implementation and identification scope
 
-The existing application roadmap retains benchmark `FIX-01`, expert non-finite
-conditional evidence `ADV-01`, parts of the cross-profile contract layer,
-source-grade domain importers and other explicitly unimplemented scope. A paper
-derivation does not activate a missing application profile. Multi-stage private
-games, committed-game optimality, overlap-model atom certificates and general
-Exact GR/PR or QSD claims must be assessed against their actual interfaces rather
-than inferred from nearby finite profiles. Source-grade causal identification,
-independent mathematical case acceptance and runtime evidence promotion remain
-separate obligations. See the
-[application roadmap](../../apps/permansson/application-successor/docs/ROADMAP.md)
-and [current residual status](RESIDUAL_STATUS.md).
+The [November application roadmap](../../apps/permansson/application-successor/docs/ROADMAP.md) records the released baseline and its then-planned `FIX-01`, `ADV-01`, cross-profile contracts and source-grade importers. Read those rows at that dated scope. The later V2 registry contains bounded benchmark examples, nonfinite evidence references, typed exchange, source lineage and composition graphs. It does not complete every broader workorder implied by the old names.
+
+| Later bounded capability | Current route | Remaining limit |
+|---|---|---|
+| Benchmark requests, including five packaged cases with X1 | [V2 registry and examples](../../apps/permansson/application-successor/docs/UNIFIED_INTEGRATION_V2.md) | A bounded example is not an unrestricted benchmark importer or empirical reconstruction. |
+| Nonfinite Dirac and evidence-reference profiles | [V2 registry](../../apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json) | Evidence-reference acceptance does not supply a general nonfinite numerical solver or all expert-review work. |
+| Typed exchange, source lineage and composition graph | [Current integration guide](../UNIFIED_INTEGRATION.md) | Actual provider execution, discharged antecedents and source-grade domain identification require their own records. |
+| Authenticated selected first-moment evidence consumption | [Evidence consumer](../../apps/permansson/application-successor/src/permansson_app/proof/evidence_consumer.py) and [receiving execution](../../apps/permansson/application-successor/src/permansson_app/proof/receiving_execution_v2.py) | A checked selected instance and signature policy do not independently accept every source claim or qualify every platform. |
+
+Multi-stage private games, committed-game optimality, overlap-model atom certificates and general Exact GR/PR or QSD claims must still be assessed against their actual interfaces. Source-grade causal identification, independent mathematical case acceptance and runtime evidence promotion remain separate obligations. See the [edition-scoped residual map](RESIDUAL_STATUS.md) and [replay handoff](../operations/UNIFIED_INTEGRATION_HANDOFF.md).
 
 ## Maintenance rule
 
-This page is the complete paper-to-application matrix. The application-local
+This page is the complete reviewed-v2.0.1 paper-to-application matrix, with a separate current-candidate route above. The application-local
 `PAPER2_MAPPING.md` is a concise reading projection pinned to an exact revision of
 this page; it does not maintain a second mutable set of numerical bounds or
 acceptance decisions. On a future profile or manuscript change, compare the

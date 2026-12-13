@@ -1,5 +1,8 @@
 # Exact finite observation-history policy trees — numeric scope
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 The `finite-belief-tree` command implements a bounded finite-horizon controller in which
 an observation is sampled **before** the action at each stage. A selected action is
 required to be legal for **every hidden joint state of positive posterior mass**.

@@ -1,5 +1,8 @@
 # One-step risk-constrained occupancy (flow) — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_RISK_OCCUPANCY.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** OPT-05 (risk flow), `feature/application-successor-full`,
 PR #115. `one-step-risk` maximizes the expected terminal reward after one
 transition from a declared initial law over fully observed randomized Markov
@@ -47,10 +50,10 @@ rows are the policy mixture of the controlled rows), `next_state_law_actual`
 
 ```bash
 python3 -B -m permansson_app one-step-risk request.json --output /tmp/risk
-python3 -B -m permansson_app.proof.flow_emit request.json \
-  /tmp/risk/occupancy_receipt.json --output /tmp/permansson-flow-instance
-python3 -B -m permansson_app.proof.control_source_check --family flow \
-  request.json /tmp/risk/occupancy_receipt.json /tmp/permansson-flow-instance
+permansson-app lean-emit --family flow request.json /tmp/risk/occupancy_receipt.json \
+  --output /tmp/permansson-flow-instance
+permansson-app lean-recheck --family flow request.json /tmp/risk/occupancy_receipt.json \
+  --candidate /tmp/permansson-flow-instance
 lake env lean /tmp/permansson-flow-instance/ReifiedFlow.lean
 ```
 

@@ -1,7 +1,7 @@
 {
   "format": "Permansson.NextGuide.SourceCatalog.v2",
   "guide_path": "docs/reference/next-edition-candidate/README.md",
-  "guide_sha256": "395a89fd6aba9bf741136ce9fe5f311f817983e959f22bbc97d2a5018c502ded",
+  "guide_sha256": "470fd0377af5212b9ba77a2d03417354cf32e20e6e958b015cdd06caec2c0008",
   "historical_guide_sha256": "2ce83a40d69a9ab4122749dd47cc07546ded2882ceaaaeea24552d0380b7fd13",
   "retained_chapter_count": 46,
   "new_chapter_count": 8,
@@ -4657,7 +4657,7 @@
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     }
   ],
-  "manuscript_crosswalk_sha256": "53d4ccfc5a84ff57e62a216f61225a98a8fe9f7fd6599b3fca42ec41aefe8772",
+  "manuscript_crosswalk_sha256": "3b963633d00363a9dda3c7f99ca7c20256fe6e40e6af28b688cefb0fdf7754e1",
   "case_keys": [
     "original_45/X-01",
     "original_45/X-02",

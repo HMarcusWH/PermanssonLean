@@ -1,5 +1,8 @@
 # Frozen intervention menus — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_FOUNDATIONS.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** OPT-01 (D0 frozen-menu optimization),
 `feature/application-successor-full`, PR #115.
 The `frozen-menu` profile evaluates every *declared* α/U intervention of a
@@ -40,10 +43,10 @@ per member as an actual canonical path-law probability. Scope: shared literal
 reflection bound, ≤4 members, 1..6 transitions.
 
 ```bash
-python3 -B -m permansson_app.proof.menu_emit request.json receipt.json \
+permansson-app lean-emit --family menu request.json receipt.json \
   --output /tmp/permansson-menu-instance
-python3 -B -m permansson_app.proof.control_source_check --family menu \
-  request.json receipt.json /tmp/permansson-menu-instance
+permansson-app lean-recheck --family menu request.json receipt.json \
+  --candidate /tmp/permansson-menu-instance
 lake env lean /tmp/permansson-menu-instance/ReifiedMenu.lean
 ```
 

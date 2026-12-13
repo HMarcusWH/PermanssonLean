@@ -1,5 +1,12 @@
 # Generalized dynamics implementation crosswalk
 
+[Research chronology](README.md) · [Current unified map](../UNIFIED_INTEGRATION.md) · [Replay handoff](../operations/UNIFIED_INTEGRATION_HANDOFF.md)
+
+**Checkpoint:** the N00–N17 programme dated 8 December 2026. Its predecessor
+counts remain below. The later [I00–I30 unified integration](../UNIFIED_INTEGRATION.md#follow-the-implementation)
+and [composition chronology](../../research/post_v201/composition/README.md)
+provide the current source and execution routes.
+
 The December 8 work orders extend the research target and the staged application. The table gives reviewer entry points. The full import census, selected theorem-type fingerprints, focused test IDs, local and hosted evidence have separate records under `research/post_v201/next_integration`.
 
 | Work | Claim and receiving source | Executable scope or check |

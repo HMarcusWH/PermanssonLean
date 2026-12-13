@@ -1,5 +1,8 @@
 # Finite two-player protocols — numerical profile v1
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 **Source:** `PermanssonResearch/MultiAgent/FiniteProductProtocols.lean`
 (`FiniteProduct.Generator`, `actual_atom`, closed- and open-loop protocols),
 `FiniteProductTwo.lean` (binary reduction) and

@@ -14,7 +14,7 @@ property and comparison set before comparing results.
 | Discrete v0.1.8 core through Proposition 8.1 | [Formalization map](FORMALIZATION_MAP.md#completion-boundary) and [default Lean root](../PermanssonLean.lean). The scope excludes the specialized Appendix E material. |
 | Second-edition draft v2.0.1 | [Manuscript](../paper2/README.md), [section crosswalk](paper2/MATHEMATICAL_CROSSWALK.md) and [remaining obligations](paper2/RESIDUAL_STATUS.md). Use the edition's source pin for historical reproduction. |
 | Research after v2.0.1 | [Research root](../PermanssonResearch.lean), [generalized dynamics](research/GENERALIZED_DYNAMICS_CROSSWALK.md) and [uniqueness by object](research/UNIQUENESS_CROSSWALK.md). The research library is a separate Lake target. |
-| Unified integration in [PR #156](https://github.com/HMarcusWH/PermanssonLean/pull/156) | [Candidate chapters 32–37](UNIFIED_INTEGRATION.md#read-the-new-chapters), [reference volume G](reference/next-edition-candidate/unified_volume.md) and [qualification ledger](../research/post_v201/unified_integration/effective_status.v2.json). These are review materials. |
+| Unified integration through [PR #162](https://github.com/HMarcusWH/PermanssonLean/pull/162) | [Candidate chapters 32–37](UNIFIED_INTEGRATION.md#read-the-new-chapters), [reference volume G](reference/next-edition-candidate/unified_volume.md), [source status](../research/post_v201/unified_integration/effective_status.v2.json) and [separate replay lanes](../verification/research/README.md). These are review materials. |
 
 ## Follow a core proof
 
@@ -55,7 +55,12 @@ of **T + 1 states**, including the start. In the [Lean source](../PermanssonRese
 score in [0, 1] into its expectation, and `actual_effect` compares the baseline
 with an action replacement under matching feasibility. A mark must be a
 function of the joint state. Two actions can lead to identical states, so the
-state history alone may hide the realized action.
+state history alone may hide the realized action. C33's extension to finite
+signed rational scores uses singleton-indicator decomposition and linearity;
+the directly cited `actual_value`/`actual_effect` interface and the receiving
+subject retain their `[0,1]` hypotheses. The
+[candidate semantic-review route](../research/novelty/README.md) records that
+source correspondence separately from literal concordance.
 
 The [application walkthrough](APPLICATION_WALKTHROUGH.md) uses **two transitions** and
 three state marks. In the [three-step regression](../verification/research/test_equilibrium_path_v2.py),

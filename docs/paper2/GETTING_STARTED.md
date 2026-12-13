@@ -2,6 +2,12 @@
 
 [Current documentation](README.md) · [Publication hub](../../paper2/README.md) · [Verification](VERIFICATION.md)
 
+## Choose the edition first
+
+For the December review candidate, start at the [current integration map](../UNIFIED_INTEGRATION.md), [complete candidate manuscript/guide](../../paper2/next-edition-candidate/README.md), [editorial corrections](CANDIDATE_CORRECTIONS.md) and [semantic review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md). Its new exact-source replay follows the [single operational handoff](../operations/UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order), including [environment prerequisites](../operations/UNIFIED_INTEGRATION_HANDOFF.md#prepare-the-replay-environment).
+
+The instructions below reproduce the reviewed November v2.0.1 edition and its released 26-profile application scope. For the separate 20-profile, 47-example V2 candidate, use the [current application guide](../../apps/permansson/application-successor/docs/UNIFIED_INTEGRATION_V2.md). The native C10/C11 contracts remain separately versioned.
+
 ## Read without installing anything
 
 Open the [reviewed manuscript PDF](../../paper2/v2.0.1/Permansson_Regimes_v2_0_1_Reviewed_Manuscript_2026-11-20.pdf). Its 31 sections and appendices A–P form one paper. For a first pass, read sections 1, 3–6 and 31; then follow the part corresponding to the question you are studying.
@@ -71,4 +77,4 @@ Keep a change's scope explicit. A Markdown-only documentation PR follows the exi
 
 Before changing a mathematical claim, compare the paper statement, source declaration and all hypotheses. Document any semantic change through the appropriate mathematical review process. A renamed section or new link is not new proof or acceptance evidence. Changes to an edition's reviewed PDF/source need a new version and review record; preserve the preceding edition.
 
-Record the actual checked commit, commands, environment and outcomes in the appropriate review evidence. Detached current-head receipts belong outside the checkout. Use [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) for this edition's documentation implementation evidence.
+Record the actual checked commit, commands, environment and outcomes in the appropriate review evidence. Detached current-head receipts belong outside the checkout. Use [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) for the November edition's documentation implementation evidence and the [December documentation review](../DOCUMENTATION_REVIEW_2026-12-13.md) for the later repository audit. Current replay receipts are detached and retain their actual source identities.

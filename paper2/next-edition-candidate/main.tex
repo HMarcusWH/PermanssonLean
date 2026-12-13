@@ -31,6 +31,34 @@ The retained chapters and appendices reproduce the reviewed version 2.0.1 source
 \pagenumbering{roman}
 \phantomsection
 \input{abstract}
+\section*{Reading this candidate and its editorial notes}
+\addcontentsline{toc}{section}{Reading this candidate and its editorial notes}
+The 31 retained chapter files and 16 retained appendix files are byte-identical to the reviewed v2.0.1 source. Read them with the editorial notes listed below. These notes are written in this candidate's assembly source; they do not silently revise the retained edition or its 147 numbered items. Chapters 32--37 contribute 18 further numbered items. The guide's retained D06.4 parameter wording has a separate erratum in the candidate guide's opening notes.
+
+The linked candidate sources identify the mathematical implementation at commit \code{77e990cdd780df9a717ce207e7ad2ea90fe3c610}. The \href{https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/next-edition-candidate/indices/source_crosswalk.json}{living candidate source crosswalk} records exact file identities. Compiler execution and semantic review require their own records. Use the \href{https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/UNIFIED_INTEGRATION.md}{current chapter and evidence map}, \href{https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md}{current semantic review}, and \href{https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/UNIFIED_INTEGRATION_HANDOFF.md}{current replay handoff} for those changing records; these navigation links follow the repository's main branch.
+
+\begin{longtable}{L{.82\textwidth}r}
+\toprule
+Editorial note & Page \\
+\midrule
+\hyperref[corr:quasi]{Historical quasi-regime exclusion} & \pageref{corr:quasi} \\
+\hyperref[corr:scale]{Threshold-game scale} & \pageref{corr:scale} \\
+\hyperref[corr:zero-error]{Zero-error switch and convergence mode} & \pageref{corr:zero-error} \\
+\hyperref[corr:belief-weights]{Real belief weights and rational receipts} & \pageref{corr:belief-weights} \\
+\hyperref[corr:control-arithmetic]{Rational controlled transition rows} & \pageref{corr:control-arithmetic} \\
+\hyperref[corr:commitment]{Commitment chronology and finite-game data} & \pageref{corr:commitment} \\
+\hyperref[corr:legal-choice]{Least legal action needs a linear order} & \pageref{corr:legal-choice} \\
+\hyperref[corr:two-cycle]{Coordinate driver in the two-cycle} & \pageref{corr:two-cycle} \\
+\hyperref[corr:bernoulli]{Historical and one-step Bernoulli protocols} & \pageref{corr:bernoulli} \\
+\hyperref[corr:bm-grid]{Brown--MacKay grid and response convention} & \pageref{corr:bm-grid} \\
+\hyperref[corr:response-property]{Property used by the response calculation} & \pageref{corr:response-property} \\
+\hyperref[corr:quantizer]{Common quantizer image and different supports} & \pageref{corr:quantizer} \\
+\hyperref[corr:measurability]{Target-score measurability in output transport} & \pageref{corr:measurability} \\
+\hyperref[corr:cells]{Measurable cell assignment with repeated centers} & \pageref{corr:cells} \\
+\bottomrule
+\end{longtable}
+Chapter~\ref{C33} explicitly distinguishes the normalized $[0,1]$ formal receiver from the finite signed-score paper argument. This source-scope clarification changes no numbered proposition and adds no independent acceptance decision.
+\clearpage
 \tableofcontents
 \clearpage
 \pagenumbering{arabic}
@@ -40,7 +68,7 @@ The retained chapters and appendices reproduce the reviewed version 2.0.1 source
 \missinginput{sections/C03.tex}
 \missinginput{sections/C04.tex}
 
-\subsection*{Editorial note on the historical quasi-regime condition}
+\subsection*{Editorial note on the historical quasi-regime condition}\phantomsection\label{corr:quasi}
 Definition~\ref{def:C04-quasi} gives the finite-persistence certificate. In the earlier paper \citep[Section~4.4]{PRT2026}, the term \emph{quasi-regime} additionally excludes an Exact GR for the frozen specification. The formal predicate \code{IsQuasiRegime} records finite persistence alone. The exclusion therefore needs a separate argument when using the historical term. An unproved Exact GR claim does not establish its negation.
 
 The predicate \code{IsQSDCertifiedQuasiRegime} pairs region-wide finite persistence with the killed-kernel eigenmeasure condition in Definition~\ref{def:C04-QSD}. Both hold for the two-cycle in Example~\ref{ex:periodic-original}. It survives every finite horizon and the fair measure has eigenvalue one. Yet the same occupation specification gives an Exact GR, so the historical exclusion fails. Conversely, adding a third in-region state that exits immediately leaves the fair eigenmeasure on the cycle intact but defeats the region-wide one-step bound with zero tolerance, even if the basin contains only the two cycling states.
@@ -49,7 +77,7 @@ The predicate \code{IsQSDCertifiedQuasiRegime} pairs region-wide finite persiste
 \missinginput{sections/C05.tex}
 \missinginput{sections/C06.tex}
 
-\subsection*{Scale in the threshold game}
+\subsection*{Scale in the threshold game}\phantomsection\label{corr:scale}
 The spectral and withdrawal comparisons use total material scale. Set $\zeta(x)=x_1+x_2$ for $x\ne0$ and $\zeta(0)=1$. Both matrices preserve strict positivity from the stated starts, so the value at zero never affects either rate. The choice of scale matters. A constant positive scale would give rate zero under both policies.
 
 \partbreak{Occupation, classification and transition}
@@ -58,7 +86,7 @@ The spectral and withdrawal comparisons use total material scale. Set $\zeta(x)=
 \missinginput{sections/C09.tex}
 \missinginput{sections/C10.tex}
 
-\subsection*{The zero-error case of Theorem~\ref{thm:C10-switch}}
+\subsection*{The zero-error case of Theorem~\ref{thm:C10-switch}}\phantomsection\label{corr:zero-error}
 At $\eta=0$, entry into the target basin and permanent retention in its region occur almost surely. The joint conclusion that occupation also converges along almost every such path uses the almost-sure weak mode. In the in-probability mode, \eqref{eq:C10-inprob} instead gives vanishing deviation probabilities for each bounded continuous test. This alone does not establish a probability-one event of pathwise convergence.
 
 \partbreak{Constitutive structure and quantitative preservation}
@@ -72,7 +100,7 @@ At $\eta=0$, entry into the target basin and permanent retention in its region o
 \missinginput{sections/C17.tex}
 \missinginput{sections/C18.tex}
 
-\subsection*{Weights in the finite belief model}
+\subsection*{Weights in the finite belief model}\phantomsection\label{corr:belief-weights}
 The transition and observation distributions in this chapter may have real weights. The application receipts require rational input rows for exact arithmetic. Finiteness of the state and observation sets alone imposes no rationality condition.
 \SourceNote{See \code{Distribution} and \code{Model} in \code{PermanssonResearch/ReverseSolver/BeliefKernel.lean}.}
 
@@ -80,13 +108,13 @@ The transition and observation distributions in this chapter may have real weigh
 \missinginput{sections/C20.tex}
 \missinginput{sections/C21.tex}
 
-\subsection*{Arithmetic in Theorem~\ref{thm:C21-stationary-optimum}}
+\subsection*{Arithmetic in Theorem~\ref{thm:C21-stationary-optimum}}\phantomsection\label{corr:control-arithmetic}
 The rational enumeration assumes that every admissible controlled transition row is rational. Each deterministic stationary policy then chooses rational rows for its induced matrix, to which the exact class evaluator applies. A finite policy set guarantees attainment for real scores as well, but finiteness alone supplies no rational evaluator.
 \SourceNote{See \code{FiniteControlSystem} in \code{PermanssonResearch/ReverseSolver/ControlledKernel.lean}.}
 
 \missinginput{sections/C22.tex}
 
-\subsection*{Editorial correction to Example~\ref{ex:C22-commitment}}
+\subsection*{Editorial correction to Example~\ref{ex:C22-commitment}}\phantomsection\label{corr:commitment}
 The product formula applies to parameters fixed before either survival draw. It need not describe the law obtained by conditioning on a parameter pair selected during play. Write $B_t$ for the survival indicator at stage $t$. If $\theta_0=0$ and $\theta_1=B_0$, the event $(\theta_0,\theta_1)=(0,1)$ forces $B_0=1$, whereas the fixed pair $(0,1)$ gives first-stage survival probability $1/10$.
 
 The two values follow by conditioning in chronological order. Let $\mathcal H_1$ contain the complete history through the choice of $\theta_1$, before drawing $B_1$. Every allowed choice gives $\Pr(B_1=1\mid\mathcal H_1)\geq1/10$. Hence
@@ -113,7 +141,7 @@ The cited finite-game saddle theorem uses rational transition probabilities and 
 \missinginput{sections/C24.tex}
 \let\subsection\previewOriginalSubsection
 
-\subsection*{Choosing a legal action in Proposition~\ref{prop:C24-legal-fibre}}
+\subsection*{Choosing a legal action in Proposition~\ref{prop:C24-legal-fibre}}\phantomsection\label{corr:legal-choice}
 Nonemptiness of each intersection $F(k)$ suffices for a choice on the finite key space. To specify a least legal action, fix a linear order on the finite action set. A partial order alone may leave two legal actions incomparable, with neither below the other and no least member of their two-element set.
 
 \missinginput{sections/C25.tex}
@@ -121,10 +149,10 @@ Nonemptiness of each intersection $F(k)$ suffices for a choice on the finite key
 \missinginput{sections/C26.tex}
 \missinginput{sections/C27.tex}
 
-\subsection*{What the two-cycle reveals in Example~\ref{ex:periodic-original}}
+\subsection*{What the two-cycle reveals in Example~\ref{ex:periodic-original}}\phantomsection\label{corr:two-cycle}
 The displayed rule reads $S_t$. The resource interpretation reads $X_t$. These rules produce the same action on the diagonal $S_t=X_t$ but can respond differently after an intervention. From $(0,0)$ force $A_0=1$ once and keep both updates fixed. The next state is $(1,0)$. On release the rule $A_t=S_t$ chooses one and the rule $A_t=X_t$ chooses zero. The observed diagonal orbit alone cannot identify which coordinate drives the action.
 
-\subsection*{Editorial correction to Example~\ref{ex:bernoulli-factorization}}
+\subsection*{Editorial correction to Example~\ref{ex:bernoulli-factorization}}\phantomsection\label{corr:bernoulli}
 Read the retained caption as \emph{A one-step variant of the stochastic factorization witness}. The two factorizations come from Theorem~7.2 of the earlier paper. Theorem~7.3 there uses a different intervention and property \citep[Section~7.3]{PRT2026}. The distinction matters for the direction of the effect.
 
 Keep the same two models, both feasible actions, the global bit descriptor, the fair target and the whole two-point space as region, basin and comparison domain. Use counting measure, almost-sure weak occupation convergence and absolute distance on $[0,1]$. The baseline strong-law argument in Example~\ref{ex:bernoulli-factorization} applies. The historical action replacement sets the action to one in both models. Its property is
@@ -145,7 +173,7 @@ The signed change in B is thus $+1/2$ in the historical protocol and $-1/2$ in t
 \let\paragraph\previewOriginalParagraph
 \let\subsection\previewOriginalSubsection
 
-\paragraph{Scope of Proposition~\ref{prop:bm-exact}.}
+\paragraph{Scope of Proposition~\ref{prop:bm-exact}.}\phantomsection\label{corr:bm-grid}
 The unique trigger pair $(1.935,2.15)$ and compliance gap $63/160000$ apply to the stated grid and response convention, so a rounded continuous price pair cannot serve as the same certificate.
 
 \partbreak{Algorithms, evidence and research boundaries}
@@ -171,19 +199,19 @@ The unique trigger pair $(1.935,2.15)$ and compliance gap $63/160000$ apply to t
 \clearpage
 \missinginput{appendices/D_occupation.tex}
 
-\subsection*{The property in Proposition~\ref{prop:D-response}}
+\subsection*{The property in Proposition~\ref{prop:D-response}}\phantomsection\label{corr:response-property}
 Proposition~\ref{prop:D-sixstate} supplies the six-state baseline, region, basin and Boolean descriptor. The response calculation uses the additional property $\psi(Q)=Q(A_h)$ from \eqref{eq:C08-event}. The event $A_h$ means that the descriptor stays true from some finite time onward.
 
 \clearpage
 \missinginput{appendices/E_ergodic.tex}
 
-\subsection*{A common finite image in the quantizer argument}
+\subsection*{A common finite image in the quantizer argument}\phantomsection\label{corr:quantizer}
 Both quantized laws are carried by the common finite image of $q_k$. Their supports can differ at every finite horizon. For example, on the path $0,1,1,\ldots$ with the identity quantizer, the empirical mass at zero is $1/T$ while the target $\delta_1$ assigns it zero. Taking $D_k$ to be the diameter of the image suffices, since the unmatched mass can be transported within that image.
 
 \clearpage
 \missinginput{appendices/F_grammar.tex}
 \clearpage
-\subsection*{Editorial correction to the output bound in Theorem~\ref{thm:G:summable}}
+\subsection*{Editorial correction to the output bound in Theorem~\ref{thm:G:summable}}\phantomsection\label{corr:measurability}
 The final sentence requires every target score
 $\widetilde g_n\colon V_n\to[0,1]$ to be measurable for the declared $\sigma$-algebra on $V_n$ and the Borel sets of $[0,1]$. This permits integration against the output laws and the bounded-score total variation estimate. The preceding assertions about path scores and their expectation errors stand as written.
 
@@ -196,7 +224,7 @@ The target score $\widetilde g_1=\mathbf{1}_{(1/2,1]}$ is not measurable on $V_1
 \clearpage
 \missinginput{appendices/H_metric_occupation.tex}
 
-\subsection*{Measurable cells in Proposition~\ref{prop:H:cells}}
+\subsection*{Measurable cells in Proposition~\ref{prop:H:cells}}\phantomsection\label{corr:cells}
 Require the assignment $t$ to be measurable into the finite index set with its discrete $\sigma$-algebra. Then each cell $C_i=t^{-1}\{i\}$ is measurable. If two indices share a center, the map $T(y)=c_{t(y)}$ can be constant even when the choice between them is nonmeasurable. The least-index rule used above meets the stronger requirement by finite distance comparisons.
 
 \clearpage

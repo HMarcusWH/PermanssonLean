@@ -1,5 +1,7 @@
 # Lane C2 — finite recurrent communicating classes (draft PR #53)
 
+**Historical PR #53 record.** The DRAFT/review and conditional-source statements below describe their original stage. Use the [research chronology](research/README.md#historical-lane-records), [current proof routes](PROOF_GUIDE.md) and exact-source replay for later integrated results; this header does not replace an independent case decision.
+
 **Status: FORMAL SOURCE + SYNTHETIC MERGE CHECKS GREEN; PR REMAINS DRAFT FOR INDEPENDENT REVIEW.**
 This research-only workstream follows merged C1 PR #52. The frozen Permansson v0.1.8 core,
 `RegimeSpecification.target`, paper, applications, Lean/mathlib pin and

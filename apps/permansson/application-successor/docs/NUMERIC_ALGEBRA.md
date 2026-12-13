@@ -1,5 +1,8 @@
 # Rational real-algebra witnesses — numerical profile v1
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 **Source:** `PermanssonResearch/Specialized/SeamReduction.lean`,
 `ShellSchur.lean`, `SingularCompatibility.lean` and `GramSeparation.lean`.
 The numeric profile is a bounded exact-rational implementation; its Lean

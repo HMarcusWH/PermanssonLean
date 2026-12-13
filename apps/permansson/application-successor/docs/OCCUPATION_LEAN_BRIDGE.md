@@ -1,5 +1,8 @@
 # Finite recurrent-class occupation — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_FOUNDATIONS.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** ANA-02 (finite random occupation law),
 `feature/application-successor-full`, PR #115.
 `finite-occupation` computes the bottom recurrent classes of a finite α/P/U
@@ -53,10 +56,10 @@ literal reflection bound (≤2 strategic states, worlds and actions).
 
 ```bash
 python3 -B -m permansson_app finite-occupation model.json --output /tmp/occ
-python3 -B -m permansson_app.proof.occupation_emit model.json \
-  /tmp/occ/occupation_receipt.json --output /tmp/permansson-occupation-instance
-python3 -B -m permansson_app.proof.control_source_check --family occupation \
-  model.json /tmp/occ/occupation_receipt.json /tmp/permansson-occupation-instance
+permansson-app lean-emit --family occupation model.json /tmp/occ/occupation_receipt.json \
+  --output /tmp/permansson-occupation-instance
+permansson-app lean-recheck --family occupation model.json /tmp/occ/occupation_receipt.json \
+  --candidate /tmp/permansson-occupation-instance
 lake env lean /tmp/permansson-occupation-instance/ReifiedOccupation.lean
 ```
 

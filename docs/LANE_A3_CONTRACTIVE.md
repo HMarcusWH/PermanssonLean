@@ -1,5 +1,7 @@
 # A3 — Conditional dual invariant-law and margin robustness
 
+**Historical PR #73 scope.** The dual-only theorem and OPEN list below describe the October checkpoint. The [later-provider table](research/README.md#later-bounded-providers) links first-moment KR and invariant-law results with their additional topology, moment and contraction assumptions.
+
 **Branch:** `claude/zen-einstein-ub8zgr-a3` (PR #73, base `main` after E1/#71 merged). It
 reuses E1's Hahn-decomposition TV calculus for the bounded-diameter conversion.
 **Anchors:** A3.0–A3.5 in [V020_IMPLEMENTATION_INDEX.md](V020_IMPLEMENTATION_INDEX.md).

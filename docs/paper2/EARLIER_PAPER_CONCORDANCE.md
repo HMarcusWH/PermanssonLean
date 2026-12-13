@@ -6,6 +6,10 @@ This page renders the reviewed [earlier-paper written-obligations index](../../p
 
 The mathematical source is `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`; the manuscript is reviewed draft v2.0.1. An entry's source family and source section identify the earlier obligation. A linked current label is a reading destination in the reviewed manuscript, not a claim that every original hypothesis or unique historical clause has been independently reconciled. Full source content IDs and original completion-gate fields remain in the exact JSON record.
 
+## Later candidate and reconciliation records
+
+This concordance preserves the reviewed November index and its original unresolved fields. Later candidate chapters and editorial clarifications are routed through the [current integration map](../UNIFIED_INTEGRATION.md), [candidate correction index](CANDIDATE_CORRECTIONS.md) and [semantic-review supplement](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md). The [literal novelty catalog](../../research/novelty/statement_catalog.v2.json) and [primary-literature comparison register and eight open historical reconciliations](../../research/novelty/prior_art_comparison.md#historical-reconciliations) retain their own statement-specific open comparisons and historical reconciliation requirements. A newer chapter destination does not close an older unique-clause reconciliation by itself.
+
 ## What is complete and what remains open
 
 All 51 obligations and all 201 content entries have actual destinations. The preserved content dispositions are:
@@ -374,6 +378,8 @@ Each numbered requirement below is retained from the reviewed index. Its text de
 **Obligation disposition:** Substantive written family treatment.
 
 **Original scope boundary.** Resolve the historical prose-versus-provider witness mismatch for Theorem7.3 explicitly; do not rewrite the old receipt or silently substitute a different example.
+
+**Later candidate reading route.** The [existing C27 editorial note](CANDIDATE_CORRECTIONS.md#c27-is-already-explained-in-the-candidate) and [semantic-review supplement](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) spell out the two stochastic protocols and the separate deterministic witness. This supplies a precise reading destination while leaving the reviewed index and original receipt identities intact.
 
 | Requirement | Required content and written treatment | Status | Current manuscript labels |
 |---|---|---|---|

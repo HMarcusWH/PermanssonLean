@@ -1,5 +1,7 @@
 # X1 — same-world commons equilibrium incentives and learning
 
+**Historical October implementation record.** The development notes below retain the original branch and pending-run observations; the later accepted 17 October snapshot is recorded within this ledger. [Exact margins and behavioral-history providers](research/README.md#later-bounded-providers) add bounded source results while preserving the original exploratory comparison design and negative GR gates.
+
 This scoped implementation continues the committed `docs/handover/x1/` candidate
 from reference branch `claude/zen-einstein-ub8zgr-handover` at
 `87a2d57d627fc60872d24f08503b69309e692056`; that reference branch

@@ -1,50 +1,43 @@
 {
   "format": "Permansson.CandidateLayoutInspection.v2",
+  "review_date": "2026-12-13",
   "reviewer_kind": "ASSISTANT_LAYOUT_REVIEW_NOT_INDEPENDENT_ACCEPTANCE",
-  "method": "Every page rendered at 100 dpi and screened visually in 4 by 4 contact sheets. Selected pages inspected at full raster size. Identical previously inspected rasters reused only after SHA-256 comparison. Page references use one-based PDF indices.",
+  "method": "Manuscript: all 243 pages freshly screened in 16 contact sheets and 12 selected full-size rasters. Guide: all 205 pages screened in 13 contact sheets and 16 selected full-size rasters; after the final prefix correction, page 9 and contact 01 were inspected again, and all 204 other page rasters plus 12 other contact sheets were individually checked byte-identical to the inspected version. Page references use one-based physical PDF indices.",
   "limits": [
-    "Full-size review covers selected pages only. Small marks can escape a contact-sheet screen.",
-    "Mechanical checks cover fonts, links and physical page bounds. External destinations were not fetched.",
-    "The review covers layout and does not establish mathematical validity or independent acceptance."
+    "Contact sheets screen gross layout; they do not establish full-size inspection of every glyph.",
+    "Full-size review covers only the enumerated pages.",
+    "Mechanical checks cover fonts, PDF link destinations and physical page bounds; remote page contents were not fetched by the PDF audit.",
+    "This is assistant layout review, not independent mathematical acceptance or publication approval."
   ],
   "independent_review": null,
   "mathematical_correctness_certified": false,
   "publication_approved": false,
   "remaining_observed_layout_defects": [
-    "Guide pages 45, 91, 141 and 185 illustrate wide heading spacing or awkward word breaks in narrow columns. Guide page 116 contains one sentence. These remain legible.",
-    "Manuscript pages 36 and 169 each contain one short editorial note before a new part or appendix, leaving most of each page empty."
+    "Physical PDF pages 37 and 170 contain one short existing editorial note before a new part or appendix, leaving most of each page empty. Text remains legible.",
+    "Historical tables retain narrow equal-width columns, wrapped path/code identifiers, and some sparse continuation pages. Inspected full-size tables remain readable within margins; preserved body content was not edited."
   ],
   "manuscript": {
-    "pdf_sha256": "ad57a2046b581a6adcdb33c34c8c89317b7845b83e7404060d34fbe0e9e6205c",
-    "pages": 242,
+    "pdf_sha256": "9cd2aeafc633a040f0fe930835e8d7837d92ecfc8b25edc63864c13a779368f5",
+    "pages": 243,
     "all_pages_contact_sheet_inspected": true,
+    "all_pages_mechanically_rendered": true,
     "selected_full_size_pages": [
-      1,
-      2,
       3,
-      16,
-      24,
-      36,
-      52,
-      79,
-      89,
-      92,
-      93,
-      96,
-      102,
-      103,
-      115,
+      37,
+      97,
       116,
-      125,
-      169,
-      175,
-      181,
-      189,
-      242
+      117,
+      141,
+      170,
+      182,
+      190,
+      208,
+      239,
+      243
     ],
     "contact_sheets_inspected": [
       {
-        "sha256": "818d9606f0ae5a39b426eafacae67421ab7d6ff08ae19e0c5321d01d8fd2c749",
+        "sha256": "79d38e8e7d37952b0b00d62b9cc1d2e3997cd95f6588e7baef214865a98110db",
         "pages": [
           1,
           2,
@@ -65,7 +58,7 @@
         ]
       },
       {
-        "sha256": "2f877ab689ccdf9858a0b668ad0c653eea62b65757714b96a173fc3695142979",
+        "sha256": "cb48c67c970db625bf7e86c3be07c3ac146d35622964904d09d9f45952a3503a",
         "pages": [
           17,
           18,
@@ -86,7 +79,7 @@
         ]
       },
       {
-        "sha256": "378d94f74c8692ee187157a429aafb9ef885b51d631aae06d5ff1d84aa6063a3",
+        "sha256": "a7929e7aae75103c983df6b58825e6db1de5915c61f723eed7c671bc34918547",
         "pages": [
           33,
           34,
@@ -107,7 +100,7 @@
         ]
       },
       {
-        "sha256": "980ae084fcd4abd6806a5614a891a50d43436136fdc400c2a8c2d00e718bab1d",
+        "sha256": "db36077c2d97c2717bfadd0bbd0299dada5895de175982b3543d456a2ecde817",
         "pages": [
           49,
           50,
@@ -128,7 +121,7 @@
         ]
       },
       {
-        "sha256": "6a58033618e256f36ecc3ec88671a7e9780e52fc1eebe9e2adf19e8936985bda",
+        "sha256": "d0fea3a1bdcc638958ad2767f123ccca7b27fc5db226553768f9ffcee6b8b41a",
         "pages": [
           65,
           66,
@@ -149,7 +142,7 @@
         ]
       },
       {
-        "sha256": "09b9fa418644cc49bb801f8e266e550313311e6f9d3f11feed43ae4fc3897d33",
+        "sha256": "9219fa2c2b4acd62117ce70d600e9cdf68d3982ae76c587e5986f82b0b9b4fdc",
         "pages": [
           81,
           82,
@@ -170,7 +163,7 @@
         ]
       },
       {
-        "sha256": "ca8ae924f65eea19bb06e8350e9965784fd1ab11193e7bd9a014ba0714915c12",
+        "sha256": "96c856af20376f59326d3fb5f141f97e0ba68a4cec36635761e75140b11ebd0a",
         "pages": [
           97,
           98,
@@ -191,7 +184,7 @@
         ]
       },
       {
-        "sha256": "954efc23c1dfc055f44d5763e8d999e301817a7893b98b4ec36db470efd270e0",
+        "sha256": "6b2d9b4b8f66dc046eb4e2e97e30127c63c8498e2d3c8c3e6cd4cdb2920eefb2",
         "pages": [
           113,
           114,
@@ -212,7 +205,7 @@
         ]
       },
       {
-        "sha256": "5d009ce9b4314b2aa80bb0e796ce21284e795e8e703ced06e16b0ee0b07c610c",
+        "sha256": "5a053abac21e71f7819b65a49a4d244c42df725d6453b2096e1f5bbebaef0dc9",
         "pages": [
           129,
           130,
@@ -233,7 +226,7 @@
         ]
       },
       {
-        "sha256": "4262d7fac548cedc07d0ce8ed5f0fa9a4790f5443e3f445e1bb8fce1e7c07689",
+        "sha256": "59d71f220d58b4801e0752f94c3d97dd8a47e2d17cdc2ba52e33ac13435bbe3d",
         "pages": [
           145,
           146,
@@ -254,7 +247,7 @@
         ]
       },
       {
-        "sha256": "560703b4b2b97d163e117d4d37c88964ba97d94b070ac918fdf6b7fabc4df00f",
+        "sha256": "c28eb385ad2bc2919e8576757f1a2be0063932d15196fcf4d68acadf54696895",
         "pages": [
           161,
           162,
@@ -275,7 +268,7 @@
         ]
       },
       {
-        "sha256": "a9ed6b8c5a268f2ca7da6ae0593c2a503868be20f70f99ad77d3a9519dece8bb",
+        "sha256": "37bf2751f151cfbb59ff658ccd95dcc6428085c7aca24eac50979379087b931b",
         "pages": [
           177,
           178,
@@ -296,7 +289,7 @@
         ]
       },
       {
-        "sha256": "065cb34e82742068b2d5b4b33027728b19a974644848469b8134ccb598b7ea49",
+        "sha256": "cdbc8f58131adb3975888534c63eebe424412581025b68abc9375f4835c3a77d",
         "pages": [
           193,
           194,
@@ -317,7 +310,7 @@
         ]
       },
       {
-        "sha256": "14fddff72612dc68fc2c6abb0d06e30d18e95d128c1fe3ac9c31a5bb5985abe2",
+        "sha256": "02d1cf0e6196933498df15e1e50be69680a8177242a2804f3573c74cd0855c04",
         "pages": [
           209,
           210,
@@ -338,7 +331,7 @@
         ]
       },
       {
-        "sha256": "cfd6ee16d5c1a865e5eb6fd9020fd0b9ae6a4acd31037d8d8d450d5953e9362c",
+        "sha256": "c2de07987b1ab178963c0cab2d7715514bee57fa774313fbf1766982176f77bb",
         "pages": [
           225,
           226,
@@ -359,38 +352,41 @@
         ]
       },
       {
-        "sha256": "39843da2884fb9df4acaed5515bf0f459cc6ad268884820fa3e1701c8bbb091b",
+        "sha256": "3a6811a6ba7e67a5006b98f56491ec9cd609113b9d3584ebebc50126b6390b96",
         "pages": [
           241,
-          242
+          242,
+          243
         ]
       }
-    ],
-    "all_pages_mechanically_rendered": true
+    ]
   },
   "guide": {
-    "pdf_sha256": "41eb1691350fdc25b18c3411aca6dce0ae28a8c593d683e6c9ea90b4fcaad8a9",
-    "pages": 204,
+    "pdf_sha256": "40ed89c480879a7f0685719b79595ea56ea5c7dace17961026b7cb28f645e7d2",
+    "pages": 205,
     "all_pages_contact_sheet_inspected": true,
+    "all_pages_mechanically_rendered": true,
     "selected_full_size_pages": [
-      1,
       8,
-      45,
-      91,
-      115,
-      116,
-      130,
-      141,
-      157,
-      172,
-      185,
+      9,
+      68,
+      92,
+      124,
+      134,
+      173,
+      186,
+      194,
+      198,
       200,
+      201,
       202,
-      203
+      203,
+      204,
+      205
     ],
     "contact_sheets_inspected": [
       {
-        "sha256": "56554f3bf44c6d187b66199ea6df5eaa00e3f355170ad6793161838e01131bde",
+        "sha256": "6111ef1fa35a25b66f82cd062a088d714df76d8630ff46562e8d80655cbffd20",
         "pages": [
           1,
           2,
@@ -408,10 +404,11 @@
           14,
           15,
           16
-        ]
+        ],
+        "inspection": "FINAL_CONTACT_SHEET_DIRECT"
       },
       {
-        "sha256": "55387f32228e04c3ad32103c9ac7999b07dd6bdf86a95dd49d375db487e5dcc4",
+        "sha256": "787298351dbe3a4c977e544e5908474891bf6020fa84856781d3f0b1db43100c",
         "pages": [
           17,
           18,
@@ -429,10 +426,11 @@
           30,
           31,
           32
-        ]
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       },
       {
-        "sha256": "55c11020a267667ff983f83b89202caeccbf346094794cb7598858d93e325848",
+        "sha256": "9708c3e497bc772c190b03a48ef000e96d4d687a6487775782ad006afd06eda0",
         "pages": [
           33,
           34,
@@ -450,10 +448,11 @@
           46,
           47,
           48
-        ]
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       },
       {
-        "sha256": "c4ca5e6531ab072287fc84587d425be294fd129b064e0757998b240a44ed5cb7",
+        "sha256": "53b21a85b339bc216916afdb5d54aacea81b8118cd86555b06e7d713277af9ab",
         "pages": [
           49,
           50,
@@ -471,10 +470,11 @@
           62,
           63,
           64
-        ]
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       },
       {
-        "sha256": "40de3b55c17a22b6606a455ca6da3aa14fefcf52a90d47a69da1824754a1f541",
+        "sha256": "eef198a8ae4852083b6d6bf604cfd8c769c34afb766c7ca1eeebef4cfd7de897",
         "pages": [
           65,
           66,
@@ -492,10 +492,11 @@
           78,
           79,
           80
-        ]
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       },
       {
-        "sha256": "36eeed700d9b9999c88333cd244cf3ca1564ad9c0536cca847cfc3e4480267c9",
+        "sha256": "5e76f97613df64e5da629c9f172333a383c38af4d98a7d937070e5a4f82eec91",
         "pages": [
           81,
           82,
@@ -513,10 +514,11 @@
           94,
           95,
           96
-        ]
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       },
       {
-        "sha256": "bffea957e418ba03758daaecb4c043e932710f937ed9cc672f84c04310d0534e",
+        "sha256": "630db523100248486e5821036b151757260693a66cd809cf112aa64c74c7ec72",
         "pages": [
           97,
           98,
@@ -534,10 +536,11 @@
           110,
           111,
           112
-        ]
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       },
       {
-        "sha256": "96aefe6377ed0713f653b560bcf2e1e2bf51a9e43a8bbc1bf6e418fa2de3400c",
+        "sha256": "25088297aff98a35f1dc2b47fd5d947d2b9b2350d99ed9e23374cadd174efaab",
         "pages": [
           113,
           114,
@@ -555,10 +558,11 @@
           126,
           127,
           128
-        ]
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       },
       {
-        "sha256": "c85a7e12f4bd5657462b87a0d4b6067f896c933195d8b80421b5277ab2bdcc14",
+        "sha256": "effccb1bd257dbb0e727363e6deeec32ed5ff3ceaee87da913994888e9e5268b",
         "pages": [
           129,
           130,
@@ -576,10 +580,11 @@
           142,
           143,
           144
-        ]
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       },
       {
-        "sha256": "d42a9ae2b6f350fcda97dcea68c8fed95f50b2a6de14d6cc3a80471819c76566",
+        "sha256": "8855e8c540c93ddb60944c343cdad14549bd64a5c3dbcc72b38e0d78eda7ed7f",
         "pages": [
           145,
           146,
@@ -597,10 +602,11 @@
           158,
           159,
           160
-        ]
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       },
       {
-        "sha256": "668423a3bb3093b7fd3063bc5d3d77dfd4502346f602a90dd75aa657dbf5c122",
+        "sha256": "2737290e60d05ecaed1fbde0227090138d0e31aa68dbce94cc452781e36cb9bd",
         "pages": [
           161,
           162,
@@ -618,10 +624,11 @@
           174,
           175,
           176
-        ]
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       },
       {
-        "sha256": "a1a71bd95c0576767533382ba5c89e16acf6381fd0d6f23318150174d4cf6996",
+        "sha256": "2f82da4e7db13bc0c2d1019e7760ed9bcf1a7b8dcb62613cceee593cebbe6c8e",
         "pages": [
           177,
           178,
@@ -639,10 +646,11 @@
           190,
           191,
           192
-        ]
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       },
       {
-        "sha256": "b542358af60df0bddba19bba3d4b611a1294434cdce945b6da36c79c13268534",
+        "sha256": "295482bea53f9895769b412a50cf2bcebc3cf184b36af60ff3644e0981094196",
         "pages": [
           193,
           194,
@@ -655,10 +663,2450 @@
           201,
           202,
           203,
-          204
-        ]
+          204,
+          205
+        ],
+        "inspection": "BYTE_IDENTICAL_TO_DIRECTLY_INSPECTED_CONTACT_SHEET"
       }
     ],
-    "all_pages_mechanically_rendered": true
+    "inspection_provenance": {
+      "reviewer": "application_docs agent",
+      "review_date": "2026-12-13 Europe/Stockholm",
+      "status": "PASS",
+      "final_artifact": {
+        "path": "/tmp/permansson-publication-post162/guide-final-math/guide-1/guide.pdf",
+        "sha256": "40ed89c480879a7f0685719b79595ea56ea5c7dace17961026b7cb28f645e7d2",
+        "pages": 205
+      },
+      "original_review": {
+        "path": "/tmp/permansson-publication-post162/guide-visual-review.json",
+        "sha256": "8e16d27d4468ba82298d3da73dc89739c9d8d151b8a344404e2ffbfd7bc955fa",
+        "artifact_sha256": "ddd0538ae1f7129870d402a93fa8cceca046964d7ecf1d987f710885747bd08c",
+        "preserved_unchanged": true
+      },
+      "change_comparison": {
+        "supplied_comparison_path": "/tmp/permansson-publication-post162/guide-final-raster-comparison.json",
+        "independent_png_file_hash_comparison_performed": true,
+        "changed_pdf_pages": [
+          9
+        ],
+        "unchanged_pdf_pages": 204,
+        "changed_contact_sheets": [
+          1
+        ]
+      },
+      "new_visual_inspection": {
+        "full_pdf_pages": [
+          9
+        ],
+        "contact_sheets": [
+          1
+        ],
+        "resolution_dpi": 100,
+        "finding": "The D06.4 parameter and persistence inequality now render cleanly as mathematics; eta, kappa and the [0,1] interval are not split within tokens. No visible clipping, overlap, missing glyphs, or footer/table defects. The original minor typography finding is resolved."
+      },
+      "combined_coverage": {
+        "all_pages_seen_on_contact_sheets": 205,
+        "distinct_pdf_pages_seen_full_size": [
+          8,
+          9,
+          68,
+          92,
+          124,
+          134,
+          173,
+          186,
+          194,
+          198,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205
+        ],
+        "full_page_count": 16,
+        "reused_full_page_views": 15,
+        "new_full_page_views": 1,
+        "reused_contact_sheets": 12,
+        "new_contact_sheets": 1
+      },
+      "per_page_raster_evidence": [
+        {
+          "pdf_page": 1,
+          "printed_page": null,
+          "previous_png_sha256": "fa326986c4f24c4463a3e0342b3550434f223706b23a46f0634e0a1ee5ed1164",
+          "final_png_sha256": "fa326986c4f24c4463a3e0342b3550434f223706b23a46f0634e0a1ee5ed1164",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-001.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 2,
+          "printed_page": 1,
+          "previous_png_sha256": "775a578e1bd1426e80cc3d6a4c76b2d2f192f384beae2b3d3e168fb29b681ae1",
+          "final_png_sha256": "775a578e1bd1426e80cc3d6a4c76b2d2f192f384beae2b3d3e168fb29b681ae1",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-002.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 3,
+          "printed_page": 2,
+          "previous_png_sha256": "76b1697b3a26c9e522bb281b7f8c374f9cc68864205b3eb0500f7802d4ddb7bd",
+          "final_png_sha256": "76b1697b3a26c9e522bb281b7f8c374f9cc68864205b3eb0500f7802d4ddb7bd",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-003.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": 3,
+          "previous_png_sha256": "e5ca87fff5400f20593ad18f25510e203e59c5daa71071eaf1646a26ce075d6c",
+          "final_png_sha256": "e5ca87fff5400f20593ad18f25510e203e59c5daa71071eaf1646a26ce075d6c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-004.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": 4,
+          "previous_png_sha256": "bdb16b235e0a4d61a48da55955f96ab505b0af607724a0a2f8d46c2101d8a2a0",
+          "final_png_sha256": "bdb16b235e0a4d61a48da55955f96ab505b0af607724a0a2f8d46c2101d8a2a0",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-005.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": 5,
+          "previous_png_sha256": "6ed877587e54233178253d539bd4e4ca178ccca4b55c8a9dc6083ae6f5d1004d",
+          "final_png_sha256": "6ed877587e54233178253d539bd4e4ca178ccca4b55c8a9dc6083ae6f5d1004d",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-006.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": 6,
+          "previous_png_sha256": "c24777eb0782a77eff4c8eefd1de72f9641ff75b211cb13f9f4f7cdb8f63dfb9",
+          "final_png_sha256": "c24777eb0782a77eff4c8eefd1de72f9641ff75b211cb13f9f4f7cdb8f63dfb9",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-007.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": 7,
+          "previous_png_sha256": "271fd4d885ee78a18efb1a54a91667864eda7aa07a0cec366f5f675f50e308c0",
+          "final_png_sha256": "271fd4d885ee78a18efb1a54a91667864eda7aa07a0cec366f5f675f50e308c0",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-008.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": 8,
+          "previous_png_sha256": "0fa21ff5ed647e4d8008852d462ce29b77e8b6ed797f1f4cc915647c4cf09dc3",
+          "final_png_sha256": "ef9b65d139b13e1912559723a923d9e4ec9e7c5f191cef338757193ae2d072c2",
+          "byte_identical": false,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-009.png",
+          "coverage": "new_contact_sheet_and_full_page_visual_inspection"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": 9,
+          "previous_png_sha256": "e389bc5a510fee31651a102c52264b3eeace44088d7861453e332edd06f7ead1",
+          "final_png_sha256": "e389bc5a510fee31651a102c52264b3eeace44088d7861453e332edd06f7ead1",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-010.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": 10,
+          "previous_png_sha256": "8e9936bd95ba6d9bc68479676b89317f6d6dcd7a4547d66a7b2dd5bde19908b5",
+          "final_png_sha256": "8e9936bd95ba6d9bc68479676b89317f6d6dcd7a4547d66a7b2dd5bde19908b5",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-011.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": 11,
+          "previous_png_sha256": "a58066db51d12c14cc3c7504638830c05796d925fda5f67393d1c56f585fde40",
+          "final_png_sha256": "a58066db51d12c14cc3c7504638830c05796d925fda5f67393d1c56f585fde40",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-012.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": 12,
+          "previous_png_sha256": "9f9c26bf3668d0550857d3cf02bc126995ee9fa59a7915951d6780f8af6ce3ab",
+          "final_png_sha256": "9f9c26bf3668d0550857d3cf02bc126995ee9fa59a7915951d6780f8af6ce3ab",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-013.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": 13,
+          "previous_png_sha256": "93b300749948a1faaf60892860a5ec1f27a8b41d543fb1f39d39745f7902f5e6",
+          "final_png_sha256": "93b300749948a1faaf60892860a5ec1f27a8b41d543fb1f39d39745f7902f5e6",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-014.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": 14,
+          "previous_png_sha256": "8d7ff292558df5a22bd641a8dc7ebaa9d7c300022566dfaf3680929127ca717a",
+          "final_png_sha256": "8d7ff292558df5a22bd641a8dc7ebaa9d7c300022566dfaf3680929127ca717a",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-015.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": 15,
+          "previous_png_sha256": "3c61e319dcc0c8c45db7fceb467a21e86860870fb5c168c7811c441d848c683f",
+          "final_png_sha256": "3c61e319dcc0c8c45db7fceb467a21e86860870fb5c168c7811c441d848c683f",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-016.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": 16,
+          "previous_png_sha256": "692edfbd899ef48c967989358f259ab11f266f0151bd4665086110af05a789fd",
+          "final_png_sha256": "692edfbd899ef48c967989358f259ab11f266f0151bd4665086110af05a789fd",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-017.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 18,
+          "printed_page": 17,
+          "previous_png_sha256": "2cfe7941d4c666a981126d0d7f88dbdf05e48c96bac6c0342423ef62d3f73d27",
+          "final_png_sha256": "2cfe7941d4c666a981126d0d7f88dbdf05e48c96bac6c0342423ef62d3f73d27",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-018.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 19,
+          "printed_page": 18,
+          "previous_png_sha256": "ea57c2280762b9134a880bf9208c2881436bfab2c2b225a9271189d73cae5938",
+          "final_png_sha256": "ea57c2280762b9134a880bf9208c2881436bfab2c2b225a9271189d73cae5938",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-019.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 20,
+          "printed_page": 19,
+          "previous_png_sha256": "6c0af93b044de148216c23f55c4523b6dc006fd4d8ff8f34b083cff69d29148c",
+          "final_png_sha256": "6c0af93b044de148216c23f55c4523b6dc006fd4d8ff8f34b083cff69d29148c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-020.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": 20,
+          "previous_png_sha256": "a0cc30f54d86a186d7f78dd2b73c1f14a03cbf4d5b6d5676f25f70da65d22a05",
+          "final_png_sha256": "a0cc30f54d86a186d7f78dd2b73c1f14a03cbf4d5b6d5676f25f70da65d22a05",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-021.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 22,
+          "printed_page": 21,
+          "previous_png_sha256": "92db5d1fb43ff9c7c6040a3e506cb2c00aed225c0557dbff176a185b09801060",
+          "final_png_sha256": "92db5d1fb43ff9c7c6040a3e506cb2c00aed225c0557dbff176a185b09801060",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-022.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": 22,
+          "previous_png_sha256": "69fb23d04c65a5ecfc5b6fe8c6f92ce6f13622d77b4d618342185bff1d3e6f1c",
+          "final_png_sha256": "69fb23d04c65a5ecfc5b6fe8c6f92ce6f13622d77b4d618342185bff1d3e6f1c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-023.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 24,
+          "printed_page": 23,
+          "previous_png_sha256": "27f256881a528561216d3be06c73e54260886a83125307b7e5138e907ae0147f",
+          "final_png_sha256": "27f256881a528561216d3be06c73e54260886a83125307b7e5138e907ae0147f",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-024.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": 24,
+          "previous_png_sha256": "bdea05870be8857d2f63f32f29fa938b8ffaf74f6ac6adde2021f43d3a19170f",
+          "final_png_sha256": "bdea05870be8857d2f63f32f29fa938b8ffaf74f6ac6adde2021f43d3a19170f",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-025.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 26,
+          "printed_page": 25,
+          "previous_png_sha256": "f2db90af84f4cf1890ff67ca8ebd92bb76d34d79dce17e818fb7560282ae523c",
+          "final_png_sha256": "f2db90af84f4cf1890ff67ca8ebd92bb76d34d79dce17e818fb7560282ae523c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-026.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 27,
+          "printed_page": 26,
+          "previous_png_sha256": "dca5805e7b67aaae086366d053d06759d2b4a3065bfaccce7ece1c03ccf4f9a4",
+          "final_png_sha256": "dca5805e7b67aaae086366d053d06759d2b4a3065bfaccce7ece1c03ccf4f9a4",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-027.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": 27,
+          "previous_png_sha256": "30e6928ee098290641890c723baf6ca3e703c265be2fc09c72e62a1667d5b2d8",
+          "final_png_sha256": "30e6928ee098290641890c723baf6ca3e703c265be2fc09c72e62a1667d5b2d8",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-028.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 29,
+          "printed_page": 28,
+          "previous_png_sha256": "8112c6d34c7faa6e5a109e0ac8f8591f9b20c603ec7323bf9836474df95c25ef",
+          "final_png_sha256": "8112c6d34c7faa6e5a109e0ac8f8591f9b20c603ec7323bf9836474df95c25ef",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-029.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 30,
+          "printed_page": 29,
+          "previous_png_sha256": "c4e4229d7e804c8ffbc6c70009fab19112d9d63c72392337216c4d5f3a735f88",
+          "final_png_sha256": "c4e4229d7e804c8ffbc6c70009fab19112d9d63c72392337216c4d5f3a735f88",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-030.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 31,
+          "printed_page": 30,
+          "previous_png_sha256": "55f06a830dd86363a46c9f8250436b17aa9c39ed14ffce4d5459e7ee264f43cb",
+          "final_png_sha256": "55f06a830dd86363a46c9f8250436b17aa9c39ed14ffce4d5459e7ee264f43cb",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-031.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 32,
+          "printed_page": 31,
+          "previous_png_sha256": "d9265d7f23aceea598834f3ed2047fedc0397643cd622b2bd32510babaca8558",
+          "final_png_sha256": "d9265d7f23aceea598834f3ed2047fedc0397643cd622b2bd32510babaca8558",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-032.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 33,
+          "printed_page": 32,
+          "previous_png_sha256": "4ad36c99f19ac5dcde78c1f1a5269c3bcb7a801b778cee6ea04dc4ce8cf50254",
+          "final_png_sha256": "4ad36c99f19ac5dcde78c1f1a5269c3bcb7a801b778cee6ea04dc4ce8cf50254",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-033.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": 33,
+          "previous_png_sha256": "12c728533bc72cd5c339417ec0047b824134ace7fa4d5a1cbe09c7e48f011987",
+          "final_png_sha256": "12c728533bc72cd5c339417ec0047b824134ace7fa4d5a1cbe09c7e48f011987",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-034.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 35,
+          "printed_page": 34,
+          "previous_png_sha256": "ce1e306bc51c6101e428f0c6e9eabe7ad973e40e19f346afd77c2a2892a475d8",
+          "final_png_sha256": "ce1e306bc51c6101e428f0c6e9eabe7ad973e40e19f346afd77c2a2892a475d8",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-035.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": 35,
+          "previous_png_sha256": "c51eff92003a8d531aa4f52c4c5793e409c13323d2a07e52c0b3a509ef69b33d",
+          "final_png_sha256": "c51eff92003a8d531aa4f52c4c5793e409c13323d2a07e52c0b3a509ef69b33d",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-036.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": 36,
+          "previous_png_sha256": "0dd155a4f4c644c59a1c3c7293361da2b2a7f446b465443b1ff12eed0953987c",
+          "final_png_sha256": "0dd155a4f4c644c59a1c3c7293361da2b2a7f446b465443b1ff12eed0953987c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-037.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 38,
+          "printed_page": 37,
+          "previous_png_sha256": "2f8711e0b48f61d6645ec345008b1ea2fd82dca0afd41f19b3472c981667db94",
+          "final_png_sha256": "2f8711e0b48f61d6645ec345008b1ea2fd82dca0afd41f19b3472c981667db94",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-038.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 39,
+          "printed_page": 38,
+          "previous_png_sha256": "7222f324661a0cf1bb83fa2445f0561a555e59a00020926652d1e946a5816070",
+          "final_png_sha256": "7222f324661a0cf1bb83fa2445f0561a555e59a00020926652d1e946a5816070",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-039.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 40,
+          "printed_page": 39,
+          "previous_png_sha256": "463bb0fe4853743407bb322802cdf86bf1a893b4c0a52180693127dd931b0f2a",
+          "final_png_sha256": "463bb0fe4853743407bb322802cdf86bf1a893b4c0a52180693127dd931b0f2a",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-040.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": 40,
+          "previous_png_sha256": "a80bdc5e7391cf12a45a342b9e9a430d96154d91de289055929838099a9e52bf",
+          "final_png_sha256": "a80bdc5e7391cf12a45a342b9e9a430d96154d91de289055929838099a9e52bf",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-041.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 42,
+          "printed_page": 41,
+          "previous_png_sha256": "b0a7a52b196b4e025092068b1649407366ac01e0337ad05ec9bc956c4d3aa5b5",
+          "final_png_sha256": "b0a7a52b196b4e025092068b1649407366ac01e0337ad05ec9bc956c4d3aa5b5",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-042.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 43,
+          "printed_page": 42,
+          "previous_png_sha256": "696bbd3539ad93855da757ab3aa5a9b8df8cb141a36bcee5ab5dddc23f3e9b7f",
+          "final_png_sha256": "696bbd3539ad93855da757ab3aa5a9b8df8cb141a36bcee5ab5dddc23f3e9b7f",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-043.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 44,
+          "printed_page": 43,
+          "previous_png_sha256": "0d6205f8e2ff8882a2ec31976b0bd0f06fd509dcf71a1edde67bca10f0e53c11",
+          "final_png_sha256": "0d6205f8e2ff8882a2ec31976b0bd0f06fd509dcf71a1edde67bca10f0e53c11",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-044.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": 44,
+          "previous_png_sha256": "a9b8800acaa85d4b87c697e0037567be79dabbafcf6517a654dca2c85637f8a5",
+          "final_png_sha256": "a9b8800acaa85d4b87c697e0037567be79dabbafcf6517a654dca2c85637f8a5",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-045.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": 45,
+          "previous_png_sha256": "8b35b6b5e9b0bbb5e782dd1a0e8b58fae02879a5e39090815986dd42d4e39ae9",
+          "final_png_sha256": "8b35b6b5e9b0bbb5e782dd1a0e8b58fae02879a5e39090815986dd42d4e39ae9",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-046.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": 46,
+          "previous_png_sha256": "e73f649cd2a2f19c2f5951e6b2c607ac599a3951b6c0b5856564db31217905c1",
+          "final_png_sha256": "e73f649cd2a2f19c2f5951e6b2c607ac599a3951b6c0b5856564db31217905c1",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-047.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 48,
+          "printed_page": 47,
+          "previous_png_sha256": "5c0531a1dc02b119941f0daa49df7e1d99fbfb25c928feced50b311d682d9293",
+          "final_png_sha256": "5c0531a1dc02b119941f0daa49df7e1d99fbfb25c928feced50b311d682d9293",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-048.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 49,
+          "printed_page": 48,
+          "previous_png_sha256": "b7a8f30ab25bf852af14e991fb04299a93cf344769612e56f9a9d8ccafad2f78",
+          "final_png_sha256": "b7a8f30ab25bf852af14e991fb04299a93cf344769612e56f9a9d8ccafad2f78",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-049.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": 49,
+          "previous_png_sha256": "829a7f450fd983cce4dedfd3a826669e2c60a8464fc722685ed0cd406b16ae4b",
+          "final_png_sha256": "829a7f450fd983cce4dedfd3a826669e2c60a8464fc722685ed0cd406b16ae4b",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-050.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": 50,
+          "previous_png_sha256": "c3dfbfeea859d6470e21fc0f4ee5af84a063e284ae096f31e1609cd7a6107550",
+          "final_png_sha256": "c3dfbfeea859d6470e21fc0f4ee5af84a063e284ae096f31e1609cd7a6107550",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-051.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": 51,
+          "previous_png_sha256": "a4aede39f84712f31c2553b356514f255a59c4e516ac89b78661946b17350abe",
+          "final_png_sha256": "a4aede39f84712f31c2553b356514f255a59c4e516ac89b78661946b17350abe",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-052.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": 52,
+          "previous_png_sha256": "ee4296e729716db7a3f04f7a4f678f373717dd23fb54b0ea183b064baf5f05db",
+          "final_png_sha256": "ee4296e729716db7a3f04f7a4f678f373717dd23fb54b0ea183b064baf5f05db",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-053.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 54,
+          "printed_page": 53,
+          "previous_png_sha256": "3fac9f03ee98d53cc214e16b868fc2b46b0ca04ac9261edbaa12208b60eb18cc",
+          "final_png_sha256": "3fac9f03ee98d53cc214e16b868fc2b46b0ca04ac9261edbaa12208b60eb18cc",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-054.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": 54,
+          "previous_png_sha256": "fb8b32bd734e3f7a4bc8963baeaf6326e479b1302e4fb6958a131075bec8b583",
+          "final_png_sha256": "fb8b32bd734e3f7a4bc8963baeaf6326e479b1302e4fb6958a131075bec8b583",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-055.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 56,
+          "printed_page": 55,
+          "previous_png_sha256": "4c714b92ea74129c01d2bd05353eb9802a507b52b004e0a8dcf9179342345d7e",
+          "final_png_sha256": "4c714b92ea74129c01d2bd05353eb9802a507b52b004e0a8dcf9179342345d7e",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-056.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 57,
+          "printed_page": 56,
+          "previous_png_sha256": "770c2afa20f75f5479914ea9823d9ee67a943bfa9b7c0334a19ed5cf2a021c28",
+          "final_png_sha256": "770c2afa20f75f5479914ea9823d9ee67a943bfa9b7c0334a19ed5cf2a021c28",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-057.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 58,
+          "printed_page": 57,
+          "previous_png_sha256": "3527bcd96434d093a7647acb3c523fe76637644f4d31546a6320a67097e5e8be",
+          "final_png_sha256": "3527bcd96434d093a7647acb3c523fe76637644f4d31546a6320a67097e5e8be",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-058.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": 58,
+          "previous_png_sha256": "773f5719dd354cde781eedf59f90ccff6fbec5093c47e582aeba8b26ea9ceef5",
+          "final_png_sha256": "773f5719dd354cde781eedf59f90ccff6fbec5093c47e582aeba8b26ea9ceef5",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-059.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": 59,
+          "previous_png_sha256": "b6f819ad79f09d97fb19c821ed7264301f2227b3546ae7980b914e06e32d835a",
+          "final_png_sha256": "b6f819ad79f09d97fb19c821ed7264301f2227b3546ae7980b914e06e32d835a",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-060.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": 60,
+          "previous_png_sha256": "105f63ca60df6e06296c4c55b29acebecdfc242ed23749d9460fadb66dfc5061",
+          "final_png_sha256": "105f63ca60df6e06296c4c55b29acebecdfc242ed23749d9460fadb66dfc5061",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-061.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": 61,
+          "previous_png_sha256": "b65fdf2980a296ee4bddca821bfdf8ea394b4a2be483479f3f5afc1fc2de929c",
+          "final_png_sha256": "b65fdf2980a296ee4bddca821bfdf8ea394b4a2be483479f3f5afc1fc2de929c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-062.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": 62,
+          "previous_png_sha256": "f39a05d4e6c06d41d4528922dc32da84b5aa103ab3604904fcdced6631946f59",
+          "final_png_sha256": "f39a05d4e6c06d41d4528922dc32da84b5aa103ab3604904fcdced6631946f59",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-063.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": 63,
+          "previous_png_sha256": "adc0ec504fb6b85aadeb4bd5b66df03829fe641f1ff97bafcd3c1737d9774c77",
+          "final_png_sha256": "adc0ec504fb6b85aadeb4bd5b66df03829fe641f1ff97bafcd3c1737d9774c77",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-064.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": 64,
+          "previous_png_sha256": "924a75cbe35b6238a98bbd6661b896cf3ab8f1aa8b6fce4415878e6296176f32",
+          "final_png_sha256": "924a75cbe35b6238a98bbd6661b896cf3ab8f1aa8b6fce4415878e6296176f32",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-065.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": 65,
+          "previous_png_sha256": "8c00853017fbc25e7d94daa103bf7a4798cfba0ad55c4705d643a7530f31c051",
+          "final_png_sha256": "8c00853017fbc25e7d94daa103bf7a4798cfba0ad55c4705d643a7530f31c051",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-066.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 67,
+          "printed_page": 66,
+          "previous_png_sha256": "eca9c748046937f0ec61f84a72e7926bdc815595b48becda4e0cb3cc45f23a5c",
+          "final_png_sha256": "eca9c748046937f0ec61f84a72e7926bdc815595b48becda4e0cb3cc45f23a5c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-067.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 68,
+          "printed_page": 67,
+          "previous_png_sha256": "8ab418f533b848198dcfcc7c72fcb42e55696e6e26958a22256fc1c8ed4c363c",
+          "final_png_sha256": "8ab418f533b848198dcfcc7c72fcb42e55696e6e26958a22256fc1c8ed4c363c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-068.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": 68,
+          "previous_png_sha256": "52572bd170b0ea50d4f896a1d68563cc739b72496c714f2e1f435d9deb09e413",
+          "final_png_sha256": "52572bd170b0ea50d4f896a1d68563cc739b72496c714f2e1f435d9deb09e413",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-069.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 70,
+          "printed_page": 69,
+          "previous_png_sha256": "ad489072e546f2f599ebee690a956da8c0c9221325cf5518d790f6b1553db694",
+          "final_png_sha256": "ad489072e546f2f599ebee690a956da8c0c9221325cf5518d790f6b1553db694",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-070.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": 70,
+          "previous_png_sha256": "38f158f0be1c78eb544e9f5ffce353a8ebf896ecee08c277e2fdc016b0ad4246",
+          "final_png_sha256": "38f158f0be1c78eb544e9f5ffce353a8ebf896ecee08c277e2fdc016b0ad4246",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-071.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": 71,
+          "previous_png_sha256": "5ce745d05e513a448d44298f2f75f81a3513cfc9a01a4f42bc305c457a7c7c67",
+          "final_png_sha256": "5ce745d05e513a448d44298f2f75f81a3513cfc9a01a4f42bc305c457a7c7c67",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-072.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 73,
+          "printed_page": 72,
+          "previous_png_sha256": "837cd720daacb7be6329ec47b3e88202c73875843e542bf23336ae82a7d68f69",
+          "final_png_sha256": "837cd720daacb7be6329ec47b3e88202c73875843e542bf23336ae82a7d68f69",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-073.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": 73,
+          "previous_png_sha256": "d653005a69ca48889f0ef36ff93e4746442067bd55045986211ab6fee789ed0f",
+          "final_png_sha256": "d653005a69ca48889f0ef36ff93e4746442067bd55045986211ab6fee789ed0f",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-074.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": 74,
+          "previous_png_sha256": "c070dba1ea45b2df165c166457ef3cf2c6f12abc18711b6fd3667943dcde534c",
+          "final_png_sha256": "c070dba1ea45b2df165c166457ef3cf2c6f12abc18711b6fd3667943dcde534c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-075.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 76,
+          "printed_page": 75,
+          "previous_png_sha256": "69113c0007cad8a5f2072d77193578f4781ee55d1c89dbe23ae5a610bd3a04ce",
+          "final_png_sha256": "69113c0007cad8a5f2072d77193578f4781ee55d1c89dbe23ae5a610bd3a04ce",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-076.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": 76,
+          "previous_png_sha256": "8e4fdf61be4329aac5e12881f22ba1fffde7ac6990159ebbd87614169a113945",
+          "final_png_sha256": "8e4fdf61be4329aac5e12881f22ba1fffde7ac6990159ebbd87614169a113945",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-077.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": 77,
+          "previous_png_sha256": "a4de2f5076424bcb16a5b8283904d5d8cdd00cc9253501414d35dcf14fb50ce4",
+          "final_png_sha256": "a4de2f5076424bcb16a5b8283904d5d8cdd00cc9253501414d35dcf14fb50ce4",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-078.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": 78,
+          "previous_png_sha256": "8bd415f73f0c319cfb18a343ef33315f503091cd16b8447c175213bca32c0436",
+          "final_png_sha256": "8bd415f73f0c319cfb18a343ef33315f503091cd16b8447c175213bca32c0436",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-079.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 80,
+          "printed_page": 79,
+          "previous_png_sha256": "f06a0a133703bdef52acd18d61081d36871e893e873318cf5c33f87ace0b9ce8",
+          "final_png_sha256": "f06a0a133703bdef52acd18d61081d36871e893e873318cf5c33f87ace0b9ce8",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-080.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 81,
+          "printed_page": 80,
+          "previous_png_sha256": "f13e0cb49aea395a79489df96dc0afa3fd45f95b08e4dfc6a3934a105f9ea5bb",
+          "final_png_sha256": "f13e0cb49aea395a79489df96dc0afa3fd45f95b08e4dfc6a3934a105f9ea5bb",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-081.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 82,
+          "printed_page": 81,
+          "previous_png_sha256": "5060946b0effcd27669796cc8c032ab9fc98788f474d775032651a18071a45fc",
+          "final_png_sha256": "5060946b0effcd27669796cc8c032ab9fc98788f474d775032651a18071a45fc",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-082.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 83,
+          "printed_page": 82,
+          "previous_png_sha256": "a0265f06575cf091c9fce5512bf470f555df6b14755d51c2d307e5d59ee01e48",
+          "final_png_sha256": "a0265f06575cf091c9fce5512bf470f555df6b14755d51c2d307e5d59ee01e48",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-083.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 84,
+          "printed_page": 83,
+          "previous_png_sha256": "a669f8d80be658badeb008d4e492db95a0778e6b856b28ec050fdcd876337db9",
+          "final_png_sha256": "a669f8d80be658badeb008d4e492db95a0778e6b856b28ec050fdcd876337db9",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-084.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 85,
+          "printed_page": 84,
+          "previous_png_sha256": "4b771a0c0bb330cc65e943ad52a6305c53ec6cb366397bfa549ebe4bd0a4264d",
+          "final_png_sha256": "4b771a0c0bb330cc65e943ad52a6305c53ec6cb366397bfa549ebe4bd0a4264d",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-085.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 86,
+          "printed_page": 85,
+          "previous_png_sha256": "a5d3e24caa880f54991717fd96eaaa37ba72a0cf02c12e132772e00d142b0051",
+          "final_png_sha256": "a5d3e24caa880f54991717fd96eaaa37ba72a0cf02c12e132772e00d142b0051",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-086.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 87,
+          "printed_page": 86,
+          "previous_png_sha256": "aca2ba733ed0dbd0ce8e9b6509b3498f5585ffb01bc93a462d30832d19b9cd64",
+          "final_png_sha256": "aca2ba733ed0dbd0ce8e9b6509b3498f5585ffb01bc93a462d30832d19b9cd64",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-087.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 88,
+          "printed_page": 87,
+          "previous_png_sha256": "3a4c00d1608bee8af31250ad92db9b5b46f69c0e34c96a426e8e16dc949a9b86",
+          "final_png_sha256": "3a4c00d1608bee8af31250ad92db9b5b46f69c0e34c96a426e8e16dc949a9b86",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-088.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 89,
+          "printed_page": 88,
+          "previous_png_sha256": "aa23472e9d6c68241b9175eb12ab079be5ccf7543dcb9091ae7f0e8ebd7bc00a",
+          "final_png_sha256": "aa23472e9d6c68241b9175eb12ab079be5ccf7543dcb9091ae7f0e8ebd7bc00a",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-089.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 90,
+          "printed_page": 89,
+          "previous_png_sha256": "16b94d196322598d5e334f0fd551ec9a3f16eac157ef4e199427b04169eb5c62",
+          "final_png_sha256": "16b94d196322598d5e334f0fd551ec9a3f16eac157ef4e199427b04169eb5c62",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-090.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 91,
+          "printed_page": 90,
+          "previous_png_sha256": "4947efb06e5ff89ee4d12af54ade4b8e6f8c8cec83e39ef4e75fc74f9dd788c6",
+          "final_png_sha256": "4947efb06e5ff89ee4d12af54ade4b8e6f8c8cec83e39ef4e75fc74f9dd788c6",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-091.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 92,
+          "printed_page": 91,
+          "previous_png_sha256": "f3c81749f265a3ead21b336615325b8265b104c19fd7cf019c45d7d99de6c1ce",
+          "final_png_sha256": "f3c81749f265a3ead21b336615325b8265b104c19fd7cf019c45d7d99de6c1ce",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-092.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 93,
+          "printed_page": 92,
+          "previous_png_sha256": "26b653462aa586edfa9c57247d77660a98f7687d549439c36ef9fb6a412b09bf",
+          "final_png_sha256": "26b653462aa586edfa9c57247d77660a98f7687d549439c36ef9fb6a412b09bf",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-093.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 94,
+          "printed_page": 93,
+          "previous_png_sha256": "9a5fdaa9caad5def857197dc817d2cd8a0af57b122dcddd093e892a87e43ae09",
+          "final_png_sha256": "9a5fdaa9caad5def857197dc817d2cd8a0af57b122dcddd093e892a87e43ae09",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-094.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 95,
+          "printed_page": 94,
+          "previous_png_sha256": "2d9c1c47e88d6ce0b22a2d25b1ea163a984654651d9fabb524cdc19236b9d53e",
+          "final_png_sha256": "2d9c1c47e88d6ce0b22a2d25b1ea163a984654651d9fabb524cdc19236b9d53e",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-095.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 96,
+          "printed_page": 95,
+          "previous_png_sha256": "3500caed1faf9de7afc63e76f560c0d89a8696ff1aee0c9fb4a8019ac8423dd7",
+          "final_png_sha256": "3500caed1faf9de7afc63e76f560c0d89a8696ff1aee0c9fb4a8019ac8423dd7",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-096.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 97,
+          "printed_page": 96,
+          "previous_png_sha256": "4538ec6f9602b5df9655ff6a3075900b45cd7ee44ed4aa2177e027c2f50aae2a",
+          "final_png_sha256": "4538ec6f9602b5df9655ff6a3075900b45cd7ee44ed4aa2177e027c2f50aae2a",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-097.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 98,
+          "printed_page": 97,
+          "previous_png_sha256": "9681b5917d9a053f006f3c5ce91d84b94c2922d426197767a8c5283d39f4e826",
+          "final_png_sha256": "9681b5917d9a053f006f3c5ce91d84b94c2922d426197767a8c5283d39f4e826",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-098.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 99,
+          "printed_page": 98,
+          "previous_png_sha256": "e66f8b5e2648e19c047c5a584764c5281066c3e72d6695764656d5e3b9639b28",
+          "final_png_sha256": "e66f8b5e2648e19c047c5a584764c5281066c3e72d6695764656d5e3b9639b28",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-099.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 100,
+          "printed_page": 99,
+          "previous_png_sha256": "91a59e7e8dfea74dbc4ab0cc4d6b90177d4c03b506bfbf0cb9c375db59d6948f",
+          "final_png_sha256": "91a59e7e8dfea74dbc4ab0cc4d6b90177d4c03b506bfbf0cb9c375db59d6948f",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-100.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 101,
+          "printed_page": 100,
+          "previous_png_sha256": "37c516aa1076308202930d18ee43a4a1f4a5f611a5cd78693067ae56ac61862d",
+          "final_png_sha256": "37c516aa1076308202930d18ee43a4a1f4a5f611a5cd78693067ae56ac61862d",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-101.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 102,
+          "printed_page": 101,
+          "previous_png_sha256": "eaeb47dc95ba22faa681af35230db3bf84d0a18e64ce8740319c5a851a62b44a",
+          "final_png_sha256": "eaeb47dc95ba22faa681af35230db3bf84d0a18e64ce8740319c5a851a62b44a",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-102.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 103,
+          "printed_page": 102,
+          "previous_png_sha256": "2e6cf59649efdfca8baf949a7fa87439ccf1a21d00dfce129fde0f29191a4bca",
+          "final_png_sha256": "2e6cf59649efdfca8baf949a7fa87439ccf1a21d00dfce129fde0f29191a4bca",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-103.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 104,
+          "printed_page": 103,
+          "previous_png_sha256": "20b1cc907101f0bab14cfb47b36cf4412c2574f18ea7eecf8dd777c3dce2a747",
+          "final_png_sha256": "20b1cc907101f0bab14cfb47b36cf4412c2574f18ea7eecf8dd777c3dce2a747",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-104.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 105,
+          "printed_page": 104,
+          "previous_png_sha256": "7b4f6ab7eafa2e2efc38363cfe575bc0437e1ddcab4b73a6ad9abb38e79571e3",
+          "final_png_sha256": "7b4f6ab7eafa2e2efc38363cfe575bc0437e1ddcab4b73a6ad9abb38e79571e3",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-105.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 106,
+          "printed_page": 105,
+          "previous_png_sha256": "f93dc570d06769ef4024749b427172886472adb00fd6cc45ec2ec63f1efed28c",
+          "final_png_sha256": "f93dc570d06769ef4024749b427172886472adb00fd6cc45ec2ec63f1efed28c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-106.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 107,
+          "printed_page": 106,
+          "previous_png_sha256": "ab850e47d94ef7d9bd14a892c4befeb0d7333bc05b3d886ed69780d67bb447e6",
+          "final_png_sha256": "ab850e47d94ef7d9bd14a892c4befeb0d7333bc05b3d886ed69780d67bb447e6",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-107.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 108,
+          "printed_page": 107,
+          "previous_png_sha256": "67b55624bf49d3c860e3d749dd252737928379c4530513d8c02595124fd9d406",
+          "final_png_sha256": "67b55624bf49d3c860e3d749dd252737928379c4530513d8c02595124fd9d406",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-108.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 109,
+          "printed_page": 108,
+          "previous_png_sha256": "b6d7de0e0016b2b0096ea08c241c3aa7c03810754f508f1ce03a0f943a99844a",
+          "final_png_sha256": "b6d7de0e0016b2b0096ea08c241c3aa7c03810754f508f1ce03a0f943a99844a",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-109.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 110,
+          "printed_page": 109,
+          "previous_png_sha256": "0488acf546c2aecae4067643c13001ce7dbc14ceb6bf0b03a67b1bd22f637676",
+          "final_png_sha256": "0488acf546c2aecae4067643c13001ce7dbc14ceb6bf0b03a67b1bd22f637676",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-110.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 111,
+          "printed_page": 110,
+          "previous_png_sha256": "12ece73cc4d47529ffb3b27c086d85df3dcfabe5fefe95bc3351367a67fe8eb9",
+          "final_png_sha256": "12ece73cc4d47529ffb3b27c086d85df3dcfabe5fefe95bc3351367a67fe8eb9",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-111.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 112,
+          "printed_page": 111,
+          "previous_png_sha256": "3d5eff7b03296824b13eb0dbc602c754f8fe2243bd2d4688b0b315c759052848",
+          "final_png_sha256": "3d5eff7b03296824b13eb0dbc602c754f8fe2243bd2d4688b0b315c759052848",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-112.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 113,
+          "printed_page": 112,
+          "previous_png_sha256": "eaabc3e7393c062496269a7f56a281fe3b180b7a908db9d5c9179652be7a369b",
+          "final_png_sha256": "eaabc3e7393c062496269a7f56a281fe3b180b7a908db9d5c9179652be7a369b",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-113.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 114,
+          "printed_page": 113,
+          "previous_png_sha256": "2841869c85e132a9147d36bfedbf172f38e76d0c75da5a2da531df2e2b3f5b51",
+          "final_png_sha256": "2841869c85e132a9147d36bfedbf172f38e76d0c75da5a2da531df2e2b3f5b51",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-114.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 115,
+          "printed_page": 114,
+          "previous_png_sha256": "79768723a717b17ef360517c2c88bb673d7aaa630e2bf0cd4ae1b4138ba0c491",
+          "final_png_sha256": "79768723a717b17ef360517c2c88bb673d7aaa630e2bf0cd4ae1b4138ba0c491",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-115.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 116,
+          "printed_page": 115,
+          "previous_png_sha256": "07d53a2b1163933f7aba91c0878f106933ebda72e2331ca15a7f885dedfc75e7",
+          "final_png_sha256": "07d53a2b1163933f7aba91c0878f106933ebda72e2331ca15a7f885dedfc75e7",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-116.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 117,
+          "printed_page": 116,
+          "previous_png_sha256": "a024b7a9c2f35cef1914a98118c72148fcd1865a39034414ad26b68d9bf71fbe",
+          "final_png_sha256": "a024b7a9c2f35cef1914a98118c72148fcd1865a39034414ad26b68d9bf71fbe",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-117.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 118,
+          "printed_page": 117,
+          "previous_png_sha256": "02fd31463e9c7dedd3dfbc531f60a9bfe9eb7c81ebbe4ff3b573f941f942a928",
+          "final_png_sha256": "02fd31463e9c7dedd3dfbc531f60a9bfe9eb7c81ebbe4ff3b573f941f942a928",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-118.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 119,
+          "printed_page": 118,
+          "previous_png_sha256": "0e15a4afe42727658242333eedd2fbad72e61ffbbcddd97c6966edb7ce0b6110",
+          "final_png_sha256": "0e15a4afe42727658242333eedd2fbad72e61ffbbcddd97c6966edb7ce0b6110",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-119.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 120,
+          "printed_page": 119,
+          "previous_png_sha256": "7b0600b951f867e578aa763e270224209757176040cea565e0bc95545fcba9fd",
+          "final_png_sha256": "7b0600b951f867e578aa763e270224209757176040cea565e0bc95545fcba9fd",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-120.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 121,
+          "printed_page": 120,
+          "previous_png_sha256": "6397a04208a54c74c1baed3cff4ad3d7a04bb0af36d1c2ad513e6f843d31a62f",
+          "final_png_sha256": "6397a04208a54c74c1baed3cff4ad3d7a04bb0af36d1c2ad513e6f843d31a62f",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-121.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 122,
+          "printed_page": 121,
+          "previous_png_sha256": "4053bd3fb9463b43f37ea36be96f4b0b4ce5f0923394e32169c781614b1b7e7b",
+          "final_png_sha256": "4053bd3fb9463b43f37ea36be96f4b0b4ce5f0923394e32169c781614b1b7e7b",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-122.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 123,
+          "printed_page": 122,
+          "previous_png_sha256": "538c4df66f199d6afde730ca72e8bfa84889dc5b9f641aecd682866f0e2a22e6",
+          "final_png_sha256": "538c4df66f199d6afde730ca72e8bfa84889dc5b9f641aecd682866f0e2a22e6",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-123.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 124,
+          "printed_page": 123,
+          "previous_png_sha256": "2699971e0fba23d30680e7d67aeff3121652967c9fc2195b1b1784753f630468",
+          "final_png_sha256": "2699971e0fba23d30680e7d67aeff3121652967c9fc2195b1b1784753f630468",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-124.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 125,
+          "printed_page": 124,
+          "previous_png_sha256": "e15b9332ee3c680e75cd937c583815d6a6eb1d639a6784888cdceaff9c67c313",
+          "final_png_sha256": "e15b9332ee3c680e75cd937c583815d6a6eb1d639a6784888cdceaff9c67c313",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-125.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 126,
+          "printed_page": 125,
+          "previous_png_sha256": "f043d2539440aa3056e6225cc8015d05fa802fe43853e48d904754b2318431f1",
+          "final_png_sha256": "f043d2539440aa3056e6225cc8015d05fa802fe43853e48d904754b2318431f1",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-126.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 127,
+          "printed_page": 126,
+          "previous_png_sha256": "c1d6fce2618984a514989b0306e1475bf2679bf0c7d59b5a98a8263c7384a0f1",
+          "final_png_sha256": "c1d6fce2618984a514989b0306e1475bf2679bf0c7d59b5a98a8263c7384a0f1",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-127.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 128,
+          "printed_page": 127,
+          "previous_png_sha256": "a71dfdea704e079f4929a8492c9c874b3562ddfe7d1dbb616ceffb4342dc6c7b",
+          "final_png_sha256": "a71dfdea704e079f4929a8492c9c874b3562ddfe7d1dbb616ceffb4342dc6c7b",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-128.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 129,
+          "printed_page": 128,
+          "previous_png_sha256": "f1284efadbad1dc37ca0771a8075dcb3b44e9741a5df76bae8683015d95a97d0",
+          "final_png_sha256": "f1284efadbad1dc37ca0771a8075dcb3b44e9741a5df76bae8683015d95a97d0",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-129.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 130,
+          "printed_page": 129,
+          "previous_png_sha256": "f5879964003b8a22f8d64ca45c3f8f4cbb7ad3554cedbd7e3317110522833e19",
+          "final_png_sha256": "f5879964003b8a22f8d64ca45c3f8f4cbb7ad3554cedbd7e3317110522833e19",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-130.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 131,
+          "printed_page": 130,
+          "previous_png_sha256": "5e905f4f9a663a91a30b1ef03562acfac3aae1731387468f92a8f2c1a4ec52a1",
+          "final_png_sha256": "5e905f4f9a663a91a30b1ef03562acfac3aae1731387468f92a8f2c1a4ec52a1",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-131.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 132,
+          "printed_page": 131,
+          "previous_png_sha256": "52980d85561497f2c70989c742f0014014337beda5baf12ed6584d76c43da73a",
+          "final_png_sha256": "52980d85561497f2c70989c742f0014014337beda5baf12ed6584d76c43da73a",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-132.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 133,
+          "printed_page": 132,
+          "previous_png_sha256": "9ff5293987a8ed2268f4969b94b1d07c814fe60d94a8ceb460b90b8cc4add580",
+          "final_png_sha256": "9ff5293987a8ed2268f4969b94b1d07c814fe60d94a8ceb460b90b8cc4add580",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-133.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 134,
+          "printed_page": 133,
+          "previous_png_sha256": "1ed1390376ee1052910635a369715c3b55272b1b4d97104d53fb85308586cedb",
+          "final_png_sha256": "1ed1390376ee1052910635a369715c3b55272b1b4d97104d53fb85308586cedb",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-134.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 135,
+          "printed_page": 134,
+          "previous_png_sha256": "e6a8c2b7e1b893fe5f43fb20ab981cb90966e729125efa468cd081510e8b89ca",
+          "final_png_sha256": "e6a8c2b7e1b893fe5f43fb20ab981cb90966e729125efa468cd081510e8b89ca",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-135.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 136,
+          "printed_page": 135,
+          "previous_png_sha256": "570317092fb044decc1d0441d783ba23bf8c0bcf51146b274e0efed02f2ae21d",
+          "final_png_sha256": "570317092fb044decc1d0441d783ba23bf8c0bcf51146b274e0efed02f2ae21d",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-136.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 137,
+          "printed_page": 136,
+          "previous_png_sha256": "35a6dc23a0811205f26d1d608ddc0df3ba41739b6ff6c9bea2c668935110ecbb",
+          "final_png_sha256": "35a6dc23a0811205f26d1d608ddc0df3ba41739b6ff6c9bea2c668935110ecbb",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-137.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 138,
+          "printed_page": 137,
+          "previous_png_sha256": "6414d59e5f4fccf351945bf4f14fc884d399714bd13df123392eab4d8cfcbff5",
+          "final_png_sha256": "6414d59e5f4fccf351945bf4f14fc884d399714bd13df123392eab4d8cfcbff5",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-138.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 139,
+          "printed_page": 138,
+          "previous_png_sha256": "f3ef75a2651e0de0b5b53754294b85daa6e768d648d676e495784706130e5478",
+          "final_png_sha256": "f3ef75a2651e0de0b5b53754294b85daa6e768d648d676e495784706130e5478",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-139.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 140,
+          "printed_page": 139,
+          "previous_png_sha256": "50584be9f951687e5db5951d94d590f637bc18c09d07b7356a649673f3e7ae83",
+          "final_png_sha256": "50584be9f951687e5db5951d94d590f637bc18c09d07b7356a649673f3e7ae83",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-140.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 141,
+          "printed_page": 140,
+          "previous_png_sha256": "46ea506b2a2656663289140c9bfbd218f3d7b10ddc7a580c9411b7d7b483dc51",
+          "final_png_sha256": "46ea506b2a2656663289140c9bfbd218f3d7b10ddc7a580c9411b7d7b483dc51",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-141.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 142,
+          "printed_page": 141,
+          "previous_png_sha256": "83bb6903f8e54fac26eb8be89d08e6df62ed324ab314ddf3675ccec11ee9995a",
+          "final_png_sha256": "83bb6903f8e54fac26eb8be89d08e6df62ed324ab314ddf3675ccec11ee9995a",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-142.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 143,
+          "printed_page": 142,
+          "previous_png_sha256": "41d1d03a8c156e9550d9d23fc057a660b6ec30fc4ed618e8a7b7b4af6f055568",
+          "final_png_sha256": "41d1d03a8c156e9550d9d23fc057a660b6ec30fc4ed618e8a7b7b4af6f055568",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-143.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 144,
+          "printed_page": 143,
+          "previous_png_sha256": "09ca8cd81033e47c3483f8c427df3fd57acb4b0b9e5c3887bb60654a4d67baa2",
+          "final_png_sha256": "09ca8cd81033e47c3483f8c427df3fd57acb4b0b9e5c3887bb60654a4d67baa2",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-144.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 145,
+          "printed_page": 144,
+          "previous_png_sha256": "b7876f13db30fb240023c0fde765f9d17134216c9ecff12c9c01f8590e8c1cda",
+          "final_png_sha256": "b7876f13db30fb240023c0fde765f9d17134216c9ecff12c9c01f8590e8c1cda",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-145.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 146,
+          "printed_page": 145,
+          "previous_png_sha256": "d65e1bad9ee68090a79d27df59d046e3f6015fcc7cb9aaed45366bf9e3297955",
+          "final_png_sha256": "d65e1bad9ee68090a79d27df59d046e3f6015fcc7cb9aaed45366bf9e3297955",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-146.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 147,
+          "printed_page": 146,
+          "previous_png_sha256": "0a4003e42356e718836b7dd3d5f42e4b696b1f29cfdcd082f51d445bf696e307",
+          "final_png_sha256": "0a4003e42356e718836b7dd3d5f42e4b696b1f29cfdcd082f51d445bf696e307",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-147.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 148,
+          "printed_page": 147,
+          "previous_png_sha256": "34d44bc7d664e11afe5e7c4fb0a66a01db21da0bf753a94fd26b781fc255ed42",
+          "final_png_sha256": "34d44bc7d664e11afe5e7c4fb0a66a01db21da0bf753a94fd26b781fc255ed42",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-148.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 149,
+          "printed_page": 148,
+          "previous_png_sha256": "f1560e4f186b1f925ccba0ae89134088172370467dfbab2e3e5f4aa94b3afa9e",
+          "final_png_sha256": "f1560e4f186b1f925ccba0ae89134088172370467dfbab2e3e5f4aa94b3afa9e",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-149.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 150,
+          "printed_page": 149,
+          "previous_png_sha256": "c498631794189bad1286739c48fbdc617f03610e142b3faa63666fc818286568",
+          "final_png_sha256": "c498631794189bad1286739c48fbdc617f03610e142b3faa63666fc818286568",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-150.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 151,
+          "printed_page": 150,
+          "previous_png_sha256": "5ea37086b8da6dacd24aec6ff8668eb6156919df7c35ea46b1df704e05978f0c",
+          "final_png_sha256": "5ea37086b8da6dacd24aec6ff8668eb6156919df7c35ea46b1df704e05978f0c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-151.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 152,
+          "printed_page": 151,
+          "previous_png_sha256": "b7c8881c7a60255d2625efb2e8b744480d358941d88c9f11858797d7f9d0230b",
+          "final_png_sha256": "b7c8881c7a60255d2625efb2e8b744480d358941d88c9f11858797d7f9d0230b",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-152.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 153,
+          "printed_page": 152,
+          "previous_png_sha256": "f5475e78613d984f8a081e23df9da70a24a345a24ffc7826dc684e619a4a3623",
+          "final_png_sha256": "f5475e78613d984f8a081e23df9da70a24a345a24ffc7826dc684e619a4a3623",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-153.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 154,
+          "printed_page": 153,
+          "previous_png_sha256": "3c52d51016da0386e59dadc7493c87e302e0ca92f8ef9dfdb2d0633d3525d5da",
+          "final_png_sha256": "3c52d51016da0386e59dadc7493c87e302e0ca92f8ef9dfdb2d0633d3525d5da",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-154.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 155,
+          "printed_page": 154,
+          "previous_png_sha256": "738aa2e16190ea3f6e63b3f818e020a0e0a39972d5653af525090fd2784c65da",
+          "final_png_sha256": "738aa2e16190ea3f6e63b3f818e020a0e0a39972d5653af525090fd2784c65da",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-155.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 156,
+          "printed_page": 155,
+          "previous_png_sha256": "5e37d680b7cb20a0a5199aea5f6390c4278bef2d515d702b4f658d82cf3a326c",
+          "final_png_sha256": "5e37d680b7cb20a0a5199aea5f6390c4278bef2d515d702b4f658d82cf3a326c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-156.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 157,
+          "printed_page": 156,
+          "previous_png_sha256": "c250b98c06fd7e256e437fc5e660cf7dd8eae8f2cda9c46607491c296554337d",
+          "final_png_sha256": "c250b98c06fd7e256e437fc5e660cf7dd8eae8f2cda9c46607491c296554337d",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-157.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 158,
+          "printed_page": 157,
+          "previous_png_sha256": "337946269e36cd680322f95a43726c1fdd9e9447867b6f8f1ba03d832cc5f164",
+          "final_png_sha256": "337946269e36cd680322f95a43726c1fdd9e9447867b6f8f1ba03d832cc5f164",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-158.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 159,
+          "printed_page": 158,
+          "previous_png_sha256": "4e9ed6acfea67777882c668b83263bf6c1444e9ba4d106bd4ab9c10bbfa7ad79",
+          "final_png_sha256": "4e9ed6acfea67777882c668b83263bf6c1444e9ba4d106bd4ab9c10bbfa7ad79",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-159.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 160,
+          "printed_page": 159,
+          "previous_png_sha256": "9d8588c446e3b2f89ecb92cfaa607e44eed6b4a19aa6373e0a6200d7768b26c0",
+          "final_png_sha256": "9d8588c446e3b2f89ecb92cfaa607e44eed6b4a19aa6373e0a6200d7768b26c0",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-160.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 161,
+          "printed_page": 160,
+          "previous_png_sha256": "60798f0cfc57b6e01ad2736b7c8a002a2847abc61e244c489397a0c39bb1ce7c",
+          "final_png_sha256": "60798f0cfc57b6e01ad2736b7c8a002a2847abc61e244c489397a0c39bb1ce7c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-161.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 162,
+          "printed_page": 161,
+          "previous_png_sha256": "74c2c852ad4375d8c78d7e2c13976a09afce653238583888711066b8d95c4671",
+          "final_png_sha256": "74c2c852ad4375d8c78d7e2c13976a09afce653238583888711066b8d95c4671",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-162.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 163,
+          "printed_page": 162,
+          "previous_png_sha256": "245aded00c7c8ce8918a019dded7d1d6ee36a14847f6543298e1ec77e1a23178",
+          "final_png_sha256": "245aded00c7c8ce8918a019dded7d1d6ee36a14847f6543298e1ec77e1a23178",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-163.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 164,
+          "printed_page": 163,
+          "previous_png_sha256": "3560e5e8edc86362f9d80c9f4da817d8081180e6ba347d31ef4b6a6b922ae520",
+          "final_png_sha256": "3560e5e8edc86362f9d80c9f4da817d8081180e6ba347d31ef4b6a6b922ae520",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-164.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 165,
+          "printed_page": 164,
+          "previous_png_sha256": "ba0a5b77b88486d81fdb7b39323a1a4654f21af98fbafff4af3b1d6837fd322c",
+          "final_png_sha256": "ba0a5b77b88486d81fdb7b39323a1a4654f21af98fbafff4af3b1d6837fd322c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-165.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 166,
+          "printed_page": 165,
+          "previous_png_sha256": "1f16b07a3cfc0e560abace5a8605dcbf4bcde15e2b413335c8cd2687c7e77c99",
+          "final_png_sha256": "1f16b07a3cfc0e560abace5a8605dcbf4bcde15e2b413335c8cd2687c7e77c99",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-166.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 167,
+          "printed_page": 166,
+          "previous_png_sha256": "89463459789ae94aedb74272f824d16674a2ba1c8143e68593e752d40ff10246",
+          "final_png_sha256": "89463459789ae94aedb74272f824d16674a2ba1c8143e68593e752d40ff10246",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-167.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 168,
+          "printed_page": 167,
+          "previous_png_sha256": "b7bd61d1fa8ec373fcb81954738b796ec287193134daff8f94d3174235951054",
+          "final_png_sha256": "b7bd61d1fa8ec373fcb81954738b796ec287193134daff8f94d3174235951054",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-168.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 169,
+          "printed_page": 168,
+          "previous_png_sha256": "b64cc8a3d10bba13592e6d6801d4a0ad3926d16774469e48808c46ded99dd883",
+          "final_png_sha256": "b64cc8a3d10bba13592e6d6801d4a0ad3926d16774469e48808c46ded99dd883",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-169.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 170,
+          "printed_page": 169,
+          "previous_png_sha256": "29847110e3fc1b0732fff245fb2ede81d065d9e095e6a0dfe23bd8a9e817a340",
+          "final_png_sha256": "29847110e3fc1b0732fff245fb2ede81d065d9e095e6a0dfe23bd8a9e817a340",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-170.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 171,
+          "printed_page": 170,
+          "previous_png_sha256": "d63a1f0a14eb275522a25b6ff2dfa4641b2cdc529d1d75a26a3b60aaae32b6d9",
+          "final_png_sha256": "d63a1f0a14eb275522a25b6ff2dfa4641b2cdc529d1d75a26a3b60aaae32b6d9",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-171.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 172,
+          "printed_page": 171,
+          "previous_png_sha256": "4eeb63e381c1bcb20b4496a4c7d5cf4a3b85106b1b698216aa8faa6be9504ea4",
+          "final_png_sha256": "4eeb63e381c1bcb20b4496a4c7d5cf4a3b85106b1b698216aa8faa6be9504ea4",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-172.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 173,
+          "printed_page": 172,
+          "previous_png_sha256": "51528dba8b2d99254d02236d0784d961e553831adadae1d8984bda2519bb18eb",
+          "final_png_sha256": "51528dba8b2d99254d02236d0784d961e553831adadae1d8984bda2519bb18eb",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-173.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 174,
+          "printed_page": 173,
+          "previous_png_sha256": "c27f8e9c77fa3315222d9c6ec0762e1f6be462fcfebd389e487752981710fbd8",
+          "final_png_sha256": "c27f8e9c77fa3315222d9c6ec0762e1f6be462fcfebd389e487752981710fbd8",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-174.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 175,
+          "printed_page": 174,
+          "previous_png_sha256": "f45f1e06ddb6bb014873c5c4548f0d414fec3f6249575d5a16b052ba802731c8",
+          "final_png_sha256": "f45f1e06ddb6bb014873c5c4548f0d414fec3f6249575d5a16b052ba802731c8",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-175.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 176,
+          "printed_page": 175,
+          "previous_png_sha256": "c19ba6a7fc6ddf9fdc81fb63cae29eb4fc5422873a887fabb8d1663131754c6d",
+          "final_png_sha256": "c19ba6a7fc6ddf9fdc81fb63cae29eb4fc5422873a887fabb8d1663131754c6d",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-176.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 177,
+          "printed_page": 176,
+          "previous_png_sha256": "65fc21f788270872440c87c36ff28701f9f5d3d818dde28001ad06618d475af9",
+          "final_png_sha256": "65fc21f788270872440c87c36ff28701f9f5d3d818dde28001ad06618d475af9",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-177.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 178,
+          "printed_page": 177,
+          "previous_png_sha256": "c6ad514ff40cdf9736167b23a6c11c02e1994ffceb378ddd4bf5248e0a4faad0",
+          "final_png_sha256": "c6ad514ff40cdf9736167b23a6c11c02e1994ffceb378ddd4bf5248e0a4faad0",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-178.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 179,
+          "printed_page": 178,
+          "previous_png_sha256": "617a6d34b883c9eefac282b61e1f4b01c2cd5dabf87b5f51f08c6bd4f74359c5",
+          "final_png_sha256": "617a6d34b883c9eefac282b61e1f4b01c2cd5dabf87b5f51f08c6bd4f74359c5",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-179.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 180,
+          "printed_page": 179,
+          "previous_png_sha256": "6b2408c2c9ae1e396e9947bffaa408908ceb42f351be076b4ec6d96b25f4437b",
+          "final_png_sha256": "6b2408c2c9ae1e396e9947bffaa408908ceb42f351be076b4ec6d96b25f4437b",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-180.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 181,
+          "printed_page": 180,
+          "previous_png_sha256": "0b11ae3b2a22d30ec7433b94ddb8fe043494eef1d3931b84ff922f21eeebf991",
+          "final_png_sha256": "0b11ae3b2a22d30ec7433b94ddb8fe043494eef1d3931b84ff922f21eeebf991",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-181.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 182,
+          "printed_page": 181,
+          "previous_png_sha256": "90cb12077a59b871f58827eb2a5feb42221294e25ed0219a09c7bd7528d41c17",
+          "final_png_sha256": "90cb12077a59b871f58827eb2a5feb42221294e25ed0219a09c7bd7528d41c17",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-182.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 183,
+          "printed_page": 182,
+          "previous_png_sha256": "b7b0d7b672db08cbaaace32ecdd45e5ed0a4785b0c53f2f9cc5c6e758cd760d8",
+          "final_png_sha256": "b7b0d7b672db08cbaaace32ecdd45e5ed0a4785b0c53f2f9cc5c6e758cd760d8",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-183.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 184,
+          "printed_page": 183,
+          "previous_png_sha256": "7f2da4bb494cbc1f245842c18dbb378e59830da811a241bb6d57bf850013c45c",
+          "final_png_sha256": "7f2da4bb494cbc1f245842c18dbb378e59830da811a241bb6d57bf850013c45c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-184.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 185,
+          "printed_page": 184,
+          "previous_png_sha256": "57489225a859fe3a9914444cd0c1caa2a11cf7cb13c832fd7bd1936fa90512a2",
+          "final_png_sha256": "57489225a859fe3a9914444cd0c1caa2a11cf7cb13c832fd7bd1936fa90512a2",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-185.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 186,
+          "printed_page": 185,
+          "previous_png_sha256": "1dd5f758b0826f7480cbc84a8000b3633d338fe793539dab1e3e68cc93636f87",
+          "final_png_sha256": "1dd5f758b0826f7480cbc84a8000b3633d338fe793539dab1e3e68cc93636f87",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-186.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 187,
+          "printed_page": 186,
+          "previous_png_sha256": "19c2b419c94f3dea82b6f575745b6bdab069720974ebc15c66be800e4dae4d6e",
+          "final_png_sha256": "19c2b419c94f3dea82b6f575745b6bdab069720974ebc15c66be800e4dae4d6e",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-187.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 188,
+          "printed_page": 187,
+          "previous_png_sha256": "444d69306e35d1cb355931dbfaf17c493a83beac787991e07f663830e5afd493",
+          "final_png_sha256": "444d69306e35d1cb355931dbfaf17c493a83beac787991e07f663830e5afd493",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-188.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 189,
+          "printed_page": 188,
+          "previous_png_sha256": "b6b4f92a7fdcd25601707962005a87d9d8eb7e8e4562f77e6f462f54f2a12dae",
+          "final_png_sha256": "b6b4f92a7fdcd25601707962005a87d9d8eb7e8e4562f77e6f462f54f2a12dae",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-189.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 190,
+          "printed_page": 189,
+          "previous_png_sha256": "cf66ae0a25b19e2b14a65ca20063777b9e3dce658ca86b10eaf226beefac9ee3",
+          "final_png_sha256": "cf66ae0a25b19e2b14a65ca20063777b9e3dce658ca86b10eaf226beefac9ee3",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-190.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 191,
+          "printed_page": 190,
+          "previous_png_sha256": "f4b78f527739bec9b482f22b36c5be9dd63b6ee2fe0851a1aa857f234b947cb7",
+          "final_png_sha256": "f4b78f527739bec9b482f22b36c5be9dd63b6ee2fe0851a1aa857f234b947cb7",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-191.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 192,
+          "printed_page": 191,
+          "previous_png_sha256": "5520cdcef386a8d588e594cac56705384e939f4b5d636ba69416787036960fbc",
+          "final_png_sha256": "5520cdcef386a8d588e594cac56705384e939f4b5d636ba69416787036960fbc",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-192.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 193,
+          "printed_page": 192,
+          "previous_png_sha256": "8d3b24181690fa7355fce2ec197b66a887726b4751d59561f47f21c453086b7c",
+          "final_png_sha256": "8d3b24181690fa7355fce2ec197b66a887726b4751d59561f47f21c453086b7c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-193.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 194,
+          "printed_page": 193,
+          "previous_png_sha256": "cd4e3b6dd4a29b7a9d21ce76062ba0688ac53da8be56906e51f05888f4888c71",
+          "final_png_sha256": "cd4e3b6dd4a29b7a9d21ce76062ba0688ac53da8be56906e51f05888f4888c71",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-194.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 195,
+          "printed_page": 194,
+          "previous_png_sha256": "7d8407afa5a8f3a1ed0846e3172667452a42cbf49e03803e871c27ee5337fbd9",
+          "final_png_sha256": "7d8407afa5a8f3a1ed0846e3172667452a42cbf49e03803e871c27ee5337fbd9",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-195.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 196,
+          "printed_page": 195,
+          "previous_png_sha256": "23ffa35039f7cc3bade82917c282b3639b3acded1312c686ffc98be345d9f4da",
+          "final_png_sha256": "23ffa35039f7cc3bade82917c282b3639b3acded1312c686ffc98be345d9f4da",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-196.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 197,
+          "printed_page": 196,
+          "previous_png_sha256": "1374cc803fb3399238882af2b5bcf23b0518a846d8491d3adc80dddfa1c6ddc8",
+          "final_png_sha256": "1374cc803fb3399238882af2b5bcf23b0518a846d8491d3adc80dddfa1c6ddc8",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-197.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 198,
+          "printed_page": 197,
+          "previous_png_sha256": "ef9eed1ae9ffb604843ff142101249ff5265c132a16bef102a171200fca9ccb1",
+          "final_png_sha256": "ef9eed1ae9ffb604843ff142101249ff5265c132a16bef102a171200fca9ccb1",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-198.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 199,
+          "printed_page": 198,
+          "previous_png_sha256": "8a25fda77f3d96cc9fbf4c29bd0017c660d03ad8bf5319930ccc0db8f01dc80f",
+          "final_png_sha256": "8a25fda77f3d96cc9fbf4c29bd0017c660d03ad8bf5319930ccc0db8f01dc80f",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-199.png",
+          "coverage": "prior_contact_sheet_layout_inspection_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 200,
+          "printed_page": 199,
+          "previous_png_sha256": "3e341e46553ecd69605d56a8a903c5fba929744caac4c8277229b155fc646950",
+          "final_png_sha256": "3e341e46553ecd69605d56a8a903c5fba929744caac4c8277229b155fc646950",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-200.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 201,
+          "printed_page": 200,
+          "previous_png_sha256": "0179dfd76a11ec8fbd75075190693ea1f7e67ba989f6469e8c98e4e5d02cd26f",
+          "final_png_sha256": "0179dfd76a11ec8fbd75075190693ea1f7e67ba989f6469e8c98e4e5d02cd26f",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-201.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 202,
+          "printed_page": 201,
+          "previous_png_sha256": "0e9981b4fb24d4c54da22e587fedd62210c9c8aae7262d6685fb8e06c485e82e",
+          "final_png_sha256": "0e9981b4fb24d4c54da22e587fedd62210c9c8aae7262d6685fb8e06c485e82e",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-202.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 203,
+          "printed_page": 202,
+          "previous_png_sha256": "8c606754f009044c9e33d87bdda78ceb79ff870310aa3b231653564e64e9f045",
+          "final_png_sha256": "8c606754f009044c9e33d87bdda78ceb79ff870310aa3b231653564e64e9f045",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-203.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 204,
+          "printed_page": 203,
+          "previous_png_sha256": "8496452eb19cc5066a53b018e27bc53955e266eb7e64d0e4d7c4b6867b999960",
+          "final_png_sha256": "8496452eb19cc5066a53b018e27bc53955e266eb7e64d0e4d7c4b6867b999960",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-204.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        },
+        {
+          "pdf_page": 205,
+          "printed_page": 204,
+          "previous_png_sha256": "ee53aebc356724ae4045cc2ceccb03af649c6e993bd5c7775a26311e0ec705e1",
+          "final_png_sha256": "ee53aebc356724ae4045cc2ceccb03af649c6e993bd5c7775a26311e0ec705e1",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/page-205.png",
+          "coverage": "prior_full_page_visual_inspection_plus_contact_sheet_reused_via_identical_png"
+        }
+      ],
+      "contact_sheet_evidence": [
+        {
+          "sheet": 1,
+          "pdf_page_start": 1,
+          "pdf_page_end": 16,
+          "previous_png_sha256": "40f7d9a13ab98b5f62d97f803fef5237245c030c88261cea566be455e287ecc2",
+          "final_png_sha256": "6111ef1fa35a25b66f82cd062a088d714df76d8630ff46562e8d80655cbffd20",
+          "byte_identical": false,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-01.png",
+          "coverage": "new_visual_inspection"
+        },
+        {
+          "sheet": 2,
+          "pdf_page_start": 17,
+          "pdf_page_end": 32,
+          "previous_png_sha256": "787298351dbe3a4c977e544e5908474891bf6020fa84856781d3f0b1db43100c",
+          "final_png_sha256": "787298351dbe3a4c977e544e5908474891bf6020fa84856781d3f0b1db43100c",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-02.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        },
+        {
+          "sheet": 3,
+          "pdf_page_start": 33,
+          "pdf_page_end": 48,
+          "previous_png_sha256": "9708c3e497bc772c190b03a48ef000e96d4d687a6487775782ad006afd06eda0",
+          "final_png_sha256": "9708c3e497bc772c190b03a48ef000e96d4d687a6487775782ad006afd06eda0",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-03.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        },
+        {
+          "sheet": 4,
+          "pdf_page_start": 49,
+          "pdf_page_end": 64,
+          "previous_png_sha256": "53b21a85b339bc216916afdb5d54aacea81b8118cd86555b06e7d713277af9ab",
+          "final_png_sha256": "53b21a85b339bc216916afdb5d54aacea81b8118cd86555b06e7d713277af9ab",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-04.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        },
+        {
+          "sheet": 5,
+          "pdf_page_start": 65,
+          "pdf_page_end": 80,
+          "previous_png_sha256": "eef198a8ae4852083b6d6bf604cfd8c769c34afb766c7ca1eeebef4cfd7de897",
+          "final_png_sha256": "eef198a8ae4852083b6d6bf604cfd8c769c34afb766c7ca1eeebef4cfd7de897",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-05.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        },
+        {
+          "sheet": 6,
+          "pdf_page_start": 81,
+          "pdf_page_end": 96,
+          "previous_png_sha256": "5e76f97613df64e5da629c9f172333a383c38af4d98a7d937070e5a4f82eec91",
+          "final_png_sha256": "5e76f97613df64e5da629c9f172333a383c38af4d98a7d937070e5a4f82eec91",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-06.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        },
+        {
+          "sheet": 7,
+          "pdf_page_start": 97,
+          "pdf_page_end": 112,
+          "previous_png_sha256": "630db523100248486e5821036b151757260693a66cd809cf112aa64c74c7ec72",
+          "final_png_sha256": "630db523100248486e5821036b151757260693a66cd809cf112aa64c74c7ec72",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-07.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        },
+        {
+          "sheet": 8,
+          "pdf_page_start": 113,
+          "pdf_page_end": 128,
+          "previous_png_sha256": "25088297aff98a35f1dc2b47fd5d947d2b9b2350d99ed9e23374cadd174efaab",
+          "final_png_sha256": "25088297aff98a35f1dc2b47fd5d947d2b9b2350d99ed9e23374cadd174efaab",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-08.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        },
+        {
+          "sheet": 9,
+          "pdf_page_start": 129,
+          "pdf_page_end": 144,
+          "previous_png_sha256": "effccb1bd257dbb0e727363e6deeec32ed5ff3ceaee87da913994888e9e5268b",
+          "final_png_sha256": "effccb1bd257dbb0e727363e6deeec32ed5ff3ceaee87da913994888e9e5268b",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-09.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        },
+        {
+          "sheet": 10,
+          "pdf_page_start": 145,
+          "pdf_page_end": 160,
+          "previous_png_sha256": "8855e8c540c93ddb60944c343cdad14549bd64a5c3dbcc72b38e0d78eda7ed7f",
+          "final_png_sha256": "8855e8c540c93ddb60944c343cdad14549bd64a5c3dbcc72b38e0d78eda7ed7f",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-10.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        },
+        {
+          "sheet": 11,
+          "pdf_page_start": 161,
+          "pdf_page_end": 176,
+          "previous_png_sha256": "2737290e60d05ecaed1fbde0227090138d0e31aa68dbce94cc452781e36cb9bd",
+          "final_png_sha256": "2737290e60d05ecaed1fbde0227090138d0e31aa68dbce94cc452781e36cb9bd",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-11.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        },
+        {
+          "sheet": 12,
+          "pdf_page_start": 177,
+          "pdf_page_end": 192,
+          "previous_png_sha256": "2f82da4e7db13bc0c2d1019e7760ed9bcf1a7b8dcb62613cceee593cebbe6c8e",
+          "final_png_sha256": "2f82da4e7db13bc0c2d1019e7760ed9bcf1a7b8dcb62613cceee593cebbe6c8e",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-12.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        },
+        {
+          "sheet": 13,
+          "pdf_page_start": 193,
+          "pdf_page_end": 205,
+          "previous_png_sha256": "295482bea53f9895769b412a50cf2bcebc3cf184b36af60ff3644e0981094196",
+          "final_png_sha256": "295482bea53f9895769b412a50cf2bcebc3cf184b36af60ff3644e0981094196",
+          "byte_identical": true,
+          "final_path": "/tmp/permansson-publication-post162/audit-guide-final-math/contact-13.png",
+          "coverage": "prior_visual_inspection_reused_via_identical_png"
+        }
+      ],
+      "remaining_blocking_findings": [],
+      "observations": [
+        "Historical tables retain narrow equal-width columns, wrapped path/code identifiers, and some sparse continuation pages. Inspected full-size tables remain readable within margins; preserved body content was not edited."
+      ],
+      "limits": [
+        "Contact sheets establish a whole-document layout scan, not full-size reading of every glyph on all 205 pages.",
+        "Only the enumerated 16 full-page rasters were inspected at their supplied resolution.",
+        "This visual review does not certify mathematical correctness, independently verify all live URLs, or execute source/compiler/native/installed tests.",
+        "The publication agent separately supplied two-build byte equality, all-page mechanical rendering/font/link/overflow checks. This reviewer confirmed PDF SHA256/page count and inspected the enumerated images; those mechanical checks were not independently rerun."
+      ],
+      "repository_mutation": "None by this reviewer. PDF and repository files not changed or copied."
+    },
+    "previous_direct_inspection_record": {
+      "reviewer": "application_docs agent",
+      "review_date": "2026-12-13 Europe/Stockholm",
+      "skill_used": "pdf",
+      "artifact": {
+        "path": "/tmp/permansson-publication-post162/guide-final/guide-1/guide.pdf",
+        "sha256": "ddd0538ae1f7129870d402a93fa8cceca046964d7ecf1d987f710885747bd08c",
+        "pages": 205
+      },
+      "status": "PASS_WITH_NONBLOCKING_TYPOGRAPHIC_NOTE",
+      "review_scope": {
+        "contact_sheets": 13,
+        "all_pages_seen_as_thumbnails": 205,
+        "full_page_rasters": 16,
+        "prefix_pdf_pages": [
+          8,
+          9
+        ],
+        "volume_g_pdf_pages": [
+          200,
+          201,
+          202,
+          203,
+          204,
+          205
+        ],
+        "dense_historical_table_pdf_pages": [
+          68,
+          92,
+          124,
+          134,
+          173,
+          186,
+          194,
+          198
+        ]
+      },
+      "contact_sheets": [
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-01.png",
+          "sha256": "40f7d9a13ab98b5f62d97f803fef5237245c030c88261cea566be455e287ecc2",
+          "pdf_page_start": 1,
+          "pdf_page_end": 16,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-02.png",
+          "sha256": "787298351dbe3a4c977e544e5908474891bf6020fa84856781d3f0b1db43100c",
+          "pdf_page_start": 17,
+          "pdf_page_end": 32,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-03.png",
+          "sha256": "9708c3e497bc772c190b03a48ef000e96d4d687a6487775782ad006afd06eda0",
+          "pdf_page_start": 33,
+          "pdf_page_end": 48,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-04.png",
+          "sha256": "53b21a85b339bc216916afdb5d54aacea81b8118cd86555b06e7d713277af9ab",
+          "pdf_page_start": 49,
+          "pdf_page_end": 64,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-05.png",
+          "sha256": "eef198a8ae4852083b6d6bf604cfd8c769c34afb766c7ca1eeebef4cfd7de897",
+          "pdf_page_start": 65,
+          "pdf_page_end": 80,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-06.png",
+          "sha256": "5e76f97613df64e5da629c9f172333a383c38af4d98a7d937070e5a4f82eec91",
+          "pdf_page_start": 81,
+          "pdf_page_end": 96,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-07.png",
+          "sha256": "630db523100248486e5821036b151757260693a66cd809cf112aa64c74c7ec72",
+          "pdf_page_start": 97,
+          "pdf_page_end": 112,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-08.png",
+          "sha256": "25088297aff98a35f1dc2b47fd5d947d2b9b2350d99ed9e23374cadd174efaab",
+          "pdf_page_start": 113,
+          "pdf_page_end": 128,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-09.png",
+          "sha256": "effccb1bd257dbb0e727363e6deeec32ed5ff3ceaee87da913994888e9e5268b",
+          "pdf_page_start": 129,
+          "pdf_page_end": 144,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-10.png",
+          "sha256": "8855e8c540c93ddb60944c343cdad14549bd64a5c3dbcc72b38e0d78eda7ed7f",
+          "pdf_page_start": 145,
+          "pdf_page_end": 160,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-11.png",
+          "sha256": "2737290e60d05ecaed1fbde0227090138d0e31aa68dbce94cc452781e36cb9bd",
+          "pdf_page_start": 161,
+          "pdf_page_end": 176,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-12.png",
+          "sha256": "2f82da4e7db13bc0c2d1019e7760ed9bcf1a7b8dcb62613cceee593cebbe6c8e",
+          "pdf_page_start": 177,
+          "pdf_page_end": 192,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/contact-13.png",
+          "sha256": "295482bea53f9895769b412a50cf2bcebc3cf184b36af60ff3644e0981094196",
+          "pdf_page_start": 193,
+          "pdf_page_end": 205,
+          "image_dimensions": [
+            1280,
+            1840
+          ],
+          "inspection": "Visual contact-sheet layout inspection completed; page margins, gross clipping/overlap, section/page transitions and table shapes checked."
+        }
+      ],
+      "full_page_rasters": [
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-008.png",
+          "sha256": "271fd4d885ee78a18efb1a54a91667864eda7aa07a0cec366f5f675f50e308c0",
+          "pdf_page": 8,
+          "printed_page": 7,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-009.png",
+          "sha256": "0fa21ff5ed647e4d8008852d462ce29b77e8b6ed797f1f4cc915647c4cf09dc3",
+          "pdf_page": 9,
+          "printed_page": 8,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-068.png",
+          "sha256": "8ab418f533b848198dcfcc7c72fcb42e55696e6e26958a22256fc1c8ed4c363c",
+          "pdf_page": 68,
+          "printed_page": 67,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-092.png",
+          "sha256": "f3c81749f265a3ead21b336615325b8265b104c19fd7cf019c45d7d99de6c1ce",
+          "pdf_page": 92,
+          "printed_page": 91,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-124.png",
+          "sha256": "2699971e0fba23d30680e7d67aeff3121652967c9fc2195b1b1784753f630468",
+          "pdf_page": 124,
+          "printed_page": 123,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-134.png",
+          "sha256": "1ed1390376ee1052910635a369715c3b55272b1b4d97104d53fb85308586cedb",
+          "pdf_page": 134,
+          "printed_page": 133,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-173.png",
+          "sha256": "51528dba8b2d99254d02236d0784d961e553831adadae1d8984bda2519bb18eb",
+          "pdf_page": 173,
+          "printed_page": 172,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-186.png",
+          "sha256": "1dd5f758b0826f7480cbc84a8000b3633d338fe793539dab1e3e68cc93636f87",
+          "pdf_page": 186,
+          "printed_page": 185,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-194.png",
+          "sha256": "cd4e3b6dd4a29b7a9d21ce76062ba0688ac53da8be56906e51f05888f4888c71",
+          "pdf_page": 194,
+          "printed_page": 193,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-198.png",
+          "sha256": "ef9eed1ae9ffb604843ff142101249ff5265c132a16bef102a171200fca9ccb1",
+          "pdf_page": 198,
+          "printed_page": 197,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-200.png",
+          "sha256": "3e341e46553ecd69605d56a8a903c5fba929744caac4c8277229b155fc646950",
+          "pdf_page": 200,
+          "printed_page": 199,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-201.png",
+          "sha256": "0179dfd76a11ec8fbd75075190693ea1f7e67ba989f6469e8c98e4e5d02cd26f",
+          "pdf_page": 201,
+          "printed_page": 200,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-202.png",
+          "sha256": "0e9981b4fb24d4c54da22e587fedd62210c9c8aae7262d6685fb8e06c485e82e",
+          "pdf_page": 202,
+          "printed_page": 201,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-203.png",
+          "sha256": "8c606754f009044c9e33d87bdda78ceb79ff870310aa3b231653564e64e9f045",
+          "pdf_page": 203,
+          "printed_page": 202,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-204.png",
+          "sha256": "8496452eb19cc5066a53b018e27bc53955e266eb7e64d0e4d7c4b6867b999960",
+          "pdf_page": 204,
+          "printed_page": 203,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        },
+        {
+          "path": "/tmp/permansson-publication-post162/audit-guide-final/page-205.png",
+          "sha256": "ee53aebc356724ae4045cc2ceccb03af649c6e993bd5c7775a26311e0ec705e1",
+          "pdf_page": 205,
+          "printed_page": 204,
+          "image_dimensions": [
+            827,
+            1170
+          ],
+          "inspection": "Full provided page-raster inspection completed; visible typography, line/column wrapping, tables or math where present, and footer checked."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "none_blocking",
+          "description": "No visible clipping, text overlap, broken table boundaries, absent glyph boxes, or inconsistent footers found in inspected sheets and focused pages."
+        },
+        {
+          "severity": "minor_typographic",
+          "pdf_page": 9,
+          "printed_page": 8,
+          "location": "New D06.4 erratum, first sentence",
+          "description": "Inline-code eta breaks after e at the right margin with ta on the next line; inline [0, 1] also wraps. All text is visible and the meaning remains recoverable.",
+          "suggested_action": "If final rebuild remains open, use mathematical eta and interval notation or non-code prose in this editable prefix only. Publication agent notified."
+        },
+        {
+          "severity": "observation",
+          "description": "Historical tables retain narrow equal-width columns, wrapped path/code identifiers, and some sparse continuation pages. Inspected full-size tables remain readable within margins; preserved body content was not edited."
+        }
+      ],
+      "limits": [
+        "Contact sheets establish a whole-document layout scan, not full-size reading of every glyph on all 205 pages.",
+        "Only the enumerated 16 full-page rasters were inspected at their supplied resolution.",
+        "This visual review does not certify mathematical correctness, independently verify all live URLs, or execute source/compiler/native/installed tests.",
+        "The publication agent separately supplied two-build byte equality, all-page mechanical rendering/font/link/overflow checks. This reviewer confirmed PDF SHA256/page count and inspected the enumerated images; those mechanical checks were not independently rerun."
+      ],
+      "repository_mutation": "None. PDF and repository files not changed or copied."
+    }
   }
 }

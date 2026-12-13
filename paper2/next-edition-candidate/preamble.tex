@@ -105,4 +105,4 @@
 \newcommand{\partbreak}[1]{\clearpage\part{#1}}
 \newcommand{\missinginput}[1]{\IfFileExists{#1}{\input{#1}}{\PackageError{Permansson}{Missing manuscript section #1}{The complete manuscript cannot build with a missing section.}}}
 
-\newcommand{\candsrc}[2]{{\footnotesize\textsf{[candidate source: }\nolinkurl{#1}\textsf{; }\nolinkurl{#2}\textsf{; execution status in source catalog]}}}
+\newcommand{\candsrc}[2]{{\footnotesize\textsf{[candidate source: }\href{https://github.com/HMarcusWH/PermanssonLean/blob/77e990cdd780df9a717ce207e7ad2ea90fe3c610/#1}{\nolinkurl{#1}}\textsf{; }\nolinkurl{#2}\textsf{; source identity in candidate crosswalk]}}}

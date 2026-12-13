@@ -1,5 +1,44 @@
 # Unified integration handoff
 
+[Operations index](README.md) · [Current integration map](../UNIFIED_INTEGRATION.md) ·
+[Research index](../research/README.md) · [Verification lanes](../../verification/research/README.md)
+
+## Source identities and replay order
+
+PR [#162](https://github.com/HMarcusWH/PermanssonLean/pull/162) is merged at
+`77e990cdd780df9a717ce207e7ad2ea90fe3c610` (tree
+`282c13b4d31642a91fdb8d84c4a943af2896a02f`). Its ordered parents are base
+`b7627384f840f6a922423b8e8c1a69a7062c9566` and PR head
+`ac3bd899b018a4acb260a764d53213828c83c1ed`. A replay of this merge establishes
+observations about that merge only. A subsequent documentation PR must select
+its own final committed head **H** and tree. Its eventual real merge **M** is a
+third identity; it is unavailable before the merge.
+
+Use the following order for a new candidate:
+
+1. Prepare interpreters, the pinned Lean distribution, dependencies, historical
+   checkouts and detached output storage. Decide whether this is a warm local
+   technical replay or a separately instrumented cold workflow rehearsal.
+2. Finish all tracked documentation, source, catalogue and rendered-document
+   edits. Run writing generators and review their diffs before committing H.
+3. Build both Lean roots, check the source inventories, commit H and verify the
+   clean checkout. Freeze H only after the actual dependency objects exist.
+4. Execute the full source qualification, live foundation fixtures, installed
+   distribution matrix and historical declaration export against H. Keep their
+   different result predicates and scope limits; inspect the reports below.
+5. Retain reports, logs, digests and CI/PR evidence outside Git checkouts.
+   Linking detached evidence in PR discussion does not change H. Any further
+   tracked correction creates H2 and requires a new freeze and affected replay;
+   a receipt for H must never be relabelled as evidence for H2.
+6. After a later real merge, collect its genuine event identities and replay M
+   before a merged-source claim or case-review intake. Independent decisions
+   require actual reviewers; running these commands cannot create them.
+
+The original PR #154/#155 anchors, dated recovery notes and saved observations
+remain historical inputs. Their older draft or merge instructions are not
+current approval requirements. See the [recovery chronology](../../research/post_v201/unified_integration/README.md#recovery-chronology)
+and [observation index](../../research/post_v201/unified_integration/observations/README.md).
+
 ## Rehearsing the candidate
 
 In an isolated environment with the candidate wheel installed, run the
@@ -129,6 +168,42 @@ resources; cancellation and budget exhaustion prevent result publication. The
 final accounting snapshot is shared with the returned pipeline record, and
 all process cleanup precedes the externally visible commit operation.
 
+## Prepare the replay environment
+
+Run commands from the repository root unless a section explicitly uses an
+installed package outside it. Provision the exact toolchain in `lean-toolchain`
+and `lake-manifest.json`; select the real Lean 4.34 executable, rather than a
+mutable launcher. Use the same reviewed Python launcher and Lean distribution
+for the freeze and source replay. A virtual-environment launcher retains its
+own prefixes and configuration and must not silently become its base Python.
+
+Build both roots before freezing. With a selective Mathlib cache, ensure the
+pinned `Cli` package has actual built objects as well:
+
+```bash
+lake build Cli
+lake build PermanssonLean PermanssonResearch
+```
+
+Follow [setup](../GETTING_STARTED.md#setup) for dependency provisioning. The
+installed lane additionally needs real CPython 3.12 and 3.13 installations,
+offline `ensurepip`, the selected hash-locked wheelhouse, the build/test
+requirements and an exact PR #155 checkout. Its historical runner also needs
+the unchanged PR #154 source objects. Source test discovery is not dependency
+installation. The [legacy hosted preparation](#legacy-hosted-research-regression-dependency-preparation)
+describes its narrower environment helper.
+
+Choose a new evidence root outside **every Git checkout**, with sufficient disk
+space for both historical and candidate builds. Set `PY`, `PY312`, `PY313`,
+`COMPILER`, `COMPILER_SHA256`, `WHEELHOUSE` and `HIST155` to the verified absolute
+paths and compiler digest required by the commands below. Execute the compiler
+lanes sequentially when sharing a constrained host.
+
+A cold workflow budget must include provisioning, downloads and builds from
+the start of its measurement. A replay using prepared objects is a warm local
+observation. Neither this runbook nor a green budget-inspection command claims
+cold hosted feasibility; see [replay measurement](UNIFIED_REPLAY_BUDGET_V2.md).
+
 ## Refresh and freeze the source
 
 Finish implementation and document edits before selecting the scope. Stage all
@@ -141,6 +216,15 @@ python -B -m verification.research.novelty_catalog_v2 --write
 python -B -m verification.research.next_edition_concordance --write
 python -B -m verification.research.unified_scope_catalog_v2 --write
 python -B -m verification.research.unified_scope_catalog_v2
+```
+
+If rendered inputs changed, rebuild and inspect the [manuscript](../../paper2/next-edition-candidate/README.md)
+and [guide](../reference/next-edition-candidate/README.md) using their documented
+build commands now. Finish any semantic-review input-digest refresh after the
+concordance has its final bytes. Then refresh the publication and application
+inventories:
+
+```bash
 python -B paper2/next-edition-candidate/update_manifest.py --write
 python -B paper2/next-edition-candidate/update_manifest.py
 python -B apps/permansson/application-successor/scripts/inventory.py --write-current
@@ -153,32 +237,34 @@ links. Planned paths retain their dispositions. Upstream fixtures and locks
 require separate review if their pins change. The manifest's own digest belongs
 in the detached post-commit receipt because a file cannot include its own hash.
 
-Rebuild both documents when their rendered inputs change. Code-only changes
-require a refreshed publication source inventory; the manifest updater checks
-that the previously inspected rendered inputs and PDF bytes still agree.
-Commit the complete source before producing a qualification freeze. The new qualifier rejects a
+Code-only changes still require a refreshed publication source inventory;
+the manifest updater checks that the previously inspected rendered inputs and
+PDF bytes agree. Commit the complete source before producing a qualification
+freeze. The qualifier rejects a
 dirty checkout, hidden index flags, stale source/tree identity, missing methods
 and altered compiled dependencies. Supply the actual pinned Lean executable:
 
 ```bash
-EVIDENCE=$(mktemp -d)
+# Choose an external location; every child output below must be new.
+EVIDENCE=$(mktemp -d /tmp/permansson-evidence.XXXXXX)
 candidate_head=$(git rev-parse HEAD)
 candidate_tree=$(git rev-parse 'HEAD^{tree}')
-python -B -m verification.research.unified_integration_qualification freeze \
+"$PY" -B -m verification.research.unified_integration_qualification freeze \
   --head "$candidate_head" --tree "$candidate_tree" \
-  --compiler /absolute/path/to/pinned/lean \
+  --compiler "$COMPILER" \
   --output "$EVIDENCE/freeze"
-python -B -m verification.research.unified_integration_qualification run \
+"$PY" -B -m verification.research.unified_integration_qualification run \
   --frozen "$EVIDENCE/freeze/freeze.json" --phase all \
   --output "$EVIDENCE/run"
 ```
 
-Build both roots first. Ensure every pinned dependency has its actual object
-directory. With a selective Mathlib cache, run `lake build Cli` if that
-dependency was absent. Use the same verified Lean and Python installations
-for the freeze and replay. Read `qualification.json` even after a zero exit.
-Require the all-phase result, five passing observations, the exact selected
-methods and `local_complete=true`. External gates keep `release_complete=false`.
+Read `run/qualification.json` even after a zero exit. Require the exact H/tree,
+`phase="all"`, `local_complete=true` and exactly five `PASS` observations:
+`PermanssonLean`, `PermanssonResearch`, `kernel_types`, `research` and
+`application`. Check both exact method records, their logs and the control
+report digests. The CLI's zero exit and the general status
+`LOCAL_OBSERVATIONS_EXTERNAL_GATES_OUTSTANDING` alone do not prove completion.
+The report retains `release_complete=false`.
 
 The freeze compiles the changed theorem modules into a separate object tree,
 imports their actual declarations, records elaborated types and transitive
@@ -222,10 +308,24 @@ Keep the following two compiler checks separate.
   subject receipt records direct imported objects.
 - The [foundation replay](../../verification/research/math_foundation_replay_v2.py)
   checks eight specific fixtures with a positive instance, an exact-negation
-  witness and a semantic mutation. Run it separately from the repository root
-  with `python -B -m verification.research.math_foundation_replay_v2 --repo . --compiler "$COMPILER" --output "$OUT/foundation"`.
-  Check the source hashes for each claimed correspondence. Additional literal
-  semantic or transitive-closure claims require their own evidence.
+  witness and a semantic mutation: 24 actual compiler observations. Run it
+  separately from the repository root. Choose the timeout before starting;
+  the CLI accepts 1–1,800 seconds per source, with 300 as the default.
+
+```bash
+"$PY" -B -m verification.research.math_foundation_replay_v2 \
+  --repo . --compiler "$COMPILER" --timeout 300 \
+  --output "$EVIDENCE/foundation"
+```
+
+Require exit 0, `report.json.status="PASSED"`, all 24 source observations and
+all eight `case_classifications` with `accepted=true` and
+`status="SEMANTIC_REJECTION_OBSERVED"`. An infrastructure failure of a negative
+source does not satisfy semantic rejection. Bind the report and its source
+hashes to H in the detached evidence inventory: this report does not contain
+Git head/tree fields. Its dependency and import-closure flags do not claim a
+full independent rebuild. Additional literal semantic or transitive-closure
+claims require their own evidence.
 
 For diagnosing installed artifacts before the full historical and receiving
 proof gates are available, `verification.research.unified_installed_observation`
@@ -236,23 +336,30 @@ checkpointed with an explicit incomplete state. A terminated run cannot be
 reported as a completed suite. Its partial report cannot satisfy or replace
 the full qualifier below.
 
-The preserved `observations/resumed_d760aa11/` record is an actual 1,001-test
+The preserved [resumed d760aa11 observation](../../research/post_v201/unified_integration/observations/resumed_d760aa11/README.md)
+is an actual 1,001-test
 application source-suite pass at the preceding clean commit. It establishes
 that baseline result only; it neither diagnoses an earlier interrupted run nor
 qualifies later edits. New source needs a new committed identity and execution.
 
 ```bash
-python -B -m verification.research.unified_installed_qualification \
-  --repo /absolute/path/to/PermanssonLean \
-  --head "$candidate_head" --tree "$candidate_tree" \
-  --python /absolute/path/to/python3.12 \
-  --python /absolute/path/to/python3.13 \
-  --wheelhouse /absolute/path/to/locked-wheelhouse \
-  --historical-checkout /absolute/path/to/exact-PR155-checkout \
-  --compiler /absolute/path/to/pinned/lean \
-  --compiler-sha256 ACTUAL_COMPILER_SHA256 \
-  --output /absolute/external/path/installed-qualification
+"$PY" -B -m verification.research.unified_installed_qualification \
+  --repo . --head "$candidate_head" --tree "$candidate_tree" \
+  --python "$PY312" --python "$PY313" \
+  --wheelhouse "$WHEELHOUSE" --historical-checkout "$HIST155" \
+  --compiler "$COMPILER" --compiler-sha256 "$COMPILER_SHA256" \
+  --output "$EVIDENCE/installed"
 ```
+
+Require `installed/qualification.json` with the exact source H/tree and
+`status="SELECTED_NATIVE_INSTALLED_EXECUTED_FULL_RELEASE_BLOCKED"`. Inspect all
+four route/interpreter results, two repeat builds, two normalized-sdist builds,
+all literal-case comparisons and registered receiving records. Only the exact
+source-only skip and historical-version exclusion lists in the committed
+artifact policy are permitted; arbitrary skipped tests are not completion.
+`failure.json` or an interrupted directory is not a qualification report.
+The historical subrecord is local exact-anchor evidence, while
+`hosted_execution_authenticated` and the authority flags remain false.
 
 The historical PR154 runner belongs at commit
 `1c082cc9b96daa8f4746fa7cc98efe3bc76af961`, tree
@@ -279,7 +386,7 @@ actual clean provider HEAD/tree/blob identities and freezes input bytes.
 A preparation pass discovers policies without qualifying a tuple; an accepting
 pass must use those frozen policies and rerun the computations. Failed jobs
 retain their reasons, and an incomplete required portfolio exits nonzero. See
-`research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md`.
+the [operational compatibility driver](../../research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md).
 
 The cgroup controller provisions authentic CPU/memory/PID accounting and
 termination surfaces. The separate
@@ -301,10 +408,15 @@ The enclosing whole-run domain accounts for the trusted receiver, guards and
 all worker descendants together. The host reader's CPU and conservative peak
 RSS are additionally charged. Completion requires descendant quiescence and a
 final resource sample; all stages share cumulative output/work limits. These
-are implementation claims to be checked on the actual kernel. This host has no
-usable cgroup-v2 delegation, so no successful whole-run execution or backend
-admission is inferred from the focused tests. The default application does not
-invoke this candidate lane.
+are implementation claims to be checked on the actual kernel. The preserved
+[December 9 native observation](../../research/post_v201/qualification/native_observations_v2/2026-12-09-partial/README.md)
+records its host limitations; it does not determine the capabilities of a new
+host. Run the current preflight and retain actual kernel-suite results on the
+selected machine. The [backend review route](XCOMP_BACKEND_REVIEW_V2.md)
+requires all 13 static observations (12 main and one supplemental) and 18 dynamic
+observations, plus a separate current independent decision, before its S2
+candidate condition can pass. Provisioning or replay alone cannot manufacture
+that decision. The default application does not invoke this candidate lane.
 Provider distribution rights and FFBBP's constructive foundation policy retain
 their own recorded scope.
 
@@ -322,15 +434,29 @@ writes detached local execution evidence with hosted, review and release
 claims false. A parser-only transcript has no export authority. Run it with:
 
 ```bash
-python -B -m verification.research.historical_case_execution_v2 \
+"$PY" -B -m verification.research.historical_case_execution_v2 \
   --head "$candidate_head" --tree "$candidate_tree" \
-  --compiler /absolute/path/to/pinned/lean \
-  --compiler-sha256 ACTUAL_COMPILER_SHA256 \
+  --compiler "$COMPILER" --compiler-sha256 "$COMPILER_SHA256" \
   --output "$EVIDENCE/hist"
 ```
 
-The complete manuscript and guide are under `paper2/next-edition-candidate/`
-and `docs/reference/next-edition-candidate/`. Their publication manifest records
+Require `hist/report.json.status="LOCAL_KERNEL_EXPORT_OBSERVED_REVIEW_REQUIRED"`
+and `local_kernel_execution_observed=true`, the exact H/tree, 56 cases, 259
+required declarations, 137 freshly compiled owning modules and both `discovery`
+and `observed` export records. Verify the retained declarations, closure and
+log digests. `FAILED_OR_INTERRUPTED` and `RUNNING_INCOMPLETE` are incomplete;
+hosted execution, independent case acceptance and release remain false.
+The wider imports are pinned precompiled dependencies, not all freshly rebuilt.
+
+Use [historical case intake](HISTORICAL_CASE_REVIEW_V2.md) only with the real
+merged source and authentic PR/push artifacts it requires. A local H replay can
+prepare technical evidence but cannot stand in for the later merge or signed
+role decisions. XCOMP's [preparation and accepting passes](../../research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md#prepare-expected-policies-then-replay)
+are a separate provider lane and do not replace the live foundation replay.
+
+The complete [manuscript](../../paper2/next-edition-candidate/README.md) and
+[guide](../reference/next-edition-candidate/README.md) have a publication manifest
+that records
 the actual PDFs, source concordance, neutral numeric replays, reproducibility
 and the scope of visual inspection. Literature comparisons distinguish
 definitions, applications, established components and candidate advances;

@@ -1,5 +1,8 @@
 # Aggregate backend review for XCOMP candidates
 
+[Operations index](README.md) · [Compatibility policy](../../research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md) ·
+[Operational driver](../../research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md) · [Replay sequence](UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order)
+
 The eight aggregate routes each require current, independent backend review at S2.
 The public application remains single-worker. The operator can still collect
 qualification observations when the review is absent, and S2 stays blocked.

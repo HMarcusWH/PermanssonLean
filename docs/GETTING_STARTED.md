@@ -2,9 +2,18 @@
 
 [Repository home](../README.md) · [Documentation index](README.md) · [Glossary](GLOSSARY.md)
 
-Start with the application example below to try the reporting format. Lean is
-needed only for [building the proofs](#build-the-lean-proofs). Reading the
-[paper](../paper/README.md) needs neither Python nor Lean.
+Choose the interface that matches your task:
+
+| Task | Start with |
+|---|---|
+| Use the released numeric application | [0.2.0 installation and exact profiles](../apps/permansson/application-successor/README.md) |
+| Try the December candidate | [List or reproduce the 47 examples](APPLICATION_WALKTHROUGH.md#run-the-example-collection), then [inspect a receipt](APPLICATION_WALKTHROUGH.md#1-select-one-request) |
+| Validate a report against the original draft contract | Continue with setup and the application example below |
+| Inspect or reproduce proof source | [Proof guide](PROOF_GUIDE.md) and [checkout verification](VERIFYING_A_CHECKOUT.md) |
+
+Lean is needed for [building the proofs](#build-the-lean-proofs). Reading the
+[paper](../paper/README.md) needs neither Python nor Lean. Each application route
+states its own platform and dependency requirements.
 
 ## Setup
 
@@ -208,3 +217,19 @@ inspect specific declarations. The Python application examples are not new Lean 
 When reporting a problem, include the exact command, working directory, interpreter
 version, commit, exit code, and error output. Redact private evidence. Follow the
 [contribution guide](../CONTRIBUTING.md) for changes to the repository itself.
+
+## Fixture narratives
+
+Each original reporting fixture has a specification and an argument alongside
+its JSON record. These are preserved synthetic examples; expected-invalid
+records exercise rejection rather than asserting an empirical result.
+
+| Fixture | Specification | Argument |
+|---|---|---|
+| `exact_gr_minimal` | [Read](../application/examples/exact_gr_minimal/specification.md) | [Read](../application/examples/exact_gr_minimal/argument.md) |
+| `grounded_pr_minimal` | [Read](../application/examples/grounded_pr_minimal/specification.md) | [Read](../application/examples/grounded_pr_minimal/argument.md) |
+| `invalid_application_record` | [Read](../application/examples/invalid_application_record/specification.md) | [Read](../application/examples/invalid_application_record/argument.md) |
+| `invalid_posthoc_specification` | [Read](../application/examples/invalid_posthoc_specification/specification.md) | [Read](../application/examples/invalid_posthoc_specification/argument.md) |
+| `quasi_regime_minimal` | [Read](../application/examples/quasi_regime_minimal/specification.md) | [Read](../application/examples/quasi_regime_minimal/argument.md) |
+| `unresolved_identification` | [Read](../application/examples/unresolved_identification/specification.md) | [Read](../application/examples/unresolved_identification/argument.md) |
+| `valid_posthoc_exploratory` | [Read](../application/examples/valid_posthoc_exploratory/specification.md) | [Read](../application/examples/valid_posthoc_exploratory/argument.md) |

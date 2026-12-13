@@ -1,5 +1,8 @@
 # Admitted patch grammars — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_GRAMMAR_QUOTIENT.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** GRAM-01 (finite α/U patch grammar),
 `feature/application-successor-full`, PR #115.
 `finite-grammar` applies explicitly admitted blocks of declared α/U patches
@@ -45,10 +48,10 @@ bound, ≤8 blocks, horizon 0..6.
 
 ```bash
 python3 -B -m permansson_app finite-grammar request.json --output /tmp/g
-python3 -B -m permansson_app.proof.grammar_emit request.json \
-  /tmp/g/grammar_receipt.json --output /tmp/permansson-grammar-instance
-python3 -B -m permansson_app.proof.control_source_check --family grammar \
-  request.json /tmp/g/grammar_receipt.json /tmp/permansson-grammar-instance
+permansson-app lean-emit --family grammar request.json /tmp/g/grammar_receipt.json \
+  --output /tmp/permansson-grammar-instance
+permansson-app lean-recheck --family grammar request.json /tmp/g/grammar_receipt.json \
+  --candidate /tmp/permansson-grammar-instance
 lake env lean /tmp/permansson-grammar-instance/ReifiedGrammar.lean
 ```
 
