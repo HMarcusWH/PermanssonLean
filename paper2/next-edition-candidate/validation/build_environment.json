@@ -1,6 +1,6 @@
 {
   "format": "Permansson.DocumentBuildEnvironment.v2",
-  "recorded_date": "2026-12-09",
+  "recorded_date": "2026-12-12",
   "tools": {
     "pandoc": "pandoc 3.1.11.1",
     "latexmk": "Latexmk, John Collins, 11 Dec. 2024. Version 4.86",
@@ -17,19 +17,19 @@
   "local_tex_support_used": true,
   "tex_environment": {
     "TEXMF": "{/usr/share/texlive/texmf-dist,/usr/share/texmf}",
-    "TEXFORMATS": "/workspace/scratch/33099d706912/publication-work/tex-support",
-    "TEXFONTMAPS": "/workspace/scratch/33099d706912/publication-work/tex-support:"
+    "TEXFORMATS": "/tmp/permansson-publication-v2/tex-support",
+    "TEXFONTMAPS": "/tmp/permansson-publication-v2/tex-support:"
   },
   "local_support_files": [
     {
       "name": "pdflatex.fmt",
-      "sha256": "4dc4f4052d75a4ce6fe2c53c6cc3078bdc8d6b8242516a35791da71492beba1e",
-      "bytes": 1927141
+      "sha256": "f7b2e57a01f21514a0406e0d300ab1bdfc26a278c0c2658f6dee71bb254dab8a",
+      "bytes": 1927142
     },
     {
       "name": "xelatex.fmt",
-      "sha256": "76d3b08d1701a631ce7843b26a3528c91ead89ab2b6447b16cea13577a88ef6e",
-      "bytes": 4095372
+      "sha256": "a947ad6dc6638061800c69b0ef55e8a7061eb23b229e6df59f3ae4b86eb920a0",
+      "bytes": 4095384
     },
     {
       "name": "pdftex.map",
@@ -47,12 +47,24 @@
     },
     "font_map": "Installed Latin Modern maps, installed AMS maps and pdftex35.map, first entry per font key (1270 entries)."
   },
-  "final_tex_warning_count": 0,
+  "final_tex_warning_count": 2,
   "build_wrapper_warnings": [
-    "The first TeX passes requested normal reference and table-width reruns; final TeX logs have no warnings.",
-    "xdvipdfmx ignored unused Bookman/Courier map entries and reported missing kanjix.map. All fonts used by the final PDFs are embedded; no missing-glyph or page-overflow finding remains."
+    "Each final manuscript TeX log contains one pdfTeX warning about the unused New entry from line 1108 of pdftex.map. The two guide TeX logs contain no warnings.",
+    "Earlier passes requested reference and table reruns. The guide driver reported Bookman and Courier map entries and an unavailable kanjix.map. The final PDFs embed every referenced font.",
+    "No missing characters, overflow or unresolved references were reported by the final layout checks."
   ],
-  "reproducibility_scope": "Two clean builds per document in the recorded environment. Cross-platform or cross-tool-version byte identity is not asserted.",
+  "reproducibility_scope": "Two clean builds per document in the recorded environment. The compiler-generated logs retain their exact whitespace. Cross-platform or cross-version byte identity is untested.",
   "mathematical_acceptance_inferred": false,
-  "publication_approved": false
+  "publication_approved": false,
+  "final_tex_warnings_by_attempt": {
+    "manuscript": [
+      1,
+      1
+    ],
+    "guide": [
+      0,
+      0
+    ]
+  },
+  "final_layout_warning_count": 0
 }

@@ -24,6 +24,8 @@ This volume extends the complete historical six-volume reference reproduced abov
 
 **Worked calculation.** Entries `(a,2),(a,1),(b,3)` aggregate to counts `(3,3)` and normalize to `(1/2,1/2)`. Entries `(a,1),(b,1)` represent the same row but have a different sample size. Dropping the repeated `a` entry changes the law to `(2/5,3/5)`. An all-zero input cannot be normalized.
 
+**Rational inputs.** The source theorem takes natural counts. For each rational list, multiply every mass by one positive common denominator. Every atom total and the overall total acquire the same factor, so the normalized row is unchanged. For example, $(1/3,2/3)$ becomes $(1,2)$ with scale three. Preserve the original list, scale and provenance. This conversion supplies no evidence that three observations occurred.
+
 For a probability row `(1/4,3/4)`, killing the second label produces `(1/4,0)` with total `1/4`. That total is survival mass. Renormalizing to `(1,0)` requires a separate conditioning operation and discards the survival probability.
 
 The finite convention is `TV(p,q)=1/2 * sum(abs(p-q))`. A common stochastic channel contracts this distance. If the channel changes, add or independently control that change; equality of dimensions does not imply equality of channels.
@@ -41,6 +43,8 @@ The finite convention is `TV(p,q)=1/2 * sum(abs(p-q))`. A common stochastic chan
 **Worked calculation.** Fair mass on `(0,0),(1,1)` and fair mass on `(0,1),(1,0)` have equal marginals and disjoint joint support. Joint TV is one. A checker that compares only two fair marginals would miss the equality-event difference.
 
 To verify a quotient, begin with the readout partition. In every refinement round compare the full vector of mark/next-block masses under all labels, splitting any class whose vector differs. Retain the checked chain until a fixed point. In a finite state set a strict split can occur only finitely often. A supplied final partition alone does not establish that it is the coarsest stable one.
+
+**Checking an arbitrary stable refinement.** Give the finitely many readouts distinct natural-number codes. Each coarser block is a union of classes of the refinement. Summing their joint mark masses shows, round by round, that two starts together in the refinement stay together in the final checked partition. Apply `same_class_value` to the final code with the indicator of a single mark word and terminal readout. The expected indicator is that record's probability. Repeating this for every record recovers the finite law.
 
 **Claim boundary.** A fixed-label restart signature and an arbitrary label-schedule transport theorem have different quantifiers. Preserve the actual theorem used. Equal baseline futures do not show equality under an omitted intervention. Richness, causal discovery and infinite-history identification require their own premises.
 
@@ -84,7 +88,9 @@ If the dwell functions differ by at most epsilon at every state, the first `n+1`
 
 **Source correspondence.** `ApplicationBridge/BeliefLawReceiptV2.lean` packages complete optimum, actual behavioral-policy bound, selected policy legality and attainment, and actual terminal law into `CompleteLawGuarantee`. It reuses `Composition/CompleteBlindValue.lean` and finite chronology correspondence.
 
-**Worked reading.** If the physical state can be either `s0` or `s1`, the observation is identical, and their legal action sets are disjoint, no blind action is legal on the supported belief. This is not a zero-valued optimum. If both states admit an action and the terminal reward is zero, a legal policy has value zero. A checker must preserve this distinction, including after future observations.
+**Horizon convention.** The finite receipt uses an initial sensor at the prior state. The first chronological index has a dummy action and no physical transition. Each initial observation selects a tree of depth $h$, so $h+1$ chronological indices contain $h$ physical transitions. At $h=0$ only the initial observation occurs. Check a nonempty action carrier, exact menus, the legal trees and the terminal probabilities of those same trees. The admissible trees can vary with belief support.
+
+**Worked reading.** Suppose at least one decision remains. If the physical state can be either `s0` or `s1`, the observation is identical, and their legal action sets are disjoint, no blind action is legal on the supported belief. A randomized action cannot put total mass one on an empty intersection of legal menus. The policy is infeasible. If both states admit an action and the terminal reward is zero, a legal policy has value zero. A checker must preserve this distinction, including after future observations.
 
 If a residence flag is hidden, augment the hidden state with that monitor before filtering. The same physical belief can correspond to different probabilities that the requirement is already complete. A policy based on physical belief alone then lacks sufficient information for the reward.
 
@@ -102,7 +108,7 @@ For scores `a/(a+1)`, the supremum is one and no finite action attains it. Posit
 
 **Source correspondence.** `ApplicationBridge/IdentifiedSetReceiptV2.lean` binds observation rows and effects to actual finite models. `Identification/OuterSet/CertifiedBounds.lean` separately proves affine bounds on all real points in a rational polytope and transfers them to a nonempty included compatible set.
 
-**Worked calculation.** Two observationally indistinguishable models with effects `-1` and `1` have signed range `[-1,1]`, minimum absolute effect one, and unidentified direction. Averaging the effects assumes a distribution over models that the compatible set does not supply.
+**Worked calculation.** Two observationally indistinguishable models have attainable signed effects $\{-1,+1\}$. Their smallest enclosing interval is $[-1,1]$. Only the two endpoints are attainable. Their minimum absolute effect is one and their direction is unresolved. The enclosing interval alone allows zero. Averaging the effects assumes a distribution over models that the compatible set does not supply.
 
 For a real outer domain, translate `z=x-lower`. Independently verify all normalized constraints and primal/dual certificates for `c` and `-c`, then restore the objective offset. Weak duality bounds every real competitor; it is not merely a grid check. A compatible-set inclusion premise and its own member witness transfer the result. Nonemptiness of the larger polytope does not establish nonemptiness of the compatible set.
 

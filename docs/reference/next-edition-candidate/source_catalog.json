@@ -1,7 +1,7 @@
 {
   "format": "Permansson.NextGuide.SourceCatalog.v2",
   "guide_path": "docs/reference/next-edition-candidate/README.md",
-  "guide_sha256": "6cd1848485545d8a625cd7d80766bcacb3e6983f498072aad75b6a752df6a9b1",
+  "guide_sha256": "395a89fd6aba9bf741136ce9fe5f311f817983e959f22bbc97d2a5018c502ded",
   "historical_guide_sha256": "2ce83a40d69a9ab4122749dd47cc07546ded2882ceaaaeea24552d0380b7fd13",
   "retained_chapter_count": 46,
   "new_chapter_count": 8,
@@ -12,7 +12,7 @@
     },
     {
       "path": "docs/reference/next-edition-candidate/breakable_code.lua",
-      "sha256": "174d3ac7eb52b467829e232be78a4bb109203f7c12c5639164740633173a7d4c"
+      "sha256": "6773fcf1dc51fc09b7500d138f0e129987be1bc7e16f98c5b42b74f5ed610d46"
     }
   ],
   "source_modules": [
@@ -4657,7 +4657,7 @@
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     }
   ],
-  "manuscript_crosswalk_sha256": "969b2c9ad9dd61b16aa33c730d8596afbf2feab3e9900b76f8d1dec445832dc0",
+  "manuscript_crosswalk_sha256": "53d4ccfc5a84ff57e62a216f61225a98a8fe9f7fd6599b3fca42ec41aefe8772",
   "case_keys": [
     "original_45/X-01",
     "original_45/X-02",

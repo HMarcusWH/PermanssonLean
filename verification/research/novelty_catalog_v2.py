@@ -386,7 +386,7 @@ TARGETED_COMPARISONS = {
         "sources": ["L11", "L12"],
         "primary_passages": ["L11 Section 3, Theorems 3.1, 3.6 and 3.7", "L12 Sections 3--6, Theorems 6.1 and 6.2"],
         "shared_structure": "The belief state is a conditional law and reduces a partially observed problem to a completely observed one under explicit kernel and cost assumptions.",
-        "premise_difference": "The finite statements here use rational rows, finite horizons, actual chronological history laws and complete feasible policy trees. The primary papers treat Borel models and weak or semi-uniform Feller conditions with compactness/cost hypotheses for optimality. Their broader statements do not discharge this receiver's literal-data or hidden-monitor obligations.",
+        "premise_difference": "Chapter 18 uses finite transition and observation distributions with real weights. The application receipts check rational input rows, chronological history laws and complete feasible policy trees. The primary papers treat Borel models and weak or semi-uniform Feller conditions with compactness and cost hypotheses for optimality. Their broader statements do not discharge the receiver's literal-data or hidden-monitor obligations.",
         "conclusion_boundary": "Belief reduction and optimal-policy existence are established substrate. The exact finite alpha-envelope's complete comparison with its classical source remains open; no new general measurable-selection theorem is inferred.",
     },
     "assurance_contracts": {

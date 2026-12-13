@@ -8,7 +8,7 @@ Each version below names a specific deliverable. The [publication manifest](../.
 
 | Artifact | Version or identity | Scope |
 |---|---|---|
-| [Unified manuscript and reference](../UNIFIED_INTEGRATION.md) | 9 December 2026 review candidate, integrated in [#156](https://github.com/HMarcusWH/PermanssonLean/pull/156) | 236-page manuscript and 204-page reference with [separate publication evidence](../../research/post_v201/unified_integration/publication_candidate.v2.json) |
+| [Unified manuscript and reference](../UNIFIED_INTEGRATION.md) | 12 December 2026 editorial preview of the 9 December review candidate introduced in [#156](https://github.com/HMarcusWH/PermanssonLean/pull/156) | 242-page manuscript and 204-page reference for review only. The [publication evidence](../../research/post_v201/unified_integration/publication_candidate.v2.json) records the current files and outstanding decisions. |
 | [Opt-in application](../APPLICATION_WALKTHROUGH.md) | V2 request and receipt formats | 20 candidate profiles in the checkout. The [artifact policy](../../research/post_v201/unified_integration/artifact_scope.v2.json) distinguishes candidate builds from the active numeric release. |
 | [Reviewed scientific manuscript](../../paper2/README.md) | Reviewed draft 2.0.1, 20 November 2026 | 218-page integrated exposition; 31 sections and 16 appendices |
 | [Original paper](../../paper/README.md) | 0.1.8 | Frozen original manuscript and its supporting materials |

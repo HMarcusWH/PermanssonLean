@@ -20,6 +20,10 @@ Positive scaling multiplies numerator and denominator by the same nonzero factor
 \end{proof}
 \SourceNote{The count and row substrate is retained in \code{FFBBPFiniteLaw.lean} and \code{FFBBPSelectedCounts.lean}. The receiving route \candsrc{PermanssonResearch/Compatibility/FiniteLawCorrespondenceV2.lean}{represented_measure_agreement} identifies equal normalized rows as measures. It does not identify raw datasets or assert source redistribution rights.}
 
+\paragraph{Rational inputs and the count theorem.}
+The declaration above takes lists of natural counts. For a rational list $r$ choose a positive common multiple $d_r$ of its denominators. Keep every original entry, its position and metadata, and record the scale alongside the converted list $r^\ast=((e_i,d_r c_i))_i$. Its aggregate at $e$ is $d_r C_r(e)$ and its positive total is $d_r M_r$. Hence $p_{r^\ast}=p_r$. Two lists may use different scales. Cross-multiplying their converted atom ratios introduces the same positive factor $d_r d_s$ on both sides. This gives the count theorem's premise exactly when the original ratios agree. The converse from measure equality uses measurable singletons, available on the full finite event algebra. Clearing denominators supplies a mathematical representation and conveys no empirical sample size.
+
+
 For example, the entry lists $((a,2),(a,1),(b,3))$ and $((a,1),(b,1))$ both represent $(1/2,1/2)$. Their sample totals are six and two. A statistical rule that depends on a sample size must retain this difference. The all-zero list has no normalized probability interpretation: choosing an arbitrary probability row would add information absent from the input.
 
 \subsection{Killed mass, conditioning, and dependence}
@@ -57,5 +61,11 @@ Suppose a partition refines the readout partition and its members have equal joi
 At horizon zero the assertion is readout equality. At the next step, sum over the common joint distribution of the first mark and next block. Within each next block the induction hypothesis identifies every continuation-record probability. This proves equality of all finite record atoms, hence of the score expectation by finite summation.
 \end{proof}
 \SourceNote{The receiver checks actual rational rows and the exact fixed-point chain using \candsrc{PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean}{checked_refinement}, \code{stable_eq_of_round}, and \code{same_class_value}. Fixed-label restart signatures use \code{signature_iff_wordMass}. The scope includes all specified labels and histories; it does not infer a data-derived causal model, a minimum-dimensional linear predictive-state representation, or a full infinite-history identification theorem.}
+
+\paragraph{From a stable refinement to the checked code.}
+Encode the finite image $h(S)$ injectively in $\N$. This preserves readout equality. Let $R$ be any stable refinement in the proposition, and start the checked chain at readout equality. If each $R$-class lies in a single block of the current round, the mass of each mark into that block is the sum of its masses into the constituent $R$-classes. These sums agree at $R$-equivalent states for every label. The next round therefore keeps those states together. Induction shows that $R$ refines the final partition, even when it splits some of its classes. This is the inclusion in \code{stablePartition_coarsest}.
+
+The source theorem \code{same_class_value} uses a code whose equality relation is exactly the final partition. Apply it to that checked code and to the pair of starts just shown to lie in the same final block. For each fixed schedule, use the indicator of one mark word and one encoded terminal readout as the score. Its expectation is the corresponding record probability. Varying the word and readout recovers every atom, and injectivity recovers the original readout. A claim of coarseness for a submitted code still requires the checked chain and fixed point.
+
 
 Predictive state and causal-state constructions provide important comparison points. The present contract adds explicit intervention labels, restart support and a declared terminal readout. This additional bookkeeping must be compared statement by statement with prior formulations; it is not itself an originality conclusion. The literature crosswalk records which primary passages were actually examined.
