@@ -15,6 +15,9 @@
 \vspace{12mm}
 {\large Unified integration edition candidate\par}
 {Review candidate -- 9 December 2026\par}
+
+{\small\bfseries Private editorial preview for review only\par}
+
 \vfill
 \begin{minipage}{.9\textwidth}
 \small
@@ -26,6 +29,7 @@ The retained chapters and appendices reproduce the reviewed version 2.0.1 source
 \vspace{12mm}
 \end{titlepage}
 \pagenumbering{roman}
+\phantomsection
 \input{abstract}
 \tableofcontents
 \clearpage
@@ -35,13 +39,28 @@ The retained chapters and appendices reproduce the reviewed version 2.0.1 source
 \missinginput{sections/C02.tex}
 \missinginput{sections/C03.tex}
 \missinginput{sections/C04.tex}
+
+\subsection*{Editorial note on the historical quasi-regime condition}
+Definition~\ref{def:C04-quasi} gives the finite-persistence certificate. In the earlier paper \citep[Section~4.4]{PRT2026}, the term \emph{quasi-regime} additionally excludes an Exact GR for the frozen specification. The formal predicate \code{IsQuasiRegime} records finite persistence alone. The exclusion therefore needs a separate argument when using the historical term. An unproved Exact GR claim does not establish its negation.
+
+The predicate \code{IsQSDCertifiedQuasiRegime} pairs region-wide finite persistence with the killed-kernel eigenmeasure condition in Definition~\ref{def:C04-QSD}. Both hold for the two-cycle in Example~\ref{ex:periodic-original}. It survives every finite horizon and the fair measure has eigenvalue one. Yet the same occupation specification gives an Exact GR, so the historical exclusion fails. Conversely, adding a third in-region state that exits immediately leaves the fair eigenmeasure on the cycle intact but defeats the region-wide one-step bound with zero tolerance, even if the basin contains only the two cycling states.
+\SourceNote{See \code{IsFinitePersistent} in \code{PermanssonLean/Regime/Persistence.lean}. Both quasi-regime predicates appear in \code{PermanssonLean/Regime/QuasiStationary.lean}.}
+
 \missinginput{sections/C05.tex}
 \missinginput{sections/C06.tex}
+
+\subsection*{Scale in the threshold game}
+The spectral and withdrawal comparisons use total material scale. Set $\zeta(x)=x_1+x_2$ for $x\ne0$ and $\zeta(0)=1$. Both matrices preserve strict positivity from the stated starts, so the value at zero never affects either rate. The choice of scale matters. A constant positive scale would give rate zero under both policies.
+
 \partbreak{Occupation, classification and transition}
 \missinginput{sections/C07.tex}
 \missinginput{sections/C08.tex}
 \missinginput{sections/C09.tex}
 \missinginput{sections/C10.tex}
+
+\subsection*{The zero-error case of Theorem~\ref{thm:C10-switch}}
+At $\eta=0$, entry into the target basin and permanent retention in its region occur almost surely. The joint conclusion that occupation also converges along almost every such path uses the almost-sure weak mode. In the in-probability mode, \eqref{eq:C10-inprob} instead gives vanishing deviation probabilities for each bounded continuous test. This alone does not establish a probability-one event of pathwise convergence.
+
 \partbreak{Constitutive structure and quantitative preservation}
 \missinginput{sections/C11.tex}
 \missinginput{sections/C12.tex}
@@ -52,17 +71,83 @@ The retained chapters and appendices reproduce the reviewed version 2.0.1 source
 \partbreak{Control, games and multi-agent realization}
 \missinginput{sections/C17.tex}
 \missinginput{sections/C18.tex}
+
+\subsection*{Weights in the finite belief model}
+The transition and observation distributions in this chapter may have real weights. The application receipts require rational input rows for exact arithmetic. Finiteness of the state and observation sets alone imposes no rationality condition.
+\SourceNote{See \code{Distribution} and \code{Model} in \code{PermanssonResearch/ReverseSolver/BeliefKernel.lean}.}
+
 \missinginput{sections/C19.tex}
 \missinginput{sections/C20.tex}
 \missinginput{sections/C21.tex}
+
+\subsection*{Arithmetic in Theorem~\ref{thm:C21-stationary-optimum}}
+The rational enumeration assumes that every admissible controlled transition row is rational. Each deterministic stationary policy then chooses rational rows for its induced matrix, to which the exact class evaluator applies. A finite policy set guarantees attainment for real scores as well, but finiteness alone supplies no rational evaluator.
+\SourceNote{See \code{FiniteControlSystem} in \code{PermanssonResearch/ReverseSolver/ControlledKernel.lean}.}
+
 \missinginput{sections/C22.tex}
+
+\subsection*{Editorial correction to Example~\ref{ex:C22-commitment}}
+The product formula applies to parameters fixed before either survival draw. It need not describe the law obtained by conditioning on a parameter pair selected during play. Write $B_t$ for the survival indicator at stage $t$. If $\theta_0=0$ and $\theta_1=B_0$, the event $(\theta_0,\theta_1)=(0,1)$ forces $B_0=1$, whereas the fixed pair $(0,1)$ gives first-stage survival probability $1/10$.
+
+The two values follow by conditioning in chronological order. Let $\mathcal H_1$ contain the complete history through the choice of $\theta_1$, before drawing $B_1$. Every allowed choice gives $\Pr(B_1=1\mid\mathcal H_1)\geq1/10$. Hence
+\[
+ \Pr(B_0=B_1=1)
+ =\E\!\left[B_0\,\Pr(B_1=1\mid\mathcal H_1)\right]
+ \geq \tfrac1{10}\Pr(B_0=1)\geq\tfrac1{100}.
+\]
+The fixed pair $(0,1)$ attains this bound. Committing to either common parameter gives one factor $1/10$ and one factor $9/10$, hence $9/100$.
+
+The cited finite-game saddle theorem uses rational transition probabilities and rational terminal rewards. The behavioral policies may use real probabilities.
+\SourceNote{See \code{RectangularFiniteGame.lean} and \code{RectangularGameLaw.lean} in \code{PermanssonResearch/ReverseSolver/}.}
+
+% Keep the two short fixture citations intact across the page boundary.
+\let\previewOriginalSource\src
+\renewcommand{\src}[2]{%
+  \ifstrequal{#1}{PermanssonResearch/X1/TiedStartDomainFixture.lean}%
+    {\mbox{\previewOriginalSource{#1}{#2}}}{\previewOriginalSource{#1}{#2}}}
 \missinginput{sections/C23.tex}
+\let\src\previewOriginalSource
+% Keep subsection destinations on the page of the printed heading.
+\let\previewOriginalSubsection\subsection
+\renewcommand{\subsection}{\Needspace{8\baselineskip}\previewOriginalSubsection}
 \missinginput{sections/C24.tex}
+\let\subsection\previewOriginalSubsection
+
+\subsection*{Choosing a legal action in Proposition~\ref{prop:C24-legal-fibre}}
+Nonemptiness of each intersection $F(k)$ suffices for a choice on the finite key space. To specify a least legal action, fix a linear order on the finite action set. A partial order alone may leave two legal actions incomparable, with neither below the other and no least member of their two-element set.
+
 \missinginput{sections/C25.tex}
 \partbreak{Specialized theory and complete casebook}
 \missinginput{sections/C26.tex}
 \missinginput{sections/C27.tex}
+
+\subsection*{What the two-cycle reveals in Example~\ref{ex:periodic-original}}
+The displayed rule reads $S_t$. The resource interpretation reads $X_t$. These rules produce the same action on the diagonal $S_t=X_t$ but can respond differently after an intervention. From $(0,0)$ force $A_0=1$ once and keep both updates fixed. The next state is $(1,0)$. On release the rule $A_t=S_t$ chooses one and the rule $A_t=X_t$ chooses zero. The observed diagonal orbit alone cannot identify which coordinate drives the action.
+
+\subsection*{Editorial correction to Example~\ref{ex:bernoulli-factorization}}
+Read the retained caption as \emph{A one-step variant of the stochastic factorization witness}. The two factorizations come from Theorem~7.2 of the earlier paper. Theorem~7.3 there uses a different intervention and property \citep[Section~7.3]{PRT2026}. The distinction matters for the direction of the effect.
+
+Keep the same two models, both feasible actions, the global bit descriptor, the fair target and the whole two-point space as region, basin and comparison domain. Use counting measure, almost-sure weak occupation convergence and absolute distance on $[0,1]$. The baseline strong-law argument in Example~\ref{ex:bernoulli-factorization} applies. The historical action replacement sets the action to one in both models. Its property is
+\[
+  \psi_\infty(\mu)=\limsup_{T\to\infty}
+    \frac{1}{T}\sum_{t=0}^{T-1}\int X_t\,\dd\mu .
+\]
+Each finite average is continuous for the weak topology on path laws because the coordinate functions are bounded and continuous. The limsup is therefore Borel. From $X_0=x$, the baseline average is $(x+(T-1)/2)/T$. After replacement, model A keeps this average and model B gives $(x+T-1)/T$. The limits in B move from $1/2$ to one for both starts.
+
+The signed change in B is thus $+1/2$ in the historical protocol and $-1/2$ in the retained action-zero example. Both have absolute effects zero in A and $1/2$ in B. A law concentrated on $(0,1,0,0,\ldots)$ gives $\Pr(X_1=1)=1$ and $\psi_\infty=0$, so the properties themselves differ. Baseline state laws agree, but recording the action distinguishes the two models immediately. The action-zero replacement also leaves A's baseline rule unchanged. If both action rules must change, use the historical action-one protocol. The deterministic formal witness discussed in Section~\ref{subsec:C05-witness} has a separate survival property and convergence convention.
+
+% Give the six retained paragraph labels their own destinations, and keep
+% subsection anchors with the printed titles after repagination.
+\let\previewOriginalParagraph\paragraph
+\renewcommand{\paragraph}{\Needspace{5\baselineskip}\phantomsection\previewOriginalParagraph}
+\renewcommand{\subsection}{\Needspace{6\baselineskip}\previewOriginalSubsection}
 \missinginput{sections/C28.tex}
+\let\paragraph\previewOriginalParagraph
+\let\subsection\previewOriginalSubsection
+
+\paragraph{Scope of Proposition~\ref{prop:bm-exact}.}
+The unique trigger pair $(1.935,2.15)$ and compliance gap $63/160000$ apply to the stated grid and response convention, so a rounded continuous price pair cannot serve as the same certificate.
+
 \partbreak{Algorithms, evidence and research boundaries}
 \missinginput{sections/C29.tex}
 \missinginput{sections/C30.tex}
@@ -85,14 +170,35 @@ The retained chapters and appendices reproduce the reviewed version 2.0.1 source
 \missinginput{appendices/C_foundations.tex}
 \clearpage
 \missinginput{appendices/D_occupation.tex}
+
+\subsection*{The property in Proposition~\ref{prop:D-response}}
+Proposition~\ref{prop:D-sixstate} supplies the six-state baseline, region, basin and Boolean descriptor. The response calculation uses the additional property $\psi(Q)=Q(A_h)$ from \eqref{eq:C08-event}. The event $A_h$ means that the descriptor stays true from some finite time onward.
+
 \clearpage
 \missinginput{appendices/E_ergodic.tex}
+
+\subsection*{A common finite image in the quantizer argument}
+Both quantized laws are carried by the common finite image of $q_k$. Their supports can differ at every finite horizon. For example, on the path $0,1,1,\ldots$ with the identity quantizer, the empirical mass at zero is $1/T$ while the target $\delta_1$ assigns it zero. Taking $D_k$ to be the diameter of the image suffices, since the unmatched mass can be transported within that image.
+
 \clearpage
 \missinginput{appendices/F_grammar.tex}
 \clearpage
+\subsection*{Editorial correction to the output bound in Theorem~\ref{thm:G:summable}}
+The final sentence requires every target score
+$\widetilde g_n\colon V_n\to[0,1]$ to be measurable for the declared $\sigma$-algebra on $V_n$ and the Borel sets of $[0,1]$. This permits integration against the output laws and the bounded-score total variation estimate. The preceding assertions about path scores and their expectation errors stand as written.
+
+Measurability of $g_n=\widetilde g_n\circ o_n$ alone cannot justify that last step. On Borel paths in $[0,1]$, let the first post-initial coordinate $X_1$ be uniform on $[0,1/2]$ under $P$ and on $[1/2,1]$ under $Q$. Set all other coordinates to zero. Let $o_1=X_1$ take values in $V_1=[0,1]$ with the countable or co-countable $\sigma$-algebra. This output is measurable. Both laws give mass zero to countable sets and one to their complements, so their output total variation is zero.
+
+The target score $\widetilde g_1=\mathbf{1}_{(1/2,1]}$ is not measurable on $V_1$, although its composition with $X_1$ is Borel on path space. With $w_1=1$, all other weights and scores zero, and all other outputs constant, the expectation gap is one and the output budget is zero.
+\SourceNote{The formal declaration \code{summable_output_score_error} in \code{PermanssonResearch/Probability/SummablePathScores.lean} already requires target measurability in the hypothesis \code{hg}.}
+
 \missinginput{appendices/G_path_transport.tex}
 \clearpage
 \missinginput{appendices/H_metric_occupation.tex}
+
+\subsection*{Measurable cells in Proposition~\ref{prop:H:cells}}
+Require the assignment $t$ to be measurable into the finite index set with its discrete $\sigma$-algebra. Then each cell $C_i=t^{-1}\{i\}$ is measurable. If two indices share a center, the map $T(y)=c_{t(y)}$ can be constant even when the choice between them is nonmeasurable. The least-index rule used above meets the stronger requirement by finite distance comparisons.
+
 \clearpage
 \missinginput{appendices/I_quotients.tex}
 \clearpage

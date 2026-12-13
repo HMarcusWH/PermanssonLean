@@ -1094,7 +1094,7 @@
     "kind": "example",
     "title": "Equal marginals with different histories",
     "file": "sections/C32.tex",
-    "line": 40,
+    "line": 44,
     "literal_statement_tex": "\\begin{example}[Equal marginals with different histories]\\label{ex:C32-joint}\nOn $\\{0,1\\}^2$, put probability $1/2$ at each of $(0,0),(1,1)$ for $p$, and at each of $(0,1),(1,0)$ for $q$. Each single-coordinate marginal is a fair bit in both models. Nevertheless the joint supports are disjoint, $d_{\\mathrm{TV}}(p,q)=1$, and the equality event has probabilities one and zero. Multiplying the marginal laws would discard the dependence that defines this example.\n\\end{example}",
     "statement_sha256": "56c54bbab87d2a8e13ccb34324714d121accab0712a485c7e04d7fb2a5d1793e",
     "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
@@ -1104,7 +1104,7 @@
     "kind": "proposition",
     "title": "Marked-law descent through a checked stable partition",
     "file": "sections/C32.tex",
-    "line": 53,
+    "line": 57,
     "literal_statement_tex": "\\begin{proposition}[Marked-law descent through a checked stable partition]\\label{prop:C32-descent}\nSuppose a partition refines the readout partition and its members have equal joint mark-and-next-block mass under every intervention label. For any finite fixed label schedule, starts in the same block have the same law of all emitted marks and the terminal readout. Consequently every real score of that finite record has equal expectation at those starts.\n\\end{proposition}",
     "statement_sha256": "72d3cbbfdc879cbd902c585d2b8acb669bcc92ae7d3515f21cf844b172e00e3f",
     "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
@@ -1184,7 +1184,7 @@
     "kind": "example",
     "title": "Zero reward and no policy differ",
     "file": "sections/C35.tex",
-    "line": 23,
+    "line": 25,
     "literal_statement_tex": "\\begin{example}[Zero reward and no policy differ]\\label{ex:C35-none-zero}\nWith one legal action at every stage and terminal reward identically zero, a complete policy exists and its value is zero. Now let two hidden states have disjoint legal action sets and let the observation fail to distinguish them while both have positive posterior mass. No single blind root action is legal for that belief. Reporting zero for this second input would incorrectly turn infeasibility into an attainable optimum.\n\\end{example}",
     "statement_sha256": "651da243f9cdb4c2cc6ffd13e6c9c55cd9e813ad27f8f8221f3bbc65dc957fb4",
     "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
@@ -1194,7 +1194,7 @@
     "kind": "proposition",
     "title": "Complete policy receipt guarantee",
     "file": "sections/C35.tex",
-    "line": 29,
+    "line": 36,
     "literal_statement_tex": "\\begin{proposition}[Complete policy receipt guarantee]\\label{prop:C35-complete}\nFor the declared finite model, prior, horizon, state-dependent admissibility and terminal reward, suppose the complete-tree checks establish an exact option value $\\mathrm{some}(D)$ and a selected legal policy tree with terminal row $p$. Then the tree attains $D$, every admissible behavioral observation policy in the specified complete class has expected reward at most $D$, and $p$ is the actual terminal law of the selected chronological policy.\n\\end{proposition}",
     "statement_sha256": "eef1523b40b0f36afc367a3824aab61ac77846fa514dfde88003e5e6a6cfc082",
     "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
@@ -1204,7 +1204,7 @@
     "kind": "proposition",
     "title": "Countable feasible selection",
     "file": "sections/C35.tex",
-    "line": 45,
+    "line": 52,
     "literal_statement_tex": "\\begin{proposition}[Countable feasible selection]\\label{prop:C35-countable}\nLet $B$ be a measurable space, let the feasible sections above be measurable, and let every $q_a:B\\to\\mathbb R$ be measurable with $|q_a(b)|\\le D$ uniformly in $a,b$. Write $v(b)=\\sup_{a\\in A(b)}q_a(b)$. For every $\\varepsilon>0$ there is a measurable $\\pi_\\varepsilon:B\\to\\mathbb N$ such that, for every $b$,\n\\[\n \\pi_\\varepsilon(b)\\in A(b),\\qquad\n v(b)-\\varepsilon<q_{\\pi_\\varepsilon(b)}(b)\\le v(b).\n\\]\nThe construction makes no assertion that the supremum is attained.\n\\end{proposition}",
     "statement_sha256": "29a5b6d90325d42fbf856e93d486a066db9394b29ed787f24ad37f411b3d6606",
     "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
@@ -1215,8 +1215,8 @@
     "title": "Absolute magnitude without a direction",
     "file": "sections/C36.tex",
     "line": 12,
-    "literal_statement_tex": "\\begin{example}[Absolute magnitude without a direction]\\label{ex:C36-sign}\nSuppose two models have exactly the same declared observational law but intervention effects $-1$ and $1$. Their signed range is $[-1,1]$ and their minimum absolute effect is one. The data and family support a nonzero magnitude at this scope while leaving the direction unresolved. Replacing the two effects by their mean would produce zero and would answer a different question about a probability distribution over models.\n\\end{example}",
-    "statement_sha256": "b557d332416645ae818a04bdf75ee7530d5123d0593c68a3de9995435d29b54a",
+    "literal_statement_tex": "\\begin{example}[Absolute magnitude without a direction]\\label{ex:C36-sign}\nSuppose two models have exactly the same declared observational law but intervention effects $-1$ and $1$. The attainable signed effects are $\\{-1,+1\\}$. Their smallest enclosing interval is $[-1,1]$. The minimum absolute effect across the two models is one. The enclosing interval alone would allow zero. The data and family support a nonzero magnitude at this scope while leaving the direction unresolved. Replacing the two effects by their mean would produce zero and would answer a different question about a probability distribution over models.\n\\end{example}",
+    "statement_sha256": "826324a46a96dc09c1477cbb1435ef19efc9bb561f591c67d219ab216db1c4c9",
     "status": "WRITTEN_CANDIDATE_SEMANTIC_REVIEW_SEPARATE"
   },
   {
