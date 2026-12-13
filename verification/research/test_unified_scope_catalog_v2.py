@@ -26,6 +26,52 @@ class UnifiedScopeCatalogTests(unittest.TestCase):
         changed["rows"][0]["actual_tests"][0]["method"] = "test_fiction.Fiction.test_exists"
         with self.assertRaises(ValueError): s.check_controls(self.work, changed, self.methods)
 
+    def test_real_method_swap_deletion_duplication_and_kernel_promotion_fail(self):
+        for change in ("swap", "drop", "duplicate", "promote", "support"):
+            copy = deepcopy(self.crosswalk)
+            a, b = copy["rows"][:2]
+            kernel = next(r for r in copy["rows"] if r["id"] == "I05.D01")
+            if change == "swap":
+                a["actual_tests"], b["actual_tests"] = b["actual_tests"], a["actual_tests"]
+            elif change == "drop":
+                a["actual_tests"] = []
+            elif change == "duplicate":
+                a["actual_tests"] *= 2
+            elif change == "support":
+                kernel["supporting_tests"] = []
+            else:
+                kernel["actual_tests"] = kernel["supporting_tests"]
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "reviewed mapping"):
+                s.check_controls(self.work, copy, self.methods)
+
+    def test_observation_distinguishes_methods_partial_controls_and_host(self):
+        policy = s.load("qualification_scope.v2.json")
+        records = {area: {"format": "Permansson.UnifiedTestMethods.v2", "discovered": ids,
+                          "outcomes": dict.fromkeys(ids, "PASS"), "errors": []}
+                   for area, ids in policy["test_methods"].items()}
+        source = {"commit": "1" * 40, "tree": "2" * 40}
+        out = s.control_execution(source, policy, records)
+        self.assertEqual(out["source"], source)
+        self.assertFalse(any(out["authority"].values()))
+        self.assertEqual([r["id"] for r in out["rows"]], policy["control_ids"])
+        self.assertEqual(sum(len(r["actual_tests"]) for r in out["rows"]), 225)
+        self.assertEqual([r["id"] for r in out["rows"] if r["status"] == "REAL_KERNEL_OBSERVATION_REQUIRED"],
+                         list(s.KERNEL_DISCRIMINATORS))
+        self.assertEqual([r["id"] for r in out["rows"] if r["status"].startswith("PARTIAL")],
+                         ["I26.D01", "I26.D02", "I26.D05"])
+        for field in ("control_ids", "control_crosswalk_sha256"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                s.control_execution(source, {**policy, field: policy[field][1:]}, records)
+        with self.assertRaises(ValueError):
+            s.control_execution(source, policy, {"application": records["application"]})
+        for area, record in records.items():
+            for broken in ("SKIPPED", "ERROR", "UNEXPECTED_SUCCESS"):
+                key = record["discovered"][0]
+                record["outcomes"][key] = broken
+                with self.subTest(area=area, status=broken), self.assertRaises(ValueError):
+                    s.control_execution(source, policy, records)
+                record["outcomes"][key] = "PASS"
+
     def test_wrong_area_or_source_path_cannot_borrow_a_test_identity(self):
         for field, value in (("area", "application"), ("path", "verification/research/elsewhere.py")):
             changed = deepcopy(self.crosswalk)

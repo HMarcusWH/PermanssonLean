@@ -101,7 +101,8 @@ def observed_methods(frozen, result):
     require(type(result) is dict and set(result) == {"format", "discovered", "outcomes", "errors"}
             and result["format"] == "Permansson.UnifiedTestMethods.v2", "invalid test execution record")
     exact_methods(frozen, result["discovered"])
-    require(set(result["outcomes"]) == set(frozen), "test result omits a required method")
+    require(type(result["outcomes"]) is dict and type(result["errors"]) is list and
+            set(result["outcomes"]) == set(frozen), "test result omits a required method or has invalid fields")
     require(not result["errors"] and all(result["outcomes"][m] == "PASS" for m in frozen),
             "required method failed, skipped or was not executed")
 
@@ -525,6 +526,8 @@ def freeze(head, tree, output, *, compiler):
     require(sorted(modules) == policy["new_theorem_modules"], "selected theorem modules differ")
     require(set(policy["test_methods"]) == set(AREAS), "selected test area missing")
     for area in AREAS: exact_methods(policy["test_methods"][area], methods[area])
+    from verification.research.unified_scope_catalog_v2 import selected_controls
+    selected_controls(policy)
     # This precheck really imports compiled declarations. A source-token hash or
     # a guessed theorem signature cannot supply the frozen expected fingerprint.
     kernel = replay_compiled_scope(sorted(modules), runtime, output / "kernel.precheck")
@@ -572,6 +575,8 @@ def verify_freeze(value, *, check_source=True):
                 "compiler, toolchain libraries, dependency source or runtime roots changed")
         require(digest(AREA / "qualification_scope.v2.json") == value["scope_sha256"], "qualification policy changed")
         policy = json.loads((AREA / "qualification_scope.v2.json").read_bytes())
+        from verification.research.unified_scope_catalog_v2 import selected_controls
+        selected_controls(policy)
         for area in AREAS: exact_methods(policy["test_methods"][area], value["test_methods"][area])
         require(policy["new_theorem_modules"] == value["new_theorem_modules"], "theorem module was removed")
         require(changed_theorem_modules(value["source"]["commit"]) == value["new_theorem_modules"],
@@ -652,6 +657,22 @@ def execute(frozen, output, phase="all"):
               "phase": phase, "observations": observations,
               **completion(observations, external), "external_gates": external,
               "status": "LOCAL_OBSERVATIONS_EXTERNAL_GATES_OUTSTANDING", "authority": AUTHORITY}
+    if phase in ("all", "tests") and all(observations[a]["status"] == "PASS" for a in AREAS):
+        from verification.research.unified_scope_catalog_v2 import control_execution
+        records = {}
+        for area in AREAS:
+            raw = (output / (area + ".execution.json")).read_bytes()
+            require(sha256(raw).hexdigest() == observations[area]["record_sha256"],
+                    "method record changed before control reconciliation")
+            records[area] = json.loads(raw)
+        raw = (AREA / "qualification_scope.v2.json").read_bytes()
+        require(sha256(raw).hexdigest() == value["scope_sha256"], "scope changed before reconciliation")
+        report = control_execution(value["source"], json.loads(raw), records)
+        report["execution_sha256"] = {a: observations[a]["record_sha256"] for a in AREAS}
+        report["freeze_sha256"] = result["freeze_sha256"]
+        path = output / "control_execution.v2.json"
+        path.write_bytes(canonical(report) + b"\n")
+        result["control_execution_sha256"] = digest(path)
     (output / "qualification.json").write_bytes(canonical(result) + b"\n")
     return result
 
