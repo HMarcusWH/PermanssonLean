@@ -32,7 +32,7 @@ explains the current reading routes and preserved records.
 | Use a released numeric tool | [Install the 0.2.0 application](apps/permansson/application-successor/README.md#install-the-published-release) and browse its [26 exact profiles](apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md) |
 | Try the candidate from source | [List or reproduce the 47 examples](docs/APPLICATION_WALKTHROUGH.md#run-the-example-collection), [work through a receipt](docs/APPLICATION_WALKTHROUGH.md#1-select-one-request) or choose from [20 opt-in profiles](docs/UNIFIED_INTEGRATION.md#select-a-candidate-profile) |
 | Check a theorem or an application report | [Trace a proof](docs/PROOF_GUIDE.md) or [validate a report](#draft-application-reporting-standard) |
-| Review or contribute | [Verification commands and CI](docs/VERIFYING_A_CHECKOUT.md) · [Operations](docs/operations/README.md) · [Contribution rules](CONTRIBUTING.md) |
+| Review or contribute | [Verification commands and CI](docs/VERIFYING_A_CHECKOUT.md) · [Operations](docs/operations/README.md) · [How to contribute](docs/CURRENT_QUICKSTART.md#contributing) |
 | Trace an older claim to later work | [Research chronology and bounded successors](docs/research/README.md) · [Verification lanes](verification/research/README.md) |
 | Prepare a standalone evaluation | [Offline evaluation kit](tools/offline_evaluation/README.md) and its source/artifact prerequisites |
 
@@ -124,7 +124,7 @@ python application/validator/validate_application.py \
 ```
 
 The synthetic example returns `contract_valid=true` and
-`scientific_claims_verified=false`. [Getting started](docs/GETTING_STARTED.md)
+`scientific_claims_verified=false`. [Getting started](docs/CURRENT_QUICKSTART.md#getting-started)
 explains the fixtures and [validator options](application/validator/README.md).
 Digest generation alone leaves validation outstanding.
 

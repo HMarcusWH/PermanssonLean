@@ -2,10 +2,8 @@
 
 [Repository home](../README.md) · [Documentation index](README.md) · [Paper](../paper/README.md)
 
-This is the reading glossary for the original **v0.1.8 paper and reporting
-contract**. The [reviewed-edition glossary](paper2/GLOSSARY.md) and
-[December candidate map](UNIFIED_INTEGRATION.md) provide the later reading routes.
-These aids retain the paper's definitions and hypotheses. The paper remains the authority for mathematics;
+These are reading aids for the repository's terminology, not replacements for the
+paper's definitions or hypotheses. The paper remains the authority for mathematics;
 the [Application Standard](../application/APPLICATION_STANDARD.md) defines the JSON contract.
 
 | Term | Meaning here | Authoritative location |

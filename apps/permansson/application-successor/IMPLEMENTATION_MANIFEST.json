@@ -1100,7 +1100,7 @@
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "5c16dc643ebf32c8049af25b247b216eba66d037f02d6ecdedd31b6b7a7228c4",
+        "sha256": "c10c7f6ea3cc1fd7f22a0b5e91b9ba88de87ebc2b573e048161e242c23797db1",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       },
@@ -10132,7 +10132,7 @@
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
         "state": "EXISTING_MAIN_PRESERVED",
-        "sha256": "d1165f11c8a275784b4ceb5a87663ba911b45b50a00bc0180d8340438c7fbb48"
+        "sha256": "19335fff01943f578b24e92bdcd2439f53eb77d4b1d5b738ffb78cc48bca1dee"
       },
       "classification": "existing documentation",
       "conditional": false,
@@ -10161,7 +10161,7 @@
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "3afd68c410ceece12231cf26b589f8882c9f331e7a6ac440dd8e6451907fd007",
+        "sha256": "8c15cfbff74d0d13c81dcb283ecf5bd2e1bee25fd2723bd4609aa10eab5a2cf3",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       },
@@ -10192,7 +10192,7 @@
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
         "state": "EXISTING_MAIN_PRESERVED",
-        "sha256": "86155d3703415d966d55667d0f18a6d36ab5746f98da19e0566eeee018368cb9"
+        "sha256": "ca7d3830961033d92a399a11119ab0a6e0fd85d7d7ecebc4d8123a1390aa7dec"
       },
       "classification": "existing documentation",
       "conditional": false,

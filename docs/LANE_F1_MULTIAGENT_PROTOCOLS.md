@@ -1,7 +1,5 @@
 # F1 — Multi-agent closed-loop versus opponent-locked protocols
 
-**Historical PR #72 scope.** The two-player/player-one restriction and repaired-source gate below describe that checkpoint. The [later finite/measurable product and clock providers](research/README.md#later-bounded-providers) have distinct product, information, strictness and feasibility hypotheses.
-
 **Branch:** `claude/zen-einstein-ub8zgr-f1`, stacked on PR #69. It updates the
 implementation index created there and has no mathematical dependency on C69, C70 or E1.
 **Anchors:** F1.0–F1.5 in [V020_IMPLEMENTATION_INDEX.md](V020_IMPLEMENTATION_INDEX.md).

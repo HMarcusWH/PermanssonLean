@@ -8,6 +8,8 @@ An OPEN, DRAFT or pending-build statement inside an older record describes that
 record's source and scope. The links below identify later providers without
 changing the original theorem hypotheses, receipts or acceptance decisions.
 
+For the original lane records, start with the [guide to the ledgers](../LANE_READING_GUIDE.md). It traces [release evidence](../LANE_READING_GUIDE.md#recurrent-classes-and-execution) and [later bounded results](../LANE_READING_GUIDE.md#later-bounded-results) back to their sources.
+
 ## Current reading and execution routes
 
 | Purpose | Route |
@@ -64,7 +66,7 @@ The [October mathematical integration spec](../PERMANSSON_V020_MATHEMATICAL_INTE
 [future-theory roadmap](../FUTURE_THEORY_ROADMAP.md),
 [v0.2.0 proof ledger](../V020_RESEARCH_PROOF_LEDGER.md) and
 [hardening programme](../V020_HARDENING.md) retain their dated scope. The
-[closure overview](../../research/paper_closures/README.md) links the exact
+[closure overview](../../research/paper_closures/READING_GUIDE.md) links the exact
 historical specification package and later reconciliations.
 
 The 42-contract atlas, original 45-case local-evidence ledger and later 56-case

@@ -4,25 +4,11 @@
 
 `LOCAL_EVIDENCE_COMPLETE` means the selected case has its listed local evidence. It does not close all 42 atlas targets, approve statement scope, establish current PR-head or synthetic-merge CI, or authorize merging. `PARTIAL` identifies missing execution or source binding. The supplied registry's original status is retained for provenance, separately from the current case status.
 
-[Paper-closure index](README.md) · [Current verification](../../verification/research/README.md) ·
-[Source freeze and replay](../../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
+After the pinned Lean research build, reproduce the executions and regenerate with:
 
-The saved ledger is historical evidence. For a new local observation, first
-prepare the pinned Lean research build and select the source, then write fresh
-results outside the tracked evidence directory:
-
-```bash
-EVIDENCE=$(mktemp -d /tmp/permansson-paper-closures.XXXXXX)
-python -B verification/research/paper_closure_acceptance_evidence.py \
-  --refresh --output-dir "$EVIDENCE/report"
+```text
+python verification/research/paper_closure_acceptance_evidence.py --refresh
 ```
-
-Record the source identity and command with this detached report. The default
-output directory is the published ledger directory; using `--refresh` there
-would change tracked evidence. Any deliberately reviewed tracked regeneration
-belongs before the final source commit and freeze, not in a replay of H. The
-current full historical export and independent case intake use the separate
-[operator runbook](../../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md#compatibility-review-and-publication).
 
 Without execution flags, the generator validates and reuses current source-bound receipts. `--run-exact` executes the selected independent Python checks. `--check-lean` executes the four-factor interface controls and selected declaration signature/axiom audit. `--output-dir .lake/acceptance-evidence-report` keeps generated reports outside the published directory. Generating a valid partial ledger returns success; the individual case statuses remain authoritative.
 

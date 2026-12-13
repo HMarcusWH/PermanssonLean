@@ -12,10 +12,10 @@
 | Calculate a result and test a changed input | [Candidate walkthrough](APPLICATION_WALKTHROUGH.md) | [20 profiles and examples](UNIFIED_INTEGRATION.md#select-a-candidate-profile) and [proof guide](PROOF_GUIDE.md#trace-a-calculation-to-the-theorem) |
 | Use the published application | [Installation and quick start](../apps/permansson/application-successor/README.md#quick-start) | [26 numeric profiles](../apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md) and [reviewer guide](../apps/permansson/application-successor/docs/REVIEWER_GUIDE.md) |
 | Replay a native finite proof | [C10 intervention](../apps/permansson/closure-successor/README.md) or [C11 stationary families](../apps/permansson/closure-successor-c11/README.md) | [Supported inputs and evidence](paper2/APPLICATION_COMPATIBILITY.md#native-c10-and-c11) |
-| Validate an application report | [Setup and first example](GETTING_STARTED.md) | [Seven fixtures](../application/examples/README.md), [standard](../application/APPLICATION_STANDARD.md) and [validator](../application/validator/README.md) |
+| Validate an application report | [Setup and first example](CURRENT_QUICKSTART.md#getting-started) | [Seven fixtures](../application/examples/README.md), [standard](../application/APPLICATION_STANDARD.md) and [validator](../application/validator/README.md) |
 | Build or review mathematics | [Proof guide](PROOF_GUIDE.md) and [Lean builds](RESEARCH_BUILD.md) | [Generalized dynamics](research/GENERALIZED_DYNAMICS_CROSSWALK.md), [uniqueness](research/UNIQUENESS_CROSSWALK.md) and [remaining obligations](UNIFIED_INTEGRATION.md#what-remains-to-verify) |
-| Reproduce, operate or contribute | [Checkout verification](VERIFYING_A_CHECKOUT.md) | [Integration handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md), [workflow history](operations/README.md) and [contribution rules](../CONTRIBUTING.md) |
-| Understand a historical OPEN or DRAFT statement | [Research chronology and later providers](research/README.md) | [Dated implementation index](V020_IMPLEMENTATION_INDEX.md) and [current verification lanes](../verification/research/README.md) |
+| Reproduce, operate or contribute | [Checkout verification](VERIFYING_A_CHECKOUT.md) | [Integration handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md), [workflow history](operations/README.md) and [contribution guidance](CURRENT_QUICKSTART.md#contributing) |
+| Understand a historical OPEN or DRAFT statement | [Research chronology and later providers](research/README.md) | [Guide to dated ledgers](LANE_READING_GUIDE.md) and [current verification lanes](../verification/research/README.md) |
 | Evaluate outside the source checkout | [Offline delivery guide](../tools/offline_evaluation/README.md) | Exact qualified source/artifact pins and the kit's receipt summary |
 
 <a id="current-manuscript-and-source-documentation--v201"></a>
@@ -52,7 +52,7 @@ and [its source catalog](reference/next-edition-candidate/source_catalog.json).
 | [Application Standard](../application/APPLICATION_STANDARD.md) | What must an application declare? |
 | [Schema guide](../application/schemas/README.md) | How do the seven JSON schemas fit together? |
 | [Validator reference](../application/validator/README.md) | What do options, output, hashes, and exit codes mean? |
-| [Application boundary](APPLICATION_BOUNDARY.md) | What does each verification layer establish? |
+| [Application boundary](CURRENT_QUICKSTART.md#application-boundary) | What does each verification layer establish? |
 | [Original v0.1.8 formalization map](FORMALIZATION_MAP.md) | Which original definitions and theorems belong to the frozen core? Current paper routes are in the [new crosswalk](paper2/MATHEMATICAL_CROSSWALK.md). |
 | [Paper verification manifest](PAPER_VERIFICATION_MANIFEST.md) | Which snapshot, artifacts, and runs belong to v0.1.8? |
 | [Release metadata](releases/v0.1.8.json) | What are the machine-readable release identifiers? |

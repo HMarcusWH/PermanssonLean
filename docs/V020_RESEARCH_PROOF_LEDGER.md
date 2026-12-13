@@ -1,7 +1,5 @@
 # Permansson v0.2.0 — Research Proof Acceptance Ledger
 
-**Historical October proof ledger.** Live/draft wording and anchor-update instructions below belong to the recorded development stage. Current source routes are in the [unified map](UNIFIED_INTEGRATION.md) and [later bounded-provider crosswalk](research/README.md#later-bounded-providers); existing checkpoints and independent acceptance boundaries remain unchanged.
-
 **Scope: additive mathematical research extensions only.** This ledger does
 not modify the original v0.1.8 theorem corpus, proof manifests or paper.
 Check merged [PR #64](https://github.com/HMarcusWH/PermanssonLean/pull/64), draft [PR #65](https://github.com/HMarcusWH/PermanssonLean/pull/65), and the exact HEAD for current status. A dated proof checkpoint proves only

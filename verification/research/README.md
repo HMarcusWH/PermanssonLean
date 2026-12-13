@@ -1,6 +1,6 @@
 # Research verification and replay
 
-[Verification guide](../README.md) · [Research documentation](../../docs/research/README.md) ·
+[Current verification](../../docs/CURRENT_QUICKSTART.md#verification) · [Original verification guide](../README.md) · [Research documentation](../../docs/research/README.md) ·
 [Integration map](../../docs/UNIFIED_INTEGRATION.md) · [Operator handoff](../../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
 
 This directory contains several generations of checks. Select a source and
@@ -35,7 +35,7 @@ concordance and remaining scholarly comparisons.
 
 ## Targeted checks and full discovery
 
-The D0 certificate route remains in the [verification guide](../README.md#reproduce-d0-research-certificates).
+For the focused D0 certificate checks, use the [current quickstart](../../docs/CURRENT_QUICKSTART.md#verification).
 It uses `test_d0_frozen_menu` and `test_d0_certificate`; it is not the whole
 research suite. Full discovery from the repository root is:
 
@@ -65,7 +65,7 @@ following a link does not replay a declaration.
 | Regeneration and boundaries | [Regenerative occupation](PAPER_CLOSURE_REGENERATIVE.md), [regenerative first moments](PAPER_CLOSURE_REGENERATIVE_MOMENT.md), [nonfinite counterexamples](PAPER_CLOSURE_NONFINITE_COUNTEREXAMPLES.md), [specialized boundaries](PAPER_CLOSURE_SPECIALIZED_BOUNDARIES.md), [economic witness](PAPER_CLOSURE_ECONOMIC_WITNESS.md) |
 
 For the original specification, source reviews and saved ledgers, use the
-[paper-closure index](../../research/paper_closures/README.md). Later dated
+[paper-closure index](../../research/paper_closures/READING_GUIDE.md). Later dated
 certification addenda are [19 November](certification_addenda_20261119/README.md),
 including [tranche 8: F-01/D-09](certification_addenda_20261119/TRANCHE8_F01_D09_SCOPE.md)
 and [tranche 9: original D-08/D-06](certification_addenda_20261119/TRANCHE9_D08_D06_SCOPE.md),

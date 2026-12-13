@@ -1,7 +1,5 @@
 # C11-A — Exact rational recurrent-class stationary certification
 
-**Historical PR #62 development record.** Draft and pending-success statements below retain that source context. The [current native C11 interface](../apps/permansson/closure-successor-c11/README.md) accepts up to six states; the [research execution tool](../verification/research/c11_stationary_execution.py) has its separate 12-state budget. See [current verification](VERIFYING_A_CHECKOUT.md) for a new source-bound run.
-
 **Research-only draft PR #62.** Original creation base:
 `main@57aa4eb3b58df770630f16b04940cb5933317709` (merged C10).
 Current integrated base: `main@f6bbd4033e39389579909cf689f8a0f8aaaf9957`,

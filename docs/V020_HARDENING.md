@@ -1,7 +1,5 @@
 # v0.2.0 preservation and archival hardening
 
-**Historical accepted-release maintenance programme.** The preserved source and archive identities below remain authoritative for that package. Later [candidate integration](UNIFIED_INTEGRATION.md) and [replay](operations/UNIFIED_INTEGRATION_HANDOFF.md) have separate subjects. The one-time maintenance-scope restriction below does not prohibit later unprotected research additions.
-
 This maintenance programme implements `PERMANSSON-HARDENING-1`. It changes no Lean source, theorem, assumption, root import, dependency pin, application schema or accepted release byte. Its findings are named `HARDENING.F1`, `HARDENING.F2` and `HARDENING.F3`, separately from the mathematical multi-agent lane.
 
 The immutable accepted release is `d8a4ffb5b63eb9359a4c0af9134b4f9a3c529618`, tree `72ad841cc5b3cffc5f82979a9739b7fd03d75e15`. Historical protection refers to `6191a1acbf00867042a21c8e6c4a532af43017bc`; the exporter keeps research argument `5822cdff0fc360d9e368e10ff5f7576c3141a1b3`. These identities have different roles.

@@ -62,6 +62,15 @@ their own identities. The mechanical 67-document preservation list is not the
 complete set of immutable promises; the exact closure-spec package and C10
 specification have additional bindings.
 
+The [A2 successor identity check](../verification/research/pr113_a2_successor_identity_v2.py)
+compares the entire historical tree with an exact inventory of permitted
+changes. It covers prose as well as code. The [current quickstart](CURRENT_QUICKSTART.md),
+[guide to the lane records](LANE_READING_GUIDE.md) and
+[paper-closure reading guide](../research/paper_closures/READING_GUIDE.md)
+carry the updates for 18 protected documents. When extending these guides,
+keep the originals byte-identical and check the historical comparison before
+starting a full replay.
+
 ## Reproduction and evidence identity
 
 Finish tracked documentation, generated catalogues, candidate PDFs and manifest
