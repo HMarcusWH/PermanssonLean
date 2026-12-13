@@ -184,11 +184,14 @@
         "apps/permansson/application-successor/tests/test_aggregate_budget_v2.py",
         "apps/permansson/application-successor/tests/test_registered_pipeline_v2.py",
         "apps/permansson/application-successor/tests/test_static_supervisor_candidate_v2.py",
+        "docs/operations/XCOMP_BACKEND_REVIEW_V2.md",
         "verification/research/fixtures/static_supervisor_probe_v2.c",
         "verification/research/runtime_pipeline_kernel_qualification_v2.py",
         "verification/research/static_supervisor_kernel_qualification_v2.py",
         "verification/research/test_provider_process_tree.py",
-        "verification/research/test_runtime_pipeline_kernel_qualification_v2.py"
+        "verification/research/test_runtime_pipeline_kernel_qualification_v2.py",
+        "verification/research/test_xcomp_backend_review_v2.py",
+        "verification/research/xcomp/backend_review_v2.py"
       ],
       "title": "Whole-run resource supervisor for multiple processes"
     },
@@ -659,9 +662,11 @@
         "apps/permansson/application-successor/src/permansson_app/data/schemas/successor_candidate_result.v2.schema.json",
         "apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json",
         "apps/permansson/application-successor/src/permansson_app/successor_candidate_v2.py",
+        "apps/permansson/application-successor/src/permansson_app/successor_examples_v2.py",
         "apps/permansson/application-successor/tests/test_inventory.py",
         "apps/permansson/application-successor/tests/test_packaging_metadata.py",
-        "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py"
+        "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py",
+        "apps/permansson/application-successor/tests/test_successor_examples_v2.py"
       ],
       "title": "Unified successor candidate registry, dispatch and reports"
     },
@@ -724,13 +729,16 @@
       "optional_research": false,
       "scope": "Ten compatibility slices, thirteen exact tuples, S0-S6 evidence and reverse-consumer invalidation implemented. The operational driver freezes real provider roots, plans and policies, executes fixed native/receiving/reference adapters and records failures. A full thirteen-tuple execution, installed-artifact observations and independent review remain separate requirements.",
       "source_paths": [
+        "docs/operations/XCOMP_BACKEND_REVIEW_V2.md",
         "research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md",
         "research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md",
         "research/post_v201/compatibility/acceptance_matrix.v2.json",
         "research/post_v201/compatibility/fixture_manifest.v2.json",
         "research/post_v201/compatibility/release_compatibility.v2.json",
+        "verification/research/test_xcomp_backend_review_v2.py",
         "verification/research/test_xcomp_integration_v2.py",
         "verification/research/test_xcomp_operational_v2.py",
+        "verification/research/xcomp/backend_review_v2.py",
         "verification/research/xcomp/operational_v2.py",
         "verification/research/xcomp/qualify_v2.py"
       ],
@@ -758,11 +766,14 @@
       "optional_research": false,
       "scope": "Inactive workflow/release transition policy and authenticated artifact binding implemented; no workflow activation.",
       "source_paths": [
+        "docs/operations/UNIFIED_REPLAY_BUDGET_V2.md",
         "docs/operations/unified_release_policy_candidate_v2.md",
         "docs/operations/unified_workflow_candidate/manifest.json",
         "docs/operations/unified_workflow_candidate/qualification.yml",
         "research/post_v201/unified_integration/release_policy_candidate.v2.json",
-        "verification/research/test_unified_policy_transition_v2.py"
+        "verification/research/test_unified_policy_transition_v2.py",
+        "verification/research/test_unified_replay_budget_v2.py",
+        "verification/research/unified_replay_budget_v2.py"
       ],
       "title": "Staged release and workflow/security transition dossier"
     },
@@ -785,20 +796,30 @@
       "id": "I24",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Fifty-six historical dossiers, detached scoped-review verifier and native 259-declaration exporter implemented. The exporter freshly compiles all 137 owning modules, repeats literal type/axiom export and binds the actual loaded closure. Actual export at the selected source and independent case decisions remain execution/review gates.",
+      "scope": "Fifty-six historical dossiers, detached role review and case-level intake, and native 259-declaration exporter implemented. Fresh export from 137 owning modules and current independent decisions are required for the selected source.",
       "source_paths": [
+        "docs/operations/HISTORICAL_CASE_REVIEW_V2.md",
         "research/paper_closures/spec/certificates/x1_exact_tables.json",
+        "research/paper_closures/spec/verification/exact_checks.py",
+        "research/paper_closures/spec/verification/validate_spec.py",
         "research/post_v201/unified_integration/case_evidence_crosswalk.v2.json",
         "research/post_v201/unified_integration/certification_target.v2.json",
         "research/post_v201/unified_integration/review_decision_schema.v2.json",
+        "verification/research/a01_finite_kr_fixture.json",
+        "verification/research/c11_stationary_execution.py",
+        "verification/research/c11_verify_stationary.py",
         "verification/research/historical_case_dossier_v2.py",
         "verification/research/historical_case_execution_v2.py",
+        "verification/research/historical_case_review_intake_v2.py",
         "verification/research/test_historical_case_dossier_v2.py",
         "verification/research/test_historical_case_execution_v2.py",
+        "verification/research/test_historical_case_review_intake_v2.py",
         "verification/research/test_historical_direct_controls_v2.py",
         "verification/research/test_historical_qm_controls_v2.py",
+        "verification/research/test_historical_x05_lean_v2.py",
         "verification/research/test_next03_dependent_three_stage.py",
         "verification/research/test_next05_kernel_exact.py",
+        "verification/research/test_x1_normalized_literal_mutation.py",
         "verification/research/x1_commons.py",
         "verification/research/x1_normalized_literal_data.py"
       ],
@@ -824,12 +845,14 @@
       "optional_research": false,
       "scope": "Complete statement/source crosswalk and targeted primary-text comparisons implemented; unreviewed literature rows remain open.",
       "source_paths": [
+        "docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md",
         "research/novelty/literature_register.v2.json",
         "research/novelty/novelty_boundaries.md",
         "research/novelty/prior_art_comparison.md",
         "research/novelty/statement_catalog.v2.json",
         "research/novelty/theorem_crosswalk.v2.json",
-        "verification/research/test_novelty_catalog_integrity_v2.py"
+        "verification/research/test_novelty_catalog_integrity_v2.py",
+        "verification/research/test_publication_semantic_review_v2.py"
       ],
       "title": "Theorem-level novelty and prior-art crosswalk"
     },
@@ -863,6 +886,7 @@
       "optional_research": false,
       "scope": "Full next-edition manuscript and reference guide, concordance, numeric companions and separate candidate publication manifest implemented.",
       "source_paths": [
+        "docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md",
         "docs/reference/next-edition-candidate/README.md",
         "docs/reference/next-edition-candidate/source_catalog.json",
         "paper2/next-edition-candidate/appendices/compatibility.tex",
@@ -870,7 +894,8 @@
         "paper2/next-edition-candidate/indices/statement_index.json",
         "paper2/next-edition-candidate/main.tex",
         "research/post_v201/unified_integration/publication_candidate.v2.json",
-        "verification/research/test_next_edition_concordance.py"
+        "verification/research/test_next_edition_concordance.py",
+        "verification/research/test_publication_semantic_review_v2.py"
       ],
       "title": "New full manuscript and reference guide candidate"
     },
@@ -898,14 +923,16 @@
       "id": "I27",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Exact method/source/runtime/compiled-closure freeze and local observation runner implemented; hosted, historical, independent and merged-main gates remain distinct.",
+      "scope": "The freeze binds methods, source, runtime and compiled closure. Execution maps both complete method records to the planned controls. Host, historical, independent and merged-main evidence remain separate.",
       "source_paths": [
         "docs/operations/UNIFIED_INTEGRATION_HANDOFF.md",
         "research/post_v201/unified_integration/candidate_manifest.v2.json",
         "research/post_v201/unified_integration/control_crosswalk.v2.json",
         "research/post_v201/unified_integration/qualification_scope.v2.json",
         "verification/research/test_unified_qualification.py",
-        "verification/research/unified_integration_qualification.py"
+        "verification/research/test_unified_scope_catalog_v2.py",
+        "verification/research/unified_integration_qualification.py",
+        "verification/research/unified_scope_catalog_v2.py"
       ],
       "title": "Integrated build, source seal and qualification report"
     },
