@@ -1,5 +1,8 @@
 # First-exit routing — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_FOUNDATIONS.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** ANA-04 (first-exit routing and never-exit mass),
 `feature/application-successor-full`, PR #115.
 `finite-exit` computes, for every start in a declared region `B` of a finite
@@ -49,10 +52,10 @@ rational value. Scope: the shared literal reflection bound, horizon 0..6.
 
 ```bash
 python3 -B -m permansson_app finite-exit model.json region.json --output /tmp/exit
-python3 -B -m permansson_app.proof.exit_emit model.json region.json \
-  /tmp/exit/exit_receipt.json --output /tmp/permansson-exit-instance
-python3 -B -m permansson_app.proof.control_source_check --family exit \
-  --region region.json model.json /tmp/exit/exit_receipt.json /tmp/permansson-exit-instance
+permansson-app lean-emit --family exit model.json /tmp/exit/exit_receipt.json --region region.json \
+  --output /tmp/permansson-exit-instance
+permansson-app lean-recheck --family exit model.json /tmp/exit/exit_receipt.json \
+  --candidate /tmp/permansson-exit-instance --region region.json
 lake env lean /tmp/permansson-exit-instance/ReifiedExit.lean
 ```
 

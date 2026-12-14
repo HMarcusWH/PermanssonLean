@@ -62,8 +62,14 @@ activation, S5 merged-source and installed artifacts, and S6 release as separate
 stages. Every stage retains its own missing obligations and earlier prerequisite
 failures. A successful subset does not qualify the portfolio.
 
-External runtime tuples require the actual aggregate backend to be admitted by
-the receiver's platform contract. This version admits none. The new cgroup
+External runtime tuples require the actual aggregate backend to satisfy the
+receiver's platform contract. Production admission remains closed. For the
+eight aggregate candidate routes, the separate [backend review](../../../docs/operations/XCOMP_BACKEND_REVIEW_V2.md)
+can satisfy the S2 candidate condition as `REVIEWED_CANDIDATE_BACKEND_ONLY`
+when the exact host/source/provision, all 13 static and 18 dynamic observations,
+and a current independently signed decision agree. The other five routes have
+no dependency on that review store. This candidate condition grants neither
+production admission nor S4–S6 acceptance. The cgroup
 provisioning controller checks a genuine cgroup2 filesystem, protects a fresh
 resource domain, sets kernel memory/swap/pid limits, samples cumulative counters
 and verifies kill/quiescence. The candidate now implements the privileged

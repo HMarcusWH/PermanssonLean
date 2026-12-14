@@ -2,11 +2,17 @@
 
 Developed against `main@3492b26707788293ca88c66637b6ba021c7e478d` (tree `9ef00ac4b2d4f928aa6551ef3f0dfeb2d4434452`) in pull requests #115 and #117. The release workflow came with pull request #118, and the archive repair with #116. Status updated 2026-11-01, after version 0.2.0 was released from `main@63a66c82a9ece4361f646ee13b6711192f831406` (tree `3b5e742ef1ee0cf3e1c27cc14500f3a33cfc01bb`) as `permansson-app-v0.2.0`.
 
+This is the **November 1 numeric-release and bridge evidence record**. Its
+counts, remaining-work list and source identities are preserved. For later
+bounded implementations, use the [December roadmap continuation](ROADMAP.md#december-continuation-after-merged-pr-162)
+and [V2 setup, examples and qualification](UNIFIED_INTEGRATION_V2.md). A new
+replay has its own source/artifact identity and does not replace these observations.
+
 ## Related manuscript — 20 November 2026
 
 [`PAPER2_MAPPING.md`](PAPER2_MAPPING.md) now connects the implemented profiles and
 native routes to the reviewed manuscript v2.0.1. It links the exact publication
-package and the current mathematical residual ledger. This is a dated reading
+package and the reviewed-edition mathematical residual ledger. This is a dated reading
 update; the November 1 numeric release record above, the source-bound bridge
 evidence below and the original 45-case/later 11-claim decisions retain their
 separate identities. Application report fields, including
@@ -14,7 +20,7 @@ separate identities. Application report fields, including
 
 ## Distinct gates
 
-| Object | This candidate | Evidence type |
+| Object | November 1 candidate/release | Evidence type |
 | --- | --- | --- |
 | C10 fixed six-state numeric | implemented, local installed example | exact native application + independent native receipt checker |
 | C11 1..6-state stationary family numeric | implemented, periodic/multichain installed examples | exact native application + independent native checker |
@@ -48,7 +54,9 @@ What is implemented, planned and out of scope is tracked in
 [`ROADMAP.md`](ROADMAP.md) and, path by path, in `IMPLEMENTATION_MANIFEST.json`.
 The manifest reconciles the original v2 (217 entries) and v3 (251 entries)
 inventories; generated `build/lib`, wheels, `.egg-info` and local logs are
-never committed. Still open:
+never committed. The following items were recorded as open at that checkpoint;
+the [later-source crosswalk](ROADMAP.md#december-continuation-after-merged-pr-162)
+states which bounded interfaces now exist:
 
 - **Contracts.** The full strict versioned request/report schema families
   and legacy byte/digest roundtrips (P2).

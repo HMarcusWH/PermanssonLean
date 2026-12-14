@@ -1,5 +1,8 @@
 # Exact one-step risk-constrained occupancy — numeric profile
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 The `one-step-risk` command binds a strict input to the actual finite strategic-world model `(α,P,U)`. A controller may choose a randomized admissible action at the observed initial joint state `(s,x)`. Only one transition is optimized. The *controlled* transition for action `a` is reconstructed from the original physical and strategic-update kernels:
 
 \[

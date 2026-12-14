@@ -15,6 +15,10 @@ the 58-item manuscript revision register unchanged.
 
 The final reviewed PDF has **218 pages** and SHA-256 `56a6ea1538e0a31f8555f4457b706e96d159ed96d3e1add7bba7b6847e4b3d17`. The earlier 217-page draft and 219-page review candidate are distinct artifacts retained in the review history, not interchangeable names for the delivered PDF. See the [publication manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json).
 
+## Later candidate editorial notes
+
+The [December candidate correction index](CANDIDATE_CORRECTIONS.md) is separate from the 58-item register below. It locates the existing C27 Bernoulli and Appendix G output-measurability notes, the normalized-score source clarification in C33/G04, and the retained guide's D06.4 `eta` erratum. The [semantic-review supplement](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) records the paper arguments and formal-interface comparison. All 47 inherited manuscript body files and the original guide remain unchanged.
+
 ## Consequential mathematical distinctions
 
 ### X1: region descriptor and reachable descriptor laws

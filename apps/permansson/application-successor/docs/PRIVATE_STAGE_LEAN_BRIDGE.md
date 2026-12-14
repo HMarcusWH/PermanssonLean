@@ -1,9 +1,12 @@
 # One-stage private-control saddle — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_PRIVATE_STAGE.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** OPT-06 (robust control, private-stage route),
 `feature/application-successor-full`, PR #115. `finite-private-stage` computes
 the private-control value with a two-sided rational saddle certificate (see
-`NUMERIC_PRIVATE_STAGE.md`); `receipts.private_stage` checks it
+[NUMERIC_PRIVATE_STAGE.md](NUMERIC_PRIVATE_STAGE.md)); `receipts.private_stage` checks it
 independently.
 
 ## Mathematical contract
@@ -47,10 +50,10 @@ table, both mixtures, `v` and `r` as literal rationals, with
 
 ```bash
 python3 -B -m permansson_app finite-private-stage request.json --output /tmp/ps
-python3 -B -m permansson_app.proof.private_stage_emit request.json \
-  /tmp/ps/private_stage_receipt.json --output /tmp/permansson-private-stage-instance
-python3 -B -m permansson_app.proof.control_source_check --family private-stage \
-  request.json /tmp/ps/private_stage_receipt.json /tmp/permansson-private-stage-instance
+permansson-app lean-emit --family private-stage request.json /tmp/ps/private_stage_receipt.json \
+  --output /tmp/permansson-private-stage-instance
+permansson-app lean-recheck --family private-stage request.json /tmp/ps/private_stage_receipt.json \
+  --candidate /tmp/permansson-private-stage-instance
 lake env lean /tmp/permansson-private-stage-instance/ReifiedPrivateStage.lean
 ```
 

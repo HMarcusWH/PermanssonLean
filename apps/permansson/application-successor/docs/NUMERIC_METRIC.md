@@ -1,5 +1,8 @@
 # Finite metric contraction and invariant-law perturbation — numerical profile v1
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 **Source:** `PermanssonResearch/Perturbation/DirectDualContraction.lean`
 (`isW1Contraction_of_test_images`), `ContractiveOccupation.lean`
 (`ContractivePerturbation`, `invariantLaw_wasserstein_le`) and

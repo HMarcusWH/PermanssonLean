@@ -4,6 +4,23 @@ Use `verification.research.historical_case_review_intake_v2` on the clean merged
 
 This command covers the Research Lean job for each event. The other required checks, installed distributions, provider admission and publication decisions are separate. No invocation rewrites the historical dossier or issues a case acceptance.
 
+## Select the actual merged source
+
+PR [#162](https://github.com/HMarcusWH/PermanssonLean/pull/162) is already merged:
+its PR head is `ac3bd899b018a4acb260a764d53213828c83c1ed`, real merge is
+`77e990cdd780df9a717ce207e7ad2ea90fe3c610`, tree is
+`282c13b4d31642a91fdb8d84c4a943af2896a02f`, and first parent is
+`b7627384f840f6a922423b8e8c1a69a7062c9566`. Use those identities only for that
+PR's intake, together with its actual independently fetched event evidence.
+For a later documentation PR, replace the PR number and every associated
+source/run identity as one selection after its real merge. A pre-merge head H,
+a synthetic merge and a real merge are different subjects.
+
+The commands below prepare packets and assess decisions supplied by real
+reviewers. They do not generate those reviewers' decisions or retroactively
+change the dated case dossier. Return to the [operator handoff](UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order)
+for the local technical replay sequence.
+
 ## Prepare the receiver inputs
 
 1. Check out the actual two-parent merge on main. Verify the release platform and compiler independently. Retain the freeze in `$EVIDENCE/freeze`, complete all-phase replay including both method records and the control report in `$EVIDENCE/run`, and the historical double export in `$EVIDENCE/hist` as described in the [integration handoff](UNIFIED_INTEGRATION_HANDOFF.md).
@@ -13,7 +30,11 @@ This command covers the Research Lean job for each event. The other required che
 
 ### Selection layout
 
-Replace the placeholders below with independently verified values. Use actual check-run IDs from the corresponding job's `check_run_url`.
+The example below names PR #162. Replace every placeholder with independently
+verified values; the zero run/attempt/check IDs are deliberately non-executable
+placeholders. Use actual check-run IDs from the corresponding job's
+`check_run_url`. For another PR replace `pull_request` and all source/run values
+together, rather than carrying #162's identifiers into a new intake.
 
 ```json
 {

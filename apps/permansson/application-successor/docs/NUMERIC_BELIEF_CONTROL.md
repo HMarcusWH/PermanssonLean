@@ -1,5 +1,8 @@
 # Exact finite one-step observation-conditioned control (numeric)
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 `one-step-belief` is an explicitly bounded precursory profile for the partial-observation research program. It is **not** the general finite-horizon hidden-state belief-tree or alpha-vector optimality theorem.
 
 The caller supplies a complete finite `α/P/U` strategic-world model with exactly one strategic state and a hidden physical world `X`, a frozen initial law `µ(x)`, a finite observation alphabet, a complete observation channel `Q(o|x)` and a terminal reward `r(x')` after one physical transition. The timeline is **initial hidden world → observation → admissible action shared by all currently possible hidden states → physical/world update**. The pre-existing `α` policy is part of the validated source model, but the calculation explicitly optimizes a new observation-contingent action law; it does not assert an equilibrium or an identified external policy intervention.

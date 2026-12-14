@@ -1,5 +1,8 @@
 # Numeric residence and nonlinear occupation profiles — implementation status
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 ## Scope and source
 
 These two application-successor profiles are additive, fully exact-rational **numeric** calculations. They are not extensions of the frozen `PermanssonLean/` theory core. Bounded source-bound Lean bridges exist for both: `ResidenceReceipt` (family `residence`, all three modes; [`RESIDENCE_LEAN_BRIDGE.md`](RESIDENCE_LEAN_BRIDGE.md)) and `NonlinearReceipt` (family `nonlinear`; [`NONLINEAR_LEAN_BRIDGE.md`](NONLINEAR_LEAN_BRIDGE.md)). The numeric commands never run Lean, report `lean_status=NOT_EXECUTED`, and carry no imported mathematical certification; general nonlinear or control certificates are not claimed. The underlying research source patterns are the finite monitor and nonlinear Boolean-class constructions (including `PermanssonResearch/ReverseSolver/FirstEntryMonitor.lean`, `AvoidResidenceMonitor.lean`, `NonlinearBooleanClassFunctional.lean`, and `NonlinearMultichainAggregationFixture.lean`).

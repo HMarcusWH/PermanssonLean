@@ -1,5 +1,8 @@
 # Finite CQ-1 constitutive certificate — numerical profile v1
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 **Source:** `PermanssonResearch/ConstitutiveQuasi/Certificate.lean`
 (`FiniteConstitutiveCertificate`) and `docs/CQ1_FINITE_CONSTITUTIVE_CERTIFICATE.md`.
 The numeric profile is a bounded exact-rational implementation; its Lean

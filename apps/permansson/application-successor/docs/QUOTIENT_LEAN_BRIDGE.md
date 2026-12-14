@@ -1,5 +1,8 @@
 # Exact typed quotients — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_GRAMMAR_QUOTIENT.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** ROB-03 (finite quotient transport),
 `feature/application-successor-full`, PR #115.
 `finite-quotient` maps fine strategic/world states to declared coarse states,
@@ -43,10 +46,10 @@ horizon 0..6.
 
 ```bash
 python3 -B -m permansson_app finite-quotient request.json --output /tmp/q
-python3 -B -m permansson_app.proof.quotient_emit request.json \
-  /tmp/q/quotient_receipt.json --output /tmp/permansson-quotient-instance
-python3 -B -m permansson_app.proof.control_source_check --family quotient \
-  request.json /tmp/q/quotient_receipt.json /tmp/permansson-quotient-instance
+permansson-app lean-emit --family quotient request.json /tmp/q/quotient_receipt.json \
+  --output /tmp/permansson-quotient-instance
+permansson-app lean-recheck --family quotient request.json /tmp/q/quotient_receipt.json \
+  --candidate /tmp/permansson-quotient-instance
 lake env lean /tmp/permansson-quotient-instance/ReifiedQuotient.lean
 ```
 

@@ -1,5 +1,8 @@
 # Finite almost-sure safety cores — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_FOUNDATIONS.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** OPT-08 (finite infinite-horizon safety),
 `feature/application-successor-full`, PR #115.
 The `finite-safety` profile computes the greatest almost-sure controlled
@@ -27,7 +30,7 @@ theorems for the submitted source model.
   infinite safety value, which one deterministic stationary controller
   attains at every state against all behavioral pasts.
 
-With `boundControlSystem` (see `CONTROL_TABLE_LEAN_BRIDGE.md`) the control
+With `boundControlSystem` (see [CONTROL_TABLE_LEAN_BRIDGE.md](CONTROL_TABLE_LEAN_BRIDGE.md)) the control
 system is the source's fixed-action `P·U` rows with exactly the declared
 feasible actions.
 
@@ -46,10 +49,10 @@ packaged three-world `finite_safety.v1.json` example therefore remains
 numeric-only.
 
 ```bash
-python3 -B -m permansson_app.proof.safety_emit problem.json receipt.json \
+permansson-app lean-emit --family safety-core problem.json receipt.json \
   --output /tmp/permansson-safety-instance
-python3 -B -m permansson_app.proof.control_source_check --family safety-core \
-  problem.json receipt.json /tmp/permansson-safety-instance
+permansson-app lean-recheck --family safety-core problem.json receipt.json \
+  --candidate /tmp/permansson-safety-instance
 lake env lean /tmp/permansson-safety-instance/ReifiedSafetyCore.lean
 ```
 

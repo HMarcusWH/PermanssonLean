@@ -11,6 +11,33 @@ This walkthrough uses the **opt-in V2 module in a source checkout**. For the
 published 26-profile numeric CLI, follow the [0.2.0 installation and examples](../apps/permansson/application-successor/README.md).
 For a report against the draft Application Standard, use the [report validator](../application/README.md).
 
+## Run the example collection
+
+After selecting the Linux/Python environment described in step 1, the repository
+runner can list or reproduce the packaged cases without extracting JSON by hand.
+Run from the repository root; the temporary parent exists and each output is new.
+
+```bash
+app="$PWD/apps/permansson/application-successor"
+examples_work=$(mktemp -d)
+PYTHONPATH="$app/src" python3.13 -B -m permansson_app.successor_examples_v2 --list
+PYTHONPATH="$app/src" python3.13 -B -m permansson_app.successor_examples_v2 \
+  --case scalar_exp --output "$examples_work/scalar"
+PYTHONPATH="$app/src" python3.13 -B -m permansson_app.successor_examples_v2 \
+  --all --output "$examples_work/all"
+```
+
+Select exactly one of `--list`, `--case` or `--all`. Listing forbids `--output`;
+case/all requires it. Requests, receipts and independent checked receipts are
+retained, with `.lean` files for receiving-source cases. `summary.json` appears
+only after all selected cases agree; failed attempts can retain diagnostics.
+The summary keeps `lean_execution=NOT_EXECUTED`, `installed_qualification=false`
+and `release_authorized=false`. Follow the [compiler and installed-artifact
+handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md) for those separate checks.
+The [application guide](../apps/permansson/application-successor/docs/UNIFIED_INTEGRATION_V2.md)
+defines the outputs and the [offline guide](../tools/offline_evaluation/README.md)
+describes delivery from qualified artifacts.
+
 ## 1. Select one request
 
 Run the blocks in order in the same Bash session from the repository root.

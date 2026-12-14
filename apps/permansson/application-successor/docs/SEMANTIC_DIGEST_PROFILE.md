@@ -54,6 +54,12 @@ no digest is issued — there is no fallback to `json.dumps`.
 The profile is available to callers; no existing receipt, report or bundle
 identity has been switched to it.
 
+The [V2 request/receipt guide](UNIFIED_INTEGRATION_V2.md) identifies its own
+literal input and output hashes. Do not substitute this optional semantic
+digest for those raw-byte bindings. [Federation contracts](FEDERATION_CONTRACT.md)
+and [evidence records](EVIDENCE_AND_RECEIPTS.md) must retain their selected
+version and serialization contract.
+
 ## Locked environments
 
 `requirements-runtime.lock`, `requirements-test.lock` (which includes the
@@ -65,3 +71,5 @@ interpreter lacks the dependencies; the installed-distribution test builds
 with `--no-isolation` from `requirements-build.lock`, installs
 `requirements-test.lock` with `--require-hashes`, installs the wheel with
 `--no-deps` and runs `pip check`.
+
+[Guide index](README.md) · [Source and installed candidate setup](UNIFIED_INTEGRATION_V2.md#set-up-the-selected-source-or-installed-candidate)

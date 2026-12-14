@@ -1,5 +1,7 @@
 # Capability scopes
 
+[Guide index](README.md) · [Numeric examples](EXAMPLES_AND_LIMITS.md) · [V2 registry and modes](UNIFIED_INTEGRATION_V2.md)
+
 Every profile below is registered in `src/permansson_app/data/capabilities.json`,
 has its own command line, and has an independent exact checker that does not
 import the producer. Checked numeric-profile scientific reports retain
@@ -11,11 +13,16 @@ the LP certificate exception; the native wrapper reports
 dimensions, horizons and what is *not* claimed — is the `scope` string of its
 registry entry. `permansson-app capabilities` prints those strings.
 
+This table covers the original 26-profile numeric registry and its separate
+native C10/C11 providers. The [December V2 registry](UNIFIED_INTEGRATION_V2.md)
+has 20 candidate profiles with explicit modes; its 47 cases are a separate
+example collection.
+
 ## Reading the paper
 
 Use [`PAPER2_MAPPING.md`](PAPER2_MAPPING.md) to locate each of these 26 profiles in
 the reviewed v2.0.1 manuscript. That page links the complete paper-to-application
-map and current residuals. The exact registry strings and bridge documents below
+map and reviewed-edition residuals. The exact registry strings and bridge documents below
 remain the contracts for command behavior, numeric limits and reflection bounds.
 
 ## Closed native providers

@@ -34,11 +34,11 @@ remains available under its own source pin.
 | Examples, earlier applications and inference | Sections 27-28; Appendix N |
 | Algorithms, formalization and remaining obligations | Sections 29-31; Appendices K, O and P |
 
-## Current documentation
+## Reviewed-edition maps and current candidate routes
 
-The [current documentation index](../docs/paper2/README.md) connects this edition to the repository and its earlier papers.
+The [reviewed-edition documentation index](../docs/paper2/README.md) connects the November v2.0.1 edition to its pinned source and earlier papers. For the later 37-chapter manuscript and 54-chapter reference candidate, use the [current integration map](../docs/UNIFIED_INTEGRATION.md), [candidate correction index](../docs/paper2/CANDIDATE_CORRECTIONS.md), [semantic review](../docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) and [replay handoff](../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md). The maps below retain their November source scope.
 
-| Reader task | Current guide |
+| Reader task | Reviewed-edition guide |
 | --- | --- |
 | Follow every section, statement and source family | [Mathematical crosswalk](../docs/paper2/MATHEMATICAL_CROSSWALK.md) |
 | Trace the earlier papers into this edition | [Earlier-paper concordance](../docs/paper2/EARLIER_PAPER_CONCORDANCE.md) |

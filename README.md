@@ -17,18 +17,24 @@ follows this example and a counterexample through the Lean source.
 
 ## Start here
 
-[PR #156](https://github.com/HMarcusWH/PermanssonLean/pull/156) integrated the
-December research, application and publication **candidate**. The reviewed
-November manuscript and the released numeric application keep their own identities.
+The December research, application and publication **candidate** is integrated
+through [PR #162](https://github.com/HMarcusWH/PermanssonLean/pull/162), merged at
+[`77e990cd`](https://github.com/HMarcusWH/PermanssonLean/commit/77e990cdd780df9a717ce207e7ad2ea90fe3c610).
+[PR #156](https://github.com/HMarcusWH/PermanssonLean/pull/156) is its original
+integration checkpoint. The reviewed November manuscript and released numeric
+application retain their own identities. The [December documentation review](docs/DOCUMENTATION_REVIEW_2026-12-13.md)
+explains the current reading routes and preserved records.
 
 | Goal | Start with |
 |---|---|
 | Understand the framework | [Reading routes](docs/paper2/GETTING_STARTED.md) and [glossary](docs/paper2/GLOSSARY.md) |
-| Read the editorial preview (review only) | [Candidate manuscript, 242 pages](paper2/next-edition-candidate/Permansson_Unified_Integration_Manuscript_Candidate_2026-12-09.pdf) · [Candidate reference, 204 pages](docs/reference/next-edition-candidate/Permansson_Unified_Integration_Reference_Candidate_2026-12-09.pdf) · [Chapter map](docs/UNIFIED_INTEGRATION.md#read-the-new-chapters) |
+| Read the editorial preview (review only) | [Candidate manuscript, 243 pages](paper2/next-edition-candidate/Permansson_Unified_Integration_Manuscript_Candidate_2026-12-09.pdf) · [Candidate reference, 205 pages](docs/reference/next-edition-candidate/Permansson_Unified_Integration_Reference_Candidate_2026-12-09.pdf) · [Chapter map](docs/UNIFIED_INTEGRATION.md#read-the-new-chapters) |
 | Use a released numeric tool | [Install the 0.2.0 application](apps/permansson/application-successor/README.md#install-the-published-release) and browse its [26 exact profiles](apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md) |
-| Try the candidate from source | [Calculate and replay a receipt](docs/APPLICATION_WALKTHROUGH.md) or choose from [20 opt-in profiles](docs/UNIFIED_INTEGRATION.md#select-a-candidate-profile) |
+| Try the candidate from source | [List or reproduce the 47 examples](docs/APPLICATION_WALKTHROUGH.md#run-the-example-collection), [work through a receipt](docs/APPLICATION_WALKTHROUGH.md#1-select-one-request) or choose from [20 opt-in profiles](docs/UNIFIED_INTEGRATION.md#select-a-candidate-profile) |
 | Check a theorem or an application report | [Trace a proof](docs/PROOF_GUIDE.md) or [validate a report](#draft-application-reporting-standard) |
-| Review or contribute | [Verification commands and CI](docs/VERIFYING_A_CHECKOUT.md) · [Operations](docs/operations/README.md) · [Contribution rules](CONTRIBUTING.md) |
+| Review or contribute | [Verification commands and CI](docs/VERIFYING_A_CHECKOUT.md) · [Operations](docs/operations/README.md) · [How to contribute](docs/CURRENT_QUICKSTART.md#contributing) |
+| Trace an older claim to later work | [Research chronology and bounded successors](docs/research/README.md) · [Verification lanes](verification/research/README.md) |
+| Prepare a standalone evaluation | [Offline evaluation kit](tools/offline_evaluation/README.md) and its source/artifact prerequisites |
 
 ## Try an exact calculation
 
@@ -118,11 +124,13 @@ python application/validator/validate_application.py \
 ```
 
 The synthetic example returns `contract_valid=true` and
-`scientific_claims_verified=false`. [Getting started](docs/GETTING_STARTED.md)
+`scientific_claims_verified=false`. [Getting started](docs/CURRENT_QUICKSTART.md#getting-started)
 explains the fixtures and [validator options](application/validator/README.md).
 Digest generation alone leaves validation outstanding.
 
-## Current manuscript — reviewed second edition v2.0.1
+<a id="current-manuscript--reviewed-second-edition-v201"></a>
+
+## Reviewed manuscript — second edition v2.0.1
 
 Marcus Hermansson's [reviewed draft](paper2/README.md) of *Permansson Regimes:
 Structure, Intervention, and Computation Beyond Equilibrium* is dated

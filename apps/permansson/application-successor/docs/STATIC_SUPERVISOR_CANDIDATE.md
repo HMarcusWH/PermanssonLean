@@ -8,6 +8,12 @@ to the existing fixture harness.
 
 `federation.static_supervisor_candidate_v2` supplies a privileged local qualification API for Linux x86_64 static ELF fixtures. It is an executable candidate, not an admitted provider backend. `execute_registered_pipeline` still refuses external execution, and the admitted backend registry remains empty. Python, Lean, Node, dynamically linked ELF, user-selected commands, source fetching, and arbitrary filesystem artifacts are outside this slice.
 
+Use the [application guide index](README.md) for the other execution routes.
+The [XCOMP candidate-backend review](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/XCOMP_BACKEND_REVIEW_V2.md)
+consumes separately observed static and dynamic controls for an exact host,
+source and provision. That review does not change the default production gate
+or make the single-worker catalogue runner execute these controls.
+
 ## Receiver contract
 
 The caller must be a single-threaded receiver with already-provisioned root-owned directories, an empty cgroup-v2 delegation with CPU/memory/pids controllers enabled, the capabilities needed to set up mount/network namespaces and drop identities, and an unused worker UID/GID of at least 65536. The receiver must also preprovision the fixed root-owned UID-lock registry at `/run/permansson-static-qualification-uids`; locks are shared across every runtime directory, and the watchdog retains the lease through parent-death cleanup. The receiver does not enable controllers, elevate its own privileges, install programs, fetch dependencies, or change the host's namespace. Modern Linux executable memfd support must be available; failure to create a sealed execution image refuses the attempt.
@@ -28,7 +34,17 @@ Only five successful literal stages with an empty cgroup can publish. The receiv
 
 ## Executable qualification harness
 
-The repository harness is `verification/research/static_supervisor_kernel_qualification_v2.py`; the receiver-built native fixture is `verification/research/fixtures/static_supervisor_probe_v2.c`. Build the fixture ahead of execution on the intended qualification host with `cc -std=c11 -O2 -Wall -Wextra -Werror -static -no-pie`, then provision the binary and directories under root-owned sealed ancestry. The harness requires an explicit expected SHA-256 and `--run` for actual kernel probes. Without `--run`, it records preflight only. No privileges or controller delegation are changed by preflight.
+The repository harness is
+[`static_supervisor_kernel_qualification_v2.py`](https://github.com/HMarcusWH/PermanssonLean/blob/77e990cdd780df9a717ce207e7ad2ea90fe3c610/verification/research/static_supervisor_kernel_qualification_v2.py);
+the receiver-built native fixture is
+[`static_supervisor_probe_v2.c`](https://github.com/HMarcusWH/PermanssonLean/blob/77e990cdd780df9a717ce207e7ad2ea90fe3c610/verification/research/fixtures/static_supervisor_probe_v2.c).
+These links identify the audited #162 source; a new observation must name its
+actual selected checkout. Build the fixture ahead of execution on the intended
+qualification host with `cc -std=c11 -O2 -Wall -Wextra -Werror -static -no-pie`,
+then provision the binary and directories under root-owned sealed ancestry.
+The harness requires an explicit expected SHA-256 and `--run` for actual kernel
+probes. Without `--run`, it records preflight only. No privileges or controller
+delegation are changed by preflight.
 
 The real harness enumerates the twelve existing kernel controls: joint CPU, joint memory, descendants after leader exit, cancellation, supervisor death, migration rejection, counter/limit reset rejection, pids exhaustion, failed-attempt charges, combined stream/artifact exhaustion, network/source isolation, and atomic publication. It also checks a stopped supervisor's watchdog deadline. Cases use real kernel counters and real native processes; an ordinary directory or a supplied mock cannot produce a pass. An unavailable kernel leaves every case `NOT_EXECUTED`. Even all observed static controls would leave broader I05 and dynamic-provider admission blocked.
 

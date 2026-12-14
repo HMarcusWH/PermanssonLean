@@ -1,6 +1,19 @@
 # Semantic review of the next-edition additions
 
-**Editorial findings only.** The largest direct discrepancy is in C33. The text permits a rational score of either sign. The cited integral theorem requires a score between zero and one. Before claiming a direct match, restrict the citation to that range or supply the finite signed-score argument below. Three other easy misreadings concern the scope of one refinement step, the switching example and the distinction between a guarantee type and its constructor.
+**Editorial findings only.** C33 now explicitly distinguishes its arbitrary rational-score proposition from the cited Lean integral theorems, `actual_value` and `actual_effect`, which require scores in `[0,1]`. Its source note and guide chapter G04 retain the finite signed-score extension as a paper argument using `atom_weight`, singleton indicators and linearity. The numbered proposition is unchanged. This clarification resolves the source-note discrepancy; it does not claim that Lean checked the signed extension. Three other interpretation boundaries concern one refinement step, the switching example and the distinction between a guarantee type and its constructor.
+
+[Operations index](README.md) · [Candidate corrections](../paper2/CANDIDATE_CORRECTIONS.md) ·
+[Novelty and open comparisons](../../research/novelty/README.md) · [Research index](../research/README.md)
+
+## Documentation alignment checked on 13 December 2026
+
+The C33 source note and [guide G04](../reference/next-edition-candidate/unified_volume.md#g04-equilibrium-approximations-and-actual-finite-path-properties)
+were read against the `atom_weight`, `actual_value` and `actual_effect`
+declarations. This is a source/prose correspondence check, not a new compiler
+run or independent scholarly decision. The guide-source file reviewed here has
+SHA-256 `5924996e8a629e65e090012df61d6f32b4423caefb84e0a413425e9749331016`. The reviewed-input snapshot at the end uses the fixed
+input set in the linked supplement test; the publication manifest separately
+binds the complete guide and rendered documents.
 
 ## What the concordance establishes
 
@@ -28,7 +41,7 @@ Each item gives the literal label and a SHA-256 prefix from the index. Linked Le
 
 ### [C33 · Prefix laws and errors](../../paper2/next-edition-candidate/sections/C33.tex)
 
-- `prop:C33-atom-reflection` `b61f05c8d408fe3a` — For a finite world and fixed start y, a prefix has mass zero unless it begins at y. Otherwise its mass is the product of its T successive transition probabilities, including the empty product at T = 0. In [FiniteMarkedPathPortV2](../../PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean), `atom_weight` supplies this atom formula. `actual_value` additionally requires 0 ≤ f ≤ 1. For an arbitrary rational f on the finite carrier, decompose it as the finite sum of singleton indicators weighted by their signed scores. Each indicator is integrable under the probability law. Linearity and the atom formula give the signed identity on the same prefix law. This extension is a paper argument here.
+- `prop:C33-atom-reflection` `b61f05c8d408fe3a` — For a finite world and fixed start y, a prefix has mass zero unless it begins at y. Otherwise its mass is the product of its T successive transition probabilities, including the empty product at T = 0. In [FiniteMarkedPathPortV2](../../PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean), `atom_weight` supplies this atom formula. `actual_value` and `actual_effect` additionally require 0 ≤ f ≤ 1. For an arbitrary rational f on the finite carrier, decompose it as the finite sum of singleton indicators weighted by their signed scores. Each indicator is integrable under the probability law. Linearity and the atom formula give the signed identity on the same prefix law. This extension is a paper argument here.
 - `ex:C33-state-mark` `24ebe67b6027f289` — Two constant but distinct actions on the same singleton state have identical state prefixes. At any positive horizon the first-action event separates their marked records with total variation 1. No state score reconstructs that action across both models.
 - `prop:C33-two-leg` `8128ec2b3d3499c9` — Hold the property, feasible interpretation and nonempty domain fixed. Uniform absolute errors εᵦ and εⱼ cost at most their sum in the absolute treatment contrast and in its infimum. The triangle inequality gives the pointwise bound in [two_actual_legs](../../PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean). Taking the common lower bound over all starts works even without an attained minimum.
 
@@ -97,4 +110,4 @@ The separate `PRIOR-040/requirement_4` clarification preserves the completion in
 
 Run `python -B -m verification.research.next_edition_concordance` in a checkout containing the historical anchor. Run `python -B -m unittest verification.research.test_publication_semantic_review_v2` for this supplement. The latter checks the literal associations, source snapshot and open records. It cannot validate a mathematical argument or independently review the earlier PDFs.
 
-Reviewed inputs SHA-256 `de7915bee479c00a85b1e18222872522a79a7b3a7a205433a2ab14f6932da146`
+Reviewed inputs SHA-256 `d90ea7773168e9d327ea7f6ab585b72370a939cfe1c7786d36eab4e79e0bbcf2`

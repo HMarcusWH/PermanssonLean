@@ -4,6 +4,11 @@ This page is for someone reviewing the successor application or one of its
 Lean bridges without having written it. It says where to look, what each
 piece is supposed to establish, and how to re-run the evidence yourself.
 
+Start with the [guide index](README.md) to choose between the released numeric
+interface, the [December V2 candidate](UNIFIED_INTEGRATION_V2.md), and
+[external native-provider qualification](NATIVE_PIPELINE_CANDIDATE.md).
+They share some source, but their inputs and execution evidence have distinct scopes.
+
 ## Connect a manuscript claim to its evidence
 
 Start with [`PAPER2_MAPPING.md`](PAPER2_MAPPING.md) for the reviewed v2.0.1 paper
@@ -22,11 +27,13 @@ route; reading or uploading the paper does not record a new run.
 
 ## 1. Reproduce before reading
 
-From a checkout with the pinned toolchain (see `docs/RESEARCH_BUILD.md` at
-the repository root; relative application-document links stay within the
-package, while repository sources use pinned GitHub links):
+For the numeric-family route, use a checkout with the pinned toolchain and
+prepared dependencies; see the
+[current research build instructions](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/RESEARCH_BUILD.md).
+Run the following at its repository root:
 
 ```bash
+lake build
 lake build PermanssonResearch                                    # every bridge module
 python -B -m unittest discover -s apps/permansson/application-successor/tests
 python apps/permansson/application-successor/scripts/end_to_end.py --lean
@@ -34,7 +41,7 @@ python apps/permansson/application-successor/scripts/inventory.py --check
 cd verification/research && python -B -m unittest test_application_private_stage_live_lean
 ```
 
-`scripts/end_to_end.py` runs every packaged example as a user would. It runs
+`scripts/end_to_end.py` runs the released-interface numeric/native fixtures as a user would. It runs
 each command and requires the independent check and an unpromoted report.
 Within a family's reflection bounds it emits and byte-rechecks a Lean
 candidate and checks that a tampered copy is rejected.
@@ -50,10 +57,27 @@ live tests (`verification/research/test_application_*_live_lean.py`) add
 single-line semantic mutations that must fail at the targeted proof
 obligation under the [family-specific diagnostic requirements](NATIVE_PROOF_REPLAY.md#what-a-passing-compile-shows).
 
+For the V2 collection, use the
+[source or installed setup](UNIFIED_INTEGRATION_V2.md#set-up-the-selected-source-or-installed-candidate)
+and the [47-case runner](UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples).
+Check the selected case count, `complete_catalogue`, original request hashes,
+receipt hashes and, where present, generated-source hashes in `summary.json`.
+That command executes two bounded receipt operations per case. It does not
+compile receiving source or qualify a wheel. A failed operation may retain
+diagnostic files without publishing a successful summary.
+
+The [operator handoff](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
+defines the complete source, receiving, installed-artifact and historical
+qualification sequence. Perform all writing inventory and documentation
+updates before its final source commit/freeze. Retain the actual selected
+commit, tree, environment, commands, logs and output digests; an earlier green
+run is evidence only for its own subject.
+
 ## 2. Anatomy of one profile
 
-Take `finite-private-stage` as the example; every profile has the same five
-parts.
+Take `finite-private-stage` as the numeric-family example. Its five parts
+illustrate the source-bound bridge pattern; V2 profiles select their own
+registered modes and receiving interfaces.
 
 | Part | File | What to check |
 | --- | --- | --- |
@@ -104,11 +128,14 @@ instead of it.
 
 ## 5. Where the status lives
 
-- [`ACCEPTANCE_STATUS.md`](ACCEPTANCE_STATUS.md) — gate by gate, with the
-  bridge table and live-test counts.
-- [`ROADMAP.md`](ROADMAP.md) — what was planned, what is done, and what is out
-  of scope.
+- [`ACCEPTANCE_STATUS.md`](ACCEPTANCE_STATUS.md) — November 1 numeric-release
+  and bridge evidence, including its original live-test counts.
+- [`UNIFIED_INTEGRATION_V2.md`](UNIFIED_INTEGRATION_V2.md) and the
+  [current integration map](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/UNIFIED_INTEGRATION.md)
+  — current candidate scope, replay routes and separate remaining gates.
+- [`ROADMAP.md`](ROADMAP.md) — preserved plans and the later bounded implementations.
 - `IMPLEMENTATION_MANIFEST.json` — every inventory path with its state and
   digest.
-- Pull request #115 — per-commit summaries and exact-head CI results.
-  Earlier green results do not transfer to later commits.
+- [Pull request #115](https://github.com/HMarcusWH/PermanssonLean/pull/115)
+  — original development summaries and exact-head CI results. Later PR and
+  merge evidence must retain their own source identities.

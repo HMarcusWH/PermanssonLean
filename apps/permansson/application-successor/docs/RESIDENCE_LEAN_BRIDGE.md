@@ -1,5 +1,8 @@
 # Residence values (retryable, first-entry, danger-avoid) — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_RESIDENCE_NONLINEAR.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** OPT-03/OPT-04 (finite residence monitors),
 `feature/application-successor-full`, PR #115.
 The `finite-residence` profile computes exact optimal probabilities of
@@ -52,10 +55,10 @@ literal reflection bound and 1..6 transitions; the packaged four-world
 example remains numeric-only.
 
 ```bash
-python3 -B -m permansson_app.proof.residence_emit request.json receipt.json \
+permansson-app lean-emit --family residence request.json receipt.json \
   --output /tmp/permansson-residence-instance
-python3 -B -m permansson_app.proof.control_source_check --family residence \
-  request.json receipt.json /tmp/permansson-residence-instance
+permansson-app lean-recheck --family residence request.json receipt.json \
+  --candidate /tmp/permansson-residence-instance
 lake env lean /tmp/permansson-residence-instance/ReifiedResidence.lean
 ```
 

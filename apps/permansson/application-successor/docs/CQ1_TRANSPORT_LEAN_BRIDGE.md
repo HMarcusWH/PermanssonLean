@@ -1,9 +1,12 @@
 # CQ-1 certificate transport — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_CQ1.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** ANA-01 (CQ-1, error-budget transport),
 `feature/application-successor-full`, PR #115. `finite-cq1-transport`
 transports a checked CQ-1 certificate to a declared approximate pair under
-exact row-TV budgets (see the transport section of `NUMERIC_CQ1.md`).
+exact row-TV budgets (see the transport section of [NUMERIC_CQ1.md](NUMERIC_CQ1.md)).
 `receipts.cq1_transport` checks it independently. The certified bridge itself
 is in [`CQ1_LEAN_BRIDGE.md`](CQ1_LEAN_BRIDGE.md).
 

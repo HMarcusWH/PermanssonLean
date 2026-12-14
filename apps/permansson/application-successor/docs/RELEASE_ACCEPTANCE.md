@@ -1,8 +1,12 @@
 # Releasing the finite numeric application
 
-This page is the release procedure for the successor application's numeric
-scope. A release publishes a wheel and an sdist; it does not change what any
-output claims (see "What a release does not mean" below).
+This page records the **0.2.0 numeric release**, its procedure and original
+distribution evidence. A release publishes a wheel and an sdist; it does not
+change what an output claims (see "What a release does not mean" below).
+The [December V2 candidate](UNIFIED_INTEGRATION_V2.md#evidence-and-qualification)
+has a separate development overlay and installed-qualification procedure.
+Its source or wheel replay does not update the November asset hashes or
+activate another release.
 
 ## What is released
 

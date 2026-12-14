@@ -1,14 +1,17 @@
 {
   "format": "Permansson.DocumentBuildEnvironment.v2",
-  "recorded_date": "2026-12-12",
+  "recorded_date": "2026-12-13",
   "tools": {
     "pandoc": "pandoc 3.1.11.1",
     "latexmk": "Latexmk, John Collins, 11 Dec. 2024. Version 4.86",
     "pdflatex": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
     "xelatex": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
     "python": "3.12.16",
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
     "pymupdf": "1.26.6",
-    "pillow": "13.0.0"
+    "pillow": "13.0.0",
+    "focused_test_python": "Python 3.13.18",
+    "numerical_python": "Python 3.13.5"
   },
   "system": "Linux",
   "machine": "x86_64",
@@ -17,24 +20,24 @@
   "local_tex_support_used": true,
   "tex_environment": {
     "TEXMF": "{/usr/share/texlive/texmf-dist,/usr/share/texmf}",
-    "TEXFORMATS": "/tmp/permansson-publication-v2/tex-support",
-    "TEXFONTMAPS": "/tmp/permansson-publication-v2/tex-support:"
+    "TEXFORMATS": "/tmp/permansson-publication-post162/tex-support",
+    "TEXFONTMAPS": "/tmp/permansson-publication-post162/tex-support:"
   },
   "local_support_files": [
     {
       "name": "pdflatex.fmt",
-      "sha256": "f7b2e57a01f21514a0406e0d300ab1bdfc26a278c0c2658f6dee71bb254dab8a",
+      "sha256": "501ae78904a67f993d49508324fbca843833632f35135c8a40dbcfff686d585a",
       "bytes": 1927142
     },
     {
       "name": "xelatex.fmt",
-      "sha256": "a947ad6dc6638061800c69b0ef55e8a7061eb23b229e6df59f3ae4b86eb920a0",
-      "bytes": 4095384
+      "sha256": "461c6ce0780999f18d4abc1ed15899724832701caa33e402e7ed24a13cbdf33e",
+      "bytes": 4095373
     },
     {
       "name": "pdftex.map",
-      "sha256": "b6811df3666e9c7d68c3b7cdca7f2ac242b46b3a8a1be82b06dc0bf3e7725ac7",
-      "bytes": 97535
+      "sha256": "813bdf1db31daf4b3c5b2c33d15b4aae6a2a04170353b992feca796c47f46225",
+      "bytes": 97548
     }
   ],
   "support_reconstruction": {
@@ -43,19 +46,14 @@
       "xetex -ini -etex -interaction=nonstopmode -halt-on-error -jobname=xelatex '\\input latex.ltx'"
     ],
     "format_environment": {
-      "TEXMF": "{/usr/share/texlive/texmf-dist,/usr/share/texmf}"
+      "TEXMF": "{/usr/share/texlive/texmf-dist,/usr/share/texmf}",
+      "SOURCE_DATE_EPOCH": "1796817600",
+      "FORCE_SOURCE_DATE": "1"
     },
-    "font_map": "Installed Latin Modern maps, installed AMS maps and pdftex35.map, first entry per font key (1270 entries)."
+    "font_map": "Read lexically sorted installed /usr/share/texmf/fonts/map/dvips/lm/*.map, then lexically sorted /usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/*.map, then pdftex35.map from fonts/map/dvips/tetex; ignore blank, % and # comment lines, retain the first entry for each first-whitespace-delimited font key (1270 entries)."
   },
   "final_tex_warning_count": 2,
-  "build_wrapper_warnings": [
-    "Each final manuscript TeX log contains one pdfTeX warning about the unused New entry from line 1108 of pdftex.map. The two guide TeX logs contain no warnings.",
-    "Earlier passes requested reference and table reruns. The guide driver reported Bookman and Courier map entries and an unavailable kanjix.map. The final PDFs embed every referenced font.",
-    "No missing characters, overflow or unresolved references were reported by the final layout checks."
-  ],
-  "reproducibility_scope": "Two clean builds per document in the recorded environment. The compiler-generated logs retain their exact whitespace. Cross-platform or cross-version byte identity is untested.",
-  "mathematical_acceptance_inferred": false,
-  "publication_approved": false,
+  "final_layout_warning_count": 0,
   "final_tex_warnings_by_attempt": {
     "manuscript": [
       1,
@@ -66,5 +64,12 @@
       0
     ]
   },
-  "final_layout_warning_count": 0
+  "build_wrapper_warnings": [
+    "Each final manuscript TeX log contains one pdfTeX warning about the unused ambiguous New entry in the local pdftex.map. The two final guide TeX logs contain no warnings; every referenced PDF font is embedded.",
+    "The first guide pair had one unresolved new internal reference, corrected before final reproduction. The next pair exposed a minor inline-token wrap during visual inspection, corrected by mathematical notation in the editable prefix. Neither superseded pair is the delivered PDF.",
+    "Final TeX logs contain no missing characters, overflow or unresolved references. Earlier latexmk passes requested the expected reference/table reruns."
+  ],
+  "reproducibility_scope": "Two clean builds per delivered document with exact byte equality in the recorded environment. Compiler-generated logs retain their actual whitespace. Cross-platform or cross-version byte identity is untested.",
+  "mathematical_acceptance_inferred": false,
+  "publication_approved": false
 }

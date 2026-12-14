@@ -6,6 +6,19 @@ The finite pilot below illustrates the count-law conversion in isolation.
 The [integration map](../../../docs/UNIFIED_INTEGRATION.md) connects these
 checks to the application and pending provider decisions.
 
+## Current and historical routes
+
+| Purpose | Document | Evidence boundary |
+| --- | --- | --- |
+| Select and replay the current thirteen candidate tuples | [Policy v2](COMPATIBILITY_POLICY_V2.md), [operational driver v2](OPERATIONAL_DRIVER_V2.md) | Source selection, controls, fresh adapter execution and stage reports; no automatic activation |
+| Compile receiving correspondences and exact subjects | [Receiving execution v2](RECEIVING_EXECUTION_V2.md), [candidate receivers](CANDIDATE_EVIDENCE_RECEIVERS.md) | A generic correspondence and a particular numeric instance have distinct subjects |
+| Collect aggregate host observations and review | [Backend review](../../../docs/operations/XCOMP_BACKEND_REVIEW_V2.md) | Real kernel reports plus a separately supplied independent decision; production admission remains closed |
+| Read the earlier provider protocols | [Provider replay](PROVIDER_REPLAY.md), [provider assurance](PROVIDER_ASSURANCE.md), [native Encabulator](NATIVE_ENCABULATOR.md) | Their exact historical source/toolchain pins and scoped receipts are retained |
+| Inspect a saved native observation | [December 9 Encabulator Node record](observations/encabulator_node_2026_12_09/README.md) | Dated recorded execution, not evidence for a new head or host |
+| Connect the mathematics and broader project | [Composition index](../composition/README.md), [research index](../../../docs/research/README.md) | Current navigation around versioned source and evidence |
+
+## Finite pilot
+
 This research package reads exact finite objects, checks a conversion against a consumer's expected subject, and independently checks a count receipt. A zero-total raw measure yields an absent probability. Native representations retain distinct hashes even when the represented law agrees.
 
 Run the pilot from the repository root with Python 3.11 or newer.

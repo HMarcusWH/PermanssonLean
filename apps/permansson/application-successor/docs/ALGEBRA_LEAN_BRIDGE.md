@@ -1,8 +1,11 @@
 # Rational real-algebra witnesses — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_ALGEBRA.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** ADV-02 (specialized real-algebra witnesses),
 `feature/application-successor-full`, PR #115. `finite-algebra` computes exact
-rational witnesses for four profiles (see `NUMERIC_ALGEBRA.md`);
+rational witnesses for four profiles (see [NUMERIC_ALGEBRA.md](NUMERIC_ALGEBRA.md));
 `receipts.algebra` independently re-derives them.
 
 ## Mathematical contract
@@ -45,10 +48,10 @@ bordered form).
 
 ```bash
 python3 -B -m permansson_app finite-algebra request.json --output /tmp/algebra
-python3 -B -m permansson_app.proof.algebra_emit request.json \
-  /tmp/algebra/algebra_receipt.json --output /tmp/permansson-algebra-instance
-python3 -B -m permansson_app.proof.control_source_check --family algebra \
-  request.json /tmp/algebra/algebra_receipt.json /tmp/permansson-algebra-instance
+permansson-app lean-emit --family algebra request.json /tmp/algebra/algebra_receipt.json \
+  --output /tmp/permansson-algebra-instance
+permansson-app lean-recheck --family algebra request.json /tmp/algebra/algebra_receipt.json \
+  --candidate /tmp/permansson-algebra-instance
 lake env lean /tmp/permansson-algebra-instance/ReifiedAlgebra.lean
 ```
 

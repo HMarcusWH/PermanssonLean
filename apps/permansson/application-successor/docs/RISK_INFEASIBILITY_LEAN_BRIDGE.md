@@ -1,9 +1,12 @@
 # One-step risk-cap infeasibility — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_RISK_OCCUPANCY.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** OPT-05 (risk-constrained occupancy, Farkas route),
 `feature/application-successor-full`, PR #115.
 `one-step-risk-infeasibility` certifies that a one-step risk cap cannot be
-met (see the infeasibility section of `NUMERIC_RISK_OCCUPANCY.md`), and
+met (see the infeasibility section of [NUMERIC_RISK_OCCUPANCY.md](NUMERIC_RISK_OCCUPANCY.md)), and
 `receipts.risk_infeasibility` checks the certificate independently. The
 optimum route and its bridge are in [`FLOW_LEAN_BRIDGE.md`](FLOW_LEAN_BRIDGE.md).
 

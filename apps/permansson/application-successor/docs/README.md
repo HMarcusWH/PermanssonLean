@@ -1,16 +1,19 @@
 # Successor application documentation
 
-Start with [`IMPLEMENTATION_OVERVIEW.md`](IMPLEMENTATION_OVERVIEW.md) for how
-a request becomes a checked numeric result and, optionally, a source-bound
-Lean candidate. Reviewers should read
-[`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md) first.
+Choose the application layer before selecting a command:
 
-For the December candidate, use the [V2 entry point](UNIFIED_INTEGRATION_V2.md)
-with its [profile and mode registry](../src/permansson_app/data/successor_candidate_registry.v2.json)
-and [literal examples](../src/permansson_app/data/successor_candidate_examples.v2.json).
+| Task | Reading route |
+| --- | --- |
+| Use the released 0.2.0 numeric interface | [Application README](../README.md) → [26-profile reference](CAPABILITY_SCOPES.md) → [numeric examples and bounds](EXAMPLES_AND_LIMITS.md) |
+| Run the December V2 candidate | [Source or installed setup](UNIFIED_INTEGRATION_V2.md#set-up-the-selected-source-or-installed-candidate) → [47-case runner](UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) → [receiving modules](UNIFIED_INTEGRATION_V2.md#receiving-modules) |
+| Qualify an external native provider | [Native pipeline](NATIVE_PIPELINE_CANDIDATE.md) → [static supervisor scope](STATIC_SUPERVISOR_CANDIDATE.md) → [current operator handoff](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/UNIFIED_INTEGRATION_HANDOFF.md) |
+| Inspect a portable delivery | [Offline kit build, viewer and launcher](https://github.com/HMarcusWH/PermanssonLean/blob/main/tools/offline_evaluation/README.md) |
+| Review source and execution evidence | [Implementation overview](IMPLEMENTATION_OVERVIEW.md) → [reviewer guide](REVIEWER_GUIDE.md) → [scoped evidence](EVIDENCE_AND_RECEIPTS.md) |
+
+The V2 catalogue has 20 profiles, 47 literal cases and 30 profile/mode pairs.
 The earlier [generalized dynamics module](GENERALIZED_DYNAMICS_CANDIDATE.md)
-takes its own request format. Use the [profile reference](CAPABILITY_SCOPES.md)
-for the released numeric application.
+takes its own request format. Native C10/C11 remain separate from both the
+26 numeric profiles and the external native-provider qualification route.
 
 ## Orientation
 
@@ -20,9 +23,11 @@ for the released numeric application.
 - [`CAPABILITY_SCOPES.md`](CAPABILITY_SCOPES.md) — every profile, its command, checker and Lean family
 - [`EVIDENCE_AND_RECEIPTS.md`](EVIDENCE_AND_RECEIPTS.md) — receipt fields and the separate levels of evidence
 - [`NATIVE_PROOF_REPLAY.md`](NATIVE_PROOF_REPLAY.md) — replaying Lean candidates on the pinned toolchain
-- [`EXAMPLES_AND_LIMITS.md`](EXAMPLES_AND_LIMITS.md) — packaged examples and global limits
-- [`ROADMAP.md`](ROADMAP.md) — execution plan, status and what is out of scope
-- [`ACCEPTANCE_STATUS.md`](ACCEPTANCE_STATUS.md) — gate-by-gate status and the bridge table
+- [`UNIFIED_INTEGRATION_V2.md`](UNIFIED_INTEGRATION_V2.md) — current candidate setup, direct requests, catalogue runner and qualification
+- [`GENERALIZED_DYNAMICS_CANDIDATE.md`](GENERALIZED_DYNAMICS_CANDIDATE.md) — earlier generalized request format and receiving APIs
+- [`EXAMPLES_AND_LIMITS.md`](EXAMPLES_AND_LIMITS.md) — separate numeric/V2 example routes and numeric-profile limits
+- [`ROADMAP.md`](ROADMAP.md) — preserved planning record and later bounded implementations
+- [`ACCEPTANCE_STATUS.md`](ACCEPTANCE_STATUS.md) — November 1 release gates and source-bound bridge evidence
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — trust boundary and deliberately limited scopes
 - [`ACCEPTANCE.md`](ACCEPTANCE.md), [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md) — release-side criteria, the release procedure and the record of released versions (0.2.0)
 - [`SEMANTIC_DIGEST_PROFILE.md`](SEMANTIC_DIGEST_PROFILE.md) — request identity hashing
@@ -47,7 +52,7 @@ for the released numeric application.
 
 ## Lean bridges
 
-- [`LEAN_APPLICATION_BRIDGE_CANDIDATE.md`](LEAN_APPLICATION_BRIDGE_CANDIDATE.md) — overview and the unified `lean-emit` / `lean-recheck` CLI
+- [`LEAN_APPLICATION_BRIDGE_CANDIDATE.md`](LEAN_APPLICATION_BRIDGE_CANDIDATE.md) — numeric-family `lean-emit` / `lean-recheck` CLI and later bridge modules
 - [`FINITE_WORLD_LEAN_REIFICATION_V1.md`](FINITE_WORLD_LEAN_REIFICATION_V1.md) — finite α/P/U input
 - [`LP_CERTIFICATE_LEAN_BRIDGE.md`](LP_CERTIFICATE_LEAN_BRIDGE.md) — LP certificates
 - [`CONTROL_TABLE_LEAN_BRIDGE.md`](CONTROL_TABLE_LEAN_BRIDGE.md) — Bellman control tables

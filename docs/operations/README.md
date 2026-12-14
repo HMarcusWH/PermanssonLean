@@ -2,13 +2,31 @@
 
 [Documentation index](../README.md) · [Version lineage](../paper2/VERSION_LINEAGE.md) · [Current verification](../paper2/VERIFICATION.md) · [Documentation review](../paper2/DOCUMENTATION_REVIEW.md)
 
-For the **December integration**, start with the [operator handoff](UNIFIED_INTEGRATION_HANDOFF.md)
-and [checkout verification guide](../VERIFYING_A_CHECKOUT.md). The [candidate map](../UNIFIED_INTEGRATION.md)
-connects the work orders to the implementation and pending decisions.
-The workflow and ruleset observations below retain their original dates.
+## Merged integration and current reading route
 
-**Status checked against main `09c4341c22dfb22c750bfb02d4eaa4486782b77d`,
-21 November 2026.** Start here when an older operations document describes
+PR [#162](https://github.com/HMarcusWH/PermanssonLean/pull/162) is merged. The
+source baseline for this documentation update is
+`77e990cdd780df9a717ce207e7ad2ea90fe3c610`, with tree
+`282c13b4d31642a91fdb8d84c4a943af2896a02f` and ordered parents
+`b7627384f840f6a922423b8e8c1a69a7062c9566` then
+`ac3bd899b018a4acb260a764d53213828c83c1ed`. These are Git source identities;
+new local replay, hosted execution, reviewer decisions and release each retain
+their own evidence. The new documentation PR has a later candidate identity.
+
+| Reader task | Current route |
+| --- | --- |
+| Understand what is implemented and its bounds | [Integration map](../UNIFIED_INTEGRATION.md), [research index](../research/README.md) |
+| Prepare and replay a new clean candidate | [Operator handoff](UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order), [checkout verification](../VERIFYING_A_CHECKOUT.md) |
+| Interpret recorded executions and the recovered workspace | [Dated observations](../../research/post_v201/unified_integration/observations/README.md), [recovery chronology](../../research/post_v201/unified_integration/README.md#recovery-chronology) |
+| Review a real merged source | [Historical case intake](HISTORICAL_CASE_REVIEW_V2.md), [backend review](XCOMP_BACKEND_REVIEW_V2.md), [publication review](PUBLICATION_SEMANTIC_REVIEW_V2.md) |
+| Interpret old workflow proposals and instructions | [Historical entrypoints below](#read-historical-entrypoints-in-their-recorded-scope), [hardening records](../hardening/README.md) |
+
+## Dated November operations checkpoint
+
+**The following archive/workflow checkpoint was inspected at main
+`09c4341c22dfb22c750bfb02d4eaa4486782b77d`, 21 November 2026.**
+Its hosted run and ruleset observations remain dated. Start here when an older
+operations document describes
 PR #113 as open, refers to 25 installed workflows, or says the archive job
 currently fails with `E_TOOLING_CLOSURE`. Those statements belong to their
 recorded checkpoints. Their original bytes remain evidence of that history.
@@ -92,13 +110,21 @@ Additional operations records retain these roles:
 | [Original-21 dispatch contract](pr113_original21_frozen_head_dispatch_contract.md), [selection survey](pr113_selection_candidate_survey.md), [trigger candidates](pr113_unapproved_workflows/trigger_candidates/README.md) | Original producer identities, source/control selection and unactivated trigger proposals; registry presence does not establish execution or reviewer acceptance. |
 | [Two-stage historical cutover](pr113_two_stage_historical_cutover_v1.md), [required-gate replacement candidates](pr113_required_gate_replacement_unapproved/), [external rehearsal harness](pr113_external_rehearsal/README.md) | Staged migration and external-runner designs. The external harness's open-PR #113 freshness condition belongs to that historical preactivation workflow and is not a present-day command for the merged PR. |
 
+The [first successor release candidate](successor_release_candidate_v1.md)
+(A-09/XCOMP-08) and [generalized-dynamics application candidate](next_application_release_policy_candidate.md)
+are earlier inactive policy records. Their frozen selections, future gates and
+release wording retain those scopes. The later [unified policy candidate](unified_release_policy_candidate_v2.md)
+and [current operator handoff](UNIFIED_INTEGRATION_HANDOFF.md) provide the current
+reading route; these documents do not activate any policy by being linked.
+
 ## Acceptance and release boundaries
 
 The current owner-engineering policy supplies its narrowly stated archive
 route. It does not supply the independent T2 security review or activate the
 staged replacement. The [implementation/CERT handoff](pr113_implementation_scope_and_certification_handoff.md)
 retains its source-specific mathematical and scholarly requirements; the
-[current residual ledger](../paper2/RESIDUAL_STATUS.md) explains the mathematical
+[reviewed residual ledger](../paper2/RESIDUAL_STATUS.md), read alongside the
+[current research index](../research/README.md), explains the mathematical
 obligations without changing historical case dispositions.
 
 Release identities are separate as well. The

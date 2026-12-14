@@ -1,5 +1,8 @@
 # Finite-world α/P/U literal Lean source — application implementation candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_FOUNDATIONS.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 Status: **source emitter, byte recheck and pinned-Lean instance replay implemented** for bounded inputs. `verification/research/test_application_finite_world_live_lean.py` compiles literal instances of `ApplicationBridge/FiniteWorldInput.lean` with the pinned toolchain, audits each theorem's axioms and requires semantic mutations to fail. That replay is test evidence per commit; check the exact-head Research Lean CI for the current commit. Application outputs still report `lean_status=NOT_EXECUTED`, and nothing here is a mathematical release certificate. `permansson-app lean-emit --family finite-world` emits a candidate.
 
 ## Scope and mathematical boundaries
@@ -12,13 +15,15 @@ All generated equality theorems require Lean to reduce the actual serialized rat
 
 ## Execute the source emission and integrity recheck
 
-Run from a clean exact-source checkout containing the successor package, with its package installed or `PYTHONPATH` set to the application successor's `src` directory. Use a **fresh detached** destination outside the repository:
+Run from a clean exact-source checkout with the successor package installed
+as described in the [application README](../README.md#install-from-a-source-checkout).
+Use a **fresh detached** destination outside the repository:
 
 ```bash
 MODEL=apps/permansson/application-successor/src/permansson_app/data/examples/finite_world.v1.model.json
 OUT="$(mktemp -d)"/reified
-python3 -B -m permansson_app.proof.finite_emit "$MODEL" --output "$OUT"
-python3 -B -m permansson_app.proof.finite_source_check "$MODEL" "$OUT"
+permansson-app lean-emit --family finite-world "$MODEL" --output "$OUT"
+permansson-app lean-recheck --family finite-world "$MODEL" --candidate "$OUT"
 ```
 
 `ReifiedFiniteWorld.lean` is the source candidate. `source_candidate.json` binds the exact input bytes, normalized typed semantic identity, generated source SHA-256, declared theorem names and any synthesized infeasible-action extensions. Rechecking regenerates the exact source, compares all bytes, and refuses changed input, altered source, modified claimed status, extra receipt fields, noncanonical receipt JSON, or symlinked file paths. The checker deliberately returns `SOURCE_BYTES_MATCH_NOT_LEAN_PROOF`.

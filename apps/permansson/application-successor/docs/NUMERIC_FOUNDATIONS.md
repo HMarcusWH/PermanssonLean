@@ -1,5 +1,8 @@
 # Foundational exact numeric profiles
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Examples and limits](EXAMPLES_AND_LIMITS.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 These profiles were the first additions to the successor application. Each
 has an independent exact checker and a source-bound Lean candidate family
 for bounded instances (see [`CAPABILITY_SCOPES.md`](CAPABILITY_SCOPES.md)).

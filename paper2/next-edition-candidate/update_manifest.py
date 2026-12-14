@@ -139,7 +139,7 @@ def make_manifest():
             'detached_review_verifier_present':True,
             'independent_review_decisions_created':0},
         'executed_checks':{
-            'focused_unittest_methods':27,'focused_test_result':'PASS',
+            'focused_unittest_methods':29,'focused_test_result':'PASS',
             'focused_test_log':binding(VALIDATION/'focused-tests.log'),
             'neutral_numerical_replays':read(VALIDATION/'numerical_results.json'),
             'build_environment':binding(VALIDATION/'build_environment.json'),

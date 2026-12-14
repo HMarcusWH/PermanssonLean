@@ -1,5 +1,8 @@
 # Observe-then-act belief trees — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [One-step numeric contract](NUMERIC_BELIEF_CONTROL.md)
+· [Observation-tree contract](NUMERIC_MULTISTAGE_BELIEF.md) · [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** OPT-07 (belief trees), `feature/application-successor-full`,
 PR #115. `finite-belief-tree` observes the current joint state `(s, x)` through
 `Q(o | x)`, chooses an action from the observation/action history that is
@@ -64,10 +67,10 @@ Scope: the shared literal reflection bound, horizon 1..3.
 
 ```bash
 python3 -B -m permansson_app finite-belief-tree request.json --output /tmp/tree
-python3 -B -m permansson_app.proof.belief_emit request.json \
-  /tmp/tree/belief_tree_receipt.json --output /tmp/permansson-belief-instance
-python3 -B -m permansson_app.proof.control_source_check --family belief \
-  request.json /tmp/tree/belief_tree_receipt.json /tmp/permansson-belief-instance
+permansson-app lean-emit --family belief request.json /tmp/tree/belief_tree_receipt.json \
+  --output /tmp/permansson-belief-instance
+permansson-app lean-recheck --family belief request.json /tmp/tree/belief_tree_receipt.json \
+  --candidate /tmp/permansson-belief-instance
 lake env lean /tmp/permansson-belief-instance/ReifiedBelief.lean
 ```
 

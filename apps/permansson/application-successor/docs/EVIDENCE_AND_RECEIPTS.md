@@ -3,6 +3,9 @@
 The application keeps distinct kinds of evidence distinct. No output merges
 them into a single "certified" bit.
 
+[Guide index](README.md) · [Numeric capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md) · [V2 candidate](UNIFIED_INTEGRATION_V2.md)
+
 ## Raw receipts, checker results and reports
 
 Raw receipts have profile-specific schemas. Their identity and status fields
@@ -43,6 +46,10 @@ identity and artifact hashes, with `numeric_status=EXACT_RATIONAL_VERIFIED`,
 
 ## Levels of evidence
 
+The numeric-family records above and the V2 records below use their own
+schemas. Inspect the selected record rather than copying a status field from
+another contract.
+
 | Level | Produced by | What it supports |
 | --- | --- | --- |
 | Exact numeric result | engine | the reported rationals for the declared finite model |
@@ -51,6 +58,26 @@ identity and artifact hashes, with `numeric_status=EXACT_RATIONAL_VERIFIED`,
 | Instance replay | `lake env lean` on the pinned toolchain, axiom audit, mutations | the instance theorems hold for the literal data |
 | Exact-head CI | GitHub Research Lean / application workflows | the library and tests at that commit |
 | Independent mathematical certification, release acceptance, empirical identification | outside this application | not produced or claimed here |
+
+## V2 request, receipt and example summary
+
+The [V2 runner](UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples)
+writes exact `NAME.request`, `NAME.receipt` and `NAME.checked` files. It
+verifies the first receipt in a second bounded operation and requires byte
+equality. A receiving-source case also writes the checked `NAME.lean` bytes.
+Only after every selected case agrees does it publish `summary.json`, including
+request/receipt/source digests and the `complete_catalogue` selection flag.
+
+The summary keeps `lean_execution=NOT_EXECUTED`,
+`installed_qualification=false` and `release_authorized=false`. A completed
+source-byte replay supplies none of those separate gates. Retained files from
+a failed attempt are diagnostics; a complete summary is required to report
+the selected example replay as successful.
+
+The [selected signed-execution consumer](../src/permansson_app/proof/evidence_consumer.py)
+and [native pipeline qualification](NATIVE_PIPELINE_CANDIDATE.md) have their
+own subject, origin, provider and authority checks. They do not rewrite an
+earlier numeric report or fill missing independent-review evidence.
 
 ## Manuscript publication and report evidence
 

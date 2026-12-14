@@ -1,14 +1,18 @@
 # Lean ApplicationBridge — finite α/P/U and observation-first receipt (candidate)
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 **Status:** Developed in PR #115; not an accepted scientific/Lean receipt
 and not a release claim. This page describes the first two bridge modules
-(`FiniteWorldInput`, `BeliefReceipt`) and the unified candidate CLI. All 24
+(`FiniteWorldInput`, `BeliefReceipt`) and the numeric-family candidate CLI. All 24
 bridge families and their live replays are listed in
 [`ACCEPTANCE_STATUS.md`](ACCEPTANCE_STATUS.md) and
 [`CAPABILITY_SCOPES.md`](CAPABILITY_SCOPES.md). Application candidate metadata keeps
 `lean_status=NOT_EXECUTED` and numeric scientific reports keep
 `scientific_claims_verified=false`, because
-the application never runs or authenticates the compiler.
+these numeric-family commands do not run or authenticate the compiler. The
+[V2 guide](UNIFIED_INTEGRATION_V2.md#receiving-modules) describes the separate
+December receiving interfaces.
 
 ## Mathematical scope
 
@@ -36,7 +40,7 @@ the application never runs or authenticates the compiler.
   models is introduced. `BeliefTreeReceipt.lean` instead constructs an
   explicit Research model with a one-step time shift (identity transition at
   time 0, reflected α/P/U rows afterwards) and states its theorems for that
-  model's chronological law; see `BELIEF_LEAN_BRIDGE.md`.
+  model's chronological law; see [BELIEF_LEAN_BRIDGE.md](BELIEF_LEAN_BRIDGE.md).
 
 ## Proof boundaries
 
@@ -57,7 +61,9 @@ the [owner-engineering archive successor contract v2](https://github.com/HMarcus
 The pinned toolchain is Lean
 v4.34.0 with mathlib v4.34.0 (see `lean-toolchain` and `lakefile.toml`).
 
-## One CLI for every family
+<a id="one-cli-for-every-family"></a>
+
+## One CLI for the numeric bridge families
 
 `permansson-app lean-emit` and `permansson-app lean-recheck` dispatch to the
 emitter and the byte/semantic recheck of each family
@@ -90,9 +96,11 @@ Done for bounded instances:
    obligation: a reflected-input structure proof or an instance theorem,
    under the [documented diagnostic requirements](NATIVE_PROOF_REPLAY.md#what-a-passing-compile-shows).
 
-Not done: authenticated compiler receipts that would allow an individual
-output to report `lean_status=VERIFIED`, and independent review of the
-bridges. The application explicitly does **not** promote any output.
+The numeric-family commands do not produce authenticated compiler receipts
+that would allow an individual output to report `lean_status=VERIFIED`.
+Independent review of the bridges remains separate. These commands do not
+promote their output; later selected evidence consumers have their own
+[documented subject and authority contracts](EVIDENCE_AND_RECEIPTS.md#v2-request-receipt-and-example-summary).
 
 The archive-reproducibility repair (pull request #116, owner-engineering
 archive successor contract v1) was a separate trust-profile matter; current
@@ -109,13 +117,18 @@ bounds and checked finite discounted-game receipts to continuation-regret and
 Bellman-residual guarantees. The module also contains the two-player X1
 correspondence and explicit player-orientation checks.
 
-This is a research-only bridge, not an additional registered application
-capability or application replay family. Its generated Lean replay tests belong
-to the approximate-equilibrium research suite.
+In the original 26-profile numeric CLI this remains a research bridge, rather
+than an additional registered capability or replay family. Its generated Lean
+replay tests belong to the approximate-equilibrium research suite. The later
+V2 benchmark has its own registered bounded scope.
 
-The repository therefore contains 25 research bridge modules, while the existing
-24 application bridge families and 26 registered exact application profiles
-remain unchanged. The published application release retains its existing scope.
+PR #132 brought the research bridge directory to 25 modules. At the audited
+merged #162 source (`77e990cdd780df9a717ce207e7ad2ea90fe3c610`) it contains
+**29 modules**: the four later additions are `EquilibriumTransportReceipt`,
+`HistoryQuotientReceiptV2`, `BeliefLawReceiptV2` and `IdentifiedSetReceiptV2`.
+Their [current receiving contracts](UNIFIED_INTEGRATION_V2.md#receiving-modules)
+are distinct from the original 24 numeric bridge families and 26 registered
+exact numeric profiles. The published application release retains its scope.
 Research compilation and receipt replay do not by themselves establish
 authenticated application-output certification, independent mathematical
 acceptance, empirical identification, or a new application release.

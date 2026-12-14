@@ -1,8 +1,11 @@
 # Finite metric contraction — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_METRIC.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** ROB-02 (metric robustness), `feature/application-successor-full`,
 PR #115. `finite-metric` computes exact W1 transport certificates, the
-contraction factor, row defects and invariant laws (see `NUMERIC_METRIC.md`);
+contraction factor, row defects and invariant laws (see [NUMERIC_METRIC.md](NUMERIC_METRIC.md));
 `receipts.metric` independently validates every certificate.
 
 ## Mathematical contract
@@ -48,10 +51,10 @@ Scope: the shared literal reflection bound (at most four joint states).
 
 ```bash
 python3 -B -m permansson_app finite-metric request.json --output /tmp/metric
-python3 -B -m permansson_app.proof.metric_emit request.json \
-  /tmp/metric/metric_receipt.json --output /tmp/permansson-metric-instance
-python3 -B -m permansson_app.proof.control_source_check --family metric \
-  request.json /tmp/metric/metric_receipt.json /tmp/permansson-metric-instance
+permansson-app lean-emit --family metric request.json /tmp/metric/metric_receipt.json \
+  --output /tmp/permansson-metric-instance
+permansson-app lean-recheck --family metric request.json /tmp/metric/metric_receipt.json \
+  --candidate /tmp/permansson-metric-instance
 lake env lean /tmp/permansson-metric-instance/ReifiedMetric.lean
 ```
 

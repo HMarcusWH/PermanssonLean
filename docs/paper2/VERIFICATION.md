@@ -2,7 +2,7 @@
 
 [Current documentation](README.md) · [Getting started](GETTING_STARTED.md) · [Publication manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json) · [Documentation review](DOCUMENTATION_REVIEW.md)
 
-Verification has several scopes. The table below states what each operation checks and what additional evidence remains separate. The commands are reproduction instructions; their presence does not assert a new execution. Observed results for this documentation change belong in [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md) and source-bound external CI records.
+Verification has several scopes. The table below states what each operation checks and what additional evidence remains separate. The commands are reproduction instructions; their presence does not assert a new execution. The November documentation implementation evidence remains in [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). The later [December documentation review](../DOCUMENTATION_REVIEW_2026-12-13.md) and detached replay/CI records have separate source identities.
 
 The [review report](../../paper2/v2.0.1/Permansson_Regimes_v2_0_1_Review_Report_2026-11-20.pdf), [58-finding revision record](../../paper2/v2.0.1/indices/review_findings.json) and [revision verification](../../paper2/v2.0.1/indices/revision_verification.json) describe the completed manuscript review. The [source ZIP](../../paper2/v2.0.1/Permansson_Regimes_v2_0_1_Source_and_Concordance_2026-11-20.zip) includes `review/pdf_visual_qa.json`, `review/review_report_visual_qa.json` and `coverage/final_pdf_qa.json` for the inspected PDF snapshots. Earlier QA records in the same package remain tied to their original snapshots and page ranges.
 
@@ -17,6 +17,12 @@ The [review report](../../paper2/v2.0.1/Permansson_Regimes_v2_0_1_Review_Report_
 | Independent numerical checker | Receipt/input identity and exact relations within its contract | Lean kernel execution and empirical claims |
 | Integrity / inherited source checks | Canonical protected objects, source identities and allowed changes | Mathematical adequacy or independent security approval |
 | Case acceptance / empirical review | The separately declared criterion and its evidence | No other row automatically supplies this decision |
+
+## Current candidate reproduction
+
+The reviewed-edition checks below retain their stated source and artifact scope. For the December manuscript and guide, use the [candidate reproduction guide](../../paper2/next-edition-candidate/README.md#reproduction), [semantic review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) and [correction index](CANDIDATE_CORRECTIONS.md). Rendered source edits require two clean builds per document, matching PDF digests, mechanical page/font/link checks and an actual layout-inspection record.
+
+The [operational handoff](../operations/UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order) owns source refresh, commit freeze and exact-source detached replay. It also distinguishes paper computations, packaged candidate examples, full historical type/axiom export, provider observations and installed wheel/sdist qualification. Use its [environment section](../operations/UNIFIED_INTEGRATION_HANDOFF.md#prepare-the-replay-environment) instead of inferring that a TeX build or Python-only calculation executes Lean.
 
 ## 1. Verify the published bytes
 

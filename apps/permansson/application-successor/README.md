@@ -20,28 +20,51 @@ theorems that transfer results of the `PermanssonResearch` library.
 > A checked numeric result or a compiled Lean candidate is a statement about
 > the declared finite model, not about a real-world regime.
 
-The package is additive under `apps/permansson/application-successor/`. The
-frozen `PermanssonLean/` core, the historical `application/` standard,
-accepted release artifacts, the pinned Lean toolchain and the native C10/C11
-providers are unchanged. Its one workflow, the owner-dispatched
-`.github/workflows/application-release.yml`, was added by its own
-owner-approved change to the reviewed workflow contract.
+The package is additive under `apps/permansson/application-successor/`. Its
+released numeric interface, December candidate and native-provider
+qualification have separate contracts. The original numeric release workflow,
+`.github/workflows/application-release.yml`, was added in PR #118 under an
+owner-approved change to the reviewed workflow contract. Later source work
+does not rewrite that release or the frozen theory and application artifacts.
 
 ## Using the research checkout
 
-The [opt-in unified candidate](docs/UNIFIED_INTEGRATION_V2.md) has a separate
-module entry point, [20 profiles](src/permansson_app/data/successor_candidate_registry.v2.json)
-and [47 requests](src/permansson_app/data/successor_candidate_examples.v2.json).
-Use the source checkout for those examples. The published 0.2.0 wheel covers
-the numeric interface documented below. The [guide index](docs/README.md)
-links the two sets of contracts.
+Choose the route for the object you want to run:
+
+| Object | Start here | Evidence scope |
+| --- | --- | --- |
+| Published 0.2.0 numeric application | [Install the release](#install-the-published-release), then [profile reference](docs/CAPABILITY_SCOPES.md) | 26 finite numeric profiles; dated release assets and Linux CPython 3.12/3.13 qualification |
+| December V2 candidate | [Set up the selected source or wheel](docs/UNIFIED_INTEGRATION_V2.md#set-up-the-selected-source-or-installed-candidate), then [replay examples](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) | 20 profiles, 47 cases and 30 profile/mode pairs; compiler and installed-artifact checks remain separate |
+| External native provider qualification | [Native pipeline](docs/NATIVE_PIPELINE_CANDIDATE.md) and [static supervisor](docs/STATIC_SUPERVISOR_CANDIDATE.md) | Exact provision, actual host controls and candidate backend review |
+
+The native C10/C11 wrappers retain their [separate numeric and replay route](#native-c10--c11-numeric-execution).
+They are distinct from the external provider pipeline. The
+[current integration map](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/UNIFIED_INTEGRATION.md)
+connects the merged #162 source to the operator handoff and subsequent replay
+records. The [guide index](docs/README.md) lists the local contracts.
+
+After the V2 setup, the runner introduced by #162 can list, replay one, or
+replay all packaged cases:
+
+```bash
+python -B -m permansson_app.successor_examples_v2 --list
+python -B -m permansson_app.successor_examples_v2 --case scalar_exp --output /tmp/permansson-v2-scalar
+python -B -m permansson_app.successor_examples_v2 --all --output /tmp/permansson-v2-all
+```
+
+Case/all output directories must be new with existing parents. The
+[runner contract](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples)
+explains its two receipt operations, generated source, complete summary and
+diagnostic files after failure. The summary keeps Lean execution, installed
+qualification and release authorization unclaimed. For a qualified portable
+delivery, use the [offline evaluation guide](https://github.com/HMarcusWH/PermanssonLean/blob/main/tools/offline_evaluation/README.md).
 
 ## Read the mathematics
 
 The [paper reading map](docs/PAPER2_MAPPING.md) connects every registered profile
 to the reviewed v2.0.1 manuscript, including exact arithmetic, independent
 receipts, reflected Lean instances and the separate native C10/C11 routes.
-It also links the versioned PDF, source package and current residual ledger.
+It also links the versioned PDF, source package and reviewed-edition residual ledger.
 The new manuscript has its own edition; application version 0.2.0 and the
 November 1 release evidence retain their existing scope.
 
@@ -94,7 +117,12 @@ permansson-app about                              # where the package is importe
 permansson-app resources --full --output /tmp/permansson-resources
 ```
 
-Run one profile, then emit and recheck its Lean candidate. The final compiler
+This source installation reports package metadata 0.2.0; identify it by its
+checkout commit and tree rather than treating it as the published wheel.
+V2 installed qualification builds its own
+[development overlay](docs/UNIFIED_INTEGRATION_V2.md#set-up-the-selected-source-or-installed-candidate).
+
+Run one numeric profile, then emit and recheck its Lean candidate. The final compiler
 command additionally requires the pinned Research library build described in
 [`NATIVE_PROOF_REPLAY.md`](docs/NATIVE_PROOF_REPLAY.md#requirements).
 
@@ -138,7 +166,7 @@ candidate family. The full table is in
 | W1 contraction, rational algebra witnesses, two-player protocols | `finite-metric`, `finite-algebra`, `finite-multiagent` | [`NUMERIC_METRIC.md`](docs/NUMERIC_METRIC.md), [`NUMERIC_ALGEBRA.md`](docs/NUMERIC_ALGEBRA.md), [`NUMERIC_MULTIAGENT.md`](docs/NUMERIC_MULTIAGENT.md) |
 | Native C10 / C11 numeric execution | `run --source-root <checkout>` | below |
 
-Every profile is bounded: dimensions, horizons and rational sizes are capped,
+Every numeric profile above is bounded: dimensions, horizons and rational sizes are capped,
 and Lean reflection often has a smaller cap than the numeric profile. Each
 command also runs under one whole-run budget for wall clock, CPU, memory and
 output. An exhausted run leaves no output. See
@@ -164,7 +192,7 @@ requires the release tag's commit, as described in
 # unit, CLI and emitter tests (no Lean needed)
 python -B -m unittest discover -s apps/permansson/application-successor/tests
 
-# packaged examples end to end, including numeric-only reflection exclusions;
+# released-interface examples, including numeric-only reflection exclusions;
 # --lean compiles and audits each emitted candidate, not the native numeric runs
 python apps/permansson/application-successor/scripts/end_to_end.py --lean
 
@@ -185,9 +213,12 @@ cd verification/research && python -B -m unittest discover -p 'test_application_
 ```
 
 Reviewers should start with [`docs/REVIEWER_GUIDE.md`](docs/REVIEWER_GUIDE.md).
-The current status of every gate is in
-[`docs/ACCEPTANCE_STATUS.md`](docs/ACCEPTANCE_STATUS.md), and the plan and
-out-of-scope items are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+The November 1 numeric release and bridge evidence are recorded in
+[`docs/ACCEPTANCE_STATUS.md`](docs/ACCEPTANCE_STATUS.md). The
+[V2 qualification route](docs/UNIFIED_INTEGRATION_V2.md#evidence-and-qualification)
+identifies the separate current candidate checks. The
+[roadmap](docs/ROADMAP.md) preserves the earlier plans and maps later bounded
+implementations without changing release or independent-acceptance decisions.
 `IMPLEMENTATION_MANIFEST.json` records every inventory path with its state
 and digest.
 

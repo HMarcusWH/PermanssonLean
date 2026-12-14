@@ -7,7 +7,13 @@
       "exit_code": 0,
       "stdout_sha256": "cc0c7c7d9840bbf3f5d9f84ff38b1cb7f4adf30752f695b52925fa4087cefc25",
       "stderr": "",
-      "numerical_only": true
+      "numerical_only": true,
+      "command": [
+        "/usr/bin/python3.13",
+        "-B",
+        "/tmp/permansson-publication-post162/numerical-replay/brown_mackay_exact/computations/brown_mackay_exact.py"
+      ],
+      "cwd": "/tmp/permansson-publication-post162/numerical-replay/brown_mackay_exact"
     },
     {
       "path": "paper2/next-edition-candidate/computations/noninvariance_exact.py",
@@ -15,7 +21,13 @@
       "exit_code": 0,
       "stdout_sha256": "ad74eb03972435a9dced0c7a7acd575e6d9f4da7ba62867cb9f9cbc1a7891987",
       "stderr": "",
-      "numerical_only": true
+      "numerical_only": true,
+      "command": [
+        "/usr/bin/python3.13",
+        "-B",
+        "/tmp/permansson-publication-post162/numerical-replay/noninvariance_exact/computations/noninvariance_exact.py"
+      ],
+      "cwd": "/tmp/permansson-publication-post162/numerical-replay/noninvariance_exact"
     },
     {
       "path": "paper2/next-edition-candidate/computations/x1_exact.py",
@@ -23,7 +35,13 @@
       "exit_code": 0,
       "stdout_sha256": "b1e222fea832f0725c08f9c8180f2352b96174df8bbfdb23d8d2b6da1a0c42f0",
       "stderr": "",
-      "numerical_only": true
+      "numerical_only": true,
+      "command": [
+        "/usr/bin/python3.13",
+        "-B",
+        "/tmp/permansson-publication-post162/numerical-replay/x1_exact/computations/x1_exact.py"
+      ],
+      "cwd": "/tmp/permansson-publication-post162/numerical-replay/x1_exact"
     },
     {
       "path": "paper2/next-edition-candidate/computations/unified_exact.py",
@@ -31,12 +49,18 @@
       "exit_code": 0,
       "stdout_sha256": "fc6633c2f21dbe477b87d1b723dbaf987e938583b3d1570636d457b65dd63ae9",
       "stderr": "",
-      "numerical_only": true
+      "numerical_only": true,
+      "command": [
+        "/usr/bin/python3.13",
+        "-B",
+        "/tmp/permansson-publication-post162/numerical-replay/unified_exact/computations/unified_exact.py"
+      ],
+      "cwd": "/tmp/permansson-publication-post162/numerical-replay/unified_exact"
     }
   ],
   "theorem_prover_execution": false,
   "empirical_identification": false,
-  "interpreter": "3.13.18",
-  "command_pattern": "python -B <script> in a new directory with a copy of computations/",
-  "date": "2026-12-12"
+  "interpreter": "3.13.5",
+  "command_pattern": "python3.13 -B <script> in a new directory with a copy of computations/",
+  "date": "2026-12-13"
 }

@@ -1,8 +1,16 @@
 # Native proof replay of Lean candidates
 
+[Guide index](README.md) · [Capability table](CAPABILITY_SCOPES.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
+
 The application emits Lean *source candidates*; it never runs Lean itself.
 This page describes how a candidate is replayed on the pinned toolchain and
 what a successful replay does and does not establish.
+
+The commands below are the original numeric-family route. The
+[December V2 catalogue runner](UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples)
+also writes receiving source where applicable, but has no `--lean` option.
+Its compiler/axiom evidence and installed qualification follow the separate
+[operator handoff](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/UNIFIED_INTEGRATION_HANDOFF.md).
 
 ## Requirements
 
@@ -22,7 +30,7 @@ lake env lean cand/Reified<Family>.lean     # from the repository root
 
 From the repository root,
 `python apps/permansson/application-successor/scripts/end_to_end.py --lean`
-compiles and audits each candidate emitted during the packaged walkthrough.
+compiles and audits each candidate emitted during the numeric/native walkthrough.
 Examples outside a family's reflection bound are reported as numeric-only;
 the separate native C10/C11 examples also run in numeric mode. The flag does
 not turn those examples into compiler replays.

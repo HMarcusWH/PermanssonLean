@@ -2,9 +2,13 @@
 
 [Current documentation](README.md) · [Publication hub](../../paper2/README.md) · [Earlier-paper concordance](EARLIER_PAPER_CONCORDANCE.md) · [Residual status](RESIDUAL_STATUS.md)
 
-This is the current reading map for **Permansson Regimes: Structure, Intervention, and Computation Beyond Equilibrium**, reviewed manuscript draft **v2.0.1**. It accounts for all **31 main sections, 16 appendices and 147 numbered mathematical items**. It preserves the manuscript's **538 printed source-anchor occurrences** and links the complete **798-file Lean written-connections index**.
+This is the November edition reading map for **Permansson Regimes: Structure, Intervention, and Computation Beyond Equilibrium**, reviewed manuscript draft **v2.0.1**. It accounts for all **31 main sections, 16 appendices and 147 numbered mathematical items**. It preserves the manuscript's **538 printed source-anchor occurrences** and links the complete **798-file Lean written-connections index**.
 
 The mathematical source is commit `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`. The documentation baseline after PR #127 is `f0dee1c11a20f96c9a11b380e942b9252e6ebe44`. The actual uploaded artifact identity is maintained in the [publication manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json). These commits have different roles; see [version lineage](VERSION_LINEAGE.md).
+
+## Later candidate routes
+
+The tables below remain a complete map of the reviewed **v2.0.1** edition at the source pins above. The later candidate contains 37 manuscript chapters and 165 numbered items. Use its [chapter and example map](../UNIFIED_INTEGRATION.md#read-the-new-chapters), [literal statement index](../../paper2/next-edition-candidate/indices/statement_index.json), [source crosswalk](../../paper2/next-edition-candidate/indices/source_crosswalk.json), [editorial correction index](CANDIDATE_CORRECTIONS.md) and [semantic review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) for C32–C37 and the notes surrounding inherited material. The [current research index](../research/README.md) routes later source families without changing the reviewed 798-file inventory.
 
 ## How to read this map
 
@@ -125,6 +129,8 @@ Paper label: `sec:C03` · Source ZIP member: `sections/C03.tex`.
 | [`PermanssonResearch/RegimeExit/RandomEntryOccupation.lean`](../../PermanssonResearch/RegimeExit/RandomEntryOccupation.lean) | `pathLaw_eq_bind` |
 
 ## C04
+
+**Later candidate note.** The [editorial correction index](CANDIDATE_CORRECTIONS.md#notes-already-written-around-the-retained-manuscript) distinguishes the historical non-Exact-GR exclusion from the formal finite-persistence predicate. The reviewed rows below retain their original scope.
 
 **Generated regimes, persistence, and quasi-stationarity**\
 Paper label: `sec:C04` · Source ZIP member: `sections/C04.tex`.
@@ -776,6 +782,8 @@ Paper label: `sec:C26` · Source ZIP member: `sections/C26.tex`.
 
 ## C27
 
+**Later candidate note.** The [existing C27 correction](CANDIDATE_CORRECTIONS.md#c27-is-already-explained-in-the-candidate) distinguishes the historical action-one long-run Bernoulli protocol, the retained action-zero one-step variant and the deterministic formal witness. Their properties and signed effects are not interchangeable.
+
 **Constructed examples and counterexamples**\
 Paper label: `sec:C27` · Source ZIP member: `sections/C27.tex`.
 
@@ -1068,6 +1076,8 @@ Paper label: `app:F` · Source ZIP member: `appendices/F_grammar.tex`.
 | [`PermanssonResearch/ConstitutiveQuasi/PersistencePromotion.lean`](../../PermanssonResearch/ConstitutiveQuasi/PersistencePromotion.lean) | `clampedPersistenceError` |
 
 ## Appendix G
+
+**Later candidate note.** The [output-transport correction](CANDIDATE_CORRECTIONS.md#notes-already-written-around-the-retained-manuscript) requires each target score to be measurable on its own output space, as the cited formal source already does. Read the candidate assembly note with the retained theorem.
 
 **Path transport and discounted-score proofs**\
 Paper label: `app:G` · Source ZIP member: `appendices/G_path_transport.tex`.

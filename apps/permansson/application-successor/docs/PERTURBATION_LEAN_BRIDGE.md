@@ -1,5 +1,8 @@
 # Finite-horizon perturbation (TV budget) — source-bound Lean bridge candidate
 
+[Guide index](README.md) · [Numeric contract](NUMERIC_FOUNDATIONS.md) · [Capability table](CAPABILITY_SCOPES.md)
+· [Compiler replay](NATIVE_PROOF_REPLAY.md)
+
 **Development scope:** ROB-01 (finite TV budgets), `feature/application-successor-full`,
 PR #115. `finite-perturbation` compares a baseline and an alternative finite
 α/P/U model on the same joint states: row half-L1 distances and their maximum
@@ -44,10 +47,10 @@ horizon 0..6.
 
 ```bash
 python3 -B -m permansson_app finite-perturbation problem.json --output /tmp/pt
-python3 -B -m permansson_app.proof.perturbation_emit problem.json \
-  /tmp/pt/perturbation_receipt.json --output /tmp/permansson-perturbation-instance
-python3 -B -m permansson_app.proof.control_source_check --family perturbation \
-  problem.json /tmp/pt/perturbation_receipt.json /tmp/permansson-perturbation-instance
+permansson-app lean-emit --family perturbation problem.json /tmp/pt/perturbation_receipt.json \
+  --output /tmp/permansson-perturbation-instance
+permansson-app lean-recheck --family perturbation problem.json /tmp/pt/perturbation_receipt.json \
+  --candidate /tmp/permansson-perturbation-instance
 lake env lean /tmp/permansson-perturbation-instance/ReifiedPerturbation.lean
 ```
 

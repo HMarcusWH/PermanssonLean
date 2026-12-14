@@ -24,3 +24,10 @@ The importer does **not** establish that the input repository has been independe
 authenticated, that a companion's own results have been regenerated, or that an
 external `alpha/P/U` factorization is identified. Every result sets
 `causal_alpha_P_U_identified=false` and `empirical_exact_GR_PR_certified=false`.
+
+The [V2 candidate](UNIFIED_INTEGRATION_V2.md) separately registers
+`source_lineage` for declared source rows, `typed_exchange` for receiver-owned
+wire correspondence, and identification profiles with explicit sampling
+conditions. Those requests are different from this ZIP inventory API.
+Use the [identified-model-set guide](identified-model-set.md) for conditional
+finite-family coverage, and the [guide index](README.md) for all application routes.

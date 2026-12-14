@@ -1,5 +1,11 @@
 # Selected-capability release assessment — not release authorization
 
+This page describes the two policies packaged for the original numeric
+application and the November 1 release authority. The
+[December candidate](UNIFIED_INTEGRATION_V2.md#evidence-and-qualification)
+has separate source, receiving and installed-artifact qualification. It does
+not inherit either policy's release activation from a successful example run.
+
 The `acceptance.py` policy consumes a typed `AcceptanceTarget` bound to Git
 commit **and tree**, paper, research and application versions, exact wheel and
 sdist digests, selected capabilities, platform set and execution mode.
@@ -43,6 +49,10 @@ supply the activation.
   own, separately authenticated policy.
 
 Neither policy can waive the historical archive gate.
+
+Use the [guide index](README.md) to return to the application routes, or the
+[release record](RELEASE_ACCEPTANCE.md#released-versions) to inspect the exact
+0.2.0 source and distribution hashes.
 
 No current operating mode claims PR/GR certification, empirical identification,
 publication permission or owner signoff merely because its structural inputs
