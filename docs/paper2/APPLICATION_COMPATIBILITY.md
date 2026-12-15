@@ -1,6 +1,6 @@
 # Paper v2.0.1 and application compatibility
 
-[Current documentation](README.md) · [Reviewed manuscript](../../paper2/README.md) · [Edition-scoped residual status](RESIDUAL_STATUS.md)
+[November documentation](README.md) · [Reviewed manuscript](../../paper2/README.md) · [Edition-scoped residual status](RESIDUAL_STATUS.md)
 
 This is the authoritative **paper-to-application reading map** for the reviewed
 manuscript v2.0.1. The application contracts remain defined by their actual

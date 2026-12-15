@@ -1,6 +1,6 @@
 # Edition-scoped glossary: v2.0.1 and the December candidate
 
-[Current documentation](README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Compatibility and corrections](COMPATIBILITY_AND_CORRECTIONS.md)
+[November documentation](README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Compatibility and corrections](COMPATIBILITY_AND_CORRECTIONS.md)
 
 **Edition route.** This page preserves the November edition and its later
 annotated reading routes. For the integrated release, use

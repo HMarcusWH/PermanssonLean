@@ -2,12 +2,14 @@
 
 [Documentation](README.md) · [Run an example](APPLICATION_WALKTHROUGH.md) · [Trace a proof](PROOF_GUIDE.md) · [Verify a checkout](VERIFYING_A_CHECKOUT.md)
 
-The release source starts from the [PR #164 merge](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561)
-of 15 December 2026. It prepares the native application as **0.3.0** and the
-integrated paper and reference as **v2.1.0**. [PR #156](https://github.com/HMarcusWH/PermanssonLean/pull/156)
-originally integrated the 9 December candidate; later changes supplied exact
-control bindings, the example runner and receivers for separately recorded
-execution evidence.
+The [15 December paper](../paper2/v2.1.0/README.md) and [reference guide](reference/v2.1.0/README.md)
+are version **2.1.0**. [Application 0.3.0](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0)
+was published by [run 49548983196](https://github.com/HMarcusWH/PermanssonLean/actions/runs/49548983196)
+from [the #165 merge](https://github.com/HMarcusWH/PermanssonLean/commit/399623db9407083eb9edebc9df31f9c349efe479).
+Use the [edition history](archive/README.md) for what changed between the
+[9 December preview](../paper2/next-edition-candidate/README.md), the
+[#164 mathematical baseline](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561)
+and this edition.
 
 The [native release guide](../release/unified-v2.1.0/README.md) defines the
 deliverables and their qualification. The earlier
@@ -22,7 +24,8 @@ commit, tree and retained results.
 | Run a bounded example | [List, select or reproduce all 47 cases](APPLICATION_WALKTHROUGH.md#run-the-example-collection) |
 | Qualify native release artifacts | [Native installed qualification](VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release) and [release guide](../release/unified-v2.1.0/README.md) |
 | Run a separately selected portfolio qualification | [Advanced handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md) and [verification lanes](../verification/research/README.md) |
-| Review mathematical correspondence | [Proof guide](PROOF_GUIDE.md), [candidate semantic review](../research/novelty/README.md) and the chapter routes below |
+| Evaluate what data identify | [Work through Chapter 36 and G07](research/EMPIRICAL_GUIDE.md) |
+| Review mathematical correspondence | [165 numbered items](archive/CLAIMS.md), [proof guide](PROOF_GUIDE.md), [candidate semantic review](../research/novelty/README.md) and the chapter routes below |
 | Interpret an earlier status | [Research chronology](research/README.md) and [dated observations](../research/post_v201/unified_integration/observations/README.md) |
 | Review historical cases or a provider | [Case intake](operations/HISTORICAL_CASE_REVIEW_V2.md) and [compatibility policy](../research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md) |
 

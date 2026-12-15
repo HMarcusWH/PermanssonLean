@@ -1,6 +1,6 @@
 # Historical documentation errata
 
-[Current documentation](README.md) · [Compatibility and corrections](COMPATIBILITY_AND_CORRECTIONS.md) · [Verification and reproduction](VERIFICATION.md)
+[November documentation](README.md) · [Compatibility and corrections](COMPATIBILITY_AND_CORRECTIONS.md) · [Verification and reproduction](VERIFICATION.md)
 
 **Recorded 21 November 2026**, against repository baseline
 `09c4341c22dfb22c750bfb02d4eaa4486782b77d`. These current explanations correct

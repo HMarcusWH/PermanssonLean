@@ -1,6 +1,6 @@
 # Paper v2.0.1: residual obligations and evidence status
 
-[Current documentation](README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Earlier-paper concordance](EARLIER_PAPER_CONCORDANCE.md) · [Verification](VERIFICATION.md)
+[November documentation](README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Earlier-paper concordance](EARLIER_PAPER_CONCORDANCE.md) · [Verification](VERIFICATION.md)
 
 **Edition route.** This page preserves the November edition and its later
 annotated reading routes. For the integrated release, use
@@ -15,7 +15,13 @@ The entries distinguish the scope stated in the paper from the separate evidence
 
 ## Later bounded extensions and current evidence
 
-The December candidate adds implemented scopes to the November research programme without replacing the historical requirements below. Its [current chapter map](../UNIFIED_INTEGRATION.md), [source crosswalk](../../paper2/next-edition-candidate/indices/source_crosswalk.json) and [semantic review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) identify the exact interfaces. [Current research routes](../research/README.md) also map earlier closure work beyond the old live-looking roadmaps.
+The [current chapters](../UNIFIED_INTEGRATION.md#read-the-new-chapters),
+[statement guide](../archive/CLAIMS.md) and [empirical example](../research/EMPIRICAL_GUIDE.md)
+show which later results address part of an obligation. The
+[preview source map](../../paper2/next-edition-candidate/indices/source_crosswalk.json)
+and [preview review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md)
+record the intermediate stage. [Research history](../research/README.md)
+connects each dated project to its later developments.
 
 | Area | Later supplied scope and reading route | Broader obligation retained |
 |---|---|---|

@@ -4,18 +4,49 @@
 
 ## Getting started
 
-Choose the task first. The original [getting started guide](GETTING_STARTED.md)
-covers the reporting format. The 0.3.0 application includes the established
-numeric commands and the unified V2 module. These interfaces retain separate
-request and receipt contracts.
+Choose either a calculation from the paper or a replay with the released
+application. Each works on its own. Neither requires a Lean build.
+
+### Run the released application
+
+1. [Install the 0.3.0 wheel and check the downloads](../apps/permansson/application-successor/README.md#install-the-published-release).
+   Use Linux x86_64 with CPython 3.12 or 3.13. The commands create a fresh
+   environment and check which package you imported. No checkout is needed.
+2. [Run and verify one saved request](APPLICATION_WALKTHROUGH.md#first-replay).
+   Change a single probability row. The original receipt should fail for
+   the changed input, and the distance between the two observation laws
+   should drop from 1 to 1/2.
+3. [Choose another question](UNIFIED_INTEGRATION.md#select-a-candidate-profile)
+   or [replay the collection](APPLICATION_WALKTHROUGH.md#run-the-example-collection).
+   The V2 runner includes 47 cases. For the separate `permansson-app`
+   commands, see the [26 numeric profiles](../apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md).
+
+### Try a calculation with just Python
+
+From the repository root, use CPython 3.12 or 3.13. The inputs are in the
+script and the result prints as JSON. If the file is missing, check that
+your checkout includes the [v2.1.0 computations](../paper2/v2.1.0/computations/unified_exact.py).
+
+```bash
+python3 -B paper2/v2.1.0/computations/unified_exact.py
+```
+
+Look for `one_leg_loss` of `271/1000` and `two_leg_margin_lower` of
+`229/500`. Over three steps the error bound on each side of the comparison
+is 1 − (9/10)³. Subtracting both error bounds from a reference difference
+of 1 leaves at least 229/500. [Chapter 33](../paper2/v2.1.0/sections/C33.tex)
+gives the assumptions. The optional [source walkthrough](APPLICATION_WALKTHROUGH.md#1-select-one-request)
+uses a **two-step** example with a different lower bound.
+
+### Other tasks
 
 | Task | Start here |
 |---|---|
-| Install an application release | [Package installation](../apps/permansson/application-successor/README.md#install-the-published-release), [native release scope](../release/unified-v2.1.0/README.md) and [26 retained numeric profiles](../apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md) |
-| Use the unified V2 interface | [List or run 47 examples](APPLICATION_WALKTHROUGH.md#run-the-example-collection), then [inspect one request and receipt](APPLICATION_WALKTHROUGH.md#1-select-one-request) |
 | Read the integrated theory | [Paper v2.1.0](../paper2/v2.1.0/README.md), [reference v2.1.0](reference/v2.1.0/README.md) and [formalization scope](CURRENT_FORMALIZATION_MAP.md) |
+| Check whether observations determine an effect | [Synthetic example with two compatible models](../apps/permansson/application-successor/docs/identified-model-set.md#try-the-installed-example) and [data provenance](../apps/permansson/application-successor/docs/DOMAIN_IMPORTS.md) |
 | Validate a report against draft 0.1.0 | [Set up the validator](GETTING_STARTED.md#setup), [run the first example](GETTING_STARTED.md#run-the-first-example) or [read the fixtures](#fixture-narratives) |
-| Check a mathematical claim | [Follow a proof](PROOF_GUIDE.md) and [verify a checkout](VERIFYING_A_CHECKOUT.md) |
+| Check a mathematical claim | [Follow a proof](PROOF_GUIDE.md) or [verify a checkout](VERIFYING_A_CHECKOUT.md) |
+| Reproduce the November 2026 software | [Install historical 0.2.0](../apps/permansson/application-successor/README.md#historical-numeric-release-020) and [check the release record](../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE_0_2_0.md#released-versions) |
 
 ## Application boundary
 

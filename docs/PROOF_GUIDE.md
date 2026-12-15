@@ -1,6 +1,6 @@
 # How to check a Permansson proof
 
-[Documentation](README.md) · [Lean setup](RESEARCH_BUILD.md) · [Verification](VERIFYING_A_CHECKOUT.md)
+[Documentation](README.md) · [Find a numbered claim](archive/CLAIMS.md) · [Lean setup](RESEARCH_BUILD.md) · [Verification](VERIFYING_A_CHECKOUT.md)
 
 Start with a claim and its quantifiers. A statement about **every admissible initial law**,
 a lower bound over a **finite list of starts**, and a calculation for **one request**
@@ -13,14 +13,15 @@ property and comparison set before comparing results.
 | --- | --- |
 | Discrete v0.1.8 core through Proposition 8.1 | [Formalization map](FORMALIZATION_MAP.md#completion-boundary) and [default Lean root](../PermanssonLean.lean). The scope excludes the specialized Appendix E material. |
 | Integrated author preprint v2.1.0 | [Current paper](../paper2/v2.1.0/README.md), [reference](reference/v2.1.0/README.md), [statement index](../paper2/v2.1.0/indices/statement_index.json) and [current formalization scope](CURRENT_FORMALIZATION_MAP.md). Compare literal statements with their actual source hypotheses. |
-| Second-edition draft v2.0.1 | [Manuscript](../paper2/README.md), [section crosswalk](paper2/MATHEMATICAL_CROSSWALK.md) and [remaining obligations](paper2/RESIDUAL_STATUS.md). Use the edition's source pin for historical reproduction. |
+| Second-edition draft v2.0.1 | [Manuscript](../paper2/v2.0.1/README.md), [section crosswalk](paper2/MATHEMATICAL_CROSSWALK.md) and [remaining obligations](paper2/RESIDUAL_STATUS.md). Use the edition's source pin for historical reproduction. |
 | Research after v2.0.1 | [Research root](../PermanssonResearch.lean), [generalized dynamics](research/GENERALIZED_DYNAMICS_CROSSWALK.md) and [uniqueness by object](research/UNIQUENESS_CROSSWALK.md). The research library is a separate Lake target. |
 | Unified implementation through [PR #164](https://github.com/HMarcusWH/PermanssonLean/pull/164) | [Chapters 32–37](UNIFIED_INTEGRATION.md#read-the-new-chapters), [reference volume G](reference/v2.1.0/unified_volume.md), [preserved full-plan source status](../research/post_v201/unified_integration/effective_status.v2.json) and [separate verification lanes](../verification/research/README.md). Publication and native release do not supply independent scientific acceptance. |
 
 ## Follow a core proof
 
 **Can a system that oscillates forever form an Exact Generated Regime (GR)?**
-In [Proposition 8.1](../PermanssonLean/Examples/PeriodicExactGR.lean), the two
+In [v0.1.8 Proposition 8.1](../PermanssonLean/Examples/PeriodicExactGR.lean),
+now [v2.1.0 Example 27.1](../paper2/v2.1.0/sections/C27.tex#L6-L21), the two
 states `p0` and `p1` alternate. From a point start, the state at a given time
 depends on parity. The fraction of visits to each state nevertheless tends to
 one half.
@@ -40,11 +41,40 @@ one half.
 admissible strategic intervention that changes the declared property at
 [every comparison state](../PermanssonLean/Regime/Constitution.lean), with the
 world mechanism held fixed. The [uniform margin](../PermanssonLean/Regime/ConstitutiveMargin.lean)
-takes the infimum of the effect sizes. [Theorem 7.3](../PermanssonLean/Examples/ConstitutiveNoninvariance.lean)
-shows why a baseline trajectory alone cannot answer the intervention question.
-Two models have the same induced kernel and both satisfy Exact GR. The same
-action replacement fails the constitutive test in one and gives margin one in
-the other.
+takes the infimum of the effect sizes.
+
+**Why specify the convergence mode?** The [deterministic witness for v0.1.8
+Theorem 7.3](../PermanssonLean/Examples/ConstitutiveNoninvariance.lean#L466-L484)
+uses a [custom predicate that always holds](../PermanssonLean/Examples/ConstitutiveNoninvariance.lean#L101-L105)
+to isolate the effect of changing the mechanism. Equal baseline kernels
+give effects zero and one for one-step survival under the same replacement.
+In [v2.1.0 Example 27.2](../paper2/v2.1.0/sections/C27.tex#L26-L39)
+the baseline draws are fair bits. The property is the probability that the
+next world bit equals one. The effects are zero and one half. That example
+uses the strong law to establish its almost-sure occupation claim.
+
+## Which law is unique?
+
+**Trajectory law for a fixed start distribution.** In the default core
+(`lake build`), [`HasTransitionPair`](../PermanssonLean/StrategicWorld/PathLaw.lean#L58-L64)
+specifies the joint law of the **entire prefix through n and the next state**
+for every n. The kernel reads the last state. With the initial law and total
+probability fixed, [`pathLaw_existsUnique`](../PermanssonLean/StrategicWorld/WellPosedness.lean#L131-L168)
+identifies every prefix law and hence the trajectory measure. This is the
+uniqueness question in v0.1.8 Theorem 3.1 and [v2.1.0 Theorem 3.2](../paper2/v2.1.0/sections/C03.tex#L48-L60).
+The separate [conditional distribution result](../PermanssonLean/StrategicWorld/PathLaw.lean#L94-L107)
+requires nonempty standard Borel strategic and world spaces.
+
+**Invariant law for a fixed kernel.** In the separate research target
+(`lake build PermanssonResearch`), take a [finite measurable state space with
+measurable singletons](../PermanssonResearch/MultipleLimit/FiniteKernelInvariantUniqueness.lean#L35-L37)
+and a Markov kernel. If each state can reach every other,
+[`invariant_probability_unique_irreducible`](../PermanssonResearch/MultipleLimit/FiniteKernelInvariantUniqueness.lean#L98-L103)
+equates any two invariant probabilities. The [existence and uniqueness result](../PermanssonResearch/MultipleLimit/FiniteKernelInvariantUniqueness.lean#L133-L142)
+also assumes a nonempty space. Both allow periodic chains. For [Theorem 7.1](../paper2/v2.1.0/sections/C07.tex#L7-L13)
+apply this argument to each closed class after justifying the restricted
+kernel and its reachability. Entry probabilities require separate work.
+See the [uniqueness crosswalk](research/UNIQUENESS_CROSSWALK.md).
 
 ## Trace a calculation to the theorem
 
@@ -57,8 +87,8 @@ score in [0, 1] into its expectation, and `actual_effect` compares the baseline
 with an action replacement under matching feasibility. A mark must be a
 function of the joint state. Two actions can lead to identical states, so the
 state history alone may hide the realized action. C33's extension to finite
-signed rational scores uses singleton-indicator decomposition and linearity;
-the directly cited `actual_value`/`actual_effect` interface and the receiving
+signed rational scores uses singleton-indicator decomposition and linearity.
+The directly cited `actual_value`/`actual_effect` interface and the receiving
 subject retain their `[0,1]` hypotheses. The
 [semantic-review route](../research/novelty/README.md) records that
 source correspondence separately from literal concordance.
@@ -87,8 +117,9 @@ The [signed-score regression](../verification/research/test_clock_margin_v2.py)
 has two point starts with positive lower bounds on their absolute effects.
 Their equal mixture permits cancellation. Its absolute lower bound is zero,
 so the uniform lower bound over all three starts is zero. Mix the signed
-values before taking absolute values. If the interval straddles a strict
-threshold, the decision stays `UNRESOLVED`. The [combined graph](../apps/permansson/application-successor/src/permansson_app/composition_v2/graph.py)
+values before taking absolute values. With an enclosing interval [L, U],
+a strict claim above a threshold θ passes for L > θ and fails for U ≤ θ.
+It stays `UNRESOLVED` for L ≤ θ < U. The [combined graph](../apps/permansson/application-successor/src/permansson_app/composition_v2/graph.py)
 joins the two guarantees and retains the R7 interval uncertainty. Inspect
 [the R7 source generator](../apps/permansson/application-successor/src/permansson_app/proof/clock_margin_v2.py)
 for the per-start bounds that feed `actual_complete_domain_margin`.
@@ -105,12 +136,16 @@ for the per-start bounds that feed `actual_complete_domain_margin`.
 ## Reproduce the checks
 
 From the repository root with Git and Python 3.12 or 3.13, run the two
-numerical suites and their negative controls. These work without Lean.
+numerical suites and their negative controls. The tests write generated
+source to fixed filenames under `/tmp` and run without a Lean compiler.
 
 ```bash
 git rev-parse HEAD
 python3 -B -m unittest -v verification.research.test_equilibrium_path_v2 verification.research.test_clock_margin_v2
 ```
+
+Expect the test runner to end with `OK`. On failure, check the commit and
+the failing assertion against the [checkout guide](VERIFYING_A_CHECKOUT.md).
 
 With elan and the repository's [toolchain](../lean-toolchain) and
 [dependency lock](../lake-manifest.json), build both targets from the same root.
@@ -122,14 +157,19 @@ lake build
 lake build PermanssonResearch
 ```
 
-To inspect individual statements after the builds, open a temporary Lean file
+Both builds should finish successfully. If the toolchain or dependencies
+are missing, follow the [build instructions](RESEARCH_BUILD.md) with the
+committed pins. To inspect individual statements after the builds, open a temporary Lean file
 in the project with the Lean editor extension. Check the printed types and
 transitive axiom dependencies.
 
 ```lean
 import PermanssonLean
 import PermanssonResearch.Composition.FiniteMarkedPathPortV2
+import PermanssonResearch.MultipleLimit.FiniteKernelInvariantUniqueness
 
+#check PermanssonLean.StrategicWorldModel.pathLaw_existsUnique
+#check PermanssonResearch.MultipleLimit.FiniteKernelInvariantUniqueness.exists_unique_invariant_probability_irreducible
 #check PermanssonLean.PeriodicExactGR.proposition_8_1
 #print axioms PermanssonLean.PeriodicExactGR.proposition_8_1
 #check PermanssonResearch.Composition.FiniteMarkedPathPortV2.checked_port

@@ -1,19 +1,30 @@
 # Reference guide v1.1.1 to manuscript v2.0.1
 
-[Current documentation](README.md) · [Preserved reference hub](../reference/README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Residual status](RESIDUAL_STATUS.md)
+[November documentation](README.md) · [November guide](../reference/Permansson_Mathematical_Reference_Guide_v1.1.1.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Residual status](RESIDUAL_STATUS.md)
 
-**Edition route.** This page preserves the November edition and its later
-annotated reading routes. For the integrated release, use
-[paper v2.1.0](../../paper2/v2.1.0/README.md),
-[reference v2.1.0](../reference/v2.1.0/README.md) and
-[the current formalization scope](../CURRENT_FORMALIZATION_MAP.md). Historical
-counts, case decisions and source pins below retain their original meaning.
+Use this map to move between the [November guide v1.1.1](../reference/README.md#preserved-reference-version-111)
+and [reviewed manuscript v2.0.1](../../paper2/v2.0.1/README.md).
+Start with [46 guide chapters](#all-46-guide-chapters), [56 cases](#all-56-literal-cases)
+or [166 catalog identifiers](#all-166-preserved-catalog-identifiers).
+Guide chapter `C01` and manuscript label `sec:C01` belong to different numbering
+systems. The routes identify related topics. Compare the actual hypotheses and
+declarations before inferring equivalence. Case acceptance stays separate.
 
-This is a new editorial reading map between two preserved editions. **Every paper route below is topic navigation, not an assertion of statement equivalence or a change in case acceptance.** Use the mathematical crosswalk, actual source declaration and stated hypotheses for a claim-level comparison. Guide chapter IDs such as `C01` are a separate namespace from paper section labels such as `sec:C01`.
+For the **15 December v2.1.0 edition**, use its [paper](../../paper2/v2.1.0/README.md),
+[guide](../reference/v2.1.0/README.md), [C32–C37/G01–G08 map](../UNIFIED_INTEGRATION.md#read-the-new-chapters),
+[Volume G](../reference/v2.1.0/unified_volume.md) and [current formalization scope](../CURRENT_FORMALIZATION_MAP.md).
+The [guide history](../archive/GUIDE_HISTORY.md) compares earlier sections and
+[paired source links](../archive/guide-targets.csv) let you check the November
+and December bytes behind each map entry.
 
 ## December candidate additions
 
-The map below joins the preserved 46-chapter guide to the 31-chapter reviewed manuscript. For the later 54-chapter guide and 37-chapter manuscript, use the [C32–C37/G01–G08 chapter map](../UNIFIED_INTEGRATION.md#read-the-new-chapters), [Volume G](../reference/next-edition-candidate/unified_volume.md) and [candidate source catalog](../reference/next-edition-candidate/source_catalog.json). The [candidate correction index](CANDIDATE_CORRECTIONS.md) identifies qualifications written around retained chapters, including C27, G04/C33 and D06.4. These later routes preserve all original chapter, case and source-catalog namespaces below.
+The **9 December preview** has a separate [paper](../../paper2/next-edition-candidate/README.md),
+[Volume G](../reference/next-edition-candidate/unified_volume.md) and
+[source catalog](../reference/next-edition-candidate/source_catalog.json).
+The [candidate correction index](CANDIDATE_CORRECTIONS.md) describes the notes
+on C27, G04/C33 and D06.4 in that version. See the [v2.1.0 editorial record](../../paper2/v2.1.0/EDITORIAL_CHANGES.md)
+for changes since the preview.
 
 ## Edition identity
 

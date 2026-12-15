@@ -4,19 +4,26 @@
 
 ## Merged integration and current reading route
 
-PR [#164](https://github.com/HMarcusWH/PermanssonLean/pull/164) is merged. The
-baseline for this release work is
-`80a093c892fbaca2f6f4e3fbd479c52ea95af561`, with tree
-`94f67e78cbb804ea4c49f3e10a30087898c18feb` and ordered parents
-`3267f4a74f2a608d0b78a34d9c4bd77faebf30f7` then
-`bc2aa9a43a06f0466180be15b538d1f4d99f84f7`. These identify the starting source.
-The final release source, its CI jobs, installed artifacts and publication
-assets need their own identities and actual results.
+The [0.3.0 application](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0)
+was built and published by [run 49548983196](https://github.com/HMarcusWH/PermanssonLean/actions/runs/49548983196)
+from [PR #165](https://github.com/HMarcusWH/PermanssonLean/pull/165), commit
+`399623db9407083eb9edebc9df31f9c349efe479`, tree
+`92080efc4b0613ff40da19eba8585bc2c3840c07`. For exact reproduction
+[check out that revision](../VERIFYING_A_CHECKOUT.md#reproduce-the-release-source).
+Use the [publication manifest](../../release/unified-v2.1.0/PUBLICATION_MANIFEST.json)
+for the paper and guide. Their separate release URL was unverified at the
+15 December documentation review.
+
+[PR #164](https://github.com/HMarcusWH/PermanssonLean/pull/164) supplies the earlier mathematical baseline
+`80a093c892fbaca2f6f4e3fbd479c52ea95af561`, tree
+`94f67e78cbb804ea4c49f3e10a30087898c18feb`, with ordered parents
+`3267f4a74f2a608d0b78a34d9c4bd77faebf30f7` and
+`bc2aa9a43a06f0466180be15b538d1f4d99f84f7`.
 
 | Reader task | Current route |
 | --- | --- |
 | Understand what is implemented and its bounds | [Integration map](../UNIFIED_INTEGRATION.md), [research index](../research/README.md) |
-| Prepare and publish native application 0.3.0 | [Release guide](../../release/unified-v2.1.0/README.md), [native installed checks](../VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release), [application acceptance](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md) |
+| Verify native application 0.3.0 | [Release guide](../../release/unified-v2.1.0/README.md), [native installed checks](../VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release), [application acceptance](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md) |
 | Build and publish the paper/reference v2.1.0 | [Publication edition](../../paper2/v2.1.0/README.md), [reference edition](../reference/v2.1.0/README.md) and their source-bound manifest |
 | Select ordinary source checks | [Checks by purpose](../VERIFYING_A_CHECKOUT.md#choose-the-check) |
 | Prepare a full-portfolio qualification | [Advanced handoff](UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order), [composite receiver](UNIFIED_COMPOSITE_RECEIVER_V3.md) |

@@ -1,6 +1,6 @@
 # Verification and reproduction for manuscript v2.0.1
 
-[Current documentation](README.md) · [Getting started](GETTING_STARTED.md) · [Publication manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json) · [Documentation review](DOCUMENTATION_REVIEW.md)
+[November documentation](README.md) · [Getting started](GETTING_STARTED.md) · [Publication manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json) · [Documentation review](DOCUMENTATION_REVIEW.md)
 
 Verification has several scopes. The table below states what each operation checks and what additional evidence remains separate. The commands are reproduction instructions; their presence does not assert a new execution. The November documentation implementation evidence remains in [DOCUMENTATION_REVIEW.md](DOCUMENTATION_REVIEW.md). The later [December documentation review](../DOCUMENTATION_REVIEW_2026-12-13.md) and detached replay/CI records have separate source identities.
 

@@ -1,6 +1,6 @@
 # Paper v2.0.1: mathematical crosswalk
 
-[Current documentation](README.md) · [Publication hub](../../paper2/README.md) · [Earlier-paper concordance](EARLIER_PAPER_CONCORDANCE.md) · [Residual status](RESIDUAL_STATUS.md)
+[November documentation](README.md) · [Publication hub](../../paper2/README.md) · [Earlier-paper concordance](EARLIER_PAPER_CONCORDANCE.md) · [Residual status](RESIDUAL_STATUS.md)
 
 **Edition route.** This page preserves the November edition and its later
 annotated reading routes. For the integrated release, use
