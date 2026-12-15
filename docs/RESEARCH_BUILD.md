@@ -52,7 +52,7 @@ identifies each replay's evidence and limits.
 
 ## Reviewed manuscript source and navigation — 20 November 2026
 
-The [reviewed second-edition paper v2.0.1](../paper2/README.md) uses mathematical source `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`. Its [current mathematical crosswalk](paper2/MATHEMATICAL_CROSSWALK.md) routes all 31 sections and 16 appendices; [verification](paper2/VERIFICATION.md) distinguishes manuscript build, exact calculations, Lean compilation, source identity and independent acceptance.
+The [reviewed second-edition paper v2.0.1](../paper2/v2.0.1/README.md) uses mathematical source `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`. Its [November mathematical crosswalk](paper2/MATHEMATICAL_CROSSWALK.md) routes all 31 sections and 16 appendices; [verification](paper2/VERIFICATION.md) distinguishes manuscript build, exact calculations, Lean compilation, source identity and independent acceptance.
 
 | Inventory at the manuscript source | Count and interpretation |
 |---|---|

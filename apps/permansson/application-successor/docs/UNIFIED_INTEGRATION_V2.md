@@ -23,26 +23,16 @@ not an additional profile.
 
 ## Set up the selected source or installed candidate
 
-Use Linux x86-64 with CPython 3.12 or 3.13. Execution also needs
+[Install the published wheel](../README.md#install-the-published-release) and
+keep the Bash session open. The examples below run in the activated environment
+outside a checkout. They use Linux x86_64 with CPython 3.12 or 3.13,
 `/usr/bin/prlimit`, `libseccomp.so.2`, pidfds and support for the worker's
-process filters. These requirements belong to the single-worker candidate;
-the [external native pipeline](NATIVE_PIPELINE_CANDIDATE.md) has a separate
-privileged host and provision contract.
+process filters. The [external native pipeline](NATIVE_PIPELINE_CANDIDATE.md)
+requires a separate host setup.
 
-For source exploration, start at the repository root of the chosen checkout.
-Select a fresh virtual-environment path whose parent already exists:
-
-```bash
-python3.13 -m venv /tmp/permansson-v2-env
-. /tmp/permansson-v2-env/bin/activate
-python -m pip install './apps/permansson/application-successor[full-schema]'
-python -B -c 'import permansson_app; print(permansson_app.__file__)'
-```
-
-This installs the selected 0.3.0 source checkout. Record its commit and tree;
-the version string alone does not identify a published release. The native
-release procedure builds final 0.3.0 metadata directly, then checks two actual
-interpreters and both installed routes.
+For development, [install from a source checkout](../README.md#install-from-a-source-checkout)
+in a separate environment. Record the commit and tree. The version string
+alone cannot identify a published release.
 
 The earlier December V2 full portfolio candidate procedure remains available
 at its exact historical source. Its `0.3.0.dev20261209+g<full-source-head>`
@@ -56,17 +46,28 @@ retains the broader source-freeze and portfolio evidence obligations.
 
 The runner reads the installed
 [literal catalogue](../src/permansson_app/data/successor_candidate_examples.v2.json)
-and checks its coverage against the registry:
+and checks its coverage against the registry. List the cases and run one of
+them. The first column holds the case name. The next two give its profile
+and mode.
 
 ```bash
+set -e
+work=$(mktemp -d "$HOME/permansson-examples.XXXXXXXX")
+echo "$work"
 python -B -m permansson_app.successor_examples_v2 --list
-python -B -m permansson_app.successor_examples_v2 --case scalar_exp --output /tmp/permansson-v2-scalar
-python -B -m permansson_app.successor_examples_v2 --all --output /tmp/permansson-v2-all
+python -B -m permansson_app.successor_examples_v2 \
+  --case history_exact_numeric --output "$work/original"
 ```
 
-Choose exactly one of `--list`, `--case NAME` and `--all`. Listing takes no
-`--output`; case/all requires it. Each output directory must be new and its
-parent must already exist. Choose a different path for another attempt.
+To run the entire catalogue, use this optional command.
+
+```bash
+python -B -m permansson_app.successor_examples_v2 --all --output "$work/all"
+```
+
+Choose exactly one of `--list`, `--case NAME` and `--all`. Only the last two
+require `--output`. Each output directory must be new and its parent must
+already exist. Choose a different path for another attempt.
 
 For each selected case, the runner executes the bounded candidate operation,
 then verifies the first receipt in a second operation and requires identical
@@ -86,27 +87,38 @@ keeps `lean_execution=NOT_EXECUTED`, `installed_qualification=false` and
 an absent summary or partial directory is not a successful replay. Generated
 Lean text needs its own compiler and axiom evidence.
 
-The released-interface walkthrough remains
-[`scripts/end_to_end.py`](../scripts/end_to_end.py), with its own reflection
-bounds and optional `--lean` stage. It does not run this V2 catalogue. For a
-portable delivery with a viewer and local wheelhouse, follow the
-[offline evaluation guide](https://github.com/HMarcusWH/PermanssonLean/blob/main/tools/offline_evaluation/README.md).
+For the 26 compatible numeric profiles, the separate
+[`scripts/end_to_end.py`](../scripts/end_to_end.py) walkthrough includes
+reflection bounds and an optional `--lean` stage. The
+[offline evaluation kit](https://github.com/HMarcusWH/PermanssonLean/blob/main/tools/offline_evaluation/README.md)
+with a viewer and local wheelhouse requires additional inventory and
+qualification files beyond the four public release assets.
 
 ## Evaluate a particular request
 
 Each request selects one registered profile and one mode. Unsupported
-combinations fail before dispatch. The direct entry point writes a receipt
-file at a fresh output path; `--verify` checks a previous receipt:
+combinations fail before dispatch. Use the files from the single-case
+example above. Calculate a receipt, then verify the runner's earlier receipt
+in another operation. The second positional argument is a new output file.
 
 ```bash
-permansson-native request.json receipt.json
-permansson-native request.json checked.json --verify receipt.json
+base="$work/original/history_exact_numeric"
+permansson-native "$base.request" "$work/receipt.json"
+permansson-native "$base.request" "$work/checked.json" --verify "$base.receipt"
+cmp "$work/receipt.json" "$work/checked.json"
+cmp "$work/checked.json" "$base.receipt"
 ```
+
+Expect `verified_prior` to change from `false` to `true` in the two reports
+and both comparisons to succeed silently. The receipt gives `max_tv` of
+`"1"`. In the [current walkthrough](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/APPLICATION_WALKTHROUGH.md),
+“First replay” changes one probability row to show why the prior receipt
+must fail for a different request.
 
 Use the exact V2 request format. The earlier
 [generalized dynamics module](GENERALIZED_DYNAMICS_CANDIDATE.md) and
 [identified-model-set checker](identified-model-set.md) expose their own
-interfaces; their inputs are not interchangeable with the V2 envelope.
+interfaces. Their inputs are distinct from the V2 envelope.
 
 ## Execution boundary
 

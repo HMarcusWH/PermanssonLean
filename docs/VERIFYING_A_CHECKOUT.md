@@ -55,6 +55,36 @@ python3.13 -B -m verification.integrity.preservation \
 Expect exit code zero and `status=PASS` in `$work/preservation.json`. This check
 compares Git objects against the accepted inventory. It does not compile Lean.
 
+### Reproduce the release source
+
+For an installed example follow the [0.3.0 instructions](../apps/permansson/application-successor/README.md#install-the-published-release).
+For a build from source, keep the same Bash session as above. This block
+makes a separate clone and checks both the tag and the exact source tree.
+It needs GitHub access. Use a fresh directory for each attempt.
+
+```bash
+(
+  set -e
+  git clone --no-checkout https://github.com/HMarcusWH/PermanssonLean.git "$work/app-030"
+  cd "$work/app-030"
+  git checkout --detach permansson-app-v0.3.0
+  test "$(git rev-parse HEAD)" = 399623db9407083eb9edebc9df31f9c349efe479
+  test "$(git rev-parse 'HEAD^{tree}')" = 92080efc4b0613ff40da19eba8585bc2c3840c07
+  git show c5a36cd6:PermanssonResearch.lean > "$work/november.lean"
+  git diff --stat c5a36cd6 HEAD -- PermanssonResearch.lean
+)
+```
+
+On success the diff shows the change in research imports since the
+[November guide](archive/GUIDE_HISTORY.md). Compare `$work/november.lean`
+with `$work/app-030/PermanssonResearch.lean` or [today’s import list](../PermanssonResearch.lean).
+If either identity differs, check the tag against the [published release](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0)
+before drawing conclusions. For the two builds, follow the
+[release procedure](../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md)
+**from `$work/app-030`** and compare both outputs with the published
+checksums. Return to your original checkout for the remaining checks.
+A later documentation change can affect package contents.
+
 ### Optional historical V2 census
 
 To reproduce the [PR #164 merge](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561),
@@ -90,6 +120,8 @@ historical revision. Preserve the original verifier and its evidence.
 
 ## Check the current documents
 
+Use the [archive inventory](archive/INVENTORY.md) for a document comparison
+and the [source register](archive/SOURCES.md) for historical files.
 The current edition has its own source index and reproduction route. Run the
 read-only check and exact example from the repository root:
 
@@ -292,4 +324,4 @@ versions, exact commands, exit codes and links to completed runs. Distinguish
 local failures, queued jobs, skipped steps and successful executions. The
 [operations index](operations/README.md) explains the separate workflow,
 review and activation decisions. For a provider or publication decision,
-follow the [candidate's outstanding checks](UNIFIED_INTEGRATION.md#what-remains-to-verify).
+follow the [remaining checks](UNIFIED_INTEGRATION.md#what-remains-to-verify).

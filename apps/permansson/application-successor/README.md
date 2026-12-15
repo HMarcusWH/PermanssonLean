@@ -1,92 +1,147 @@
 # Permansson application successor
 
-A native application for finite strategic-world models, with exact rational
-and validated interval computations
-(`α` action selection, `P` world transition, `U` strategic update). For a
-declared finite model it computes a result. An **independent checker**
-recomputes that result. Optionally, it then produces a **source-bound Lean
-candidate**, in which the request's numbers appear as literal rationals in
-theorems that transfer results of the `PermanssonResearch` library.
+Permansson calculates exact values and interval bounds for finite strategic
+worlds. A second calculation checks the result against the same inputs.
+The saved record of that calculation is called a **receipt**.
 
-> **Current source version: 0.3.0.** The native release combines the compatible
-> 26-profile finite numeric interface with the versioned 20-profile native
-> interface, covering 30 profile/mode pairs and 47 literal examples. It targets
-> Linux x86_64 with CPython 3.12 and 3.13. Publication is established by the
-> actual `permansson-app-v0.3.0` tag and authenticated release manifest, not by
-> the version string or this page. See the [release procedure](docs/RELEASE_ACCEPTANCE.md).
->
-> The [published 0.2.0 numeric release](docs/RELEASE_ACCEPTANCE_0_2_0.md) keeps
-> its original source, scope and hashes. The native software release does not
-> claim independent security review, independent mathematical acceptance or
-> empirical identification. Receiving source remains `NOT_EXECUTED` until an
-> actual subject-specific compiler observation is supplied separately.
+**Can you tell two starting states apart by observing what happens next?**
+In one [packaged example](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples)
+the states look identical under the usual rule. Change the rule and one
+observation tells you the starting state with certainty.
 
-Use `permansson-app` for the established numeric commands and `permansson-native`
-for the versioned native request/receipt interface. The latter is a console
-alias of `python -m permansson_app.successor_candidate_v2`; the V2 wire schemas
-and conservative receipt authority fields are unchanged. `permansson-governance`
-remains available for the evidence and policy tools.
-
-The native release qualifies both a wheel and a normalized-sdist wheel on each
-supported interpreter. Its four-route procedure checks installed imports,
-all selected application methods, all 47 native examples and the compatible
-numeric/native walkthrough. Its scope is separate from the historical full
-portfolio certificate and external-provider admission.
-
-## Using the research checkout
-
-Choose the route for the object you want to run:
-
-| Object | Start here | Evidence scope |
-| --- | --- | --- |
-| Published 0.2.0 numeric application | [Install the release](#install-the-published-release), then [profile reference](docs/CAPABILITY_SCOPES.md) | 26 finite numeric profiles; dated release assets and Linux CPython 3.12/3.13 qualification |
-| Native 0.3.0 interface | [Set up the selected source or wheel](docs/UNIFIED_INTEGRATION_V2.md#set-up-the-selected-source-or-installed-candidate), then [replay examples](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) | 20 profiles, 47 cases and 30 profile/mode pairs; compiler and installed-artifact checks remain separate |
-| External native provider qualification | [Native pipeline](docs/NATIVE_PIPELINE_CANDIDATE.md) and [static supervisor](docs/STATIC_SUPERVISOR_CANDIDATE.md) | Exact provision, actual host controls and candidate backend review |
-
-The native C10/C11 wrappers retain their [separate numeric and replay route](#native-c10--c11-numeric-execution).
-They are distinct from the external provider pipeline. The
-[current integration map](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/UNIFIED_INTEGRATION.md)
-connects the release source to the operator handoff and scoped execution records. The [guide index](docs/README.md) lists the local contracts.
-
-After the native setup, list, replay one, or replay all packaged cases:
-
-```bash
-python -B -m permansson_app.successor_examples_v2 --list
-python -B -m permansson_app.successor_examples_v2 --case scalar_exp --output /tmp/permansson-v2-scalar
-python -B -m permansson_app.successor_examples_v2 --all --output /tmp/permansson-v2-all
-```
-
-Case/all output directories must be new with existing parents. The
-[runner contract](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples)
-explains its two receipt operations, generated source, complete summary and
-diagnostic files after failure. The summary keeps Lean execution, installed
-qualification and release authorization unclaimed. For a qualified portable
-delivery, use the [offline evaluation guide](https://github.com/HMarcusWH/PermanssonLean/blob/main/tools/offline_evaluation/README.md).
-
-## Read the mathematics
-
-The [paper reading map](docs/PAPER2_MAPPING.md) connects every registered profile
-to the reviewed v2.0.1 manuscript, including exact arithmetic, independent
-receipts, reflected Lean instances and the separate native C10/C11 routes.
-It also links the versioned PDF, source package and reviewed-edition residual ledger.
-The [v2.1.0 manuscript](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/README.md) has its own edition.
-The application release and each paper edition retain their separate evidence scopes.
+[Install 0.3.0](#install-the-published-release) · [Pick an example](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) · [Numeric commands](#what-it-computes) · [Guide index](docs/README.md)
 
 ## Quick start
 
-Linux with Python 3.12 or 3.13. Other platforms are unsupported for this
-release: the whole-run budget relies on Linux process limits.
-
 ### Install the published release
 
-The following commands reproduce the historical 0.2.0 numeric release. To use
-0.3.0 after its release is published, set `V=0.3.0` and verify that the downloaded
-manifest names `successor-native.v1`, both platforms and all four installed routes.
+Use the [0.3.0 release](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0)
+to run calculations and check their receipts. The wheel contains the examples.
+You can start without Git, a source checkout or Lean. For older results,
+use the separate [0.2.0 instructions](#historical-numeric-release-020).
 
-In a fresh download directory outside the source checkout, download the
-release files, check them and install the wheel:
+- **Host** — Linux x86_64, CPython 3.12 or 3.13 with `venv` and pip, Bash, `curl`, `sha256sum` and `cmp`.
+- **Worker** — `/usr/bin/prlimit`, `libseccomp.so.2`, working `pidfd_open` and permission to use the single-worker process filters.
+- **Files** — use a writable home directory on a filesystem that supports hard links and running a virtual environment. The commands create a fresh directory there.
+
+Open a fresh Bash session in any directory. Choose your Python command on the
+first line. Run the blocks in order in that shell. `set -e` stops the session
+if a download, check or installation fails.
 
 ```bash
+py=python3.13  # or python3.12
+set -e
+unset PYTHONPATH PYTHONHOME
+work=$(mktemp -d "$HOME/permansson-0.3.0.XXXXXXXX")
+cd "$work"
+echo "$work"
+V=0.3.0
+url="https://github.com/HMarcusWH/PermanssonLean/releases/download/permansson-app-v$V"
+stem="permansson_application_successor_recovery-$V"
+wheel="$stem-py3-none-any.whl"
+for file in "$wheel" "$stem.tar.gz" release-manifest.json SHA256SUMS; do
+  curl -fsSLo "$file" "$url/$file"
+done
+echo '4fc829bdec3f3b76d2aba28d52ddf83a712f38d81b4ea2387c78f009f1b13b42  SHA256SUMS' | sha256sum -c -
+sha256sum -c SHA256SUMS
+```
+
+Expect four `OK` lines. The first checks the checksum file itself. Its three
+entries cover the wheel, source distribution and release manifest. Check the
+manifest against [the release commit](https://github.com/HMarcusWH/PermanssonLean/commit/399623db9407083eb9edebc9df31f9c349efe479)
+and [publication run](https://github.com/HMarcusWH/PermanssonLean/actions/runs/49548983196),
+then install the wheel in its own environment.
+
+```bash
+"$py" -I - <<'PY'
+import json, platform, sys
+from pathlib import Path
+m = json.loads(Path("release-manifest.json").read_bytes())
+assert m["source"]["commit"] == "399623db9407083eb9edebc9df31f9c349efe479"
+assert m["activation"]["run_id"] == 49548983196
+assert m["tag"] == "permansson-app-v0.3.0" and m["scope"] == "successor-native.v1"
+assert m["coverage"]["installed_routes"] == 4
+system = platform.system().lower()
+minor = f"{sys.version_info.major}.{sys.version_info.minor}"
+host = f"{system}-{platform.machine()}-{sys.implementation.name}-{minor}"
+if host not in m["subject"]["platforms"]:
+    raise SystemExit(f"Unsupported platform: {host}")
+print(m["tag"], host)
+PY
+"$py" -m venv .venv
+. .venv/bin/activate
+python -m pip install --only-binary=:all: "./$wheel"
+python -m pip check
+permansson-app about
+```
+
+Look for `No broken requirements found.`, `distribution_version` equal to
+`0.3.0` and a `location` inside the new `.venv` under `site-packages`.
+A different location means the shell is selecting another installation.
+Start again in a fresh shell if any check fails. For a digest mismatch,
+compare the four files with the release before trying another download.
+
+**Next, keep this environment active.** Use the
+[local example guide](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples)
+to run one example and verify the saved result. To change one input, follow
+“First replay” at the top of the [current walkthrough](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/APPLICATION_WALKTHROUGH.md).
+
+Run `deactivate` when you finish. To return later, change to the directory
+printed above and run `. .venv/bin/activate`.
+
+The wheel pins `jsonschema` and `referencing`. For an installation that also
+checks dependency hashes, save the [runtime lock from the release commit](https://github.com/HMarcusWH/PermanssonLean/blob/399623db9407083eb9edebc9df31f9c349efe479/apps/permansson/application-successor/requirements-runtime.lock)
+as `requirements-runtime.lock` alongside the four downloads. In a fresh
+environment use `python -m pip install --only-binary=:all: --require-hashes -r requirements-runtime.lock`
+followed by `python -m pip install --no-deps "./$wheel"` in place of the wheel
+installation above. Keep the same dependency and version checks.
+
+### Choose a command
+
+| Goal | Start with |
+| --- | --- |
+| Calculate or verify a V2 request | `permansson-native` and the [example runner](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) cover 20 profiles, 30 profile/mode pairs and 47 cases. |
+| Use an established numeric command | `permansson-app capabilities` and the [26-profile reference](docs/CAPABILITY_SCOPES.md) describe the compatible numeric interface. |
+| Inspect evidence and assumptions | `permansson-governance --help` and the [domain guide](docs/DOMAIN_IMPORTS.md) describe the records required for each task. |
+
+Some questions appear in both calculation interfaces, so their profile counts
+overlap. The [release procedure](docs/RELEASE_ACCEPTANCE.md) checks both the
+direct wheel and a wheel rebuilt from the source distribution on each Python
+minor. Each calculation remains conditional on its inputs and assumptions.
+Generated Lean text has status `NOT_EXECUTED` until a separate compiler run
+provides evidence for that particular source. The software release makes
+no claim of independent security review, independent mathematical acceptance
+or empirical identification.
+
+## Using the research checkout
+
+The [source installation](#install-from-a-source-checkout) is for development.
+The [C10 and C11 wrappers](#native-c10--c11-numeric-execution) require pinned
+source files. The [external provider pipeline](docs/NATIVE_PIPELINE_CANDIDATE.md)
+has its own host and qualification requirements. The
+[private offline evaluation kit](https://github.com/HMarcusWH/PermanssonLean/blob/main/tools/offline_evaluation/README.md)
+expects a development delivery with additional inventory and qualification
+files. The four public release assets alone cannot build that kit.
+
+## Read the mathematics
+
+The [current guide](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/UNIFIED_INTEGRATION.md#read-the-new-chapters)
+connects the native interface to the v2.1.0 manuscript and reference.
+The [earlier reading map](docs/PAPER2_MAPPING.md) connects the 26 numeric
+profiles to the reviewed v2.0.1 manuscript and its residual questions.
+
+## Historical numeric release 0.2.0
+
+Use this route only to reproduce the [1 November 2026 release](docs/RELEASE_ACCEPTANCE_0_2_0.md#released-versions).
+Start in another fresh Bash session with a separate environment so that the
+older wheel does not replace 0.3.0. The November wheel predates the V2 runner.
+
+```bash
+set -e
+work=$(mktemp -d "$HOME/permansson-0.2.0.XXXXXXXX")
+cd "$work"
+python3.13 -m venv .venv  # or python3.12
+. .venv/bin/activate
 V=0.2.0
 URL=https://github.com/HMarcusWH/PermanssonLean/releases/download/permansson-app-v$V
 for f in permansson_application_successor_recovery-$V-py3-none-any.whl \
@@ -95,71 +150,85 @@ for f in permansson_application_successor_recovery-$V-py3-none-any.whl \
 done
 sha256sum -c SHA256SUMS
 python -m pip install permansson_application_successor_recovery-$V-py3-none-any.whl
-permansson-app about                              # version 0.2.0, imported from your environment
+permansson-app about
 ```
 
-The wheel pins its two dependencies (`jsonschema` and `referencing`) to
-exact versions. To hash-check the dependencies too, run the following from
-the repository root of a checkout of `permansson-app-v0.2.0`, with the
-downloaded wheel outside that checkout:
+Expect version `0.2.0` and the new environment's package location. To check
+the dependencies by hash, use a checkout of tag `permansson-app-v0.2.0` and
+the download directory saved in `$work`. From that checkout's root, substitute
+these commands for the installation step above.
 
 ```bash
 python -m pip install --require-hashes \
   -r apps/permansson/application-successor/requirements-runtime.lock
 python -m pip install --no-deps \
-  /path/to/downloads/permansson_application_successor_recovery-0.2.0-py3-none-any.whl
+  "$work/permansson_application_successor_recovery-0.2.0-py3-none-any.whl"
 ```
 
-`release-manifest.json` names the commit, and a clean checkout of that
-commit rebuilds the same wheel and sdist bytes
-([0.2.0 release record](docs/RELEASE_ACCEPTANCE_0_2_0.md)).
+Use the [November verification instructions](docs/RELEASE_ACCEPTANCE_0_2_0.md#checking-a-published-release-yourself)
+to compare both distributions with a rebuild of that tag.
 
-### Install from a source checkout
+## Install from a source checkout
 
-From the repository root, with offline Draft 2020-12 schema checking:
+For development, start a separate Bash session at the repository root
+with the same [host prerequisites](#install-the-published-release) and Git.
+Use a fresh virtual environment. The `full-schema` option is a compatibility
+alias for dependencies already included with this version.
 
 ```bash
+set -e
+unset PYTHONPATH PYTHONHOME
+work=$(mktemp -d "$HOME/permansson-source.XXXXXXXX")
+echo "$work"
+git rev-parse HEAD 'HEAD^{tree}'
+python3.13 -m venv "$work/.venv"  # or python3.12
+. "$work/.venv/bin/activate"
 python -m pip install './apps/permansson/application-successor[full-schema]'
-permansson-app capabilities                       # registered profiles and their exact scopes
-permansson-app about                              # where the package is imported from, version, Python
-permansson-app resources --full --output /tmp/permansson-resources
+python -m pip check
+permansson-app about
+permansson-app capabilities
+permansson-app resources --full --output "$work/resources"
 ```
 
-This source installation reports package metadata 0.3.0. Record its checkout
-commit and tree; a source installation does not establish that it is the
-published release wheel. The [native release procedure](docs/RELEASE_ACCEPTANCE.md)
-qualifies final distribution bytes without a development-version overlay.
+Keep the commit and tree printed by Git alongside any results. The source
+installation reports version 0.3.0. Only the [release record](docs/RELEASE_ACCEPTANCE.md)
+binds the published artifacts to the release commit.
 
-Run one numeric profile, then emit and recheck its Lean candidate. The final compiler
-command additionally requires the pinned Research library build described in
-[`NATIVE_PROOF_REPLAY.md`](docs/NATIVE_PROOF_REPLAY.md#requirements).
+### Run a compatible numeric profile
+
+From the same shell, check the two sides of a saddle point. Then generate a
+Lean candidate and recheck its bytes. You can run all three commands
+without installing Lean.
 
 ```bash
-EX=/tmp/permansson-resources/examples
-permansson-app finite-private-stage $EX/private_stage.v1.json --output /tmp/ps
-cat /tmp/ps/independent_check.json                # status PASS, both saddle sides checked
-permansson-app lean-emit --family private-stage $EX/private_stage.v1.json \
-  /tmp/ps/private_stage_receipt.json --output /tmp/ps-lean
-permansson-app lean-recheck --family private-stage $EX/private_stage.v1.json \
-  /tmp/ps/private_stage_receipt.json --candidate /tmp/ps-lean
-lake env lean /tmp/ps-lean/ReifiedPrivateStage.lean   # from the repository root, pinned toolchain
+input="$work/resources/examples/private_stage.v1.json"
+permansson-app finite-private-stage "$input" --output "$work/stage"
+cat "$work/stage/independent_check.json"
+permansson-app lean-emit --family private-stage "$input" \
+  "$work/stage/private_stage_receipt.json" --output "$work/stage-lean"
+permansson-app lean-recheck --family private-stage "$input" \
+  "$work/stage/private_stage_receipt.json" --candidate "$work/stage-lean"
 ```
 
-Successful checked numeric-profile runs write a **new** output directory
-with a profile-specific receipt, `independent_check.json` and
-`scientific_report.json`. `lp-propose` stores its certificate inside
-`proposal.json`; if no certificate is found, it writes only that proposal
-and makes no verification claim. `lp-check` consumes a supplied certificate
-and writes the independent check and scientific report. Lean candidate
-commands and the native `run` wrapper have their own output shapes; see
-[`docs/EVIDENCE_AND_RECEIPTS.md`](docs/EVIDENCE_AND_RECEIPTS.md).
-Rejected numeric-profile inputs leave no published output directory;
-ordinary input/contract errors exit with status 2 and a JSON error on stderr.
+Expect `PASS` in `independent_check.json`. To compile the candidate, first
+prepare the [pinned research library](docs/NATIVE_PROOF_REPLAY.md#requirements).
+Then run `lake env lean "$work/stage-lean/ReifiedPrivateStage.lean"` from the
+repository root.
+
+Successful checked numeric runs write a new directory with a profile-specific
+receipt, `independent_check.json` and `scientific_report.json`. The `lp-propose`
+command stores its certificate in `proposal.json`. If it finds no certificate,
+it writes only the proposal and makes no verification claim. The `lp-check`
+command checks a supplied certificate and writes the independent check and
+report. [Lean candidate and native wrapper outputs](docs/EVIDENCE_AND_RECEIPTS.md)
+have their own formats. Rejected numeric inputs leave no published output
+directory. Ordinary input errors return exit code 2 with JSON on standard
+error.
 
 ## What it computes
 
-26 exact profiles, each with its own command, independent checker and Lean
-candidate family. The full table is in
+The compatible numeric interface covers 26 exact profiles, each with its own
+command, independent checker and Lean candidate family. The full table is in
 [`docs/CAPABILITY_SCOPES.md`](docs/CAPABILITY_SCOPES.md).
 
 | Area | Commands | Documentation |
@@ -191,10 +260,11 @@ byte recheck, then pinned compile. Each stage is separate evidence:
 
 ## Verify it yourself
 
-Run these commands from the repository root. The distribution builder
-requires a clean checkout; reproducing the published 0.2.0 bytes specifically
-requires the release tag's commit, as described in
-[the 0.2.0 verification instructions](docs/RELEASE_ACCEPTANCE_0_2_0.md#checking-a-published-release-yourself).
+Choose the checks relevant to your review. Run each from the repository
+root with the selected environment active. The distribution builder requires
+a clean checkout. For a byte comparison use the exact release commit in the
+[0.3.0 manifest](https://github.com/HMarcusWH/PermanssonLean/releases/download/permansson-app-v0.3.0/release-manifest.json)
+or the [0.2.0 verification instructions](docs/RELEASE_ACCEPTANCE_0_2_0.md#checking-a-published-release-yourself).
 
 ```bash
 # unit, CLI and emitter tests (no Lean needed)
@@ -206,7 +276,7 @@ python apps/permansson/application-successor/scripts/end_to_end.py --lean
 
 # the same against an installed wheel (PYTHONPATH is removed and the app's import
 # location is checked, so the run cannot fall back to the source tree)
-python apps/permansson/application-successor/scripts/end_to_end.py --app /path/to/venv/bin/permansson-app
+python apps/permansson/application-successor/scripts/end_to_end.py --app "$(command -v permansson-app)"
 
 # the inventory matches the tracked tree (current counts, dispositions of planned paths)
 python apps/permansson/application-successor/scripts/inventory.py --check
@@ -214,7 +284,7 @@ python apps/permansson/application-successor/scripts/inventory.py --check
 # byte-reproducible wheel and sdist from a clean commit, built with the hash-locked tools
 # install the locked build tools into the interpreter used by the builder
 python -m pip install --require-hashes -r apps/permansson/application-successor/requirements-build.lock
-python apps/permansson/application-successor/scripts/build_distributions.py --output /tmp/permansson-dist
+python apps/permansson/application-successor/scripts/build_distributions.py --output "$(mktemp -d)/dist"
 
 # pinned-Lean live replays with semantic mutations (needs `lake build PermanssonResearch`)
 cd verification/research && python -B -m unittest discover -p 'test_application_*'
@@ -235,11 +305,13 @@ and digest.
 `permansson-app run` invokes the existing C10 or C11 provider with
 `--mode numeric`; it never invokes Lean. These routes need an exact
 repository source tree, which is checked against the providers' stored SHA-256
-pins:
+pins. From the repository root, continue in the shell from the
+[source installation](#install-from-a-source-checkout) with the exported
+examples in `$work/resources`.
 
 ```bash
-permansson-app run /tmp/permansson-resources/examples/c10.request.json \
-  --source-root /path/to/PermanssonLean --output /tmp/permansson-c10
+permansson-app run "$work/resources/examples/c10.request.json" \
+  --source-root "$PWD" --output "$work/c10"
 ```
 
 The same command accepts the C11 periodic and multiclass example requests.
@@ -258,19 +330,29 @@ does not change an earlier numeric wrapper result.
 
 ## Evidence import, legacy validation and detached bundles
 
+From the repository root, continue after the
+[private-stage calculation](#run-a-compatible-numeric-profile) at the same
+commit. Validate an original synthetic record, inventory the three output
+files from the calculation and check their hashes. The manifest records
+the commit and tree you supply. Use a fresh output directory for each run.
+
 ```bash
-permansson-app legacy-validate /path/to/application.json \
-  --source-root /path/to/PermanssonLean --output /tmp/legacy-check
-permansson-app domain-validate /path/to/known_at_evidence.json --output /tmp/domain-check
-permansson-app bundle-inventory /path/to/result_files --scope numeric-only \
-  --source-commit <commit> --source-tree <tree> --output /tmp/detached-manifest
-permansson-app bundle-verify /path/to/result_files /tmp/detached-manifest/detached_manifest.json \
-  --output /tmp/bundle-check
+permansson-app legacy-validate application/examples/exact_gr_minimal/application.json \
+  --source-root "$PWD" --output "$work/legacy-check"
+permansson-app bundle-inventory "$work/stage" --scope numeric-only \
+  --source-commit "$(git rev-parse HEAD)" --source-tree "$(git rev-parse 'HEAD^{tree}')" \
+  --output "$work/detached"
+permansson-app bundle-verify "$work/stage" "$work/detached/detached_manifest.json" \
+  --output "$work/bundle-check"
 ```
+
+Expect `contract_valid=true` with `scientific_claims_verified=false`, then
+`HASH_INTEGRITY_VERIFIED` with `origin_authenticated=false`.
 
 - **Legacy validation.** The legacy reader runs the historical offline
   validator without editing the seven original schemas or source.
-- **Domain evidence.** `domain-validate` keeps the evidence role, the
+- **Domain evidence.** See `permansson-app domain-validate --help` for the
+  arguments. This check keeps the evidence role, the
   original event and `known_at` dates, the source publication time,
   missingness and uncertainty. It refuses to promote measurement support or
   a simulation into an identified causal transition law. It checks the
