@@ -1,0 +1,93 @@
+\section{Measurable and probabilistic conventions}\label{app:A}
+
+This appendix fixes the conventions used by the canonical process, empirical laws and all subsequent limits. A probability measure has total mass exactly one; a finite measure need not. Kernel products retain the chronology of their arguments. For a measurable map $g:Y\to Z$, $g_\#\mu(D)=\mu(g^{-1}D)$. For a kernel $K:Y\rightsquigarrow Z$, $(\mu K)(D)=\int K(y,D)\,\mu(\dd y)$. Thus $(\mu K)L=\mu(KL)$ in the row notation of the manuscript. The source library writes the corresponding composition with the applied kernel on the left.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Object&Convention and consequence\\
+\midrule
+$Y_0$&The initialized state is part of the path; distinct Dirac starts give distinct complete path laws.\\
+$L_T$, $T\ge1$&The empirical average uses dates $0,\ldots,T-1$; the source often indexes the same object by $n+1$.\\
+$\tau_B$&First date outside $B$, with value $\infty$ for permanent retention; starts outside $B$ have $\tau_B=0$.\\
+$q_B^0$&Identity kernel; from a start in $B$, killed mass at step zero is one.\\
+$\tau_B>n$&Membership in $B$ at every date $0,\ldots,n$, namely $n$ transitions of survival.\\
+$\rho_{n,y}$&Exit at date $n+1$; the index-zero exit step is the first transition.\\
+$d_{\rm TV}$&Supremum of absolute event-probability differences, between zero and one.\\
+$\Lambda$ and $\Law(\Lambda)$&A random probability measure and its distribution on the space of probabilities, respectively.\\
+$\inf_{B_1}\Delta$&A real infimum over a nonempty comparison set of nonnegative effects; no attainment is presumed outside finite or compact settings.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Weak topology without descriptor compactness}
+
+\begin{proposition}[Polish descriptor extension]\label{prop:A-Polish}
+If $H$ is Polish with its Borel measurable structure, choose a compatible complete metric $d$ and put $\bar d(x,y)=\min\{1,d(x,y)\}$. Then $\bar d$ is a bounded compatible complete metric, the weak topology on $\mathcal P(H)$ is metrizable, and
+\begin{equation}\label{eq:A-BL-criterion}
+ \nu_n\Rightarrow\nu
+ \quad\Longleftrightarrow\quad
+ \int f\,\dd\nu_n\longrightarrow\int f\,\dd\nu
+ \quad\text{for every bounded Lipschitz }f\text{ for }\bar d.
+\end{equation}
+The original almost-sure weak occupation mode is therefore meaningful for noncompact Polish descriptors. These facts do not assert that an arbitrary probability-law sequence is tight or convergent.
+\end{proposition}
+\begin{proof}
+The triangle inequality follows from
+$\min(1,a+b)\le\min(1,a)+\min(1,b)$ and the triangle inequality for $d$. Balls of radius less than one agree for the two metrics, giving the same topology and the same Cauchy sequences; completeness is preserved. The standard weak metrization and bounded-Lipschitz convergence criterion on a separable metric probability space give \eqref{eq:A-BL-criterion}. Equivalently, the bounded-Lipschitz test metric
+\[
+ d_{\rm BL}(\mu,\nu)=\sup_{\norm{f}_\infty\le1,\ \operatorname{Lip}_{\bar d}(f)\le1}
+       \abs{\mu f-\nu f}
+\]
+metrizes the same weak topology. The formal certificate uses weak metrizability and the exact test-function convergence equivalence; it does not separately reify this supremum formula as its own distance object.
+\end{proof}
+\src{PermanssonLean/Regime/PolishDescriptor.lean}{boundedCompatibleMetric};
+\src{PermanssonLean/Regime/PolishDescriptor.lean}{hasBoundedLipschitzWeakCriterion};
+\src{PermanssonLean/Regime/PolishDescriptor.lean}{Proposition41aCertificate}.
+
+\begin{example}[Polishness supplies no compactness of all laws]\label{ex:A-escaping-Dirac}
+The probabilities $\delta_n$ on discrete $\N$ are not uniformly tight. Every compact subset of discrete $\N$ is finite, and some $n$ lies outside it, giving complement mass one. They also have no weak probability limit: each singleton indicator is bounded continuous and has limiting integral zero, so any proposed limit assigns zero to every singleton and hence cannot have total mass one.
+\end{example}
+\src{PermanssonLean/Regime/PolishDescriptor.lean}{natDiracProba_not_tight};
+\src{PermanssonLean/Regime/PolishDescriptor.lean}{natDiracProba_no_weak_limit}.
+
+The bounded-Lipschitz topology is also different from the full first-moment transportation metric. On $\R$, set $\nu_n=(1-1/n)\delta_0+(1/n)\delta_n$ for $n\ge1$. Then $\nu_n\Rightarrow\delta_0$, because the difference of any bounded-test integrals is at most $2\norm{f}_\infty/n$, whereas $\Wone(\nu_n,\delta_0)=1$. A weak limit alone therefore cannot justify passage of an unbounded first moment.
+
+\begin{example}[Correct dual test class]\label{ex:A-dual-class}
+The globally bounded function $f(x)=\max\{0,\min\{x,4\}\}$ is one-Lipschitz and has $f(4)-f(0)=4$. By contrast, every function with $|g(0)|,|g(4)|\le1$ has $|g(4)-g(0)|\le2$. Thus restricting the bounded one-Lipschitz dual class further to unit sup norm changes its value for $\delta_0,\delta_4$. The unrestricted finite-first-moment dual in Section~\ref{sec:C14} and a bounded-Lipschitz metric for weak convergence must not be interchanged.
+\end{example}
+\src{PermanssonResearch/Probability/A01SupnormClassCountermodel.lean}{legitimate_bounded_lipschitz_witness_not_unit_supnorm}.
+
+\subsection{Countable tests and common null sets}
+
+\begin{lemma}[A countable open-lattice criterion]\label{lem:A-countable-tests}
+Let $H$ be second countable, and let $\mathcal U$ be a countable basis closed under finite unions. Suppose probability measures $\nu_n,\nu$ satisfy $\nu_n(U)\to\nu(U)$ for all $U\in\mathcal U$. Then $\liminf_n\nu_n(G)\ge\nu(G)$ for every open set $G$. On a metrizable Borel probability space this implies weak convergence.
+\end{lemma}
+\begin{proof}
+Enumerate the basis elements contained in $G$ and let $G_k$ be their first $k$-fold union. Then $G_k\in\mathcal U$, $G_k\uparrow G$, and
+\[
+ \liminf_n\nu_n(G)\ge\lim_n\nu_n(G_k)=\nu(G_k).
+\]
+Take the supremum over $k$ and use continuity from below. The final assertion is the open-set Portmanteau implication.
+\end{proof}
+This argument allows a countable intersection of probability-one events before all-test weak convergence is concluded. In compact metric spaces one can instead use a countable sup-norm dense subset of $C(H)$. On a general noncompact Polish space that latter density claim is unavailable for $C_b(H)$, and is not used in the stationary theorem.
+\src{PermanssonResearch/MultipleLimit/CountableEmpiricalWeak.lean}{weak_of_all_bounded_averages}.
+
+\begin{lemma}[Initial mixtures and null-event transfer]\label{lem:A-initial-mixture}
+For a fixed canonical kernel and probability initial law $\mu$,
+\[
+ \Prob_\mu^K(F)=\int\Prob_y^K(F)\,\mu(\dd y)
+\]
+for every measurable full-path event $F$. If $\mu\ll\nu$, then $\Prob_\mu^K\ll\Prob_\nu^K$. If $r=\dd\mu/\dd\nu$, the path density is $r(Y_0)$.
+\end{lemma}
+\begin{proof}
+For finite cylinders this is exactly the first integral in the canonical product construction. Both sides are measures agreeing on a generating pi system, so they agree on the path sigma algebra. Substitute $r\,\dd\nu$ for $\dd\mu$ in the same cylinder formula and extend the resulting measure identity; the density depends only on the initialized coordinate because all future conditional kernels are identical.
+\end{proof}
+\src{PermanssonResearch/MultipleLimit/CanonicalInitialDensity.lean}{pathLaw_eq_withDensity};
+\src{PermanssonResearch/RegimeExit/RandomEntryOccupation.lean}{pathLaw_eq_bind}.
+
+\subsection{Restrictions and conditional normalization}
+
+If a finite measure $\rho$ of total mass $c>0$ is supported on $D$, then $\rho/c$ is a probability supported on $D$ and a kernel bind satisfies $\rho\mathcal P=c[(\rho/c)\mathcal P]$. If $c=0$, then $\rho=0$, and every such bind is zero. These two cases are used separately in the random-entry proof. At no point is a zero arrival mass normalized. Similarly, a conditional law supplied only almost everywhere cannot be evaluated as a certified pointwise transition on arbitrary null histories without a declared version and an additional argument.
+
+Finally, all exact rational examples use discrete measurable spaces, not only finite underlying types. Finiteness by itself does not force every subset to be measurable under an arbitrary chosen sigma algebra. The finite canonical-path theorems explicitly assume measurable singletons, which makes the relevant state events, selectors and finite probability coordinates measurable.

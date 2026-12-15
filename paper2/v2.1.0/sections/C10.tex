@@ -1,0 +1,201 @@
+\section{Exit destinations, full-future restart and intervention-driven switching}\label{sec:C10}
+
+Leaving a region, arriving at a destination, remaining there and acquiring its occupation law are distinct events. This section derives their connections from the actual canonical process. The derivation preserves first-exit mass, handles random entrance times, and yields the original constitutive margin for a fixed survival property. In particular, it does not treat an arrival probability as a target-regime certificate.
+
+\subsection{Exit subkernels and conservation of mass}
+
+Fix a measurable region $B$ and a Markov kernel $K$ on $Y$. As in Section~\ref{sec:C04}, write
+\[
+ q(y,D)=K(y,D\cap B),\qquad e(y,D)=K(y,D\setminus B),\qquad K=q+e.
+\]
+For $y\in B$, let $\tau_B=\inf\{t\ge0:Y_t\notin B\}$. Define the first-exit step and the finite and infinite routing measures by
+\begin{equation}\label{eq:C10-routing}
+ \rho_{n,y}=(\delta_yq^n)e,\qquad
+ R_{B,L}(y,\cdot)=\sum_{n=0}^{L-1}\rho_{n,y},\qquad
+ R_{B,\infty}(y,\cdot)=\sum_{n=0}^{\infty}\rho_{n,y}.
+\end{equation}
+The index $n=0$ means exit at date one. The routing measures are subprobabilities; their mass is not renormalized by definition.
+
+\begin{theorem}[First-exit law, masks and conservation]\label{thm:C10-routing}
+For every measurable destination $D$ and $y\in B$,
+\begin{align}
+ \rho_{n,y}(D)&=\Prob_y^K(\tau_B=n+1,\ Y_{n+1}\in D),\label{eq:C10-first-exit}\\
+ R_{B,L}(y,D)&=\Prob_y^K(1\le\tau_B\le L,\ Y_{\tau_B}\in D),\nonumber\\
+ R_{B,\infty}(y,D)&=\Prob_y^K(\tau_B<\infty,\ Y_{\tau_B}\in D).\nonumber
+\end{align}
+The last two expressions mean disjoint unions over finite exit times; they never evaluate a path at an infinite index. Moreover,
+\begin{align}
+ R_{B,L}(y,Y)+q^L\mathbf1(y)&=1,\label{eq:C10-conservation}\\
+ R_{B,\infty}(y,Y)+\Prob_y^K(\tau_B=\infty)&=1.\nonumber
+\end{align}
+Every routing measure is supported on $B^c$, so restriction to $D$ equals restriction to $D\setminus B$. Disjoint measurable destination masks have additive routing masses, including countable disjoint collections. The same identities hold after integrating against any initial probability supported on $B$.
+\end{theorem}
+\begin{proof}
+The killed endpoint law after survival through date $n$ is $\delta_yq^n$ by Theorem~\ref{thm:C04-killed}. One further transition restricted to $B^c$ is $e$, giving \eqref{eq:C10-first-exit}. First-exit events at different dates are disjoint, so finite and countable additivity give the routing identities. A path starting in $B$ either exits by date $L$ or survives through that date; these events are complementary. Letting $L\to\infty$ proves the second conservation identity by continuity of probability. The final step of each $\rho_{n,y}$ is restricted to $B^c$, proving the mask identity. Additivity follows from the measures thus constructed, and integration proves the initial-law form.
+\end{proof}
+
+The conservation term for never exiting remains explicit. A destination of zero routing mass has zero associated future mass. Conditioning on arrival is a subsequent operation permitted only when its mass is positive. The exact routing and complement identities are developed in
+\src{PermanssonResearch/RegimeExit/ExitRouting.lean}{exitRoutingInfiniteMeasure};
+\src{PermanssonResearch/RegimeExit/ExitConservation.lean}{exitRoutingInfinite_eq_prob_exit_in};
+\src{PermanssonResearch/RegimeExit/StoppedFutureRestart.lean}{firstExitStepMeasure_restrict_diff_region}.
+
+\begin{corollary}[QSD destination law]\label{cor:C10-QSD-destination}
+Let $\zeta$ be a probability supported on $B$ with $\zeta q=\theta\zeta$, $0<\theta\le1$. Put $a=\zeta e$. Then
+\[
+ \Prob_\zeta^K(\tau_B=n+1,Y_{n+1}\in D)=\theta^n a(D),\qquad
+ a(Y)=1-\theta.
+\]
+If $\theta<1$, exit occurs almost surely,
+\begin{equation}\label{eq:C10-QSD-destination}
+ R_{B,\infty}(\zeta,D)=\frac{a(D)}{1-\theta},\qquad
+ R_{B,L}(\zeta,D)=\frac{1-\theta^L}{1-\theta}a(D),
+\end{equation}
+and the exit destination is independent of the geometric exit time under this initial law. If $\theta=1$, the integrated exit measure is zero and there is no conditional exit-destination law to obtain by division.
+\end{corollary}
+\begin{proof}
+Iterating $\zeta q=\theta\zeta$ gives $\zeta q^ne=\theta^n\zeta e$. Taking total mass in $q+e=K$ gives $a(Y)=1-\theta$. Summing the finite or infinite geometric series gives \eqref{eq:C10-QSD-destination}; factorization into $\theta^n(1-\theta)$ times $a(D)/(1-\theta)$ gives independence. At $\theta=1$, the nonnegative measure $a$ has total mass zero and is identically zero.
+\end{proof}
+
+These remain statements about the QSD initial law. They do not yield a uniform survival bound at every other state in $B$:
+\src{PermanssonResearch/RegimeExit/QSDDestination.lean}{qsdRoutingInfinite_eq_fraction};
+\src{PermanssonResearch/RegimeExit/QSDExitBoundary.lean}{qsdThetaOne_no_exit}.
+
+\subsection{The future after a stopped finite history}
+
+Let $\Theta_mw=(w_{m+t})_{t\ge0}$ be the tail shift and let $\mathcal P_K(z,\cdot)=\Prob_z^K$ denote the canonical future kernel on full infinite paths. For fixed $m$, the canonical conditional future depends on the finite history only through its last state:
+\begin{equation}\label{eq:C10-last-state}
+ \Prob_\mu^K(A\cap\Theta_m^{-1}F)
+   =\int_A\mathcal P_K(Y_m(w),F)\,\Prob_\mu^K(\dd w),
+ \quad A\in\sigma(Y_0,\ldots,Y_m).
+\end{equation}
+The future event $F$ can be any measurable event of $Y^\N$. This extension beyond finite future cylinders is the content required for occupation limits, rather than a cosmetic strengthening of the Markov property.
+
+\begin{theorem}[Unconditional full-future first-exit restart]\label{thm:C10-restart}
+For $y\in B$, measurable $D\subseteq Y$ and measurable $F\subseteq Y^\N$,
+\begin{equation}\label{eq:C10-restart}
+ \Prob_y^K(\tau_B=n+1,Y_{n+1}\in D,\Theta_{n+1}w\in F)
+   =\int_D\Prob_z^K(F)\,\rho_{n,y}(\dd z).
+\end{equation}
+Summing all finite first-exit times gives the future submeasure
+\begin{equation}\label{eq:C10-infinite-restart}
+ \sum_{n\ge0}\Prob_y^K(\tau_B=n+1,Y_{n+1}\in D,\Theta_{n+1}w\in F)
+   =\int_D\Prob_z^K(F)\,R_{B,\infty}(y,\dd z).
+\end{equation}
+Thus it is the canonical future kernel bound to the unnormalized arrival measure restricted to $D$. Its total mass is $R_{B,\infty}(y,D)$.
+\end{theorem}
+\begin{proof}
+For finite future cylinders, \eqref{eq:C10-last-state} follows by splitting the iterated canonical kernel product at date $m$. The class of bounded future functions for which the identity holds is closed under bounded monotone limits. A monotone-class argument therefore extends the identity to all measurable future events. The finite history event $A=\{\tau_B=n+1,Y_{n+1}\in D\}$ is measurable at date $n+1$. Apply \eqref{eq:C10-last-state} and use the endpoint law in \eqref{eq:C10-first-exit} to obtain \eqref{eq:C10-restart}. Nonnegative sum-integral interchange gives \eqref{eq:C10-infinite-restart}. Taking $F=Y^\N$ gives the mass statement.
+\end{proof}
+
+The repository first constructs finite histories, their endpoints and future kernels, proves stationary last-state reduction on actual canonical prefixes, and then discharges the previously conditional restart bridge. Accordingly the final theorem has no unproved restart hypothesis:
+\src{PermanssonResearch/RegimeExit/ShiftedPrefixStationarity.lean}{hasCanonicalLastStateRestart};
+\src{PermanssonResearch/RegimeExit/StoppedFutureRestart.lean}{firstExit_shift_event_restart};
+\src{PermanssonResearch/RegimeExit/StoppedFutureRestart.lean}{infiniteStoppedFutureMeasure_eq_bind}.
+
+\subsection{Random-entry occupation and finite-prefix deletion}
+
+Suppose the same actual kernel $K$ has a target specification $\Sigma'=(B',B'_0,h',\nu',c')$ certified as an original exact GR. The source set used to define $\tau_B$ need not itself be invariant under $K$. Let
+\[
+ E=\{\tau_B<\infty,\ Y_{\tau_B}\in B'_0\}.
+\]
+It is a measurable routed event, defined as the countable disjoint union of its finite-time pieces.
+
+\begin{theorem}[Occupation after a random entrance]\label{thm:C10-occupation}
+If $c'$ is the original almost-sure weak mode, then, almost surely on $E$, the whole-path empirical descriptor law for $h'$ converges to $\nu'$. If $c'$ is instead the repository's bounded-continuous-test in-probability mode, then for every bounded continuous $f$ and $\varepsilon>0$,
+\begin{equation}\label{eq:C10-inprob}
+ \Prob_y^K\left(E\cap
+ \left\{\abs{\frac1T\sum_{t<T}f(h'(Y_t))-\int f\,\dd\nu'}>\varepsilon\right\}\right)
+ \longrightarrow0.
+\end{equation}
+In this latter case, if $\Prob_y^K(E)\ge1-\eta$, then for every $\delta>0$ the whole-path deviation probability is eventually at most $\eta+\delta$. No corresponding implication is asserted for an arbitrary custom convergence predicate.
+\end{theorem}
+\begin{proof}
+Fix a first-exit date $n+1$. Let $\rho$ be its arrival measure restricted to $B'_0$. If $\rho=0$, its future submeasure is zero and the assertion is vacuous. Otherwise $c=\rho(Y)\in(0,1]$ and $\widehat\rho=\rho/c$ is a genuine probability supported on $B'_0$. By Theorem~\ref{thm:C10-restart}, the corresponding future submeasure is $c\Prob_{\widehat\rho}^K$. Original exact GR applies to this initial law, so its future occupation has the prescribed convergence. In the almost-sure case this argument is an almost-everywhere transfer of a property and does not require a globally measurable set of convergent paths in a general descriptor topology. Intersecting over countably many finite exit dates gives the shifted occupation conclusion throughout $E$, up to a null set.
+
+For each realized finite shift $n+1$, deleting that prefix changes a bounded-test average by at most $2(n+1)\norm{f}_\infty/T$ when comparing equal-length averages. Lemma~\ref{lem:C02-empirical} therefore transfers the almost-sure weak limit to the original full path.
+
+For convergence in probability, first keep $n$ fixed. Once the deterministic prefix error is below $\varepsilon/2$, a full-path deviation implies a shifted deviation of size at least $\varepsilon/2$ at the same sample length $T$. Its probability is bounded by $c$ times the target deviation probability under $\widehat\rho$, which tends to zero. Sum over the disjoint exit dates. Each summand is dominated by the probability of that date's routed event, and these bounds sum to at most one. Dominated convergence for the series proves \eqref{eq:C10-inprob}. The complement of $E$ has probability at most $\eta$, yielding the final bound by adding the routed deviation probability.
+\end{proof}
+
+The quantifier over every admissible initial law is doing substantive work here: a random arrival distribution need not be one of a few selected point laws. The exact endpoints are
+\src{PermanssonResearch/RegimeExit/RandomEntryOccupation.lean}{randomEntry_occupation_ae};
+\src{PermanssonResearch/RegimeExit/InProbabilityOccupation.lean}{randomEntry_occupation_inProbability};
+\src{PermanssonResearch/RegimeExit/InProbabilityOccupation.lean}{inProbability_deviation_eventually_le}.
+
+\subsection{The original switching margin and all its gates}
+
+Return to a baseline model $M$ and an admissible strategic intervention $J$ in a declared family, with $N=M^J$ the actual intervened model. Assume the baseline source specification is an original exact GR under $M$, the target specification is an original exact GR under $N$, and the source and target regions are disjoint. Their descriptors and reference measures may differ. Fix an original admissible comparison set $B_1\subseteq B_0$ and $0\le\eta\le1$ such that
+\begin{equation}\label{eq:C10-switch-route}
+ R_{B,\infty}^{N}(y,B'_0)\ge1-\eta\qquad\text{for every }y\in B_1.
+\end{equation}
+The fixed source-survival property is
+\begin{equation}\label{eq:C10-survival-property}
+ \psi_B(Q)=Q(\tau_B=\infty),
+\end{equation}
+with ordinary distance on $[0,1]$.
+
+\begin{theorem}[Scoped intervention-driven switching]\label{thm:C10-switch}
+Under the preceding assumptions, the original constitutive margin for $\psi_B$ satisfies
+\begin{equation}\label{eq:C10-switch-margin}
+ \mathfrak m_{\psi_B,J}(B_1)\ge1-\eta.
+\end{equation}
+Under the intervened law, the event of finite entry into $B'_0$ followed by permanent retention in $B'$ has probability at least $1-\eta$ from every $y\in B_1$. If the target mode is almost-sure weak, then, on this event up to a null set, whole-path target occupation also converges to $\nu'$. When convergence-event measurability is not supplied by the descriptor topology, the combined event is understood through its almost-everywhere equality to the measurable routed event, equivalently with the source's outer-measure formulation. For the supported in-probability mode, \eqref{eq:C10-inprob} and its $\eta+\delta$ bound apply.
+
+If $\eta<1$, these assumptions prove original uniform relative PR for $\psi_B$. To conclude the original grounded confirmatory uniform PR predicate, additionally supply the original source confirmatory-GR certificate and a common same-protocol grounding factorization of $\psi_B$ through the declared relevance map. A target confirmatory certificate is not required for this implication.
+\end{theorem}
+\begin{proof}
+Baseline exact invariance makes $\psi_B(\Prob_y^M)=1$ on $B_1$. Under $N$, conservation in Theorem~\ref{thm:C10-routing} and \eqref{eq:C10-switch-route} imply $\Prob_y^N(\tau_B=\infty)\le\eta$. Therefore the effect at every comparison state is at least $1-\eta$, proving the margin bound. At each finite routed entry time, target invariance and the actual full-future restart theorem imply retention in $B'$ almost surely. Countable union over entry times retains the full routed-event probability. The occupation conclusion follows from Theorem~\ref{thm:C10-occupation}.
+
+When $\eta<1$, the margin is positive, and the original source exact-GR and admissible-intervention gates give uniform relative PR. The grounded confirmatory predicate has three separate conjuncts: original confirmatory GR, uniform constitution and same-protocol grounding. The additional assumptions supply the first and third; the preceding argument supplies the second.
+\end{proof}
+
+This is the completed, scoped Proposition~4.2f:
+\src{PermanssonResearch/RegimeExit/Proposition42f.lean}{proposition_4_2f_almostSure};
+\src{PermanssonResearch/RegimeExit/Proposition42f.lean}{proposition_4_2f_inProbability};
+\src{PermanssonResearch/RegimeExit/SwitchGrounded.lean}{switch_grounded_confirmatory_uniformPR}.
+At $\eta=0$ the switch-and-occupation event has probability one. At $\eta=1$ the bound is vacuous and proves no positive constitution. A routing certificate by itself does not prove confirmatory descriptor variation or relevance of the property.
+
+\subsection{Finite witnesses and boundaries}
+
+\begin{example}[Five-state strategic switching]\label{ex:C10-switch}
+Consider states $0,1,2,3,4$, with baseline transitions $0\to1\to4$, $2\to3$, and absorbing $3,4$. The source region is $B=\{0,1,4\}$ with basin $B_0=\{0,1\}$; the target region and basin are $B'=B'_0=\{2,3\}$. Let the descriptor be true exactly at $3,4$. Both frozen specifications have target $\delta_{\mathrm{true}}$, but their physical regions are disjoint. Baseline paths from $B_0$ reach $4$ in at most two steps, and target paths reach $3$ in at most one step. These facts prove the original occupation clauses, while counting measure, distinct basin states and the region's true/false descriptor values verify the original gates.
+
+A full-switch intervention replaces the rows at $0,1$ by
+\[
+ 0\longmapsto\tfrac12\delta_0+\tfrac12\delta_2,\qquad
+ 1\longmapsto\tfrac12\delta_1+\tfrac12\delta_3,
+\]
+and leaves other rows unchanged. The probability of still waiting in the initial source state after $n$ steps is $2^{-n}$, so the eventual target-routing mass is one. The exact source-survival effect from either basin state is therefore one. A partial-switch replacement instead sends $0$ to $(\delta_4+\delta_2)/2$ and $1$ to $(\delta_4+\delta_3)/2$. Its routing mass and survival effect are both $1/2$; the remaining mass stays at source state $4$.
+
+These matrices admit the actual $\alpha$--$P$--$U$ realization in which actions designate the next state, $P$ deterministically implements the chosen action and $U$ keeps the singleton strategic state. Only $\alpha$ changes, so the world and update objects are literally fixed. The source formalizes the separate original GR certificates, typed intervention equalities, a conservative half-margin certificate and the actual successful-switch occupation. The exact full-margin calculation above follows from the displayed geometric recurrence; it is not mislabeled as the named half-margin theorem.
+\end{example}
+\src{PermanssonResearch/RegimeExit/SwitchWitnessModels.lean}{full_world_fixed};
+\src{PermanssonResearch/RegimeExit/SwitchWitnessExactGR.lean}{source_exactGR};
+\src{PermanssonResearch/RegimeExit/SwitchWitnessExactGR.lean}{target_exactGR};
+\src{PermanssonResearch/RegimeExit/SwitchWitnessMargin.lean}{full_constitutive_margin_ge_half};
+\src{PermanssonResearch/RegimeExit/SwitchWitnessOccupation.lean}{actual_successful_switch_occupation_ae}.
+
+\begin{example}[Routing, nonexit mass and failure of destination retention]\label{ex:C10-exit-boundaries}
+Three finite models isolate different boundaries. In the first, $B=\{b\}$, the row at $b$ is
+$\tfrac12\delta_b+\tfrac13\delta_a+\tfrac16\delta_c$, and both outside states $a,c$ are absorbing. Then
+\[
+ \rho_{n,b}(\{a\})=\frac13\,2^{-n},\qquad
+ R_L(b,\{a\})=\frac23(1-2^{-L}),\qquad
+ R_\infty(b,\{a\})=\frac23.
+\]
+The one-step routing mass is $1/3$, the second-step increment is $1/6$, and the two-step routing mass is $1/2$. The complementary destination receives eventual mass $1/3$, so nonexit mass is zero.
+
+In the second, $B=\{d,b\}$, $b$ is absorbing inside, $a$ is absorbing outside, and
+$K(d)=\tfrac12\delta_d+\tfrac14\delta_b+\tfrac14\delta_a$. Starting at $d$,
+\[
+ R_L(d,\{a\})=\frac12(1-2^{-L}),\qquad
+ \Prob_d(\tau_B>L)=\frac12+2^{-(L+1)}.
+\]
+Thus eventual exit and permanent nonexit each have probability $1/2$. The law $\delta_b$ is a QSD with eigenvalue one; it has zero exit probability even though another point in the region leaks. The finite survival formula follows either by subtracting the exit sum from one or by separating paths still at $d$ from those already absorbed at $b$.
+
+In the third, $B=\{b,d\}$ and the transitions are $b\to b$, $d\to a\to c\to c$. From $d$, arrival at outside destination $a$ has probability one, but $\{a\}$ is not invariant and the next transition leaves it with probability one. From $b$, the QSD $\delta_b$ survives forever, while $d$ exits on its first transition. Each displayed matrix has the same actual next-state-action realization used above, so these are typed strategic-world countermodels. A destination-arrival calculation, a law-initialized QSD calculation and an all-state persistence certificate are distinct assertions.
+\end{example}
+\src{PermanssonResearch/RegimeExit/ExitModels.lean}{f2Matrix};
+\src{PermanssonResearch/RegimeExit/ExitFiniteWitness.lean}{f1_two_step_to_a};
+\src{PermanssonResearch/RegimeExit/ExitAdversaries.lean}{f4_destination_arrival_not_exact_persistence};
+\src{PermanssonResearch/RegimeExit/ExitLongHorizonWitness.lean}{actual_typed_thetaOne_QSD_and_leaking_other_state}.

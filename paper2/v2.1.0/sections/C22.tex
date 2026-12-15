@@ -1,0 +1,99 @@
+\section{Robust control, rectangular Nature, and private randomization}\label{sec:C22}
+
+A robust objective is incomplete until the order of choices and observations is specified. A parameter selected once for an entire experiment is different from a parameter reselected after each realized control. Both differ from a parameter chosen after observing a control distribution but before observing its private draw. These distinctions are not terminological refinements: the corresponding values can be strictly different on finite examples with completely specified path laws.
+
+\subsection{Committed and rectangular uncertainty}
+
+Suppose $Q_t^{c,\theta}$ is a finite family of controlled transition matrices. Under committed uncertainty, Nature chooses a parameter $\theta$ once; the same choice governs all chronological stages. The robust value of a controller $\sigma$ is
+\[
+ \inf_{\theta}\E^{\sigma,\theta}r(Y_N).
+\]
+The dependence between stages induced by using one parameter is part of the uncertainty model. A Bellman recursion that independently minimizes over $\theta$ at every state and time can enlarge Nature's choices and therefore solve a different problem. This is the rectangularity issue in robust dynamic programming \cite{Iyengar2005}.
+
+In the rectangular observed-control model used here, the controller first draws $c_t$ from a legal distribution based on the complete past. Nature observes that realized label and the past, draws $\theta_t$ from its legal menu, and then the successor state is drawn from $Q_t^{c_t,\theta_t}(y_t,\cdot)$. Let the finite nonempty menus be $C(y)$ and $\Theta_t(y,c)$. A complete history records all controls, Nature choices, and states. Its atom is
+\begin{equation}\label{eq:C22-game-atom}
+ \mu(y_0)\prod_{t<N}
+ \sigma_t(c_t\mid h_t)\,
+ \eta_t(\theta_t\mid h_t,c_t)\,
+ Q_t^{c_t,\theta_t}(y_t,y_{t+1}).
+\end{equation}
+Normalization is obtained by summing successively over successor states, Nature choices, and controls. Thus the game has an explicit actual finite-history probability law.
+
+For terminal reward $r$, define
+\begin{align}
+ W_{0,t}(y)&=r(y),\\
+ W_{k+1,t}(y)&=\max_{c\in C(y)}\min_{\theta\in\Theta_t(y,c)}
+      \sum_zQ_t^{c,\theta}(y,z)W_{k,t+1}(z).
+      \label{eq:C22-rectangular-bellman}
+\end{align}
+The inner minimization occurs after the realized control. Both extrema are attained by finite choices. Nature's selector may depend on the control, whereas the controller's selector cannot depend on Nature's as-yet-unobserved response.
+
+\begin{theorem}[Actual rectangular saddle bounds]\label{thm:C22-rectangular}
+For every finite horizon there are deterministic chronological selectors $\sigma^*$ and $\eta^*$ such that, for every legal real behavioral controller $\sigma$, every legal real behavioral Nature strategy $\eta$, and every initial state $y$,
+\begin{equation}\label{eq:C22-saddle}
+ \E_y^{\sigma,\eta^*}r(Y_N)
+ \leq W_{N,0}(y)
+ \leq\E_y^{\sigma^*,\eta}r(Y_N),
+\end{equation}
+with equality when the two selectors are paired. Here $\eta^*$ observes the realized control at every stage, as prescribed by the game.
+\end{theorem}
+
+\begin{proof}
+For the lower bound choose a maximizing control in \eqref{eq:C22-rectangular-bellman}. Every legal Nature response has continuation score at least its minimum, and every mixture of responses retains that bound. Backwards induction therefore protects $W$ against all behavioral Nature strategies. For the upper bound choose, separately for every realized control, a minimizing Nature response. Its continuation score is at most the maximum over controls, and averaging over any legal control distribution preserves the bound. Backwards induction gives the first inequality. Pairing the selectors makes each bound exact. Formula~\eqref{eq:C22-game-atom} identifies the recursive expectations with the actual-law expectations.
+\end{proof}
+
+The complete finite-law statement is \src{PermanssonResearch/ReverseSolver/RectangularGameLaw.lean}{rectangular_game_law_saddle}. This theorem proves a saddle for the declared sequential information structure; it does not justify exchanging maximum and minimum in an unrelated simultaneous game. It also does not show that committed uncertainty can be replaced by rectangular uncertainty without a change of value.
+
+\begin{example}[Two-stage commitment changes survival]\label{ex:C22-commitment}
+Let $\theta\in\{0,1\}$ and let the stage flag be $s\in\{0,1\}$. The survival probability at a stage is $1/10$ if $\theta=s$ and $9/10$ otherwise. Conditional on the chosen stage parameters, the two survival observations have the explicit product law
+\[
+ p_{\theta_0,\theta_1}(b_0,b_1)
+ =p_0^{b_0}(1-p_0)^{1-b_0}
+  p_1^{b_1}(1-p_1)^{1-b_1}.
+\]
+If $\theta_0=\theta_1$, survival of both stages has probability $(1/10)(9/10)=9/100$ for either committed model. If Nature can reselect, it chooses $\theta_0=0,\theta_1=1$, giving probability $1/100$. Every stage has conditional survival probability at least $1/10$, so no behavioral reselection can lower the two-stage survival probability below $1/100$; the stated selector attains that lower bound.
+\end{example}
+
+The complete normalized two-observation law and the strict separation are \src{PermanssonResearch/ReverseSolver/CommittedVsRectangularPathFixture.lean}{committed_vs_rectangular_separate_on_path_laws}. The later scope receipt extends the actual survival comparison to behavioral Nature in \src{verification/research/tranche10_d05_scope_receipt_addendum.lean}{rectangular_actual_minimum} and identifies the committed value in \src{verification/research/tranche10_d05_scope_receipt_addendum.lean}{committed_game_minimum}. Its \code{path_event_eq_game_payoff} bridge identifies the declared survival expectation; one should not infer equality of entire laws on different history spaces from equality of this scalar objective.
+
+\subsection{Nature sees the distribution but not the private draw}
+
+Now consider one stage with finite nonempty control and Nature sets and rational payoff $q(\theta,c)$. The controller publicly selects a probability row $p\in\Delta(C)$. Nature sees $p$ and chooses $\theta$, but the realized control is subsequently sampled privately from $p$. The guaranteed payoff of $p$ is
+\begin{equation}\label{eq:C22-private-value}
+ v(p)=\min_{\theta\in\Theta}\sum_cp(c)q(\theta,c).
+\end{equation}
+If Nature itself randomizes with distribution $\eta$, the actual joint row is $\eta(\theta)p(c)$ and its expected payoff is
+\[
+ \sum_\theta\eta(\theta)\sum_cp(c)q(\theta,c)\geq v(p).
+\]
+A pure minimizing $\theta$ attains equality. Nature may depend on the announced distribution when choosing this row; it may not depend on the later private realization of $c$.
+
+Let $q_{\min}=\min_{\theta,c}q(\theta,c)$. The exact optimization is the rational linear program
+\begin{equation}\label{eq:C22-private-lp}
+ \begin{aligned}
+ \text{maximize }&z,\\
+ p(c)&\geq0,\quad\sum_cp(c)=1,\quad z\geq q_{\min},\\
+ z&\leq\sum_cp(c)q(\theta,c)\quad(\theta\in\Theta).
+ \end{aligned}
+\end{equation}
+The lower bound on $z$ makes the feasible region bounded without removing any maximizer: every $v(p)$ already lies between the smallest and largest matrix entries. The simplex is nonempty, so the polytope is nonempty and compact. Section~\ref{sec:C19}'s exact rational optimizer therefore always returns a solution.
+
+\begin{theorem}[Exact private randomized optimum]\label{thm:C22-private}
+The finite rational stage solver returns rational $p^*$ and rational $z^*$ with
+\[
+ z^*=v(p^*)=\max_{p\in\Delta(C)}v(p),
+\]
+where the maximum compares against all real control distributions. Under the actual stage law, every behavioral Nature row gives expected payoff at least $z^*$, and a pure Nature choice attains $z^*$.
+\end{theorem}
+
+\begin{proof}
+Every real $p$ produces a feasible point $(p,v(p))$ in \eqref{eq:C22-private-lp}. Therefore the returned objective is at least $v(p)$ for every real competitor. Feasibility gives $z^*\leq v(p^*)$. If strict inequality held, replacing $z^*$ by $v(p^*)$ would improve a feasible point, contradicting optimality. The actual stage-law assertion then follows from the preceding averaging calculation and the finite minimizing choice.
+\end{proof}
+
+The return, greatest-value, attainment, and actual-law statements are \src{PermanssonResearch/ReverseSolver/PrivateControlStageOptimizer.lean}{solvePrivateStage_returns}, \src{PermanssonResearch/ReverseSolver/PrivateControlStageOptimizer.lean}{returned_isGreatest}, \src{PermanssonResearch/ReverseSolver/PrivateControlStageOptimizer.lean}{returned_value_attained}, and \src{PermanssonResearch/ReverseSolver/PrivateControlStageOptimizer.lean}{returned_actual_strategic_value}.
+
+\begin{example}[Private matching and observed-control response]\label{ex:C22-private-matching}
+Let $C=\Theta=\{0,1\}$ and $q(\theta,c)=\ind{\theta=c}$. A deterministic control has worst-case payoff zero. For a mixture with $p(1)=p$, the private guarantee is $\min(p,1-p)$, maximized at $p=1/2$ with value $1/2$. If Nature observes the realized control before responding, it chooses $\theta=1-c$ and the payoff is zero regardless of the announced mixture. Thus private randomization raises the guarantee only in the information structure that protects its realized draw.
+\end{example}
+
+The exact separation is \src{PermanssonResearch/ReverseSolver/PrivateControlStageFixture.lean}{timing_and_randomization_boundary}. A further information change reveals Nature's matching parameter before the controller chooses: choosing $c=\theta$ then gives value one in either model. Hence the model-first optimum is one, the private unobserved-model guarantee is $1/2$, and the realized-control-observing guarantee is zero. The first two are also separated explicitly in \src{PermanssonResearch/ReverseSolver/ResidenceContracts.lean}{robust_quantifier_order_separation}. The horizon constructions distinguish one global parameter from independently reselected parameters; the stage constructions distinguish what is observed before each decision. Appendix~\ref{app:L} spells out their law constructions and the backwards arguments. The private-stage result is a complete one-stage optimum; extending it to a repeated game would require declaring the repeated observation structure and proving the corresponding dynamic theorem.

@@ -1,5 +1,11 @@
 # Selected-capability release assessment — not release authorization
 
+This page specifies the original numeric acceptance mechanism. The native
+0.3.0 engineering release has its own [versioned release policy and installed
+qualification procedure](RELEASE_ACCEPTANCE.md). It preserves this earlier
+mechanism and the historical full portfolio contracts.
+
+
 This page describes the two policies packaged for the original numeric
 application and the November 1 release authority. The
 [December candidate](UNIFIED_INTEGRATION_V2.md#evidence-and-qualification)
@@ -44,14 +50,14 @@ supply the activation.
   only `EXTERNAL_OWNER_RELEASE_ACTIVATION` is listed as missing. The release
   gate (`verification/application_successor/release_gate.py`) checks that
   activation through the GitHub API; see
-  [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md). Any other platform or
+  [the 0.2.0 release record](RELEASE_ACCEPTANCE_0_2_0.md). Any other platform or
   execution profile is reported missing. Lean instance replay would need its
   own, separately authenticated policy.
 
 Neither policy can waive the historical archive gate.
 
 Use the [guide index](README.md) to return to the application routes, or the
-[release record](RELEASE_ACCEPTANCE.md#released-versions) to inspect the exact
+[release record](RELEASE_ACCEPTANCE_0_2_0.md#released-versions) to inspect the exact
 0.2.0 source and distribution hashes.
 
 No current operating mode claims PR/GR certification, empirical identification,

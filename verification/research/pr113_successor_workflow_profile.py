@@ -79,7 +79,8 @@ def git_bytes(head, path=None, *, op=None):
             head==HISTORICAL_25_HEAD and path==HISTORICAL_CONTRACT)
         # The owner-approved installed change and added workflows are read
         # at the same head.
-        successor_policy=path in (approval.POLICY_PATH,approval.POLICY_V2_PATH)
+        successor_policy=path in (approval.POLICY_PATH, approval.POLICY_V2_PATH,
+                                  approval.POLICY_V3_PATH)
         need(workflow_path or staged_path or historical_contract_only
              or successor_policy,
              "untrusted workflow source path")
@@ -347,14 +348,14 @@ def _owner_approved_changes(read):
 
 def _owner_approved_additions(read,active_paths):
     """Paths of the owner-approved added workflows (archive successor policy
-    v2 at the inspected head) installed at exactly their approved blob.
+    v2 or v3 at the inspected head) installed at exactly their approved blob.
 
     They are not part of the original 25 and are set aside; any other extra
     or changed workflow still fails the original-set check.
     """
     try:
-        raw=read(approval.POLICY_V2_PATH)
-    except Exception:  # noqa: BLE001 - absent policy v2: nothing is set aside
+        raw=approval.additions_policy(read)
+    except Exception:  # noqa: BLE001 - no additions policy: nothing is set aside
         return set()
     try:
         added=approval.approved_added_workflows(raw)

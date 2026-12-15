@@ -134,7 +134,7 @@ identification gates are separate fields. Each gate has an explicit state:
 
 These are states of this result, not statements that no external release or
 publication exists. The published Linux CPython 3.12/3.13 numeric release is
-recorded in [release acceptance](RELEASE_ACCEPTANCE.md#released-versions),
+recorded in [release acceptance](RELEASE_ACCEPTANCE_0_2_0.md#released-versions),
 and the manuscript publication is described above. Neither rewrites a
 numeric report's fields or releases a later source commit.
 

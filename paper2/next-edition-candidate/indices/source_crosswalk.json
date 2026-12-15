@@ -3923,7 +3923,7 @@
     {
       "source_path": "apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md",
       "source_name": "successor-finite-numeric.v1",
-      "source_sha256": "b1e156c3cfee472e233519c146081bf661208ba754a3a68e6276a9009e2810e6",
+      "source_sha256": "007b9fcf8b38006b613dd23f2907adaab88e1dd55e0f34412379facd0f67a65e",
       "manuscript_file": "sections/C29.tex",
       "manuscript_line": 76,
       "nearest_preceding_label": "tab:profiles",

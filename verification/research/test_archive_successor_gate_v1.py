@@ -105,6 +105,8 @@ class PolicyTests(unittest.TestCase):
             "short addition blob": lambda p: p["approved_added_workflows"][0].update(approved_blob="abc"),
             "v1 format with additions": lambda p: p.update(format=gate.POLICY_FORMAT),
             "extra field": lambda p: p.update(approved_by_reviewer="x"),
+            "altered v2 binding": lambda p: p["supersedes_policy"].update(sha256="f" * 64),
+            "v2 format with transition": lambda p: p.update(format=gate.POLICY_FORMAT_V2),
             "missing field": lambda p: p.pop("effective_by"),
             "third change": lambda p: p["approved_tooling_changes"].append(
                 {"path": "verification/archive/verify_bundle.py", "T_blob": "1" * 40, "approved_blob": "2" * 40}),
@@ -132,7 +134,11 @@ class PolicyTests(unittest.TestCase):
         policy, _ = gate.load_policy(gate.POLICY.with_name("archive_successor_policy_v1.json"))
         self.assertEqual((policy["format"], policy["workflow_count"]), (gate.POLICY_FORMAT, 25))
         self.assertEqual(gate.added_workflows(policy), {})
-        self.assertEqual(self.policy["format"], gate.POLICY_FORMAT_V2)
+        self.assertEqual(self.policy["format"], gate.POLICY_FORMAT_V3)
+        v2, _ = gate.load_policy(gate.POLICY.with_name("archive_successor_policy_v2.json"))
+        self.assertEqual(v2["format"], gate.POLICY_FORMAT_V2)
+        self.assertEqual(self.policy["supersedes_policy"]["application_release_workflow_blob"],
+                         v2["approved_added_workflows"][0]["approved_blob"])
         self.assertEqual(self.policy["approved_workflow_changes"], policy["approved_workflow_changes"])
         self.assertEqual(self.policy["historical_record"], policy["historical_record"])
         self.assertEqual(set(gate.added_workflows(self.policy)), {".github/workflows/application-release.yml"})
@@ -177,9 +183,12 @@ class RealSourceTests(unittest.TestCase):
         for field in ("preactivation_blob", "approved_blob"):
             policy = deepcopy(self.policy)
             policy["approved_workflow_changes"][0][field] = "e" * 40
-            with self.subTest(workflow_field=field), self.assertRaises(HardeningError) as raised:
-                gate.source_audit(ROOT, self.head, policy)
-            self.assertEqual(raised.exception.code, "E_SUCCESSOR_DELTA")
+            # V3 must match the preserved V2 approval before comparing
+            # any Git deltas. A forged historical approval fails here.
+            with self.subTest(workflow_field=field):
+                with self.assertRaisesRegex(HardeningError, "native transition rewrites historical approval") as raised:
+                    gate.source_audit(ROOT, self.head, policy)
+                self.assertEqual(raised.exception.code, "E_SUCCESSOR_POLICY")
         policy = deepcopy(self.policy)
         policy["approved_added_workflows"][0]["approved_blob"] = "d" * 40
         with self.subTest("added workflow blob"), self.assertRaises(HardeningError) as raised:

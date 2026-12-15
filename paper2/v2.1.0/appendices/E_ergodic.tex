@@ -1,0 +1,221 @@
+\section{Ergodic, regenerative and nonfinite proof details}\label{app:E}
+
+\subsection{A maximal inequality proved from finite sums}
+
+Let $T:\Omega\to\Omega$ preserve a probability measure $\mu$ and let $f$ be integrable. Invertibility and ergodicity are not assumed. Define
+\[
+ S_nf(\omega)=\sum_{k=0}^{n-1}f(T^k\omega),\qquad
+ H_0=0,\qquad H_{n+1}=\max\{0,f+H_n\circ T\}.
+\]
+Thus $H_n$ is the positive maximum of the first $n$ forward partial sums, including zero. It is nonnegative, nondecreasing in $n$, measurable and integrable.
+
+\begin{lemma}[Finite and infinite Hopf inequalities]\label{lem:E-Hopf}
+For $E_n=\{H_n>0\}$,
+\begin{equation}\label{eq:E-finite-Hopf}
+ \int_{E_n}f\,\dd\mu\ge0.
+\end{equation}
+The same holds on $E=\bigcup_nE_n=\{\exists n:S_nf>0\}$. In particular, if some forward partial sum is positive at every point, then $\int f\,\dd\mu\ge0$. For nonnegative integrable $g$ and $\varepsilon>0$,
+\begin{equation}\label{eq:E-maximal}
+ \mu\left\{\sup_{n\ge1}\frac1nS_ng>\varepsilon\right\}
+ \le\frac1\varepsilon\int g\,\dd\mu.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $E_n$, the recursion and monotonicity $H_{n-1}\le H_n$ give
+$H_n-H_n\circ T\le f$.
+Outside $E_n$, $H_n=0$ and $-H_n\circ T\le0$. Consequently
+\[
+ H_n-H_n\circ T\le\ind{\omega\in E_n}f.
+\]
+Measure preservation makes the integral of the left side zero, proving \eqref{eq:E-finite-Hopf}. Since $E_n\uparrow E$ and the indicator products are bounded by $|f|$, dominated convergence gives the infinite inequality. Apply it to $f=g-\varepsilon$. On its positive-maximal-sum event, $\varepsilon\mu(E)\le\int_Eg\,\dd\mu\le\int g\,\dd\mu$. Any average of $g$ exceeding $\varepsilon$ makes the corresponding partial sum of $g-\varepsilon$ positive, proving \eqref{eq:E-maximal}.
+\end{proof}
+\src{PermanssonResearch/Probability/HopfMaximal.lean}{finite_maximal_integral_nonneg};
+\src{PermanssonResearch/Probability/HopfMaximal.lean}{integral_nonneg_of_positive_partial_sums};
+\src{PermanssonResearch/Probability/L1Maximal.lean}{maximalEvent_measure_bound}.
+
+\subsection{Bounded Birkhoff convergence and its conditional-law value}
+
+\begin{theorem}[Bounded pointwise ergodic convergence]\label{thm:E-bounded-Birkhoff}
+If $f$ is measurable and $|f|\le M<\infty$, its averages converge almost surely and in $L^1$ to $\E[f\mid\mathcal I]$, where $\mathcal I$ is the invariant sigma algebra of $T$ with completion understood. A measurable invariant version of the limit is the upper orbit average
+\[
+ a(\omega)=\limsup_{n\to\infty}\frac1nS_nf(\omega).
+\]
+\end{theorem}
+\begin{proof}
+The averages lie in $[-M,M]$. Deleting their first summand changes the average by at most $2M/n$, so the upper average $a$ and lower average $b$ are invariant under $T$. Fix $\varepsilon>0$. At every point, the definition of limsup supplies a positive partial sum of $f-a+\varepsilon$, because the invariant function $a-\varepsilon$ averages to itself. Lemma~\ref{lem:E-Hopf} gives
+\[
+ \int a\,\dd\mu\le\int f\,\dd\mu+\varepsilon.
+\]
+Let $\varepsilon\downarrow0$. Apply the same argument to $-f$, whose upper average is $-b$, to obtain $\int f\,\dd\mu\le\int b\,\dd\mu$. Since $b\le a$, the nonnegative bounded gap $a-b$ has integral zero and vanishes almost surely. The averages therefore converge almost surely to $a$, and bounded convergence gives $L^1$ convergence.
+
+For an invariant measurable set $D$, measure preservation and invariance of $D$ give $\int_Df\circ T^k\,\dd\mu=\int_Df\,\dd\mu$. Average and pass to the bounded limit to obtain $\int_Da\,\dd\mu=\int_Df\,\dd\mu$. The invariant measurability of $a$ and these integral identities characterize $\E[f\mid\mathcal I]$. Completed invariant sets give the same conclusion by equality up to null sets.
+\end{proof}
+\src{PermanssonResearch/Probability/BoundedOrbitAverages.lean}{upperAverage_invariant};
+\src{PermanssonResearch/Probability/BoundedBirkhoff.lean}{bounded_birkhoff};
+\src{PermanssonResearch/Probability/BoundedBirkhoffConditional.lean}{bounded_birkhoff_condExp}.
+
+This proof does not assume the ergodic theorem as an extra premise. For the identity transformation on a two-point space, the limit of the Boolean coordinate is its original value, so the two invariant trajectories have different limits. For the noninjective reset map sending both points to false, the Dirac law at false is preserved and the same conditional theorem applies. These checks separate nonergodicity and noninvertibility from failure of the theorem.
+\src{PermanssonResearch/Probability/BoundedBirkhoffRegression.lean}{identity_limits_distinct};
+\src{PermanssonResearch/Probability/BoundedBirkhoffRegression.lean}{reset_conditional_time_average}.
+
+\begin{corollary}[Integrable extension and uniform average approximation]\label{cor:E-L1}
+For integrable $f$, the same averages converge almost surely and in $L^1$ to $\E[f\mid\mathcal I]$. For any integrable approximation $g$,
+\begin{equation}\label{eq:E-L1-approx}
+ \mu\left\{\sup_{n\ge1}\abs{n^{-1}S_nf-n^{-1}S_ng}>\varepsilon\right\}
+ \le\frac{\norm{f-g}_{L^1(\mu)}}{\varepsilon}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+The difference of averages is bounded by the average of $|f-g|$, so \eqref{eq:E-L1-approx} follows from \eqref{eq:E-maximal}. Clamp $f$ to $f_m=\max(-m,\min(f,m))$. Then $\norm{f-f_m}_1\to0$ by dominated convergence, and every $f_m$ has the bounded convergence theorem. Outside a set of probability at most $\norm{f-f_m}_1/\varepsilon$, the upper and lower averages of $f$ differ by at most $2\varepsilon$. Let $m\to\infty$ and then let rational $\varepsilon\downarrow0$ to obtain zero oscillation almost surely. Finiteness follows by applying the maximal bound to $|f|$ and sending the threshold to infinity. For $L^1$ convergence, averaging is an $L^1$ contraction, as is conditional expectation; compare $f$ with $f_m$ on both sides and use bounded $L^1$ convergence for the middle term. This also identifies the almost-sure limit with the conditional expectation.
+\end{proof}
+The truncation argument above proves the general conditional-expectation extension. The cited formal approximation theorem transfers convergence from $L^1$ approximants with constant limiting values; that is the specialization used for the regenerative occupation result.
+\src{PermanssonResearch/Probability/L1Truncation.lean}{positiveTruncation_L1};
+\src{PermanssonResearch/Probability/L1AverageApproximation.lean}{ae_average_limit_of_L1_approximation}.
+
+\subsection{Why the stationary random law is invariant}
+
+For stationary canonical paths, shift preservation follows from $\pi K=\pi$ by direct equality of finite cylinders. Regular conditional distribution of $Y_0$ given $\mathcal I$ then yields the kernel $\Lambda$ in \eqref{eq:C09-conditional-law}. Conditional integration gives
+\[
+ \int f\,\dd\Lambda=\E[f(Y_0)\mid\mathcal I]
+\]
+almost surely for each bounded measurable $f$. The countable determining class in Lemma~\ref{lem:A-countable-tests}, together with Theorem~\ref{thm:E-bounded-Birkhoff}, turns these scalar identities into the actual weak empirical limit on one probability-one event.
+
+For invariance, the canonical transition identity yields bounded centered increments $D_t=f(Y_{t+1})-Kf(Y_t)$. The proof of Lemma~\ref{lem:D-innovation} applies beyond finite state spaces because it concerns bounded real increments. It gives
+\[
+ \frac1T\sum_{t<T}[Kf(Y_t)-f(Y_t)]\longrightarrow0.
+\]
+Theorem~\ref{thm:E-bounded-Birkhoff} applied to both $f(Y_0)$ and $Kf(Y_0)$ identifies their average limits as $\Lambda f$ and $\Lambda Kf$. Thus these are equal. On a standard Borel space choose a countable generating pi system $\mathcal C$. Apply the argument to $f=\ind{\cdot\in C}$ for all $C\in\mathcal C$, intersect the resulting full-measure events, and use uniqueness of probability measures to conclude $\Lambda K=\Lambda$ as whole measures. It is not sufficient to prove an equality separately for each event and then intersect an uncountable collection of full-measure sets.
+\src{PermanssonResearch/Probability/BoundedInnovations.lean}{ae_strong_law};
+\src{PermanssonResearch/Probability/StandardBorelKernelEquality.lean}{kernel_ae_eq_of_determining};
+\src{PermanssonResearch/MultipleLimit/StationaryConditionalInvariant.lean}{randomLaw_invariant_ae}.
+
+An explicit nonergodic continuum example is the identity kernel on $[0,1]$. Its path from $x$ is constantly $x$, so $\Lambda=\delta_{Y_0}$. Under $\pi=(\delta_0+\delta_1)/2$, the random limit has law $(\delta_{\delta_0}+\delta_{\delta_1})/2$ and differs from $\pi$ almost surely, even though $\pi$ is stationary. The same identity-kernel conclusion holds on the noncompact Polish line. The compact Feller reset kernel $K(x)=\delta_0$ on $[0,1]$, by contrast, has the unique invariant law $\delta_0$ and every initial law's empirical measures converge to it. These examples instantiate the exact different conclusions of the two nonfinite routes.
+\src{verification/research/StationaryRandomWitness.lean}{identity_randomLaw};
+\src{verification/research/CompactFellerWitness.lean}{reset_comp}.
+
+\subsection{The regenerative resolvent and its Poisson equation}
+
+For the mixture $K=rR+(1-r)\xi$ with $0\le r<1$, define, for bounded measurable $f$,
+\begin{equation}\label{eq:E-resolvent}
+ G_rf=\sum_{n=0}^{\infty}r^nR^nf.
+\end{equation}
+The series converges absolutely and uniformly, is measurable, and has norm at most $\norm{f}_\infty/(1-r)$. Uniform summability justifies its integration against any probability and its integration through $R$. Separating the zero term gives $G_rf=f+rRG_rf$, while \eqref{eq:C09-regenerative-law} gives
+\[
+ \pi f=(1-r)\xi G_rf.
+\]
+Consequently
+\begin{equation}\label{eq:E-Poisson}
+ G_rf-KG_rf=f-\pi f.
+\end{equation}
+
+\begin{proposition}[Actual bounded regenerative averages]\label{prop:E-regenerative-bounded}
+For every bounded measurable $f$ and every initial probability $\mu$, the canonical averages converge almost surely to $\pi f$.
+\end{proposition}
+\begin{proof}
+Use $g=G_rf$ in the canonical bounded innovations $g(Y_{t+1})-Kg(Y_t)$. Equation~\eqref{eq:E-Poisson} telescopes exactly as in the finite Poisson proof, giving
+\[
+ \frac1T\sum_{t<T}(f(Y_t)-\pi f)
+ =\frac{g(Y_0)-g(Y_T)}T
+ +\frac1T\sum_{t<T}[g(Y_{t+1})-Kg(Y_t)].
+\]
+The first term tends to zero by the uniform resolvent bound, and the second by Lemma~\ref{lem:D-innovation}. This proof uses the actual canonical process from any initial law and makes no stationarity assumption on that law.
+\end{proof}
+\src{PermanssonResearch/Probability/RegenerativeOperator.lean}{resolvent_equation};
+\src{PermanssonResearch/Probability/RegenerativePoisson.lean}{poisson_equation};
+\src{PermanssonResearch/MultipleLimit/RegenerativeAverages.lean}{canonical_regenerative_averages}.
+
+The actual time-$n$ marginal has the renewal expansion
+\begin{equation}\label{eq:E-renewal-marginal}
+ \mu K^n=r^n\mu R^n+(1-r)\sum_{j=0}^{n-1}r^j\xi R^j.
+\end{equation}
+Induction proves it: multiplication by $K$ shifts each residual term and adds the new reset term $(1-r)\xi$. The partial geometric sum is a common submeasure of $\mu K^n$ and $\pi$, of mass $1-r^n$. Lemma~\ref{lem:C02-commonmass} therefore gives
+\begin{equation}\label{eq:E-renewal-TV}
+ d_{\rm TV}(\mu K^n,\pi)\le r^n.
+\end{equation}
+Applying the same canonical future kernel to these initial measures cannot increase TV, so the shifted full-path law from $\mu$ is within $r^n$ of the stationary path law. This also supplies a purely measure-based initial-law transfer, without first constructing a pathwise coupling.
+
+\begin{lemma}[Shift-invariant good-event transfer]\label{lem:E-regenerative-transfer}
+Let $E\subseteq Y^\N$ be measurable with $\Theta_1^{-1}E=E$. If $\Prob_\pi^K(E)=1$ for the regenerative kernel, then $\Prob_\mu^K(E)=1$ for every initial probability $\mu$.
+\end{lemma}
+\begin{proof}
+Shift invariance gives
+$\Prob_\mu^K(E^c)=((\Theta_n)_\#\Prob_\mu^K)(E^c)$.
+The latter differs from $\Prob_\pi^K(E^c)=0$ by at most $r^n$ by \eqref{eq:E-renewal-TV} and kernel contraction. Let $n\to\infty$.
+\end{proof}
+\src{PermanssonResearch/Probability/RegenerativeRenewalMass.lean}{orbit_tv_le_pow};
+\src{PermanssonResearch/MultipleLimit/RegenerativeInitialTransfer.lean}{ae_shiftInvariant_transfer}.
+
+Under the reward condition, $f\in L^1(\pi)$ by Tonelli. Stationary $L^1$ Birkhoff convergence, combined with the bounded regenerative average conclusion for every truncation, makes its limit the constant $\pi f$. The event of convergence of finite-valued scalar averages to that constant is measurable and shift invariant. To see the latter without assuming bounded rewards, write $A_T(w)=T^{-1}\sum_{t<T}f(w_t)$ and use the exact identities
+\[
+ A_T(\Theta_1w)=\frac{T+1}{T}A_{T+1}(w)-\frac{f(w_0)}T,
+ \qquad
+ A_{T+1}(w)=\frac{T}{T+1}A_T(\Theta_1w)+\frac{f(w_0)}{T+1}.
+\]
+Each direction preserves convergence to the same finite value because $f(w_0)$ is finite. No a priori assertion that the moving endpoint $f(w_T)/T$ vanishes is needed. Lemma~\ref{lem:E-regenerative-transfer} therefore extends the integrable conclusion to every initial law. This is the source's measurable-law route to Proposition~\ref{prop:C09-renewal}.
+
+For completeness, the excursion proof in Section~\ref{sec:C09} also controls its last incomplete cycle. If $B_j$ is the nonnegative absolute reward of the $j$th independent complete excursion, the budget gives $\E B_j<\infty$. Then
+\[
+ \sum_{j\ge1}\Prob(B_j>\varepsilon j)
+ =\sum_{j\ge1}\Prob(B_1>\varepsilon j)<\infty,
+\]
+by the integrable tail sum. Hence $B_j/j\to0$ almost surely. The number $N(T)$ of completed cycles satisfies $N(T)/T\to1/\E L_1$. The remaining cycle's reward is bounded by $B_{N(T)+1}$, so divided by $T$ it tends to zero. The finite initial excursion also vanishes pathwise. These steps justify the unrestricted initial law despite the possibility of an infinite expected initial reward.
+
+\subsection{Uniform empirical tails and Wasserstein quantization}
+
+Put $z_t=d(h(Y_t),v_0)$ and assume the descriptor reward budget. Both $z$ and its truncations $z\wedge M$ are $\pi$-integrable. Applying the integrable average theorem simultaneously for integer $M$ yields
+\begin{equation}\label{eq:E-excess-tail}
+ \frac1T\sum_{t<T}(z_t-M)_+\longrightarrow
+       \int(d(h(y),v_0)-M)_+\,\pi(\dd y).
+\end{equation}
+The right side tends to zero as $M\to\infty$. This in fact gives a pathwise bound uniform over every positive horizon:
+\begin{equation}\label{eq:E-uniform-tail}
+ \forall\varepsilon>0\ \exists M\ \forall T\ge1:
+       \frac1T\sum_{t<T}(z_t-M)_+<\varepsilon.
+\end{equation}
+To see this, choose $M_0$ so the limiting tail integral is smaller than $\varepsilon/2$, then use \eqref{eq:E-excess-tail} for all $T\ge T_0$. Increase $M$ beyond the finitely many values $z_0,\ldots,z_{T_0-1}$ to make all earlier tails zero. Monotonicity in $M$ preserves the later bound. Uniformity over all empirical horizons is thus derived, not assumed.
+\src{PermanssonResearch/MultipleLimit/RegenerativeDescriptorTails.lean}{canonical_excess_tail_uniform}.
+
+Here is the finite-quantizer step in full. Choose a countable dense sequence $(v_j)$ with $v_1=v_0$. For a fixed radius and tolerance, finitely many balls from this sequence cover all but an arbitrarily small target probability within that radius; assign each covered point to the first qualifying center and every other point to $v_0$. The resulting measurable finite partition defines $q_k$. Inside the covered region its distance error is small; outside the radius, the first-moment tail controls the error; the uncovered portion inside the radius contributes at most a bounded radius times its small probability. These choices give $\int d(v,q_kv)\,\dd\nu\to0$.
+
+The error $d(h(y),q_kh(y))$ is integrable under $\pi$. Its actual scalar average converges by the reward theorem. Each quantizer cell's indicator is bounded, so its empirical frequency converges as well. On a common countable probability-one event, the quantized empirical and target laws have identical finite support and coordinate masses tending to each other. If that support has diameter $D_k$, a matching of common masses gives
+\[
+ \Wone((q_k)_\#L_T^h,(q_k)_\#\nu)
+ \le D_k\,d_{\rm TV}((q_k)_\#L_T^h,(q_k)_\#\nu)\longrightarrow0.
+\]
+Couple each original point with its quantized representative to bound the other two triangle terms by their mean quantization errors. This proves the actual $\Wone$ empirical convergence in Theorem~\ref{thm:C09-regenerative-W1}, including unbounded descriptors.
+
+\begin{example}[Noncompact reset-and-increment witness]\label{ex:E-reset-increment}
+On $\R$, take $\xi=\delta_0$, $R(x)=\delta_{x+1}$ and $r=1/2$. Then
+\[
+ K(x)=\tfrac12\delta_0+\tfrac12\delta_{x+1},\qquad
+ \pi=\sum_{n=0}^{\infty}2^{-(n+1)}\delta_n.
+\]
+Its support is unbounded, but the identity descriptor has finite first moment
+$\int|x|\,\dd\pi=\sum_n n2^{-(n+1)}=1$.
+The regenerative budget is $\sum_n n2^{-n}=2<\infty$. Consequently every initial probability on $\R$, including one without a finite first moment, has actual empirical $\Wone$ convergence to $\pi$ and the uniform empirical excess-tail property. The theorem uses pathwise finite initial observations, not an invented finite initial expectation.
+\end{example}
+\src{PermanssonResearch/Probability/RegenerativeMomentRegression.lean}{invariant_unbounded_support};
+\src{PermanssonResearch/Probability/RegenerativeMomentRegression.lean}{all_initial_actual_empirical_W1}.
+
+With residual $R=\id$ and the same seed, the half-reset kernel $K(x)=(\delta_0+\delta_x)/2$ instead has invariant law $\delta_0$ and every bounded measurable average tends to $f(0)$ from every initial law. The identity kernel itself cannot be falsely certified as the zero-residual-weight reset kernel: at state $3$, its mass on $\{3\}$ is one, whereas the alleged reset law $\delta_0$ gives zero. This explicit failure checks the mixture hypothesis rather than assuming a regeneration decomposition for every kernel.
+\src{PermanssonResearch/Probability/RegenerativeRegression.lean}{halfReset_all_bounded_measurable_averages};
+\src{PermanssonResearch/Probability/RegenerativeRegression.lean}{false_reset_decomposition_rejected}.
+
+The moment budget is substantive. For example, seed $\delta_1$, residual map $x\mapsto2x$ and $r=1/2$ yield $\pi=\sum_n2^{-(n+1)}\delta_{2^n}$, whose first moment is infinite. The bounded-observable regenerative theory still applies, but its identity descriptor cannot be treated as a target in $\mathcal P_1(\R)$. This elementary boundary follows directly from the displayed series and is not presented as a named repository regression theorem.
+
+\subsection{An exact factorial-block nonconvergence witness}
+
+For the homogeneous clock $K(n)=\delta_{n+1}$, let
+\[
+ k(n)=\min\{k:n<(k+2)!\},\qquad h(n)=k(n)\bmod2.
+\]
+Thus, except for the initial convention at zero, block $k$ occupies $[(k+1)!,(k+2)!)$ and has constant label $k\bmod2$. Define $a_T=T^{-1}\sum_{t<T}h(t)$. At the endpoint $T=(k+2)!$, only the initial $(k+1)!$ observations can disagree with the last block's label, so
+\begin{equation}\label{eq:E-factorial}
+ \abs{a_{(k+2)!}-(k\bmod2)}\le
+ \frac{(k+1)!}{(k+2)!}=\frac1{k+2}.
+\end{equation}
+Even-block endpoints therefore have average tending to zero, and odd-block endpoints have average tending to one. The empirical descriptor laws have no weak limit. The descriptor is fixed before running the process, is measurable and bounded, and the underlying kernel is deterministic and time homogeneous. This is a precise failure of universal single-target occupation, separate from the clock's physical escape of mass.
+\src{PermanssonResearch/MultipleLimit/GrowingBlockAverages.lean}{last_block_error};
+\src{PermanssonResearch/MultipleLimit/GrowingBlockAverages.lean}{averages_do_not_converge};
+\src{PermanssonResearch/MultipleLimit/GrowingBlockCounterexample.lean}{canonical_growing_block_occupations_fail};
+\src{PermanssonResearch/MultipleLimit/NonfiniteClock.lean}{canonical_clock_no_weak_limit}.

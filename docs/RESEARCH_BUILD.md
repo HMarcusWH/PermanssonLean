@@ -7,12 +7,19 @@
 
 ## Research source after the unified integration
 
-At [the #162 merge](https://github.com/HMarcusWH/PermanssonLean/commit/77e990cdd780df9a717ce207e7ad2ea90fe3c610),
+At [the #164 merge](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561),
 [PermanssonResearch.lean](../PermanssonResearch.lean) directly imports all 862
-research files. The [candidate inventory](../paper2/next-edition-candidate/indices/source_crosswalk.json)
+research files. The [v2.1.0 source inventory](../paper2/v2.1.0/indices/source_crosswalk.json)
 counts 928 Lean files across the two libraries, including 64 frozen-core files
 and both root files. The November figure of 710 research files below belongs
 to the reviewed manuscript's source. These are file counts.
+
+The [current formalization map](CURRENT_FORMALIZATION_MAP.md) explains the
+completed discrete core, later research declarations and native application
+scope. The [v2.1.0 paper](../paper2/v2.1.0/README.md) and
+[reference](reference/v2.1.0/README.md) are the current reading route. Their
+publication does not turn a file inventory into independent mathematical
+acceptance.
 
 From the repository root with Git and elan, use [Lean 4.34.0](../lean-toolchain)
 and the committed [mathlib revision](../lake-manifest.json). Allow network
@@ -27,12 +34,13 @@ lake build
 lake build PermanssonResearch
 ```
 
-To focus on a single candidate declaration after setup, run
+To focus on a single declaration after setup, run
 `lake build PermanssonResearch.Composition.FiniteMarkedPathPortV2`.
 The [proof guide](PROOF_GUIDE.md#reproduce-the-checks) shows how to inspect
 a type and its transitive axioms. The [checkout guide](VERIFYING_A_CHECKOUT.md)
 covers Python dependencies, source identity, research regressions and CI.
-For detached proof and artifact qualification use the [operator handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md#prepare-the-replay-environment).
+For native artifact qualification use the [release checks](VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release).
+For the separately selected full-portfolio certificate use the [operator handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md#prepare-the-replay-environment).
 Prepare both roots before its source freeze, which itself compiles selected
 theorems. Record the real compiler path, binary digest and any prepopulated caches.
 Run heavy compiler lanes sequentially when memory is limited. The
@@ -40,7 +48,9 @@ Run heavy compiler lanes sequentially when memory is limited. The
 current providers; the [verification index](../verification/research/README.md)
 identifies each replay's evidence and limits.
 
-## Current manuscript source and navigation — 20 November 2026
+<a id="current-manuscript-source-and-navigation--20-november-2026"></a>
+
+## Reviewed manuscript source and navigation — 20 November 2026
 
 The [reviewed second-edition paper v2.0.1](../paper2/README.md) uses mathematical source `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`. Its [current mathematical crosswalk](paper2/MATHEMATICAL_CROSSWALK.md) routes all 31 sections and 16 appendices; [verification](paper2/VERIFICATION.md) distinguishes manuscript build, exact calculations, Lean compilation, source identity and independent acceptance.
 

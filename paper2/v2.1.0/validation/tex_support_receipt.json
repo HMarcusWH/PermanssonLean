@@ -1,0 +1,150 @@
+{
+  "format": "Permansson.LocalTeXSupport.v2.1.0",
+  "source_date_epoch": "1797336000",
+  "texmf": "{/usr/share/texlive/texmf-dist,/usr/share/texmf}",
+  "commands": [
+    {
+      "command": [
+        "pdftex",
+        "-ini",
+        "-etex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-jobname=pdflatex",
+        "\\input pdftexconfig.tex \\input latex.ltx"
+      ],
+      "returncode": 0,
+      "log": "format-1.log",
+      "log_sha256": "20cad99eba9ff95e72069f43f2b1f82ac13a61aedd5827a6d5b6ba2bb1002762"
+    },
+    {
+      "command": [
+        "xetex",
+        "-ini",
+        "-etex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-jobname=xelatex",
+        "\\input latex.ltx"
+      ],
+      "returncode": 0,
+      "log": "format-2.log",
+      "log_sha256": "2eb8b3aa9e58928ace3c1ed2df6ec5f397149605d2d5ba9f9b570f803012e081"
+    }
+  ],
+  "map_inputs": [
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/cork-lm.map",
+      "sha256": "8a480c756445c2047085c88192f548b5c25a9414577884bf73f90085fe066c74"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-cs.map",
+      "sha256": "9b921cbef54abf2a5fe73e63d9c1c27a89ea47a0cae2e0f3d0db78347a0ff563"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-ec.map",
+      "sha256": "7dfece434704a3946ad933f08e0780d21409c1bcd900d5ccb0dee62f9ddf42c6"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-l7x.map",
+      "sha256": "1195e31e7279f76ef89125eff3d0929490a69cb7055df41233e1a5dfe817cac2"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-math.map",
+      "sha256": "2666f95c9286617c32f3ad2eaaab48339f2ce7eaa40e6a9923010f6e9cb12a72"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-qx.map",
+      "sha256": "03affaf27d9e80849f04164c9c350e9ca85990a1a1c0a471c80305f27659d368"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-rep-cmother.map",
+      "sha256": "5f0ebef0d813eda8ed8a0241b61fa7f40b1783d2acb313be598b310219c73d99"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-rep-cmtext-interpolated.map",
+      "sha256": "7e5f7a5b9f207058ac324f513e510561fb657d78c71d43c370860d5f387bf9f0"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-rep-cmtext.map",
+      "sha256": "10f50f22f7745df4bd1d6d82b0abd5ac55669c9737fd47be40e1dcb4aeb8114c"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-rep-cstext.map",
+      "sha256": "fcbc288ddcd1400147a8649d881355d4345c452e593405f671162982e0306079"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-rep-pltext.map",
+      "sha256": "406f27d8d0dfd4c0fce713b18ef4f1bdea435c1e70ed6bf331aec8eeb6e8cfda"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-rep-vntext.map",
+      "sha256": "8add4de80a641bc340b7337a2ed20f9b0e728f6582864bdab4ce94eef1b435b1"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-rm.map",
+      "sha256": "f57f91a8c00799978dbfb1c770d5409634be15d7fed13669708c28785021d232"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-t5.map",
+      "sha256": "9b0949715603efab79dbdc5d61a88862f222ca02b44f0afc6281ecdf53771a48"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-texnansi.map",
+      "sha256": "f0525771c01d545d48727035ccc39fa73692797bc8daaa59b031df293cbdd489"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm-ts1.map",
+      "sha256": "ecab93250fde490819c2e5f34302c789fe50675aba4dd175d2c906eefc548e23"
+    },
+    {
+      "path": "/usr/share/texmf/fonts/map/dvips/lm/lm.map",
+      "sha256": "d40c55f3e00607c98ae0d99112dcb56e18e9b9ea8febac443cfd6533469ac90d"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/cm.map",
+      "sha256": "fe2bdcbf7d33fd3e63443c3ee19d84abaaf2d9cff88593799b0f354e53c06df8"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/cmextra.map",
+      "sha256": "144a1ccfa5b819f9b81bcc40161626d1d1f10bb7f98e8b5d2e1f2cc32c48d2ad"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/cyrillic.map",
+      "sha256": "69ef1dad5a61dd2eb6928557997b550cbaadeaa4d19aaca800bf28911b443956"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/euler.map",
+      "sha256": "a02f57d10cdbca89199639ea6b3a07141f7383f79479a1bcebe5f3ef1362576e"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/latxfont.map",
+      "sha256": "09163cfc750c6d642465fdd138f7bd419ef17a22e9a18bf9b0b6029566854b7e"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/symbols.map",
+      "sha256": "203853b8cc06e4bcee749c5a4dda0fea91bfc35a701c7f3f477839ed234e6c66"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/map/dvips/tetex/pdftex35.map",
+      "sha256": "f0446b5e747385ab7a09de810a7d2517d248bf4c9f410510cc47298343537838"
+    }
+  ],
+  "files": [
+    {
+      "name": "pdflatex.fmt",
+      "sha256": "66157298067e964f5853e8d1f095e4ef44f71f1a59d3d591ac59be7df1993f26",
+      "bytes": 1927142
+    },
+    {
+      "name": "xelatex.fmt",
+      "sha256": "7e1ce57798e3feb9cfd2198683878b75ead2d2eb1be0f2d809dfa9bb01ccdef6",
+      "bytes": 4095372
+    },
+    {
+      "name": "pdftex.map",
+      "sha256": "b6811df3666e9c7d68c3b7cdca7f2ac242b46b3a8a1be82b06dc0bf3e7725ac7",
+      "bytes": 97535
+    }
+  ]
+}

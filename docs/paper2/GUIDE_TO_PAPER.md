@@ -2,6 +2,13 @@
 
 [Current documentation](README.md) · [Preserved reference hub](../reference/README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Residual status](RESIDUAL_STATUS.md)
 
+**Edition route.** This page preserves the November edition and its later
+annotated reading routes. For the integrated release, use
+[paper v2.1.0](../../paper2/v2.1.0/README.md),
+[reference v2.1.0](../reference/v2.1.0/README.md) and
+[the current formalization scope](../CURRENT_FORMALIZATION_MAP.md). Historical
+counts, case decisions and source pins below retain their original meaning.
+
 This is a new editorial reading map between two preserved editions. **Every paper route below is topic navigation, not an assertion of statement equivalence or a change in case acceptance.** Use the mathematical crosswalk, actual source declaration and stated hypotheses for a claim-level comparison. Guide chapter IDs such as `C01` are a separate namespace from paper section labels such as `sec:C01`.
 
 ## December candidate additions

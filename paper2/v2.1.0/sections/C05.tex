@@ -1,0 +1,85 @@
+\section{Constitution, grounding, and representation}\label{sec:C05}
+
+\subsection{Intervention protocols and comparison domains}
+An intervention is typed by the object it replaces. Action replacements modify $\alpha$, update replacements modify $U$, and joint strategic replacements modify both; a strategic intervention leaves $P$ exactly fixed. A structural intervention changes a declared part of $P$. An institutional intervention may change admission, information or feasibility data and must provide a feasible post-intervention behavior rule when the previous one is no longer admissible. These are different counterfactual questions.
+
+A frozen family $\mathcal J$ specifies allowed component labels, replacement mechanisms and admissibility conditions before the constitutive comparison is evaluated. Write $M^J$ and $K^J$ for the resulting model and kernel. Membership in the family, measurable normalization and the appropriate hold-fixed equations are part of the certificate. The intervention is diagnostic: $M^J$ need not be an equilibrium and need not remain in the original region.
+
+Let $B_1\subseteq B_0$ be a measurable comparison set containing two starts with distinct baseline path laws. A property is a fixed map $\psi:\mathcal P(\Omega)\to Z$, with metric $d_Z$ when a quantitative margin is used. Define
+\begin{align}
+ v_0(y)&=\psi(\mathbb P^M_{\delta_y}),&
+ v_J(y)&=\psi(\mathbb P^{M^J}_{\delta_y}),\label{eq:C05-values}\\
+ e_J(y)&=d_Z(v_0(y),v_J(y)),&
+ \Delta_J(B_1)&=\inf_{y\in B_1}e_J(y).\label{eq:C05-margin}
+\end{align}
+The same property, descriptor and comparison starts occur on both sides. A change in those objects changes the estimand.
+
+\begin{definition}[Relative and family Permansson predicates]\label{def:C05-PR}
+The fixed intervention $J$ is constitutive for $(\psi,B_1)$ if $v_0(y)\ne v_J(y)$ for every $y\in B_1$. It is uniformly constitutive if there is $\delta>0$ with $e_J(y)\geq\delta$ for all such $y$. A relative PR is an exact GR together with constitution under this particular admissible strategic $J$. A family PR existentially quantifies $J$ over the frozen family. Uniform relative and family PRs replace pointwise constitution by uniform constitution.
+\end{definition}
+
+The uniform criterion is equivalent to $\Delta_J(B_1)>0$ because $B_1$ is nonempty and all effects are nonnegative. It implies pointwise constitution. The converse can fail on infinite comparison sets: $e_J(y_n)=1/n$ is positive at every state but has zero infimum. On a finite comparison set, positivity at every state implies a positive attained minimum. The finite graph characterization in Section~\ref{sec:C08} uses precisely this last fact.
+\src{PermanssonLean/Regime/Constitution.lean}{IsStrategicallyConstitutive};
+\src{PermanssonLean/Regime/UniformPermansson.lean}{IsUniformGeneralizedPermanssonRegimeRelative}.
+
+\subsection{Confirmatory and grounded refinements}
+A confirmatory PR retains the confirmatory-GR gate in Definition~\ref{def:C04-confirmatory}. Grounding addresses a different issue: whether the property depends on a declared relevant observation rather than an auxiliary record that the intervention merely changes.
+
+Let $G$ be a measurable space, $g:Y\to G$ a measurable map, $B_G\subseteq G$ a measurable set, and $h_G:G\to H$ a measurable descriptor satisfying
+\begin{equation}\label{eq:C05-groundingmaps}
+ B=g^{-1}(B_G),\qquad h=h_G\circ g.
+\end{equation}
+Let $g^{\mathbb N}$ act coordinatewise on paths.
+
+\begin{definition}[Protocol-relative grounded property]\label{def:C05-grounded}
+The property $\psi$ is grounded through $g$ relative to $M,\Sigma,J$ if there is one map $\psi_G:\mathcal P(G^{\mathbb N})\to Z$ such that for every $\mu\in\mathcal D(B_0)$,
+\begin{align*}
+ \psi(\mathbb P^M_\mu)&=\psi_G((g^{\mathbb N})_\#\mathbb P^M_\mu),\\
+ \psi(\mathbb P^{M^J}_\mu)&=\psi_G((g^{\mathbb N})_\#\mathbb P^{M^J}_\mu).
+\end{align*}
+A grounded confirmatory uniform relative PR combines this property certificate, a confirmatory baseline GR, and a positive margin for the same protocol.
+\end{definition}
+Global factorization on every probability on $\Omega$ is sufficient but stronger than the definition, which concerns the admissible baseline and intervention laws. No Markov-factor assumption on $g(Y_t)$ is needed merely to define the observed path law.
+
+\begin{proposition}[Nuisance exclusion]\label{prop:C05-nuisance}
+Suppose $\psi$ is grounded through $g$ and the baseline and intervened $g$-path laws agree for every admissible initial law. Then $v_0(y)=v_J(y)$ on $B_1$, so the intervention cannot witness constitution for this grounded property.
+\end{proposition}
+\begin{proof}
+Every point initialization at a comparison state is admissible. Apply the two factorization identities to that law and substitute equality of the observed path laws. The same $\psi_G$ appears on both sides, so the property values agree.
+\end{proof}
+\src{PermanssonLean/Regime/GroundedProperty.lean}{IsGroundedPropertyRelative};
+\src{PermanssonLean/Regime/NuisancePadding.lean}{nuisancePadding_cannot_create_grounded_change}.
+
+Thus adding a clock or a log is compatible with the framework, but a property that only reports whether the intervention changed that log cannot be called grounded with respect to an observation that discards it. Grounding is not empirical identification of the chosen observation; the relevance map and its interpretation remain declared application data.
+
+\subsection{Baseline equivalence and its limits}
+For models on possibly different state spaces, let $q:Y\to\widetilde Y$ be a measurable isomorphism preserving the declared initial laws, regions, descriptors and convergence semantics. If
+\begin{equation}\label{eq:C05-intertwining}
+ q_\#K(y,\cdot)=\widetilde K(qy,\cdot),
+\end{equation}
+then the canonical laws satisfy $(q^{\mathbb N})_\#\mathbb P^K_\mu=\mathbb P^{\widetilde K}_{q_\#\mu}$. The proof is finite-prefix induction followed by cylinder uniqueness. Exact invariance and occupation transfer when the specification is transported through this equality. The reference measure or topological region-nontriviality witness must also transport whenever it is used by Assumption 4.1.
+
+\begin{theorem}[Intervention-compatible representation invariance]\label{thm:C05-representation}
+Assume the baseline representation correspondence above, a bijection $J\leftrightarrow\widetilde J$ of the frozen admissible interventions, and the intertwining identity~\eqref{eq:C05-intertwining} for each matched intervention kernel. Assume the comparison domains correspond and the property outputs agree after path transport. Then all matched pointwise effects and margins agree. Relative, family, uniform and grounded confirmatory PR predicates are preserved, provided their respective baseline and grounding gates are transported.
+\end{theorem}
+\begin{proof}
+Apply the canonical path-law equality to the baseline and each intervened model. The transported property gives equality of both entries in~\eqref{eq:C05-values}, hence equality of their distance. Taking the infimum over corresponding comparison states preserves~\eqref{eq:C05-margin}. A bijection of intervention witnesses preserves existential quantification. Grounding is transported by composing the observation maps and the common grounded property with the corresponding measurable path maps. The GR and confirmatory premises transfer under the stipulated specification and initial-law correspondence.
+\end{proof}
+The displayed theorem includes a measurable change of state coordinates. The following source theorems establish its same-space kernel and signature cases; the coordinate-change step is the cylinder argument given above.
+\src{PermanssonLean/Regime/RepresentationEquivalence.lean}{exactGR_iff_of_inducedKernel_eq};
+\src{PermanssonLean/Regime/FamilyEquivalence.lean}{frozenFamilyPR_iff_of_signature_match};
+\src{PermanssonLean/Regime/GroundedFamilyEquivalence.lean}{groundedFrozenFamilyUniformPR_iff_of_signature_match}.
+
+Baseline equality alone does not supply the intervention identities. Consider a two-state world and action set $\{0,1\}$ with an inert strategic state. In model $M$, the action is always $0$ and the next world state equals the action. In model $\widetilde M$, the action is always $0$ and the world kernel always returns $0$, independently of action. Both baseline kernels send every state to $0$. Replacing the action by $1$ makes the next world state $1$ in $M$ and leaves it $0$ in $\widetilde M$. The models are baseline-equivalent but have different action-intervention responses. This elementary mechanism example isolates factorization non-identification; any claim that it witnesses an original PR must additionally provide the original regime and comparison gates.
+
+For a frozen intervention family, the signature can record the baseline output and all intervention outputs, or the associated effects, with their labels. Preserving a full signature is stronger than preserving one chosen property under one chosen intervention. A quotient without an invertible state map needs additional initial-law lifting and semantic descent hypotheses; those are developed in Section~\ref{sec:C16}.
+
+\subsection{Profiles, resistance, and scientific interpretation}
+The original regime-profile axes distinguish asymptotic form, strategic-mode locking, established constitutive relationships, resistance dynamics, and opponent-mediated effects. Optional welfare annotations depend on a separately specified functional. These axes need not be independent, but none can generally be inferred from the others. A positive constitutive margin says that the declared property changes under the declared intervention; it does not by itself determine the sign of a welfare change, identify a mechanism from data, or establish that the intervention is optimal.
+
+\subsection{The historical witness distinction}\label{subsec:C05-witness}
+The original manuscript's Theorem 7.3 illustration and the named Lean witness must not be conflated. The manuscript discusses a Bernoulli long-run example; the historical formal witness uses a deterministic one-step-survival property and a custom convergence mode. Its reachable descriptor is constant, so that witness is not by itself a confirmatory-GR example. The valid conclusion of the formal construction remains at its stated scope. A claim about the particular Bernoulli occupation process needs the corresponding occupation proof rather than a reference to a differently typed witness.
+
+The later EconomicWitness construction supplies an independent positive instance of the full original grounded confirmatory uniform PR predicate, with its own fixed model and margin. Section~\ref{sec:C27} presents it alongside the negative boundaries. This is a correction in source correspondence, not an alteration of the original definitions: the original gate, the historical witness, and the later positive construction are all retained with distinct identities.
+\src{PermanssonLean/Examples/ConstitutiveNoninvariance.lean}{constitutive_noninvariance_under_baseline_equivalence};
+\src{PermanssonResearch/EconomicWitness/Constitution.lean}{original_grounded_confirmatory_uniformPR}.

@@ -4,14 +4,21 @@
 
 [Repository home](../../README.md) · [Documentation index](../README.md) · [Publication hub](../../paper2/README.md)
 
+**Current edition:** [author preprint v2.1.0](../../paper2/v2.1.0/README.md),
+[reference v2.1.0](../reference/v2.1.0/README.md) and
+[current formalization map](../CURRENT_FORMALIZATION_MAP.md). The pages below
+preserve the reviewed November edition's mappings, source pins and residual
+decisions. Use the new edition's own index and manifest for its document bytes.
+
 This guide covers **Permansson Regimes: Structure, Intervention, and Computation Beyond Equilibrium**, Marcus Hermansson's reviewed second-edition manuscript draft v2.0.1, dated 20 November 2026. The [publication hub](../../paper2/README.md) provides the 218-page PDF, editable source and concordance, review report, citation and exact artifact identities.
 
 The mathematical source is `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`. The repository snapshot documented in the manuscript is `f0dee1c11a20f96c9a11b380e942b9252e6ebe44`; it predates the new PDF upload. The edition's [publication manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json) records the actual artifact identity separately.
 
-**After the reviewed edition.** The [December candidate](../../paper2/next-edition-candidate/README.md)
-retains the November material. Use the [chapter map](../UNIFIED_INTEGRATION.md#read-the-new-chapters)
-for chapters 32–37 and [Volume G](../reference/next-edition-candidate/unified_volume.md)
-for worked examples. The [approximate-equilibrium addendum](../../paper2/addenda/approximate-equilibrium-v0.1.0/README.md)
+**After the reviewed edition.** The [preserved December candidate](../../paper2/next-edition-candidate/README.md)
+preceded [v2.1.0](../../paper2/v2.1.0/README.md). Use the current
+[chapter map](../UNIFIED_INTEGRATION.md#read-the-new-chapters) for chapters 32–37
+and [Volume G](../reference/v2.1.0/unified_volume.md) for worked examples.
+The [approximate-equilibrium addendum](../../paper2/addenda/approximate-equilibrium-v0.1.0/README.md)
 remains available under its own source pin.
 
 
@@ -33,6 +40,7 @@ remains available under its own source pin.
 | Inspect the November documentation implementation review | [Historical documentation review](DOCUMENTATION_REVIEW.md) |
 | Read the later candidate editorial notes | [Candidate correction index](CANDIDATE_CORRECTIONS.md) |
 | Inspect the December repository documentation audit | [December documentation review](../DOCUMENTATION_REVIEW_2026-12-13.md) |
+| Inspect the integrated release documentation | [15 December review and inventory](../DOCUMENTATION_REVIEW_2026-12-15.md) |
 
 ## What the maps cover
 

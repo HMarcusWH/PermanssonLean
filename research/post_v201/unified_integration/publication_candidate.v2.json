@@ -415,12 +415,12 @@
     },
     {
       "path": "paper2/next-edition-candidate/indices/source_crosswalk.json",
-      "sha256": "3edbcd1efa2bfbb68a0c0d8d1535b245ae13c5cc015a9901a59cfef5cf33ab54",
+      "sha256": "23a71d009a5091b5823cbc074a150c36a2f7f4999abcae81f3f5dce06782e432",
       "bytes": 569702
     },
     {
       "path": "docs/reference/next-edition-candidate/source_catalog.json",
-      "sha256": "f5248a26ae01a9140d5f9e90af6d3bd4f0275fc52016333734720e4604f18b10",
+      "sha256": "32025db48e0b5214eaa620ab633e2627124aede1c6aeb7aad94ba7221d6ca1ff",
       "bytes": 228926
     },
     {

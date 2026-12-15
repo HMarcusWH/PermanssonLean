@@ -2,6 +2,13 @@
 
 [Current documentation](README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Glossary](GLOSSARY.md) · [Residual status](RESIDUAL_STATUS.md)
 
+**Edition route.** This page preserves the November edition and its later
+annotated reading routes. For the integrated release, use
+[paper v2.1.0](../../paper2/v2.1.0/README.md),
+[reference v2.1.0](../reference/v2.1.0/README.md) and
+[the current formalization scope](../CURRENT_FORMALIZATION_MAP.md). Historical
+counts, case decisions and source pins below retain their original meaning.
+
 The reviewed manuscript **v2.0.1** incorporates **58 recorded corrections and clarifications** to the internal draft 2.0. They have mixed mathematical and editorial significance. The exact [review-findings register](../../paper2/v2.0.1/indices/review_findings.json), [revision-verification record](../../paper2/v2.0.1/indices/revision_verification.json) and [review-report PDF](../../paper2/v2.0.1/Permansson_Regimes_v2_0_1_Review_Report_2026-11-20.pdf) are the authoritative records.
 
 The revision does not constitute 58 alleged defects in the earlier published papers or the repository's Lean proofs. Several changes make an existing formal source premise explicit in the manuscript; some correct a manuscript argument, predicate conflation or notation; others repair bibliography and layout. Historical source/specification files and acceptance dispositions retain their identities.

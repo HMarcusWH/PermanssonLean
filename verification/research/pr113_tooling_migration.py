@@ -88,11 +88,12 @@ def owner_added_workflows(root: Path, rev: str,
     Without a committed policy v2 nothing is set aside. Whether every
     approved addition is installed is the archive successor gate's check.
     """
-    if not exact_tree(root, rev, approval.POLICY_V2_PATH):
+    policy_path = next((path for path in (approval.POLICY_V3_PATH, approval.POLICY_V2_PATH)
+                        if exact_tree(root, rev, path)), None)
+    if policy_path is None:
         return {}
     try:
-        approved = approval.approved_added_workflows(
-            git(root, "show", f"{rev}:{approval.POLICY_V2_PATH}"))
+        approved = approval.approved_added_workflows(git(root, "show", f"{rev}:{policy_path}"))
     except approval.ApprovalError as exc:
         raise ToolingMigrationError(str(exc)) from exc
     paths = {".github/workflows/" + name: blob for name, blob in approved.items()}

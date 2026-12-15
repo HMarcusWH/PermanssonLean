@@ -1,0 +1,166 @@
+\section{History laws, monitor invariants, belief reduction, and safety}\label{app:J}
+
+This appendix supplies the law constructions and induction invariants used in Sections~\ref{sec:C17}--\ref{sec:C19}. Their purpose is to ensure that a recurrence evaluates the stated event under the stated information structure. In every finite sum below, impossible histories are retained with weight zero; arbitrary legal choices on such histories do not alter any actual probability.
+
+\subsection{Words, anchored histories, and chronological measures}\label{proof:J-01}
+
+For a fixed initial state $y$, a length-$N$ word is $w=((c_0,y_1),\ldots,(c_{N-1},y_N))$. Appending $y$ at its beginning gives a unique complete history, and removing that initial state gives the inverse operation. The current state after the empty word is $y$, and after a nonempty word is its last successor. This establishes the equivalence between initial-state-plus-word representations and inductively constructed histories. The length index records the number of transitions; it does not count the initial observation as a transition.
+
+Define the word weight recursively by
+\[
+ p_y^\sigma(\varnothing)=1,\qquad
+ p_y^\sigma(w\mathbin{\|}(c,z))=
+ p_y^\sigma(w)\sigma_{|w|}(c\mid h_w)Q^c(y_w,z).
+\]
+For every fixed prefix $w$, summing over $(c,z)$ yields $p_y^\sigma(w)$. Nonnegativity and induction therefore show that the complete length-$N$ weights form a probability distribution. For any function $F$ of the length-$N$ word,
+\begin{equation}\label{eq:J-word-expectation}
+ \E_y^\sigma F=\sum_{|w|=N}p_y^\sigma(w)F(w).
+\end{equation}
+This expression equals the iterated kernel integral obtained by appending one control and state at each step. Prove the assertion first at $N=0$, then split every length-$(N+1)$ word into its first pair and suffix and apply the induction hypothesis to the suffix policy. The argument proves the equality for every terminal observable, hence for every event indicator and every finite measure atom.
+
+For an arbitrary real initial probability row,
+\[
+ p_\mu^\sigma(y,w)=\mu(y)p_y^\sigma(w),\qquad
+ \E_\mu^\sigma F=\sum_y\mu(y)\E_y^\sigma F.
+\]
+The expectation identity and simultaneous monitor attainer are \src{PermanssonResearch/ReverseSolver/InitialLawMonitor.lean}{initialChronologicalLaw_monitor_expectation} and \src{PermanssonResearch/ReverseSolver/InitialLawMonitor.lean}{monitor_initialLaw_optimal_and_attained}. The initial weights need not be rational. Rational arithmetic is needed only for an exact rational evaluation of the integrated number itself.
+
+For an infinite-history realization, let $\mathcal H$ be the countable set of finite anchored histories and define a Markov row that appends one legal control--successor pair. The resulting chain starts at a one-state history. Almost surely each subsequent history extends the preceding one. Reading the last state produces the physical controlled path, while retaining the appended controls produces the action-marked path. Cylinder probabilities are \eqref{eq:C17-history-atom}. This also explains why a history policy, although nonstationary on the physical state, may be viewed as a stationary kernel on a state space that contains the entire past and its length.
+
+\subsection{Literal monitor execution and the augmented process}\label{proof:J-02}
+
+Given monitor data $(\iota,u,r)$, define the deterministic scan $\operatorname{run}(y,w)$ recursively. The empty word gives $(y,\iota(y))$, and appending $(c,z)$ to a scan ending at $(y',m)$ gives $(z,u_t(m,y',c,z))$. Its concatenation identity is
+\begin{equation}\label{eq:J-run-concatenation}
+ \operatorname{run}_{t}(y,m,w\mathbin{\|}v)
+ =\operatorname{run}_{t+|w|}
+      (\operatorname{run}_{t}(y,m,w),v).
+\end{equation}
+Induction on $w$ proves the identity, with the chronological offset changing at every append.
+
+When $M$ is finite, the augmented controlled row on $Y\times M$ is
+\[
+ \widetilde Q_t^c((y,m),(z,m'))
+ =Q^c(y,z)\ind{m'=u_t(m,y,c,z)}.
+\]
+Summing over $m'$ gives $Q^c(y,z)$ and summing over $(z,m')$ gives one. Initialize at $(y,\iota(y))$. A finite augmented history is consistent if its initial summary and every subsequent summary equal the required monitor values. The augmented row assigns probability one to consistent extensions of a consistent history. Induction therefore gives consistency with probability one at every finite time.
+
+\begin{lemma}[Stored summary equals the literal scan]\label{lem:J-monitor-consistency}
+On every consistent augmented history, the final augmented state equals the result of scanning its erased physical/control word. Consequently integration of any terminal observable of the stored augmented state equals integration of that observable applied to the literal scan, under the actual augmented history law.
+\end{lemma}
+
+\begin{proof}
+The initial equality is consistency at time zero. At an append, both the stored state and the literal scan apply the same $u_t$ to the same previous state, control, and successor; use \eqref{eq:J-run-concatenation}. The pointwise identity holds on the probability-one consistency event, so the integrals agree.
+\end{proof}
+
+The corresponding source assertions are \src{PermanssonResearch/ReverseSolver/FiniteOccupancyMonitor.lean}{actual_monitor_consistent}, \src{PermanssonResearch/ReverseSolver/FiniteOccupancyMonitor.lean}{consistent_eq_literal_run}, and \src{PermanssonResearch/ReverseSolver/FiniteOccupancyMonitor.lean}{actual_monitor_literal_integral}. Because the summary is a deterministic function of a fully observed history, optimizing over policies that read this summary adds no information beyond that history. For a partially observed history this conclusion does not hold; Section~\ref{sec:C18} instead treats the summary as part of the hidden state.
+
+\subsection{Residence invariants and event priorities}\label{proof:J-03}
+
+For a finite observation word $x_0,\ldots,x_t$, let $r_t$ be the length of its trailing block in $G$, with $r_t=0$ if $x_t\notin G$. The residence scan satisfies
+\[
+ \ell_t=\min(m+1,r_t),\qquad
+ b_t=1\ \Longleftrightarrow\
+ \exists j\in\N,\ j+m\leq t:\ x_j,\ldots,x_{j+m}\in G.
+\]
+An empty range on the right is false. The proof begins by consuming $x_0$ and then separates whether the next observation belongs to $G$. In the good case the trailing run increases by one and may complete a new block; in the bad case the trailing run becomes zero but any old completed block remains. The update rule is therefore an exact compression of the word predicate, including $m=0$.
+
+The first-entry monitor additionally remembers whether any earlier visit to $G$ has occurred. Before the first visit it remains waiting, unless the entry deadline is already exceeded. At first entry it starts a countdown of the required subsequent good observations; a bad observation during this countdown makes failure absorbing. Thus its accepting event is
+\[
+ \bigcup_{k=0}^{T}\{x_0,\ldots,x_{k-1}\notin G,
+                    \ x_k,\ldots,x_{k+m}\in G\}.
+\]
+This union excludes successful later retries after an early failed entry. In contrast, the retryable event has no condition on the prefix before its successful block.
+
+For avoidance through completion, attach a failure bit and require no $D$ observation at any index up to the first successful completion. Checking the dangerous observation before an unfinished good-run update proves that a simultaneous danger/completion observation is rejected. Checking completed success before later danger proves that danger after completion is irrelevant to this particular event. For full-horizon risk attach a separate monotone bit $d_{t+1}=d_t\lor\ind{x_{t+1}\in D}$ that never freezes after success. Its invariant is
+\[
+ d_t=\ind{\exists j\leq t:\ x_j\in D}.
+\]
+The two constructions can coexist on a product monitor, preserving the original success reward while supplying the through-horizon risk constraint. Neither a hit probability nor a final-time danger indicator can substitute for these word predicates without an additional event-equivalence proof.
+
+\subsection{Backwards tables and exact finite execution}\label{proof:J-04}
+
+For rational rewards and transition data, every scalar Bellman value is rational. If $e:\{0,\ldots,q-1\}\simeq M$ enumerates a finite summary space, store a table indexed by $(y,j)$. At zero remaining horizon store $r(y,e(j))$. To compute the next backwards layer, read only the already computed continuation layer and take the maximum of the exact rational control scores. A finite ordered legal menu permits selecting the least maximizing control.
+
+\begin{lemma}[Rolling-table equality]\label{lem:J-table}
+At every remaining horizon, chronological time, state, and summary index, the stored table entry equals the scalar Bellman recursion. The least maximizing control attains that scalar value.
+\end{lemma}
+
+\begin{proof}
+The zero layer is identical by definition. If every continuation lookup equals its scalar value, substitution into each finite control score makes the next table entry the same finite maximum as the scalar recurrence. Induction proves the equality. The set of maximizing legal controls is nonempty and finite; its least element belongs to that set and attains the maximum.
+\end{proof}
+
+This is \src{PermanssonResearch/ReverseSolver/RollingMonitorTable.lean}{rollingMonitorTable_eq_value}, together with \src{PermanssonResearch/ReverseSolver/ComputableFiniteMonitor.lean}{computedMaximizer_attains}. No floating-point tolerance enters. Storing two adjacent layers is sufficient for value evaluation, while reconstructing every decision may additionally retain maximizing labels or recompute continuation layers. This storage observation does not amount to a bit-complexity theorem for exact rational arithmetic.
+
+\subsection{Belief normalization and the sufficient-policy reduction}\label{proof:J-05}
+
+For a controlled transition and successor observation, set
+\[
+ n_{b,c,o}(z')=L_t^c(z',o)\sum_zb(z)T_t^c(z,z'),
+ \qquad p_{b,c,o}=\sum_{z'}n_{b,c,o}(z').
+\]
+All terms are nonnegative. If $p=0$, every numerator is zero. If $p>0$, dividing by $p$ gives a normalized probability. Hence the total identity $n=p\Phi$ holds with the declared default posterior on null branches. Repeated application gives Proposition~\ref{prop:C18-filter}; an action distribution factors out because it is constant with respect to the hidden state being integrated.
+
+For any family of continuation vectors $v_o$, finite rearrangement gives
+\begin{equation}\label{eq:J-alpha-dot}
+ \sum_zb(z)\sum_{z',o}T_t^c(z,z')L_t^c(z',o)v_o(z')
+ =\sum_op_{b,c,o}\sum_{z'}\Phi_t(b,c,o)(z')v_o(z').
+\end{equation}
+Every term is valid even for a null branch. The left side is the score of the concrete observation-contingent plan; the right side is its belief-conditioned score. This equality, followed by backwards induction, proves both the envelope and attainment theorem. It shows directly that no hidden-state-dependent continuation has been admitted: there is exactly one continuation per observed $o$.
+
+A randomized observation-history policy may assign different future distributions after different complete words that reach the same posterior. The conditional continuation law from each such word still starts from the same hidden distribution and the same chronological model. The Bellman upper bound therefore applies separately at each word. An optimal policy needs only its posterior and time, but the comparison class includes every legal full observation-history policy. This is a sufficiency result for the specified model and reward, not a theorem that every statistic failing to encode the posterior loses value.
+
+\subsection{Nonstationary transport and simultaneous flow realization}\label{proof:J-06}
+
+For a time-varying row $Q_t^c$, all preceding finite-history proofs remain valid after retaining $t$ in every factor. Suppose two state descriptions are related by bijections $\phi_t$ and the rows obey
+\[
+ (\phi_{t+1})_\#Q_t^c(y,\cdot)
+   =\bar Q_t^c(\phi_t(y),\cdot).
+\]
+Transport policies through the corresponding history maps and transport the initial law by $\phi_0$. An induction on the full atom gives equality of mapped prefix laws. This is stronger than agreement of the current marginal and is the appropriate hypothesis for transporting hitting or monitor events. A compatible noninjective projection can be treated when the corresponding all-row intertwining is actually supplied; projection alone does not imply that the projected process is Markov.
+
+The flow reconstruction in Theorem~\ref{thm:C19-flow} can be applied to these time-dependent or monitor-augmented rows. Its induction produces every required time marginal simultaneously, not a separate policy for each time. For additive rewards $g_t(y,c)$ and terminal $r(y)$,
+\[
+ \E\left[\sum_{t<N}g_t(Y_t,C_t)+r(Y_N)\right]
+ =\sum_{t<N,y,c}u_t(y,c)g_t(y,c)+\sum_yx_N(y)r(y).
+\]
+Thus every finite collection of linear expectation constraints is preserved by reconstruction. A nonlinear functional of the full history is preserved only after an adequate augmentation or a separate law theorem, not by this marginal identity alone.
+
+\subsection{Strict separations between frozen, feedback, and deadline policies}\label{proof:J-07}
+
+A three-state deterministic example distinguishes a frozen control from state feedback. States are start $0$, bridge $1$, and goal $2$. Control $L$ sends $0$ to $1$ and otherwise stays; control $R$ sends $1$ to $2$ and otherwise stays. Neither constant control reaches the goal from $0$ in two steps. The stationary feedback selecting $L$ at $0$ and $R$ at $1$ reaches it with probability one. The same typed world and update remain fixed under all these choices, and the actual canonical event separation is \src{PermanssonResearch/ReverseSolver/ControlledKernelExamples.lean}{typed_feedback_strictly_improves}.
+
+A second three-state system separates deterministic stationary feedback from a deadline schedule. At unresolved state $0$, probe has row $(3/4,1/4,0)$ and gamble has row $(0,1/2,1/2)$, with goal $1$ and danger $2$ evaluation-terminal. A two-step schedule probes first and gambles if still unresolved, attaining
+\[
+ \frac14+\frac34\cdot\frac12=\frac58.
+\]
+Always probing gives $1-(3/4)^2=7/16$; always gambling gives $1/2$. Since deterministic stationary policies have only these two choices at state $0$, neither attains $5/8$. The universal history Bellman upper bound proves that $5/8$ is the actual optimum, not merely an achieved schedule value; see \src{PermanssonResearch/ReverseSolver/HistoryTypedExamples.lean}{typed_history_deadline_optimum_five_eighths}.
+
+The initial deadline is part of the policy specification. With one step remaining the optimal first control is gamble and first-step goal probability is $1/2$; with two steps it is probe and that probability is $1/4$. Prefix consistency holds within one fixed deadline-dependent process. Restricting the two-step run to its first step does not turn it into the process initialized with deadline one. The explicit negative equality is \src{PermanssonResearch/ReverseSolver/NonstationaryExamples.lean}{false_cross_deadline_projectivity}. A nonempty target alone does not ensure positive value either: when every legal control leaves start $0$ fixed and the goal is a different state $1$, the value is zero at every horizon.
+
+A five-state construction exhibits genuine use of past observations at the same time and current state. From state $0$, a branching control chooses state $1$ or $2$ with probability $1/2$ each; both return deterministically to $0$. At time two, the histories $(0,1,0)$ and $(0,2,0)$ each have actual probability $1/2$. A history controller chooses a winning control on the first and a losing control on the second. These send $0$ to goal $3$ and forbidden state $4$, respectively. Thereafter $3$ and $4$ alternate, so the physical chain is not absorbing. A first-goal-before-danger monitor accepts the first history's continuation despite later danger, and rejects the second despite a later goal. The positive-mass histories and the different legal choices are \src{PermanssonResearch/ReverseSolver/HistoryPolicyExamples.lean}{reconverge_history_sensitive}, \src{PermanssonResearch/ReverseSolver/HistoryPolicyExamples.lean}{reconverge_left_mass}, and \src{PermanssonResearch/ReverseSolver/HistoryPolicyExamples.lean}{reconverge_right_mass}. This proves that the policy is genuinely history-sensitive; it does not claim that this particular arbitrary history rule outperforms all state/time rules.
+
+\subsection{The decreasing limit and the exact safety core}\label{proof:J-08}
+
+For completeness, justify the finite maximum in the limit used in Theorem~\ref{thm:C19-infinite-safety}. If each $a_N(c)$ decreases to $a(c)$ on a finite nonempty menu, then $\max_ca_N(c)$ decreases and is at least $\max_ca(c)$. Choose a maximizing control for each $N$. Some control occurs along an infinite subsequence, and along that subsequence the maximum converges to its limiting score $a(c)$. Hence
+\[
+ \lim_N\max_ca_N(c)=\max_c\lim_Na_N(c).
+\]
+This is why the finite-menu hypothesis matters in the stationary-selector proof.
+
+Let $D_N=\{y:v_N(y)=1\}$. Since all continuation values are at most one, a legal row has expectation one exactly when it assigns full mass to states with continuation value one. Therefore
+\[
+ D_{N+1}=G\cap\{y:\exists c\in C(y),\ Q^c(y,D_N)=1\}.
+\]
+The finite decreasing sequence stabilizes, and
+\[
+ \{y:v_\infty(y)=1\}=\bigcap_ND_N=D_*.
+\]
+Indeed a decreasing sequence in $[0,1]$ has limit one exactly when every term is one. This proves the core characterization without appealing to an informal claim that a probability-one policy must remain in a preselected support. Finally, continuity from above is applied to the actual decreasing events $A_N$ under one fixed policy. It is not an interchange of a policy-dependent supremum with an infinite intersection; the explicit stationary selector supplies the needed lower bound.
+
+\subsection{Additional exact observation and augmented-flow fixtures}\label{proof:J-09}
+
+The hidden-bit fixture isolates an information restriction within the belief construction itself. Let the hidden state be $(b,g)\in\{0,1\}^2$, where $b$ is an initially fair bit and $g=0$ is the old guess. Control $c$ sends $(b,g)$ deterministically to $(b,c)$, and the successor observation is always zero. Reward is $\ind{b=g}$. Either deterministic guess has expected reward $1/2$; averaging over any real behavioral control row preserves $1/2$. An observed-history policy therefore has optimum $1/2$, attained by a fixed guess, whereas the inadmissible hidden-state rule $c=b$ has value one. The observation-one branch has probability zero, selects the stipulated default posterior, and contributes zero to every expectation. Under the fixed zero guess, the actual observable word $(0,0)$ and hidden endpoint $(0,0)$ have joint probability $1/2$. These exact chronological-law checks are in \src{verification/research/BeliefObservationWitness.lean}{observation_optimum} and \src{verification/research/BeliefObservationWitness.lean}{impossible_observation}. A separate successor-readout instance sends the old state zero to the selected action one and observes one with probability one; observing zero there would use the wrong side of the transition.
+
+A second risk fixture is distinct from the $17/20$ example in Section~\ref{sec:C19}. Let the physical state be $z\in\{0,1\}$. Control zero sends the next state to zero; control one draws the next state fairly. An additional Boolean monitor stores the realized control, so the augmented state has four values. Starting from $(z,m)=(0,0)$, a one-step control-one probability $p$ gives monitor-success score $p$ and physical danger probability $p/2$. Consequently a cap $1/4$ imposes $p\leq1/2$, and the half mixture attains the largest score $1/2$. The deterministic one choice violates the cap; the zero choice has score zero. These are actual integrals under the augmented law, rather than a numerical LP supplied with an unverified reward interpretation. The source identities are \src{PermanssonResearch/ReverseSolver/FiniteOccupancyRiskFixture.lean}{actual_success}, \src{PermanssonResearch/ReverseSolver/FiniteOccupancyRiskFixture.lean}{actual_danger}, and \src{PermanssonResearch/ReverseSolver/FiniteOccupancyRiskFixture.lean}{reconstructed_mixing_scores}. Flow reconstruction preserves both scores and remains legal at every history starting in a zero-mass augmented state.
+
+Finally, failure of a success monitor is not the complement of danger. With an empty danger set, a path that never completes its required good block has both success and danger bits false. Conversely, completion followed by a later danger has both bits true when danger is measured through the full horizon. The exact unchanged-word regressions are \src{PermanssonResearch/ReverseSolver/ThroughHorizonRiskFixture.lean}{failure_and_danger_are_not_complements} and \src{PermanssonResearch/ReverseSolver/ThroughHorizonRiskFixture.lean}{danger_after_completed_success_counts}. They justify retaining two coordinates rather than reconstructing risk as one minus success.

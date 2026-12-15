@@ -16,15 +16,49 @@ from verification.research import unified_policy_transition_v2 as p
 from verification.research import unified_installed_qualification as q
 
 
+# PR #164 is the last merged source with both the V2 staging files and the
+# 0.2.0 metadata. The earlier PR #155 anchor predates the staging files.
+STAGING_HEAD = "80a093c892fbaca2f6f4e3fbd479c52ea95af561"
+STAGING_TREE = "94f67e78cbb804ea4c49f3e10a30087898c18feb"
+NATIVE_PUBLISHER_SHA256 = "c12834b0d1c7fabcac95b58fd593c73d090b959c41b2e7f0ad6e53208e3459e8"
+
+
+def staged_checkout(test):
+    checkout = Path(test.enterContext(tempfile.TemporaryDirectory())) / "staging"
+    q.git(q.ROOT, "clone", "--quiet", "--shared", "--no-checkout", str(q.ROOT), str(checkout))
+    q.git(checkout, "checkout", "--quiet", "--detach", STAGING_HEAD)
+    q.source_identity(checkout, STAGING_HEAD, STAGING_TREE)
+    return checkout
+
+
 class UnifiedPolicyTransition(unittest.TestCase):
     def policy(self): return q.decode((q.ROOT / p.POLICY).read_bytes())
     def scope(self): return q.decode((q.ROOT / q.SCOPE).read_bytes())
     def manifest(self): return q.decode((q.ROOT / p.MANIFEST).read_bytes())
 
     def test_exact_inactive_policy_keeps_all26_active_workflows_and_gate(self):  # I23.D01
-        result = p.validate_staging()
+        historical = staged_checkout(self)
+        result = p.validate_staging(historical)
         self.assertFalse(result["release_authorized"])
-        self.assertEqual(len(result["manifest"]["active_workflows_preserved_sha256"]), 26)
+        pins = result["manifest"]["active_workflows_preserved_sha256"]
+        self.assertEqual(len(pins), 26)
+        # Keep the inactive contract itself intact. Only the separately
+        # reviewed application publisher changed in the active set.
+        metadata = {q.APP_REL + "/" + name for name in q.OVERLAY_FILES}
+        preserved = set(q.PRESERVATION_PATHS) - metadata
+        for path in (q.SCOPE, p.POLICY, p.MANIFEST, p.WORKFLOW, *sorted(preserved)):
+            self.assertEqual((q.ROOT / path).read_bytes(), (historical / path).read_bytes(), path)
+        release = ".github/workflows/application-release.yml"
+        active = {path.relative_to(q.ROOT).as_posix(): q.digest(path)
+                  for path in (q.ROOT / ".github/workflows").rglob("*") if path.is_file()}
+        self.assertEqual(active, {**pins, release: NATIVE_PUBLISHER_SHA256})
+        # The old validator must still reject each change independently.
+        with self.assertRaisesRegex(ValueError, "historical gate or metadata changed: .*pyproject"):
+            p.validate_staging()
+        (historical / release).write_bytes((q.ROOT / release).read_bytes())
+        with self.assertRaisesRegex(ValueError, "active workflow bytes changed: .*application-release"):
+            p.validate_staging(historical)
+
         policy = self.policy(); policy["legacy_exact_profile_ids"].pop()
         with self.assertRaises(ValueError): p.validate_policy(policy, self.scope())
         policy = self.policy(); policy["candidate_profiles"].pop("composition_graph")

@@ -2,6 +2,9 @@
 
 Developed against `main@3492b26707788293ca88c66637b6ba021c7e478d` (tree `9ef00ac4b2d4f928aa6551ef3f0dfeb2d4434452`) in pull requests #115 and #117. The release workflow came with pull request #118, and the archive repair with #116. Status updated 2026-11-01, after version 0.2.0 was released from `main@63a66c82a9ece4361f646ee13b6711192f831406` (tree `3b5e742ef1ee0cf3e1c27cc14500f3a33cfc01bb`) as `permansson-app-v0.2.0`.
 
+For the current native 0.3.0 software release procedure, use
+[RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md).
+
 This is the **November 1 numeric-release and bridge evidence record**. Its
 counts, remaining-work list and source identities are preserved. For later
 bounded implementations, use the [December roadmap continuation](ROADMAP.md#december-continuation-after-merged-pr-162)
@@ -42,7 +45,7 @@ separate identities. Application report fields, including
 | Full planned engine suite | **incomplete** (benchmarks FIX-01 and expert ADV-01 not implemented) | no false registry activation |
 | Original 45 acceptance cases | **not newly certified** | independent research CERT remains separate |
 | Later 11 mathematical claims | **not newly certified** | independent research CERT remains separate |
-| Numeric release 0.2.0 on Linux CPython 3.12/3.13 | **released** 2026-11-01 as `permansson-app-v0.2.0` (see `RELEASE_ACCEPTANCE.md`) | owner-dispatched release workflow run 41313849870 and its gate: the run, its jobs and every artifact authenticated through the GitHub API, 260 evidence records re-derived from raw results; owner-engineering authority, no independent security review claimed; Windows out of scope |
+| Numeric release 0.2.0 on Linux CPython 3.12/3.13 | **released** 2026-11-01 as `permansson-app-v0.2.0` (see `RELEASE_ACCEPTANCE_0_2_0.md`) | owner-dispatched release workflow run 41313849870 and its gate: the run, its jobs and every artifact authenticated through the GitHub API, 260 evidence records re-derived from raw results; owner-engineering authority, no independent security review claimed; Windows out of scope |
 | Release workflow (workflow-contract change) | **installed** (pull request #118) | dispatch-only workflow in the reviewed workflow contract and archive successor policy v2; an owner-approved change, not independently reviewed |
 | Independent scholarly/empirical acceptance | **not assessed** | no reviewer/identification approval |
 

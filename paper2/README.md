@@ -1,10 +1,33 @@
-# Permansson Regimes - second edition
+# Permansson Regimes — publications
+
+## Current author preprint: version 2.1.0
+
+**15 December 2026.** The integrated edition contains **37 chapters and 244 pages**, with the complete earlier technical appendices, six integration chapters and a compatibility appendix. The companion reference is **54 chapters and 205 pages**. Both documents have versioned sources, two clean byte-identical builds, page/font/link audits and actual layout-inspection records.
+
+| Current artifact | Contents |
+| --- | --- |
+| [Manuscript v2.1.0](v2.1.0/Permansson_Regimes_v2.1.0.pdf) | Complete author preprint |
+| [Reference guide v2.1.0](../docs/reference/v2.1.0/Permansson_Reference_v2.1.0.pdf) | Mathematical and executable reference, Volumes A–G |
+| [Edition and reproduction guide](v2.1.0/README.md) | Source identities, build commands, exact scope and citation |
+| [Source companion](v2.1.0/Permansson_Publication_v2.1.0_Source_Companion.zip) | TeX, bibliography, guide sources, computations and build/audit evidence |
+| [Publication manifest](v2.1.0/publication_manifest.json) and [checksums](v2.1.0/SHA256SUMS) | Exact document and companion identities |
+| [Editorial change record](v2.1.0/EDITORIAL_CHANGES.md) | Changes from the December candidate and preserved historical material |
+| [Statement index](v2.1.0/indices/statement_index.json) and [source crosswalk](v2.1.0/indices/source_crosswalk.json) | All 165 numbered items and 551 printed source routes |
+| [Unified release](../release/unified-v2.1.0/README.md) | Application 0.3.0 and publication delivery records |
+
+This is an author preprint. Independent scholarly review, the historical case dispositions and experimental external-provider admission retain their separate statuses. The publication manifest records prepared artifact evidence; Git and release metadata record delivery. Use the [current integration map](../docs/UNIFIED_INTEGRATION.md) for chapter and application routes.
+
+The 47 inherited body files and their 147 numbered items remain byte-identical to v2.0.1. The guide preserves the full v1.1.1 body. The earlier editions and December candidate remain available under their original paths.
+
+## Preserved reviewed manuscript: version 2.0.1
+
+The following records describe the November edition and its pinned evidence.
 
 **Marcus Hermansson. _Permansson Regimes: Structure, Intervention, and Computation Beyond Equilibrium_. Reviewed manuscript draft v2.0.1, 20 November 2026.**
 
 The second edition brings the original generated-regime and constitution framework together with the repository's later probability, occupation, intervention, control, game, causal, algebraic and executable developments. It is **218 pages**, with **31 main sections and 16 integral appendices**. Its remaining mathematical and evidence obligations are stated in section 31 and Appendix P.
 
-## Read and download
+## November edition: read and download
 
 | Artifact | Contents |
 | --- | --- |
@@ -23,7 +46,7 @@ for worked examples. The [approximate-equilibrium addendum](addenda/approximate-
 remains available under its own source pin.
 
 
-## Reading routes
+## November edition: reading routes
 
 | Interest | Start with |
 | --- | --- |
@@ -36,7 +59,7 @@ remains available under its own source pin.
 
 ## Reviewed-edition maps and current candidate routes
 
-The [reviewed-edition documentation index](../docs/paper2/README.md) connects the November v2.0.1 edition to its pinned source and earlier papers. For the later 37-chapter manuscript and 54-chapter reference candidate, use the [current integration map](../docs/UNIFIED_INTEGRATION.md), [candidate correction index](../docs/paper2/CANDIDATE_CORRECTIONS.md), [semantic review](../docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) and [replay handoff](../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md). The maps below retain their November source scope.
+The [reviewed-edition documentation index](../docs/paper2/README.md) connects the November v2.0.1 edition to its pinned source and earlier papers. For the current 37-chapter manuscript and 54-chapter reference, use the [v2.1.0 edition](v2.1.0/README.md) and [current integration map](../docs/UNIFIED_INTEGRATION.md), [candidate correction index](../docs/paper2/CANDIDATE_CORRECTIONS.md), [semantic review](../docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) and [replay handoff](../docs/operations/UNIFIED_INTEGRATION_HANDOFF.md). The maps below retain their November source scope.
 
 | Reader task | Reviewed-edition guide |
 | --- | --- |
@@ -76,7 +99,7 @@ The 147 numbered mathematical items, 603 labels, 538 printed source-anchor occur
 - [Frozen original paper v0.1.8](../paper/README.md).
 - [Foundational supporting papers](../paper/supporting/foundational/README.md).
 - [Specialized supporting papers](../paper/supporting/specialized_theory/README.md).
-- [Preserved mathematical reference guide v1.1.1](../docs/reference/README.md): 126 pages and 46 chapters, with its own source pins and case records.
+- [Preserved mathematical reference guide v1.1.1](../docs/reference/Permansson_Mathematical_Reference_Guide_v1.1.1.md): 126 pages and 46 chapters, with its own source pins and case records.
 - [Accepted research companion v0.2.0](../release/v0.2.0/README.md).
 
 The versioned manuscript assets are preserved. Later explanatory documentation can add navigation around them; a substantive manuscript revision needs a new edition identity and review record.

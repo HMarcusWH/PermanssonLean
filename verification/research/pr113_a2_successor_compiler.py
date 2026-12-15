@@ -23,7 +23,7 @@ if __package__:
 else:
     import localized_prefix_support as support
 
-import pr113_a2_successor_identity as successor_identity
+import pr113_a2_successor_identity_v3 as successor_identity
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 DECLS = tuple("PermanssonResearch.Probability." + x for x in (

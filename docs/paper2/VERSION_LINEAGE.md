@@ -4,19 +4,28 @@
 
 ## Artifact versions
 
-Each version below names a specific deliverable. The [publication manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json) is authoritative for the reviewed November manuscript assets and their upload identity; the [candidate manifest](../../research/post_v201/unified_integration/publication_candidate.v2.json) separately binds the later PDFs.
+Each version below names a specific deliverable. The
+[v2.1.0 publication manifest](../../paper2/v2.1.0/publication_manifest.json)
+identifies the current paper and reference. The
+[v2.0.1 manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json) remains authoritative
+for the reviewed November assets, and the
+[candidate manifest](../../research/post_v201/unified_integration/publication_candidate.v2.json)
+retains the earlier December preview's identity. Application packages have their
+own versions and release manifests.
 
 | Artifact | Version or identity | Scope |
 |---|---|---|
+| [Integrated paper and reference](../../paper2/v2.1.0/README.md) | Author preprint and technical reference v2.1.0 | 37 manuscript chapters, 165 numbered mathematical items and 54 guide chapters; edition-specific sources, statement/source indexes, PDF builds and manifest. Independent scholarly/case acceptance remains separate. |
+| [Native application release source](../../apps/permansson/application-successor/README.md) | 0.3.0 | Retained 26-profile `permansson-app` interface plus the 20-profile, 30-mode-pair `permansson-native` interface and 47 examples. Actual published status, artifact bytes and platform evidence are established by the tagged release and its manifest. |
 | [Unified manuscript and reference](../UNIFIED_INTEGRATION.md) | 9 December 2026 candidate edition, with later editorial/source clarification recorded in the [candidate correction index](CANDIDATE_CORRECTIONS.md); introduced in [#156](https://github.com/HMarcusWH/PermanssonLean/pull/156) | 37 manuscript chapters, 165 numbered items and 54 guide chapters for review only. The [publication evidence](../../research/post_v201/unified_integration/publication_candidate.v2.json) records the actual rendered page counts, file hashes, build evidence and outstanding decisions. |
-| [Opt-in application](../APPLICATION_WALKTHROUGH.md) | V2 request and receipt formats | 20 candidate profiles and 47 packaged examples in the checkout, under their own versioned interfaces. The [artifact policy](../../research/post_v201/unified_integration/artifact_scope.v2.json) distinguishes candidate builds from the active numeric release. |
+| [Original opt-in candidate contract](../../research/post_v201/unified_integration/artifact_scope.v2.json) | V2 request and receipt formats; 0.2.0 candidate overlay | Historical candidate qualification with its exact source pins and full-portfolio limits. Native 0.3.0 uses a separately versioned policy and keeps the V2 wire identifiers. |
 | [Reviewed scientific manuscript](../../paper2/README.md) | Reviewed draft 2.0.1, 20 November 2026 | 218-page integrated exposition; 31 sections and 16 appendices |
 | [Original paper](../../paper/README.md) | 0.1.8 | Frozen original manuscript and its supporting materials |
 | [Original Lake package](../../lakefile.toml) | 0.1.0 | Frozen original formalization metadata |
 | [Accepted research companion](../../release/v0.2.0/README.md) | 0.2.0 | Accepted release commit `d8a4ffb5b63eb9359a4c0af9134b4f9a3c529618`; exporter/research source argument `5822cdff0fc360d9e368e10ff5f7576c3141a1b3` |
 | [Mathematical reference guide](../reference/README.md) | 1.1.1 | Preserved 126-page, 46-chapter guide and source-navigation records |
 | [Application Standard](../../application/README.md) | Draft 0.1.0 | Historical reporting/validation contract compatible with original paper 0.1.8 |
-| [Successor application](../../apps/permansson/application-successor/README.md) | Numeric release 0.2.0 | `permansson-app-v0.2.0`, source `63a66c82a9ece4361f646ee13b6711192f831406`; the release's actual platform and evidence limits remain in its record |
+| [Earlier successor application](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE_0_2_0.md) | Numeric release 0.2.0 | `permansson-app-v0.2.0`, source `63a66c82a9ece4361f646ee13b6711192f831406`; the release's actual platform and evidence limits remain in its record |
 | [Native C10 CLI](../../apps/permansson/closure-successor/README.md) | 0.1.0 | Fixed supported six-state source-bound replay |
 | [Native C11 CLI](../../apps/permansson/closure-successor-c11/README.md) | 0.2.0 | Supported finite rational stationary-family replay |
 | [Mathematical-closure candidate](../../release/mathematical-closure-1/README.md) | `mathematical-closure-1` | DRAFT — NOT ACCEPTED — NOT PUBLISHED; separate historical eight-page manuscript and preseal/postseal/independent-review conditions |
@@ -25,9 +34,21 @@ The accepted release and exporter/research source are different identities, as r
 
 ## Merged source and the December documentation replay
 
-The documentation audit began at actual merged [PR #162](https://github.com/HMarcusWH/PermanssonLean/pull/162), commit [`77e990cdd780df9a717ce207e7ad2ea90fe3c610`](https://github.com/HMarcusWH/PermanssonLean/commit/77e990cdd780df9a717ce207e7ad2ea90fe3c610), tree `282c13b4d31642a91fdb8d84c4a943af2896a02f`. New primary-source links in the candidate identify that mathematical implementation. The later documentation/replay PR has its own committed source identity and detached execution records; it does not rewrite the earlier merge or assign a future commit hash in advance.
+The 15 December release work starts at merged [PR #164](https://github.com/HMarcusWH/PermanssonLean/pull/164),
+commit `80a093c892fbaca2f6f4e3fbd479c52ea95af561`, tree
+`94f67e78cbb804ea4c49f3e10a30087898c18feb`. The release PR, eventual merge,
+workflow runs and publication tags have their own later identities. The
+[release guide](../../release/unified-v2.1.0/README.md) records how those identities
+are checked without committing a receipt that claims its own future commit hash.
 
-The candidate's **9 December edition date** controls its document clock. A later build, layout inspection, source replay and hosted CI observation retain their actual execution dates and subjects. Use the [December documentation review](../DOCUMENTATION_REVIEW_2026-12-13.md), [publication manifest](../../research/post_v201/unified_integration/publication_candidate.v2.json) and [replay handoff](../operations/UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order) for those separate identities.
+The earlier 13 December documentation audit began at actual merged [PR #162](https://github.com/HMarcusWH/PermanssonLean/pull/162), commit [`77e990cdd780df9a717ce207e7ad2ea90fe3c610`](https://github.com/HMarcusWH/PermanssonLean/commit/77e990cdd780df9a717ce207e7ad2ea90fe3c610), tree `282c13b4d31642a91fdb8d84c4a943af2896a02f`. Primary-source links in the preserved candidate identify that mathematical implementation. Its documentation/replay records retain their own source identities.
+
+The preserved candidate's **9 December edition date** controls its document
+clock. The new **v2.1.0 edition** has its own publication metadata. A build,
+layout inspection, source replay and hosted CI observation each retains its
+actual date and subject. Use the [13 December review](../DOCUMENTATION_REVIEW_2026-12-13.md),
+[15 December review](../DOCUMENTATION_REVIEW_2026-12-15.md), publication manifests
+and detached execution records for those separate identities.
 
 ## Source identities for v2.0.1
 
@@ -59,11 +80,15 @@ New current explanations therefore live here. Historical source, guide editions,
 | CQ1, D0/D1/D2 and mathematical lane documents | Hypotheses, constructions and evidence at the stated lane checkpoint; later source can extend a route without rewriting that record | [Mathematical crosswalk's legacy routes](MATHEMATICAL_CROSSWALK.md) |
 | [Closure specification](../../research/paper_closures/spec/README.md) and [selected-scope review](../../research/paper_closures/SELECTED_SCOPE_REVIEW.md) | Original requirements and selected contracts present at their source; stronger paper obligations may remain | [Residual status](RESIDUAL_STATUS.md) |
 | [Original verification guide](../../verification/README.md) and archived run reports | Commands and receipts for their original packages, environments and source pins | [Current verification](VERIFICATION.md) |
-| [PR #113 operational handoffs](../operations/closure_readiness.md), unapproved workflow proposals and historical archive diagnoses | Dated pre-merge implementation records; original 25-workflow and proposed 30-workflow statements are not the present installed inventory | [Current operations index](../operations/README.md): merged PR #113, owner-engineering policy v2 with 26 installed workflow definitions, exact-run evidence and separate enforcement/review boundaries |
+| [PR #113 operational handoffs](../operations/closure_readiness.md), unapproved workflow proposals and historical archive diagnoses | Dated pre-merge implementation records; original 25-workflow and proposed 30-workflow statements are not the present installed inventory | [Current operations index](../operations/README.md): merged PR #113, 26 installed workflow definitions, native policy v3 transition, exact-run evidence and separate enforcement/review boundaries |
 | [September documentation review](../DOCUMENTATION_REVIEW.md) | Historical usability/review record | [November documentation review](DOCUMENTATION_REVIEW.md) and [December repository documentation review](../DOCUMENTATION_REVIEW_2026-12-13.md) |
 
 ## Citation and evidence changes
 
-Root [CITATION.cff](../../CITATION.cff) retains the original companion citation. Use the new edition's [CITATION.bib](../../paper2/v2.0.1/CITATION.bib) and the publication hub's plain citation for v2.0.1. No journal, DOI or external acceptance is implied by repository availability.
+Root [CITATION.cff](../../CITATION.cff) retains the original companion citation.
+Use the [v2.1.0 edition's citation](../../paper2/v2.1.0/README.md) for the current
+author preprint; use the preserved [BibTeX entry](../../paper2/v2.0.1/CITATION.bib)
+for v2.0.1. No journal, DOI or external acceptance is implied by repository
+availability.
 
 The manuscript's 58 review findings concern its internal draft 2.0-to-2.0.1 revision. They do not relabel historical source or independently accept the 56 cases. The guide's frozen distribution remains 15 `PENDING`, 30 `PARTIAL_SCOPE` and 11 `SOURCE_PRESENT_REVIEW_PENDING`. [Compatibility and corrections](COMPATIBILITY_AND_CORRECTIONS.md) explains consequential wording and hypothesis changes; [residual status](RESIDUAL_STATUS.md) keeps the distinct remaining obligations visible.

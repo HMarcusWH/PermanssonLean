@@ -1,0 +1,20 @@
+% Build-only typography; the retained Markdown body is unchanged.
+\PassOptionsToPackage{hypertexnames=false}{hyperref}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage{seqsplit}
+\NewDocumentCommand{\BreakableCode}{m}{\texttt{\seqsplit{#1}}}
+\NewDocumentCommand{\BreakableText}{m}{\seqsplit{#1}}
+\NewCommandCopy{\OriginalUnderscore}{\_}
+\RenewDocumentCommand{\_}{}{\OriginalUnderscore\allowbreak}
+\AtBeginDocument{\pdfstringdefDisableCommands{\let\allowbreak\empty}}
+\makeatletter
+\renewcommand{\@pnumwidth}{3em}
+\renewcommand{\@tocrmarg}{4em}
+\makeatother
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,fontsize=\small}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\small}
+\emergencystretch=3em
+\tolerance=1800
+\clubpenalty=10000
+\widowpenalty=10000

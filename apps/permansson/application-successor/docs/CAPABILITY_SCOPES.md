@@ -14,9 +14,11 @@ dimensions, horizons and what is *not* claimed — is the `scope` string of its
 registry entry. `permansson-app capabilities` prints those strings.
 
 This table covers the original 26-profile numeric registry and its separate
-native C10/C11 providers. The [December V2 registry](UNIFIED_INTEGRATION_V2.md)
-has 20 candidate profiles with explicit modes; its 47 cases are a separate
-example collection.
+native C10/C11 providers. The [native V2 registry](UNIFIED_INTEGRATION_V2.md)
+has 20 profiles with explicit modes and 47 literal examples. Native 0.3.0
+qualifies both interfaces under the [versioned release policy](RELEASE_ACCEPTANCE.md).
+The interfaces overlap; the two profile counts must not be added as distinct
+mathematical capabilities.
 
 ## Reading the paper
 

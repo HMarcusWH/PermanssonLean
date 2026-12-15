@@ -12,9 +12,10 @@ property and comparison set before comparing results.
 | What you are checking | Where to start |
 | --- | --- |
 | Discrete v0.1.8 core through Proposition 8.1 | [Formalization map](FORMALIZATION_MAP.md#completion-boundary) and [default Lean root](../PermanssonLean.lean). The scope excludes the specialized Appendix E material. |
+| Integrated author preprint v2.1.0 | [Current paper](../paper2/v2.1.0/README.md), [reference](reference/v2.1.0/README.md), [statement index](../paper2/v2.1.0/indices/statement_index.json) and [current formalization scope](CURRENT_FORMALIZATION_MAP.md). Compare literal statements with their actual source hypotheses. |
 | Second-edition draft v2.0.1 | [Manuscript](../paper2/README.md), [section crosswalk](paper2/MATHEMATICAL_CROSSWALK.md) and [remaining obligations](paper2/RESIDUAL_STATUS.md). Use the edition's source pin for historical reproduction. |
 | Research after v2.0.1 | [Research root](../PermanssonResearch.lean), [generalized dynamics](research/GENERALIZED_DYNAMICS_CROSSWALK.md) and [uniqueness by object](research/UNIQUENESS_CROSSWALK.md). The research library is a separate Lake target. |
-| Unified integration through [PR #162](https://github.com/HMarcusWH/PermanssonLean/pull/162) | [Candidate chapters 32–37](UNIFIED_INTEGRATION.md#read-the-new-chapters), [reference volume G](reference/next-edition-candidate/unified_volume.md), [source status](../research/post_v201/unified_integration/effective_status.v2.json) and [separate replay lanes](../verification/research/README.md). These are review materials. |
+| Unified implementation through [PR #164](https://github.com/HMarcusWH/PermanssonLean/pull/164) | [Chapters 32–37](UNIFIED_INTEGRATION.md#read-the-new-chapters), [reference volume G](reference/v2.1.0/unified_volume.md), [preserved full-plan source status](../research/post_v201/unified_integration/effective_status.v2.json) and [separate verification lanes](../verification/research/README.md). Publication and native release do not supply independent scientific acceptance. |
 
 ## Follow a core proof
 
@@ -49,7 +50,7 @@ the other.
 
 ### R6 finite state histories
 
-[Chapter 33](../paper2/next-edition-candidate/sections/C33.tex) scores a history
+[Chapter 33](../paper2/v2.1.0/sections/C33.tex) scores a history
 of **T + 1 states**, including the start. In the [Lean source](../PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean),
 `atom_weight` identifies a prefix probability, `actual_value` turns a rational
 score in [0, 1] into its expectation, and `actual_effect` compares the baseline
@@ -59,7 +60,7 @@ state history alone may hide the realized action. C33's extension to finite
 signed rational scores uses singleton-indicator decomposition and linearity;
 the directly cited `actual_value`/`actual_effect` interface and the receiving
 subject retain their `[0,1]` hypotheses. The
-[candidate semantic-review route](../research/novelty/README.md) records that
+[semantic-review route](../research/novelty/README.md) records that
 source correspondence separately from literal concordance.
 
 The [application walkthrough](APPLICATION_WALKTHROUGH.md) uses **two transitions** and
@@ -77,7 +78,7 @@ the occupation and invariance arguments above.
 
 ### R7 common-clock observations
 
-[Chapter 34](../paper2/next-edition-candidate/sections/C34.tex) asks about
+[Chapter 34](../paper2/v2.1.0/sections/C34.tex) asks about
 physical time. A path can leave a region and return before the observation.
 Compare [endpoint expectation](../PermanssonResearch/ContinuousTime/FullDomainIntervalPortV2.lean)
 with [survival throughout the interval](../PermanssonResearch/ContinuousTime/KilledIntervalPort.lean).
@@ -92,7 +93,7 @@ joins the two guarantees and retains the R7 interval uncertainty. Inspect
 [the R7 source generator](../apps/permansson/application-successor/src/permansson_app/proof/clock_margin_v2.py)
 for the per-start bounds that feed `actual_complete_domain_margin`.
 
-### Other candidate claims
+### Other implemented subjects
 
 | Question | Inspect the assumptions |
 | --- | --- |

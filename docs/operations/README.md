@@ -1,22 +1,25 @@
 # Current operations and historical workflow guidance
 
-[Documentation index](../README.md) · [Version lineage](../paper2/VERSION_LINEAGE.md) · [Current verification](../paper2/VERIFICATION.md) · [Documentation review](../paper2/DOCUMENTATION_REVIEW.md)
+[Documentation index](../README.md) · [Release guide](../../release/unified-v2.1.0/README.md) · [Version lineage](../paper2/VERSION_LINEAGE.md) · [Current verification](../VERIFYING_A_CHECKOUT.md) · [Documentation review](../DOCUMENTATION_REVIEW_2026-12-15.md)
 
 ## Merged integration and current reading route
 
-PR [#162](https://github.com/HMarcusWH/PermanssonLean/pull/162) is merged. The
-source baseline for this documentation update is
-`77e990cdd780df9a717ce207e7ad2ea90fe3c610`, with tree
-`282c13b4d31642a91fdb8d84c4a943af2896a02f` and ordered parents
-`b7627384f840f6a922423b8e8c1a69a7062c9566` then
-`ac3bd899b018a4acb260a764d53213828c83c1ed`. These are Git source identities;
-new local replay, hosted execution, reviewer decisions and release each retain
-their own evidence. The new documentation PR has a later candidate identity.
+PR [#164](https://github.com/HMarcusWH/PermanssonLean/pull/164) is merged. The
+baseline for this release work is
+`80a093c892fbaca2f6f4e3fbd479c52ea95af561`, with tree
+`94f67e78cbb804ea4c49f3e10a30087898c18feb` and ordered parents
+`3267f4a74f2a608d0b78a34d9c4bd77faebf30f7` then
+`bc2aa9a43a06f0466180be15b538d1f4d99f84f7`. These identify the starting source.
+The final release source, its CI jobs, installed artifacts and publication
+assets need their own identities and actual results.
 
 | Reader task | Current route |
 | --- | --- |
 | Understand what is implemented and its bounds | [Integration map](../UNIFIED_INTEGRATION.md), [research index](../research/README.md) |
-| Prepare and replay a new clean candidate | [Operator handoff](UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order), [checkout verification](../VERIFYING_A_CHECKOUT.md) |
+| Prepare and publish native application 0.3.0 | [Release guide](../../release/unified-v2.1.0/README.md), [native installed checks](../VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release), [application acceptance](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md) |
+| Build and publish the paper/reference v2.1.0 | [Publication edition](../../paper2/v2.1.0/README.md), [reference edition](../reference/v2.1.0/README.md) and their source-bound manifest |
+| Select ordinary source checks | [Checks by purpose](../VERIFYING_A_CHECKOUT.md#choose-the-check) |
+| Prepare a full-portfolio qualification | [Advanced handoff](UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order), [composite receiver](UNIFIED_COMPOSITE_RECEIVER_V3.md) |
 | Interpret recorded executions and the recovered workspace | [Dated observations](../../research/post_v201/unified_integration/observations/README.md), [recovery chronology](../../research/post_v201/unified_integration/README.md#recovery-chronology) |
 | Review a real merged source | [Historical case intake](HISTORICAL_CASE_REVIEW_V2.md), [backend review](XCOMP_BACKEND_REVIEW_V2.md), [publication review](PUBLICATION_SEMANTIC_REVIEW_V2.md) |
 | Interpret old workflow proposals and instructions | [Historical entrypoints below](#read-historical-entrypoints-in-their-recorded-scope), [hardening records](../hardening/README.md) |
@@ -33,24 +36,50 @@ recorded checkpoints. Their original bytes remain evidence of that history.
 
 ## Current operational route
 
+Native application 0.3.0 uses the versioned
+[native release policy](../../verification/application_successor/native_release_policy.v1.json)
+and the manual [application-release workflow](../../.github/workflows/application-release.yml).
+The release is built and qualified at the selected main revision, then its
+four application assets are published and downloaded for verification. The
+paper and reference use their own [v2.1.0 publication manifest](../../paper2/v2.1.0/publication_manifest.json).
+Preparing these files does not establish a successful release execution.
+
+The full-portfolio [V2 release proposal](unified_release_policy_candidate_v2.md)
+and external-provider admission remain separate. The native policy must not be
+used to mark those records accepted or to relabel an incomplete campaign. Review
+the actual workflow contract and archive-successor pins in the release commit
+when assessing a workflow change.
+
+The [archive successor contract v3](ARCHIVE_SUCCESSOR_CONTRACT_V3.md) and
+[policy v3](../../verification/research/archive_successor_policy_v3.json)
+record the explicit native-release workflow transition. Policies v1 and v2
+remain historical source contracts. V3 retains 26 workflow definitions, the
+manual main-only release trigger and the single publishing job with write
+permission. It does not record an independent security review or an actual
+release activation.
+
+### Archive successor lineage
+
 The [owner-engineering archive successor contract v2](ARCHIVE_SUCCESSOR_CONTRACT_V2.md)
 and its [committed policy](../../verification/research/archive_successor_policy_v2.json)
-govern the present archive successor check. Policy v2 has been in effect since
+describe the inherited archive successor check. Policy v2 entered service when
 [PR #118](https://github.com/HMarcusWH/PermanssonLean/pull/118) merged on
 1 November 2026. It extends [contract v1](ARCHIVE_SUCCESSOR_CONTRACT_V1.md),
 adopted through [PR #116](https://github.com/HMarcusWH/PermanssonLean/pull/116).
 
 The executable is still named
 [`archive_successor_gate_v1.py`](../../verification/research/archive_successor_gate_v1.py);
-that name does not mean it reads policy v1. The current
+that name does not mean it reads policy v1. At the #164 baseline it read v2;
+the native release transition makes v3 the default. The current
 [`archive-reproducibility` job](../../.github/workflows/research-integrity.yml)
-runs the unchanged archive adversaries, then this gate using policy v2. The
+runs the unchanged archive adversaries, then the source-appropriate gate. The
 gate separately binds the immutable historical T replay and the inspected
 current source C. It preserves the original T/C failure as history.
 
 | Workflow profile | Present role | Source route |
 | --- | --- | --- |
-| 26 installed workflow definitions | Current owner-engineering profile: the earlier 25 plus the exactly pinned application-release workflow | [Policy v2](../../verification/research/archive_successor_policy_v2.json), [workflow contract](../../verification/integrity/workflow_contract.py), [installed definitions](../../.github/workflows/) |
+| 26 installed workflow definitions | Owner-engineering profile: the earlier 25 plus the manual application-release workflow; the native transition retains that count and pins the changed implementation | [Policy v3](../../verification/research/archive_successor_policy_v3.json), [workflow contract](../../verification/integrity/workflow_contract.py), [installed definitions](../../.github/workflows/) |
+| Earlier 26-workflow numeric release profile | Preserved v2 policy for the 0.2.0 release workflow and its historical sources | [Contract v2](ARCHIVE_SUCCESSOR_CONTRACT_V2.md), [policy v2](../../verification/research/archive_successor_policy_v2.json) |
 | 25-workflow profile | Historical preactivation inventory and the original scope of contract v1; its inherited obligations remain where v2 retains them | [Contract v1](ARCHIVE_SUCCESSOR_CONTRACT_V1.md), [v1 policy](../../verification/research/archive_successor_policy_v1.json) |
 | Proposed 30-workflow T/T2+A2 profile | Inactive PR #113 migration proposal; its files under `docs/operations/` are staged sources, not installed workflows | [Staged checkpoint](PR113_TT2_A2_V2_IMPLEMENTATION_CHECKPOINT_2026-10-25.md), [cutover design](PR113_T2_FINAL_REPAIR_AND_CUTOVER_2026-10-28.md), [candidate workflow directory](pr113_unapproved_workflows/README.md) |
 
@@ -114,8 +143,9 @@ The [first successor release candidate](successor_release_candidate_v1.md)
 (A-09/XCOMP-08) and [generalized-dynamics application candidate](next_application_release_policy_candidate.md)
 are earlier inactive policy records. Their frozen selections, future gates and
 release wording retain those scopes. The later [unified policy candidate](unified_release_policy_candidate_v2.md)
-and [current operator handoff](UNIFIED_INTEGRATION_HANDOFF.md) provide the current
-reading route; these documents do not activate any policy by being linked.
+and [advanced operator handoff](UNIFIED_INTEGRATION_HANDOFF.md) preserve that
+portfolio route. Native release work follows the separate policy above; linking
+any policy does not supply a successful execution or a review decision.
 
 ## Acceptance and release boundaries
 
@@ -128,7 +158,7 @@ retains its source-specific mathematical and scholarly requirements; the
 obligations without changing historical case dispositions.
 
 Release identities are separate as well. The
-[successor application's numeric release record](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md)
+[successor application's 0.2.0 numeric release record](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE_0_2_0.md)
 defines the published `permansson-app-v0.2.0` scope and platform evidence.
 The [accepted research companion](../../release/v0.2.0/README.md),
 [unaccepted mathematical-closure candidate](../../release/mathematical-closure-1/README.md)
@@ -136,10 +166,12 @@ and [v2.0.1 manuscript publication package](../../paper2/v2.0.1/README.md)
 have their own identities and conditions. A successful current CI job does not
 change any of those records or establish empirical identification.
 
-## Unified integration candidate
+<a id="unified-integration-candidate"></a>
+
+## Full-portfolio candidate and historical qualification
 
 - [Composite receiver v3](UNIFIED_COMPOSITE_RECEIVER_V3.md) reconciles literal local/hosted evidence, separate frozen origins and actual merged-source intake without changing v2 verdicts or acceptance authority.
-- [Qualification and reproduction](UNIFIED_INTEGRATION_HANDOFF.md) covers the source freeze, the two Python environments, provider checks, proof export and review.
+- [Portfolio qualification and reproduction](UNIFIED_INTEGRATION_HANDOFF.md) covers its source freeze, the two Python environments, provider checks, proof export and review. Use the native release guide above for application 0.3.0.
 - [Compatibility driver](../../research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md) distinguishes local controls from full provider replay.
 - [Inactive successor policy](unified_release_policy_candidate_v2.md) describes the separate candidate artifact version, exact source and execution gates, and review requirements.
 - [Staged workflow manifest](unified_workflow_candidate/manifest.json) records the inactive workflow and immutable action-source observations.

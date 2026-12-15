@@ -73,10 +73,12 @@ class Fixture:
         for rel in ('pyproject.toml', runner.POLICY_REL, 'src/permansson_app/data/capabilities.json'):
             (app / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(APP / rel, app / rel)
-        if version != '0.2.0':
-            text = (app / 'pyproject.toml').read_text(encoding='utf-8')
-            (app / 'pyproject.toml').write_text(text.replace('version = "0.2.0"', f'version = "{version}"'),
-                                                encoding='utf-8')
+        # Keep this historical gate fixture at its requested version even
+        # when current application metadata has advanced.
+        text = (app / 'pyproject.toml').read_text(encoding='utf-8')
+        current = runner.project(app)['version']
+        (app / 'pyproject.toml').write_text(text.replace(f'version = "{current}"', f'version = "{version}"', 1),
+                                            encoding='utf-8')
         git(self.repo, 'init', '-q', '-b', 'main')
         git(self.repo, 'add', '-A')
         git(self.repo, 'commit', '-q', '-m', 'release candidate')

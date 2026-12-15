@@ -5,7 +5,7 @@ Choose the application layer before selecting a command:
 | Task | Reading route |
 | --- | --- |
 | Use the released 0.2.0 numeric interface | [Application README](../README.md) → [26-profile reference](CAPABILITY_SCOPES.md) → [numeric examples and bounds](EXAMPLES_AND_LIMITS.md) |
-| Run the December V2 candidate | [Source or installed setup](UNIFIED_INTEGRATION_V2.md#set-up-the-selected-source-or-installed-candidate) → [47-case runner](UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) → [receiving modules](UNIFIED_INTEGRATION_V2.md#receiving-modules) |
+| Run the native 0.3.0 interface | [Source or installed setup](UNIFIED_INTEGRATION_V2.md#set-up-the-selected-source-or-installed-candidate) → [47-case runner](UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) → [receiving modules](UNIFIED_INTEGRATION_V2.md#receiving-modules) |
 | Qualify an external native provider | [Native pipeline](NATIVE_PIPELINE_CANDIDATE.md) → [static supervisor scope](STATIC_SUPERVISOR_CANDIDATE.md) → [current operator handoff](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/UNIFIED_INTEGRATION_HANDOFF.md) |
 | Inspect a portable delivery | [Offline kit build, viewer and launcher](https://github.com/HMarcusWH/PermanssonLean/blob/main/tools/offline_evaluation/README.md) |
 | Review source and execution evidence | [Implementation overview](IMPLEMENTATION_OVERVIEW.md) → [reviewer guide](REVIEWER_GUIDE.md) → [scoped evidence](EVIDENCE_AND_RECEIPTS.md) |
@@ -17,19 +17,22 @@ takes its own request format. Native C10/C11 remain separate from both the
 
 ## Orientation
 
+- [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md) — current native 0.3.0 scope, four installed routes, detached compiler observations and publication
+- [`RELEASE_ACCEPTANCE_0_2_0.md`](RELEASE_ACCEPTANCE_0_2_0.md) — preserved 0.2.0 numeric release record
+
 - [`PAPER2_MAPPING.md`](PAPER2_MAPPING.md) — all 26 profile reading routes into the reviewed v2.0.1 paper, with pinned publication and current-documentation links
 - [`IMPLEMENTATION_OVERVIEW.md`](IMPLEMENTATION_OVERVIEW.md) — pipeline, package layout, bridges
 - [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md) — reproducing the evidence and reviewing one profile end to end
 - [`CAPABILITY_SCOPES.md`](CAPABILITY_SCOPES.md) — every profile, its command, checker and Lean family
 - [`EVIDENCE_AND_RECEIPTS.md`](EVIDENCE_AND_RECEIPTS.md) — receipt fields and the separate levels of evidence
 - [`NATIVE_PROOF_REPLAY.md`](NATIVE_PROOF_REPLAY.md) — replaying Lean candidates on the pinned toolchain
-- [`UNIFIED_INTEGRATION_V2.md`](UNIFIED_INTEGRATION_V2.md) — current candidate setup, direct requests, catalogue runner and qualification
+- [`UNIFIED_INTEGRATION_V2.md`](UNIFIED_INTEGRATION_V2.md) — native setup, direct requests, catalogue runner and qualification
 - [`GENERALIZED_DYNAMICS_CANDIDATE.md`](GENERALIZED_DYNAMICS_CANDIDATE.md) — earlier generalized request format and receiving APIs
 - [`EXAMPLES_AND_LIMITS.md`](EXAMPLES_AND_LIMITS.md) — separate numeric/V2 example routes and numeric-profile limits
 - [`ROADMAP.md`](ROADMAP.md) — preserved planning record and later bounded implementations
 - [`ACCEPTANCE_STATUS.md`](ACCEPTANCE_STATUS.md) — November 1 release gates and source-bound bridge evidence
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — trust boundary and deliberately limited scopes
-- [`ACCEPTANCE.md`](ACCEPTANCE.md), [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md) — release-side criteria, the release procedure and the record of released versions (0.2.0)
+- [`ACCEPTANCE.md`](ACCEPTANCE.md) — original numeric acceptance criteria; native release policy is separately versioned
 - [`SEMANTIC_DIGEST_PROFILE.md`](SEMANTIC_DIGEST_PROFILE.md) — request identity hashing
 - [`DOMAIN_IMPORTS.md`](DOMAIN_IMPORTS.md), [`FEDERATION_CONTRACT.md`](FEDERATION_CONTRACT.md) — envelopes for external data
 - [Finite model-set effects and simultaneous coverage](identified-model-set.md)

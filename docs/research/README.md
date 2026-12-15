@@ -3,7 +3,7 @@
 [Documentation](../README.md) · [Current integration](../UNIFIED_INTEGRATION.md) · [Proof guide](../PROOF_GUIDE.md) · [Verification lanes](../../verification/research/README.md)
 
 This index connects historical research records to later implementations through
-the [#162 merge](https://github.com/HMarcusWH/PermanssonLean/commit/77e990cdd780df9a717ce207e7ad2ea90fe3c610).
+the [#164 merge](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561).
 An OPEN, DRAFT or pending-build statement inside an older record describes that
 record's source and scope. The links below identify later providers without
 changing the original theorem hypotheses, receipts or acceptance decisions.
@@ -15,11 +15,13 @@ For the original lane records, start with the [guide to the ledgers](../LANE_REA
 | Purpose | Route |
 |---|---|
 | Current integrated source and application modes | [Unified map](../UNIFIED_INTEGRATION.md) and [47-case runner](../APPLICATION_WALKTHROUGH.md#run-the-example-collection) |
-| Source, foundation, installed and historical-case execution | [Canonical order](../operations/UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order) and [environment preparation](../operations/UNIFIED_INTEGRATION_HANDOFF.md#prepare-the-replay-environment) |
+| Current paper and formalization scope | [Author preprint v2.1.0](../../paper2/v2.1.0/README.md), [reference](../reference/v2.1.0/README.md) and [current scope map](../CURRENT_FORMALIZATION_MAP.md) |
+| Ordinary source and native release checks | [Checks by purpose](../VERIFYING_A_CHECKOUT.md#choose-the-check) and [native installed qualification](../VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release) |
+| Full-portfolio, foundation and historical-case execution | [Advanced order](../operations/UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order) and [environment preparation](../operations/UNIFIED_INTEGRATION_HANDOFF.md#prepare-the-replay-environment) |
 | Generalized dynamics before the unified candidate | [N00–N17 crosswalk](GENERALIZED_DYNAMICS_CROSSWALK.md) and [composition chronology](../../research/post_v201/composition/README.md) |
 | Which object a uniqueness theorem concerns | [Uniqueness crosswalk](UNIQUENESS_CROSSWALK.md) |
 | Reviewed November statements | [Mathematical crosswalk](../paper2/MATHEMATICAL_CROSSWALK.md), [guide-to-paper map](../paper2/GUIDE_TO_PAPER.md), [edition's residual ledger](../paper2/RESIDUAL_STATUS.md) |
-| Candidate mathematical correspondence and corrections | [Candidate corrections](../paper2/CANDIDATE_CORRECTIONS.md), [novelty/review index](../../research/novelty/README.md), [Volume G](../reference/next-edition-candidate/unified_volume.md) |
+| Mathematical correspondence and corrections | [v2.1.0 source index](../../paper2/v2.1.0/indices/source_crosswalk.json), preserved [candidate corrections](../paper2/CANDIDATE_CORRECTIONS.md), [novelty/review index](../../research/novelty/README.md) and [Volume G](../reference/v2.1.0/unified_volume.md) |
 | Earlier attempts and their exact source | [Dated observations](../../research/post_v201/unified_integration/observations/README.md) |
 
 ## Later bounded providers

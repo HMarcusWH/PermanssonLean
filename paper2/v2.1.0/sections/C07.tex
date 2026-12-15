@@ -1,0 +1,98 @@
+\section{Finite recurrence and the complete law of random occupations}\label{sec:C07}
+
+Finite state spaces admit a complete occupation theory without irreducibility or aperiodicity of the whole chain. The correct general limit is a random probability measure: the trajectory selects a closed recurrent class and then realizes that class's stationary occupation law. Its distribution is itself a probability measure on a space of probability measures. Keeping these two levels distinct is essential for the exact regime characterization in the next section.
+
+Let $Y$ be a nonempty finite set with its discrete measurable and topological structures and let $K$ be a stochastic matrix. Put an edge $y\to z$ exactly when $K(y,\{z\})>0$. Reachability includes the length-zero path; communication is mutual reachability. A recurrent class is a communicating class with no outgoing positive edge. Denote the distinct recurrent classes by $C_1,\ldots,C_r$ and their union by $C_*$. The finite condensation graph has at least one sink, so $r\ge1$.
+
+\begin{theorem}[Eventual class selection]\label{thm:C07-class-selection}
+From every initial probability law, the canonical chain reaches $C_*$ in finite time almost surely and thereafter remains in exactly one recurrent class. Each $K|_{C_i}$ has a unique stationary probability $\pi_i$, strictly positive on every state of $C_i$. Let $I$ be the almost surely unique selected class and define
+\begin{equation}\label{eq:C07-weights}
+ q_i(y)=\Prob_y^K(I=i),\qquad q_i(\mu)=\int q_i(y)\,\mu(\dd y).
+\end{equation}
+Then $q_i(y)>0$ if and only if $C_i$ is graph-reachable from $y$. The weights sum to one, are harmonic under $K$, and take boundary values $q_i=\ind{j=i}$ on $C_j$.
+\end{theorem}
+\begin{proof}
+Every state has a finite positive-edge path to a sink of the condensation graph. Choose one such path from each state, let $m$ exceed their lengths, and let $\varepsilon>0$ be the minimum of their finitely many positive path probabilities. Because $C_*$ is closed, the probability of having hit $C_*$ within $m$ steps is at least $\varepsilon$ from every state. Applying the Markov property at blocks of length $m$ gives
+\[
+ \Prob_y(T_{C_*}>km)\le(1-\varepsilon)^k,
+\]
+which tends to zero. Closed classes cannot communicate with one another once entered, proving unique selection.
+
+On a finite closed irreducible class, Ces\`aro averages of one-time laws have stationary subsequential limits in the compact simplex. Any stationary probability gives positive mass to every state: a zero-mass state forces all predecessors with positive edges to have zero mass, and irreducibility propagates this to the whole class. Every harmonic function is constant by the maximum principle and irreducibility. The kernel of $I-K|_{C_i}$ therefore has dimension one, so its left kernel has dimension one as well; normalization makes the stationary probability unique. This also proves the Poisson equation used below.
+
+The selector event can be written $\{I=i\}=\bigcup_N\bigcap_{n\ge N}\{Y_n\in C_i\}$ up to the common null set, and is measurable. Harmonicity follows by conditioning on $Y_1$; boundary values follow from closedness. A positive graph path to $C_i$ gives a positive probability of selection. Conversely, selection requires a finite first visit to $C_i$. A positive probability for such a visit contains at least one positive-probability finite path, hence a graph path. Integrating the point-start probabilities gives \eqref{eq:C07-weights}.
+\end{proof}
+
+The transient block $Q=K|_{Y\setminus C_*}$ has $Q^n\mathbf1\to0$. If $R_i(y)=K(y,C_i)$ on transient states, the same weights are
+\begin{equation}\label{eq:C07-fundamental}
+ q_i|_{Y\setminus C_*}=(I-Q)^{-1}R_i
+          =\sum_{n=0}^{\infty}Q^nR_i.
+\end{equation}
+The block-geometric bound in the proof makes this series convergent and proves uniqueness of the harmonic boundary-value problem. It supplies actual probabilities rather than merely an indication that a class can be reached.
+
+\begin{theorem}[Actual random empirical limit and its whole law]\label{thm:C07-random-limit}
+For every initial probability $\mu$,
+\begin{equation}\label{eq:C07-physical-limit}
+ L_T=\frac1T\sum_{t<T}\delta_{Y_t}
+       \ \Longrightarrow\ \Lambda=\pi_I
+       \quad\Prob_\mu^K\text{-almost surely}.
+\end{equation}
+The map $\Lambda:Y^{\N}\to\mathcal P(Y)$ has a measurable version and its complete distribution is
+\begin{equation}\label{eq:C07-physical-law}
+ \Law_{\Prob_\mu^K}(\Lambda)=\sum_{i=1}^r q_i(\mu)\,\delta_{\pi_i}.
+\end{equation}
+For any frozen descriptor $h:Y\to H$ into a Borel topological space, the observed empirical measures converge almost surely to $h_\#\pi_I$, and
+\begin{equation}\label{eq:C07-observed-law}
+ \Law_{\Prob_\mu^K}(h_\#\Lambda)
+       =\sum_{i=1}^r q_i(\mu)\,\delta_{h_\#\pi_i}.
+\end{equation}
+Equal observed atoms are aggregated by adding their selection weights. No injectivity of $h$ and no aperiodicity of $K$ are required.
+\end{theorem}
+\begin{proof}
+First start in an irreducible class $C_i$. For any function $f:C_i\to\R$, linear algebra gives a bounded solution $g$ of
+\[
+ g-Kg=f-\pi_i f,
+\]
+because the right side is orthogonal to the unique left null vector $\pi_i$. Put $D_t=g(Y_{t+1})-Kg(Y_t)$. These bounded martingale differences satisfy $T^{-1}\sum_{t<T}D_t\to0$ almost surely. One proof applies martingale convergence to $\sum_t D_t/(t+1)$, whose squared increments have a summable expectation, and then Kronecker's lemma. Summation of the Poisson equation gives
+\[
+ \frac1T\sum_{t<T}(f(Y_t)-\pi_i f)
+ =\frac{g(Y_0)-g(Y_T)}T+\frac1T\sum_{t<T}D_t\longrightarrow0.
+\]
+It suffices to take the finitely many singleton indicators. Therefore the empirical coordinate masses converge to $\pi_i$, which is weak convergence on finite $Y$.
+
+From any start, Theorem~\ref{thm:C07-class-selection} supplies a finite entrance time and a selected class. Condition on the countable collection of entrance times and states, apply the preceding classwise assertion to the actual future law, and delete the finite prefix using Lemma~\ref{lem:C02-empirical}. This proves \eqref{eq:C07-physical-limit}. The map $I\mapsto\pi_I$ takes finitely many values, so it is measurable, and partitioning by its selector events gives \eqref{eq:C07-physical-law}. Every map from finite discrete $Y$ is continuous; pushforward of the convergent empirical measures therefore gives the observed convergence. The same finite partition gives \eqref{eq:C07-observed-law}, including aggregation when several $h_\#\pi_i$ coincide.
+\end{proof}
+
+These are the actual canonical-path results proved in the repository, rather than a definition of a surrogate class-valued random variable:
+\src{PermanssonResearch/MultipleLimit/FiniteOccupationRandomLaw.lean}{physicalOccupationLimit_ae_correct};
+\src{PermanssonResearch/MultipleLimit/FiniteOccupationRandomLaw.lean}{physicalOccupationLimit_full_law};
+\src{PermanssonResearch/MultipleLimit/FiniteOccupationRandomLaw.lean}{observedOccupationLimit_ae_correct};
+\src{PermanssonResearch/MultipleLimit/FiniteOccupationRandomLaw.lean}{observedOccupationLimit_full_law}.
+The supporting selector, stationary uniqueness, coordinate occupation, measurable pushforward and aggregation layers provide the intermediate steps, as indexed in Appendix~\ref{app:D}.
+
+\subsection{Mixtures, periodicity and descriptor merging}
+
+The deterministic barycenter
+\begin{equation}\label{eq:C07-barycenter}
+ \bar\pi_\mu=\E_\mu\Lambda=\sum_iq_i(\mu)\pi_i
+\end{equation}
+is stationary and is the limit of the expected empirical measures. Indeed, finite-coordinate dominated convergence applies to \eqref{eq:C07-physical-limit}, and a mixture of stationary measures is stationary. But \eqref{eq:C07-barycenter} is a measure on $Y$, whereas \eqref{eq:C07-physical-law} is a measure on $\mathcal P(Y)$. They encode different objects.
+
+\begin{example}[Branching and a periodic class]\label{ex:C07-branching}
+Let $s$ move in one step to absorbing state $a$ with probability $p\in(0,1)$ and to absorbing state $b$ otherwise. Then $\Lambda$ is $\delta_a$ or $\delta_b$; it is never the nontrivial barycenter $p\delta_a+(1-p)\delta_b$ on an individual trajectory. Its law is $p\delta_{\delta_a}+(1-p)\delta_{\delta_b}$. If $h(a)=h(b)$, however, both observed targets coincide, so the observed occupation limit is deterministic. A descriptor can thus merge genuinely distinct physical recurrence classes.
+
+For a deterministic two-cycle $a\leftrightarrow b$, the one-time law from $a$ alternates and does not converge, but every trajectory's occupation converges to $(\delta_a+\delta_b)/2$. Aperiodicity is needed for certain one-time marginal limits, not for this occupation theorem.
+\end{example}
+
+More generally, a probability vector $\lambda$ on recurrent classes determines both a stationary barycenter $\sum_i\lambda_i\pi_i$ and a law of random limits $\sum_i\lambda_i\delta_{\pi_i}$. The latter retains heterogeneity across trajectories. Pushing through a descriptor can merge atoms but cannot justify replacing a random limit by its mean before evaluating a nonlinear property of that limit. For instance, in the branching example, $\E[\Lambda(\{a\})^2]=p$, whereas $\bar\pi_\mu(\{a\})^2=p^2$.
+
+\subsection{Frozen basins and the sharp observed family}
+
+For a nonempty frozen basin $B_0\subseteq Y$, let
+\begin{equation}\label{eq:C07-sharp-family}
+ \mathcal R_K(B_0)=\{i:\exists y\in B_0, q_i(y)>0\},\qquad
+ \mathcal F_{K,h}(B_0)=\{h_\#\pi_i:i\in\mathcal R_K(B_0)\}.
+\end{equation}
+The second set is the sharp observed occupation family: every possible pathwise target from the basin belongs to it, and every listed target occurs with positive probability from some basin start. Repeated targets are a single element of the set but retain their summed weights in the law \eqref{eq:C07-observed-law}. A finite class that is unreachable from the frozen basin supplies neither an obstruction nor an extra possible limit for that basin.
+
+This separates three questions. A family asks which limits can occur. A selection law asks with what probabilities they occur from a stated initial law. An original exact GR asks whether the whole family collapses to its particular predeclared target while its other original gates hold. The next section answers the third question without changing it into either of the first two.

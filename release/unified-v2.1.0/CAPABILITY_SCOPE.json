@@ -1,0 +1,372 @@
+{
+  "application_version": "0.3.0",
+  "claims": {
+    "aggregate_containment_qualified": false,
+    "empirical_identification": "NOT_IDENTIFIED",
+    "external_process_provider_admission": false,
+    "independent_mathematical_acceptance": "NOT_ASSESSED",
+    "independent_security_review": false,
+    "lean_status": "NOT_EXECUTED",
+    "scientific_claims_verified": false
+  },
+  "distribution_routes": [
+    "builder_wheel",
+    "normalized_sdist_wheel"
+  ],
+  "examples": {
+    "bytes": 694155,
+    "path": "apps/permansson/application-successor/src/permansson_app/data/successor_candidate_examples.v2.json",
+    "sha256": "87fd488a1c33a5b67d391e0ef63d71ea1cf49c9f857683d6bc583911408f419a"
+  },
+  "format": "Permansson.UnifiedRelease.CapabilityScope.v1",
+  "legacy_and_native_profile_counts_are_additive": false,
+  "legacy_profile_ids": [
+    "finite.adaptive_block_control.numeric.v1",
+    "finite.almost_sure_safety_core.numeric.v1",
+    "finite.alpha_P_U.induced_kernel.numeric.v1",
+    "finite.cq1_certificate_transport.numeric.v1",
+    "finite.cq1_constitutive_certificate.numeric.v1",
+    "finite.first_exit_and_survival.numeric.v1",
+    "finite.frozen_menu.numeric.v1",
+    "finite.hitting_bellman.numeric.v1",
+    "finite.killed_kernel.survival.numeric.v1",
+    "finite.metric_contraction_perturbation.numeric.v1",
+    "finite.nonlinear_classwise_stationary.numeric.v1",
+    "finite.observation_history_tree.numeric.v1",
+    "finite.one_step_observation_belief.numeric.v1",
+    "finite.one_step_risk_infeasibility.numeric.v1",
+    "finite.one_step_risk_occupancy.numeric.v1",
+    "finite.patch_grammar.numeric.v1",
+    "finite.path_perturbation_tv.numeric.v1",
+    "finite.private_control_stage_saddle.numeric.v1",
+    "finite.random_occupation.numeric.v1",
+    "finite.rational_algebra_witness.numeric.v1",
+    "finite.rectangular_vs_committed_nature.numeric.v1",
+    "finite.residence_monitor.numeric.v1",
+    "finite.two_player_protocol.numeric.v1",
+    "finite.typed_quotient.numeric.v1",
+    "lp.exact_rational.independent_verification.v1",
+    "lp.exact_rational.optimality.numeric.v1"
+  ],
+  "limitations": [
+    "The 26 legacy profiles and 20 native profiles describe overlapping interfaces, not 46 distinct mathematical capabilities.",
+    "Exact, interval and conditional calculations are claims about declared inputs under each profile's explicit assumptions.",
+    "receiving_source emits source. The release workflow does not execute Lean; detached compiler observations must identify their exact source, compiler and subject.",
+    "The V2 request and receipt schemas retain their conservative runtime authority flags. Publication qualifies software bytes on the selected platform matrix, not a received document or a real-world claim.",
+    "The existing full portfolio certificate, historical reviews, aggregate containment and external provider admission remain separate. This policy neither changes nor completes those contracts.",
+    "Native C10/C11 behavior remains available under its existing separate scope; its walkthrough is regression evidence, not an expansion of the 26 legacy numeric release scope."
+  ],
+  "literal_example_count": 47,
+  "modes": [
+    "conditional_numeric",
+    "data_correspondence",
+    "evidence_only",
+    "exact_numeric",
+    "interval_numeric",
+    "receiving_source"
+  ],
+  "native_profile_count": 20,
+  "native_profiles": {
+    "affine_outer_set": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "outer_exact_numeric",
+        "outer_receiving_source"
+      ],
+      "literal_example_count": 2,
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "bounded_real_affine_polytope"
+    },
+    "benchmark": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "benchmark_kite_ae",
+        "benchmark_matching_ae",
+        "benchmark_transport_ae",
+        "benchmark_x1",
+        "benchmark_x1_ae"
+      ],
+      "literal_example_count": 5,
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "fixed_x1_and_four_ae_operations"
+    },
+    "composition_graph": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "composed_interval_numeric",
+        "composed_receiving_source"
+      ],
+      "literal_example_count": 2,
+      "modes": [
+        "interval_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "registered_r6_r7_actual_law_graph"
+    },
+    "ct_uniformization": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "ct_endpoint_interval_numeric",
+        "ct_endpoint_receiving_source",
+        "ct_error_interval_numeric",
+        "ct_error_receiving_source",
+        "ct_killed_interval_numeric",
+        "ct_killed_receiving_source",
+        "ct_margin_interval_numeric",
+        "ct_margin_receiving_source",
+        "ct_signed_endpoint_interval_numeric",
+        "ct_signed_endpoint_receiving_source"
+      ],
+      "literal_example_count": 10,
+      "modes": [
+        "interval_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "selected_common_clock_quantity"
+    },
+    "equilibrium_transport": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "r6_exact_numeric",
+        "r6_receiving_source"
+      ],
+      "literal_example_count": 2,
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_prefix_survival"
+    },
+    "finite_belief": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "belief_exact_numeric",
+        "belief_receiving_source"
+      ],
+      "literal_example_count": 2,
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_observe_first_policy_tree"
+    },
+    "finite_law": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "finite_law_count_scaling"
+      ],
+      "literal_example_count": 1,
+      "modes": [
+        "data_correspondence"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_exact_mass_and_probability_law"
+    },
+    "history_quotient": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "history_exact_numeric",
+        "history_receiving_source"
+      ],
+      "literal_example_count": 2,
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_labeled_history"
+    },
+    "identification_assurance": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "identification_assurance"
+      ],
+      "literal_example_count": 1,
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_structural_identification_with_explicit_sampling_conditions"
+    },
+    "identified_model_set": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "identified_conditional",
+        "identified_exact",
+        "identified_receiving_source"
+      ],
+      "literal_example_count": 3,
+      "modes": [
+        "exact_numeric",
+        "conditional_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "declared_finite_model_family"
+    },
+    "native_r1_r5": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "native_r1_r5"
+      ],
+      "literal_example_count": 1,
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "fixed_receiver_owned_finite_graph"
+    },
+    "nonfinite_dirac": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "nonfinite_dirac",
+        "nonfinite_dirac_attainment"
+      ],
+      "literal_example_count": 2,
+      "modes": [
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "constructed_real_dirac_first_moment_instance"
+    },
+    "nonfinite_evidence": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "nonfinite_evidence"
+      ],
+      "literal_example_count": 1,
+      "modes": [
+        "evidence_only"
+      ],
+      "provider": "permansson_native",
+      "scope": "pinned_nonfinite_theorem_and_premise_catalog"
+    },
+    "observation_history": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "observation_history"
+      ],
+      "literal_example_count": 1,
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "complete_finite_joint_observation_history_and_hidden_monitor"
+    },
+    "r6_marked_path": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "r6_marked_exact_numeric",
+        "r6_marked_receiving_source"
+      ],
+      "literal_example_count": 2,
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "complete_finite_state_marked_prefix_score"
+    },
+    "r7_clock_margin": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "r7_full_endpoint_interval_numeric",
+        "r7_full_endpoint_receiving_source",
+        "r7_full_killed_interval_numeric",
+        "r7_full_killed_receiving_source",
+        "r7_full_signed_endpoint_interval_numeric",
+        "r7_full_signed_endpoint_receiving_source"
+      ],
+      "literal_example_count": 6,
+      "modes": [
+        "interval_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "complete_finite_common_clock_absolute_margin"
+    },
+    "scalar_exp": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "scalar_exp"
+      ],
+      "literal_example_count": 1,
+      "modes": [
+        "interval_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "independent_validated_real_scalar_enclosure"
+    },
+    "source_lineage": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "source_lineage"
+      ],
+      "literal_example_count": 1,
+      "modes": [
+        "evidence_only"
+      ],
+      "provider": "permansson_native",
+      "scope": "read_only_declared_source_rows"
+    },
+    "theorem_evidence": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "theorem_reference"
+      ],
+      "literal_example_count": 1,
+      "modes": [
+        "evidence_only"
+      ],
+      "provider": "permansson_native",
+      "scope": "versioned_theorem_source_lookup"
+    },
+    "typed_exchange": {
+      "enforcement": "single_worker_no_fork",
+      "example_ids": [
+        "typed_rational"
+      ],
+      "literal_example_count": 1,
+      "modes": [
+        "data_correspondence"
+      ],
+      "provider": "permansson_native",
+      "scope": "exact_receiver_owned_wire_subject"
+    }
+  },
+  "platforms": [
+    "linux-x86_64-cpython-3.12",
+    "linux-x86_64-cpython-3.13"
+  ],
+  "policy": {
+    "bytes": 11484,
+    "path": "verification/application_successor/native_release_policy.v1.json",
+    "sha256": "2a115ccfad903d2fd898301c70a276d5444b919fc62fe264d7f4ee513e289dd2"
+  },
+  "profile_mode_pair_count": 30,
+  "registry": {
+    "bytes": 5175,
+    "path": "apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json",
+    "sha256": "380edc68610db16136f78dba33145cb31f7334811d921648724d7c89c8c58382"
+  },
+  "required_literal_example_executions": 188,
+  "runtime_requirements": [
+    "Linux x86_64",
+    "CPython 3.12 or 3.13",
+    "/usr/bin/prlimit",
+    "libseccomp.so.2",
+    "pidfd_open"
+  ],
+  "status": "SOURCE_SCOPE_NOT_EXECUTION_OR_PUBLICATION_EVIDENCE"
+}

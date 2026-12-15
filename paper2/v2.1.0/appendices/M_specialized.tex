@@ -1,0 +1,315 @@
+\section{Specialized dictionary, shell and source proofs}\label{app:M}
+
+This appendix develops the mathematics summarized in Section~\ref{sec:C26}. The concrete Weil--CCM statements retain the canonical source normalization and the analytic inputs of the five earlier manuscripts. A local theorem about a symmetric real matrix is identified as such; a concrete canonical source identity is identified with its earlier-paper source. This prevents the abstract real profiles formalized in the current repository from being mistaken for a new local formalization of the full arithmetic development.
+
+\subsection{Canonical dictionary and the literal-tent defect}\label{M:tent}
+
+Fix $L>0$ and the centered index set $I_N=\{-N,\ldots,N\}$. The symmetric physical basis tests used for the real bilinear dictionary are
+\[
+ k_{nm,L}(y)=\tfrac12 q_{nm}(|y|,L)\ind{|y|\le L},
+\]
+where, for $0\le t\le L$,
+\begin{equation}\label{eq:M:basis}
+ q_{nm}(t,L)=
+ \begin{cases}
+  2(1-t/L)\cos(2\pi nt/L),&n=m,\\[2pt]
+  \displaystyle\frac{\sin(2\pi nt/L)-\sin(2\pi mt/L)}{\pi(m-n)},&n\ne m.
+ \end{cases}
+\end{equation}
+For real coefficients $u$, put $s(u)=\sum_nu_n$ and $k_{u,L}=\sum_{n,m}u_nu_mk_{nm,L}$. The canonical regularity calculation gives
+\[
+ k_{u,L}=s(u)^2\tau_L+r_{u,L},\qquad r_{u,L}\in C_c^2(\R).
+\]
+One checks this by subtracting the tent term on each smooth interval and matching the one-sided value and first two derivatives at zero and at $\pm L$. The cusp derivative is the common coefficient-sum channel: the diagonal and off-diagonal terms together give the factor $s(u)^2$. Thus $s(u)=0$ removes the nonsmooth seam exactly. In particular $k_{00,L}=\tau_L$, while $k_{nn,L}-k_{00,L}$ is smooth and compactly supported.
+
+Let $\mathcal R(f)$ denote the deterministic Guinand--Weil functional in the same Fourier normalization, comprising its pole, prime and archimedean terms. Define
+\[
+ (Z_{N,L})_{nm}=\sum_\rho m_\rho\widehat k_{nm,L}(\gamma_\rho),
+ \qquad (D_{N,L})_{nm}=\mathcal R(k_{nm,L}).
+\]
+The complete zero sums are absolutely convergent. For a $C_c^2$ test, twice integrating by parts gives quadratic decay on any fixed horizontal strip. The tent transform has the same decay, and zero counting gives summability of the inverse-square zero weight. Polarizing the quadratic contractions for $e_n\pm e_m$ gives the entrywise assertion. This is why finite contraction and polarization may be interchanged with the complete zero sum.
+
+For $d_n=e_n-e_0$, the polarized test formed from $d_n,d_m$ is smooth because its coefficient-sum seam vanishes. The inherited smooth explicit formula therefore gives
+$d_n^{\mathsf T}(Z-D)d_m=0$. The second-difference calculation of Section~\ref{C26:scalar} confines $Z-D$ to the rank-at-most-two seam. Applying the same explicit formula to $k_{nn,L}-k_{00,L}$ gives $(Z-D)_{nn}=(Z-D)_{00}$. Hence
+\[
+ Z-D=\delta_L\mathbf1\mathbf1^{\mathsf T},\qquad
+ \delta_L=\sum_\rho m_\rho\widehat\tau_L(\gamma_\rho)-\mathcal R(\tau_L).
+\]
+The centered test does not depend on $N$, proving dimension independence. Evaluating its centered diagonal also proves that $Z=D$ if and only if $\delta_L=0$ for any one size, and the same scalar condition settles every size.
+
+The transform is explicitly
+\begin{equation}\label{eq:M:tenttransform}
+ \widehat\tau_L(z)=
+ \begin{cases}2(1-\cos(Lz))/(Lz^2),&z\ne0,\\L,&z=0.
+ \end{cases}
+\end{equation}
+Choose a real even nonnegative smooth mollifier $\varphi$ supported in $[-1,1]$ with integral one. Put $\varphi_\varepsilon(x)=\varepsilon^{-1}\varphi(x/\varepsilon)$ and $\tau_{L,\varepsilon}=\tau_L*\varphi_\varepsilon$. For $0<\varepsilon\le1$ these are smooth tests in the common support envelope $[-L-1,L+1]$, with transform
+$\widehat\tau_{L,\varepsilon}(z)=\widehat\tau_L(z)\widehat\varphi(\varepsilon z)$.
+The second factor tends to one and is uniformly bounded on $|\operatorname{Im}z|\le1/2$.
+
+Apply the smooth explicit formula and pass to the limit in each channel. On the zero side, \eqref{eq:M:tenttransform} and inverse-square zero summability give a common summable majorant. The two pole frequencies $\pm i/2$ converge individually. The prime terms have one finite cutoff because of the common support envelope, so their limit is termwise. On the archimedean integral, quadratic real-axis decay times the logarithmically growing gamma density gives an integrable majorant. Dominated summation and dominated integration therefore prove the literal-tent explicit formula and $\delta_L=0$.
+
+These steps recover an exact representation theorem. They do not establish that the resulting matrix is positive semidefinite. The bilinear real-dictionary convention used here and the Hermitian boundary-flat source quadratic form used below are connected by the earlier papers' normalization and evenization bridges; those bridges are retained as concrete canonical source identifications, not inferred for arbitrary symmetric matrices. \citep{ScalarDefect2026}
+
+\subsection{Continuity, three-mode legalization and persistent detection}\label{M:detection}
+
+For $f\in C_c^2$ and continuous $g$ supported in $[-L,L]$, the direct Fourier bound is
+$|\widehat g(z)|\le e^{L|\operatorname{Im}z|}\|g\|_1$.
+For $f$, the zeroth and twice-integrated-by-parts bounds combine to
+\[
+ (1+|z|^2)|\widehat f(z)|
+ \le e^{L|\operatorname{Im}z|}(\|f\|_1+\|f''\|_1).
+\]
+Nontrivial zeta zeros have $|\operatorname{Im}\gamma_\rho|\le1/2$. Thus each summand of \eqref{eq:C26:Weil} is dominated by
+$e^L(\|f\|_1+\|f''\|_1)\|g\|_1m_\rho/(1+|\gamma_\rho|^2)$,
+which is summable. This proves \eqref{eq:C26:Weilbound} and legitimizes the exact cross identity. Consequently
+\begin{align}\label{eq:M:Weilerror}
+ |\mathcal W(p,p)-\mathcal W(h,h)|
+ &\le e^LS_\zeta\big[(\|p-h\|_1+\|(p-h)''\|_1)\|p\|_1\notag\\
+ &\hspace{37mm}+(\|h\|_1+\|h''\|_1)\|p-h\|_1\big].
+\end{align}
+If both errors are at most $\eta\le1$, the right side is at most
+\[
+ e^LS_\zeta\eta(3\|h\|_1+\|h''\|_1+2).
+\]
+This estimate consumes two explicit error norms. It is stronger for the application than an unquantified assertion that some topology makes the form continuous.
+
+Now suppose the closed support of $h\in C_c^2$ lies strictly inside $(0,L)$. Its value and first two derivatives vanish near both endpoints. The second derivative induces a continuous periodic function on $\R/L\mathbb Z$ with mean zero. Approximate that function uniformly by a finite trigonometric polynomial with zero constant coefficient. Divide its nonzero Fourier coefficients by $(2\pi in/L)^2$ and choose the zero mode so the resulting polynomial $q$ satisfies $q(0)=0$. Then $q''$ approximates $h''$ uniformly. The error $e_1=q'-h'$ has mean zero and small derivative. For example,
+$\|e_1\|_\infty\le2L\|e_1'\|_\infty$,
+and $q(0)=h(0)=0$ gives $\|q-h\|_\infty\le L\|e_1\|_\infty$. Hence all three jets can be approximated simultaneously to any tolerance. This periodic formula may still have nonzero endpoint derivatives, so its hard extension is not yet legal.
+
+For centered coefficients $u$ of that formula, write $m_j=M_j(u)$. Define a correction supported only on $-1,0,1$:
+\begin{equation}\label{eq:M:correction}
+ (Cu)_{-1}=(m_1-m_2)/2,\qquad
+ (Cu)_0=m_2-m_0,\qquad
+ (Cu)_1=-(m_1+m_2)/2.
+\end{equation}
+Its first three moments are $-m_0,-m_1,-m_2$. Thus $P_Nu=u+Cu$ lies in $V_N$, and $P_N$ is the identity on $V_N$. If $m_0=0$, then
+\[
+ \|q_{Cu}\|_\infty\le L^{-1/2}(|m_1|+2|m_2|),\qquad
+ \|q_{Cu}''\|_\infty\le L^{-1/2}|\omega_L|^2(|m_1|+|m_2|),
+ \quad \omega_L=2\pi i/L.
+\]
+The endpoint formulas $q'(0)=L^{-1/2}\omega_Lm_1$ and $q''(0)=L^{-1/2}\omega_L^2m_2$ show these corrections tend to zero with the jet error. More explicitly, a uniform jet error $\varepsilon$ yields corrected value error at most
+$[1+|\omega_L|^{-1}+2|\omega_L|^{-2}]\varepsilon$
+and corrected second-derivative error at most $[2+|\omega_L|]\varepsilon$. Multiplication by the support length $L$ bounds the corresponding $L^1$ errors. Choose $\varepsilon$ sufficiently small to achieve any prescribed two-error tolerance. The corrected hard-window test is globally $C^2$ because its first three endpoint jets vanish exactly.
+
+If $\mathcal W(h,h)=-m<0$, choose $\eta>0$ with $\eta\le1$ and
+$e^LS_\zeta\eta(3\|h\|_1+\|h''\|_1+2)<m$.
+Equation~\eqref{eq:M:Weilerror} then forces the legal finite test to remain negative. The exact boundary-flat dictionary identifies its Weil value with $u^*A_{N,L}u$. A hypothetical off-critical zero enters only through the upstream complete-detector theorem of the earlier detection paper, which gives a strict negative compactly supported $C^2$ test. Common translation preserves its complete Weil self-form, and a sufficiently large right translation puts its support strictly inside a positive aperture. The detector theorem is an analytic source input, not a consequence of the abstract continuity inequality.
+
+The rank-three moment assertion has an explicit right inverse. To prescribe moments $(m_0,m_1,m_2)$, use coefficients
+\[
+ u_{-1}=(m_2-m_1)/2,\quad u_0=m_0-m_2,
+ \quad u_1=(m_2+m_1)/2.
+\]
+This proves surjectivity onto $\mathbb C^3$ for $N\ge1$ and therefore $\dim V_N=2N-2$. Centered zero extension preserves all powers $n^j$, and the new coefficients vanish, so every centered moment and the physical Fourier sum are unchanged. The canonical matrix entries depend on the actual centered frequency labels and $L$, making the old matrix the central principal block of the new one. Quadratic values and norms are consequently preserved exactly.
+
+The bad-size set $\{N:\exists u\in V_N,\ u^*A_{N,L}u<0\}$ is upward closed at fixed $L$. Under the complete-detector input, an off-critical zero gives one nonempty such set. Conversely, if all zeros lie on the critical line, \eqref{eq:C26:Weil} becomes the nonnegative sum $\sum_\rho m_\rho|\widehat p(\gamma_\rho)|^2$. The exact boundary-flat bridge then gives positivity at every finite size. These two implications establish the earlier paper's finite-hierarchy equivalence, without establishing either side unconditionally. \citep{PersistentDetection2026}
+
+\subsection{Abstract legal approximation and its exact scope}\label{M:abstractdetection}
+
+The current real-profile theorem applies to a bounded bilinear form $B$ with $|B(u,v)|\le C\|u\|\|v\|$, $C\ge0$. If $\|p-h\|\le\varepsilon$, then
+\begin{equation}\label{eq:M:bilinear}
+ |B(p,p)-B(h,h)|\le C\varepsilon(2\|h\|+\varepsilon).
+\end{equation}
+Indeed expand $B(p,p)-B(h,h)=B(p-h,h)+B(p,p-h)$, use $\|p\|\le\|h\|+\varepsilon$, and sum the bounds. If $B(h,h)=-\gamma$ and the right side is less than $\gamma$, strict negativity survives. Arbitrarily accurate approximants in a declared legal family therefore give a legal negative witness. A more general two-control estimate follows from $|B(u,v)|\le Ca(u)b(v)$:
+\[
+ |B(p,p)-B(h,h)|\le C[a(p-h)b(h)+a(p)b(p-h)].
+\]
+For an embedding $j$, persistence follows from the explicit identity $R(jv)=Q(v)$; injectivity or dimension growth alone is not enough. \src{PermanssonResearch/Specialized/FiniteDetection.lean}{quadratic_two_control_bound} \src{PermanssonResearch/Specialized/FiniteDetection.lean}{negative_persists_under_embedding}.
+
+There are sharp elementary boundaries. If the only legal point is zero, the exact approximant $p=h=1$ to the negative form $B(u,v)=-uv$ is illegal and proves no legal witness. If the source value is $Q(v)=-v^2$ but the target form is $R(v)=v^2$, the identity embedding preserves vectors but reverses the sign; it fails the form-preserving premise. These are proved source counterexamples rather than heuristic cautions. \src{PermanssonResearch/Specialized/BoundaryWitnesses.lean}{exact_but_illegal_approximant} \src{PermanssonResearch/Specialized/BoundaryWitnesses.lean}{changed_embedding_loses_negativity}.
+
+\subsection{First badness, cubic incidence and Schur reduction}\label{M:firstbad}
+
+Let $J_N$ reverse centered coordinates. The canonical Hermitian matrix commutes with $J_N$, and $V_N=V_N^+\oplus V_N^-$ orthogonally. In the even ambient sector the independent constraints are $M_0=M_2=0$, with normal plane $\operatorname{span}\{d^0,d^2\}$. In the odd ambient sector only $M_1=0$ remains, with normal line $\operatorname{span}\{d^1\}$. Hence both constrained parity dimensions are $N-1$ for $N\ge1$.
+
+If some finite size is bad, well-ordering supplies a least bad size. A negative total quadratic value has a negative parity component because the cross terms vanish under reversal symmetry. At successor size $K=N+1$ chosen globally first bad, both predecessor parity forms are nonnegative. Centered nesting identifies them with the compressions to their inherited spaces $W_\pm$. The orthogonal complements $S_\pm$ inside the successor sectors have dimension one. A negative compressed eigenmode exists by the finite-dimensional spectral theorem. It cannot belong to $W_p$, because that would have nonnegative quadratic value. This proves a nonzero shell component without asserting that a pure shell vector itself is negative.
+
+Define $Dv=(nv_n)_n$ on the even constrained sector. The moments and parity show $D$ maps into the odd constrained sector. If $Dv=0$, only the centered coordinate can survive, and $M_0(v)=0$ then kills it. Equal dimensions make $D$ an algebraic equivalence. It sends inherited even vectors to inherited odd vectors, but does not preserve the inner product in general.
+
+Let $g=P_-d^3$, and define the canonical shell vectors by $c_-=P_{S_-}g$ and $c_+=P_{S_+}D^{-1}g$. If $g=0$, then $d^3$ lies in the line spanned by $d^1$, impossible on the centered grid containing $1$ and $2$. Its odd shell component is nonzero as well. Otherwise $g$ would be inherited and its new outer coordinate at $K$ would vanish. Since $d^3-g$ is a multiple of $d^1$, that multiple would be $K^2$, giving
+\[
+ M_1(g)=\sum_{n=-K}^Kn^2(n^2-K^2)<0.
+\]
+Every term is nonpositive and the $n=1$ term is negative for $K\ge2$, contradicting $g\in V_K^-$. The pullback $D^{-1}g$ is also not inherited, since its image would then be inherited. Thus both cubic shell projections $c_\pm$ are nonzero.
+
+The negative compressed eigenmode has an exact ambient KKT residual: in the even sector $A_{K,L}v-\lambda v\in\operatorname{span}\{d^0,d^2\}$, and in the odd sector it lies in $\operatorname{span}\{d^1\}$. This is simply the statement that orthogonal compression annihilates the residual in the constrained sector. It gives the moment-normal geometry used in the cubic defect.
+
+For a general finite real block matrix with $H\ge0$, the shifted core satisfies
+$v^{\mathsf T}(H-\lambda I)v\ge(-\lambda)\|v\|^2$ when $\lambda<0$.
+It is positive definite and invertible. Gaussian block elimination yields
+\[
+ \det\begin{pmatrix}H-\lambda I&B\\B^{\mathsf T}&C-\lambda I\end{pmatrix}
+ =\det(H-\lambda I)\det\{C-\lambda I-B^{\mathsf T}(H-\lambda I)^{-1}B\}.
+\]
+The first eigen-equation forces $v=-(H-\lambda I)^{-1}Bw$; substitution gives the full shell equation \eqref{eq:C26:Schur}. Conversely, these two reduced relations recover both original equations. If a nonzero eigenvector had $w=0$, invertibility would force $v=0$, a contradiction.
+
+For a one-dimensional complex shell with generator $c$, use $H=P_WT|_W$ and $b=P_WTc$. The exact predecessor cancellation in \eqref{eq:C26:trial} puts the residual in $\mathbb Cc$. This proves scalarization. Pair the residual with $c$ and use self-adjointness to obtain the Schur expression in \eqref{eq:C26:secular}; its numerator is real. Any negative eigenmode has nonzero shell component and rescales to shell coordinate one, after which its predecessor is uniquely forced by invertibility. Therefore scalar roots and genuine negative eigenmodes are equivalent in both directions. \citep{CubicRigidity2026}
+
+The current real finite source differentiates the actual inverse in the Banach algebra of continuous linear maps. For $R_\lambda=(H-\lambda I)^{-1}$, differentiating $(H-\lambda I)R_\lambda=I$ gives $R_\lambda'=R_\lambda^2$. With the unit-shell coupling $b_e=b/\|c\|$ of Section~\ref{C26:firstbad}, symmetry gives $\ip{b_e}{R_\lambda^2b_e}=\|R_\lambda b_e\|^2$, hence \eqref{eq:C26:derivative}. This normalization supplies the factor $\|c\|^{-2}$ when the derivative is expressed using the original coupling $b$. The inverse exists on an open neighborhood of every negative shift, so the derivative is legitimate. This also makes the scalar strictly decreasing on the negative half-line by the ordinary mean-value theorem, although the exported source statement is the derivative theorem. It gives at most one negative scalar root for this fixed one-shell profile; it supplies no existence or exclusion result for a differently normalized or higher-dimensional shell.
+
+When the shell dimension is two, one scalar coordinate is insufficient. For instance $H=(0)$, $B=0$, $C=\operatorname{diag}(-1,0)$ and $\lambda=-1$ give Schur complement $\operatorname{diag}(0,1)$. Its first residual coordinate vanishes on $w=(0,1)$ while its second equals one. The full vector equation fails. Also $H=0$ at $\lambda=0$ is singular; the negative-shift inverse cannot simply be substituted at zero. \src{PermanssonResearch/Specialized/BoundaryWitnesses.lean}{dimension_two_retains_second_equation} \src{PermanssonResearch/Specialized/BoundaryWitnesses.lean}{zero_shift_does_not_supply_inverse}.
+
+\subsection{Source-normal extraction and cross-parity transfer}\label{M:parity}
+
+The concrete canonical source has the even commutation identity $A_{K,L}Dv=DA_{K,L}v$ for $v\in V_K^+$. This is a specialized consequence of its exact displacement identity and the vanishing boundary moments, not a property of every reversal-symmetric matrix. Write the normal residual as
+\[
+ A_{K,L}v=T_+v+a_0d^0+a_2d^2.
+\]
+Applying centered-index multiplication and then projecting to the odd constrained sector kills $a_0d^1$ and retains $a_2g$. Therefore $T_-Dv-DT_+v=a_2g$. Put
+\[
+ n^2=d^2-\frac{\ip{d^0}{d^2}}{\|d^0\|^2}d^0.
+\]
+This vector is nonzero and orthogonal to $d^0$. It is also orthogonal to $T_+v$, and $\ip{n^2}{d^2}=\|n^2\|^2$. Pairing the normal residual with $n^2$ shows $a_2=\Phi(v)$ and proves \eqref{eq:C26:cubicdefect}. The cubic generator is nonzero, but the coefficient functional may vanish; the correct rank statement is at most one.
+
+At the common successor size let $Dc_+=d+c_-$ and $g=a+c_-$, with $d,a\in W_-$. The canonical quotient normalization ensures that these shell coefficients are exactly one. For a common negative shift let $R_\pm=(H_\pm-\lambda I)^{-1}$, $u_\pm=c_\pm-R_\pm b_\pm$, and $\phi=\Phi(u_+)$. The cubic defect applied to the even residual gives
+\[
+ (T_--\lambda I)Du_+
+ =f+(F_++\phi)c_-,\qquad f=F_+d+\phi a\in W_-.
+\]
+Subtracting $R_-f$ cancels this predecessor residual and leaves shell coordinate one. By uniqueness of the predecessor solution,
+$u_-=Du_+-R_-f$.
+Define the odd correction functional
+\[
+ \chi_\lambda(y)=\frac{\ip{c_-}{T_-R_-y}}{\|c_-\|^2},\qquad y\in W_-.
+\]
+The term $\lambda R_-y$ has zero shell quotient. Taking the quotient of the corrected residual gives
+\[
+ F_-=F_++\phi-\chi_\lambda(f)
+ =[1-\chi_\lambda(d)]F_+ +[1-\chi_\lambda(a)]\phi.
+\]
+Thus $\alpha=1-\chi_\lambda(d)$ and $\Gamma=1-\chi_\lambda(a)$ are the coefficients in \eqref{eq:C26:transfer}. Symmetry of $R_-$ and orthogonality of shell and predecessor give
+\[
+ \ip{u_-}{g}=\|c_-\|^2-\ip{R_-b_-}{a}
+ =\|c_-\|^2[1-\chi_\lambda(a)].
+\]
+This proves the overlap formula. If $F_+=0$, $F_-=\Gamma\Phi(u_+)$; if $F_-=0$, $\alpha F_++\Gamma\Phi(u_+)=0$. The identities retain possible zero coefficients. They classify an obstruction at a first-bad state and do not contradict its existence. \citep{CubicRigidity2026}
+
+\subsection{Singular cores and direct zero-shift source rigidity}\label{M:zero}
+
+For a finite-dimensional self-adjoint $H$, $\operatorname{ran}H=(\ker H)^\perp$. Inclusion follows from $\ip{Hx}{z}=\ip{x}{Hz}=0$ for $z\in\ker H$, and dimension equality follows from rank--nullity. Hence $Hx=b$ is solvable precisely when $b$ is orthogonal to the full kernel. Any two preimages differ by a kernel vector, so $\ip{b}{x}$ is independent of the preimage.
+
+In the real profile, the block form
+\[
+ Q(v,t)=\ip{v}{Hv}+2t\ip{b}{v}+ct^2
+\]
+has, for any supplied preimage $Hx=b$, the exact completion
+\begin{equation}\label{eq:M:complete}
+ Q(v,t)=\ip{v+tx}{H(v+tx)}+(c-\ip{b}{x})t^2.
+\end{equation}
+If $H\ge0$, this form is nonnegative for all $v,t$ if and only if $c-\ip{b}{x}\ge0$: sufficiency is immediate and necessity follows by choosing $(v,t)=(-x,1)$. If instead some $z\in\ker H$ has $\ip{b}{z}\ne0$, choose
+$v=[(-c-1)/(2\ip{b}{z})]z$ and $t=1$; then $Q(v,1)=-1$. Thus failure of compatibility supplies an actual negative block vector. \src{PermanssonResearch/Specialized/SingularCompatibility.lean}{singular_block_nonnegative_iff} \src{PermanssonResearch/Specialized/SingularCompatibility.lean}{incompatible_kernel_negative}.
+
+For the concrete complex shell, if $Hx_0=b$, put $u_0=c-x_0$. Its predecessor image under $T$ vanishes. Its quadratic value
+$S_0=\ip{Tc}{c}-\ip{x_0}{b}$
+is independent of the preimage, and for every $d\in W$,
+\[
+ \ip{T(u_0+d)}{u_0+d}=S_0+\ip{Hd}{d}.
+\]
+Thus $\operatorname{Re}S_0$ is the minimum along the affine shell-coordinate-one fiber. At a forced negative eigenmode with that same shell coordinate, the left side is negative; predecessor nonnegativity forces $\operatorname{Re}S_0<0$. Since $Tu_0=\sigma_0c$, its response also has negative real part. This does not say $u_0$ is an eigenvector or that the shell is invariant.
+
+In the incompatible branch, let $\Pi_0$ be the orthogonal projection onto $\ker H$. Apply it to $(H-\lambda I)R_\lambda b=b$. The image of $H$ projects to zero, yielding
+$(-\lambda)\Pi_0R_\lambda b=\Pi_0b$.
+If $\Pi_0b\ne0$, this is an exact kernel pole coefficient $\Pi_0b/(-\lambda)$. The denominator-free equation is valid at every negative shift and is the primary statement; it makes no assertion of a finite zero-shift resolvent limit.
+
+For the cross-parity theorem, take $z\in\ker H_+$. Its full successor response is $T_+z=\beta(z)c_+$, where
+$\beta(z)=\ip{b_+}{z}/\|c_+\|^2$.
+Using $Dc_+=d+c_-$ and $g=a+c_-$ in the cubic source identity gives
+\begin{equation}\label{eq:M:kerneltransport}
+ T_-Dz=\beta(z)d+\Phi(z)a+[\beta(z)+\Phi(z)]c_-.
+\end{equation}
+Its predecessor and shell projections therefore obey
+\[
+ H_-Dz=\beta(z)d+\Phi(z)a,
+ \qquad \frac{\ip{b_-}{Dz}}{\|c_-\|^2}=\beta(z)+\Phi(z).
+\]
+Projecting the predecessor identity into the entire odd kernel gives
+$\beta(z)\Pi_-d+\Phi(z)\Pi_-a=0$.
+There is no assumption that this kernel is one-dimensional, and no inverse has appeared.
+
+Now supply two preimages $H_+x_+=b_+$ and $H_-x_-=b_-$. Let $u_\pm=c_\pm-x_\pm$, so $T_\pm u_\pm=\sigma_\pm c_\pm$. The vector $w=Du_+-u_-$ is inherited and satisfies
+\[
+ H_-w=\sigma_+d+\Phi(u_+)a,
+ \qquad \frac{\ip{b_-}{w}}{\|c_-\|^2}
+  =\sigma_++\Phi(u_+)-\sigma_-.
+\]
+Use $b_-=H_-x_-$ and symmetry to rewrite the numerator as
+$\sigma_+\ip{x_-}{d}+\Phi(u_+)\ip{x_-}{a}$.
+Rearranging proves the direct zero-shift transfer in \eqref{eq:C26:zerotransfer}.
+
+For $z\in\ker H_+$, symmetry and the even preimage give $\beta(z)=0$. Hence $H_-Dz=\Phi(z)a$ and $\ip{b_-}{Dz}/\|c_-\|^2=\Phi(z)$. Using the odd preimage in the latter equation gives
+\[
+ \Phi(z)=\frac{\ip{x_-}{H_-Dz}}{\|c_-\|^2}
+ =\Phi(z)\frac{\ip{x_-}{a}}{\|c_-\|^2}.
+\]
+Thus $\Gamma_0\Phi(z)=0$, with the exceptional coefficient branch retained. Orthogonality gives
+$\Gamma_0=\ip{c_--x_-}{a+c_-}/\|c_-\|^2$,
+so $\Gamma_0=0$ exactly when $u_-\perp g$. A source-visible even kernel vector forces this orthogonality, but the converse does not assert source visibility. The product law holds for every selected pair of preimages; the separate coefficients need not be preimage-independent. These are local zero-shift identities and do not themselves assume first badness. \citep{ZeroShift2026}
+
+\subsection{The exact arithmetic source balance}\label{M:production}
+
+The source functional in the preceding identities is the quadratic-normal moment of the canonical production matrix, not an unspecified perturbation. For $K\ge2$ write
+\[
+ \operatorname{Mom}_K(M;v)=\frac{\ip{n^2_K}{Mv}}{\|n^2_K\|^2},\quad
+ p_n(L)=\frac{L}{L^2+16\pi^2n^2},\quad
+ s_{\rm pole}(L)=32L\sinh^2(L/4).
+\]
+Let $A^{\rm arch,diag}_{K,L}$ and $A^{\rm arch,off}_{K,L}$ be the reduced diagonal and off-diagonal archimedean matrices of that canonical normalization, and $S(\xi)$ its elementary source-atom matrix. The earlier paper's exact production decomposition is
+\begin{align}\label{eq:M:production}
+ \Phi_{K,L}(v)
+ &=s_{\rm pole}(L)
+   \frac{(p_{K,L}\mathbin{\cdot}v)(p_{K,L}\mathbin{\cdot}n^2_K)}{\|n^2_K\|^2}\notag\\
+ &\quad-\operatorname{Mom}_K(A^{\rm arch,diag}_{K,L};v)
+       -\operatorname{Mom}_K(A^{\rm arch,off}_{K,L};v)\notag\\
+ &\quad-\sum_{q=2}^{\lfloor e^L\rfloor}
+       \frac{\Lambda(q)}{\sqrt q}\,
+       \operatorname{Mom}_K(S(1-\log(q)/L);v).
+\end{align}
+Here $\Lambda$ is the von Mangoldt function and the dots in the pole factor are bilinear coefficient dot products, whereas $\ip{\cdot}{\cdot}$ denotes the conjugate-first Hermitian product. The matrices and atom family in this formula are the fixed canonical source objects from the earlier normalization package; replacing them with arbitrary matrices does not preserve its arithmetic interpretation.
+
+Linearity of the moment proves the channel decomposition from the production matrix identity. The scalar identity correction in the archimedean normalization is killed because $n^2_K$ is orthogonal to the even boundary-flat input. It remains present in scalar-sensitive energy calculations. The pole decomposes into even and odd rank-one profiles; the odd one vanishes against this even input, leaving the displayed even profile. The finite prime sum has precisely the weight $\Lambda(q)/\sqrt q$ and coordinate $1-\log(q)/L$.
+
+If both zero-shift preimages exist and $\Gamma_0\ne0$, the product law sets \eqref{eq:M:production} equal to zero for every $z\in\ker H_+$ at $K=N+1$. This is the arithmetic kernel-balance law: its pole, reduced archimedean and finite prime contributions cancel exactly. No termwise sign claim is implied. If the even predecessor has trivial kernel, the annihilation assertion is vacuous. The earlier manuscript supplies the concrete production identities; the current real-profile theorem proves their denominator-free algebraic consequence when the source and normalized-coupling identities are supplied as premises. \citep{ZeroShift2026} \src{PermanssonResearch/Specialized/SingularCompatibility.lean}{denominator_free_kernel_rigidity}.
+
+\subsection{Gram spectrum, robustness and masking}\label{M:gram}
+
+Let $B=c(x\otimes x-y\otimes y)$ in a finite real inner-product space, with $c>0$ and $\Delta>0$. The witness identities in \eqref{eq:C26:Gram} follow by expanding the two inner products. The norm identity follows by expanding
+$\|\|x\|^2y-\ip{x}{y}x\|^2$.
+Thus $w\ne0$, and for $\widehat w=w/\|w\|$,
+\[
+ \ip{\widehat w}{B\widehat w}=-m,
+ \qquad m=\frac{c\Delta}{\|x\|^2}>0.
+\]
+Put $a=\|x\|^2$, $b=\|y\|^2$, $s=\ip{x}{y}$. The range of $B$ is contained in $\operatorname{span}\{x,y\}$. On that plane its trace is $c(a-b)$ and determinant $-c^2\Delta$, so its two nonzero eigenvalues are
+\[
+ \lambda_\pm=\frac c2\left[(a-b)\pm\sqrt{(a+b)^2-4s^2}\right].
+\]
+Their product is negative, giving inertia $(1,1,\dim E-2)$. This is the isolated-pair inertia, not the inertia of a complete finite Weil matrix.
+
+At zero gap the displayed witness is zero, so its strict conclusion fails. Indeed equality in Cauchy--Schwarz makes $x,y$ linearly dependent when $x\ne0$, and direct substitution gives $w=0$; when $x=0$ the formula also gives zero. The block itself need not have a fixed sign: with $x=y\ne0$ it is zero, with $y=2x\ne0$ it is negative semidefinite, and with $y=0$, $x\ne0$ it is positive semidefinite. This elementary degenerate analysis is distinct from an independently executed source-bound zero-gap control in the historical review register.
+
+Every positive semidefinite $P$ satisfies $\ip{w}{Pw}\ge0$. Finite-dimensional spectral decomposition writes every such $P$ as a finite sum of nonnegative real rank-one operators. Hence the linear functional $A\mapsto\ip{w}{Aw}$ separates $B$ from the entire positive semidefinite cone, independently of the chosen number of rank-one atoms.
+
+For a self-adjoint error $E$, $|\ip{\widehat w}{E\widehat w}|\le\|E\|_{\rm op}$. Thus $\|E\|_{\rm op}<m$ preserves negativity; the stronger bound $\|E\|_F<m$ also suffices. For a positive background $P$ the exact condition is
+\[
+ \ip{w}{(B+P)w}<0\quad\Longleftrightarrow\quad
+ \ip{w}{Pw}<c\Delta^2.
+\]
+The normalized directional background bound is sharper than a full operator-norm bound. If a family of target blocks has margins $m(t)>0$ and its background energy in the corresponding unit witnesses is $o(m(t))$, the ratio is eventually below one and the full witness becomes negative. This is an abstract amplification-to-separation principle; controlling the complete zero population to satisfy its hypothesis is an additional analytic task.
+
+For a complex response $u=x+iy$ and its conjugate reflection partner, the bilinear transpose identity is
+\[
+ uu^{\mathsf T}+\overline u\,\overline u^{\mathsf T}
+ =2(xx^{\mathsf T}-yy^{\mathsf T}).
+\]
+A pair of multiplicity $m_\rho>0$ therefore has $c=2m_\rho$ in this response model. The earlier paper defines finite visibility as transversality, precisely the condition $\Delta>0$. This definition names the sufficient indefinite-pair geometry; it does not assert that every degenerate pair has a nonnegative form. A critical-line response is real in the stated model and contributes a nonnegative rank-one block. None of this removes the other summands from a full matrix. Indeed an added contribution $2c\Delta^2$ along the same genuine witness changes $-c\Delta^2$ to $+c\Delta^2$. The current repository proves that explicit masking witness while retaining $c>0$ and $\Delta>0$. \citep{GramWitness2026} \src{PermanssonResearch/Specialized/E05FullGramMaskingCountermodel.lean}{added_component_masks_actual_negative_gram}.
+
+\subsection{Interfaces to actual path-law properties}\label{M:interfaces}
+
+For an actual matrix-valued path-law feature $\mathcal A$, define $\psi_v(\Lambda)=v^{\mathsf T}\mathcal A(\Lambda)v$. Suppose the actual difference between the baseline and admitted intervention features at start $y$ has every entry equal to $\delta(y)$. Equation~\eqref{eq:C26:commonmode} gives the exact effect $|\delta(y)|(\sum_i v_i)^2$. Since the nonnegative factor is independent of $y$, taking the infimum gives the margin stated in Section~\ref{C26:gram}. This also records the blind spot: a coefficient-sum-zero probe sees no common-mode effect even when $\delta(y)\ne0$.
+
+For an operator-valued feature, define $\psi_w(\Lambda)=\ip{w}{\mathcal A(\Lambda)w}$. If the actual feature difference has the signed Gram quadratic representation for every test vector, \eqref{eq:C26:Gram} gives exact effect $c\Delta^2$ at the supplied start. For a bilinear-valued feature, apply \eqref{eq:M:bilinear} to the actual baseline-minus-intervention feature form. A legal approximant below the strict error threshold retains a negative scalar difference, and its absolute value is a positive original constitutive effect.
+
+These conclusions preserve the mathematical source interface: the feature map is defined on the actual canonical probability laws; the intervention is admitted in the frozen family; the comparison starts and probes are declared; the representation and error hypotheses are supplied for those objects. A pointwise effect conclusion does not by itself supply a positive infimum over every comparison start. A positive uniform effect does not supply Exact-GR occupation or nontriviality. The present specialized formal modules therefore establish precise restricted bridges, while the earlier arithmetic results retain their original source-specific meaning.

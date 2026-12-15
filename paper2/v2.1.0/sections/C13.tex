@@ -1,0 +1,101 @@
+\section{Finite, localized and whole-path probability bounds}\label{sec:C13}
+
+Throughout this section total variation is the probability-distance convention
+\begin{equation}\label{eq:C13:TV}
+ \TV(\mu,\nu)=\sup_{A\text{ measurable}}|\mu(A)-\nu(A)|\in[0,1].
+\end{equation}
+For finite laws it is one half of the $\ell^1$ distance. A score in $[0,1]$ has expectation error at most \eqref{eq:C13:TV}; a score in $[-1,1]$ may require twice that bound. This normalization fixes every constant below.
+
+\subsection{Retained mass along dependent histories}\label{C13:commonmass}
+
+Let $H_n$ be measurable history spaces and let $K_n,L_n:H_n\leadsto H_{n+1}$ be Markov kernels. Histories may include previous states, observations and controller memory. From probability initial laws $\mu_0,\widetilde\mu_0$, denote their actual evolving laws by $\mu_{n+1}=\mu_nK_n$ and $\widetilde\mu_{n+1}=\widetilde\mu_nL_n$. Suppose a finite initial measure $\xi_0$ satisfies
+\[
+ \xi_0\le\mu_0,\quad\xi_0\le\widetilde\mu_0,\quad
+ \xi_0(H_0)\ge1-\epsilon,
+\]
+and measurable common subkernels $R_n$ satisfy, at every history,
+\begin{equation}\label{eq:C13:commonsub}
+ R_n(h,\cdot)\le K_n(h,\cdot),\quad
+ R_n(h,\cdot)\le L_n(h,\cdot),\quad
+ R_n(h,H_{n+1})\ge1-\eta_n,
+\end{equation}
+with $\epsilon,\eta_n\in[0,1]$. A history-append formulation is equivalent after applying the same measurable append map to the common compound kernel.
+
+\begin{theorem}[Dependent-history product bound]\label{thm:C13:product}
+For every $n\ge0$,
+\begin{equation}\label{eq:C13:product}
+ \TV(\mu_n,\widetilde\mu_n)
+ \le1-(1-\epsilon)\prod_{t=0}^{n-1}(1-\eta_t).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $\xi_{n+1}=\xi_nR_n$. Monotonicity of kernel integration yields $\xi_n\le\mu_n,\widetilde\mu_n$ by induction, and
+\[
+ \xi_{n+1}(H_{n+1})=\int R_n(h,H_{n+1})\,\xi_n(\dd h)
+ \ge(1-\eta_n)\xi_n(H_n).
+\]
+Thus $\xi_n(H_n)$ is at least the retained product in \eqref{eq:C13:product}. For any common finite measure $\xi\le\mu,\nu$, subtracting it from the two probability measures gives $|\mu(A)-\nu(A)|\le1-\xi(H)$. Apply this to $\xi_n$ and take the event supremum.
+\end{proof}
+
+This proof uses conditional row bounds at the histories actually being extended. It makes no independence assumption. The source theorem accommodates different measurable history types at successive times and proves domination for the actual compound measures. \src{PermanssonResearch/Probability/DependentHistoryCommonMass.lean}{prefix_tv_le_product}.
+
+For a stationary pair with matching starts and a global row bound $\eta$, the familiar envelope is $1-(1-\eta)^n\le n\eta$. This is the finite-horizon statement of the original paper, now obtained from explicit common-mass propagation. Positive one-step leakage remains compatible with arbitrarily small finite-prefix errors; it still destroys exact invariance of a region if the leaked probability leaves that region.
+
+\subsection{Localized defects and the law that pays for visits}\label{C13:localized}
+
+A global row bound can be wasteful when defective rows are rarely reached. Let $d_n:H_n\to[0,\infty)$ be measurable, dominate the actual row-TV difference, and satisfy
+\[
+ \int d_n(h)\,\mu_n(\dd h)\le e_n.
+\]
+The averaging law here is the left, or reference, process's actual history law.
+
+\begin{theorem}[Localized chronological bound]\label{thm:C13:localized}
+If $\TV(\mu_0,\widetilde\mu_0)\le\epsilon$, then
+\begin{equation}\label{eq:C13:localized}
+ \TV(\mu_n,\widetilde\mu_n)
+ \le\min\left\{1,\epsilon+\sum_{t<n}e_t\right\}.
+\end{equation}
+If $E_n\subseteq H_n$ is a measurable good-history set, $\eta_n,v_n\in[0,1]$, the row defect is at most $\eta_n$ on $E_n$, and $\mu_n(E_n^c)\le v_n$, one may take $e_n=\eta_n+v_n$.
+\end{theorem}
+
+\begin{proof}
+Insert $\mu_nL_n$ between $\mu_nK_n$ and $\widetilde\mu_nL_n$. The first difference is bounded by the integral of the row defects under $\mu_n$; the second is bounded by $\TV(\mu_n,\widetilde\mu_n)$ because a common Markov kernel contracts event TV. Iterate and cap at one. For the last assertion use the bounded majorant $\eta_n\ind{h\in E_n}+\ind{h\notin E_n}$. Its mean is $\eta_n\mu_n(E_n)+\mu_n(E_n^c)\le\eta_n+v_n$.
+\end{proof}
+
+The exact average $\eta_n\mu_n(E_n)+\mu_n(E_n^c)$ can be retained when known. The displayed $\eta_n+v_n$ is the source's convenient bound. A constitutive comparison requires a separate localized calculation for the treated reference law. A good-visit estimate under the baseline does not constrain visits induced by the intervention. \src{PermanssonResearch/Probability/LocalizedHistoryTV.lean}{historyEvolution_tv_le_sum} \src{PermanssonResearch/Probability/GoodHistoryVisit.lean}{historyEvolution_tv_le_goodVisits}.
+
+\subsection{Infinite paths and discounted observables}\label{C13:wholepath}
+
+Suppose $P,Q$ are genuine probability measures on a countable product path space and the histories in Theorem~\ref{thm:C13:product} are their actual prefixes. Under $\sum_n\eta_n<\infty$, the finite retained products have the corresponding infinite-product limit. Then
+\begin{equation}\label{eq:C13:wholepath}
+ \TV(P,Q)\le1-(1-\epsilon)\prod_{n=0}^{\infty}(1-\eta_n).
+\end{equation}
+Indeed the finite-prefix bound controls every cylinder event. Every measurable event can be approximated in $(P+Q)$-measure by the algebra generated by finite cylinders, so the same constant controls the full product sigma-algebra. Appendix~\ref{app:G} supplies this approximation argument and the infinite-product qualifications. A fixed positive $\eta_n=\eta$ gives a limit of one and no nontrivial whole-path-TV guarantee. A nontrivial retained-mass bound additionally requires $\epsilon<1$ and every $\eta_n<1$; a single unit defect makes the product zero even when the sum is finite. Summability does not assert that every actual pair of processes with persistent row error is singular. \src{PermanssonResearch/Probability/FullPathProductTV.lean}{path_tv_le_product}.
+
+Discounting can give informative control even when whole-path TV is one. For $0\le\beta<1$ and measurable scores $g_n\in[0,1]$, define the normalized score
+\begin{equation}\label{eq:C13:discounted}
+ D_\beta(w)=(1-\beta)\sum_{n=0}^{\infty}\beta^n g_n(w).
+\end{equation}
+The series converges uniformly and takes values in $[0,1]$. Suppose the actual score-relevant marginal at time $n$ has TV error at most $1-(1-\epsilon)(1-\eta)^n$. Integrating the absolutely convergent series gives
+\begin{equation}\label{eq:C13:discountbudget}
+ \abs{\E_P D_\beta-\E_Q D_\beta}
+ \le B_\beta(\epsilon,\eta)
+ :=1-\frac{(1-\epsilon)(1-\beta)}{1-\beta(1-\eta)}.
+\end{equation}
+For matching starts this reduces to $\beta\eta/(1-\beta+\beta\eta)$. At $\eta=0$ the error is still $\epsilon$, and at $\beta=0$ only the time-zero score remains. These endpoint facts prevent initial mismatch from being silently dropped. \src{PermanssonResearch/Probability/DiscountedInitialBudget.lean}{discounted_output_score_error_initial}.
+
+With time-dependent defects the corresponding estimate is
+\[
+ (1-\beta)\sum_{n\ge0}\beta^n
+ \left[1-(1-\epsilon)\prod_{t<n}(1-\eta_t)\right].
+\]
+The baseline and intervention each require their own sequence or stationary budget. Once both score errors have been proved for the actual canonical laws and matching original comparison starts, their sum controls the original constitutive-margin error. The general initial-mismatch output theorem alone does not identify an arbitrary pair of law-valued inputs with the original point-start margin; the identification is an additional adapter obligation.
+
+\subsection{Sharpness and scope witnesses}\label{C13:witnesses}
+
+Three explicit constructions identify the purpose of the assumptions. First, a three-stage Boolean process remains failed after its first failure; conditional failure rates on surviving histories are $1/10,1/5,1/4$. Its probability of all successes is $(9/10)(4/5)(3/4)=27/50$. Against the deterministic all-success law, its event TV is $23/50$. The product estimate is exact despite the strong temporal dependence. The Lean fixture proves the complete normalized atom law and its half-$\ell^1$ value; the finite event-supremum equality also follows from the elementary finite-law identity. \src{PermanssonResearch/Probability/DependentThreeStageSaturation.lean}{dependent_three_stage_halfL1_exact}.
+
+Second, the Q04 construction has zero baseline visit budget but a treated path that reaches a maximally defective row. Its actual original margin changes from one to zero. Charging the treated visit yields an error budget of one, exactly the size of the lost margin. Omitting that visit would falsely certify preservation. Equality between the margin and error budget is insufficient for strict positivity. \src{verification/research/tranche10_q04_scope_receipt_addendum.lean}{original_margin_error_equals_charged_budget}.
+
+Third, Q05 uses a nonidentity compression from a Boolean strategic coordinate to a singleton while preserving a Boolean world coordinate. With $\beta=1/3$, its actual infinite discounted original margins are $19/90$ and $1/5$, whose difference is $1/90$. The full comparison set contains two distinct initial world states. The original-margin bound $2/41$ is valid but is not the exact discrepancy. Appendix~\ref{app:G} derives the scores and identifies the later canonical-law closure that connects the rational calculation to the original margin. \src{verification/research/tranche7_q05_original_margin_addendum.lean}{fine_original_margin}.

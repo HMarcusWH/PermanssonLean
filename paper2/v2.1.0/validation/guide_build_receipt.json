@@ -1,0 +1,175 @@
+{
+  "format": "Permansson.PublicationBuildReceipt.v2.1.0",
+  "source_date_epoch": "1797336000",
+  "results": [
+    {
+      "document": "guide",
+      "attempt": 1,
+      "clean_directory": true,
+      "pdf": "/tmp/permansson165.oMLA62x8/pub-guide/guide-1/guide.pdf",
+      "pdf_sha256": "b0bc46323f8ac551cfce3238d7ca35188c10f3aaf97df5e5e873bfe4c5fe1049",
+      "bytes": 730735,
+      "commands": [
+        {
+          "command": [
+            "pandoc",
+            "README.md",
+            "--from=markdown",
+            "--standalone",
+            "--table-of-contents",
+            "--toc-depth=2",
+            "-V",
+            "documentclass=report",
+            "-V",
+            "fontsize=10pt",
+            "-V",
+            "papersize=a4",
+            "-V",
+            "geometry:margin=23mm",
+            "-V",
+            "mainfont=DejaVu Serif",
+            "-V",
+            "monofont=DejaVu Sans Mono",
+            "-V",
+            "monofontoptions=Scale=0.82",
+            "-V",
+            "colorlinks=true",
+            "-V",
+            "urlcolor=blue",
+            "--include-in-header=pdf_header.tex",
+            "--lua-filter=breakable_code.lua",
+            "-o",
+            "/tmp/permansson165.oMLA62x8/pub-guide/guide-1/guide.tex"
+          ],
+          "cwd": "/tmp/permansson165.oMLA62x8/edition/docs/reference/v2.1.0",
+          "exit_code": 0,
+          "log": "/tmp/permansson165.oMLA62x8/pub-guide/guide-1/pandoc.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "latexmk",
+            "-xelatex",
+            "-interaction=nonstopmode",
+            "-halt-on-error",
+            "-outdir=/tmp/permansson165.oMLA62x8/pub-guide/guide-1",
+            "guide.tex"
+          ],
+          "cwd": "/tmp/permansson165.oMLA62x8/pub-guide/guide-1",
+          "exit_code": 0,
+          "log": "/tmp/permansson165.oMLA62x8/pub-guide/guide-1/build.log",
+          "log_sha256": "b35ef7dac28ffe9f2cb951b0ed8370cc5137fdbacd825604646182a0ee6eaf6f"
+        }
+      ],
+      "layout_warning_lines": [],
+      "tex_log_sha256": "e8df0de06e12a7f58f73a7b846e80666754bdf3189aabcb0c17fee02d6f3e561",
+      "source_inventory": [
+        {
+          "path": "docs/reference/v2.1.0/README.md",
+          "sha256": "aa68960ceb78242275338139ac1cfb2b08a52c64adeafe4f223d427e7c4482fe"
+        },
+        {
+          "path": "docs/reference/v2.1.0/pdf_header.tex",
+          "sha256": "f32fa04bccb4fd85efa77c0f4971e8ba4b3d89017a26c5443e869f900229cca1"
+        },
+        {
+          "path": "docs/reference/v2.1.0/breakable_code.lua",
+          "sha256": "6773fcf1dc51fc09b7500d138f0e129987be1bc7e16f98c5b42b74f5ed610d46"
+        }
+      ],
+      "source_unchanged_during_build": true
+    },
+    {
+      "document": "guide",
+      "attempt": 2,
+      "clean_directory": true,
+      "pdf": "/tmp/permansson165.oMLA62x8/pub-guide/guide-2/guide.pdf",
+      "pdf_sha256": "b0bc46323f8ac551cfce3238d7ca35188c10f3aaf97df5e5e873bfe4c5fe1049",
+      "bytes": 730735,
+      "commands": [
+        {
+          "command": [
+            "pandoc",
+            "README.md",
+            "--from=markdown",
+            "--standalone",
+            "--table-of-contents",
+            "--toc-depth=2",
+            "-V",
+            "documentclass=report",
+            "-V",
+            "fontsize=10pt",
+            "-V",
+            "papersize=a4",
+            "-V",
+            "geometry:margin=23mm",
+            "-V",
+            "mainfont=DejaVu Serif",
+            "-V",
+            "monofont=DejaVu Sans Mono",
+            "-V",
+            "monofontoptions=Scale=0.82",
+            "-V",
+            "colorlinks=true",
+            "-V",
+            "urlcolor=blue",
+            "--include-in-header=pdf_header.tex",
+            "--lua-filter=breakable_code.lua",
+            "-o",
+            "/tmp/permansson165.oMLA62x8/pub-guide/guide-2/guide.tex"
+          ],
+          "cwd": "/tmp/permansson165.oMLA62x8/edition/docs/reference/v2.1.0",
+          "exit_code": 0,
+          "log": "/tmp/permansson165.oMLA62x8/pub-guide/guide-2/pandoc.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "latexmk",
+            "-xelatex",
+            "-interaction=nonstopmode",
+            "-halt-on-error",
+            "-outdir=/tmp/permansson165.oMLA62x8/pub-guide/guide-2",
+            "guide.tex"
+          ],
+          "cwd": "/tmp/permansson165.oMLA62x8/pub-guide/guide-2",
+          "exit_code": 0,
+          "log": "/tmp/permansson165.oMLA62x8/pub-guide/guide-2/build.log",
+          "log_sha256": "b35ef7dac28ffe9f2cb951b0ed8370cc5137fdbacd825604646182a0ee6eaf6f"
+        }
+      ],
+      "layout_warning_lines": [],
+      "tex_log_sha256": "e8df0de06e12a7f58f73a7b846e80666754bdf3189aabcb0c17fee02d6f3e561",
+      "source_inventory": [
+        {
+          "path": "docs/reference/v2.1.0/README.md",
+          "sha256": "aa68960ceb78242275338139ac1cfb2b08a52c64adeafe4f223d427e7c4482fe"
+        },
+        {
+          "path": "docs/reference/v2.1.0/pdf_header.tex",
+          "sha256": "f32fa04bccb4fd85efa77c0f4971e8ba4b3d89017a26c5443e869f900229cca1"
+        },
+        {
+          "path": "docs/reference/v2.1.0/breakable_code.lua",
+          "sha256": "6773fcf1dc51fc09b7500d138f0e129987be1bc7e16f98c5b42b74f5ed610d46"
+        }
+      ],
+      "source_unchanged_during_build": true
+    }
+  ],
+  "comparisons": {
+    "guide": {
+      "pdf_bytes_identical": true,
+      "sha256": [
+        "b0bc46323f8ac551cfce3238d7ca35188c10f3aaf97df5e5e873bfe4c5fe1049",
+        "b0bc46323f8ac551cfce3238d7ca35188c10f3aaf97df5e5e873bfe4c5fe1049"
+      ]
+    }
+  },
+  "build_script_sha256": "3afe485575e9a266bcd6be014c551d58d7389c2a16c9f95a51082135c1ad284c",
+  "visual_review_performed": false,
+  "mathematical_acceptance_inferred": false,
+  "independent_review": null,
+  "edition_kind": "AUTHOR_PREPRINT",
+  "release_delivery_inferred": false
+}

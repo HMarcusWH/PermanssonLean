@@ -1,0 +1,212 @@
+\section{Game laws, X1 arithmetic, multi-agent transport, and causal identification}\label{app:L}
+
+\subsection{Sequential game laws and the placement of each extremum}\label{proof:L-01}
+
+For the rectangular game, the one-step conditional law at history $h$ is
+\[
+ \sigma_t(c\mid h)\eta_t(\theta\mid h,c)Q_t^{c,\theta}(y,z).
+\]
+At each fixed history, sum first over $z$ to obtain one for every $(c,\theta)$, then over $\theta$, then over $c$. Appending this row to a normalized prefix law proves normalization at the next length. Induction also shows that integration of a terminal reward equals its recursively nested continuation expectation. This is the probability bridge used in Theorem~\ref{thm:C22-rectangular}.
+
+Let $q_t(y,c,\theta)$ be the expected continuation value after the current choices. For every distribution $\eta(\cdot\mid c)$,
+\[
+ \sum_\theta\eta(\theta\mid c)q_t(y,c,\theta)
+ \geq\min_\theta q_t(y,c,\theta).
+\]
+Choosing a control that maximizes the right-hand side protects the Bellman value. Conversely, Nature may select a minimizing $\theta^*(c)$ separately for each observed $c$, so
+\[
+ \sum_c\sigma(c)q_t(y,c,\theta^*(c))
+ \leq\max_c\min_\theta q_t(y,c,\theta).
+\]
+These two elementary inequalities, applied at every chronological node with the induction hypothesis on continuations, prove the actual saddle bounds. They require neither a simultaneous minimax theorem nor an interchange of quantifiers.
+
+For the private stage, Nature's conditional row cannot depend on the realized $c$. The actual law is instead $\eta(\theta)p(c)$, giving $\min_\theta\sum_cp(c)q(\theta,c)$. The legal information change moves the minimization outside the average over $c$. For a committed parameter across time, the same $\theta$ appears in every factor of the full path atom; summing each time factor with an independently chosen parameter would alter that law. The two-stage survival and one-stage matching calculations therefore identify different quantifier orders on explicit probability spaces, rather than contradicting one another.
+
+\subsection{Canonical coherence, initial measures, and discounted tails}\label{proof:L-02}
+
+The action-trace construction may represent an infinite realization as a sequence of finite histories $H_0,H_1,\ldots$, where $H_t$ has length $t$. Its extension kernel assigns mass one to $H_{t+1}$ having prefix $H_t$. Thus each adjacent consistency event has probability one. Their countable intersection has probability one, so almost every such sequence represents one coherent infinite action--state trajectory. The source proves \src{PermanssonResearch/StrategicWorld/ActionTraceStatePrefix.lean}{canonical_coherent} and the corresponding equality of extracted finite state prefixes.
+
+At finite horizon, the reward must read the retained actions, because different action profiles can produce the same successor state with different rewards. State erasure is used only for a state marginal after those rewards have been defined. Under a Markov baseline policy $\pi$, summing the current actions gives the state row
+\[
+ K^\pi(y,z)=\sum_{a,b}\pi(a\mid y)\tau(b\mid y)Q(y,a,b,z).
+\]
+Induction proves equality of every erased finite state-prefix law with the Markov-prefix construction for $K^\pi$. Given a separately proved equality of this row with an original typed induced kernel, equality on cylinders gives the original full state path law. This is \src{PermanssonResearch/StrategicWorld/ActionTraceOriginalBridge.lean}{canonical_state_erasure_eq_original}. A general history-dependent deviation need not erase to a Markov process on $Y$.
+
+Every probability measure $\mu$ on a finite state space with measurable singletons is exactly represented by the row $y\mapsto\mu(\{y\})$. The associated discrete measure equals $\mu$ on every singleton and hence on every set. Thus the row quantifier in discounted verification covers every initial probability measure, not only a class of initial point masses; see \src{PermanssonResearch/StrategicWorld/ActionTraceInitialLaw.lean}{expected_verification_initial_measure}.
+
+With $\abs{r}\leq R$ and $\abs{V}\leq M$, the loss satisfies $\abs{\ell_V}\leq M+R+\beta M$. The exact finite identity is
+\begin{equation}\label{eq:L-finite-performance}
+ \E\sum_{t<N}\beta^t r_t+
+ \sum_{t<N}\beta^t\E\ell_V(Y_t,A_t)+
+ \beta^N\E V(Y_N)=\mu V.
+\end{equation}
+The terminal correction is present at every finite horizon; dropping it before taking a limit would give a false finite equality. Moreover
+\[
+ \abs{\sum_{t\geq N}\beta^t r_t}\leq\frac{R\beta^N}{1-\beta},
+ \qquad
+ \abs{\beta^N\E V(Y_N)}\leq M\beta^N.
+\]
+The same geometric bound controls the loss series. Finite sums are integrable, and the uniform summable bounds permit passage to the expected infinite series. This proves Theorem~\ref{thm:C23-performance} on the actual canonical measure, with no stationarity assumption on the deviating rule. The source finite identity is \src{PermanssonResearch/Games/DiscountedVerification.lean}{finite_performance_difference}.
+
+\subsection{The exact X1 advantage and terminal recurrences}\label{proof:L-03}
+
+Substitution of the X1 primitives gives, for either player and either memory-update mode,
+\begin{center}
+\begin{tabular}{c|cc|c}
+World $x$ & $\mathcal Q_iV_i(x,0)$ & $\mathcal Q_iV_i(x,1)$ & $V_i(x)$\\
+\hline
+$0$ & $-121/211$ & $-130/211$ & $-121/211$\\
+$1$ & $-81/211$ & $-81/211$ & $-81/211$
+\end{tabular}
+\end{center}
+For instance, at repletion and own restraint the opponent extracts with probability $1/2$, so next repletion has probability $31/40$. The expected continuation is $-90/211$, and multiplication by $9/10$ gives $-81/211$. With own extraction the expected stage reward is $9/211$ and next repletion probability is $21/40$, giving discounted continuation $-90/211$ and the same total $-81/211$. At depletion the opponent restrains. Own restraint has next repletion probability $1/4$ and total value $-121/211$; own extraction reduces next repletion probability to zero and gives $-130/211$. Their difference is $9/211$. The source verifies both indexed players explicitly in \src{PermanssonResearch/X1/FullStrategyCertificate.lean}{exact_advantage_table}.
+
+The equilibrium world marginal, ordered as depleted then replete, has matrix
+\[
+ \bar K_E=\begin{pmatrix}3/4&1/4\\7/20&13/20\end{pmatrix}.
+\]
+Its replete probability obeys $p_{n+1}=1/4+(2/5)p_n$. With $p_0=1$ this gives $13/20,51/100,227/500$. The restraint world marginal has matrix
+\[
+ \bar K_R=\begin{pmatrix}3/4&1/4\\1/10&9/10\end{pmatrix},
+\]
+giving $p_{n+1}=1/4+(13/20)p_n$ and the three restraint values in Section~\ref{sec:C23}. Under learner reset from the middle-memory start, current extraction rates are $1/2$ at every subsequent date. In depletion, next repletion requires both to restrain, so its probability is $(1/2)^2(1/4)=1/16$. Thus
+\[
+ \bar K_{L,\mathrm{reset}}=
+ \begin{pmatrix}15/16&1/16\\7/20&13/20\end{pmatrix},
+\]
+and $p_{n+1}=1/16+(47/80)p_n$. These recurrences reproduce the reported terminal table. The unrestricted learner requires its memory coordinates and is evaluated with the full eighteen-state formula \eqref{eq:C23-X1-matrix}.
+
+For survival, replace $K$ by its killed restriction to replete states before taking powers. The recursive event weight is zero as soon as a depleted state is reached, so later re-entry contributes no survival mass. In the equilibrium and reset cases this gives $(13/20)^n$ from a replete start. In the learner case the replete-state memory evolution changes the subsequent conditional survival rows, giving the distinct values already displayed. The original event bridge is \src{PermanssonResearch/X1/FiniteOutputs.lean}{survivalProbability_eq_kernelTerminal_killed}.
+
+\subsection{All comparison-state effects behind the X1 margins}\label{proof:L-04}
+
+To make the finite infimum transparent, the following table lists the learner effects for every ordered memory start in $B_1$. The action and joint columns agree. The equilibrium action and joint effects are $271/800$ at all nine starts and its update effect is zero, so those three constant columns together with this table specify all fifty-four component/start effects.
+\begin{center}\small
+\begin{tabular}{c|cc}
+$(q_1,q_2)$ & Learner action and joint & Learner update\\
+\hline
+$(0,0)$ & $3010663529/6400000000$ & $504938529/6400000000$\\
+$(0,1)$ & $1342445531/2560000000$ & $240750531/2560000000$\\
+$(0,2)$ & $284197969/512000000$ & $43977969/512000000$\\
+$(1,0)$ & $1342445531/2560000000$ & $240750531/2560000000$\\
+$(1,1)$ & $16986541/32000000$ & $1972791/32000000$\\
+$(1,2)$ & $2886717043/5120000000$ & $285707043/5120000000$\\
+$(2,0)$ & $284197969/512000000$ & $43977969/512000000$\\
+$(2,1)$ & $2886717043/5120000000$ & $285707043/5120000000$\\
+$(2,2)$ & $15243920951/25600000000$ & $1244820951/25600000000$\\
+\hline
+\end{tabular}
+\end{center}
+The values are absolute differences of the same fixed terminal property between baseline and the admitted component replacement. For these replete starts the signed intervention-minus-baseline difference happens to be nonnegative, a fact separately checked rather than built into the definition of effect. The exact recurrence-to-table identification is \src{PermanssonResearch/X1/ExactMargins.lean}{effects_eq_candidates}; exhaustive lower bounds and attaining-start equalities give the full original margins. No selected favorable start replaces the original infimum.
+
+\subsection{An inspectable all-state occupation certificate for X1}\label{proof:L-05}
+
+For equilibrium take $g_E(q,x)=(5/3)x$. Direct substitution in $\bar K_E$ gives $g_E-K_Eg_E=x-5/12$. For the learner let
+\[
+ D=67451192848153165852230,
+ \qquad (\ell,h)=(\min(q_1,q_2),\max(q_1,q_2)).
+\]
+The following integer table defines $Dg_L(q,x)$. Symmetry covers all nine ordered memory pairs, including the original transient states.
+\begin{center}\small
+\begin{tabular}{c|rr}
+$(\ell,h)$ & $Dg_L(q,0)$ & $Dg_L(q,1)$\\
+\hline
+$(0,0)$ & $25026974365014808326000$ & $185368801689670273395800$\\
+$(0,1)$ & $9704259849819302684100$ & $158406832814932088454650$\\
+$(0,2)$ & $-6784522663161284484300$ & $142848561496669483491113$\\
+$(1,1)$ & $0$ & $144441407109944827464800$\\
+$(1,2)$ & $-6740798240214946767600$ & $131260418842081976805200$\\
+$(2,2)$ & $-9130639988870896046400$ & $118313647584833557054400$\\
+\hline
+\end{tabular}
+\end{center}
+Insert this table and \eqref{eq:C23-X1-matrix} into the Poisson equation. Every one of the eighteen rational row residuals is exactly $x-\theta_L$, with $\theta_L$ from \eqref{eq:C23-X1-targets}. This is the exhaustive identity \src{PermanssonResearch/X1/OccupationNumerics.lean}{poisson_identity}. The typed atom bridge then turns it into an identity for the actual kernel.
+
+If $\lambda$ is any actual invariant probability, multiply that identity by $\lambda(y)$ and sum. Finite interchange and invariance give
+\[
+ \sum_y\lambda(y)g(y)-\sum_z\Bigl(\sum_y\lambda(y)K(y,z)\Bigr)g(z)=0,
+\]
+so $\sum_y\lambda(y)x=\theta_m$. The classwise occupation limit is invariant on each selected class; hence its Boolean pushforward is the same target law almost surely. Testing only a stationary-weighted aggregate would miss a corrupted bias value at a transient state, whereas the all-row certificate checks it as well. Neither the cancellation nor the occupation theorem establishes trapping in the replete region, whose explicit one-step leakage remains.
+
+\subsection{The actual marked-input marginal in the autonomy theorem}\label{proof:L-06}
+
+For a strict anchor with action factor $A(k)$, let $\xi$ be any finite current-state measure. Form the actual measure of old state, joint sampled action, and next world by composing $\xi$ with the action--world kernel. Project it to $(k,a_2)$. Integrating out the world gives one for every action profile, and integrating out player one's action gives one for every key/opponent action. The resulting measure is exactly
+\begin{equation}\label{eq:L-input-marginal}
+ q_\#\xi(\dd k)A(k,\dd a_2).
+\end{equation}
+This identity retains the realized opponent action. It is \src{PermanssonResearch/MultiAgent/AutonomousInputMarginal.lean}{Profile.actual_input_marginal}.
+
+Projecting the next common/private state while retaining $a_2$ gives the marked transition
+\begin{equation}\label{eq:L-marked-key}
+ A(k,\dd a_2)C_0(s_0,\dd s_0')B(k,a_2,\dd s_2').
+\end{equation}
+Integrating out $a_2$ yields the unmarked key row \eqref{eq:C24-key-kernel}. The implication cannot be reversed: a common mixture over $a_2$ can conceal different conditionals $B(k,a_2)$, exactly as the aligned/crossed fair-action example shows. The source's actual finite marked atom formula is \src{PermanssonResearch/MultiAgent/AutonomousMarkedKernel.lean}{autonomous_marked_atom}.
+
+In the finite support proof, take any key that occurs in the baseline-reachable support. Strict action factorization transports baseline action agreement from one representative state to every state with that key. If an opponent action has positive probability, choose a baseline player-one action with positive mass and then a world successor with positive conditional mass. Such choices exist because the relevant finite Markov rows are normalized. The resulting baseline input has positive joint mass, so baseline update agreement holds there. Strict update factorization transports this agreement to every treated input with the same key and opponent action, regardless of the treated player's action or the world successor. Substituting into the full action--world--update atom proves equality of the two treated rows on the entire reachable-key cylinder, even at full states absent from baseline support. These are \src{PermanssonResearch/MultiAgent/AutonomousSupportClosure.lean}{supported_update_eq} and \src{PermanssonResearch/MultiAgent/AutonomousSupportClosure.lean}{supported_full_kernel_eq}.
+
+Common exogeneity and strictness make that key cylinder closed under every treated replacement. The treated law stays in it, so equal rows there give equal finite and infinite path laws. In the measurable version one does not select positive atoms in possibly nonatomic spaces. Instead use \eqref{eq:L-input-marginal}, almost-everywhere factor agreement on the baseline key/action law, and the equality of treated and baseline key marginals at each time. The Standard Borel hypotheses support the required measurable equality-of-kernel arguments. The resulting transfer is \src{PermanssonResearch/MultiAgent/AutonomousAETransport.lean}{primitive_factor_agreement}, followed by the all-time row and path-law conclusions in \code{AutonomousAEMechanisms}.
+
+\begin{example}[A null key and a changed initial law]\label{ex:L-null-key}
+Let the common coordinate $s_0\in[0,1]$ be preserved exactly, with uniform initial law. The opponent private state and world are trivial; the opponent action is Boolean. Two strict anchors choose action zero at every positive common coordinate, but at $s_0=0$ the second chooses one while the first still chooses zero. Their updates agree everywhere. These anchors are genuinely different kernels, yet they agree almost everywhere under the baseline state and input laws at every time, because the autonomous common coordinate never moves and the singleton zero has initial mass zero. Theorem~\ref{thm:C24-autonomy} therefore gives equality of the two treated full path laws for every same legal player-one replacement. This is the nonatomic instance \src{PermanssonResearch/MultiAgent/AutonomousAEContinuumFixture.lean}{nonatomic_treated_pathLaw_eq}.
+
+Now replace the initial common law by the point mass at zero. The original almost-everywhere premise fails at time zero. A treated player that records the sampled opponent action in its own Boolean private state then records zero under the first anchor and one under the second after one step. The corresponding one-time state event has probabilities zero and one, so the full path laws differ. The source supplies both \code{point_start_violates_premise} and \src{PermanssonResearch/MultiAgent/AutonomousAEContinuumFixture.lean}{point_start_treated_pathLaw_ne}. Almost-everywhere agreement is relative to its specified initial and propagated measures; it is not uniform agreement over arbitrary new initial laws.
+\end{example}
+
+\subsection{Coordinate maps, clocks, and conditional products}\label{proof:L-07}
+
+In the measurable two-player reconstruction, write $\phi_S,\phi_A,\phi_Y$ for the strategic, action, and joint-state coordinate maps. The input map is
+\[
+ (y,a,x')\longmapsto(\phi_Y(y),\phi_A(a),x'),
+\]
+while the update output map is $\phi_S$. Mapping each finite conditional product through these coordinate maps gives the target product. Substitution into the two nested integrals of \eqref{eq:C24-induced} yields all-event kernel intertwining. The same substitutions after a matched source intervention give the corresponding intervened intertwining; constructing the admitted target intervention is part of this argument.
+
+For a player swap, the common update is pulled back along the input map even though its output coordinate is not exchanged. This detail preserves asymmetric common mechanisms. Original effects and margins then follow from full path transport and the exact comparison image, as recorded in \src{PermanssonResearch/MultiAgent/PlayerSwapConstitution.lean}{original_effect} and \src{PermanssonResearch/MultiAgent/PlayerSwapConstitution.lean}{original_margin}.
+
+An explicit asymmetric instance tests both input changes. Let player one's action be constantly zero and player two's constantly one, with trivial private states. Let both the next Boolean world and the next Boolean common coordinate copy the first action. At the live joint-action input $(0,1)$ the original physical and common-update rows therefore place zero mass on true. Pulling their inputs back through the player swap makes them read the old second action instead, giving true mass one at that displayed input. Leaving either primitive input unchanged would give the wrong transported model. The actual full-law equality is proved both from a point start and from the mixed initial law giving probability $1/2$ to each state with common/world coordinates $(0,0)$ and $(1,1)$. This initial law is correlated across its common and world coordinates. It is admissible because the mechanism product assumption concerns conditional draws, not the initial distribution. The positive mixed-law test is \src{PermanssonResearch/MultiAgent/AsymmetricCommonSwapFixture.lean}{asymmetric_mixed_original_path_law_transport}; the physical and common input differences are its \code{real_physical_pullback_changes_asymmetric_input} and \code{real_common_update_pullback_changes_input}.
+
+For clock transport let $e_t(y)$ attach the deterministic clock $f^t(n_0)$ and $q$ erase it. The crucial row identity is
+\[
+ \widetilde K(e_t(y),\cdot)=(e_{t+1})_\#K_t(y,\cdot),
+ \qquad q\circ e_t=\id.
+\]
+Starting from $(e_0)_\#\mu$, induction identifies every augmented cylinder probability with its chronological counterpart. Equality of the resulting measures and $q\circ e_t=\id$ give the complete erased-path law. Product factorization is used to attach the updated clock to the correct private output; it does not assume that the initial law factors across coordinates. If the clock advances with $f(n)=n+1$, the scheduled mechanism at date $t$ is $a_{n_0+t}$. The finite cyclic and natural constructions are therefore instances of one row-transport argument with different declared clock spaces.
+
+\subsection{Constructed protocol and product boundaries}\label{proof:L-08}
+
+One deterministic protocol witness uses common state $\{*\}$, private states $s_1,s_2\in\{0,1\}$ recording the players' last actions, and world $x\in\{0,1\}$. The world sets $x'=a_1$, and both private updates record their respective current actions. At the initial state $s_1=s_2=x=0$, the baseline player one repeats $s_1$ and the baseline opponent copies $s_1$, so the baseline stays there. The treated player always chooses one. The property is the probability that $s_2$ at time two is one, recording the opponent's second chosen action.
+
+In closed loop, the opponent sees the updated $s_1=1$ at time one and chooses one, so the property equals one. In open loop with the strict always-zero anchor it equals zero. Against the strict always-one anchor it equals one. Hence the first anchor gives $\Delta_{\rm CL}=1$, $\Delta_{\rm OL}=0$, and protocol gap one, while the second anchor gives zero gap between the two interventions. All values are derived from the Dirac laws of the actual deterministic orbits. These are \src{PermanssonResearch/MultiAgent/ProtocolWitnesses.lean}{closedLoop_ne_openLoop} and \src{PermanssonResearch/MultiAgent/ProtocolWitnesses.lean}{closedLoop_eq_openLoopExtract}. The first separation occurs after the treated process reaches a state outside the baseline orbit, even though the reactive baseline opponent and the zero anchor agree at the initial state.
+
+Now use a broader state-feedback anchor that chooses the current world $x$. It agrees with the baseline opponent on the whole baseline orbit and uses the same recording update, but under treatment it reads $x=1$ and yields property one, unlike the always-zero anchor. This is \src{PermanssonResearch/MultiAgent/ProtocolWitnesses.lean}{declared_anchors_agree_on_support_but_openLoop_differs}. The world-reading anchor is not strict, because its action law does not factor through its common/private key. Thus this broader-family counterexample does not contradict Theorem~\ref{thm:C24-autonomy}. The deterministic recording toy also has its own strict-anchor path-equality theorem, which is subsumed by the later general finite and almost-everywhere autonomy results.
+
+For a product boundary, the Boolean joint action law assigning mass $1/2$ to $(0,0)$ and $1/2$ to $(1,1)$ cannot be a product of its two coordinate marginals at that same full conditioning state. Both marginals are fair, whose product would assign mass $1/4$ to each off-diagonal outcome. This is \src{PermanssonResearch/MultiAgent/ProtocolWitnesses.lean}{correlated_generator_not_product}. A shared common-state or explicitly declared mediator draw can generate such correlation after marginalization; the contradiction concerns the unaugmented conditional product at one fixed full state.
+
+The measurable natural-clock construction is also nonvacuous beyond finite coordinate spaces. In the real-coordinate fixture, every original state and action space is $\R$, the opponent's scheduled action is the point mass at the current natural time $t$ embedded in $\R$, and the world copies that opponent action. Private and common strategic updates can reset to zero while the added natural clock advances. Distinct dates give distinct action rows, so the schedule is genuinely nonperiodic. Nevertheless the augmented anchor is strict and its erased full path law equals the scheduled chronological law for every real initial probability, as shown by \src{PermanssonResearch/MultiAgent/MeasurableNatClockFixture.lean}{full_actual_real_projection}. A stalled-clock variant is rejected because the next clock has mass one at $t+1$ and zero at $t$.
+
+\subsection{Finite causal grouping and the observational denominator}\label{proof:L-09}
+
+Under the SCM atom \eqref{eq:C25-product-atom}, sum over all noise values producing mediator $m$. The outcome noise factor separates from that sum, giving
+\[
+ \sum_{u,v}\ind{m(t,c,u)=m}\,
+ p(c)e(t\mid c)p_U(u\mid c)p_V(v\mid c)
+ =p(c)e(t\mid c)a_c^t(m).
+\]
+Multiplying each summand by $g(t,m,c,v)$ gives the numerator factor \eqref{eq:C25-numerator}. This is why the observed conditional outcome equals $b_c^t(m)$ only when its cell denominator is nonzero. Similarly, summing the joint cell over $m$ gives $p(c)e(t\mid c)$, and division by this treatment/covariate mass recovers the mediator conditional.
+
+For the nested mean, insert $1=\sum_m\ind{m(t',c,u)=m}$ into \eqref{eq:C25-nested}, rearrange the finite sums, and separate the two noise factors. This yields \eqref{eq:C25-grouped}. The support-sensitive proof then proceeds term by term: discard zero covariate weights, cancel the nonzero treatment/covariate denominator, discard zero mediator weights, and cancel the remaining nonzero outcome-cell denominator. No conditional response at an unused cell needs identification.
+
+The nonidentification pair has the same observed treatment and mediator atoms because $M=T$, and the two outcome maps agree on that diagonal. The modular intervention fixes treatment and mediator independently, exposing their off-diagonal difference. In the positive witness all four treatment--mediator cells are supported, so the same off-diagonal responses are observationally available and the nested formula is identified. These are two complementary finite arguments: one proves identification under explicit structural and support hypotheses, while the other proves that observational equality alone does not supply those hypotheses.
+
+\subsection{Finite-player and private-clock instantiations}\label{proof:L-10}
+
+The finite-index construction has an asymmetric three-player instance that is not obtained by merely duplicating a two-player scalar calculation. Take three Boolean actions, trivial private/common states, and a Boolean world. The baseline actions are $(0,0,0)$. Treat player one (index $1$ in $\{0,1,2\}$) by replacing its action with one. The closed-loop joint action is then $(0,1,0)$. Under the declared open-loop opponent profile the joint action is $(1,1,0)$. The same physical kernel in both cases sets
+\[
+ x'=a_0\land a_1\land\neg a_2.
+\]
+It therefore gives next-world true probabilities zero and one respectively. These are point masses of the actual product action law followed by the same asymmetric world row. The exact fixture is \src{verification/research/MultiAgentFiniteProduct.lean}{clActions}, with named source receipts \src{verification/research/tranche8_f01_scope_receipt_addendum.lean}{three_player_original_protocol_action_rows} and \src{verification/research/tranche8_f01_scope_receipt_addendum.lean}{three_player_original_asymmetric_physics}. For an empty player index the product distribution is the unique empty tuple, but no treated-player index exists; the product construction and the operation of selecting a treated player have different nonemptiness requirements.
+
+The swap tests also retain nontrivial private updates. Choose old private coordinates $(0,1)$ and realized actions $(0,1)$, and let each player's private update record its own current action. The original first and second update rows then have true masses zero and one. At the same displayed input, the correctly pulled-back swapped first update has true mass zero, while the swapped second has true mass one: exchanging the player mechanisms must be accompanied by exchanging their action inputs. Comparing action inputs $(0,0)$ and $(1,1)$ confirms that both rows are nonconstant. Checking only a constant-update example would not expose the omitted input map. The exact comparison is \src{verification/research/tranche8_f01_scope_receipt_addendum.lean}{private_update_inputs_are_reindexed}.
+
+The arbitrary-measurable product construction has a separate three-player real-coordinate instance. Baseline player $i$ selects action $i$ and resets its private state to zero. Replace player $1$ by action $10$ and next private state $20$, and let the open-loop anchors use actions $100+i$ and private updates $200+i$. Closed loop has action vector $(0,10,2)$; open loop has $(100,10,102)$. The measurable cylinder $\{a:a_0=0\}$ consequently has probabilities one and zero, while the treated cylinder $\{a:a_1=10\}$ has probability one in both. The common and physical kernels remain literally unchanged. This tests coordinate replacement on real spaces without an unproved reduction to finite singleton enumeration; see \src{PermanssonResearch/MultiAgent/MeasurableProductRegression.lean}{actual_action_laws_distinct} and \src{PermanssonResearch/MultiAgent/MeasurableProductRegression.lean}{replacement_update}.
+
+An additional natural-clock instance uses Boolean opponent actions with extraction probability $p_n=1/(n+2)$ at clock value $n$. Every $p_n$ is different, so this schedule has no positive period. The actual augmented update sends clock $n$ to $n+1$, has zero mass at the stalled clock, and its erased full law equals the independent scheduled chronological law. This instance is \src{verification/research/MultiAgentNatPrivateClock.lean}{schedule_nonperiodic}. In contrast, the rule $n'=n+\ind{a_1=1}$ reads the treated player's current action. At a fixed opponent key and fixed opponent action, changing $a_1$ changes the next clock, so the update cannot factor through the strict anchor key. The source proves this rejected premise in \src{verification/research/MultiAgentNatPrivateClock.lean}{treated_clock_not_strict}. Merely placing the clock in a private state coordinate does not prove nonreactivity.

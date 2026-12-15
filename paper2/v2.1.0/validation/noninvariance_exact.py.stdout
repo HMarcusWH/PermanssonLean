@@ -1,0 +1,10 @@
+{
+  "source": "Breaking Persistence v0.2; seed 26100301, position 0, legacy draw 13823",
+  "arithmetic": "fractions.Fraction",
+  "next_q": "242722894340328248277853994894105127/405648192073033408478945025720320000",
+  "threshold": "3/5",
+  "positive_exit_gap": "666020903491796809513020538086873/405648192073033408478945025720320000",
+  "clipping_active": false,
+  "conclusion": "The declared diagnostic region is not invariant for this saved deterministic model.",
+  "empirical_status": "No real-world transition or causal effect inferred."
+}

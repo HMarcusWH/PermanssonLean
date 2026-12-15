@@ -5,7 +5,7 @@ Lean bridges without having written it. It says where to look, what each
 piece is supposed to establish, and how to re-run the evidence yourself.
 
 Start with the [guide index](README.md) to choose between the released numeric
-interface, the [December V2 candidate](UNIFIED_INTEGRATION_V2.md), and
+interface, the [native 0.3.0 interface](UNIFIED_INTEGRATION_V2.md), and
 [external native-provider qualification](NATIVE_PIPELINE_CANDIDATE.md).
 They share some source, but their inputs and execution evidence have distinct scopes.
 
@@ -26,6 +26,13 @@ topic link as statement equivalence. The steps below remain the reproduction
 route; reading or uploading the paper does not record a new run.
 
 ## 1. Reproduce before reading
+
+For the native software release, begin with [RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md):
+repeated distributions, both Python versions, both installed routes, exact
+method coverage and the 47 literal examples. This is the ordinary engineering
+release route. Detached compiler observations and the full portfolio review
+remain separately scoped; they should be run when reviewing those claims.
+
 
 For the numeric-family route, use a checkout with the pinned toolchain and
 prepared dependencies; see the
@@ -67,8 +74,8 @@ compile receiving source or qualify a wheel. A failed operation may retain
 diagnostic files without publishing a successful summary.
 
 The [operator handoff](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
-defines the complete source, receiving, installed-artifact and historical
-qualification sequence. Perform all writing inventory and documentation
+preserves the broader source, receiving, installed-artifact and historical
+qualification sequence. It is not the ordinary native software release gate. Perform all writing inventory and documentation
 updates before its final source commit/freeze. Retain the actual selected
 commit, tree, environment, commands, logs and output digests; an earlier green
 run is evidence only for its own subject.

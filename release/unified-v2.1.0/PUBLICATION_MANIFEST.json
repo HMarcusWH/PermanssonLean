@@ -1,0 +1,39 @@
+{
+  "assets": [
+    {
+      "bytes": 1712180,
+      "path": "paper2/v2.1.0/Permansson_Regimes_v2.1.0.pdf",
+      "sha256": "07b7f72a5166b690f3ea7e5875e99e8500b959291927e578ba840e8817400348"
+    },
+    {
+      "bytes": 730735,
+      "path": "docs/reference/v2.1.0/Permansson_Reference_v2.1.0.pdf",
+      "sha256": "b0bc46323f8ac551cfce3238d7ca35188c10f3aaf97df5e5e873bfe4c5fe1049"
+    },
+    {
+      "bytes": 926100,
+      "path": "paper2/v2.1.0/Permansson_Publication_v2.1.0_Source_Companion.zip",
+      "sha256": "d482ecb7f0efc3e3b4b1cc2709f5d5007e5048e9fd8694dead7976a0f467ddbc"
+    },
+    {
+      "bytes": 25322,
+      "path": "paper2/v2.1.0/publication_manifest.json",
+      "sha256": "14167d3da7ecd049eb6a7215c34cbc072d86f50958dbfaadaef3c49a725b3c70"
+    },
+    {
+      "bytes": 467,
+      "path": "paper2/v2.1.0/SHA256SUMS",
+      "sha256": "6b90110b33879f2bbbaa8c4ee4edb4fe1370574b12f334fabad40159d5d97fcb"
+    }
+  ],
+  "baseline_commit": "80a093c892fbaca2f6f4e3fbd479c52ea95af561",
+  "edition": "2.1.0",
+  "format": "Permansson.UnifiedRelease.PublicationSourceManifest.v1",
+  "independent_scholarly_acceptance": false,
+  "numbered_mathematical_items": 165,
+  "publication_kind": "AUTHOR_PREPRINT_AND_REFERENCE_GUIDE",
+  "release_tag": "permansson-paper-v2.1.0",
+  "reproduction": "paper2/v2.1.0/README.md",
+  "review_and_build_evidence": "paper2/v2.1.0/publication_manifest.json",
+  "status": "ARTIFACT_BYTES_INDEXED_PUBLICATION_DELIVERY_SEPARATE"
+}

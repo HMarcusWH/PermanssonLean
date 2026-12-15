@@ -54,9 +54,10 @@ import pr113_tooling_migration as tooling  # noqa: E402
 from verification.integrity.reports import (  # noqa: E402
     HardeningError, check_report, strict_json, write_report)
 
-POLICY = Path(__file__).with_name("archive_successor_policy_v2.json")
+POLICY = Path(__file__).with_name("archive_successor_policy_v3.json")
 POLICY_FORMAT = "Permansson.ArchiveSuccessor.OwnerEngineeringPolicy.v1"
 POLICY_FORMAT_V2 = "Permansson.ArchiveSuccessor.OwnerEngineeringPolicy.v2"
+POLICY_FORMAT_V3 = "Permansson.ArchiveSuccessor.OwnerEngineeringPolicy.v3"
 CONTRACT = "Permansson.ArchiveSuccessor.Contract.v1"
 ARCHIVAL = "archival/v0.2.0"
 SHA40 = re.compile(r"^[0-9a-f]{40}$")
@@ -91,19 +92,32 @@ def need(condition: bool, code: str, message: str) -> None:
 
 def added_workflows(policy: dict) -> dict[str, str]:
     """{workflow path: approved blob} for a v2 policy; empty for v1."""
-    if policy.get("format") != POLICY_FORMAT_V2:
+    if policy.get("format") not in (POLICY_FORMAT_V2, POLICY_FORMAT_V3):
         return {}
     return {row["path"]: row["approved_blob"] for row in policy["approved_added_workflows"]}
 
 
 def check_policy(policy: object) -> dict:
     """The owner-engineering record: exact shape, never an independent review."""
-    v2 = isinstance(policy, dict) and policy.get("format") == POLICY_FORMAT_V2
-    need(isinstance(policy, dict) and set(policy) == (POLICY_KEYS | {"approved_added_workflows"} if v2
-                                                      else POLICY_KEYS), "E_SUCCESSOR_POLICY",
+    v2 = isinstance(policy, dict) and policy.get("format") in (POLICY_FORMAT_V2, POLICY_FORMAT_V3)
+    v3 = isinstance(policy, dict) and policy.get("format") == POLICY_FORMAT_V3
+    keys = POLICY_KEYS | ({"approved_added_workflows"} if v2 else set()) | ({"supersedes_policy"} if v3 else set())
+    need(isinstance(policy, dict) and set(policy) == keys, "E_SUCCESSOR_POLICY",
          "policy has missing or unknown fields")
-    need(policy["format"] in (POLICY_FORMAT, POLICY_FORMAT_V2) and policy["authority"] == "OWNER_ENGINEERING_POLICY"
+    need(policy["format"] in (POLICY_FORMAT, POLICY_FORMAT_V2, POLICY_FORMAT_V3) and policy["authority"] == "OWNER_ENGINEERING_POLICY"
          and policy["owner"] == "HMarcusWH", "E_SUCCESSOR_POLICY", "policy format, authority or owner differs")
+    if v3:
+        previous_path = Path(__file__).with_name("archive_successor_policy_v2.json")
+        previous_raw = previous_path.read_bytes()
+        previous = strict_json(previous_raw, "E_SUCCESSOR_POLICY")
+        need(policy["supersedes_policy"] == {
+            "path": "verification/research/archive_successor_policy_v2.json",
+            "sha256": sha256(previous_raw).hexdigest(),
+            "application_release_workflow_blob": previous["approved_added_workflows"][0]["approved_blob"]},
+             "E_SUCCESSOR_POLICY", "native transition does not bind the preserved v2 policy")
+        need(policy["historical_record"] == previous["historical_record"] and
+             policy["approved_workflow_changes"] == previous["approved_workflow_changes"],
+             "E_SUCCESSOR_POLICY", "native transition rewrites historical approval or archive workflow")
     added = policy.get("approved_added_workflows", []) if v2 else []
     need(isinstance(added, list) and (not v2 or len(added) >= 1) and all(
         isinstance(row, dict) and set(row) == {"path", "approved_blob"}

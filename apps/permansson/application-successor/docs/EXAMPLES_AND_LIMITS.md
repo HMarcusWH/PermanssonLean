@@ -7,13 +7,15 @@
 | Collection | Runner | Scope |
 | --- | --- | --- |
 | Released numeric interface and separate C10/C11 examples | `scripts/end_to_end.py` | 25 primary numeric fixtures plus three native requests; `lp-check` also consumes the extracted LP proposal certificate |
-| December V2 catalogue | `python -B -m permansson_app.successor_examples_v2` | 47 cases across 20 profiles and 30 profile/mode pairs |
+| Native 0.3.0 V2 catalogue | `python -B -m permansson_app.successor_examples_v2` | 47 cases across 20 profiles and 30 profile/mode pairs |
 
 Use the [V2 setup and list/case/all instructions](UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples)
 for the second collection. Its request, receipt, checked receipt and optional
-Lean files have their own output contract. Its complete summary records
+Lean files have their own output contract. Its example summary records
 `lean_execution=NOT_EXECUTED`, `installed_qualification=false` and
-`release_authorized=false`; failed attempts may leave diagnostics.
+`release_authorized=false`; failed attempts may leave diagnostics. Installed
+release qualification has a separate [four-route procedure](RELEASE_ACCEPTANCE.md)
+that checks all 47 cases through the installed `permansson-native` command.
 
 The numeric fixtures described below live in
 `src/permansson_app/data/examples/`. They validate against their request schemas
