@@ -138,6 +138,7 @@ change any of those records or establish empirical identification.
 
 ## Unified integration candidate
 
+- [Composite receiver v3](UNIFIED_COMPOSITE_RECEIVER_V3.md) reconciles literal local/hosted evidence, separate frozen origins and actual merged-source intake without changing v2 verdicts or acceptance authority.
 - [Qualification and reproduction](UNIFIED_INTEGRATION_HANDOFF.md) covers the source freeze, the two Python environments, provider checks, proof export and review.
 - [Compatibility driver](../../research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md) distinguishes local controls from full provider replay.
 - [Inactive successor policy](unified_release_policy_candidate_v2.md) describes the separate candidate artifact version, exact source and execution gates, and review requirements.
