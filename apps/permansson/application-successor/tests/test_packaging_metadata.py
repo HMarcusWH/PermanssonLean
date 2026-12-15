@@ -56,11 +56,11 @@ class PackagingMetadataTests(unittest.TestCase):
                          sorted(self.pyproject['project']['dependencies']))
 
     def test_version_and_description_do_not_overstate(self):
-        # The owner selected 0.3.0 for the native application release (2026-12-15).
+        # 0.4.0 adds the checked research interface to the existing native release.
         # Choosing a version authorizes nothing: release activation is the
         # owner's dispatch of the release workflow, checked by the release gate.
         project=self.pyproject['project']
-        self.assertEqual(project['version'],'0.3.0')
+        self.assertEqual(project['version'],'0.4.0')
         # Wherever the package is imported from (source tree or installed wheel).
         import sys
         sys.path.insert(0,str(APP/'src'))

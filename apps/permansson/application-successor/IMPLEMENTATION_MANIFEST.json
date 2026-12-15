@@ -25,15 +25,15 @@
   },
   "current_inventory": {
     "computed_by": "scripts/inventory.py --write-current (recomputed from git ls-files; see --check)",
-    "manifest_rows": 860,
-    "unique_paths": 860,
+    "manifest_rows": 902,
+    "unique_paths": 902,
     "rows_by_candidate_state": {
       "ADDITIVE_IMPORTS_LOCAL_PINNED_LEAN_BUILD_PENDING_EXACT_HEAD_CI": 1,
-      "DOCUMENTATION": 52,
+      "DOCUMENTATION": 60,
       "DOCUMENTATION_UPDATED_FOR_LEAN_BRIDGES": 1,
       "EXISTING_MAIN_PRESERVED": 10,
       "HASH_PINNED_FROM_PYPI_DIGESTS_LOCAL_REQUIRE_HASHES_INSTALL_PASSED": 3,
-      "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI": 175,
+      "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI": 209,
       "LOCAL_FOCUSED_TESTED_NUMERIC_NO_LEAN": 11,
       "LOCAL_FOCUSED_TESTED_PENDING_GITHUB_LEAN": 2,
       "LOCAL_PINNED_LEAN_11_OF_11_PASSED_PENDING_EXACT_HEAD_CI": 2,
@@ -64,7 +64,7 @@
       "VENDORED_OFFICIAL_VECTORS_COMMIT_32a48195": 1,
       "VENDORED_THIRD_PARTY_TEST_FIXTURE": 12
     },
-    "tracked_rows": 662,
+    "tracked_rows": 704,
     "absent_rows": 198,
     "absent_rows_by_disposition": {
       "DEFERRED_ALTERNATE_LAYOUT": 70,
@@ -75,7 +75,7 @@
       "REVIEW_GATED": 18,
       "SUPERSEDED_BY_IMPLEMENTED_EQUIVALENT": 32
     },
-    "application_tracked_files": 487,
+    "application_tracked_files": 527,
     "application_tracked_files_without_row": 0,
     "registered_exact_profiles": 26,
     "registered_native_capabilities": 2,
@@ -1100,7 +1100,7 @@
       "base_state": "EXISTED_ON_MAIN",
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "b9c9135f32c2c009cbd6c0053c90a7f27d0fb522e14774e43876b12c2b554a06",
+        "sha256": "edebba50b68e27e8e7f841766a742c638c097c0bc9c140f47a12dc5787a33bff",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       },
@@ -1183,7 +1183,7 @@
       "base_state": "RECOVERED_SOURCE_REVIEW_PENDING",
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "cd3acebd4bca024c665051c0c0cd45389f69eef6870e7c9437826e5f19afb59f",
+        "sha256": "046cbf997c5598674d8414b6cda8fe39f362deb8f603fe86647071b194eeec73",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       },
@@ -2272,7 +2272,7 @@
       "base_state": "NOT_IMPLEMENTED",
       "candidate": {
         "state": "DOCUMENTATION",
-        "sha256": "fda81b3fd251fb0ba1e1c3e99b8ecd1d541f0b5f38b70962210a4a66ca0973b0",
+        "sha256": "8872b76aad83099e46def645179b13226f2bcf9ff9a053e6487b4675626a7678",
         "proof": "NOT_APPLICABLE",
         "trust": "DOCUMENTATION_ONLY"
       },
@@ -2298,8 +2298,8 @@
       "base_state": "NOT_IMPLEMENTED",
       "candidate": {
         "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
-        "sha256": "007b9fcf8b38006b613dd23f2907adaab88e1dd55e0f34412379facd0f67a65e",
-        "git_blob_sha": "30a5967c17af95e95eba6def7e42b303a1a63cbb",
+        "sha256": "75b5ef19419531ce15fa1a1a88266dc733a86efb93bb661df3754a741beaa6c6",
+        "git_blob_sha": "becdb1840c71f86f3b75f8a4901d5dbb3c405770",
         "proof": "NOT_EXECUTED_FOR_THIS_CANDIDATE",
         "trust": "LOCAL_NUMERIC_AND_GOVERNANCE_TESTS_NO_RELEASE_ACCEPTANCE"
       },
@@ -2493,7 +2493,7 @@
       "base_state": "RECOVERED_SOURCE_REVIEW_PENDING",
       "candidate": {
         "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
-        "sha256": "c290e882c1e084a46631360f54d88fad0c516b94848d0a90f35338e80c8cdedf",
+        "sha256": "cd4f47e45e1095297e9b268f701d4a775f0db1364929b818e5a0989331c1b422",
         "proof": "NOT_APPLICABLE",
         "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
       },
@@ -2644,9 +2644,9 @@
     {
       "base_state": "RECOVERED_SOURCE_REVIEW_PENDING",
       "candidate": {
-        "git_blob_sha1": "557d0ddbd9ed0672c8e693b1f5e5ae85641fc56e",
+        "git_blob_sha1": "5a315c8aa8bfc668ac91812d5286ce26bf18f250",
         "proof": "NOT_EXECUTED",
-        "sha256": "2835a8c6c018db8db7929d4d3e8e740279c24efff304301096c930807036dfb4",
+        "sha256": "786efc037a53299d1332913d11d20730789b601570f2784c082c9e4130a07fa7",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
         "trust": "LOCAL_SOURCE_ONLY_NOT_INDEPENDENT_ACCEPTANCE"
       },
@@ -17837,7 +17837,7 @@
       "protected_root": false,
       "candidate": {
         "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
-        "sha256": "2a25e4f5218d64fed9377dfbdae4db8fa506e1af7883a1e54c8705f5ea2b4371",
+        "sha256": "7963d9b24e52f7b7172af96846c575b53b4d325603f0cb292befc9ddca5b2391",
         "proof": "NOT_EXECUTED",
         "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
       }
@@ -19922,7 +19922,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "b02aaa62d7c2a6656b3a8af12d77dcdd2f420306705b3c927137d26fb3fbd387",
+        "sha256": "2441c57d319664fb58047bbae1f9061ba5d6712b63f4a8d93e686dd30ae21eb4",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -22161,7 +22161,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "a0c5adfacfa5ce27fe8ea2df5c36c4b8fb53637699b9653f163e526b0f331476",
+        "sha256": "685d88eec857fb327119d9d463ebbf11ed0eef1476f06ad85495a02b7d77ce5f",
         "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
         "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
       }
@@ -22181,7 +22181,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "6e319164a6111289a3b153c7360ea65577b4fa13af82d650f16c2e08df9dcb65",
+        "sha256": "7a6fa871d35663fceb0661ba7cce35ef4bab81f02e967ccb8b3c91a3c57f311d",
         "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
         "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
       }
@@ -22201,7 +22201,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "bba1c9ed8ee154562e063e97e288342326345e1ee2d544f92636d53da342c445",
+        "sha256": "3866ccc7b5e1b68ab74c677ab51a53059018ca5896df131a6daf0b917e0f7961",
         "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
         "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
       }
@@ -22243,7 +22243,807 @@
         "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
         "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
       }
+    },
+    {
+      "path": "apps/permansson/application-successor/docs/RESEARCH_control.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation guide",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "DOCUMENTATION",
+        "sha256": "b547eb8c43d372d1c8c940913653e00ffe36c95993fb6923834bcec6b53598dc",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/docs/RESEARCH_games.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation guide",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "DOCUMENTATION",
+        "sha256": "4ca1b3fd40033af207e6756863827245dfedae401873d5b0f900a63447468add",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/docs/RESEARCH_observation.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation guide",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "DOCUMENTATION",
+        "sha256": "2969d09d61a38357b279abfd085d1aced2912e118cb45ca53df2e1e4a486acc6",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/docs/RESEARCH_regimes.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation guide",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "DOCUMENTATION",
+        "sha256": "bfe1b6118071f86f7afbc56baf333418bc9d366672c07465400be63af5aafa72",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/docs/RESEARCH_survival.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation guide",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "DOCUMENTATION",
+        "sha256": "0e366bf3f25ae62479105d7b26b828cdcbf1e93b2fb2619f6c7c4cd448e5aa59",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/docs/RESEARCH_transport.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation guide",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "DOCUMENTATION",
+        "sha256": "1c3f09ea3236588d6e0432dc41b02e8d282f872c87dd94d67d3ade987c9d016c",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/__init__.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "06af1cc00188cff8e4f35c1642376b0a4f362d02164be8426fd358ceb26f0083",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/control.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "89ed8651d1fdfdf345754b3b6a41f556eae84ea44aaec7eddf35e3dd9f2c548b",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/control_check.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "99d8ecda96be42d75a09bf44fb99681e70144f9397e8d98a2cd16bc2e9c66920",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/control_common.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "3fcdea7a54827881032cd00d8294417ee936647388ad5d0b19ca9ce93ce822fc",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/games.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "cf122831e0e4124fe8657629581fd01d6493c0b8a9fe5bb7329714edfe306382",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/games_check.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "f88a5c89199f64eebf9d41f6c7b3a073ffa788ce679f4aa44adc77a417bdd1d7",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/games_common.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "e230e1665805b848c74cf6c69397f2067d6de6e0491e60db96fd4da9e3b55581",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/multiagent_common.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "062cd2ff7235fed911953eae3c52c8480d70b62cfe6b509ef12f9a02b9017621",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/observation.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "684701addf4ec2638e611d0e07ad999754c1c5dfb1be848f8b9167c7eada182f",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/observation_check.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "8890cb456222d0ffd6c1fd6e0fcf1b8bdde8c577b718e01e771c2f366a265622",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/observation_common.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "3b2da6b03e1dcb800032b22a5672afdde7bb9aa1e223f2543ee9e625934c0347",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/projection.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "3e9e0162fb8659983ffd48a2957329f08ace2e871302e6bed7c62e2753e795a9",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/projection_check.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "09626cd3bfd0dfbb4196c57d1aa62f81c1987803e212038b3ca92491d942d018",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/regimes.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "b57eecdcd45af735305782fe31280a7fb6f16bef1dcf78bbe137bc5a6a7828c1",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/regimes_check.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "151a79df226c7ff6e8fdd8bee7195e12624c4d80db1d42d08d9f10c93c716597",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/regimes_common.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "445b96e78def7c760d4b00460b37515a22d09ea72756448b2af3fb4b6427c790",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/survival.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "e8aa3dc9967505eb6f81372dd9828512e02f1532b88116241db53391d1829fbf",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/survival_check.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "573bf891f43587c5fea0e40396641841ccda35e160c31885b69b832190902cdc",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/survival_common.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "a169ba04b9d62302f191bbfc69a292d3c979111862f88fb6794027c86015d107",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/transport.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "0f83f895335c0a2f902e6d5776957d4bdd9e75893ec5c92fb006a8ccdf8aedc1",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/transport_check.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "2ae653bc90148118b532a39ffa5d4dc64ca60a0509137c7108d1d74d836bbf74",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/transport_common.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "0757ae928b1dd1a9169512657cd64be216ed5719018f35991f4b35d858bc32e7",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_research_control.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation regression tests",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "f317cea65712f7b078eb55ec84ff57fe78b2a9ed46691ee99a30d8889894dcda",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_research_games.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation regression tests",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "108a3ddf2ad23fa608da2b720640de32492111c065c0cde25ad23a7856a25a89",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_research_interface.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation regression tests",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "9f7240429cb51e104c45279fdb8cebd567e1ced30d468af7427c441f9f73168c",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_research_observation.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation regression tests",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "82e806179abde935dac436dd619bbede29db36e37508822f7f11133e83f0763b",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_research_regimes.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation regression tests",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "60fdeb88211d25b639e13625408c1ab3125592e77eb2af38c69c26964c7e0b4d",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_research_survival.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation regression tests",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "e258ee84de4bd08b6b76dba6b07a2181261a7d22dcad128095590da9f1fa81b8",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_research_transport.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation regression tests",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "ad6eaaed9569edc13015251eb472ec75a589b64e169a2ab9ebfafe2feb308b5c",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "verification/application_successor/native_release_policy.v2.json",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Native research release scope",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I21",
+        "I23"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "238f2206f9595a2dce0fdbe4bb4ed31b41180809ad7b16cd320fa3cb045a8440",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "verification/application_successor/research_scope.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Native research release scope",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I21",
+        "I23"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "4b45b2a79d8189d394fc4c7f9b7418a482730061a7f07319f54f6a68fa016d50",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/docs/RESEARCH_040.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation guide",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "DOCUMENTATION",
+        "sha256": "c9093880f477e8ee625f6203c5d459808c98cad462e44cf9ab616bc7ea90b646",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/multiagent.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "e254eeeffeb55dc0c03e8cab4d218eb4b594a1b39f1aebda5722db4cb0677fe3",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/src/permansson_app/research/multiagent_check.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Bounded research calculations and verification",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "d78f0c0c4b8680e5632ead3115721a7f18ca11cfbdb78470f9fbc0b79b05f326",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/tests/test_research_multiagent.py",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation regression tests",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
+        "sha256": "5794a49e80471545b4af46be9cb54a7b38f20106bfae4c36df3f2f891d5a8d0b",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
+    },
+    {
+      "path": "apps/permansson/application-successor/docs/RESEARCH_multiagent.md",
+      "base_state": "NOT_PRESENT_ON_INTEGRATION_BASELINE",
+      "classification": "Research operation guide",
+      "disposition": "ADDITIVE_SOURCE_CANDIDATE",
+      "conditional": false,
+      "dependency_paths": [],
+      "work_items": [
+        "I20"
+      ],
+      "generated": false,
+      "protected_root": false,
+      "candidate": {
+        "state": "DOCUMENTATION",
+        "sha256": "8fbd66e6b26aeafb5bd6009722ce98e65f8d6e1d15f8b43c9e5fb7a7aba1d784",
+        "proof": "NOT_EXECUTED_FOR_THIS_SOURCE",
+        "trust": "SOURCE_RECORD_ONLY_EXECUTION_AND_RELEASE_EVIDENCE_SEPARATE"
+      }
     }
   ],
-  "current_dependency_sha256": "415a7967c07c487ff4b4a3417f2ef8a21f2dff211582268f8b3ba46fbc3973f3"
+  "current_dependency_sha256": "17afa78f0902026981f9248b5173fa71f38eef764a7f90b67db2f7c77ad687ce"
 }

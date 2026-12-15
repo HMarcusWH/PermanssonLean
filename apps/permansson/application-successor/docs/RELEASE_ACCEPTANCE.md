@@ -1,11 +1,14 @@
 # Releasing the native application
 
-The current source version is **0.3.0**, with release scope
-`successor-native.v1`. Its publication requires an actual successful owner
+The current source version is **0.4.0**, with release scope
+`successor-native.v2`. Its publication requires an actual successful owner
 dispatch of `application-release.yml` on `main`. A merged version change, a
 local qualification report or this document does not establish that the
 release has been published. The published tag and its authenticated manifest
 are the release record.
+
+For the previous publication, use the [0.3.0 release record](https://github.com/HMarcusWH/PermanssonLean/blob/permansson-app-v0.3.0/apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md)
+and its [pinned installation](../README.md#install-the-published-release).
 
 The [0.2.0 numeric release record](RELEASE_ACCEPTANCE_0_2_0.md), with scope
 `successor-finite-numeric.v1`, is preserved with its original source, run and
@@ -15,12 +18,13 @@ V2 full portfolio candidate policy also remains unchanged and separately scoped.
 
 ## Release scope
 
-| Field | Native 0.3.0 contract |
+| Field | Native 0.4.0 contract |
 | --- | --- |
 | Distribution | `permansson-application-successor-recovery` |
 | Interfaces | `permansson-app`, `permansson-native`, `permansson-governance` |
 | Compatible numeric interface | Original 26 exact finite profiles, unchanged request and receipt contracts |
 | Native interface | 20 profiles, 30 profile/mode pairs and 47 literal examples from the V2 registry |
+| [Research interface](RESEARCH_040.md) | 44 operations in eight families, each with a literal example, checked result and replay |
 | Platforms | Linux x86_64, CPython 3.12 and 3.13 |
 | Installed routes | Builder wheel and wheel rebuilt from the normalized sdist, on each platform |
 | Runtime | `/usr/bin/prlimit`, `libseccomp.so.2`, pidfds and single-worker process filters |
@@ -33,10 +37,14 @@ exercised as compatibility checks. Aggregate process containment and external
 provider admission remain outside this release.
 
 The exact contract is
-[`native_release_policy.v1.json`](https://github.com/HMarcusWH/PermanssonLean/blob/main/verification/application_successor/native_release_policy.v1.json).
+[`native_release_policy.v2.json`](https://github.com/HMarcusWH/PermanssonLean/blob/main/verification/application_successor/native_release_policy.v2.json).
 It binds the profile/mode matrix, all example IDs, both platforms, both
 installed routes, the original 26-profile interface and the closed list of
-source-only installed skips.
+source-only installed skips. It also pins the additional method names and
+the input and receipt hashes for all 44 research operations. From the
+repository root, run `python3 -B verification/application_successor/research_scope.py --check`
+to compare those pins against the source examples. Review all changes
+before accepting an intentional policy update with `--write`.
 
 ## Build and qualify
 
@@ -85,14 +93,17 @@ Each platform invocation:
    removed merely because it fails.
 7. Runs all 47 native examples through the installed `permansson-native`
    command, independently rechecks every receipt, and retains literal bytes.
-8. Runs the 26-profile numeric walkthrough, including its LP certificate
+8. Exports all research requests and runs and replays each in fresh workers.
+   Both sets of bytes must agree with the reviewed policy.
+9. Runs the 26-profile numeric walkthrough, including its LP certificate
    checker, and the three C10/C11 compatibility requests; checks the governance CLI.
 
 The final inspection re-derives method coverage, installed identities and
 literal hashes from the raw records. All four routes must agree on every
-request, receipt and generated source. This yields **188 example executions**;
-each execution contains a producer and an independent receipt replay. It
-records local observations and does not activate a GitHub release.
+request, receipt and generated source. This yields **188 V2 and 176 research example executions**.
+Each execution includes a producer run and an independent receipt replay.
+The local inspection records these observations. Publication requires the
+separate owner workflow.
 
 ## Detached receiving-source compilation
 
@@ -125,7 +136,7 @@ read-only. Only the publication job receives `contents: write`; no job name
 can replace an ordinary required check.
 
 After the final source has merged and its required checks succeed, the owner
-dispatches `application-release.yml` on `main`, confirms version `0.3.0` and
+dispatches `application-release.yml` on `main`, confirms version `0.4.0` and
 selects `publish`. The gate:
 
 - authenticates the repository, exact commit, manual event, owner and triggering
@@ -136,7 +147,7 @@ selects `publish`. The gate:
   `Permansson.App.NativeReleaseManifest.v1`;
 - writes release notes and checksums from those verified records.
 
-The publication job creates `permansson-app-v0.3.0` at that commit with exactly
+The publication job creates `permansson-app-v0.4.0` at that commit with exactly
 four assets: wheel, sdist, `SHA256SUMS` and `release-manifest.json`. Its final
 verification downloads all four again and checks the tag and hashes. The paper
 and reference guide have their own publication assets and version.

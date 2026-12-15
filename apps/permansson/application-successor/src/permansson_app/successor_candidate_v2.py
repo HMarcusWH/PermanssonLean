@@ -1,4 +1,7 @@
-"""Run one explicitly versioned, opt-in successor candidate tuple.
+"""Run a native request or explore the research calculations.
+
+Use --research-list, --research-example OPERATION or --research-all NEW_DIRECTORY.
+The request and output arguments run both research and existing V2 inputs.
 
 python -m permansson_app.successor_candidate_v2 REQUEST OUTPUT [--verify RECEIPT]
 
@@ -154,6 +157,12 @@ def compute(raw, prior=None):
     if type(raw) is not bytes or len(raw) > MAX_BYTES:
         raise ValueError("candidate requires bounded literal request bytes")
     request = strict_loads(raw, max_bytes=MAX_BYTES)
+    if type(request) is dict and request.get("format") == "Permansson.App.ResearchRequest.v1":
+        from .research import evaluate
+        receipt = evaluate(request, raw)
+        if prior is not None and canonical_bytes(prior) != canonical_bytes(receipt):
+            raise ValueError("prior receipt has a different subject, result, literal bytes or authority")
+        return receipt
     _keys(request, ("format", "profile", "mode", "subject"))
     if request["format"] != REQUEST or type(request["subject"]) is not dict:
         raise ValueError("invalid versioned candidate request")
@@ -213,6 +222,13 @@ def run(request, output, expected=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0].startswith("--research-"):
+        from .research import commands
+        try:
+            return commands(argv, run)
+        except (AppError, OSError, ValueError, RecursionError, subprocess.TimeoutExpired) as exc:
+            parser.exit(1, f"{exc}\n")
     parser.add_argument("request", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--verify", type=Path)

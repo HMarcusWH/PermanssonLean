@@ -62,6 +62,7 @@ def release_subject(policy, built):
             "version": policy["version"], "scope": policy["scope"],
             "distributions": {kind: built[kind] for kind in ("wheel", "sdist")},
             "platforms": policy["platforms"], "distribution_routes": policy["distribution_routes"],
+            "research_operations": policy["research_operations"],
             "native_profiles": policy["native_profiles"], "legacy_exact_profile_ids": policy["legacy_exact_profile_ids"]}
 
 
@@ -111,7 +112,10 @@ def gate(repo, api, run_id, attempt, inputs, output):
                               "build_artifact_digest": artifacts[historical.BUILD_ARTIFACT]["digest"],
                               "build_job_id": activation["jobs"][historical.BUILD_JOB[0]]},
             "qualification": qualifications,
-            "coverage": {"legacy_exact_profiles": len(policy["legacy_exact_profile_ids"]),
+            "coverage": {"research_operations": len(policy["research_operations"]),
+                         "research_example_executions": 4 * len(policy["research_operations"]),
+                         "research_catalogue_sha256": sha256(native.canonical(policy["research_operations"])).hexdigest(),
+                         "legacy_exact_profiles": len(policy["legacy_exact_profile_ids"]),
                          "native_profiles": len(policy["native_profiles"]),
                          "native_profile_mode_pairs": sum(len(v["modes"]) for v in policy["native_profiles"].values()),
                          "literal_examples": len(cases), "installed_routes": 4, "example_executions": 4 * len(cases),
@@ -141,11 +145,13 @@ def release_notes(manifest):
     return (f"Permansson application {manifest['version']} — native engineering release.\n\n"
             f"The distribution retains {c['legacy_exact_profiles']} compatible finite numeric profiles and provides "
             f"{c['native_profiles']} versioned native profiles ({c['native_profile_mode_pairs']} profile/mode pairs). "
-            "These interfaces overlap; their counts must not be added as distinct mathematical capabilities.\n\n"
+            f"The new research interface adds {c['research_operations']} checked operations. "
+            "Run `permansson-native --research-list` to explore them. "
+            "The interfaces overlap.\n\n"
             f"- Source commit: `{manifest['source']['commit']}`.\n"
             "- Platforms: Linux x86_64, CPython 3.12 and 3.13.\n"
             f"- Both wheel and normalized-sdist wheel routes qualified on both platforms: "
-            f"{c['literal_examples']} literal examples, {c['example_executions']} actual example executions.\n"
+            f"{c['literal_examples']} literal examples, {c['example_executions']} V2 example executions, plus {c['research_example_executions']} research example executions.\n"
             "- Every installed suite uses installed imports; named checkout-only methods passed against the same source.\n"
             f"- Activated by {manifest['activation']['actor']} in workflow run {manifest['activation']['run_id']}.\n\n"
             "Install the wheel and use `permansson-app`, `permansson-native`, or `permansson-governance`. "
@@ -194,6 +200,8 @@ def inspect_qualification(repo, build, folders):
     return {"format": "Permansson.App.NativeQualificationInspection.v1",
             "status": "FOUR_INSTALLED_ROUTES_VERIFIED", "source": native.source_binding(source),
             "subject": release_subject(policy, built), "qualification": records,
+            "research_operations": len(policy["research_operations"]),
+            "research_example_executions": 4 * len(policy["research_operations"]),
             "example_executions": 4 * len(cases), "literal_examples": len(cases),
             "literal_outputs_sha256": sha256(native.canonical(cases)).hexdigest(),
             "claims": native.CLAIMS, "release_authorized": False, "hosted_execution_authenticated": False}
