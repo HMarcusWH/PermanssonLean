@@ -6,9 +6,9 @@
       "document": "manuscript",
       "attempt": 1,
       "clean_directory": true,
-      "pdf": "/tmp/permansson-publication/build-c/manuscript-1/main.pdf",
-      "pdf_sha256": "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94",
-      "bytes": 1711784,
+      "pdf": "/tmp/permansson165.oMLA62x8/pub-manuscript/manuscript-1/main.pdf",
+      "pdf_sha256": "07b7f72a5166b690f3ea7e5875e99e8500b959291927e578ba840e8817400348",
+      "bytes": 1712180,
       "commands": [
         {
           "command": [
@@ -16,17 +16,17 @@
             "-pdf",
             "-interaction=nonstopmode",
             "-halt-on-error",
-            "-outdir=/tmp/permansson-publication/build-c/manuscript-1",
+            "-outdir=/tmp/permansson165.oMLA62x8/pub-manuscript/manuscript-1",
             "main.tex"
           ],
-          "cwd": "/workspace/scratch/47ef5e23d3ae/release-worktree/paper2/v2.1.0",
+          "cwd": "/tmp/permansson165.oMLA62x8/edition/paper2/v2.1.0",
           "exit_code": 0,
-          "log": "/tmp/permansson-publication/build-c/manuscript-1/build.log",
-          "log_sha256": "4591acbcf6a198bc3562686c81087f83055664ebfebd5a9c5ec693172af6d944"
+          "log": "/tmp/permansson165.oMLA62x8/pub-manuscript/manuscript-1/build.log",
+          "log_sha256": "b75d4e6af5c76ca9c7cbc9574eff7717718b0338cb45443e57174e82a6998a07"
         }
       ],
       "layout_warning_lines": [],
-      "tex_log_sha256": "1bbb342a6fdf8a559c6a3c0cdf3c4d232a5c4a59813fc36f1a1afd08d80972d1",
+      "tex_log_sha256": "1f4efd8763ff45d723e4635479c4e318c8ad7c1357169a1fc3fac138e80e9255",
       "source_inventory": [
         {
           "path": "paper2/v2.1.0/abstract.tex",
@@ -242,11 +242,11 @@
         },
         {
           "path": "paper2/v2.1.0/sections/C33.tex",
-          "sha256": "df4a9b3d4274fe5e75bda752c5f0e894d0668c4a604c219288262ca22ee465fd"
+          "sha256": "2025da1069e528daf33e017865ddf4c5c39b375b79271a4706e1660719080f3a"
         },
         {
           "path": "paper2/v2.1.0/sections/C34.tex",
-          "sha256": "651c27c95438aed4f58cacbd79799763689489fef21d9b71a7817a509e89a77c"
+          "sha256": "d6500b1d2bb56812f6d1ca36dca7fd5dbdd3c186c8e3880bdc0053dc90f557e3"
         },
         {
           "path": "paper2/v2.1.0/sections/C35.tex",
@@ -275,9 +275,9 @@
       "document": "manuscript",
       "attempt": 2,
       "clean_directory": true,
-      "pdf": "/tmp/permansson-publication/build-c/manuscript-2/main.pdf",
-      "pdf_sha256": "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94",
-      "bytes": 1711784,
+      "pdf": "/tmp/permansson165.oMLA62x8/pub-manuscript/manuscript-2/main.pdf",
+      "pdf_sha256": "07b7f72a5166b690f3ea7e5875e99e8500b959291927e578ba840e8817400348",
+      "bytes": 1712180,
       "commands": [
         {
           "command": [
@@ -285,17 +285,17 @@
             "-pdf",
             "-interaction=nonstopmode",
             "-halt-on-error",
-            "-outdir=/tmp/permansson-publication/build-c/manuscript-2",
+            "-outdir=/tmp/permansson165.oMLA62x8/pub-manuscript/manuscript-2",
             "main.tex"
           ],
-          "cwd": "/workspace/scratch/47ef5e23d3ae/release-worktree/paper2/v2.1.0",
+          "cwd": "/tmp/permansson165.oMLA62x8/edition/paper2/v2.1.0",
           "exit_code": 0,
-          "log": "/tmp/permansson-publication/build-c/manuscript-2/build.log",
-          "log_sha256": "2bae619a640fc77b78fb6d9855210df3a90df5f59a7b10fd2118c091aac2814b"
+          "log": "/tmp/permansson165.oMLA62x8/pub-manuscript/manuscript-2/build.log",
+          "log_sha256": "557f764ab5b8bab8088f77197a5ff75c982cc40aa7d15c65a31fad90f52fe0db"
         }
       ],
       "layout_warning_lines": [],
-      "tex_log_sha256": "56a1d0da8724fa4032be6110e88e8d7e0ed98c1321cc04507dc8c7ea4522fc90",
+      "tex_log_sha256": "e8cbf6ffc15689bd9ba05a7ab63c7ebf2e8c337793e189621f3002437a7d59bd",
       "source_inventory": [
         {
           "path": "paper2/v2.1.0/abstract.tex",
@@ -511,11 +511,11 @@
         },
         {
           "path": "paper2/v2.1.0/sections/C33.tex",
-          "sha256": "df4a9b3d4274fe5e75bda752c5f0e894d0668c4a604c219288262ca22ee465fd"
+          "sha256": "2025da1069e528daf33e017865ddf4c5c39b375b79271a4706e1660719080f3a"
         },
         {
           "path": "paper2/v2.1.0/sections/C34.tex",
-          "sha256": "651c27c95438aed4f58cacbd79799763689489fef21d9b71a7817a509e89a77c"
+          "sha256": "d6500b1d2bb56812f6d1ca36dca7fd5dbdd3c186c8e3880bdc0053dc90f557e3"
         },
         {
           "path": "paper2/v2.1.0/sections/C35.tex",
@@ -545,8 +545,8 @@
     "manuscript": {
       "pdf_bytes_identical": true,
       "sha256": [
-        "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94",
-        "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94"
+        "07b7f72a5166b690f3ea7e5875e99e8500b959291927e578ba840e8817400348",
+        "07b7f72a5166b690f3ea7e5875e99e8500b959291927e578ba840e8817400348"
       ]
     }
   },

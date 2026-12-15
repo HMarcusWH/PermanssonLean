@@ -4,9 +4,9 @@
   "review_date": "2026-12-15",
   "independent_scholarly_review": false,
   "mathematical_correctness_certified": false,
-  "inspection_method": "Every page was rendered at 100 dpi and inspected in 16-page contact sheets. Selected full-size page images were inspected for typography, tables, equations and current-edition wording. This is a layout and scope inspection, not independent mathematical acceptance.",
+  "inspection_method": "Every page was rendered at 100 dpi. All 29 contact sheets and the listed full-size page images were visually inspected, including all seven pages with changed raster output since 206b7fc7. The scope was layout and presentation of the stated claims.",
   "manuscript": {
-    "pdf_sha256": "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94",
+    "pdf_sha256": "07b7f72a5166b690f3ea7e5875e99e8500b959291927e578ba840e8817400348",
     "layout_accepted": true,
     "page_count": 244,
     "contact_sheets": [
@@ -44,7 +44,7 @@
       },
       {
         "file": "contact-09.png",
-        "sha256": "c466699872881ea8c07d2d5f5af3926dac6269151b3574f1879e4dc89bcefb81"
+        "sha256": "eae8ebe423e050874783c742adf0ad505f80d1c03abd53ee57eab39195fca2d0"
       },
       {
         "file": "contact-10.png",
@@ -98,8 +98,18 @@
       },
       {
         "page": 142,
-        "png_sha256": "dfe03616ecd37f3df8e5497bdc026e6ab555340bb44263a94a379e8c22874fec",
-        "focus": "Poisson endpoint/no-exit example and parity calculation"
+        "png_sha256": "b338677798b8a90dae6def72080134bb9d5cc0df7cfba7f02f11b3316454a040",
+        "focus": "Three-step product bound, constant score, and endpoint versus no-exit probability"
+      },
+      {
+        "page": 143,
+        "png_sha256": "ab52fc615b7811b1258808d9c4c332f4a240dcd302f803201483f8016126986e",
+        "focus": "Absolute interval enclosure, minimum over starts and the effect of a tied minimum"
+      },
+      {
+        "page": 144,
+        "png_sha256": "c2eaeb042cd9ea7fe6fae1bce6e81dc6cbd8a114c5531c4547292468b2ab2e3b",
+        "focus": "Strict threshold cases and calendar occupation"
       },
       {
         "page": 147,
@@ -122,8 +132,9 @@
         "focus": "Final compatibility heading, role table and document reproduction scope"
       }
     ],
-    "findings": "Consistent page furniture and readable text, equations and tables. No observed clipping, collisions, missing glyphs or unintended blank pages. Deliberate chapter/part whitespace is retained.",
-    "final_wording_rebuild": {
+    "findings": "The revised passages, formulas and page references are legible. The inspected images show no clipping, collisions or unintended blank pages. SOURCE_DATE_EPOCH wraps across lines on PDF page 240.",
+    "earlier_rebuild": {
+      "result_pdf_sha256": "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94",
       "prior_pdf_sha256": "c0b6c66b4af7471904c48e9901bfd5ab4d8ce25ffcdde9016420bd8cf351034e",
       "change": "Compatibility appendix uses integration edition and author preprint consistently.",
       "changed_raster_pages": [
@@ -136,16 +147,30 @@
         "contact-15.png"
       ],
       "other_contact_sheets": "Inspected before this wording edit and verified byte-identical after the final rebuild."
+    },
+    "final_wording_rebuild": {
+      "prior_pdf_sha256": "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94",
+      "prior_commit": "206b7fc775d2d3f7e8df95c7a54d3b0cd088caee",
+      "change": "C33 error bound and C34 comparison domain and threshold cases.",
+      "changed_raster_pages": [
+        142,
+        143,
+        144
+      ],
+      "unchanged_raster_page_count": 241,
+      "reinspected_changed_contact_sheets": [
+        "contact-09.png"
+      ]
     }
   },
   "guide": {
-    "pdf_sha256": "2a169e2a90921ba9ead4f52b019752c2c43bf7413227abeb3862c07d43c02c83",
+    "pdf_sha256": "b0bc46323f8ac551cfce3238d7ca35188c10f3aaf97df5e5e873bfe4c5fe1049",
     "layout_accepted": true,
     "page_count": 205,
     "contact_sheets": [
       {
         "file": "contact-01.png",
-        "sha256": "e361be2d7d2283b529b94b0962ad451475ee4adee30ec96efcafb6f3c20b92db"
+        "sha256": "8aec697a91bb1fc7af211a53ab2b29430e0acc443c7142f5aac6bbc6707939a1"
       },
       {
         "file": "contact-02.png",
@@ -193,7 +218,7 @@
       },
       {
         "file": "contact-13.png",
-        "sha256": "a4bd40a7e778ca23f53a83968fd1b37ef9b84459777939a3fdb11f6fdc6461b5"
+        "sha256": "cda4f11af3230cec7d5f23e7d0fd7f1bba470af3576eec2b72831723cbfc1697"
       }
     ],
     "full_size_pages": [
@@ -201,6 +226,11 @@
         "page": 1,
         "png_sha256": "c9afb84a4c86ad4801d320f7d9a6a5744ba42d3f34301b8971c003821ef594e9",
         "focus": "Cover, version, date and author-preprint designation"
+      },
+      {
+        "page": 7,
+        "png_sha256": "51e29d37fcc38592e2f2f0a700dcd0a14376caf655e1121f0073649fb2c0e1ae",
+        "focus": "Table of contents and updated Volume G pagination"
       },
       {
         "page": 8,
@@ -219,15 +249,36 @@
       },
       {
         "page": 203,
-        "png_sha256": "d7068fb69b762e3ac44a931024949c09e9cd115449fb8e7c988817b16c8eb2ca",
-        "focus": "Observe-first complete-policy correspondence and exact menu premises"
+        "png_sha256": "dfec9359281045a3a27113cd329c62e42dc531298dc5aac299a17f221f57dccc",
+        "focus": "Strict threshold cases, feasibility and an attained zero, horizon and exact menus"
+      },
+      {
+        "page": 204,
+        "png_sha256": "925976cf3b17ca05b3fd4695252cd19e8f60e6cbcc7567ec35d25218da9199b0",
+        "focus": "Continuation of the policy example, countable controls and start of G07"
       },
       {
         "page": 205,
-        "png_sha256": "7547475e95c806c121434d84dc09846f296b794d47fa86d65f3869c473ceb50f",
+        "png_sha256": "b661f5705ea16ccf1e5a4d843e25b9fa56f10fbda68972f14415e09f621c69ba",
         "focus": "Reproduction procedure and optional portfolio/independent-review boundary"
       }
     ],
-    "findings": "Consistent page furniture and readable text, equations and tables. No observed clipping, collisions, missing glyphs or unintended blank pages. Deliberate chapter/part whitespace is retained."
+    "findings": "The revised passages, formulas and page references are legible. The inspected images show no clipping, collisions or unintended blank pages. Some monospaced identifiers and the fraction 271/1000 wrap across lines without losing characters.",
+    "final_wording_rebuild": {
+      "prior_pdf_sha256": "2a169e2a90921ba9ead4f52b019752c2c43bf7413227abeb3862c07d43c02c83",
+      "prior_commit": "206b7fc775d2d3f7e8df95c7a54d3b0cd088caee",
+      "change": "G05 threshold decision and G06 feasibility versus attained zero.",
+      "changed_raster_pages": [
+        7,
+        203,
+        204,
+        205
+      ],
+      "unchanged_raster_page_count": 201,
+      "reinspected_changed_contact_sheets": [
+        "contact-01.png",
+        "contact-13.png"
+      ]
+    }
   }
 }

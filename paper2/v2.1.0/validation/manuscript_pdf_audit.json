@@ -1,7 +1,7 @@
 {
   "format": "Permansson.PDFMechanicalAudit.v2",
-  "pdf": "paper2/v2.1.0/Permansson_Regimes_v2.1.0.pdf",
-  "pdf_sha256": "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94",
+  "pdf": "/tmp/permansson165.oMLA62x8/edition/paper2/v2.1.0/Permansson_Regimes_v2.1.0.pdf",
+  "pdf_sha256": "07b7f72a5166b690f3ea7e5875e99e8500b959291927e578ba840e8817400348",
   "page_count": 244,
   "raster_dpi": 100,
   "all_pages_rendered": true,
@@ -2415,10 +2415,10 @@
         827,
         1170
       ],
-      "raster_sha256": "c1e4d98b0bf6082cea0e9cdfcc71eb7555f34900b4441e36fcffa47181ef0fce",
-      "png_sha256": "dfe03616ecd37f3df8e5497bdc026e6ab555340bb44263a94a379e8c22874fec",
-      "text_sha256": "78dd83bfa8702c18853371ff790f5c0076391b478c28458878ab7a3a644f8dde",
-      "text_characters": 3034
+      "raster_sha256": "2de9321ac726fecb6851356c7fa869cc556abbe6e43112d0d3f894b23b1ff69c",
+      "png_sha256": "b338677798b8a90dae6def72080134bb9d5cc0df7cfba7f02f11b3316454a040",
+      "text_sha256": "eb1381d8e05868fffa46be0ca7de45d48131f55aad508f3506eca5ef41b5c0ce",
+      "text_characters": 3050
     },
     {
       "page": 143,
@@ -2432,10 +2432,10 @@
         827,
         1170
       ],
-      "raster_sha256": "82da92b63f931c309c194b8cb69fc442f1a69982ffa0326dff1f638494cc2ae5",
-      "png_sha256": "c7a3ee751494716e2169376d01800e6ef74808de90fe9f56a61c894c722a149e",
-      "text_sha256": "fe42f046db3f7d66a0d35eb4202e011e7b9a163fa018de959f4e7226146266d5",
-      "text_characters": 2821
+      "raster_sha256": "8574d1c36f4d415be8b7ca57802b63ddb1db0078124c91bbc13bacb5ed967e11",
+      "png_sha256": "ab52fc615b7811b1258808d9c4c332f4a240dcd302f803201483f8016126986e",
+      "text_sha256": "367a07a7498ba961f4e726427c1a029c55d1c4a9b66e0024c756913008da0b47",
+      "text_characters": 2891
     },
     {
       "page": 144,
@@ -2449,10 +2449,10 @@
         827,
         1170
       ],
-      "raster_sha256": "453597d40c2cd5a1127ff44a6c424848dd8cc356ca3e27fee91b49db896d5e79",
-      "png_sha256": "2012a9a28ffcd37c274a8023f1bce023e984a8bc868b8f255af465a7d308485e",
-      "text_sha256": "87128dd2f54edc04229c8abf585f58a317fc1a381561e173b83e4a20ea893a77",
-      "text_characters": 3959
+      "raster_sha256": "eb5bba93eee8252c7943c9eccd7bdc34844165c41d7122e85383556913eeb697",
+      "png_sha256": "c2eaeb042cd9ea7fe6fae1bce6e81dc6cbd8a114c5531c4547292468b2ab2e3b",
+      "text_sha256": "149585ce3f4f40f00cdcd78cd12f531dd62710e3ff42d353f1756d98faf38b43",
+      "text_characters": 3953
     },
     {
       "page": 145,
@@ -18138,7 +18138,7 @@
   "external_link_contents_verified": false,
   "contact_sheets": [
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-01.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-01.png",
       "pages": [
         1,
         2,
@@ -18160,7 +18160,7 @@
       "sha256": "c4547ddeb10bbf18d4fcb781d6a338749274f42c826b81d2ea6c853af3f618a8"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-02.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-02.png",
       "pages": [
         17,
         18,
@@ -18182,7 +18182,7 @@
       "sha256": "e150a5d688148941fd2fe8eb3e9d591c458f7a34ac21d53547537b8663b19534"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-03.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-03.png",
       "pages": [
         33,
         34,
@@ -18204,7 +18204,7 @@
       "sha256": "300f9e22309de6e6c87a34917d381de55de5adbcf5c5993cd89b23e4ecc1b384"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-04.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-04.png",
       "pages": [
         49,
         50,
@@ -18226,7 +18226,7 @@
       "sha256": "f1429e664d12e3a56b9f080fba3b52c512cba2bc3bbd5707f311118d23ab5173"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-05.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-05.png",
       "pages": [
         65,
         66,
@@ -18248,7 +18248,7 @@
       "sha256": "6c1c96da9b7086c4e18527c3c1d2d83656cd4ac78b21b544dcabcb49964a7fc5"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-06.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-06.png",
       "pages": [
         81,
         82,
@@ -18270,7 +18270,7 @@
       "sha256": "d799b5de8fe2c66b3e57a6299437a5f8f5a011b120634edf4af2c4ce6c3ffa10"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-07.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-07.png",
       "pages": [
         97,
         98,
@@ -18292,7 +18292,7 @@
       "sha256": "60df3de4e33cf9ac403475db91a3c815ce08d22accdac070d6fdd44984bd8952"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-08.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-08.png",
       "pages": [
         113,
         114,
@@ -18314,7 +18314,7 @@
       "sha256": "55949be9f05b819e142cd69e8cfd66e5a5b60406f59fa298bd54f08ba80d9d9a"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-09.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-09.png",
       "pages": [
         129,
         130,
@@ -18333,10 +18333,10 @@
         143,
         144
       ],
-      "sha256": "c466699872881ea8c07d2d5f5af3926dac6269151b3574f1879e4dc89bcefb81"
+      "sha256": "eae8ebe423e050874783c742adf0ad505f80d1c03abd53ee57eab39195fca2d0"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-10.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-10.png",
       "pages": [
         145,
         146,
@@ -18358,7 +18358,7 @@
       "sha256": "a98fc72b32bd271c29d54458162c7a22dcddebd433ab7487e679703c80e9ddad"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-11.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-11.png",
       "pages": [
         161,
         162,
@@ -18380,7 +18380,7 @@
       "sha256": "0a4bfd5618585bf31636f9872bace056542f8c82ca8cc68d8a75cd48a4b302dd"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-12.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-12.png",
       "pages": [
         177,
         178,
@@ -18402,7 +18402,7 @@
       "sha256": "2b2d427d4f5f381d1d2bdec34a1770a34668152d96ef003cc84fa61b1939ee6a"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-13.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-13.png",
       "pages": [
         193,
         194,
@@ -18424,7 +18424,7 @@
       "sha256": "5974c6c9eaf7ecde8049d226f29e60e84abe2ca0088d40ef1c69ca6f67e086ac"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-14.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-14.png",
       "pages": [
         209,
         210,
@@ -18446,7 +18446,7 @@
       "sha256": "9ebbdc808677728f9467939b9c1d0d83d1b9288e97b488912f23f937020c473f"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-15.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-15.png",
       "pages": [
         225,
         226,
@@ -18468,7 +18468,7 @@
       "sha256": "03c5377355927b83f907253e6bf10284b6a91199d82b8515a8a39227326a6131"
     },
     {
-      "path": "/tmp/permansson-publication/manuscript-final-audit/contact-16.png",
+      "path": "/tmp/permansson165.oMLA62x8/inspect-manuscript/contact-16.png",
       "pages": [
         241,
         242,

@@ -36,32 +36,57 @@ outside this checkout can still be inside a parent repository; detached evidence
 writers reject that location. A normal `/tmp` directory is suitable when it has
 no Git ancestor and enough space for the selected run.
 
+### Current checkout
+
+Run the preservation check against the commit you are reviewing. If
+`git status --short` lists changes, keep your edits and use a clean checkout
+for this check.
+
 ```bash
 git status --short
 head_sha=$(git rev-parse HEAD)
 tree_sha=$(git rev-parse 'HEAD^{tree}')
 work=$(mktemp -d)
 printf 'Commit %s\nTree %s\nReports %s\n' "$head_sha" "$tree_sha" "$work"
-python3.13 -B -m verification.research.unified_source_census \
-  --head "$head_sha" --tree "$tree_sha" --output "$work/census.json"
 python3.13 -B -m verification.integrity.preservation \
   --repo . --candidate "$head_sha" --report "$work/preservation.json"
 ```
 
-Check the exit codes and read both reports. At the [#164 merge](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561)
-the census should show `protected_source` as `PRESERVED`, 862 research modules
-and 31 work packages. The preservation check compares Git objects against
-the accepted inventory. Neither command compiles Lean. If a historical object
-is missing, check the clone history and the recorded baseline before changing
-any file. For a dirty worktree, use a separate clean checkout and retain your edits.
+Expect exit code zero and `status=PASS` in `$work/preservation.json`. This check
+compares Git objects against the accepted inventory. It does not compile Lean.
+
+### Optional historical V2 census
+
+To reproduce the [PR #164 merge](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561),
+run the following block in the same shell. It creates a separate local clone
+and leaves your current checkout in place. The V2 census protects the earlier
+publisher, application metadata and release directory. It rejects the native
+0.3.0 source by design.
+
+```bash
+(
+  set -e
+  historical_head=80a093c892fbaca2f6f4e3fbd479c52ea95af561
+  historical_tree=94f67e78cbb804ea4c49f3e10a30087898c18feb
+  git clone --no-checkout . "$work/pr164"
+  cd "$work/pr164"
+  git checkout --detach "$historical_head"
+  test "$(git rev-parse 'HEAD^{tree}')" = "$historical_tree"
+  python3.13 -B -m verification.research.unified_source_census \
+    --head "$historical_head" --tree "$historical_tree" --output "$work/census-pr164.json"
+)
+```
+
+Expect exit code zero and `protected_source=PRESERVED`, 862 research modules
+and 31 work packages in `$work/census-pr164.json`. If a historical object is
+missing, check the clone history and the recorded baseline.
 
 **Historical diagnostics.** The [localized-prefix verifier](../verification/research/localized_prefix_support.py)
 compares files against its own PR #79 baseline. On the #156 merge its
 `inspect_repo` check reports twelve changed workflow and verification paths.
 To investigate `original provider objects changed`, compare the reported
 paths with the base of your pull request and reproduce the check at its
-historical revision. Preserve the original verifier and its evidence. The
-current census and preservation commands above test different inventories.
+historical revision. Preserve the original verifier and its evidence.
 
 ## Check the current documents
 

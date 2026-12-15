@@ -20872,7 +20872,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "eafadb2737fe6fb8d546045459a9014fa7a1a7ffa453d4ba499c88c89ce5d021",
+        "sha256": "983f14099eb9d0d0d90427d645428950add07dd462f994b5eb02eec7ece6d326",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }

@@ -18,8 +18,8 @@
   "local_tex_support_used": true,
   "tex_environment": {
     "TEXMF": "{/usr/share/texlive/texmf-dist,/usr/share/texmf}",
-    "TEXFORMATS": "/tmp/permansson-publication/tex-support",
-    "TEXFONTMAPS": "/tmp/permansson-publication/tex-support:"
+    "TEXFORMATS": "/tmp/permansson165.oMLA62x8/tex-final",
+    "TEXFONTMAPS": "/tmp/permansson165.oMLA62x8/tex-final:"
   },
   "support_files": [
     {
@@ -43,6 +43,17 @@
       "output": "/tmp/permansson-publication/build-a",
       "status": "FAILED_MISSING_SYSTEM_TEX_FORMATS",
       "counts_as_successful_reproduction": false
+    },
+    {
+      "output": "/tmp/permansson165.oMLA62x8/tex-support",
+      "status": "INCOMPLETE_LOCAL_TEX_SUPPORT_GENERATION",
+      "counts_as_successful_reproduction": false
+    },
+    {
+      "output": "/tmp/permansson165.oMLA62x8/pub-manuscript",
+      "status": "INTERRUPTED_ENVIRONMENT_RESTART_BEFORE_VALIDATION",
+      "counts_as_successful_reproduction": false,
+      "note": "The temporary filesystem was cleared. The retained build receipts describe two fresh directories created on the restored host."
     }
   ],
   "layout_warning_count": 0,
@@ -51,11 +62,11 @@
   "manuscript_tex_warnings": [
     [
       "Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)",
-      "pdfTeX warning: pdflatex (file /tmp/permansson-publication/tex-support/pdftex.m"
+      "pdfTeX warning: pdflatex (file /tmp/permansson165.oMLA62x8/tex-final/pdftex.map"
     ],
     [
       "Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)",
-      "pdfTeX warning: pdflatex (file /tmp/permansson-publication/tex-support/pdftex.m"
+      "pdfTeX warning: pdflatex (file /tmp/permansson165.oMLA62x8/tex-final/pdftex.map"
     ]
   ],
   "guide_tex_warnings": [

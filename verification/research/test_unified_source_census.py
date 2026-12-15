@@ -35,7 +35,7 @@ def check_native_transition(test, repo, head, manifest, verify):
     # other object, mode and type from the historical contract.
     transition = {
         ".github/workflows": "67b92e1496bb730b152ce7595ca2f7fae7738142",
-        "release": "4d15497fa6d4a35a9da845c8bec4073898047e30",
+        "release": "f23bba8c88d18442ebd03d7e9b0ad711e9907951",
     }
     package = "apps/permansson/application-successor/pyproject.toml"
     if package in manifest["protected"]:

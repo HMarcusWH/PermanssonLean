@@ -1,7 +1,7 @@
 {
   "format": "Permansson.Reference.SourceCatalog.v2.1.0",
   "guide_path": "docs/reference/v2.1.0/README.md",
-  "guide_sha256": "b6af63ee35c8a613a2c6f5a4ff5574c4042e2126294abee66e31fdb92507a855",
+  "guide_sha256": "aa68960ceb78242275338139ac1cfb2b08a52c64adeafe4f223d427e7c4482fe",
   "historical_guide_sha256": "2ce83a40d69a9ab4122749dd47cc07546ded2882ceaaaeea24552d0380b7fd13",
   "retained_chapter_count": 46,
   "new_chapter_count": 8,
@@ -4657,7 +4657,7 @@
       "status": "SOURCE_PRESENT_EXECUTION_AND_SEMANTIC_REVIEW_SEPARATE"
     }
   ],
-  "manuscript_crosswalk_sha256": "b3b17a22e820aeeb8a51608932a30659557a538ac65e6bd900ae897d5a3a8bdf",
+  "manuscript_crosswalk_sha256": "def62e3dc3255e8708b2329fcdf3d0e7c155788220572f4bcdabc512263514fe",
   "case_keys": [
     "original_45/X-01",
     "original_45/X-02",

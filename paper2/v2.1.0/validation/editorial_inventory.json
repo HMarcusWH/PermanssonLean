@@ -46,10 +46,16 @@
       "sha256": "48cbd43dd0ac02ce8bc9ba70f6a1f9d21b48d46e39e53566b589c4f5545332fc"
     },
     {
+      "path": "paper2/v2.1.0/sections/C33.tex",
+      "prior_path": "paper2/next-edition-candidate/sections/C33.tex",
+      "prior_sha256": "df4a9b3d4274fe5e75bda752c5f0e894d0668c4a604c219288262ca22ee465fd",
+      "sha256": "2025da1069e528daf33e017865ddf4c5c39b375b79271a4706e1660719080f3a"
+    },
+    {
       "path": "paper2/v2.1.0/sections/C34.tex",
       "prior_path": "paper2/next-edition-candidate/sections/C34.tex",
       "prior_sha256": "ceb2b42cb8be5f091c7a4f045108ecd70fc9c6d35443d316e4b99d1e9530cddc",
-      "sha256": "651c27c95438aed4f58cacbd79799763689489fef21d9b71a7817a509e89a77c"
+      "sha256": "d6500b1d2bb56812f6d1ca36dca7fd5dbdd3c186c8e3880bdc0053dc90f557e3"
     },
     {
       "path": "paper2/v2.1.0/sections/C35.tex",
