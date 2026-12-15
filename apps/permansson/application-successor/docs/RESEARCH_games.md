@@ -1,6 +1,6 @@
 # Games and mechanisms
 
-The [equilibrium chapter](../../../../paper2/v2.1.0/sections/C06.tex) separates incentives, preservation of a region and the consequence of changing policy. The [pricing case](../../../../paper2/v2.1.0/sections/C28.tex) makes this separation concrete. Try the four requests from an installation in a fresh directory.
+The [equilibrium chapter](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/sections/C06.tex) separates incentives, preservation of a region and the consequence of changing policy. The [pricing case](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/sections/C28.tex) makes this separation concrete. Try the four requests from an installation in a fresh directory.
 
 ```sh
 for op in mode_resistance threshold_engagement brown_mackay_grid action_record
@@ -30,13 +30,13 @@ A nonstationary law or a profitable unilateral deviation at any state fails the 
 
 `margin` subtracts the best **different-mode** value from the selected value. `range` spans all unilateral actions. `normalized` divides the margin by that range, with zero at a zero range. If no action changes mode, `mode_changes` is empty and both margin and normalized resistance are null. Only the diagnostic $f$ extends those missing values by zero. The result gives $Pf-f$ state by state, $\mu f$ and $\mu(Pf-f)$. Positive and negative conditional drifts can cancel.
 
-The example uses the three worlds of the [economic witness](../../../../PermanssonResearch/EconomicWitness/Model.lean). A deviation in either functioning world pays 2 immediately and leads to collapse. Staying with the profile pays 1 each period at discount $3/4$, giving continuation value 4 and resistance 2 for both players. The collapse state has zero range.
+The example uses the three worlds of the [economic witness](https://github.com/HMarcusWH/PermanssonLean/blob/main/PermanssonResearch/EconomicWitness/Model.lean). A deviation in either functioning world pays 2 immediately and leads to collapse. Staying with the profile pays 1 each period at discount $3/4$, giving continuation value 4 and resistance 2 for both players. The collapse state has zero range.
 
 ### Dated action records · finite prefix of 6.9
 
 `action_record` accepts up to three states, a `start` law, a focal `player` and one to three rows of `schedule`. Each row gives that player's replacement action per state at one date, with `null` retaining the selected action. Other moves, rewards and state transitions remain fixed. This operation accepts a supplied policy without testing incentives.
 
-Each positive-mass path has a `world` list and a `record` list. The initial record is `null`. Entry $t+1$ stores the joint action at $t$, following the [decoder](../../../../PermanssonLean/EGR/ActionDecode.lean). Survival includes every state from date zero through the terminal date in `region`. The event `[date,action]` reads the focal player's action from the next record. In the example the second move changes, leaving world total variation at 0 and raising recorded total variation to 1.
+Each positive-mass path has a `world` list and a `record` list. The initial record is `null`. Entry $t+1$ stores the joint action at $t$, following the [decoder](https://github.com/HMarcusWH/PermanssonLean/blob/main/PermanssonLean/EGR/ActionDecode.lean). Survival includes every state from date zero through the terminal date in `region`. The event `[date,action]` reads the focal player's action from the next record. In the example the second move changes, leaving world total variation at 0 and raising recorded total variation to 1.
 
 `comparison` gives both property probabilities for each start in the nonempty region and their minimum absolute differences across those starts. It includes starts absent from the initial law. The producer uses backward recursion for these scores. The checker multiplies transition probabilities along all world sequences and computes total variation from common mass. A finite margin, especially for a singleton region, does not establish a regime or an infinite-path constitution claim.
 
@@ -62,6 +62,6 @@ On a closed rectangle, the baseline exponent is $\log\lambda_+$ and the normaliz
 
 Profit is $i(800-3i+2j)/160000$. The producer compares every trigger with the best off-target response. Static ties favor the lower price. The responder favors the target if tied for best and otherwise picks the lowest maximizer. The checker finds static optima by direct search, solves the response inequality for a compliant interval at each target and counts high responses. Concavity on that interval makes the peak and its adjacent indices sufficient to check the top two returns. All noncompliant triggers at a given target have the same settlement.
 
-The [archived example](../../../../paper2/v2.1.0/computations/brown_mackay_exact_certificate.json) selects indices `[387,430]` uniquely among 361,201 triggers. The compliance gap is $63/160000$. The leading trigger beats the runner-up by $53/160000$. Two transitions at discount $19/20$ give the root one-shot gap $19133/64000000$. The remaining continuation is common because the same trigger is selected again at every root.
+The [archived example](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/computations/brown_mackay_exact_certificate.json) selects indices `[387,430]` uniquely among 361,201 triggers. The compliance gap is $63/160000$. The leading trigger beats the runner-up by $53/160000$. Two transitions at discount $19/20$ give the root one-shot gap $19133/64000000$. The remaining continuation is common because the same trigger is selected again at every root.
 
 With `threshold` equal to `"3/2"` and `replacement` equal to `[200,200]`, 90,601 roots and 54,304 response states qualify as high. The replacement settles at $(21/20,229/200)$. The interval for loss of forever-survival is open at $21/20$ and closed at $387/200$. For other replacements `survival_loss_interval` is null if no threshold produces this direction of change. `survival_distance` is absolute and can also reflect an increase. These results concern this grid, timing and response rule. They do not predict continuous prices or identify empirical behavior.

@@ -8,7 +8,7 @@ permansson-native qsd.request qsd.receipt
 permansson-native qsd.request qsd.checked --verify qsd.receipt
 ```
 
-The numbers below refer to [Paper 2](../../../../paper2/v2.1.0/). Each calculation assumes the specified finite homogeneous Markov chain. The inputs describe transition probabilities directly. Establishing that they arise from a particular strategic model or data source remains a separate task.
+The numbers below refer to [Paper 2](https://github.com/HMarcusWH/PermanssonLean/tree/main/paper2/v2.1.0/). Each calculation assumes the specified finite homogeneous Markov chain. The inputs describe transition probabilities directly. Establishing that they arise from a particular strategic model or data source remains a separate task.
 
 Every subject has a square stochastic `kernel` $K$ on one to six states and, except for `scoped_switch`, an `initial` probability row $\mu$. State indices start at zero. Use reduced rational strings such as `"0"`, `"-1"` and `"3/5"`, with magnitude at most 10,000 and a common denominator of at most 32 bits for the whole request. Lists of state indices must be nonempty and strictly increasing. Every declared `region` must contain the initial support. Horizons and lags are integers from 0 to 16. Malformed tables, extra fields, invalid probabilities and violated premises fail input validation. A conditional law with zero conditioning mass is `null`. An infinite mean is `"infinity"`.
 

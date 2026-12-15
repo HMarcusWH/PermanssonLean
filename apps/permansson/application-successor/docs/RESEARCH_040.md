@@ -84,7 +84,7 @@ the changed input against the original receipt will fail.
 
 `permansson-native --research-list` gives the name, family, paper references
 and purpose of each operation. The references point into the
-[unified paper](../../../../paper2/v2.1.0/README.md). Each guide states the
+[unified paper](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/README.md). Each guide states the
 assumptions, the input conventions and what its output establishes.
 
 | Question | Start with | Guide |
@@ -138,8 +138,8 @@ A zero bound can be inconclusive. Read `coarse.certificate_status` under
   A threshold can still fail or remain unresolved. These calculations are
   conditional on the supplied data. General measurable results, unrestricted
   infinite domains, scientific validation and Lean proof execution have
-  separate [proof](../../../../docs/PROOF_GUIDE.md) and
-  [empirical](../../../../docs/research/EMPIRICAL_GUIDE.md) requirements.
+  separate [proof](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/PROOF_GUIDE.md) and
+  [empirical](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/research/EMPIRICAL_GUIDE.md) requirements.
 * To audit the exact inputs used for distribution testing, see the
   [release procedure](RELEASE_ACCEPTANCE.md). The policy pins every research
   example and receipt, including its scope and paper references.

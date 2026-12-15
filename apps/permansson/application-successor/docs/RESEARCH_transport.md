@@ -14,7 +14,7 @@ All seven operations reject missing or extra fields, dimension mismatches and in
 
 ## Sequential metric budget
 
-`sequential_metric` implements [Proposition 12.3](../../../../paper2/v2.1.0/sections/C12.tex) for a single current state and two conditional models. The action, world and update spaces have sizes A, X and S from 1 through 3. Supply their square metric tables and two positive weights `[a,b]` for update and world. In each model, `action` is a law, `world` has A rows of length X and `update` has AX rows of length S. Action i and world x select row iX+x.
+`sequential_metric` implements [Proposition 12.3](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/sections/C12.tex) for a single current state and two conditional models. The action, world and update spaces have sizes A, X and S from 1 through 3. Supply their square metric tables and two positive weights `[a,b]` for update and world. In each model, `action` is a law, `world` has A rows of length X and `update` has AX rows of length S. Action i and world x select row iX+x.
 
 For `plans: null`, the procedure matches the maximal diagonal and couples the residual masses. On up to three metric points this attains the minimum cost because at least one residual support has size at most one. The verifier derives the minimum independently from the three edge lengths of a tripod. Alternatively supply a `plans` object with lists of 1 action matrix, A² world matrices and (AX)² update matrices. Each list runs through every pair of input rows, left index first and right index changing fastest. Each matrix couples the left law on rows with the right law on columns. The checker requires both marginals and all conditional budgets, including unreachable pairs.
 
@@ -28,7 +28,7 @@ The induced joint coupling uses atom index sX+x on each side. Its weighted cost 
 
 ## Evolving history laws
 
-`history_transport` combines [Theorems 13.1 and 13.2](../../../../paper2/v2.1.0/sections/C13.tex) with [Theorem 16.3](../../../../paper2/v2.1.0/sections/C16.tex). Give 1 to 7 dates, each with a fine-to-coarse label map and a coarse size. Each space has 1 to 4 states. A state may encode a whole history. For each of `baseline` and `treated`, supply one fine kernel, coarse kernel and Boolean mask of good fine input states per transition. The two legs start from the same pair of initial laws. The fine and coarse initial laws may differ after projection.
+`history_transport` combines [Theorems 13.1 and 13.2](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/sections/C13.tex) with [Theorem 16.3](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/sections/C16.tex). Give 1 to 7 dates, each with a fine-to-coarse label map and a coarse size. Each space has 1 to 4 states. A state may encode a whole history. For each of `baseline` and `treated`, supply one fine kernel, coarse kernel and Boolean mask of good fine input states per transition. The two legs start from the same pair of initial laws. The fine and coarse initial laws may differ after projection.
 
 Given a fine row p and its target coarse row l, let u be p projected by the next date's map q. Within each fiber j, scale p by min(1, l[j]/u[j]) when u[j] is positive. Empty fibers contribute zero. This retained row has mass 1 − TV(u,l). Apply the same rule to the initial laws. The initial lost mass is ε. At each date the checker verifies domination by the evolving fine law and, after projection, by the evolving coarse law.
 
@@ -44,7 +44,7 @@ In the example, ε is 1/20. The second transition sees bad mass 1/100 on the bas
 
 ## Complete projected prefixes
 
-`projected_prefix` implements [Theorem 16.2](../../../../paper2/v2.1.0/sections/C16.tex) for a fixed surjection between spaces of up to four states. Declare a Boolean coarse region, distinct fine starts inside its preimage reaching at least two coarse starts, and both kernel pairs. A horizon T from 0 to 5 counts transitions. Prefixes include the start.
+`projected_prefix` implements [Theorem 16.2](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/sections/C16.tex) for a fixed surjection between spaces of up to four states. Declare a Boolean coarse region, distinct fine starts inside its preimage reaching at least two coarse starts, and both kernel pairs. A horizon T from 0 to 5 counts transitions. Prefixes include the start.
 
 For each leg the procedure constructs the retained subkernel row by row as above. With η the worst defect it bounds the TV of the two observable word laws by 1 − (1 − η)ᵀ. The checker propagates hidden-state masses by observable word and checks the prefix TV directly. This handles projected processes with memory. Survival means membership in the region on every date.
 
@@ -54,7 +54,7 @@ The finite `transfer` flag requires a strictly positive lower bound and baseline
 
 ## Infinite discounted projected scores
 
-`discounted_projection` applies the [projected transport bounds in Chapter 16](../../../../paper2/v2.1.0/sections/C16.tex) to a time-independent state score and stationary kernels. It covers finite instances of the [initial mismatch formula](../../../../PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean) and [comparison of families of laws](../../../../PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean). A trajectory contributes its normalized sum of discounted scores from time zero onward. A state may contribute again after leaving and returning to a region. Use `projected_prefix` above for uninterrupted survival.
+`discounted_projection` applies the [projected transport bounds in Chapter 16](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/sections/C16.tex) to a time-independent state score and stationary kernels. It covers finite instances of the [initial mismatch formula](https://github.com/HMarcusWH/PermanssonLean/blob/main/PermanssonResearch/Quotient/DiscountedCanonicalInitialMismatch.lean) and [comparison of families of laws](https://github.com/HMarcusWH/PermanssonLean/blob/main/PermanssonResearch/Quotient/DiscountedLawFamilyMargin.lean). A trajectory contributes its normalized sum of discounted scores from time zero onward. A state may contribute again after leaving and returning to a region. Use `projected_prefix` above for uninterrupted survival.
 
 The map sends up to five fine states to up to five coarse states. Use between one and eight labelled pairs of initial laws, in the same order on both legs. Labels must be unique ASCII identifiers of at most 24 characters. Each pair has a fine law, a coarse law and an optional common fine submeasure. Set `common` to `null` to compute maximal retained mass as in the history calculation. The submeasure must lie below the fine law and its projection below the coarse law. The lost mass ε includes any slack in a supplied witness.
 
@@ -79,11 +79,11 @@ This operation starts from supplied transition matrices. Structural validity of 
 
 ## Finite extension and quantization
 
-`lipschitz_extension` implements [Lemma H.2](../../../../paper2/v2.1.0/appendices/H_metric_occupation.tex) on up to eight pseudometric points and eight centers. Each assignment is an index into the center list. Repeated centers and distinct points at distance zero must carry compatible values. The supplied assignment can choose a nonnearest center.
+`lipschitz_extension` implements [Lemma H.2](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/appendices/H_metric_occupation.tex) on up to eight pseudometric points and eight centers. Each assignment is an index into the center list. Repeated centers and distinct points at distance zero must carry compatible values. The supplied assignment can choose a nonnearest center.
 
 The raw envelope at y is the minimum of fᵢ + d(y,cᵢ). Clip it to [−R,R] with R the sum of |fᵢ|. The verifier checks a minimizing center, all Lipschitz inequalities, agreement on centers and the pointwise assignment error bound. In the example the extension is [−1/4, 1/2, 3/4]. Its expected assignment error is 1/8 against mean distance 1.
 
-`partition_transport` implements the finite lift and [Proposition H.3](../../../../paper2/v2.1.0/appendices/H_metric_occupation.tex) on the same size limits. Supply two laws p and q, an anchor point and a common quantizer. Let u and v denote their cell masses. Supply a cell plan g with these marginals or choose `null` to match common mass on the diagonal and couple the residuals proportionally. For points i and j assigned to cells A and B the lift has mass
+`partition_transport` implements the finite lift and [Proposition H.3](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/appendices/H_metric_occupation.tex) on the same size limits. Supply two laws p and q, an anchor point and a common quantizer. Let u and v denote their cell masses. Supply a cell plan g with these marginals or choose `null` to match common mass on the diagonal and couple the residuals proportionally. For points i and j assigned to cells A and B the lift has mass
 
 ```text
 g[A,B] p[i] q[j] / (u[A] v[B]).
@@ -93,7 +93,7 @@ A zero denominator contributes zero. The verifier checks both sets of marginals 
 
 ## Finite occupation transport
 
-`occupation_transport` specializes [Theorem 14.2](../../../../paper2/v2.1.0/sections/C14.tex) and [Lemma 15.1 and Theorem 15.2](../../../../paper2/v2.1.0/sections/C15.tex) to a common discrete space of up to five states. Supply baseline and treated pairs of reference and approximate kernels. Every kernel must have maximum pairwise row TV ρ strictly below one. This sufficient condition excludes some chains with unique invariant laws.
+`occupation_transport` specializes [Theorem 14.2](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/sections/C14.tex) and [Lemma 15.1 and Theorem 15.2](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/sections/C15.tex) to a common discrete space of up to five states. Supply baseline and treated pairs of reference and approximate kernels. Every kernel must have maximum pairwise row TV ρ strictly below one. This sufficient condition excludes some chains with unique invariant laws.
 
 The property uses the limiting empirical mean of the same state score from every start, with zero fallback if the mean fails to converge. Each invariant law is solved exactly. The checker tests invariance and independently enumerates closed sets to verify the unique recurrent class. The finite occupation theorem then gives the same mean for every start under that kernel. This use of the theorem assumes the Markov laws induced by the supplied matrices.
 

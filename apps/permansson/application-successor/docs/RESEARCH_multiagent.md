@@ -1,6 +1,6 @@
 # Two-player transport and marked histories
 
-[Chapter 24](../../../../paper2/v2.1.0/sections/C24.tex) and [Appendix L](../../../../paper2/v2.1.0/appendices/L_games_multiagent.tex) distinguish the full sampled action and successor from the resulting state alone. Try both operations in an empty directory.
+[Chapter 24](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/sections/C24.tex) and [Appendix L](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/appendices/L_games_multiagent.tex) distinguish the full sampled action and successor from the resulting state alone. Try both operations in an empty directory.
 
 ```sh
 for op in player_swap marked_history

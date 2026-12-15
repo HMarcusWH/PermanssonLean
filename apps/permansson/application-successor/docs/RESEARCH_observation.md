@@ -10,7 +10,7 @@ permansson-native mediation.request mediation.checked --verify mediation.receipt
 ```
 
 Replace `finite_mediation` with any name below to obtain another complete request.
-The examples use the numbered results of [Paper 2](../../../../paper2/v2.1.0/).
+The examples use the numbered results of [Paper 2](https://github.com/HMarcusWH/PermanssonLean/tree/main/paper2/v2.1.0/).
 The independent numerical checker shares input validation with the producer.
 Neither establishes that the supplied assumptions hold in observed data.
 

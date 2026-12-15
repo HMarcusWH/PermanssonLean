@@ -19,6 +19,17 @@ The earlier [generalized dynamics module](GENERALIZED_DYNAMICS_CANDIDATE.md)
 takes its own request format. Native C10/C11 remain separate from both the
 26 numeric profiles and the external native-provider qualification route.
 
+## Research operations in 0.4.0
+
+- [First experiment and coarse-model certificates](RESEARCH_040.md)
+- [Generated regimes and strategic dependence](RESEARCH_regimes.md)
+- [Survival, switching and clocks](RESEARCH_survival.md)
+- [Partial observation, filtering and identification](RESEARCH_observation.md)
+- [Projection, transport and error bounds](RESEARCH_transport.md)
+- [Incentives and mechanisms](RESEARCH_games.md)
+- [Player exchange and marked histories](RESEARCH_multiagent.md)
+- [Controls, menus and monitors](RESEARCH_control.md)
+
 ## Orientation
 
 - [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md) — native 0.4.0 scope, four installed routes, detached compiler observations and publication
