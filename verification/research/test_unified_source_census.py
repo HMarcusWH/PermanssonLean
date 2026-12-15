@@ -24,9 +24,13 @@ from verification.research.unified_source_census import (
 PRE_RELEASE = "80a093c892fbaca2f6f4e3fbd479c52ea95af561"
 
 
+NATIVE_030 = "399623db9407083eb9edebc9df31f9c349efe479"
+
+
 def check_native_transition(test, repo, head, manifest, verify):
     verify(repo, PRE_RELEASE, manifest)
-    repo.run("merge-base", "--is-ancestor", PRE_RELEASE, head)
+    repo.run("merge-base", "--is-ancestor", PRE_RELEASE, NATIVE_030)
+    repo.run("merge-base", "--is-ancestor", NATIVE_030, head)
     with test.assertRaisesRegex(ValueError, r"protected source changed: \.github/workflows$"):
         verify(repo, head, manifest)
 
@@ -40,12 +44,16 @@ def check_native_transition(test, repo, head, manifest, verify):
     package = "apps/permansson/application-successor/pyproject.toml"
     if package in manifest["protected"]:
         transition[package] = "6b51657fdd2174b6072005036ffc709d1939f1ae"
-    old, current = repo.tree_entries(PRE_RELEASE), repo.tree_entries(head)
+    old, released = repo.tree_entries(PRE_RELEASE), repo.tree_entries(NATIVE_030)
+    current = repo.tree_entries(head)
     test.assertLessEqual(transition.keys(), manifest["protected"].keys())
     for path, oid in manifest["protected"].items():
         with test.subTest(path=path):
             key = path.encode()
             expected = replace(old[key], oid=transition.get(path, oid))
+            test.assertEqual(released[key], expected)
+            if path == package:
+                expected = replace(expected, oid="c528ac3f252f170def1b4815e8c6732250136d1d")
             test.assertEqual(current[key], expected)
 
 
