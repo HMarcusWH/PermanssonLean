@@ -5,6 +5,7 @@ from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -29,6 +30,9 @@ class NativePolicyTests(unittest.TestCase):
         self.assertEqual(len(policy["legacy_exact_profile_ids"]), 26)
         self.assertEqual((len(policy["native_profiles"]), sum(len(v["modes"]) for v in policy["native_profiles"].values()),
                           len(policy["native_case_ids"])), (20, 30, 47))
+        self.assertEqual(len(policy["research_operations"]), 44)
+        subprocess.run([sys.executable, "-I", "-B", ROOT / "verification/application_successor/research_scope.py",
+                        "--check"], cwd=ROOT, timeout=90, check=True)
         self.assertEqual(policy["claims"], native.CLAIMS)
         self.assertEqual(native.PLATFORMS, tuple(policy["platforms"]))
 
@@ -36,6 +40,8 @@ class NativePolicyTests(unittest.TestCase):
         original_read = native.read
         policy = original_read(ROOT / native.POLICY_REL)
         for field, altered in (("distribution_routes", [native.ROUTES[0]]),
+                               ("research_operations", dict(list(policy["research_operations"].items())[1:])),
+                               ("research_methods", []),
                                ("platforms", [native.PLATFORMS[0]]), ("native_case_ids", policy["native_case_ids"][:-1]),
                                ("claims", dict(native.CLAIMS, lean_status="PASS")),
                                ("release_authority", dict(policy["release_authority"], independent_security_review=True))):
@@ -45,6 +51,37 @@ class NativePolicyTests(unittest.TestCase):
             with self.subTest(field=field), patch.object(native, "read", side_effect=read):
                 with self.assertRaises(ValueError):
                     native.load_policy(ROOT)
+
+
+    def test_research_replay_requires_matching_bytes_scope_and_claims(self):
+        name = "test_op"
+        raw = native.canonical({"format": "Permansson.App.ResearchRequest.v1", "operation": name,
+                                "subject": {}}) + b"\n"
+        entry = {"request": sha256(raw).hexdigest(), "family": "games", "purpose": "test", "paper": ["6.1"]}
+        receipt = {"operation": name, "format": "Permansson.App.ResearchReceipt.v1",
+                   "family": "games", "purpose": "test", "paper": ["6.1"],
+                   "request_bytes_sha256": entry["request"], "result": {}, "checked": True,
+                   "claims": {"lean_status": "NOT_EXECUTED", "empirical_identification": "NOT_IDENTIFIED",
+                              "scientific_claims_verified": False, "independent_acceptance": False,
+                              "release_authorized": False}}
+        policy = {"research_operations": {name: entry}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "test_op.request").write_bytes(raw)
+            for change in ({}, {"checked": 1}, {"claims": dict(receipt["claims"], release_authorized=True)},
+                           {"paper": ["6.3"]}, {"request_bytes_sha256": "0"*64}):
+                data = native.canonical(dict(receipt, **change)) + b"\n"
+                entry["receipt"] = sha256(data).hexdigest()
+                (root / "test_op.receipt").write_bytes(data)
+                (root / "test_op.checked").write_bytes(data)
+                if change:
+                    with self.subTest(change=change), self.assertRaises(ValueError):
+                        native.validate_research(root, policy)
+                else:
+                    self.assertEqual(native.validate_research(root, policy)["operations"], 1)
+                    (root / "test_op.checked").write_bytes(data + b" ")
+                    with self.assertRaises(ValueError):
+                        native.validate_research(root, policy)
 
 
 class MethodCoverageTests(unittest.TestCase):

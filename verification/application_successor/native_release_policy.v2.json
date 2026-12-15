@@ -1,0 +1,870 @@
+{
+  "activation": "Successful owner-dispatched application-release.yml run on main at the named source commit. A source change or local qualification is not activation.",
+  "application_method_inventory": "research/post_v201/unified_integration/qualification_scope.v2.json",
+  "claims": {
+    "aggregate_containment_qualified": false,
+    "empirical_identification": "NOT_IDENTIFIED",
+    "external_process_provider_admission": false,
+    "independent_mathematical_acceptance": "NOT_ASSESSED",
+    "independent_security_review": false,
+    "lean_status": "NOT_EXECUTED",
+    "scientific_claims_verified": false
+  },
+  "distribution_routes": [
+    "builder_wheel",
+    "normalized_sdist_wheel"
+  ],
+  "format": "Permansson.App.NativeReleasePolicy.v2",
+  "historical_release": {
+    "candidate_scope": "research/post_v201/unified_integration/artifact_scope.v2.json",
+    "gate": "verification/application_successor/release_gate.py",
+    "policy": "apps/permansson/application-successor/src/permansson_app/data/acceptance_policy.successor_numeric.v1.json",
+    "tag": "permansson-app-v0.2.0",
+    "version": "0.2.0"
+  },
+  "legacy_exact_profile_ids": [
+    "finite.adaptive_block_control.numeric.v1",
+    "finite.almost_sure_safety_core.numeric.v1",
+    "finite.alpha_P_U.induced_kernel.numeric.v1",
+    "finite.cq1_certificate_transport.numeric.v1",
+    "finite.cq1_constitutive_certificate.numeric.v1",
+    "finite.first_exit_and_survival.numeric.v1",
+    "finite.frozen_menu.numeric.v1",
+    "finite.hitting_bellman.numeric.v1",
+    "finite.killed_kernel.survival.numeric.v1",
+    "finite.metric_contraction_perturbation.numeric.v1",
+    "finite.nonlinear_classwise_stationary.numeric.v1",
+    "finite.observation_history_tree.numeric.v1",
+    "finite.one_step_observation_belief.numeric.v1",
+    "finite.one_step_risk_infeasibility.numeric.v1",
+    "finite.one_step_risk_occupancy.numeric.v1",
+    "finite.patch_grammar.numeric.v1",
+    "finite.path_perturbation_tv.numeric.v1",
+    "finite.private_control_stage_saddle.numeric.v1",
+    "finite.random_occupation.numeric.v1",
+    "finite.rational_algebra_witness.numeric.v1",
+    "finite.rectangular_vs_committed_nature.numeric.v1",
+    "finite.residence_monitor.numeric.v1",
+    "finite.two_player_protocol.numeric.v1",
+    "finite.typed_quotient.numeric.v1",
+    "lp.exact_rational.independent_verification.v1",
+    "lp.exact_rational.optimality.numeric.v1"
+  ],
+  "limitations": [
+    "The 26 legacy profiles and 20 native profiles describe overlapping interfaces, not 46 distinct mathematical capabilities.",
+    "Exact, interval and conditional calculations are claims about declared inputs under each profile's explicit assumptions.",
+    "receiving_source emits source. The release workflow does not execute Lean; detached compiler observations must identify their exact source, compiler and subject.",
+    "The V2 request and receipt schemas retain their conservative runtime authority flags. Publication qualifies software bytes on the selected platform matrix, not a received document or a real-world claim.",
+    "The existing full portfolio certificate, historical reviews, aggregate containment and external provider admission remain separate. This policy neither changes nor completes those contracts.",
+    "Native C10/C11 behavior remains available under its existing separate scope; its walkthrough is regression evidence, not an expansion of the 26 legacy numeric release scope.",
+    "ResearchRequest.v1 adds bounded model calculations and result checks. The predicates are conditional on the supplied data and declared hypotheses. The release does not establish a general GR or PR decision procedure."
+  ],
+  "native_case_ids": [
+    "belief_exact_numeric",
+    "belief_receiving_source",
+    "benchmark_kite_ae",
+    "benchmark_matching_ae",
+    "benchmark_transport_ae",
+    "benchmark_x1",
+    "benchmark_x1_ae",
+    "composed_interval_numeric",
+    "composed_receiving_source",
+    "ct_endpoint_interval_numeric",
+    "ct_endpoint_receiving_source",
+    "ct_error_interval_numeric",
+    "ct_error_receiving_source",
+    "ct_killed_interval_numeric",
+    "ct_killed_receiving_source",
+    "ct_margin_interval_numeric",
+    "ct_margin_receiving_source",
+    "ct_signed_endpoint_interval_numeric",
+    "ct_signed_endpoint_receiving_source",
+    "finite_law_count_scaling",
+    "history_exact_numeric",
+    "history_receiving_source",
+    "identification_assurance",
+    "identified_conditional",
+    "identified_exact",
+    "identified_receiving_source",
+    "native_r1_r5",
+    "nonfinite_dirac",
+    "nonfinite_dirac_attainment",
+    "nonfinite_evidence",
+    "observation_history",
+    "outer_exact_numeric",
+    "outer_receiving_source",
+    "r6_exact_numeric",
+    "r6_marked_exact_numeric",
+    "r6_marked_receiving_source",
+    "r6_receiving_source",
+    "r7_full_endpoint_interval_numeric",
+    "r7_full_endpoint_receiving_source",
+    "r7_full_killed_interval_numeric",
+    "r7_full_killed_receiving_source",
+    "r7_full_signed_endpoint_interval_numeric",
+    "r7_full_signed_endpoint_receiving_source",
+    "scalar_exp",
+    "source_lineage",
+    "theorem_reference",
+    "typed_rational"
+  ],
+  "native_profiles": {
+    "affine_outer_set": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "bounded_real_affine_polytope"
+    },
+    "benchmark": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "fixed_x1_and_four_ae_operations"
+    },
+    "composition_graph": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "interval_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "registered_r6_r7_actual_law_graph"
+    },
+    "ct_uniformization": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "interval_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "selected_common_clock_quantity"
+    },
+    "equilibrium_transport": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_prefix_survival"
+    },
+    "finite_belief": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_observe_first_policy_tree"
+    },
+    "finite_law": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "data_correspondence"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_exact_mass_and_probability_law"
+    },
+    "history_quotient": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_labeled_history"
+    },
+    "identification_assurance": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "finite_structural_identification_with_explicit_sampling_conditions"
+    },
+    "identified_model_set": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "conditional_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "declared_finite_model_family"
+    },
+    "native_r1_r5": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "fixed_receiver_owned_finite_graph"
+    },
+    "nonfinite_dirac": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "constructed_real_dirac_first_moment_instance"
+    },
+    "nonfinite_evidence": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "evidence_only"
+      ],
+      "provider": "permansson_native",
+      "scope": "pinned_nonfinite_theorem_and_premise_catalog"
+    },
+    "observation_history": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "complete_finite_joint_observation_history_and_hidden_monitor"
+    },
+    "r6_marked_path": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "exact_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "complete_finite_state_marked_prefix_score"
+    },
+    "r7_clock_margin": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "interval_numeric",
+        "receiving_source"
+      ],
+      "provider": "permansson_native",
+      "scope": "complete_finite_common_clock_absolute_margin"
+    },
+    "scalar_exp": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "interval_numeric"
+      ],
+      "provider": "permansson_native",
+      "scope": "independent_validated_real_scalar_enclosure"
+    },
+    "source_lineage": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "evidence_only"
+      ],
+      "provider": "permansson_native",
+      "scope": "read_only_declared_source_rows"
+    },
+    "theorem_evidence": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "evidence_only"
+      ],
+      "provider": "permansson_native",
+      "scope": "versioned_theorem_source_lookup"
+    },
+    "typed_exchange": {
+      "enforcement": "single_worker_no_fork",
+      "modes": [
+        "data_correspondence"
+      ],
+      "provider": "permansson_native",
+      "scope": "exact_receiver_owned_wire_subject"
+    }
+  },
+  "package": "permansson-application-successor-recovery",
+  "platforms": [
+    "linux-x86_64-cpython-3.12",
+    "linux-x86_64-cpython-3.13"
+  ],
+  "release_authority": {
+    "independent_security_review": false,
+    "kind": "OWNER_ENGINEERING_POLICY",
+    "owner": "HMarcusWH"
+  },
+  "research_methods": [
+    "test_research_control.ControlTest.test_actions_remembered_after_identical_states",
+    "test_research_control.ControlTest.test_danger_timing",
+    "test_research_control.ControlTest.test_eligibility_all_starts_and_class_bounds",
+    "test_research_control.ControlTest.test_examples",
+    "test_research_control.ControlTest.test_history_budget",
+    "test_research_control.ControlTest.test_infinite_safety",
+    "test_research_control.ControlTest.test_matrix_lift",
+    "test_research_control.ControlTest.test_minimality_lost_and_third_order_effect",
+    "test_research_control.ControlTest.test_mixed_class_and_ineligibility_do_not_imply_zero_margin",
+    "test_research_control.ControlTest.test_monitor_rolling_and_tamper",
+    "test_research_control.ControlTest.test_one_interrupted_start",
+    "test_research_control.ControlTest.test_patch_eligibility",
+    "test_research_control.ControlTest.test_phase_absent_or_equal_and_classwise_expectation",
+    "test_research_control.ControlTest.test_phase_gap",
+    "test_research_control.ControlTest.test_reject_incomplete_or_illegal_choices",
+    "test_research_control.ControlTest.test_smaller_fixed_point_rejected",
+    "test_research_control.ControlTest.test_strict_witness_multiple_steps",
+    "test_research_control.ControlTest.test_terminal_tie_residence_differs",
+    "test_research_control.ControlTest.test_tiny_leak",
+    "test_research_control.ControlTest.test_tv_tail_bounds",
+    "test_research_control.ControlTest.test_unattained_supremum",
+    "test_research_control.ControlTest.test_zero_horizon_and_signed_terminal",
+    "test_research_games.ResearchGames.test_affine_invariance_mode_restriction_and_drift",
+    "test_research_games.ResearchGames.test_boundary_and_opposite_threshold",
+    "test_research_games.ResearchGames.test_economic_witness_and_zero_range",
+    "test_research_games.ResearchGames.test_equilibrium_with_leaking_region",
+    "test_research_games.ResearchGames.test_frozen_grid",
+    "test_research_games.ResearchGames.test_grid_interval_and_compliance_tie",
+    "test_research_games.ResearchGames.test_one_shot_failure_and_nonstationary_law",
+    "test_research_games.ResearchGames.test_record_sparsity_and_selection",
+    "test_research_games.ResearchGames.test_shifted_record_and_common_baseline",
+    "test_research_games.ResearchGames.test_spectral_bracket_and_withdrawal",
+    "test_research_games.ResearchGames.test_strict_requests",
+    "test_research_interface.ResearchInterface.test_checker_must_agree_without_mutating",
+    "test_research_interface.ResearchInterface.test_coarse_model_can_lose_the_certificate",
+    "test_research_interface.ResearchInterface.test_literal_and_semantic_identity",
+    "test_research_interface.ResearchInterface.test_paper_index",
+    "test_research_interface.ResearchInterface.test_projection_is_a_comparison_of_two_checked_certificates",
+    "test_research_interface.ResearchInterface.test_projection_rejects_misalignment",
+    "test_research_interface.ResearchInterface.test_reject_modified_claims_result_and_type",
+    "test_research_interface.ResearchInterface.test_unknown_operation_and_invalid_shape",
+    "test_research_multiagent.Multiagent.test_all_short_words",
+    "test_research_multiagent.Multiagent.test_asymmetry_and_physical_order",
+    "test_research_multiagent.Multiagent.test_checked_both_anchors_only_on_support",
+    "test_research_multiagent.Multiagent.test_failed_transport",
+    "test_research_multiagent.Multiagent.test_forgery",
+    "test_research_multiagent.Multiagent.test_invalid_inputs",
+    "test_research_multiagent.Multiagent.test_mixed_common_world_and_asymmetric_pullback",
+    "test_research_multiagent.Multiagent.test_reactive_and_two_strict_anchors",
+    "test_research_multiagent.Multiagent.test_strict_row_and_control_failures",
+    "test_research_multiagent.Multiagent.test_swap",
+    "test_research_observation.ObservationTest.test_alpha_boundary_ties_thresholds_and_empty_plan",
+    "test_research_observation.ObservationTest.test_alpha_branching_replay_and_forgery",
+    "test_research_observation.ObservationTest.test_completion_and_boundaries",
+    "test_research_observation.ObservationTest.test_device_preserves_actions",
+    "test_research_observation.ObservationTest.test_examples_and_mutations",
+    "test_research_observation.ObservationTest.test_impossible_word_and_policy",
+    "test_research_observation.ObservationTest.test_key_closure_including_unreachable_rows",
+    "test_research_observation.ObservationTest.test_lag_and_projection",
+    "test_research_observation.ObservationTest.test_mediation_positive_and_used_support",
+    "test_research_observation.ObservationTest.test_response_is_structural",
+    "test_research_observation.ObservationTest.test_thinning",
+    "test_research_observation.ObservationTest.test_transition_first_chronology",
+    "test_research_observation.ObservationTest.test_whole_fibre_zero_mass_conflict_and_zero_reward",
+    "test_research_observation.ObservationTest.test_zero_covariate_and_outcome_noise",
+    "test_research_regimes.Regimes.test_alpha_and_zero_probability_branches",
+    "test_research_regimes.Regimes.test_examples",
+    "test_research_regimes.Regimes.test_family_requires_one_witness",
+    "test_research_regimes.Regimes.test_fibres_include_outside_states",
+    "test_research_regimes.Regimes.test_forgery",
+    "test_research_regimes.Regimes.test_fractional_extremes",
+    "test_research_regimes.Regimes.test_invalid",
+    "test_research_regimes.Regimes.test_mean_trap",
+    "test_research_regimes.Regimes.test_original_and_confirmatory",
+    "test_research_regimes.Regimes.test_separate_domains",
+    "test_research_regimes.Regimes.test_shared_class_targets_and_entry",
+    "test_research_regimes.Regimes.test_signatures_and_support",
+    "test_research_regimes.Regimes.test_three_state_orbits",
+    "test_research_survival.SurvivalTests.test_closed_subclass_and_zero_survival",
+    "test_research_survival.SurvivalTests.test_discount_and_lifetime",
+    "test_research_survival.SurvivalTests.test_examples_and_mutations",
+    "test_research_survival.SurvivalTests.test_exit_retention_and_nonunique_harmonic_boundary",
+    "test_research_survival.SurvivalTests.test_geometric_routing_and_threshold",
+    "test_research_survival.SurvivalTests.test_marked_self_loops_impossible_records_and_erasure",
+    "test_research_survival.SurvivalTests.test_poisson_joint_bounds_and_unresolved_threshold",
+    "test_research_survival.SurvivalTests.test_positive_block_and_closed_periodic_chain",
+    "test_research_survival.SurvivalTests.test_renewal",
+    "test_research_survival.SurvivalTests.test_strategic_switch_margin_boundaries",
+    "test_research_survival.SurvivalTests.test_switch_occupation_failure_despite_routing",
+    "test_research_survival.SurvivalTests.test_time_zero_exact_arrival_and_return",
+    "test_research_transport.TransportTests.test_discounted_initial_only_and_zero_overlap",
+    "test_research_transport.TransportTests.test_discounted_mixed_laws_and_full_minimizer_sets",
+    "test_research_transport.TransportTests.test_discounted_point_starts_and_reporting_equality",
+    "test_research_transport.TransportTests.test_discounted_source_and_target_domination",
+    "test_research_transport.TransportTests.test_extension_clipping_aliases_and_metric",
+    "test_research_transport.TransportTests.test_full_prefix_and_discounted_equation",
+    "test_research_transport.TransportTests.test_history_initial_discrepancy_no_steps",
+    "test_research_transport.TransportTests.test_history_visit_uses_each_evolving_fine_law",
+    "test_research_transport.TransportTests.test_occupation_equations_and_contraction",
+    "test_research_transport.TransportTests.test_partition_empty_cell_lift",
+    "test_research_transport.TransportTests.test_partition_supplied_plan_can_exceed_anchor_estimate",
+    "test_research_transport.TransportTests.test_persistence_all_fibers_and_strict_residual",
+    "test_research_transport.TransportTests.test_right_marginals_wrong_cost",
+    "test_research_transport.TransportTests.test_sequential_witness_and_unreachable_row",
+    "test_research_transport.TransportTests.test_strict_dispatch_and_receipt_fields",
+    "test_research_transport.TransportTests.test_three_point_metric"
+  ],
+  "research_operations": {
+    "action_record": {
+      "family": "games",
+      "paper": [
+        "6.9"
+      ],
+      "purpose": "Compare world and shifted action-record laws under a dated policy change.",
+      "receipt": "14a066a7ed23590f1e12979261ad5855b4286fac04317bc9f6c101b5e4b824b0",
+      "request": "602eafa435ac070e36c87f6e960ca267453d728a121811d6a47d075f0d225ef5"
+    },
+    "autonomous_keys": {
+      "family": "observation",
+      "paper": [
+        "24.3"
+      ],
+      "purpose": "Check all controlled key rows and close the initial key support",
+      "receipt": "c439b8ec74016e1569bcc7dd07be860e4e5e1c23a9a6d2ca221f7e1fbec62479",
+      "request": "6534d00c604e03e889ec4f591e2b5669b9a9e84da33d0669fa359bfd4caa96b3"
+    },
+    "belief_alpha": {
+      "family": "observation",
+      "paper": [
+        "18.1",
+        "18.2"
+      ],
+      "purpose": "Construct an act-first alpha envelope and replay a maximizing observation tree",
+      "receipt": "50411772b539eccc73b9a71fa86e6a2510e918c6ce2ed058f8169b7c41959edf",
+      "request": "48c24dcd90b68425e322823fd11596ee9bba253891d27fa09fd582ef44f1c350"
+    },
+    "brown_mackay_grid": {
+      "family": "games",
+      "paper": [
+        "28.6"
+      ],
+      "purpose": "Solve the frozen pricing grid and compare a constant replacement trigger.",
+      "receipt": "5c4779e8d76001006ddbbe5a5548ac43ac6333a40b0554b5bcd3cba9d9e0be71",
+      "request": "18a0b72912c1114cfb390c69458b1ed4a86907b18f50b29ec542bc2ac7c999f2"
+    },
+    "class_entry": {
+      "family": "survival",
+      "paper": [
+        "7.1"
+      ],
+      "purpose": "Bound the time to enter any recurrent class uniformly over starts.",
+      "receipt": "22eaead32ff56ff837bfeb42c258a0d1897880998983e2bc5f4285f0c3119bba",
+      "request": "3a0a4f9da854019d387bba122506edcea1b9088a0c1345a6a5960a989ce97082"
+    },
+    "completion_bounds": {
+      "family": "observation",
+      "paper": [
+        "28.5"
+      ],
+      "purpose": "Bound an equal-weight state with missing observations",
+      "receipt": "fb71a0f2cec15b32b141b629398ca17e61e9543eca83b4c43cde408d7abbc0b5",
+      "request": "c0af16cd13b8ffd9c3a5967772ec54b43a483d2c6d0dd43d5700d3b637d0809c"
+    },
+    "countable_control": {
+      "family": "control",
+      "paper": [
+        "17.2",
+        "18.2"
+      ],
+      "purpose": "Bound a finite-horizon terminal supremum with explicit action-tail assumptions.",
+      "receipt": "728cb31e80139d5521d8b3792843eced2b3df2803958ab911d8bb78207d878d8",
+      "request": "07d77c3711982a64d8378217faceb1842fd6348fa3c1aa6b3f5bccf852cea35e"
+    },
+    "discounted_clock": {
+      "family": "survival",
+      "paper": [
+        "34.1"
+      ],
+      "purpose": "Compute discounted occupation, survival and exit lifetime under Poisson ticks.",
+      "receipt": "fd7f26f2c2de8113df51a89f83bbdd1f5851ef49601f1ccf30326567025732ce",
+      "request": "f68a097aa79f72f26309e271beb277c5f5dd459dedbce7fe0c524f56ae464da3"
+    },
+    "discounted_projection": {
+      "family": "transport",
+      "paper": [
+        "16.2",
+        "16.3"
+      ],
+      "purpose": "Bound infinite discounted projected scores for labelled initial laws.",
+      "receipt": "4a4a98965a89a2709ce5dddd932ccc8545935099c0018e85528389417b3314b8",
+      "request": "eb23255c87e08258e799b583df1b11dddd96c586bf32633bf315cac379486985"
+    },
+    "eligible_menu": {
+      "family": "control",
+      "paper": [
+        "20.1",
+        "20.3"
+      ],
+      "purpose": "Check opposing-class reachability and eventual Boolean margins for a frozen menu.",
+      "receipt": "fbd3652f6259619ba1644c5e4093a6e67d20983921d7114df660895f43405c3c",
+      "request": "c1245e22ab87bda1b7316be843fcf94b5d050c0fed3b4d2d870054ba2a8e1f1a"
+    },
+    "exit_restart": {
+      "family": "survival",
+      "paper": [
+        "10.1",
+        "10.3"
+      ],
+      "purpose": "Resolve first exits, finite-lag restart and permanent destination retention.",
+      "receipt": "bc51bb81e3457d2087ea40c7d41a551740c63afcbb3c15fae6990ed6c1e57949",
+      "request": "9be91aaa9b7ff599b111722af79dd23e589ebb6fda4c7aa1dabfba62997468fe"
+    },
+    "finite_mediation": {
+      "family": "observation",
+      "paper": [
+        "25.1"
+      ],
+      "purpose": "Identify requested nested means on used product-model support",
+      "receipt": "9cd149e88b54f915ee6f79d68b2e20f23ed2f1ae0de705ee16effb2a6566e80b",
+      "request": "871d4919244f59aa85e80aa06f855c36b3ee7e3dd2d9ff2463a642db3c00cf2e"
+    },
+    "history_control": {
+      "family": "control",
+      "paper": [
+        "17.1",
+        "17.2",
+        "19.1",
+        "J.1"
+      ],
+      "purpose": "Evaluate a schedule or randomized history policy against the monitor optimum.",
+      "receipt": "1d663bb3e7156ac3664c80fd9b67b8f068a2aafc5c746e02d45ac92c1605179b",
+      "request": "42621a01fd639fede0993b16444d9170cf6af7d180a10e6fa07167eaa8b8bb62"
+    },
+    "history_transport": {
+      "family": "transport",
+      "paper": [
+        "13.1",
+        "13.2",
+        "16.3"
+      ],
+      "purpose": "Bound actual projected histories by local visits and retained mass.",
+      "receipt": "2a465f1dfe29ab8a2da171d2528fc1b85a037ad3d6db2c4f4a463fbc5a68bd7b",
+      "request": "a7d34957110aaea78f436c2197e06d6d25374991d2a038df6cf292e9004b081e"
+    },
+    "holding_clock": {
+      "family": "survival",
+      "paper": [
+        "34.3"
+      ],
+      "purpose": "Compare deterministic dwell schedules on one embedded chain.",
+      "receipt": "67c27befbdd3aa07ffc4d2edca5e038f9f7679f71ec76cf7c2b47593859bcf7d",
+      "request": "adcf245943351c51ab42a63e8a4d2e13dd94b29a3894e1d440dd3980e3f9126f"
+    },
+    "infinite_safety": {
+      "family": "control",
+      "paper": [
+        "19.4"
+      ],
+      "purpose": "Maximize survival forever with one stationary witness at all starts.",
+      "receipt": "958f003375f46ba2a17a8905872842508548634d553b320fbe2a521f521b9bd7",
+      "request": "537bbcd3213c5dd57407f46518bb79bed64e15f99063e7ca6ff1b1b80bf393ba"
+    },
+    "joint_response": {
+      "family": "observation",
+      "paper": [
+        "25.2"
+      ],
+      "purpose": "Compare observed laws and structural joint interventions",
+      "receipt": "228be176e7d0ce9a472ca24d45d531cb8782dec05acb5cf9a5d8bc14f28b574b",
+      "request": "72a1f319f5574fbd221ab227e1146bfc8e3488e010190d16174cdb3c5f93adb6"
+    },
+    "legal_fibres": {
+      "family": "observation",
+      "paper": [
+        "24.5"
+      ],
+      "purpose": "Find the least feasible action on each complete key fibre",
+      "receipt": "a56a7b2f67c9816277d78d937000cc075b22b2586e7b0419b6680e58fd3ceef5",
+      "request": "dde6825fda5d6b5cb8db9f274d7e176fd9adbe01fa820c11f560cfdc8d636f43"
+    },
+    "lipschitz_extension": {
+      "family": "transport",
+      "paper": [
+        "H.2"
+      ],
+      "purpose": "Extend center scores and bound quantization error.",
+      "receipt": "009b427fd806da4cf357883383937760329cedbf2d52cb312f99740ce1717b99",
+      "request": "8f9876b0be21d8fb9f07765d4a6238244739787a0a36c2c494736c19fde5a577"
+    },
+    "marked_clock": {
+      "family": "survival",
+      "paper": [
+        "34.1"
+      ],
+      "purpose": "Compute a tick record and its endpoint at an exponential horizon.",
+      "receipt": "5beaef4581e7cf40d088355d2c34d921fa7ea782ca17672c4fac2143bad0c8a1",
+      "request": "c8174fce2a1b40766d98dad47b142a60d465ce9bcfd59b92bc9f50e07442c9df"
+    },
+    "marked_history": {
+      "family": "multiagent",
+      "paper": [
+        "24.1",
+        "24.3",
+        "24.4"
+      ],
+      "purpose": "Compare marked path prefixes and test strict opponent-anchor agreement",
+      "receipt": "8926ac18b1840ac0c9077558cf1aa6509f1ae66675be249a75e951d9c398a246",
+      "request": "dbd31ad4c1eb9b691b4e59fc0099863ee16c6891b7c9a8ee36eb8b8d84e274c2"
+    },
+    "matrix_lift": {
+      "family": "control",
+      "paper": [
+        "17.1",
+        "20.3"
+      ],
+      "purpose": "Realize a finite kernel by action selection and a fixed copying world.",
+      "receipt": "daeff89974050e032585180706dd79fec98dbc5225a6e48837f1c3bf88a4da47",
+      "request": "641d3a16153aa659f7d4a3ced138a4399a346f29f6ce105c50ec24f5a4187a5a"
+    },
+    "mediated_actions": {
+      "family": "observation",
+      "paper": [
+        "24.1",
+        "33.2"
+      ],
+      "purpose": "Retain joint action marks and test factorization of a finite mediator",
+      "receipt": "6dbdb208d21c1343d57943c24387ecc916fd46a773bfc022d0b2867a9bd46f00",
+      "request": "190b251fe2ed5e7ad8273da84d8ef1a1ed4198ce6f25b61eda314005b2edd431"
+    },
+    "mode_resistance": {
+      "family": "games",
+      "paper": [
+        "6.1",
+        "6.3"
+      ],
+      "purpose": "Check both players' one-shot incentives and stationary mode resistance.",
+      "receipt": "45d4dd82026bf172b455165952c618bcac22bdcbab86bdd7afcb32dd5e5828bd",
+      "request": "ede4b14c333c255eca60a0aeacb834861fad2386125bc45783fcdfbbb79c867c"
+    },
+    "monitor_control": {
+      "family": "control",
+      "paper": [
+        "17.2",
+        "19.1",
+        "J.1",
+        "J.2"
+      ],
+      "purpose": "Optimize a finite chronological monitor and recover its occupancy flow.",
+      "receipt": "2c229a75722f38136815be12e41ffb65d5da7ce5443314263a5818b231c6f6af",
+      "request": "d5fd795a68af456b989cbcb632447a700715cff8de1092341ca5ecb313383053"
+    },
+    "occupation_transport": {
+      "family": "transport",
+      "paper": [
+        "14.2",
+        "15.1",
+        "15.2"
+      ],
+      "purpose": "Compare four strictly contracting finite occupation laws.",
+      "receipt": "cb674af8d35c48be6c6a4e8141bef4cac4bed769fa25d4af4655dcbfdc6e49ab",
+      "request": "cfd57a9b80d169998bf21b0bc79740f67bd60bb870d900f7b0d13bff2636ba1a"
+    },
+    "partition_transport": {
+      "family": "transport",
+      "paper": [
+        "H.3"
+      ],
+      "purpose": "Lift a finite cell plan and check quantization costs.",
+      "receipt": "6e4d89bfcebb76bf19104411a00041c4cd47e5d20f5ae32f797bd5927dec87a7",
+      "request": "3118c5f353465e0a2f957ea4b1461aefaab91e1c2a2f116ac9777988c9af38bf"
+    },
+    "patch_regroup": {
+      "family": "control",
+      "paper": [
+        "11.1",
+        "11.3",
+        "11.4",
+        "11.5",
+        "11.6"
+      ],
+      "purpose": "Evaluate admitted row patches, interactions and minimality before and after grouping.",
+      "receipt": "da11c7fce76a321381b253449b89b8b4bf12f64a871167cbbfa37f1a106bd43c",
+      "request": "71fb6957cbfbf9458ab009c54cc34a9205eeaab28dd17d2979e0731fa89bf9a3"
+    },
+    "phase_blind": {
+      "family": "control",
+      "paper": [
+        "20.2",
+        "21.1",
+        "21.2",
+        "21.3"
+      ],
+      "purpose": "Compare deterministic stationary class scores with and without a key restriction.",
+      "receipt": "8c5614c9abcf5e88495958e08ffb32c0d9af48facda030a612b3afe161e110ae",
+      "request": "7c909652f2d7f83d89aaf33a788a291b9e5a77e1d08951febd92f7ad7edea310"
+    },
+    "player_swap": {
+      "family": "multiagent",
+      "paper": [
+        "24.1",
+        "24.2"
+      ],
+      "purpose": "Check primitive player relabeling and compare matched terminal-event margins",
+      "receipt": "a043f3fe7e68bac95d4f6b7cd95d1880ad34d299c4820f907dc7fedbdb97c778",
+      "request": "13e6e794f4c5789e3111206b43a7e4199585122aa5746ec386eece612f2a9d5a"
+    },
+    "poisson_pair": {
+      "family": "survival",
+      "paper": [
+        "34.1"
+      ],
+      "purpose": "Enclose two observation times, first exits and survival on one Poisson clock.",
+      "receipt": "7bafd30365201ac177a45380965393a122af4e6c70c88a758485a2fbbd9c41ec",
+      "request": "2d252a7079a21a26023c9fd9c164812b8fe787cf84a14de5058481df6f151743"
+    },
+    "poisson_thinning": {
+      "family": "observation",
+      "paper": [
+        "N.2"
+      ],
+      "purpose": "Compare reported Poisson laws at a fixed exposure",
+      "receipt": "b5078020ef3db815603a6c7b32caaa15bdaa27f22464b3d5d01214e126abb1eb",
+      "request": "8ee74fb800a8f7bcabb44eac512a9bd33c1ade51886738dc851603d910a65bbf"
+    },
+    "projected_certificate": {
+      "family": "projection",
+      "paper": [
+        "12.1",
+        "16.2"
+      ],
+      "purpose": "Check persistence and strategic effects independently on fine and coarse worlds.",
+      "receipt": "0862c9e46160812fa0cf1889a115d56b710b7d2f072d29166439d57b92f68a1d",
+      "request": "f2f1d05408907ecedaad794620f44b55c0964f90b437215793ec6ce8d6754389"
+    },
+    "projected_prefix": {
+      "family": "transport",
+      "paper": [
+        "16.2"
+      ],
+      "purpose": "Compare complete prefixes, persistence and discounted survival.",
+      "receipt": "1a9b0ee72ca9cd10483c8653b14c410369f37fef083893cecb275a745dffb4bf",
+      "request": "95eb71f6c80cc8fd99ac19130c326624250a3e6d26dfdb080483c671a79a0ca5"
+    },
+    "quasi_stationary": {
+      "family": "survival",
+      "paper": [
+        "4.6",
+        "4.7",
+        "10.2"
+      ],
+      "purpose": "Test a killed-kernel eigenlaw, persistence and geometric exit routing.",
+      "receipt": "8b191169c6ac9e64088e572ebb25ad9386d52cabd28359ebcdbafa7f68d2ef45",
+      "request": "d5b19fbe78b4566c10472fee6ad85fc81e0be44df54fd186a09cdc06074ee09a"
+    },
+    "regenerative_chain": {
+      "family": "survival",
+      "paper": [
+        "9.3"
+      ],
+      "purpose": "Check a reset mixture, renewal reward budget and mixing bound.",
+      "receipt": "5433a6325bcfed9dbfbf2779f7abb44eb81f7e89ba37021c31bbd841e5dc83da",
+      "request": "33b50ee7e7c91e48c69211e8961d1217b55e46608d7baa0bfba06267fe833177"
+    },
+    "regime_boolean": {
+      "family": "regimes",
+      "paper": [
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2"
+      ],
+      "purpose": "Test exact, confirmatory and grounded Boolean regimes for one protocol",
+      "receipt": "5891c1b6553b3b96b799bf40082dfe791a1c139d9f2216c4e0a68888aad1da56",
+      "request": "1ec1f447cfc7dfd71a72e5a05577e2ee12c68da6a6748628a4d19cafba345e76"
+    },
+    "regime_family": {
+      "family": "regimes",
+      "paper": [
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.2"
+      ],
+      "purpose": "Find common uniform witnesses in a frozen finite intervention family",
+      "receipt": "d9f957751869a38b9449ad2b4caedd99eb5cb7615590f130572b024f9026f51d",
+      "request": "498193492d158529dcd0ef21958d19b799c692b814ce69dd2cb9684956e275ec"
+    },
+    "regime_signature": {
+      "family": "regimes",
+      "paper": [
+        "5.4",
+        "8.3"
+      ],
+      "purpose": "Compare baseline and label-matched intervention kernels and supports",
+      "receipt": "7e4fd09097510928a7ac0b2753ff2426aa53d2f7b37f9773d6cccf1fe3a409c2",
+      "request": "fe8702dbce5596ab742552c3d6b403b1af8dd38ee223f1adcbe6e740caebb0c8"
+    },
+    "reserve_lag": {
+      "family": "observation",
+      "paper": [
+        "N.4",
+        "N.5"
+      ],
+      "purpose": "Trace clipped reserve dynamics before and after zero replacement",
+      "receipt": "ddb94e0fc972f53b7550da87f814a126aff9153f1cc92a6c1d00f40da8fd640c",
+      "request": "a6a396af709ac6391c2bbb8a8e16ff69a78c60b845eb2c218dc82bdd271f783d"
+    },
+    "scoped_switch": {
+      "family": "survival",
+      "paper": [
+        "10.4",
+        "10.5",
+        "10.6"
+      ],
+      "purpose": "Check switch retention and survival effects for actions choosing the next world state.",
+      "receipt": "33cb19a8eb537e6c95ea92d988fe4f211a65b8f205f3bb19c16b8848f4bab2a8",
+      "request": "26e8178912646f6c28d03b1aa460670ccf0ab8a47939bbe1a48992925229f978"
+    },
+    "sequential_metric": {
+      "family": "transport",
+      "paper": [
+        "12.3"
+      ],
+      "purpose": "Compose action, world and update couplings with weighted costs.",
+      "receipt": "fba6dcaf56d751a38d32860a2e04a3ec8c1a0fcf85620e2d5d6c66c8cce9d252",
+      "request": "830d52cfa404ade1cb8d1c86ecc84fac530798ec8360c7b8d31b9a66078298fe"
+    },
+    "threshold_engagement": {
+      "family": "games",
+      "paper": [
+        "6.4",
+        "6.5",
+        "6.6"
+      ],
+      "purpose": "Separate threshold incentives, closure, Perron growth and withdrawal.",
+      "receipt": "65fe4274dbd11519b02226f248b336731f4690cf9667289fe4818551b5b1181d",
+      "request": "032f54e167c3aa6ae8e8ffbf9406efc4a4be8628bb27a9b533b2aa865b170dee"
+    },
+    "word_filter": {
+      "family": "observation",
+      "paper": [
+        "35.1"
+      ],
+      "purpose": "Filter a transition-first word with separate policy weights",
+      "receipt": "19562874b8ac4c5af0004b46fa4608e964fb59841d92048625e4bc162ae579c9",
+      "request": "cca21bd7af97ca1232ddbb227f378ab13dcda724d737fb7ce99d519855d9d8b3"
+    }
+  },
+  "runtime_requirements": [
+    "Linux x86_64",
+    "CPython 3.12 or 3.13",
+    "/usr/bin/prlimit",
+    "libseccomp.so.2",
+    "pidfd_open"
+  ],
+  "scope": "successor-native.v2",
+  "source_only_installed_skips": [
+    "test_build_distributions.BuildToolTests.test_two_builds_are_byte_identical",
+    "test_end_to_end_script.EndToEndScriptTests.test_source_tree_app_is_not_accepted_as_installed",
+    "test_inventory.InventoryTests.test_absent_row_needs_a_valid_disposition",
+    "test_inventory.InventoryTests.test_command_line_check",
+    "test_inventory.InventoryTests.test_dangling_supersession_and_related_files_rejected",
+    "test_inventory.InventoryTests.test_historical_planning_counts_are_frozen",
+    "test_inventory.InventoryTests.test_historical_record_cannot_become_evidence",
+    "test_inventory.InventoryTests.test_manifest_passes_its_inventory_check",
+    "test_inventory.InventoryTests.test_numeric_key_spread_record_rejected",
+    "test_inventory.InventoryTests.test_only_build_products_may_be_excluded_as_generated",
+    "test_inventory.InventoryTests.test_stale_current_inventory_detected",
+    "test_inventory.InventoryTests.test_tracked_file_without_row_detected",
+    "test_inventory.InventoryTests.test_tracked_row_cannot_claim_an_absent_disposition",
+    "test_inventory.InventoryTests.test_tracked_row_cannot_claim_ci_evidence",
+    "test_inventory.InventoryTests.test_vendored_fixtures_keep_their_upstream_digests"
+  ],
+  "version": "0.4.0"
+}

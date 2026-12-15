@@ -9,11 +9,22 @@ In one [packaged example](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-pack
 the states look identical under the usual rule. Change the rule and one
 observation tells you the starting state with certainty.
 
-[Install 0.3.0](#install-the-published-release) · [Pick an example](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) · [Numeric commands](#what-it-computes) · [Guide index](docs/README.md)
+[Try 0.4.0](docs/RESEARCH_040.md) · [Install 0.3.0](#install-the-published-release) · [Pick an example](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) · [Numeric commands](#what-it-computes) · [Guide index](docs/README.md)
 
 ## Quick start
 
+### Run a 0.4.0 research calculation
+
+Start with [the two-state experiment](docs/RESEARCH_040.md). Install the
+application, change the target frequency and see why a closed class fails
+the new target. For another question, use `permansson-native --research-list`
+to find a calculation and its paper references. All 44 research operations
+include editable requests and a separate numerical check.
+
 ### Install the published release
+
+This section reproduces 0.3.0 with its original checksums. For 0.4.0, use
+the [version-specific installation](docs/RESEARCH_040.md#get-the-application).
 
 Use the [0.3.0 release](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0)
 to run calculations and check their receipts. The wheel contains the examples.
@@ -101,6 +112,7 @@ installation above. Keep the same dependency and version checks.
 | Goal | Start with |
 | --- | --- |
 | Calculate or verify a V2 request | `permansson-native` and the [example runner](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) cover 20 profiles, 30 profile/mode pairs and 47 cases. |
+| Explore 0.4.0 operations | [Find the right calculation](docs/RESEARCH_040.md#choose-a-calculation) and export its inputs with `permansson-native --research-example NAME`. |
 | Use an established numeric command | `permansson-app capabilities` and the [26-profile reference](docs/CAPABILITY_SCOPES.md) describe the compatible numeric interface. |
 | Inspect evidence and assumptions | `permansson-governance --help` and the [domain guide](docs/DOMAIN_IMPORTS.md) describe the records required for each task. |
 
@@ -191,7 +203,7 @@ permansson-app resources --full --output "$work/resources"
 ```
 
 Keep the commit and tree printed by Git alongside any results. The source
-installation reports version 0.3.0. Only the [release record](docs/RELEASE_ACCEPTANCE.md)
+installation reports version 0.4.0. Only the [release record](docs/RELEASE_ACCEPTANCE.md)
 binds the published artifacts to the release commit.
 
 ### Run a compatible numeric profile

@@ -6,8 +6,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "permansson-application-successor-recovery"
-version = "0.3.0"
-description = "Permansson native application: 26 compatible finite numeric profiles and 20 versioned native profiles, exact and interval calculations, source generation and evidence tools (Linux x86_64 CPython 3.12/3.13)"
+version = "0.4.0"
+description = "Permansson native application: 26 compatible finite numeric profiles and 20 versioned native profiles, checked research operations, exact and interval calculations, source generation and evidence tools (Linux x86_64 CPython 3.12/3.13)"
 requires-python = ">=3.12,<3.14"
 classifiers = [
     "Development Status :: 4 - Beta",

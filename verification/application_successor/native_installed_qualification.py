@@ -37,7 +37,7 @@ from verification.research.unified_installed_qualification import (
     SOURCE_ONLY_METHODS, run_bounded, verify_cases, verify_literal_replay,
 )
 
-POLICY_REL = "verification/application_successor/native_release_policy.v1.json"
+POLICY_REL = "verification/application_successor/native_release_policy.v2.json"
 FORMAT = "Permansson.App.NativeInstalledQualification.v1"
 PLATFORMS = ("linux-x86_64-cpython-3.12", "linux-x86_64-cpython-3.13")
 ROUTES = ("builder_wheel", "normalized_sdist_wheel")
@@ -90,10 +90,11 @@ def load_policy(repo):
     expected_fields = {"format", "scope", "package", "version", "release_authority", "activation",
                        "platforms", "distribution_routes", "native_profiles", "native_case_ids",
                        "legacy_exact_profile_ids", "source_only_installed_skips", "application_method_inventory",
-                       "runtime_requirements", "claims", "limitations", "historical_release"}
-    need(set(policy) == expected_fields and policy["format"] == "Permansson.App.NativeReleasePolicy.v1",
+                       "runtime_requirements", "claims", "limitations", "historical_release",
+                       "research_operations", "research_methods"}
+    need(set(policy) == expected_fields and policy["format"] == "Permansson.App.NativeReleasePolicy.v2",
          "native release policy has a different shape or format")
-    need(policy["scope"] == "successor-native.v1" and
+    need(policy["scope"] == "successor-native.v2" and
          policy["release_authority"] == {"kind": "OWNER_ENGINEERING_POLICY", "owner": "HMarcusWH",
                                           "independent_security_review": False},
          "native release authority or scope differs")
@@ -103,7 +104,7 @@ def load_policy(repo):
          "native release claims or source-only skip contract changed")
     app = repo / APP_REL
     metadata = project(app)
-    need(policy["package"] == metadata["name"] and policy["version"] == metadata["version"] == "0.3.0",
+    need(policy["package"] == metadata["name"] and policy["version"] == metadata["version"] == "0.4.0",
          "policy and final application version disagree")
     registry, examples = read(app / DATA / REGISTRY), read(app / DATA / EXAMPLES)
     verify_cases(examples, registry)
@@ -117,6 +118,19 @@ def load_policy(repo):
          "policy changes the compatible 26-profile interface")
     need(policy["application_method_inventory"] ==
          "research/post_v201/unified_integration/qualification_scope.v2.json", "unknown method inventory")
+    ops = policy["research_operations"]
+    need(type(ops) is dict and len(ops) == 44, "research catalogue must have 44 operations")
+    for name, row in ops.items():
+        need(re.fullmatch(r"[a-z][a-z0-9_]{0,62}", name)
+             and set(row) == {"family", "paper", "purpose", "request", "receipt"}
+             and all(re.fullmatch("[a-f0-9]{64}", row[k]) for k in ("request", "receipt")),
+             "invalid pinned research operation")
+    need({r["family"] for r in ops.values()} ==
+         {"regimes", "survival", "observation", "games", "transport", "control", "multiagent", "projection"},
+         "research family missing")
+    need(type(policy["research_methods"]) is list and policy["research_methods"]
+         and all(m.startswith("test_research_") for m in policy["research_methods"]),
+         "research test inventory missing")
     return policy
 
 
@@ -143,6 +157,7 @@ def verify_payload(wheel, app, version):
 
 def methods(repo, policy):
     selected = read(repo / policy["application_method_inventory"])["test_methods"]["application"]
+    selected = selected + policy["research_methods"]
     need(type(selected) is list and selected and all(type(m) is str for m in selected)
          and len(selected) == len(set(selected)), "application method inventory is not exact")
     return set(selected)
@@ -310,6 +325,31 @@ def validate_cases(folder, examples):
     return observed
 
 
+def validate_research(folder, policy):
+    """Match literal requests, receipts and separate worker replays on every route."""
+    expected = policy["research_operations"]
+    names = {name + suffix for name in expected for suffix in (".request", ".receipt", ".checked")}
+    need({p.name for p in folder.iterdir()} == names and
+         all(p.is_file() and not p.is_symlink() for p in folder.iterdir()),
+         "research case inventory differs")
+    for name, entry in expected.items():
+        request, receipt, checked = (folder / (name + s) for s in (".request", ".receipt", ".checked"))
+        need(digest(request) == entry["request"] and digest(receipt) == entry["receipt"]
+             and checked.read_bytes() == receipt.read_bytes(), "research replay or pins differ: " + name)
+        query, value = read(request), read(receipt)
+        need(query["format"] == "Permansson.App.ResearchRequest.v1"
+             and value["format"] == "Permansson.App.ResearchReceipt.v1"
+             and query["operation"] == value["operation"] == name
+             and value["request_bytes_sha256"] == entry["request"]
+             and value["checked"] is True and type(value["result"]) is dict
+             and all(value[key] == entry[key] for key in ("family", "paper", "purpose"))
+             and canonical(value["claims"]) == canonical({
+                 "lean_status": "NOT_EXECUTED", "empirical_identification": "NOT_IDENTIFIED",
+                 "scientific_claims_verified": False, "independent_acceptance": False,
+                 "release_authorized": False}), "research scope or authority differs: " + name)
+    return {"operations": len(expected), "catalogue_sha256": sha256(canonical(expected)).hexdigest()}
+
+
 def validate_walkthrough(value, identity):
     # The independent CLI walkthrough already checks each expected command and
     # result, including C10/C11. Check its complete declared command set again.
@@ -349,13 +389,16 @@ def qualify_route(python, wheel, app, destination, work, repo, env, policy, sele
     suite = run_suite(vpy, mirror, destination / "suite", repo, env, prefix=venv)
     suite_summary = validate_suite(suite, selected, installed=True)
     cases = case_replays(vpy, examples, destination / "cases", env)
+    run_bounded([venv / "bin/permansson-native", "--research-all", destination / "research"],
+                cwd=work, env=env, timeout=600, log=destination / "research.log")
+    research = validate_research(destination / "research", policy)
     run_bounded([vpy, "-I", "-B", app / "scripts/end_to_end.py", "--app", venv / "bin/permansson-app",
                  "--source-root", repo, "--report", destination / "walkthrough.json"], cwd=work, env=env,
                 timeout=3600, log=destination / "walkthrough.log")
     walkthrough = validate_walkthrough(read(destination / "walkthrough.json"), identity)
     run_bounded([venv / "bin/permansson-governance", "--help"], cwd=work, env=env,
                 log=destination / "governance.log")
-    return {"wheel_sha256": digest(wheel), "suite": suite_summary, "cases": cases, "walkthrough": walkthrough,
+    return {"wheel_sha256": digest(wheel), "research": research, "suite": suite_summary, "cases": cases, "walkthrough": walkthrough,
             "pip_check": True, "governance_entry_point": True}
 
 
@@ -479,6 +522,7 @@ def validate_report(repo, folder, platform, source, built, *, wheel_payload_sha2
         cases = validate_cases(raw / "cases", examples)
         walkthrough = validate_walkthrough(read(raw / "walkthrough.json"), identity)
         expected = {"wheel_sha256": built["wheel"]["sha256"] if route == ROUTES[0] else rebuilt["wheel_sha256"],
+                    "research": validate_research(raw / "research", policy),
                     "suite": suite_summary, "cases": cases, "walkthrough": walkthrough,
                     "pip_check": True, "governance_entry_point": True}
         need(report["installed"][route] == expected, "route summary differs from raw qualification: " + route)

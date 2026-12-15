@@ -1,2 +1,2 @@
 """Permansson native application; source generation does not imply compiler execution."""
-__version__ = "0.3.0"
+__version__ = "0.4.0"
