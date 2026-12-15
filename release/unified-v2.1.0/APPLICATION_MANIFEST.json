@@ -1,0 +1,79 @@
+{
+  "baseline_commit": "80a093c892fbaca2f6f4e3fbd479c52ea95af561",
+  "claims": {
+    "aggregate_containment_qualified": false,
+    "empirical_identification": "NOT_IDENTIFIED",
+    "external_process_provider_admission": false,
+    "independent_mathematical_acceptance": "NOT_ASSESSED",
+    "independent_security_review": false,
+    "lean_status": "NOT_EXECUTED",
+    "scientific_claims_verified": false
+  },
+  "format": "Permansson.UnifiedRelease.ApplicationSourceManifest.v1",
+  "inputs": [
+    {
+      "bytes": 1670,
+      "path": "apps/permansson/application-successor/pyproject.toml",
+      "sha256": "c290e882c1e084a46631360f54d88fad0c516b94848d0a90f35338e80c8cdedf"
+    },
+    {
+      "bytes": 112,
+      "path": "apps/permansson/application-successor/src/permansson_app/__init__.py",
+      "sha256": "2835a8c6c018db8db7929d4d3e8e740279c24efff304301096c930807036dfb4"
+    },
+    {
+      "bytes": 11484,
+      "path": "verification/application_successor/native_release_policy.v1.json",
+      "sha256": "2a115ccfad903d2fd898301c70a276d5444b919fc62fe264d7f4ee513e289dd2"
+    },
+    {
+      "bytes": 1195,
+      "path": "apps/permansson/application-successor/requirements-build.lock",
+      "sha256": "23b91ad67fabbec542497b15296236f5c2d50d1a0f6e242a858b6767c133fc01"
+    },
+    {
+      "bytes": 496,
+      "path": "apps/permansson/application-successor/requirements-test.lock",
+      "sha256": "2833a496029b63b1d2d7f7cf3bd1b3a47f8c147e94083487b9b5eeadec416bc6"
+    },
+    {
+      "bytes": 12534,
+      "path": "apps/permansson/application-successor/requirements-runtime.lock",
+      "sha256": "b044b0c6837e9db19bacf6f7ea1b4b01cd9c0669ebebc305ce4c9a7f6f1b1564"
+    },
+    {
+      "bytes": 29404,
+      "path": "verification/application_successor/native_installed_qualification.py",
+      "sha256": "a0c5adfacfa5ce27fe8ea2df5c36c4b8fb53637699b9653f163e526b0f331476"
+    },
+    {
+      "bytes": 19248,
+      "path": "verification/application_successor/native_release_gate.py",
+      "sha256": "b4e44a31e467782d38e296643408d1e0e93a66fcba341924fbb9d067738d0d58"
+    },
+    {
+      "bytes": 7595,
+      "path": ".github/workflows/application-release.yml",
+      "sha256": "c12834b0d1c7fabcac95b58fd593c73d090b959c41b2e7f0ad6e53208e3459e8"
+    }
+  ],
+  "package": "permansson-application-successor-recovery",
+  "published_asset_contract": [
+    "permansson_application_successor_recovery-0.3.0-py3-none-any.whl",
+    "permansson_application_successor_recovery-0.3.0.tar.gz",
+    "SHA256SUMS",
+    "release-manifest.json"
+  ],
+  "published_asset_hashes": "Supplied by the authenticated release-manifest.json after actual qualification.",
+  "release_scope": "successor-native.v1",
+  "release_tag": "permansson-app-v0.3.0",
+  "requires_python": ">=3.12,<3.14",
+  "scripts": {
+    "permansson-app": "permansson_app.__main__:main",
+    "permansson-governance": "permansson_app.governance_cli:main",
+    "permansson-native": "permansson_app.successor_candidate_v2:main"
+  },
+  "source_identity": "Measure the final commit and tree after committing; execution and upload records are detached.",
+  "status": "SOURCE_MANIFEST_NOT_HOSTED_RELEASE_EVIDENCE",
+  "version": "0.3.0"
+}

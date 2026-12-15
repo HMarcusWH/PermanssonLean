@@ -2,7 +2,7 @@
 
 Developed on branch `feature/application-successor-full` (pull requests #115 and
 #117, both merged). Version 0.2.0 was released on 2026-11-01 as
-`permansson-app-v0.2.0`; [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md) is
+`permansson-app-v0.2.0`; [`RELEASE_ACCEPTANCE_0_2_0.md`](RELEASE_ACCEPTANCE_0_2_0.md) is
 the release record. The original-plan tables and decisions below retain that
 development history. The December continuation maps later bounded interfaces
 separately, without enlarging the published release.
@@ -11,6 +11,20 @@ It is not an acceptance record. The distinct gates in
 [`ACCEPTANCE_STATUS.md`](ACCEPTANCE_STATUS.md) describe the November release, and nothing
 here asserts independent certification or empirical identification.
 **A completed engineering step is not application acceptance.**
+
+## Native 0.3.0 release integration
+
+The current source version is 0.3.0. Its [native release procedure](RELEASE_ACCEPTANCE.md)
+qualifies the existing 20-profile V2 interface and compatible 26-profile
+numeric interface on both supported Python versions, from both distribution
+routes. It adds the `permansson-native` console alias, a final-version policy,
+raw installed evidence checks and a versioned manual-workflow transition.
+The ordinary release does not require the full portfolio certificate, external
+provider admission or completion of unrelated historical reviews. A release
+exists when its authenticated publication manifest and tag exist.
+
+The dated continuation and original-plan dispositions below remain history.
+The old development overlay is not used to package final 0.3.0 software.
 
 ## December continuation after merged PR #162
 
@@ -42,7 +56,7 @@ must be read at their recorded commit, tree, artifact and environment.
 | Source binding | a Lean source candidate re-derived byte-for-byte from the original request and receipt bytes | `proof/*_emit.py` and `proof/control_source_check.py` |
 | Instance replay | the pinned Lean v4.34.0 compiler elaborates the candidate; `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`; live-test semantic mutations fail at the family's targeted proof obligation | `verification/research/test_application_*_live_lean.py`, `scripts/end_to_end.py --lean` (positive compilation and axiom audit) |
 | Exact-head CI | GitHub workflows on one commit; results never transfer to a later commit | pull requests #115 and #117 |
-| Release | the owner-dispatched release workflow and its gate, under the owner-engineering policy | 0.2.0, see [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md) |
+| Release | the owner-dispatched release workflow and its gate, under the owner-engineering policy | 0.2.0, see [`RELEASE_ACCEPTANCE_0_2_0.md`](RELEASE_ACCEPTANCE_0_2_0.md) |
 | Independent acceptance, empirical identification | outside this work | independent review only |
 
 <a id="built-so-far"></a>

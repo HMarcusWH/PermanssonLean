@@ -2,6 +2,13 @@
 
 [Current documentation](README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Earlier-paper concordance](EARLIER_PAPER_CONCORDANCE.md) · [Verification](VERIFICATION.md)
 
+**Edition route.** This page preserves the November edition and its later
+annotated reading routes. For the integrated release, use
+[paper v2.1.0](../../paper2/v2.1.0/README.md),
+[reference v2.1.0](../reference/v2.1.0/README.md) and
+[the current formalization scope](../CURRENT_FORMALIZATION_MAP.md). Historical
+counts, case decisions and source pins below retain their original meaning.
+
 This ledger preserves the November source-relative obligations retained by **Section 31 and Appendix P of the reviewed manuscript v2.0.1**. It is bound to mathematical source `c5a36cd6189e2a249d5f4bc11f31698917dc8b10` and the documentation baseline `f0dee1c11a20f96c9a11b380e942b9252e6ebe44`. The [publication manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json) identifies the exact manuscript bytes.
 
 The entries distinguish the scope stated in the paper from the separate evidence or stronger object still requiring reconciliation. They do not assert that a named source file is absent. Existing selected-scope reviews can report a theorem or local receipt present while the corresponding historical criterion, source-to-paper reconciliation or independent acceptance remains outstanding.

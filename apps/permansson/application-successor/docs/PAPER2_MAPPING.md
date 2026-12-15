@@ -2,6 +2,15 @@
 
 [Application documentation](README.md) · [Capabilities](CAPABILITY_SCOPES.md) · [Evidence fields](EVIDENCE_AND_RECEIPTS.md)
 
+For the consolidated author edition, start at the
+[v2.1.0 publication hub](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/README.md) and
+[v2.1.0 reference guide](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/reference/v2.1.0/README.md).
+The 26-profile table below is preserved as the explicit v2.0.1 correspondence;
+its section numbers and historical review scope are not silently reassigned.
+The native 0.3.0 interface and its release matrix are documented in
+[UNIFIED_INTEGRATION_V2.md](UNIFIED_INTEGRATION_V2.md) and
+[RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md).
+
 The reviewed manuscript **Permansson Regimes: Structure, Intervention, and
 Computation Beyond Equilibrium**, v2.0.1 (20 November 2026), explains the
 mathematics behind the finite computation and reflection routes. Use the

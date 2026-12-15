@@ -16,6 +16,11 @@ connects its source, installed and host-evidence lanes. The separately
 can satisfy a candidate qualification condition with exact real observations
 and independent review. It does not populate the production admission registry.
 
+The native 0.3.0 software release covers the single-worker interface. It does
+not populate this external-provider admission registry or promote any
+aggregate-process claim. The [release procedure](RELEASE_ACCEPTANCE.md) and
+this provider qualification contract remain distinct.
+
 ## Executed stage graph
 
 The registered profiles are `encabulator-v2-i64`, `encabulator-v2-i128`,

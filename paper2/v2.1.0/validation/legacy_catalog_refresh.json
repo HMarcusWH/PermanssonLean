@@ -1,0 +1,81 @@
+{
+  "format": "Permansson.LegacyPublicationCatalogRefresh.v2.1.0",
+  "date": "2026-12-15",
+  "reason": "Current application release-acceptance documentation changed; the legacy candidate source catalog follows current linked source bytes.",
+  "refresh_scope": "GENERATED_SOURCE_METADATA_ONLY",
+  "changed_files": [
+    {
+      "path": "paper2/next-edition-candidate/indices/source_crosswalk.json",
+      "before_sha256": "3edbcd1efa2bfbb68a0c0d8d1535b245ae13c5cc015a9901a59cfef5cf33ab54",
+      "after_sha256": "23a71d009a5091b5823cbc074a150c36a2f7f4999abcae81f3f5dce06782e432"
+    },
+    {
+      "path": "docs/reference/next-edition-candidate/source_catalog.json",
+      "before_sha256": "f5248a26ae01a9140d5f9e90af6d3bd4f0275fc52016333734720e4604f18b10",
+      "after_sha256": "32025db48e0b5214eaa620ab633e2627124aede1c6aeb7aad94ba7221d6ca1ff"
+    },
+    {
+      "path": "research/post_v201/unified_integration/publication_candidate.v2.json",
+      "before_sha256": "c6477d6935d0f09ab617c1e0981f75c1617b03fb0004d0def2c4fc31833d2a71",
+      "after_sha256": "53afb461d85493662f1f3f538418aef65bd12c5799becfac70a73a6b793a6935"
+    }
+  ],
+  "source_route_delta": [
+    {
+      "field": "source_routes",
+      "index": 301,
+      "before": {
+        "source_path": "apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md",
+        "source_name": "successor-finite-numeric.v1",
+        "source_sha256": "b1e156c3cfee472e233519c146081bf661208ba754a3a68e6276a9009e2810e6",
+        "manuscript_file": "sections/C29.tex",
+        "manuscript_line": 76,
+        "nearest_preceding_label": "tab:profiles",
+        "source_role": "RETAINED_HISTORICAL_ROUTE",
+        "literal_source_name_found": true,
+        "full_type_execution": "SEPARATE_KERNEL_RECEIPT_REQUIRED",
+        "semantic_equivalence_certified": false
+      },
+      "after": {
+        "source_path": "apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md",
+        "source_name": "successor-finite-numeric.v1",
+        "source_sha256": "007b9fcf8b38006b613dd23f2907adaab88e1dd55e0f34412379facd0f67a65e",
+        "manuscript_file": "sections/C29.tex",
+        "manuscript_line": 76,
+        "nearest_preceding_label": "tab:profiles",
+        "source_role": "RETAINED_HISTORICAL_ROUTE",
+        "literal_source_name_found": true,
+        "full_type_execution": "SEPARATE_KERNEL_RECEIPT_REQUIRED",
+        "semantic_equivalence_certified": false
+      }
+    }
+  ],
+  "legacy_artifacts_unchanged": [
+    {
+      "path": "paper2/next-edition-candidate/Permansson_Unified_Integration_Manuscript_Candidate_2026-12-09.pdf",
+      "sha256": "9cd2aeafc633a040f0fe930835e8d7837d92ecfc8b25edc63864c13a779368f5",
+      "bytes": 1705817,
+      "page_count": 243
+    },
+    {
+      "path": "docs/reference/next-edition-candidate/Permansson_Unified_Integration_Reference_Candidate_2026-12-09.pdf",
+      "sha256": "40ed89c480879a7f0685719b79595ea56ea5c7dace17961026b7cb28f645e7d2",
+      "bytes": 726824,
+      "page_count": 205
+    }
+  ],
+  "all_candidate_rendered_inputs_unchanged": true,
+  "legacy_statement_index_unchanged": true,
+  "legacy_validation_receipts_unchanged": true,
+  "new_legacy_document_builds_performed": 0,
+  "legacy_executed_checks_unchanged": true,
+  "publication_approved": false,
+  "independent_review_completed": false,
+  "historical_case_status_unchanged": true,
+  "novelty_status_unchanged": true,
+  "verification_commands": [
+    "python3 -B -m verification.research.next_edition_concordance",
+    "python3 -B paper2/next-edition-candidate/update_manifest.py"
+  ],
+  "compatibility_note": "Current release-acceptance documentation explicitly retains the historical successor-finite-numeric.v1 identifier and links its preserved 0.2.0 record. The final source-route delta is the file digest only."
+}

@@ -1,0 +1,99 @@
+\section{Frozen occupation properties and original-margin robustness}\label{sec:C15}
+
+An invariant-law perturbation theorem becomes a theorem about constitution only after the invariant-law output has been identified with the declared property of each actual process. Four processes are involved: the baseline $M$, its admitted intervention $M^J$, the approximate baseline $\widetilde M$, and its admitted intervention $\widetilde M^{\widetilde J}$. The observable, descriptor and comparison domain remain fixed while their laws change.
+
+\subsection{A property defined before the kernels are compared}\label{C15:frozenproperty}
+
+Fix a measurable descriptor $h:Y\to H$ and define its empirical law by
+\begin{equation}\label{eq:C15:empirical}
+ \widehat\nu_n(w)=\frac1{n+1}\sum_{t=0}^{n}\delta_{h(w_t)}.
+\end{equation}
+Choose an admissible fallback law $\nu_*$ in advance. Use a complete separable metric on the declared probability-law space, equip it with its Borel sigma-algebra, and require each empirical-law map $w\mapsto\widehat\nu_n(w)$ to be measurable into that space. Define the global occupation selector
+\begin{equation}\label{eq:C15:selector}
+ L_h(w)=
+ \begin{cases}
+  \lim_n\widehat\nu_n(w),&\text{if the limit exists in the declared topology},\\
+  \nu_*,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The set of convergent sequences is measurable, and the measurable limit construction makes $L_h$ a measurable probability-valued map. For a bounded continuous real-valued functional $\Phi$ on that law space, put
+\begin{equation}\label{eq:C15:property}
+ \psi(\Lambda)=\int\Phi(L_h(w))\,\Lambda(\dd w).
+\end{equation}
+There is no kernel argument in this definition. A different fallback for each model would define different global observables, even when those fallbacks happen to be unused almost surely in a particular example.
+
+\begin{lemma}[Occupation factorization]\label{lem:C15:factor}
+If $\widehat\nu_n\to\nu$ almost surely under an actual path law $\Lambda$, then $L_h=\nu$ almost surely and $\psi(\Lambda)=\Phi(\nu)$.
+\end{lemma}
+
+\begin{proof}
+On the full-measure convergence event, uniqueness of the limit identifies the first branch of \eqref{eq:C15:selector} with $\nu$. The bounded measurable integrand in \eqref{eq:C15:property} is therefore almost surely the constant $\Phi(\nu)$.
+\end{proof}
+
+The source constructs several precise realizations of this principle. Their topologies and assumptions are substantive, rather than interchangeable implementations. \src{PermanssonResearch/Perturbation/FiniteOccupationProperty.lean}{property_factor_unique_class} \src{PermanssonResearch/Perturbation/FirstMomentOccupationProperty.lean}{property_factor_of_ae_empirical_limit}.
+
+\subsection{Finite and regenerative process profiles}\label{C15:profiles}
+
+On a finite state space, a chain with one closed recurrent class has almost-sure empirical occupation convergence to that class's invariant law from every initial state. Periodicity is allowed: one-step marginal convergence is unnecessary for the empirical average. With a genuine metric on the finite state space, a strict global contraction implies uniqueness of the recurrent class, since two closed classes would carry two distinct invariant laws. A pseudometric that identifies distinct states would not support that separation argument. The finite source first proves these process facts and then applies Lemma~\ref{lem:C15:factor} to the actual typed canonical path law. Explicit unique-class data can be used when contraction is not the method by which uniqueness was established. \src{PermanssonResearch/Perturbation/FiniteOccupationFactorization.lean}{recurrentClass_unique_of_contraction}.
+
+A regenerative profile on a standard Borel state space supplies a Markov residual kernel $R$, a seed probability law $\xi$ and $r\in[0,1)$ satisfying the literal row identity
+\begin{equation}\label{eq:C15:mixture}
+ K(y,\cdot)=(1-r)\xi+rR(y,\cdot).
+\end{equation}
+Its invariant law is explicitly constructed as
+\begin{equation}\label{eq:C15:stationary}
+ \pi=(1-r)\sum_{n=0}^{\infty}r^n\xi R^n.
+\end{equation}
+The sum has total mass one. Multiplying by $K$ splits off the seed term and shifts the remaining series, proving $\pi K=\pi$. This construction does not require the approximate kernel to satisfy a metric contraction. Regeneration itself supplies the invariant law and the relevant occupation theorem. \src{PermanssonResearch/Perturbation/RegenerativeData.lean}{Data.stationary_invariant}.
+
+For the scalar and compact weak-topology source profiles, take separable Borel metric state and descriptor spaces, assume the state space is standard Borel, and require $h$ to be continuous. For bounded continuous descriptor-law functionals on a noncompact space, one may then define the scalar observable directly by the limit of $\Phi(\widehat\nu_n)$, with the fixed fallback $\Phi(\nu_*)$ on nonconvergent scalar sequences. The source proves measurability and boundedness of this scalar selector and identifies its value when descriptor empirical laws converge weakly. This route is a scalar limit construction; it does not assert a globally defined law-valued weak limit merely from convergence of one functional. \src{PermanssonResearch/Perturbation/RegenerativeOccupationProperty.lean}{property_factor_regenerative}.
+
+When $H$ is compact metric and $h$ is continuous, the weak probability-law space supports the literal law-valued selector \eqref{eq:C15:selector}. The regenerative empirical theorem gives $\widehat\nu_n\Rightarrow h_\push\pi$ almost surely from each initial law, so \eqref{eq:C15:property} factors as $\Phi(h_\push\pi)$. On a convergent path the scalar selector and this functional of the law selector agree. Their definitions on exceptional nonconvergent paths need not be identical. \src{PermanssonResearch/Perturbation/RegenerativeCompactOccupation.lean}{numericLimit_eq_functional_lawLimit}.
+
+For unbounded descriptors, the first-moment profile assumes a complete separable Borel metric descriptor space and the explicit regenerative reward condition
+\begin{equation}\label{eq:C15:reward}
+ \sum_{n\ge0}r^n\int d_H(h(y),h_*)\,(\xi R^n)(\dd y)<\infty.
+\end{equation}
+Tonelli identifies this condition, up to the positive factor $1-r$, with integrability of $d_H(h,h_*)$ under \eqref{eq:C15:stationary}. The actual regenerative process then satisfies empirical convergence in $\mathcal P_1(H)$ with its $\Wone$ metric, not only weak convergence. Its global selector and fallback are in that first-moment space. The source proves convergence by countable quantization-cell averages together with average quantization-error control. The first finite segment before regeneration has no asymptotic weight; no finite moment of an arbitrary initial law is needed for the eventual empirical conclusion. \src{PermanssonResearch/MultipleLimit/RegenerativeFirstMomentOccupation.lean}{canonical_descriptor_empirical_tendsto}.
+
+For metric comparison of the state invariant laws, a separate state reward condition is used:
+\[
+ \sum_{n\ge0}r^n\int d_Y(y,y_*)\,(\xi R^n)(\dd y)<\infty.
+\]
+The descriptor reward and state reward are stated for each of the four processes. A Lipschitz descriptor can relate the two, but the formal theorem records the budgets explicitly rather than silently deriving one from an unspecified moment hypothesis. \src{PermanssonResearch/Perturbation/RegenerativeFirstMomentFactorization.lean}{StateBudget} \src{PermanssonResearch/Perturbation/RegenerativeFirstMomentFactorization.lean}{DescriptorBudget}.
+
+\subsection{The four identities and their consequence}\label{C15:four}
+
+Let $\pi_0,\pi_J,\widetilde\pi_0,\widetilde\pi_J$ be the appropriate constructed or otherwise certified invariant laws. A complete process-level bridge consists of
+\begin{align}
+ \psi(\Prob_y^{M})&=\Phi(h_\push\pi_0),&
+ \psi(\Prob_y^{M^J})&=\Phi(h_\push\pi_J),\label{eq:C15:foura}\\
+ \psi(\Prob_y^{\widetilde M})&=\Phi(h_\push\widetilde\pi_0),&
+ \psi(\Prob_y^{\widetilde M^{\widetilde J}})&=\Phi(h_\push\widetilde\pi_J)
+ \label{eq:C15:fourb}
+\end{align}
+for every $y\in B_1$. The finite, scalar regenerative, compact regenerative and first-moment regenerative modules each prove the corresponding four actual identities from their process assumptions. They identify the typed model's canonical law with the canonical law of its induced kernel before applying the occupation theorem. An abstract invariant-law tuple alone would not justify these equalities. \src{PermanssonResearch/Perturbation/FiniteOccupationFactorization.lean}{four_actual_factorizations} \src{PermanssonResearch/Perturbation/RegenerativeOccupationFactorization.lean}{four_actual_factorizations} \src{PermanssonResearch/Perturbation/RegenerativeCompactFactorization.lean}{four_actual_factorizations} \src{PermanssonResearch/Perturbation/RegenerativeFirstMomentFactorization.lean}{four_actual_factorizations}.
+
+\begin{theorem}[Occupation-margin robustness]\label{thm:C15:margin}
+Work on separable Borel metric state and descriptor spaces. Assume the four factorizations \eqref{eq:C15:foura}--\eqref{eq:C15:fourb}, the same nonempty comparison-start set in both models, and a common $L_h$-Lipschitz descriptor. Suppose $\Phi$ has Lipschitz constant $L_\Phi\ge0$ for descriptor-law $\Wone$, the two reference kernels contract with factors $\rho_0,\rho_J\in[0,1)$, the actual baseline and treated row defects satisfy the dual bounds \eqref{eq:C14:dual} with constants $\delta_0,\delta_J$, and all four invariant laws have finite first moments. Then the original margins satisfy
+\begin{equation}\label{eq:C15:margin}
+ |\widetilde\kappa-\kappa|
+ \le L_\Phi L_h
+ \left(\frac{\delta_0}{1-\rho_0}+
+       \frac{\delta_J}{1-\rho_J}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply \eqref{eq:C14:invariantperturb} separately to the baseline and treated pairs. Pushing any coupling through $(h,h)$ multiplies its cost by at most $L_h$, and applying $\Phi$ multiplies the resulting descriptor-law distance by at most $L_\Phi$. The four identities turn these invariant-law estimates into errors for the actual common path-law property. The reverse triangle inequality bounds the pointwise effect discrepancy by their sum; taking infima over the unchanged comparison set proves \eqref{eq:C15:margin}.
+\end{proof}
+
+The regenerative version constructs all four invariant laws using \eqref{eq:C15:stationary} and establishes all four factorizations from actual empirical convergence. Only the two reference kernels require strict contraction in that theorem. The finite primitive protocol can instead derive the two row defects and the two contraction factors from the sequential primitive bounds of Sections~\ref{sec:C12}--\ref{sec:C14}, provided its occupation factorization data are also supplied. \src{PermanssonResearch/Perturbation/RegenerativeFirstMomentFactorization.lean}{generated_occupationMargin_robust} \src{PermanssonResearch/Perturbation/FiniteMetricProtocol.lean}{MetricProtocolBounds.original_occupationMargin}.
+
+If the right side of \eqref{eq:C15:margin} is strictly less than $\kappa$, the approximate original margin is positive. This recovers the two-sided perturbation principle and strict robust-constitution conclusion of the earlier paper. Exact GR, confirmatory nondegeneracy and relevance grounding still enter through their independent definitions; a positive numerical margin does not prove these gates.
+
+\subsection{Necessary distinctions}\label{C15:boundaries}
+
+All four outputs are necessary for a general margin calculation. Keeping $v_0,v_J,\widetilde v_0$ fixed while changing $\widetilde v_J$ can change the approximate effect arbitrarily. For example, the first three values $(0,1,0)$ are compatible with approximate treated output zero or one, giving approximate margins zero or one. This is a structural impossibility of a universal three-output formula. \src{PermanssonResearch/Perturbation/A04FourOutputNecessityCountermodel.lean}{no_general_three_output_margin_formula}.
+
+Stationary mass in a region is also different from survival forever in it. The source independent-refresh chain has each row $(99/100,1/100)$. Its invariant mass and almost-sure occupation fraction in the safe singleton $\{0\}$ are $99/100$, while survival for $n$ transitions from $0$ is $(99/100)^n$ and survival forever is zero. A trajectory may leave and return while retaining a positive long-run occupation frequency. \src{PermanssonResearch/Perturbation/A05SurvivalOccupationCountermodel.lean}{cannot_replace_full_path_survival_by_stationary_mass}. Finally, convergence of the marginal laws $\mu K^n$ does not by itself establish the almost-sure empirical premise used in Lemma~\ref{lem:C15:factor}. The finite-class and regenerative proofs supply that additional process argument explicitly.

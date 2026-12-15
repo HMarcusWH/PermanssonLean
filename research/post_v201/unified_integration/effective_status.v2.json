@@ -654,7 +654,7 @@
       "id": "I20",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Twenty opt-in native profiles and forty-seven literal fixtures integrated; active legacy registry and version unchanged.",
+      "scope": "Twenty native profiles, thirty profile/mode pairs and forty-seven literal fixtures are exposed by application 0.3.0 and permansson-native. The legacy 26-profile interface and V2 wire authority fields are preserved. The separate native engineering release policy requires actual installed qualification and owner-dispatched publication; this portfolio source ledger does not supply either.",
       "source_paths": [
         "apps/permansson/application-successor/src/permansson_app/candidate_registry_v2.py",
         "apps/permansson/application-successor/src/permansson_app/candidate_reports_v2.py",
@@ -666,7 +666,8 @@
         "apps/permansson/application-successor/tests/test_inventory.py",
         "apps/permansson/application-successor/tests/test_packaging_metadata.py",
         "apps/permansson/application-successor/tests/test_successor_dispatch_v2.py",
-        "apps/permansson/application-successor/tests/test_successor_examples_v2.py"
+        "apps/permansson/application-successor/tests/test_successor_examples_v2.py",
+        "verification/application_successor/native_release_policy.v1.json"
       ],
       "title": "Unified successor candidate registry, dispatch and reports"
     },
@@ -690,10 +691,13 @@
       "id": "I21",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Offline two-interpreter, wheel/sdist-route qualification and literal receiving proof runner implemented; full source-bound observation required.",
+      "scope": "Versioned native 0.3.0 qualification checks both Python minors and both distribution routes, the full application method inventory and literal examples. Detached receiving-proof observations remain separate from software publication. The historical v2 qualifier retains its exact 0.2.0 metadata pins and rejects new metadata rather than rewriting the old contract.",
       "source_paths": [
         "research/post_v201/unified_integration/artifact_scope.v2.json",
         "research/post_v201/unified_integration/platform_matrix.v2.json",
+        "verification/application_successor/native_installed_qualification.py",
+        "verification/application_successor/native_release_gate.py",
+        "verification/research/test_native_application_release.py",
         "verification/research/test_unified_installed_qualification.py",
         "verification/research/unified_installed_qualification.py"
       ],
@@ -764,13 +768,15 @@
       "id": "I23",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Inactive workflow/release transition policy and authenticated artifact binding implemented; no workflow activation.",
+      "scope": "The full-portfolio workflow/release candidate remains inactive. The native application has a separate owner-engineering policy v3 transition for the existing manual release workflow, retaining the 26-workflow set, required contexts and sole publisher. Source preparation is not a dispatched release or full-portfolio activation.",
       "source_paths": [
+        "docs/operations/ARCHIVE_SUCCESSOR_CONTRACT_V3.md",
         "docs/operations/UNIFIED_REPLAY_BUDGET_V2.md",
         "docs/operations/unified_release_policy_candidate_v2.md",
         "docs/operations/unified_workflow_candidate/manifest.json",
         "docs/operations/unified_workflow_candidate/qualification.yml",
         "research/post_v201/unified_integration/release_policy_candidate.v2.json",
+        "verification/research/archive_successor_policy_v3.json",
         "verification/research/test_unified_policy_transition_v2.py",
         "verification/research/test_unified_replay_budget_v2.py",
         "verification/research/unified_replay_budget_v2.py"
@@ -884,15 +890,18 @@
       "id": "I26",
       "independent_acceptance": false,
       "optional_research": false,
-      "scope": "Full next-edition manuscript and reference guide, concordance, numeric companions and separate candidate publication manifest implemented.",
+      "scope": "Versioned author manuscript and reference guide 2.1.0, concordance, numerical companions, repeat-build and PDF inspection evidence are prepared separately from publication delivery. The earlier next-edition candidate and historical manuscript bodies retain their original bytes; neither edition supplies independent scholarly acceptance.",
       "source_paths": [
         "docs/operations/PUBLICATION_SEMANTIC_REVIEW_V2.md",
         "docs/reference/next-edition-candidate/README.md",
         "docs/reference/next-edition-candidate/source_catalog.json",
+        "docs/reference/v2.1.0/README.md",
         "paper2/next-edition-candidate/appendices/compatibility.tex",
         "paper2/next-edition-candidate/indices/source_crosswalk.json",
         "paper2/next-edition-candidate/indices/statement_index.json",
         "paper2/next-edition-candidate/main.tex",
+        "paper2/v2.1.0/README.md",
+        "paper2/v2.1.0/publication_manifest.json",
         "research/post_v201/unified_integration/publication_candidate.v2.json",
         "verification/research/test_next_edition_concordance.py",
         "verification/research/test_publication_semantic_review_v2.py"

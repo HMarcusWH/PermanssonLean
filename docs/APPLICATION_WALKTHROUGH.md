@@ -1,15 +1,40 @@
-# Run and replay the unified application candidate
+# Run and replay the unified application
 
-[Documentation index](README.md) · [Application boundary](APPLICATION_BOUNDARY.md) · [Candidate profiles](UNIFIED_INTEGRATION.md#select-a-candidate-profile) · [Proof guide](PROOF_GUIDE.md#trace-a-calculation-to-the-theorem)
+[Documentation index](README.md) · [Application boundary](APPLICATION_BOUNDARY.md) · [Unified profiles](UNIFIED_INTEGRATION.md#select-a-candidate-profile) · [Proof guide](PROOF_GUIDE.md#trace-a-calculation-to-the-theorem)
 
 Does an intervention still change the outcome when the model is perturbed?
 This example answers two versions of that question using the same four models.
 The discrete calculation scores paths that stay inside a region. The clock
 calculation scores presence in that region at time one. Each has its own bound.
 
-This walkthrough uses the **opt-in V2 module in a source checkout**. For the
-published 26-profile numeric CLI, follow the [0.2.0 installation and examples](../apps/permansson/application-successor/README.md).
+The 0.3.0 package exposes this V2 request interface as **`permansson-native`**.
+The worked example below also runs directly from a source checkout. Follow the
+[installation guide](../apps/permansson/application-successor/README.md) to select
+and verify a published package; a prepared 0.3.0 source is not itself a published
+asset. The established `permansson-app` commands retain their 26-profile interface.
 For a report against the draft Application Standard, use the [report validator](../application/README.md).
+
+## Use an installed package
+
+In the environment containing a verified 0.3.0 installation, list or run the
+packaged examples without setting `PYTHONPATH`:
+
+```bash
+python -B -m permansson_app.successor_examples_v2 --list
+examples_work=$(mktemp -d)
+python -B -m permansson_app.successor_examples_v2 --all --output "$examples_work/all"
+```
+
+For a saved request, choose new output paths whose parent directory already exists:
+
+```bash
+permansson-native request.json receipt.json
+permansson-native request.json checked.json --verify receipt.json
+```
+
+The second command recomputes and compares the receipt. It does not install a
+compiler or claim a theorem run. The module name `successor_candidate_v2` and
+the V2 wire identifiers remain valid compatibility names for the same interface.
 
 ## Run the example collection
 
@@ -32,8 +57,12 @@ case/all requires it. Requests, receipts and independent checked receipts are
 retained, with `.lean` files for receiving-source cases. `summary.json` appears
 only after all selected cases agree; failed attempts can retain diagnostics.
 The summary keeps `lean_execution=NOT_EXECUTED`, `installed_qualification=false`
-and `release_authorized=false`. Follow the [compiler and installed-artifact
-handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md) for those separate checks.
+and `release_authorized=false`. These are conservative fields in a request-level
+report, including when a qualified package produced it. The separate
+[native release manifest and installed qualification](VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release)
+identify the artifact and software checks. A claimed receiving execution needs
+its own compiler receipt; running the examples does not authorize their own
+release or change `NOT_EXECUTED` into a theorem result.
 The [application guide](../apps/permansson/application-successor/docs/UNIFIED_INTEGRATION_V2.md)
 defines the outputs and the [offline guide](../tools/offline_evaluation/README.md)
 describes delivery from qualified artifacts.
@@ -120,15 +149,16 @@ approximate and approximate-intervention models. It reports
 `cross_property_transport=NOT_ASSERTED` because the two properties are evaluated
 separately. The combined receipt keeps `ENCLOSURE_ONLY` and `NOT_EXECUTED`
 for the interval and Lean execution fields. All [authority flags](../apps/permansson/application-successor/src/permansson_app/candidate_reports_v2.py)
-stay false. Reproducing a calculation leaves source authentication, empirical
-identification, independent acceptance, production qualification and release
-approval open.
+stay false. A calculation receipt records the calculation. Source authentication,
+installed qualification and release identity come from their separate records;
+empirical identification and independent scientific acceptance remain separate
+questions.
 
 ## 4. Check the request binding
 
 Keep the original request bytes. Even a trailing newline changes
 `request_bytes_sha256` while preserving `request_semantic_sha256`.
-The candidate should exit with status 1 when you replay the changed request.
+The interface should exit with status 1 when you replay the changed request.
 The command below checks for the expected mismatch and verifies that the
 failed run leaves no new receipt.
 
@@ -166,13 +196,14 @@ PY
 Expect `GENERATED_ONLY NOT_EXECUTED`. Inspect `checked_graph` in
 `Composition.lean` for the conjunction of the two guarantees.
 See the [research build guide](RESEARCH_BUILD.md) for the pinned Lean environment
-and the [integration handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md)
-for the separate execution and installed-artifact checks.
+and [native release qualification](VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release)
+for the separate execution and installed-artifact checks. Full portfolio
+qualification retains its own [advanced handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md).
 
 ## Troubleshooting
 
 - **Platform refusal.** Check the [worker prerequisites](../apps/permansson/application-successor/src/permansson_app/single_worker.py)
-  and whether your host permits the process restrictions. The candidate uses one bounded worker and disables external executable providers.
+  and whether your host permits the process restrictions. The native interface uses one bounded worker and disables external executable providers.
 - **Existing output.** Repeat step 1 with a fresh temporary directory. The module refuses to overwrite a receipt.
 - **Input rejection.** Use a regular file, UTF-8 without a BOM, unique keys and exact rational strings where required. The [reader](../apps/permansson/application-successor/src/permansson_app/strict_json.py) rejects JSON floats. The request limit is 128 KiB.
 - **Output limit.** The [entry point](../apps/permansson/application-successor/src/permansson_app/successor_candidate_v2.py)

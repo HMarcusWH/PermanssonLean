@@ -1,2 +1,2 @@
-"""Reconstructed v3 numeric adapter; no Lean or empirical certification."""
-__version__ = "0.2.0"
+"""Permansson native application; source generation does not imply compiler execution."""
+__version__ = "0.3.0"

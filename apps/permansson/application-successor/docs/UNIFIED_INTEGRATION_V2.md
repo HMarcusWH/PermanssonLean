@@ -1,15 +1,17 @@
-# Unified integration candidate
+# Native application interface (V2 wire format)
 
 [Application guide index](README.md) · [Examples and limits](EXAMPLES_AND_LIMITS.md)
 · [Reviewer guide](REVIEWER_GUIDE.md)
 
-The December candidate has its own module entry point and
-[versioned registry](../src/permansson_app/data/successor_candidate_registry.v2.json).
-The merged [PR #162](https://github.com/HMarcusWH/PermanssonLean/pull/162)
-adds an executable catalogue runner. The published 0.2.0 wheel and its
-[26-profile numeric contract](CAPABILITY_SCOPES.md) retain their November scope.
+The native 0.3.0 software release uses the existing
+[versioned V2 registry](../src/permansson_app/data/successor_candidate_registry.v2.json)
+and unchanged request/receipt formats. The installed `permansson-native`
+command aliases `python -m permansson_app.successor_candidate_v2`. The original
+0.2.0 release retains its [26-profile historical contract](RELEASE_ACCEPTANCE_0_2_0.md).
+See [native release qualification](RELEASE_ACCEPTANCE.md) for the exact artifact
+and platform evidence required for 0.3.0 publication.
 
-The candidate catalogue contains **20 profiles and 47 complete literal examples**,
+The native catalogue contains **20 profiles and 47 complete literal examples**,
 including finite-law correspondence, observation histories, identification,
 full state-marked R6 transport, full-domain common-clock R7 enclosures, and a
 registered composition of their actual guarantees. The composed numerical
@@ -37,19 +39,18 @@ python -m pip install './apps/permansson/application-successor[full-schema]'
 python -B -c 'import permansson_app; print(permansson_app.__file__)'
 ```
 
-This installs the selected checkout. Its source metadata still reads 0.2.0;
-that version string does not identify it as the published November wheel.
-Record the checkout's commit and tree when reporting source results.
+This installs the selected 0.3.0 source checkout. Record its commit and tree;
+the version string alone does not identify a published release. The native
+release procedure builds final 0.3.0 metadata directly, then checks two actual
+interpreters and both installed routes.
 
-The separate installed-qualification procedure builds a development overlay
-with version `0.3.0.dev20261209+g<full-source-head>`. To inspect that candidate,
-install the exact wheel from its checked artifact inventory into a clean
-environment, using the matching hash-locked dependency set, then run the
-commands below with that environment's Python. Its qualification record must
-name the same source, wheel, sdist and interpreter; a source installation or
-an ordinary example run does not supply that record. Follow the
-[current operator handoff](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
-for the complete source-freeze and installed-artifact procedure.
+The earlier December V2 full portfolio candidate procedure remains available
+at its exact historical source. Its `0.3.0.dev20261209+g<full-source-head>`
+overlay and qualification claims have not been relabeled as the final release.
+The [current native release procedure](RELEASE_ACCEPTANCE.md) is the routine
+route for building and checking final 0.3.0 software. The
+[operator handoff](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
+retains the broader source-freeze and portfolio evidence obligations.
 
 ## List or replay the packaged examples
 
@@ -98,8 +99,8 @@ combinations fail before dispatch. The direct entry point writes a receipt
 file at a fresh output path; `--verify` checks a previous receipt:
 
 ```bash
-python -B -m permansson_app.successor_candidate_v2 request.json receipt.json
-python -B -m permansson_app.successor_candidate_v2 request.json checked.json --verify receipt.json
+permansson-native request.json receipt.json
+permansson-native request.json checked.json --verify receipt.json
 ```
 
 Use the exact V2 request format. The earlier
@@ -175,3 +176,11 @@ The original December 9 plan and workorders are preserved without byte changes
 in `research/post_v201/unified_integration/`. That directory also contains
 the source census, provider ownership, historical case dossier, candidate
 platform/artifact policies, and the explicit unresolved release conditions.
+
+The native software release manifest authenticates the selected installed
+platform matrix. V2 request/receipt authority flags stay conservative because
+a receipt does not authenticate the distribution that produced it. A release
+does not turn a conditional result into an unconditional theorem, execute Lean
+implicitly or admit an external provider. Detached receiving observations can
+be produced after four-route agreement with the `receive` command documented
+in [RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md#detached-receiving-source-compilation).

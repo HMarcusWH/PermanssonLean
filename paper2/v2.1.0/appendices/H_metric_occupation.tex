@@ -1,0 +1,155 @@
+\section{Transport, completeness and occupation proofs}\label{app:H}
+
+\subsection{Finite transport separation}\label{H:finiteKR}
+
+Let $p_i,q_j$ be finite probability vectors and $d_{ij}$ the given pseudometric costs. A transport plan is a nonnegative matrix $g_{ij}$ with row sums $p_i$ and column sums $q_j$. Finite convex separation implies that a plan with cost at most $c$ exists if
+\begin{equation}\label{eq:H:dualpotentials}
+ \sum_i a_ip_i+\sum_jb_jq_j\le c
+ \quad\text{whenever }a_i+b_j\le d_{ij}.
+\end{equation}
+To see the alternative, consider the finitely generated cone of triples consisting of row sums, column sums and an upper cost coordinate. If the prescribed triple $(p,q,c)$ lies outside it, a separating linear functional gives potentials and a cost coefficient that violate \eqref{eq:H:dualpotentials}. The feasibility of the product plan rules out a separator with zero cost coefficient; normalize the remaining coefficient to recover the displayed transport dual. The nonnegative cone is closed in this finite-dimensional construction.
+
+Every pair of feasible potentials is bounded above by one Lipschitz potential. Put
+\[
+ f(i)=\min_j\{d(i,j)-b_j\}.
+\]
+The constraints imply $a_i\le f(i)$, the diagonal gives $b_j\le-f(j)$, and the triangle inequality gives $|f(i)-f(k)|\le d(i,k)$. Hence
+\[
+ \sum_i a_ip_i+\sum_jb_jq_j
+ \le\sum_i f(i)p_i-\sum_jf(j)q_j\le c
+\]
+under the bounded-KR dual hypothesis. The resulting matrix gives the genuine measure $\gamma=\sum_{ij}g_{ij}\delta_{(i,j)}$. Its singleton marginals have the prescribed masses, so finite measure extensionality proves its exact marginals. This supplies both the finite coupling and its cost bound, including pseudometrics with zero distance between distinct points. \src{PermanssonResearch/Probability/FiniteTransportSeparation.lean}{exists_plan_of_dual} \src{PermanssonResearch/Probability/FiniteKantorovichDuality.lean}{envelope_lipschitz}.
+
+\begin{corollary}[Finite attainment as a mathematical consequence]\label{cor:H:finiteattainment}
+For a finite nonempty pseudometric space, both the primal minimum and the one-potential KR maximum are attained. For an optimal pair $(g,f)$ oriented so that $\sum_i f_i(p_i-q_i)=\Wone(p,q)$,
+\[
+ g_{ij}>0\quad\Longrightarrow\quad f_i-f_j=d_{ij}.
+\]
+\end{corollary}
+
+\begin{proof}
+The nonempty polytope of nonnegative matrices with the stated marginals is compact, so cost attains its minimum. Normalize $f$ by $f(i_0)=0$. The constraints $|f_i-f_j|\le d_{ij}$ define a nonempty closed set, and $|f_i|\le d(i,i_0)$ makes it bounded. It is compact in finite-dimensional Euclidean space, and the linear objective attains a maximum. The duality argument above equates these extrema. Their difference is
+$\sum_{ij}g_{ij}[d_{ij}-f_i+f_j]=0$.
+Each term is nonnegative, so a positive $g_{ij}$ forces its slack to vanish.
+\end{proof}
+
+This elementary compactness corollary concerns finite probability vectors. Its paper proof does not supply a missing named formal dual-attainment or complementary-equality witness in a different selected interface. Nor does it extend attainment to the general first-moment theorem, whose quantization argument proves equality of an infimum and a supremum. The review distinction between the available finite primal constructor and the stronger requested formal dual witness therefore remains explicit.
+
+\subsection{Quantization and lifting}\label{H:quantization}
+
+\begin{lemma}[Bounded finite Lipschitz extension]\label{lem:H:extension}
+Let $c_i$ be finitely many centers in a Borel pseudometric space, with a nonempty index set, and suppose $|f_i-f_j|\le d(c_i,c_j)$. Put $R_f=\sum_i|f_i|$ and
+\[
+ F(y)=\max\{-R_f,\min\{R_f,\min_i[d(y,c_i)+f_i]\}\}.
+\]
+Then $F$ is a bounded measurable one-Lipschitz function, $F(c_i)=f_i$, and for every measurable finite assignment $t(y)$,
+$|F(y)-f_{t(y)}|\le d(y,c_{t(y)})$.
+\end{lemma}
+
+\begin{proof}
+The triangle inequality proves that the finite infimum is one-Lipschitz. At $c_i$, its $i$th term is $f_i$, while the pairwise Lipschitz inequalities show no other term is smaller. Clipping is a one-Lipschitz real map and fixes each $f_i$ because $|f_i|\le R_f$. The final bound is the Lipschitz inequality between $y$ and its assigned center. Centers need not be distinct: the assumed inequalities force equal values at zero-distance centers.
+\end{proof}
+
+\src{PermanssonResearch/Probability/FiniteLipschitzExtension.lean}{extension_error}.
+
+Choose a dense sequence $y_0,y_1,\ldots$ in a separable pseudometric space, with the anchor first. Let $T_m(y)$ be a nearest point among $y_0,\ldots,y_m$, breaking ties by the smallest index. The finitely many distance comparisons make its cells measurable. Then
+\[
+ d(y,T_m(y))\longrightarrow0,\qquad
+ d(y,T_m(y))\le d(y,y_0).
+\]
+Consequently $e_m(\mu)=\int d(y,T_m(y))\,\mu(\dd y)\to0$ for each first-moment law. The deterministic map $(\id,T_m)$ is itself a coupling of $\mu$ and its quantization, with exactly this cost.
+
+Let $\mu_m=(T_m)_\push\mu$ and $\nu_m=(T_m)_\push\nu$. A one-Lipschitz function on the finite center set extends to the ambient space by a distance-envelope formula; clipping its extension to its finite range makes it bounded while preserving its center values and Lipschitz constant. Therefore a dual bound $\mathsf D(\mu,\nu)\le c$ gives
+\[
+ \mathsf D(\mu_m,\nu_m)\le c+e_m(\mu)+e_m(\nu).
+\]
+Choose a finite plan $g_{ij}$ with at most that cost. If $C_i$ is a quantization cell with positive $\mu$-mass, let $\mu_i$ be the normalized restriction of $\mu$ to $C_i$; similarly define $\nu_j$. Empty cells carry zero plan mass and may use arbitrary probability defaults. The lifted measure
+\begin{equation}\label{eq:H:lift}
+ \gamma_m=\sum_{ij}g_{ij}(\mu_i\otimes\nu_j)
+\end{equation}
+has first marginal $\sum_i\mu(C_i)\mu_i=\mu$ and second marginal $\nu$. Moreover,
+\[
+ d(x,y)\le d(x,y_i)+d(y_i,y_j)+d(y_j,y)
+ \quad(x\in C_i,y\in C_j).
+\]
+Integrating against \eqref{eq:H:lift} bounds its cost by
+$c+2e_m(\mu)+2e_m(\nu)$. The coupling is integrable by this finite bound. Letting $m\to\infty$ proves the reverse duality inequality. The product coupling already shows the class of integrable couplings is nonempty, because $d(x,y)\le d(x,y_0)+d(y,y_0)$. This completes Theorem~\ref{thm:C14:duality} without a compactness or optimal-plan assumption. \src{PermanssonResearch/Probability/FirstMomentKantorovichDuality.lean}{firstMoment_couplingW1_le_of_w1DualLE}.
+
+The normalized-cell step also has an exact identity at zero mass. Define $\mu_i=\mu|_{C_i}/\mu(C_i)$ when $\mu(C_i)>0$ and $\mu_i=\delta_{y_0}$ otherwise. In either case $\mu(C_i)\mu_i=\mu|_{C_i}$, and $\sum_i\mu|_{C_i}=\mu$. If a row-sum identity assigns zero mass to a cell, nonnegativity forces every plan weight in that row to be zero. Thus the fallback contributes no mass to the lift, and both marginal identities hold without assuming every cell is nonempty. \src{PermanssonResearch/Probability/FinitePartitionMeasure.lean}{cell_mass_smul} \src{PermanssonResearch/Probability/FinitePartitionMeasure.lean}{liftLaw_first}.
+
+\begin{proposition}[Finite-cell transport estimate]\label{prop:H:cells}
+Let $\mu,\nu\in\mathcal P_1(Y)$, let $T(y)=c_{t(y)}$ be a measurable finite quantizer, and let $C_i=t^{-1}\{i\}$. With $e_\mu=\int d(y,T(y))\,\mu(\dd y)$ and similarly $e_\nu$,
+\[
+ \Wone(\mu,\nu)\le e_\mu+e_\nu+
+ \sum_i d(c_i,y_0)|\mu(C_i)-\nu(C_i)|.
+\]
+\end{proposition}
+
+\begin{proof}
+For each bounded KR test, quantization changes its integral by at most the corresponding $e$ term. The difference of the two quantized integrals equals
+$\sum_i[f(c_i)-f(y_0)][\mu(C_i)-\nu(C_i)]$,
+since the cell masses on each side sum to one. Bound $|f(c_i)-f(y_0)|$ by $d(c_i,y_0)$ and take the dual supremum. The coefficients are finite and independent of the test.
+\end{proof}
+
+\src{PermanssonResearch/Probability/FiniteQuantizationBound.lean}{distance_le_quantization}.
+
+\begin{lemma}[Zero dual distance separates probability laws]\label{lem:H:separation}
+On a Borel metric space, $\mathsf D(\mu,\nu)\le0$ for two probability measures implies $\mu=\nu$, without a first-moment premise.
+\end{lemma}
+
+\begin{proof}
+Every bounded $L$-Lipschitz function becomes a KR test on division by $L+1$, so its integrals agree. For a closed nonempty set $C$, the bounded Lipschitz functions $f_n(y)=\max\{0,1-n\,d(y,C)\}$ decrease to $\ind{y\in C}$. Dominated convergence gives $\mu(C)=\nu(C)$. The empty set is immediate. Closed sets form a generating intersection-stable class containing the whole space, so equality extends to all Borel sets. The formal proof obtains the same conclusion through the bounded-Lipschitz characterization of weak convergence and uniqueness of limits.
+\end{proof}
+
+\src{PermanssonResearch/Probability/KRDualSeparation.lean}{measure_eq_of_w1DualLE_zero}.
+
+\subsection{Countable gluing and completeness}\label{H:completeness}
+
+Suppose adjacent laws $\mu_n,\mu_{n+1}\in\mathcal P_1(Y)$ have integrable couplings $\gamma_n$ whose costs $c_n$ are summable. On a complete separable Borel metric space, disintegrate each $\gamma_n$ with respect to its first marginal and use the resulting kernels to construct a countable path law. The coordinate variables $X_n$ then have marginal $\mu_n$ and adjacent pair law $\gamma_n$. Thus
+\[
+ \E\sum_{n\ge0}d(X_n,X_{n+1})=\sum_{n\ge0}c_n<\infty.
+\]
+The sum is finite almost surely, making $(X_n)$ Cauchy almost surely. Completeness supplies a limit $X_\infty$; choose a fixed point on the null exceptional set to obtain a measurable random variable. The triangle inequality gives
+\[
+ d(X_n,X_\infty)\le\sum_{k\ge n}d(X_k,X_{k+1}),
+ \qquad
+ \E d(X_n,X_\infty)\le\sum_{k\ge n}c_k.
+\]
+Also $\E d(X_\infty,y_0)\le\E d(X_0,y_0)+\sum c_k<\infty$. Hence the limit law $\nu$ belongs to $\mathcal P_1(Y)$, and the actual pair law of $(X_n,X_\infty)$ proves $\Wone(\mu_n,\nu)\le\sum_{k\ge n}c_k\to0$. The measurable-limit and integrated-tail steps apply to any measurable sequence with summable expected increments; countable gluing is how the coupling sequence is placed under that theorem. \src{PermanssonResearch/Probability/SummableStepLimit.lean}{integral_dist_limit_le}.
+
+For an arbitrary $\Wone$-Cauchy sequence choose a subsequence with successive distances less than $2^{-n-1}$ and couplings of cost less than $2^{-n}$. Such couplings exist by the definition of the infimum; no attained optimal plan is needed. The preceding construction gives a limit of the subsequence, and the Cauchy property gives convergence of the full sequence. \src{PermanssonResearch/Probability/GluedCouplingSequence.lean}{law} \src{PermanssonResearch/Probability/SummableTransportLimit.lean}{exists_limit_of_summable_couplings}.
+
+\subsection{The finite invariant constructor and stationary perturbation}\label{H:invariants}
+
+On a finite metric state space, probability vectors form a compact simplex. A Markov operator is continuous and preserves it. The source supplies an invariant constructor for strict dual contraction and proves equality of laws from a zero dual bound using separating finite tests. Alternatively, the complete-space argument of Theorem~\ref{thm:C14:invariant} applies because every finite law has a finite first moment. If two invariant laws $\pi,\nu$ existed, contraction would give $\Wone(\pi,\nu)\le\rho\Wone(\pi,\nu)$, forcing equality. Geometric convergence follows by induction. \src{PermanssonResearch/Perturbation/FiniteInvariantConstructor.lean}{exists_unique_invariant}.
+
+The more general invariant perturbation proof can be phrased wholly in dual bounds, without presupposing equality with a transport metric. Start with a finite dual bound $c_0$ between the supplied invariant laws. Invariance and a uniform row-defect bound imply a new bound $c_1=\rho c_0+\delta$. Iteration gives
+\[
+ c_n=\rho^nc_0+\delta\sum_{j=0}^{n-1}\rho^j
+ =\rho^nc_0+\frac{\delta(1-\rho^n)}{1-\rho}.
+\]
+For every bounded KR test its fixed integral difference is at most each $c_n$, and letting $n\to\infty$ proves the bound $\delta/(1-\rho)$. This is why a finite initial dual bound is an explicit premise in the abstract supplied-invariant theorem, and why first moments discharge it in the later genuine transport theorem.
+
+\subsection{Regenerative occupation and unbounded rewards}\label{H:regeneration}
+
+The mixture \eqref{eq:C15:mixture} can be realized using a fresh Bernoulli refresh decision at each step: a refresh draws from $\xi$, otherwise the residual kernel $R$ advances the state. Its geometric cycle length has mean $1/(1-r)$. A cycle starting from $\xi$ has expected absolute accumulated reward
+\[
+ \sum_{n\ge0}r^n\int |f(y)|\,(\xi R^n)(\dd y).
+\]
+The regenerative reward condition is exactly finiteness of this expression. The cycle strong law and the negligible terminal cycle give the actual time-average limit
+\[
+ \frac1{n+1}\sum_{t=0}^{n} f(Y_t)
+ \longrightarrow (1-r)\sum_{j\ge0}r^j\int f\,\dd(\xi R^j)
+ =\int f\,\dd\pi
+\]
+almost surely. The initial segment before the first refresh is finite almost surely and does not change the limit. The source also derives the requisite limits through explicit regenerative operator, renewal and initial-law-transfer modules; these are proofs about the canonical process associated with the mixture.
+
+For bounded functions, absolute cycle rewards are bounded by a constant times the cycle length and therefore integrable. A countable convergence-determining family of bounded descriptor tests yields weak empirical convergence. For first-moment convergence, use the finite quantizations of Section~\ref{H:quantization}. For each fixed quantizer, apply the regenerative average theorem to its finitely many cell indicators and to the integrable distance-to-quantization function. Take the intersection of these countably many full-measure events. Along a path in this intersection, the empirical law and the target law have quantized masses converging on every cell, while their average quantization error can be made arbitrarily small. A triangle inequality through the two quantized laws gives convergence in $\Wone$.
+
+This argument explains why weak convergence alone is insufficient. For example, $\nu_n=(1-1/n)\delta_0+(1/n)\delta_n$ converges weakly to $\delta_0$ on $\R$ while $\Wone(\nu_n,\delta_0)=1$. The moment condition controls precisely this possibility of mass escaping to large descriptor values. \src{PermanssonResearch/Probability/RegenerativeMomentCondition.lean}{integrable_law_of_rewardCondition} \src{PermanssonResearch/Probability/FirstMomentEmpiricalConvergence.lean}{empirical_tendsto_of_quantized_averages}.
+
+\subsection{Why the property is unchanged}\label{H:fixedproperty}
+
+For the law-valued selector, measurability follows from measurable empirical maps into the declared complete separable metric law space, the measurable convergence set and measurable limits. The first-moment source additionally proves that forgetting the first-moment structure gives a measurable probability-valued map for the original weak Borel sigma-algebra. Thus the resulting $\psi$ is a legitimate original regime property, rather than a functional defined only on the four favorable laws.
+
+The four factorizations are obtained separately under four full-measure events. They need not share one underlying sample path or one coupling. Each identity is an almost-sure calculation under its own actual canonical law, with the same globally declared observable. Integrating the same function is enough for comparison. This avoids an unnecessary pathwise synchronization assumption while retaining the genuine baseline--intervention semantics. The two invariant perturbation estimates then enter the original metric margin exactly through the proof of Theorem~\ref{thm:C15:margin}.

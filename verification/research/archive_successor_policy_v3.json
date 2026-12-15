@@ -1,0 +1,53 @@
+{
+  "format": "Permansson.ArchiveSuccessor.OwnerEngineeringPolicy.v3",
+  "authority": "OWNER_ENGINEERING_POLICY",
+  "owner": "HMarcusWH",
+  "independent_security_review": false,
+  "effective_by": "the owner's merge into main of the change that adds or edits this file",
+  "statement": "The repository owner adopts this native application release transition through merge into main. It keeps all 26 workflow paths, required job identities, manual release activation and the single publishing writer. It approves the changed application-release workflow and integrity contract at exactly the blobs below. The historical v1/v2 policies, archive bytes and full portfolio certificate remain unchanged. It is an owner engineering decision, not an independent security review, not mathematical certification and not release activation.",
+  "scope": "archive-reproducibility, existing 26-workflow profile with native0.3.0 application release transition",
+  "historical_T": "71cc34fa0bc4b639c05d2ec5f39f0b88afd56388",
+  "accepted_base_B": "17c315f7df7abf457eb94d393bd526d46da6f6f4",
+  "archival_tree_at_B": "69425e17917f8d20ed77fea07d2ec18815a4d1a5",
+  "workflow_count": 26,
+  "approved_tooling_changes": [
+    {
+      "path": "verification/integrity/tests/test_workflow.py",
+      "T_blob": "66ba674710cae286605baf3eee570ee1d7fcf282",
+      "approved_blob": "e25c8bbf9c0df4563ffd9484529fa4b213378897"
+    },
+    {
+      "path": "verification/integrity/workflow_contract.py",
+      "T_blob": "7c1b26559dc30c2f37e8165983ce71094b205cde",
+      "approved_blob": "f05984a45220ff762914f7cf7e55499207539936"
+    }
+  ],
+  "preactivation_25_head": "5189f0c4a0db7535d57a9ff2a7aef6a3e76191b6",
+  "approved_workflow_changes": [
+    {
+      "path": ".github/workflows/research-integrity.yml",
+      "preactivation_blob": "19bab92285ab2c981b0a1200c03024f7d022e31c",
+      "approved_blob": "beb8155b2dfe1187e2e9f5501afe59cbc18a72f1"
+    }
+  ],
+  "approved_added_workflows": [
+    {
+      "path": ".github/workflows/application-release.yml",
+      "approved_blob": "7549c743f54f7a1c490745523d1b06c5fda0b27d"
+    }
+  ],
+  "historical_record": {
+    "accepted_base_B_research_integrity_run": 39513915824,
+    "accepted_base_B_research_integrity_conclusion": "success",
+    "pr113_final_head": "117f4905f31525a1c094dc1f3862847c67423a63",
+    "pr113_final_archive_reproducibility_run": 40778332081,
+    "pr113_final_archive_reproducibility_conclusion": "failure",
+    "pr113_final_archive_reproducibility_error": "E_TOOLING_CLOSURE",
+    "note": "Recorded as it happened. This contract neither rewrites nor depends on these results."
+  },
+  "supersedes_policy": {
+    "path": "verification/research/archive_successor_policy_v2.json",
+    "sha256": "60d588b50e7e78a34b3730c3345749b74efa3bcf08b3314e40ee16bc28e20199",
+    "application_release_workflow_blob": "7bf1988292bc6d54b585b21b18c613638079dd6d"
+  }
+}

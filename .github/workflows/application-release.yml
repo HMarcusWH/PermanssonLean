@@ -1,11 +1,12 @@
 name: Application release
 
-# Releases the successor application's numeric scope (26 exact profiles,
-# Linux CPython 3.12 and 3.13). Only the owner dispatches it, on main, with the
-# version to release; under the owner-engineering release policy that dispatch
-# is the release activation (no independent security review is claimed). The
-# release gate checks the dispatch, the jobs and every artifact through the
-# GitHub API. See apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md.
+# Releases successor-native.v1: 26 compatible finite numeric profiles and
+# 20 native profiles, on Linux x86_64 CPython 3.12 and 3.13. The owner dispatch
+# on main activates this engineering release after four installed routes pass.
+# Runtime receiving_source receipts still say NOT_EXECUTED; detached compiler
+# observations, independent acceptance and the full portfolio stay separate.
+# The gate authenticates the run and all artifact digests through GitHub.
+# See apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md.
 on:
   workflow_dispatch:
     inputs:
@@ -76,9 +77,9 @@ jobs:
       - name: Fetch the build through the GitHub API
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -B verification/application_successor/release_gate.py fetch --run-id "$GITHUB_RUN_ID" --name release-build --output "$RUNNER_TEMP/release-build"
-      - name: Qualify the installed wheel
-        run: python -B verification/application_successor/check_installed_package.py --repo . --build "$RUNNER_TEMP/release-build" --output "$RUNNER_TEMP/qualification" --platform linux-cpython-3.12
+        run: python -B verification/application_successor/native_release_gate.py fetch --run-id "$GITHUB_RUN_ID" --name release-build --output "$RUNNER_TEMP/release-build"
+      - name: Qualify both installed distribution routes
+        run: python -B verification/application_successor/native_installed_qualification.py --repo . --build "$RUNNER_TEMP/release-build" --output "$RUNNER_TEMP/qualification" --platform linux-x86_64-cpython-3.12
       - name: Keep the qualification
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -107,9 +108,9 @@ jobs:
       - name: Fetch the build through the GitHub API
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -B verification/application_successor/release_gate.py fetch --run-id "$GITHUB_RUN_ID" --name release-build --output "$RUNNER_TEMP/release-build"
-      - name: Qualify the installed wheel
-        run: python -B verification/application_successor/check_installed_package.py --repo . --build "$RUNNER_TEMP/release-build" --output "$RUNNER_TEMP/qualification" --platform linux-cpython-3.13
+        run: python -B verification/application_successor/native_release_gate.py fetch --run-id "$GITHUB_RUN_ID" --name release-build --output "$RUNNER_TEMP/release-build"
+      - name: Qualify both installed distribution routes
+        run: python -B verification/application_successor/native_installed_qualification.py --repo . --build "$RUNNER_TEMP/release-build" --output "$RUNNER_TEMP/qualification" --platform linux-x86_64-cpython-3.13
       - name: Keep the qualification
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -138,7 +139,7 @@ jobs:
       - name: Gate the release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -B verification/application_successor/release_gate.py gate --repo . --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --event-file "$GITHUB_EVENT_PATH" --output "$RUNNER_TEMP/release"
+        run: python -B verification/application_successor/native_release_gate.py gate --repo . --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --event-file "$GITHUB_EVENT_PATH" --output "$RUNNER_TEMP/release"
       - name: Keep the gated release
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -167,16 +168,16 @@ jobs:
       - name: Fetch the gated release through the GitHub API
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -B verification/application_successor/release_gate.py fetch --run-id "$GITHUB_RUN_ID" --name release-gated --output "$RUNNER_TEMP/release"
+        run: python -B verification/application_successor/native_release_gate.py fetch --run-id "$GITHUB_RUN_ID" --name release-gated --output "$RUNNER_TEMP/release"
       - name: Publish exactly the gated files
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
         run: |
           cd "$RUNNER_TEMP/release"
-          gh release create "permansson-app-v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Permansson application $VERSION (numeric scope)" --notes-file release-notes.md dist/*.whl dist/*.tar.gz SHA256SUMS release-manifest.json
+          gh release create "permansson-app-v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Permansson application $VERSION (native scope)" --notes-file release-notes.md dist/*.whl dist/*.tar.gz SHA256SUMS release-manifest.json
       - name: Verify the published release
         env:
           GITHUB_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
-        run: python -B verification/application_successor/release_gate.py verify-published --tag "permansson-app-v$VERSION" --manifest "$RUNNER_TEMP/release/release-manifest.json"
+        run: python -B verification/application_successor/native_release_gate.py verify-published --tag "permansson-app-v$VERSION" --manifest "$RUNNER_TEMP/release/release-manifest.json"

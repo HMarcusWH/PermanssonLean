@@ -2,6 +2,13 @@
 
 [Current documentation](README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Version lineage](VERSION_LINEAGE.md) · [Residual status](RESIDUAL_STATUS.md)
 
+**Edition route.** This page preserves the November edition and its later
+annotated reading routes. For the integrated release, use
+[paper v2.1.0](../../paper2/v2.1.0/README.md),
+[reference v2.1.0](../reference/v2.1.0/README.md) and
+[the current formalization scope](../CURRENT_FORMALIZATION_MAP.md). Historical
+counts, case decisions and source pins below retain their original meaning.
+
 This page renders the reviewed [earlier-paper written-obligations index](../../paper2/v2.0.1/indices/earlier_paper_written_obligations.json): **51 source-family obligations**, containing **201 required-content entries**, mapped to **235 actual manuscript labels across 37 manuscript source files**. It carries forward the source editions, requirement wording, written treatment, remaining gaps and explicit review limits of that index.
 
 The mathematical source is `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`; the manuscript is reviewed draft v2.0.1. An entry's source family and source section identify the earlier obligation. A linked current label is a reading destination in the reviewed manuscript, not a claim that every original hypothesis or unique historical clause has been independently reconciled. Full source content IDs and original completion-gate fields remain in the exact JSON record.

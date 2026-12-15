@@ -13,26 +13,35 @@ To test what sustains it, we need to specify which decision rule we can replace,
 what stays fixed and which outcomes we will compare. The [proof guide](docs/PROOF_GUIDE.md)
 follows this example and a counterexample through the Lean source.
 
-[Documentation](docs/README.md) · [Reviewed paper](paper2/README.md) · [Unified candidate](docs/UNIFIED_INTEGRATION.md) · [Run an example](docs/APPLICATION_WALKTHROUGH.md) · [Verify a checkout](docs/VERIFYING_A_CHECKOUT.md)
+[Documentation](docs/README.md) · [Paper v2.1.0](paper2/v2.1.0/README.md) · [Reference v2.1.0](docs/reference/v2.1.0/README.md) · [Run an example](docs/APPLICATION_WALKTHROUGH.md) · [Release guide](release/unified-v2.1.0/README.md)
 
 ## Start here
 
-The December research, application and publication **candidate** is integrated
-through [PR #162](https://github.com/HMarcusWH/PermanssonLean/pull/162), merged at
-[`77e990cd`](https://github.com/HMarcusWH/PermanssonLean/commit/77e990cdd780df9a717ce207e7ad2ea90fe3c610).
-[PR #156](https://github.com/HMarcusWH/PermanssonLean/pull/156) is its original
-integration checkpoint. The reviewed November manuscript and released numeric
-application retain their own identities. The [December documentation review](docs/DOCUMENTATION_REVIEW_2026-12-13.md)
-explains the current reading routes and preserved records.
+This release source brings together the **0.3.0 native application**, the
+**v2.1.0 author preprint** and its **v2.1.0 technical reference**. It follows
+the merged [PR #164](https://github.com/HMarcusWH/PermanssonLean/pull/164)
+baseline [`80a093c8`](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561).
+The [release guide](release/unified-v2.1.0/README.md) identifies the application
+and publication artifacts, their manifests and the steps for checking a tagged
+build. A source checkout, a CI run and a published artifact each have their own
+identity.
+
+The application retains the 26 exact numeric profiles and includes the unified
+interface's 20 profiles, 30 profile/mode pairs and 47 examples. The two interfaces
+overlap; these counts do not represent 46 independent capabilities. The
+[capability map](docs/UNIFIED_INTEGRATION.md#select-a-candidate-profile) explains
+the modes and their limits. Independent scholarly review, historical case
+acceptance and aggregate external-provider qualification retain their separate
+status.
 
 | Goal | Start with |
 |---|---|
 | Understand the framework | [Reading routes](docs/paper2/GETTING_STARTED.md) and [glossary](docs/paper2/GLOSSARY.md) |
-| Read the editorial preview (review only) | [Candidate manuscript, 243 pages](paper2/next-edition-candidate/Permansson_Unified_Integration_Manuscript_Candidate_2026-12-09.pdf) · [Candidate reference, 205 pages](docs/reference/next-edition-candidate/Permansson_Unified_Integration_Reference_Candidate_2026-12-09.pdf) · [Chapter map](docs/UNIFIED_INTEGRATION.md#read-the-new-chapters) |
-| Use a released numeric tool | [Install the 0.2.0 application](apps/permansson/application-successor/README.md#install-the-published-release) and browse its [26 exact profiles](apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md) |
-| Try the candidate from source | [List or reproduce the 47 examples](docs/APPLICATION_WALKTHROUGH.md#run-the-example-collection), [work through a receipt](docs/APPLICATION_WALKTHROUGH.md#1-select-one-request) or choose from [20 opt-in profiles](docs/UNIFIED_INTEGRATION.md#select-a-candidate-profile) |
+| Read the current paper and reference | [Author preprint v2.1.0](paper2/v2.1.0/README.md) · [Technical reference v2.1.0](docs/reference/v2.1.0/README.md) · [Chapter map](docs/UNIFIED_INTEGRATION.md#read-the-new-chapters) |
+| Install an application release | [Package installation](apps/permansson/application-successor/README.md#install-the-published-release), [native release scope](release/unified-v2.1.0/README.md) and [26 retained exact profiles](apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md) |
+| Run the unified interface | [List or reproduce the 47 examples](docs/APPLICATION_WALKTHROUGH.md#run-the-example-collection), [work through a receipt](docs/APPLICATION_WALKTHROUGH.md#1-select-one-request) or choose from [20 profiles](docs/UNIFIED_INTEGRATION.md#select-a-candidate-profile) |
 | Check a theorem or an application report | [Trace a proof](docs/PROOF_GUIDE.md) or [validate a report](#draft-application-reporting-standard) |
-| Review or contribute | [Verification commands and CI](docs/VERIFYING_A_CHECKOUT.md) · [Operations](docs/operations/README.md) · [How to contribute](docs/CURRENT_QUICKSTART.md#contributing) |
+| Review or contribute | [Checks by purpose](docs/VERIFYING_A_CHECKOUT.md#choose-the-check) · [Operations](docs/operations/README.md) · [How to contribute](docs/CURRENT_QUICKSTART.md#contributing) |
 | Trace an older claim to later work | [Research chronology and bounded successors](docs/research/README.md) · [Verification lanes](verification/research/README.md) |
 | Prepare a standalone evaluation | [Offline evaluation kit](tools/offline_evaluation/README.md) and its source/artifact prerequisites |
 
@@ -42,11 +51,11 @@ From the repository root, run this example with Python 3.12 or 3.13. It uses
 the standard library and writes the result to standard output.
 
 ```bash
-python3 -B paper2/next-edition-candidate/computations/unified_exact.py
+python3 -B paper2/v2.1.0/computations/unified_exact.py
 ```
 
 Look for `one_leg_loss` of `271/1000` and `two_leg_margin_lower` of `229/500`.
-In the [three-step example](paper2/next-edition-candidate/sections/C33.tex),
+In the [three-step example](paper2/v2.1.0/sections/C33.tex),
 both the baseline and intervention can change under approximation. Each
 can cost up to `271/1000`, leaving a guaranteed margin of at least
 `1 − 2 × 271/1000 = 229/500`. The [proof guide](docs/PROOF_GUIDE.md#r6-finite-state-histories)
@@ -66,7 +75,7 @@ that the model, interventions and observations represent that system.
 | [PermanssonLean](PermanssonLean.lean) | Frozen discrete formalization of **Permansson Regimes: A General Framework for Strategic Dynamics Beyond Equilibrium v0.1.8** through Proposition 8.1. The [ledger](docs/FORMALIZATION_MAP.md#completion-boundary) specifies the exclusions. The Lake package version remains `0.1.0`. |
 | [PermanssonResearch](PermanssonResearch.lean) | Separate Lean library for later mathematics, including [generalized dynamics](docs/research/GENERALIZED_DYNAMICS_CROSSWALK.md) and [receiving proofs](docs/PROOF_GUIDE.md). The [accepted research companion v0.2.0](release/v0.2.0/README.md) describes an earlier subset. |
 | [Application Standard](application/README.md) | Draft v0.1.0 reporting contract for theory v0.1.8. Its validator checks declared structure and consistency. |
-| [Executable applications](apps/permansson/) | Released [numeric scope](apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md), [native replay](#two-supported-proof-replay-applications) and the separate [unified candidate](docs/UNIFIED_INTEGRATION.md). |
+| [Executable applications](apps/permansson/) | The [0.3.0 native package](apps/permansson/application-successor/README.md), retained [numeric scope](apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md), separate [C10/C11 replay](#two-supported-proof-replay-applications) and [unified profile map](docs/UNIFIED_INTEGRATION.md). |
 | [Verification](verification/README.md) | Historical replays, exact calculations, tests and source-preservation checks. Use the [checkout guide](docs/VERIFYING_A_CHECKOUT.md) to select a check. |
 
 ## Build the Lean libraries
@@ -130,7 +139,19 @@ Digest generation alone leaves validation outstanding.
 
 <a id="current-manuscript--reviewed-second-edition-v201"></a>
 
-## Reviewed manuscript — second edition v2.0.1
+## Current manuscript — author preprint v2.1.0
+
+The [v2.1.0 publication](paper2/v2.1.0/README.md) integrates 37 chapters and the
+retained technical appendices, with a matching [reference guide](docs/reference/v2.1.0/README.md)
+and source companion. Its versioned manifest binds the document and source bytes.
+The publication is an author preprint: its availability does not imply journal
+acceptance, independent case acceptance or proof of every prose statement.
+
+The [v2.1.0 build instructions](paper2/v2.1.0/README.md) reproduce the paper and
+reference together. Use the edition's statement/source index to locate a claim,
+then inspect its hypotheses and the corresponding Lean declarations.
+
+### Preserved reviewed manuscript v2.0.1
 
 Marcus Hermansson's [reviewed draft](paper2/README.md) of *Permansson Regimes:
 Structure, Intervention, and Computation Beyond Equilibrium* is dated
@@ -143,7 +164,16 @@ body and adds chapters 32–37 and a compatibility appendix.
 
 <a id="current-reference-guide-and-module-crosswalk--v111"></a>
 
-## Technical reference guide and module crosswalk — v1.1.1
+## Technical reference guide — v2.1.0
+
+The [current technical reference](docs/reference/v2.1.0/README.md) brings the
+54-chapter guide into the same release as the paper. It covers the mathematical
+interfaces, current application routes, worked examples and evidence boundaries.
+Use the [application walkthrough](docs/APPLICATION_WALKTHROUGH.md) for executable
+commands and the [verification guide](docs/VERIFYING_A_CHECKOUT.md) to choose the
+check appropriate to your task.
+
+### Preserved reference guide v1.1.1
 
 The [proofread guide](docs/reference/README.md) has 46 chapters in
 [PDF](docs/reference/Permansson_Mathematical_Reference_Guide_v1.1.1.pdf)
@@ -157,7 +187,7 @@ original source pin. For the new chapters, read [Volume G](docs/reference/next-e
 
 Use the [mathematical crosswalk](docs/paper2/MATHEMATICAL_CROSSWALK.md)
 and [residual ledger](docs/paper2/RESIDUAL_STATUS.md) for the reviewed draft.
-For later work, inspect [what remains to verify](docs/UNIFIED_INTEGRATION.md#what-remains-to-verify).
+For later work, inspect [the native release and separate research obligations](docs/UNIFIED_INTEGRATION.md#what-remains-to-verify).
 A proof about a constructed model leaves empirical identification open.
 The [56-case dossier](research/post_v201/unified_integration/case_evidence_crosswalk.v2.json)
 records independent review separately from compiler evidence.
@@ -171,9 +201,10 @@ belong to their respective cases. For a different revision, inspect its own
 
 ## Papers, provenance and verification
 
-Cite the [original paper](paper/README.md) using [CITATION.cff](CITATION.cff)
-or the reviewed draft using its [BibTeX entry](paper2/v2.0.1/CITATION.bib).
-For candidate work, include the exact commit, document or module path and
+Cite the [current author preprint](paper2/v2.1.0/README.md) using its edition's
+citation. The [original paper](paper/README.md) retains [CITATION.cff](CITATION.cff),
+and the reviewed November draft retains its [BibTeX entry](paper2/v2.0.1/CITATION.bib).
+For source or candidate work, include the exact commit, document or module path and
 the verification record supporting the claim. See [version lineage](docs/paper2/VERSION_LINEAGE.md),
 [earlier-paper concordance](docs/paper2/EARLIER_PAPER_CONCORDANCE.md) and
 [provenance](provenance/README.md).

@@ -2,6 +2,13 @@
 
 [Current documentation](README.md) · [Publication hub](../../paper2/README.md) · [Earlier-paper concordance](EARLIER_PAPER_CONCORDANCE.md) · [Residual status](RESIDUAL_STATUS.md)
 
+**Edition route.** This page preserves the November edition and its later
+annotated reading routes. For the integrated release, use
+[paper v2.1.0](../../paper2/v2.1.0/README.md),
+[reference v2.1.0](../reference/v2.1.0/README.md) and
+[the current formalization scope](../CURRENT_FORMALIZATION_MAP.md). Historical
+counts, case decisions and source pins below retain their original meaning.
+
 This is the November edition reading map for **Permansson Regimes: Structure, Intervention, and Computation Beyond Equilibrium**, reviewed manuscript draft **v2.0.1**. It accounts for all **31 main sections, 16 appendices and 147 numbered mathematical items**. It preserves the manuscript's **538 printed source-anchor occurrences** and links the complete **798-file Lean written-connections index**.
 
 The mathematical source is commit `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`. The documentation baseline after PR #127 is `f0dee1c11a20f96c9a11b380e942b9252e6ebe44`. The actual uploaded artifact identity is maintained in the [publication manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json). These commits have different roles; see [version lineage](VERSION_LINEAGE.md).

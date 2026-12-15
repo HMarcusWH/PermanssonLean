@@ -1,0 +1,49 @@
+\section{Mathematical index and source-concordance conventions}\label{app:O}
+
+The index in this appendix identifies actual numbered manuscript items. Its purpose is navigation from a mathematical question to a statement and proof in the same edition. The companion machine-readable concordance supplies the reverse direction from source paths, lexical declarations, earlier-paper units and computational contracts. That larger inventory preserves identities and review status without printing thousands of implementation identifiers in the mathematical narrative.
+
+\subsection{Canonical mathematical destinations}\label{sub:O:01}
+\begin{longtable}{L{.21\linewidth}L{.53\linewidth}L{.16\linewidth}}
+\toprule Source family & Mathematical destination & Appendices\\\midrule\endfirsthead
+\toprule Source family & Mathematical destination & Appendices\\\midrule\endhead
+\bottomrule\endfoot
+Core probability and strategic world & Measurable kernels, chronology, canonical laws, action erasure, all-initial-law gates; Sections~\ref{sec:C02}--\ref{sec:C03}. & A, C\\
+Core regime and intervention & Exact and finite persistence, QSD, constitution, relevance and representation; Sections~\ref{sec:C04}--\ref{sec:C05}. & A, C\\
+EGR and earlier supplements & Selected games, incentive diagnostics, growth, institutional game and conservative recovery; Section~\ref{sec:C06}. & B, C\\
+\code{MultipleLimit} & Finite classes, random occupation, original exact classifiers, nonfinite ergodic profiles; Sections~\ref{sec:C07}--\ref{sec:C09}. & D, E\\
+\code{RegimeExit} & Exit destination, restart, entry and switched occupation; Section~\ref{sec:C10}. & D, E\\
+\code{GrammarRobust} & Typed patch compatibility, admitted orders, conditional and joint effects, minimality; Section~\ref{sec:C11}. & F\\
+\code{ConstitutiveQuasi} and perturbation & Finite certificates, primitive budgets and actual path-law transport; Sections~\ref{sec:C12}--\ref{sec:C13}. & G\\
+Metric and occupation perturbation & Finite KR, first moments, invariant laws, actual four-process factorizations; Sections~\ref{sec:C14}--\ref{sec:C15}. & H\\
+\code{Quotient} & Exact, approximate, geometric, history and nonstationary compression; Section~\ref{sec:C16}. & I\\
+\code{ReverseSolver} & History/monitor/belief control, flows, safety, total rational constructors and nonlinear stationary objectives; Sections~\ref{sec:C17}--\ref{sec:C22}. & J, K\\
+\code{Games} and X1 & Actual behavioral path laws, discounted verification and the historical model; Section~\ref{sec:C23}. & L\\
+\code{MultiAgent} & Product assembly, protocols, autonomy, clocks, mediators and finite SCM; Sections~\ref{sec:C24}--\ref{sec:C25}. & L\\
+\code{Specialized} and five papers & Gram, scalar-defect, shell and source-compatibility mathematics; Section~\ref{sec:C26}. & M\\
+Core examples and \code{EconomicWitness} & Original and later positive/negative constructions; Section~\ref{sec:C27}. & D, N\\
+Earlier applications & Measurement, model-set inference, historical status and exact diagnostic calculations; Section~\ref{sec:C28}. & B, N\\
+\code{ApplicationBridge} and Python & Exact algorithms, receipt logic and all numerical/native routes; Section~\ref{sec:C29}. & K, O\\
+Historical and release evidence & Version reconciliation, complete source inventory and precise review status; Sections~\ref{sec:C30}--\ref{sec:C31}. & B, O, P\\
+\end{longtable}
+
+This table is a family map, not an assertion that each member has the same hypotheses. For example, \code{MultipleLimit} includes finite and nonfinite results with different recurrence and measurability assumptions; \code{ReverseSolver} includes both rational data with real behavioral probabilities and purely finite enumerations. The individual statements below and the source notes specify the relevant distinctions.
+
+\subsection{Crosswalk semantics}\label{sub:O:02}
+Each source record carries its content identity, origin, current or historical path, mathematical destination, and evidence state. Exact-byte duplicate records can alias one canonical content item while retaining all occurrences. A changed version receives a separate record until an equivalence or correction is checked. Candidate Lean strings emitted by Python are identified as candidate text; only their producing compiler evidence can establish a checked declaration. Standalone verification files remain in the inventory even when no root module imports them.
+
+For a source cited by name beside a manuscript theorem, the concordance records that explicit connection. For helpers consolidated into a longer mathematical proof, a chapter or proof-family route is retained until the source-to-step review is complete. Such a route is not automatically promoted to semantic equivalence. The distinction matters especially for definitions with hidden bundled premises, generated declarations and tests whose names overstate their literal bodies.
+
+The current source package contains the inventory snapshot, actual manuscript label index, source-citation index, per-writer reviewed scope maps and the integrated verification record. These records permit concrete review of remaining coverage obligations without treating a bibliography citation as substantive inclusion. The printed mathematical exposition remains the primary statement of this draft; the source ledger is its audit and navigation companion.
+
+\subsection{Index of numbered statements and constructions}\label{sub:O:03}
+The following list is generated from the actual manuscript source after integration. Each reference resolves to its printed number and links to the corresponding statement. Proofs immediately follow the relevant results or are identified in the surrounding text. Definitions and explicitly conditional constructions are indexed alongside theorems because their assumptions are part of the mathematical content.
+\input{appendices/generated_statement_index.tex}
+
+\subsection{Reproduction commands and output identity}\label{sub:O:04}
+On a standard TeX installation, the source package builds with \cmd{latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex}. The included build script records the engine and collects the PDF, log and reference checks. The three exact calculation suites run with standard-library Python:
+\begin{quote}\small
+\cmd{python3 computations/brown_mackay_exact.py}\\
+\cmd{python3 computations/noninvariance_exact.py}\\
+\cmd{python3 computations/x1_exact.py}
+\end{quote}
+The pricing and noninvariance output JSON files retain exact fractions; the X1 record reports the successful exact comparison counts. The artifact manifest records hashes of the final manuscript source and deliverables. A hash supports identity comparison; it does not authenticate an untrusted origin without an independently trusted reference. Any later editorial revision must regenerate the statement index, reference checks and manifest so that the displayed mathematical locations remain accurate.

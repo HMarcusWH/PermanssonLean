@@ -1,0 +1,98 @@
+\section{Path transport and discounted-score proofs}\label{app:G}
+
+\subsection{Common mass and measurable kernel composition}\label{G:commonmass}
+
+For finite measures $\xi\le\mu,\nu$ with $\mu(Y)=\nu(Y)=1$, the residuals $\mu-\xi$ and $\nu-\xi$ have equal mass $1-\xi(Y)$. For each measurable $A$,
+\[
+ -[1-\xi(Y)]\le (\mu-\xi)(A)-(\nu-\xi)(A)\le1-\xi(Y).
+\]
+This proves the common-mass TV inequality without invoking a coupling or a density. A maximal common part can be constructed relative to $\lambda=\mu+\nu$ using the density $\min\{\dd\mu/\dd\lambda,\dd\nu/\dd\lambda\}$; its mass is $1-\TV(\mu,\nu)$. For kernels, the analogous construction must be jointly measurable in the input. The source states the countable-or-countably-generated hypotheses at the actual primitive input/output pairs. Assuming pointwise existence of common measures while omitting measurable selection is not a valid kernel-composition proof.
+
+If $\xi\le\mu$ and $R(h,\cdot)\le K(h,\cdot)$, then for nonnegative measurable $f$,
+\[
+ \int\!\int f(h,z)\,R(h,\dd z)\,\xi(\dd h)
+ \le\int\!\int f(h,z)\,K(h,\dd z)\,\mu(\dd h).
+\]
+This establishes domination of the full compound measures, not only their next-coordinate marginals. A common measurable append map preserves the domination. The history induction therefore controls the actual joint prefix distribution. It remains applicable when the next kernel depends on every earlier coordinate.
+
+\subsection{Extension from finite prefixes to full paths}\label{G:fullpath}
+
+Let $\mathcal A$ be the algebra of finite-coordinate cylinder events in the countable product space. Suppose $|P(A)-Q(A)|\le b$ for every $A\in\mathcal A$. Finite unions and complements of cylinder sets are still measurable with respect to a sufficiently long prefix, so a uniform prefix bound indeed covers this algebra. Put $\lambda=P+Q$. The class of measurable sets approximable in $\lambda$-symmetric-difference measure by $\mathcal A$ is a sigma-algebra: complements preserve the error; for a countable union, truncate the union so its remaining contribution has small $\lambda$-measure and approximate the finitely many retained sets. It contains $\mathcal A$, hence contains the product sigma-algebra. Given $E$ and $a>0$, choose $A\in\mathcal A$ with $\lambda(E\triangle A)<a$. Then
+\[
+ |P(E)-Q(E)|\le |P(A)-Q(A)|+\lambda(E\triangle A)<b+a.
+\]
+Let $a\downarrow0$. This proves \eqref{eq:C13:wholepath} once $b$ bounds all prefix distances. It avoids the incorrect assertion that events satisfying a fixed nonzero TV bound automatically form a Dynkin system.
+
+The products $r_n=\prod_{t<n}(1-\eta_t)$ decrease in $[0,1]$, so their ordinary limit exists. If $\eta_t\in[0,1)$ and $\sum_t\eta_t<\infty$, this limit is positive: eventually $\eta_t\le1/2$ and $-\log(1-\eta_t)\le2\eta_t$, so the logarithmic tail converges. If one $\eta_t=1$, the product is zero despite summability. If infinitely many defects equal a fixed positive constant, the limit is zero. The formal theorem using a library infinite product retains its stated summability assumptions; one cannot substitute a nonsummable sequence and infer the ordinary finite-product limit from a convention for undefined products.
+
+For completeness, bounded normalized score control follows from the layer-cake representation. If $0\le f\le1$, then
+\[
+ \int f\,\dd\mu-\int f\,\dd\nu
+ =\int_0^1\{\mu(f>t)-\nu(f>t)\}\dd t,
+\]
+and the absolute value is at most $\TV(\mu,\nu)$. This is the exact normalization used for survival events, prefix scores and discounted scores.
+
+\subsection{Discounted error summation}\label{G:discount}
+
+\begin{theorem}[Summable whole-path score transport]\label{thm:G:summable}
+Let $w_n\ge0$ with $\sum_nw_n<\infty$, and let $g_n:\Omega\to[0,1]$ be measurable. Then $S(\omega)=\sum_nw_ng_n(\omega)$ is a bounded measurable whole-path observable and
+\[
+ \int S\,\dd P=\sum_nw_n\int g_n\,\dd P.
+\]
+If $P,Q$ are probability laws and each actual score expectation differs by at most $e_n\in[0,1]$, then
+\[
+ \left|\int S\,\dd P-\int S\,\dd Q\right|\le\sum_nw_ne_n.
+\]
+In particular, if $g_n=\widetilde g_n\circ o_n$ for measurable outputs $o_n$ into possibly different measurable spaces and $\TV((o_n)_\push P,(o_n)_\push Q)\le e_n$, the same inequality holds.
+\end{theorem}
+
+\begin{proof}
+The tail of the series is uniformly bounded by $\sum_{n\ge N}w_n$, proving uniform convergence and bounded measurability. Its summands have integrals of absolute value at most $w_n$, so integral and sum commute. The score errors form an absolutely summable weighted series, to which the triangle inequality applies. The output version follows from the normalized bounded-score TV estimate after measurable pushforward. This proof needs summable weights but does not need the geometric form used by discounting.
+\end{proof}
+
+\src{PermanssonResearch/Probability/SummablePathScores.lean}{summable_output_score_error}.
+
+Let $a_n$ be the discrepancy of the actual $n$th normalized score expectation. Since $|a_n|\le1$, the weighted series is absolutely convergent. Therefore
+\[
+ \left|(1-\beta)\sum_{n\ge0}\beta^na_n\right|
+ \le(1-\beta)\sum_{n\ge0}\beta^n
+ [1-(1-\epsilon)(1-\eta)^n].
+\]
+Both geometric series have ratios of absolute value less than one, and their evaluation is
+\[
+ 1-(1-\epsilon)\frac{1-\beta}{1-\beta(1-\eta)}.
+\]
+The two infinite series here are actual expectations under canonical path measures; exchanging sum and integral is justified by uniform domination by the summable sequence $(1-\beta)\beta^n$. The estimate controls the declared score sequence through its stated marginal-error bounds. It gives no additional control of survival forever unless the corresponding observable-error premises are established; finite-prefix score bounds alone do not supply that conclusion.
+
+The general original-margin argument uses the same property on both pairs. For every $y\in B_1$, let $v_i(y)$ and $\widetilde v_i(y)$ be the baseline and treated values, $i\in\{0,J\}$. If $|v_i(y)-\widetilde v_i(y)|\le B_i$, then the reverse triangle inequality and the infimum lemma of Appendix~\ref{app:F} give $|\kappa-\widetilde\kappa|\le B_0+B_J$. If compression is involved, the coarse comparison set must be exactly the image of the fine one, so both infima range over the same attained value set after projection. These identifications are part of the mathematical certificate.
+
+\subsection{Exact dependent finite and canonical infinite witnesses}\label{G:fixtures}
+
+The dependent three-stage law of Section~\ref{C13:witnesses} has only four positive atoms:
+\[
+ p(0,0,0)=\frac1{10},\quad
+ p(1,0,0)=\frac9{50},\quad
+ p(1,1,0)=\frac9{50},\quad
+ p(1,1,1)=\frac{27}{50}.
+\]
+They sum to one. The all-success reference gives mass one only to the last atom. The positive discrepancy on that atom is $23/50$, and the complementary three atoms have total mass $23/50$, proving both the event-supremum and half-$\ell^1$ identities directly. The outcomes cannot be independent: failure at the first observation forces both later observations to fail.
+
+\paragraph{Q04: the actual treatment-reached row.}\label{G:q04}
+Use $S=X=A=\{0,1\}$, preserve the strategic state in the update, and choose action $a=1$ in both baselines. The true physical rule is $x'=x$ when $a=1$ and $x'=1$ when $a=0$. The approximate physical rule is $x'=x$ when $a=1$ and $x'=1-x$ when $a=0$. Both baseline induced kernels are the identity on $(s,x)$. The admitted action replacement sets $a=0$ within each model while keeping that model's own world rule fixed. The true treatment is $(s,x)\mapsto(s,1)$; the approximate treatment is $(s,x)\mapsto(s,1-x)$.
+
+From either comparison start $(0,0)$ or $(1,0)$, the score $g(\omega)=x_2$ has baseline and true-treated values $0$ and $1$, while its approximate values are $0$ and $0$. Hence the actual two-transition original margins are one and zero. The treated rows agree at $x=0$ and have TV one at $x=1$. The baseline never visits $x=1$ from these starts. The true treatment visits it at time one and remains there, so the two charged reference-history defects are $0$ and $1$. Their sum is exactly the lost margin. Every path-law value follows from the deterministic orbit, whose law is the Dirac mass identified by canonical uniqueness. This example compares different physical models; neither admitted intervention changes its own physical mechanism. \src{verification/research/tranche10_q04_scope_receipt_addendum.lean}{treated_bad_row_defect_one} \src{verification/research/tranche10_q04_scope_receipt_addendum.lean}{original_margin_error_equals_charged_budget}.
+
+For Q05, write the fine state as $(s,x)\in\{0,1\}^2$, the coarse state as $(\ast,x)$, and compress with $q(s,x)=(\ast,x)$. Physical motion is $x'=a$ in all four models. In the fine baseline the action success probability is $1/10$ when $s=0$ and $1/5$ when $s=1$, and the update sets $s'=0$. In the fine treatment these probabilities are $7/10$ and $4/5$, and the update sets $s'=1$. The coarse baseline and treatment have constant action success probabilities $3/20$ and $3/4$. Each treatment is an admitted joint strategic intervention holding its own physical kernel fixed.
+
+The comparison starts are $(0,0)$ and $(0,1)$. Use $g_n=x_n$ and $\beta=1/3$. The fine baseline has expected world coordinate $1/10$ at every positive time. The fine treatment has expectation $7/10$ at time one and $4/5$ thereafter. Thus the actual score values are
+\begin{align*}
+ v_0(x)&=\frac23x+\frac1{30},&
+ v_J(x)&=\frac23x+\frac{11}{45},\\
+ \bar v_0(x)&=\frac23x+\frac1{20},&
+ \bar v_J(x)&=\frac23x+\frac14.
+\end{align*}
+Both fine effects are $19/90$ and both coarse effects are $1/5$, so these are the infima over the full two-start comparison sets. The gap is $1/90$. The uniform projected row error is $1/20$ for either baseline or treatment. Formula~\eqref{eq:C13:discountbudget} with matching starts gives $1/41$ for each score and $2/41$ for the margin. The exact gap is smaller than this bound, and $19/90-2/41>0$.
+
+The original fixture separately records rational score identities, actual typed primitives and admitted interventions. Later atom-domination and whole-path integration proofs are necessary to justify the displayed values as the original canonical-law margin; the manuscript uses that completed chain. \src{PermanssonResearch/Quotient/Q05ActualAtomClosure.lean}{actual_original_B1_margin_bound} \src{verification/research/tranche7_q05_original_margin_addendum.lean}{fine_original_margin}.
+
+The example demonstrates a positive original margin under a nonidentity approximate quotient. It does not establish an Exact GR for the supplied arbitrary target law. Its baseline and intervention path calculations, finite comparison set and score factorization are precisely the ingredients used in the numerical conclusion.

@@ -1,0 +1,94 @@
+{
+  "format": "Permansson.EditorialInventory.v2.1.0",
+  "review_kind": "ASSISTANT_SOURCE_PROSE_SCOPE_REVIEW",
+  "independent_review": false,
+  "new_compiler_execution_claimed": false,
+  "date": "2026-12-15",
+  "changed_numbered_items": [
+    {
+      "label": "prop:C35-complete",
+      "before_sha256": "eef1523b40b0f36afc367a3824aab61ac77846fa514dfde88003e5e6a6cfc082",
+      "after_sha256": "49fa3edeac0b06d5dbf8a8d5ee2b7d5815f602eae7c9b69d242b0dcb29dfbf21",
+      "before": "\\begin{proposition}[Complete policy receipt guarantee]\\label{prop:C35-complete}\nFor the declared finite model, prior, horizon, state-dependent admissibility and terminal reward, suppose the complete-tree checks establish an exact option value $\\mathrm{some}(D)$ and a selected legal policy tree with terminal row $p$. Then the tree attains $D$, every admissible behavioral observation policy in the specified complete class has expected reward at most $D$, and $p$ is the actual terminal law of the selected chronological policy.\n\\end{proposition}",
+      "after": "\\begin{proposition}[Complete policy receipt guarantee]\\label{prop:C35-complete}\nFor the declared observe-first finite rational model with a nonempty action carrier, prior, horizon, exact state-dependent admissibility menus and terminal reward, suppose the complete-tree checks establish an exact option value $\\mathrm{some}(D)$ and a selected legal policy tree with terminal row $p$. Then the tree attains $D$, every admissible behavioral observation policy in the specified complete class has expected reward at most $D$, and $p$ is the actual terminal law of the selected chronological policy.\n\\end{proposition}"
+    }
+  ],
+  "unchanged_numbered_item_count": 164,
+  "changed_tex_files": [
+    {
+      "path": "paper2/v2.1.0/abstract.tex",
+      "prior_path": "paper2/next-edition-candidate/abstract.tex",
+      "prior_sha256": "83aa0bcbf05830af469e43e2e78ac213a8e30211ab614bcba520551f1a573695",
+      "sha256": "1ccf1a758d054f12e2bf93fc964ef06e6f32ff4ece91dfdd672c5eff320212a0"
+    },
+    {
+      "path": "paper2/v2.1.0/appendices/compatibility.tex",
+      "prior_path": "paper2/next-edition-candidate/appendices/compatibility.tex",
+      "prior_sha256": "df8f9ce5406f64af6643ffda77ac7e1b5c419342d70f616967132595ae72dad4",
+      "sha256": "bb28567e15d25036e01240040ed50f9641754ca17a2c472ee53a77f2b6ef5f78"
+    },
+    {
+      "path": "paper2/v2.1.0/main.tex",
+      "prior_path": "paper2/next-edition-candidate/main.tex",
+      "prior_sha256": "a9c21b83866a8e0648c3a1f28c29ad4c4ef43f092315acab7d5f5c2d2b72137d",
+      "sha256": "eedec4abe7b41b2ceda98aff761b8a54e5573ec0407954f6beab2958b7d8e6b6"
+    },
+    {
+      "path": "paper2/v2.1.0/preamble.tex",
+      "prior_path": "paper2/next-edition-candidate/preamble.tex",
+      "prior_sha256": "441f08c8efbd75d9650a59daf13b656a9b55a8c200bae538ef3365f98153351b",
+      "sha256": "9af537f11dd75ae334e722b4f08bc71993ddaeb2c43b18806b2fe7175cc7b132"
+    },
+    {
+      "path": "paper2/v2.1.0/sections/C32.tex",
+      "prior_path": "paper2/next-edition-candidate/sections/C32.tex",
+      "prior_sha256": "5fb0b3ce3bce61e7893efd9572dd8549cf7dd221c2c1e66ef3868a6c782e79f9",
+      "sha256": "48cbd43dd0ac02ce8bc9ba70f6a1f9d21b48d46e39e53566b589c4f5545332fc"
+    },
+    {
+      "path": "paper2/v2.1.0/sections/C34.tex",
+      "prior_path": "paper2/next-edition-candidate/sections/C34.tex",
+      "prior_sha256": "ceb2b42cb8be5f091c7a4f045108ecd70fc9c6d35443d316e4b99d1e9530cddc",
+      "sha256": "651c27c95438aed4f58cacbd79799763689489fef21d9b71a7817a509e89a77c"
+    },
+    {
+      "path": "paper2/v2.1.0/sections/C35.tex",
+      "prior_path": "paper2/next-edition-candidate/sections/C35.tex",
+      "prior_sha256": "ec1712d0bd9c8d67d2939d8e0b93e96488ec046cc3869c81680827caf3bd375e",
+      "sha256": "265899cf2cbf31edaf0fe1d113c0eaf8651a9d6d485fa13fb622b80ed9517035"
+    },
+    {
+      "path": "paper2/v2.1.0/sections/C36.tex",
+      "prior_path": "paper2/next-edition-candidate/sections/C36.tex",
+      "prior_sha256": "ce727ccfdf7b334b0be22d6c8dc516ed40165eaecbfaadcd71c3dce5ee85cb99",
+      "sha256": "276bf515f4c37bed42fb136e4494f68efca927922bb0a954455561fbca4fadd0"
+    },
+    {
+      "path": "paper2/v2.1.0/sections/C37.tex",
+      "prior_path": "paper2/next-edition-candidate/sections/C37.tex",
+      "prior_sha256": "16cefbd343f02ad9a3ed41ebf0d9af173b61b44a710103b13ae2ac03fbd81bae",
+      "sha256": "6493c124218c0dec7f9c471c10f0adffa4e8d7efa850fded3296f5d994f34695"
+    }
+  ],
+  "directly_inspected_lean_files": [
+    {
+      "path": "PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean",
+      "sha256": "0a0b126760325846b0190408367201d0e4f08d0d3dccc2d28e86499153a065e4"
+    },
+    {
+      "path": "PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean",
+      "sha256": "98a987dc8e0be4d32c48ba95081f171c85f1cb711a21009ec46fd8603120c62e"
+    },
+    {
+      "path": "PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean",
+      "sha256": "272d54877d7468db0a6ab5fc15b4555d17bb604d5fd1c0e7a86e4c7a93778550"
+    },
+    {
+      "path": "PermanssonResearch/Identification/FiniteCoverage.lean",
+      "sha256": "798b54f68d41f22a9486dff6016a81f8b2d3c655356e5164fb1ad350c717c9ac"
+    }
+  ],
+  "historical_47_body_files_byte_preserved": true,
+  "historical_147_items_byte_preserved": true,
+  "historical_guide_body_byte_preserved": true
+}

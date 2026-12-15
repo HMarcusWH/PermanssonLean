@@ -2,6 +2,13 @@
 
 [Current documentation](README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Compatibility and corrections](COMPATIBILITY_AND_CORRECTIONS.md)
 
+**Edition route.** This page preserves the November edition and its later
+annotated reading routes. For the integrated release, use
+[paper v2.1.0](../../paper2/v2.1.0/README.md),
+[reference v2.1.0](../reference/v2.1.0/README.md) and
+[the current formalization scope](../CURRENT_FORMALIZATION_MAP.md). Historical
+counts, case decisions and source pins below retain their original meaning.
+
 This glossary is a reading aid for the reviewed second edition. The exact paper statements and source declarations govern their own hypotheses. The literal label in the last column can be looked up in the [reviewed label index](../../paper2/v2.0.1/indices/manuscript_label_index.json).
 
 | Term | Reading meaning | Paper route and literal label |

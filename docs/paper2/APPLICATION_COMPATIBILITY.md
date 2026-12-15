@@ -15,10 +15,13 @@ all 26 numeric profiles in §29.3, native C10/C11 replay in §29.4, and legacy/r
 boundaries in §29.5. These correspond to labels `sub:C29:01` through `sub:C29:05` in
 the [reviewed label index](../../paper2/v2.0.1/indices/manuscript_label_index.json).
 
-For work after this edition, see the [separate V2 profile map](../UNIFIED_INTEGRATION.md#select-a-candidate-profile)
-and [run a candidate request](../APPLICATION_WALKTHROUGH.md). Those profiles
-use a different entry point and receipt format. The three routes below belong
-to manuscript v2.0.1.
+For work after this edition, see [paper v2.1.0](../../paper2/v2.1.0/README.md),
+the [unified V2 profile map](../UNIFIED_INTEGRATION.md#select-a-candidate-profile)
+and [run a native request](../APPLICATION_WALKTHROUGH.md). Application 0.3.0
+exposes those profiles as `permansson-native` while retaining `permansson-app`.
+They use different request and receipt contracts. The three routes below remain
+the historical manuscript v2.0.1 map; their release bytes and version identities
+are unchanged.
 
 ## Separate December candidate route
 
@@ -38,7 +41,7 @@ CPython 3.12/3.13. The new manuscript and these reading links do not rebuild tha
 wheel, change its version or alter its accepted release bytes. Current checkout
 documentation can therefore contain this map even though the previously released
 distribution predates it. See the preserved
-[release acceptance record](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md)
+[release acceptance record](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE_0_2_0.md)
 and [version lineage](VERSION_LINEAGE.md).
 
 ### Historical fixture caveat

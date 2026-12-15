@@ -1,0 +1,51 @@
+\section{Exact and geometric quotient derivations}\label{app:I}
+
+\subsection{The canonical path-law identity}\label{I:exactpath}
+
+For a measurable compression $q$, write $q^{0:n}(y_0,\ldots,y_n)=(q(y_0),\ldots,q(y_n))$. The initial marginal of the fine path law pushes to $q_\push\mu$. Suppose its $n$th prefix pushes to the coarse prefix. For a bounded measurable test $F$ on coarse prefixes of length $n+2$, the fine next-prefix expectation is
+\[
+ \int\!\int F(q(y_0),\ldots,q(y_n),q(z))
+       K(y_n,\dd z)\,P_n(\dd y_{0:n}).
+\]
+Exact intertwining replaces the inner integral by
+$\int F(q(y_0),\ldots,q(y_n),\bar z)\bar K(q(y_n),\dd\bar z)$.
+The inductive prefix identity then gives precisely the coarse next-prefix integral. Indicators yield equality of the prefix measures. Cylinder uniqueness establishes \eqref{eq:C16:path} for the complete countable path law. This derivation also establishes the transition-pair identities used by the formal construction.
+
+For a Dirac start, $q_\push\delta_y=\delta_{q(y)}$. Therefore the global property factorization identifies point-start baseline values. Applying the same argument to each matched intervention identifies its values. If $q:B_1\to\bar B_1$ is onto, the two effect functions have exactly the same range on their respective comparison sets. Equality of their infima requires neither a measurable section nor attainment of the infimum. By contrast, lifting arbitrary admissible coarse initial probability laws is a separate assumption: pointwise surjectivity need not by itself supply a measurable selection appropriate to the admissible-law class.
+
+The source's regime certificate also retains a predicate-level compatibility for the chosen convergence mode. Standard almost-sure weak empirical convergence satisfies it when $h=\bar h\circ q$, because the descriptor empirical law is literally unchanged by compression. For a custom mode this naturality must be established from its definition. It cannot be inferred from the word ``convergence.''
+
+\subsection{Lifting projected common mass}\label{I:RN}
+
+Fix a fine state $y$, and write $P_y=q_\push K_y$ and $B_y=\bar K_{q(y)}$. Let $C_y$ be their measurable common part. It is dominated by $P_y$ and $B_y$, and under \eqref{eq:C16:defect} it has mass at least $1-\eta$. Choose a jointly measurable Radon--Nikodym density $r(y,z)=\dd C_y/\dd P_y(z)$ and clip it to $[0,1]$. Since $C_y\le P_y$, clipping does not change $C_y$. Define on the original fine space
+\begin{equation}\label{eq:I:lift}
+ R_y(A)=\int_A r(y,q(z))K_y(\dd z).
+\end{equation}
+Joint measurability makes this a kernel. Because $0\le r\le1$, $R_y\le K_y$. For every measurable coarse set $D$,
+\[
+ (q_\push R_y)(D)
+ =\int_{q^{-1}(D)}r(y,q(z))K_y(\dd z)
+ =\int_Dr(y,u)P_y(\dd u)=C_y(D).
+\]
+Thus $q_\push R_y=C_y\le B_y$, and $R_y(Y)=C_y(\bar Y)\ge1-\eta$. This proves all three parts of \eqref{eq:C16:subkernel}. The measurable kernel density, rather than a collection of unrelated row densities, is the reason the source retains the countable-or-countably-generated kernel hypotheses explicitly. \src{PermanssonResearch/Probability/ProjectedCommonSubkernel.lean}{map_liftProjectedDensity} \src{PermanssonResearch/Quotient/GeometricQuotient.lean}{map_projectedCommonKernel}.
+
+For finite spaces the construction is elementary. Let $p_y(\bar z)=\sum_{q(z)=\bar z}K_y(z)$ and $c_y(\bar z)=\min\{p_y(\bar z),\bar K_{q(y)}(\bar z)\}$. If $p_y(\bar z)>0$, multiply every fine atom over $\bar z$ by $c_y(\bar z)/p_y(\bar z)$; if $p_y(\bar z)=0$, put zero mass on that fiber. Summing over the fiber returns $c_y(\bar z)$ exactly. This finite formula explains how the original hidden-state structure is retained while only the projected common mass is matched.
+
+\subsection{Prefix functionals, original margins and discounting}\label{I:margins}
+
+Let $F$ be a coarse-prefix functional with TV Lipschitz constant $C_F$. Define the fine property by first mapping the full fine law to its coarse $T$-prefix and then applying $F$. Equation~\eqref{eq:C16:prefix} gives baseline value error $C_F[1-(1-\eta_0)^T]$ and treatment value error $C_F[1-(1-\eta_J)^T]$. The common image of comparison starts is essential: if the coarse domain includes additional starts whose effects are arbitrarily small, its infimum can be smaller even when every matched fine value agrees exactly. With the exact image identity, the pointwise reverse triangle bound gives \eqref{eq:C16:margin}.
+
+For discounted properties the same calculation is made before taking the full infinite sum. A point witness supplies a finite fine subkernel dominated by the actual fine induced kernel, whose projection is dominated by the actual coarse induced kernel; its initial submeasure is the matched Dirac law. For every original comparison start, the canonical source-to-prefix bridge identifies the resulting evolution measures with the relevant prefix marginals. With a bounded nonnegative time-dependent coarse score $g_n$ and weights $(1-\beta)\beta^n$, the actual output error is bounded by
+\[
+ \sum_{n\ge0}(1-\beta)\beta^n
+ \left[1-\prod_{t<n}(1-\eta_t)\right].
+\]
+Uniform upper bounds $e_0,e_J$ on these sums over all starts yield an original constitutive-margin error at most $e_0+e_J$. These statements permit the source witness and its chronological budget to depend on the comparison start, provided the final bounds are uniform. They do not replace the original $B_1$ infimum by a single sampled starting law.
+
+The nonstationary theorem permits a fine initial submeasure with mass $1-\epsilon$ and only projected domination by the coarse initial law. Its corresponding summand contains $(1-\epsilon)\prod_{t<n}(1-\eta_t)$. This generalization is a measure-level output theorem until the initial laws are connected to the particular original comparison experiment. The matched-Dirac original-margin theorem uses $\epsilon=0$ by construction. Keeping the scopes separate preserves the full generality of the nonstationary theorem without attaching an unsupported original-margin interpretation to arbitrary initial-law pairs.
+
+\subsection{Which exact properties are transported}\label{I:semantics}
+
+The exact theorem transports a conjunction whose components have different proofs. Region invariance uses a measurable preimage identity. Occupation semantics uses the actual path-law identity and convergence compatibility. Quantification over all admissible initial laws uses lifting. Point-start constitutive effects use property factorization. Uniform margins additionally use comparison surjectivity. Existence of an admitted witness uses the full label equivalence and target matching. Confirmatory descriptor nondegeneracy uses equality of time-indexed descriptor laws and lifted starts. Grounding uses the commutative relevance observation $g=\bar g\circ q$ on every state.
+
+These requirements need not be re-proved separately when a single full certificate bundles them, but they cannot be inferred from one another. In particular, an exact baseline kernel identity does not identify how a frozen intervention acts on hidden coordinates; an exact descriptor identity does not preserve a property that depends on information discarded by that descriptor; and a small approximate row defect does not make an exact region preimage invariant. The quotient results therefore preserve a declared comparison semantics, not all possible semantics on the two state representations.

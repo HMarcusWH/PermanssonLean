@@ -78,7 +78,7 @@ def _owner_approved_additions(head, paths, git):
     not part of the original 25 and are set aside."""
     import archive_successor_approval_v1 as approval
     try:
-        policy=raw(head,approval.POLICY_V2_PATH,git=git)
+        policy=approval.additions_policy(lambda path: raw(head,path,git=git))
     except Exception:  # noqa: BLE001 - absent policy v2: nothing is set aside
         return set()
     try:

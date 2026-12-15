@@ -32,7 +32,7 @@ APPROVED_WORKFLOW_SHA256 = "38a656410a38e3931566846bc76237958080df06786448cd9145
 # matrix to the two required application contexts. This is candidate-owned
 # reviewed configuration, not independent authentication of its own review.
 # The application release workflow (owner-engineering archive successor
-# contract v1, policy v2) is the one added workflow: it runs only on the
+# contract v1, policy v3) remains the one added workflow: it runs only on the
 # owner's manual dispatch, never on pull requests or pushes, so it cannot
 # produce a required context; its job names avoid every required context,
 # and only its publish job may write repository contents.
@@ -41,7 +41,7 @@ RELEASE_JOBS = {"release-build", "release-qualify-py312", "release-qualify-py313
 APPROVED_WORKFLOWS = {
     "a2-smoke.yml": "9ac3460a79cf861b43d5329d06a03650cc8c4de09d24cd677849eb1772c73a19",
     "a3-contractive-smoke.yml": "b7e3b723bb25e5287bdd60ee1470fabeeaac318617cca4f9ed1931c5a01c7931",
-    RELEASE_WORKFLOW: "dbaf5bd0318311899e6ede98de32acc9ed3319e706d30ce6159e9ef5e90d1ac8",
+    RELEASE_WORKFLOW: "c12834b0d1c7fabcac95b58fd593c73d090b959c41b2e7f0ad6e53208e3459e8",
     "application.yml": "1abb20c60b1eeb7fd7eae51048aa7e3729a64a652772760bc4f272f57d3d5da4",
     "b2-smoke.yml": "3204afca3fb58bc72f6c90bfe6ca2b17e06b9b6c2b500b6087ee4c66ca7baebc",
     "c-exit-random-entry-smoke.yml": "499a5c76ecff1ab3b891df24477b249f9809b13201e9cee6b0a84250b3087536",

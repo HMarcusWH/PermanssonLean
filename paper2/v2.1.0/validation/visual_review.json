@@ -1,0 +1,233 @@
+{
+  "format": "Permansson.VisualReview.v2.1.0",
+  "review_kind": "ASSISTANT_LAYOUT_REVIEW",
+  "review_date": "2026-12-15",
+  "independent_scholarly_review": false,
+  "mathematical_correctness_certified": false,
+  "inspection_method": "Every page was rendered at 100 dpi and inspected in 16-page contact sheets. Selected full-size page images were inspected for typography, tables, equations and current-edition wording. This is a layout and scope inspection, not independent mathematical acceptance.",
+  "manuscript": {
+    "pdf_sha256": "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94",
+    "layout_accepted": true,
+    "page_count": 244,
+    "contact_sheets": [
+      {
+        "file": "contact-01.png",
+        "sha256": "c4547ddeb10bbf18d4fcb781d6a338749274f42c826b81d2ea6c853af3f618a8"
+      },
+      {
+        "file": "contact-02.png",
+        "sha256": "e150a5d688148941fd2fe8eb3e9d591c458f7a34ac21d53547537b8663b19534"
+      },
+      {
+        "file": "contact-03.png",
+        "sha256": "300f9e22309de6e6c87a34917d381de55de5adbcf5c5993cd89b23e4ecc1b384"
+      },
+      {
+        "file": "contact-04.png",
+        "sha256": "f1429e664d12e3a56b9f080fba3b52c512cba2bc3bbd5707f311118d23ab5173"
+      },
+      {
+        "file": "contact-05.png",
+        "sha256": "6c1c96da9b7086c4e18527c3c1d2d83656cd4ac78b21b544dcabcb49964a7fc5"
+      },
+      {
+        "file": "contact-06.png",
+        "sha256": "d799b5de8fe2c66b3e57a6299437a5f8f5a011b120634edf4af2c4ce6c3ffa10"
+      },
+      {
+        "file": "contact-07.png",
+        "sha256": "60df3de4e33cf9ac403475db91a3c815ce08d22accdac070d6fdd44984bd8952"
+      },
+      {
+        "file": "contact-08.png",
+        "sha256": "55949be9f05b819e142cd69e8cfd66e5a5b60406f59fa298bd54f08ba80d9d9a"
+      },
+      {
+        "file": "contact-09.png",
+        "sha256": "c466699872881ea8c07d2d5f5af3926dac6269151b3574f1879e4dc89bcefb81"
+      },
+      {
+        "file": "contact-10.png",
+        "sha256": "a98fc72b32bd271c29d54458162c7a22dcddebd433ab7487e679703c80e9ddad"
+      },
+      {
+        "file": "contact-11.png",
+        "sha256": "0a4bfd5618585bf31636f9872bace056542f8c82ca8cc68d8a75cd48a4b302dd"
+      },
+      {
+        "file": "contact-12.png",
+        "sha256": "2b2d427d4f5f381d1d2bdec34a1770a34668152d96ef003cc84fa61b1939ee6a"
+      },
+      {
+        "file": "contact-13.png",
+        "sha256": "5974c6c9eaf7ecde8049d226f29e60e84abe2ca0088d40ef1c69ca6f67e086ac"
+      },
+      {
+        "file": "contact-14.png",
+        "sha256": "9ebbdc808677728f9467939b9c1d0d83d1b9288e97b488912f23f937020c473f"
+      },
+      {
+        "file": "contact-15.png",
+        "sha256": "03c5377355927b83f907253e6bf10284b6a91199d82b8515a8a39227326a6131"
+      },
+      {
+        "file": "contact-16.png",
+        "sha256": "1a06d49599795648b06fe94474c604032558a43f051ac39512454cc476896094"
+      }
+    ],
+    "full_size_pages": [
+      {
+        "page": 1,
+        "png_sha256": "b22b880a63bbd6ea5fc2b8ca2ba7ab5c99351a996996b38774ddef553fde908b",
+        "focus": "Author-preprint cover, version and edition boundary"
+      },
+      {
+        "page": 3,
+        "png_sha256": "cb74773f59e2359a2ac731562c2b5f5a66371bc6d91a5fbf2bf5ff1cbc9d2e1d",
+        "focus": "Editorial notes, source baseline and current native application scope"
+      },
+      {
+        "page": 140,
+        "png_sha256": "4f6bf459f787ce63e34be99a2bcce5269f9f4e9e49a9bfb0b61edc08b4db5ef7",
+        "focus": "One-round refinement versus full fixed-point chain and path notation"
+      },
+      {
+        "page": 141,
+        "png_sha256": "3252792937d47af64b463a58022c2a6974396923dbc7a2cc4baae4da7e4b6992",
+        "focus": "Normalized formal receiver versus signed-score paper argument"
+      },
+      {
+        "page": 142,
+        "png_sha256": "dfe03616ecd37f3df8e5497bdc026e6ab555340bb44263a94a379e8c22874fec",
+        "focus": "Poisson endpoint/no-exit example and parity calculation"
+      },
+      {
+        "page": 147,
+        "png_sha256": "6da02a3d03ac9a835ca83bfbeaa50c06e601d6cfe6b0c5831c3fae2f64dfad8f",
+        "focus": "Observe-first chronology, exact-menu premise and complete-policy proposition"
+      },
+      {
+        "page": 149,
+        "png_sha256": "df57daddba322a6ac4e137ae3ad1dac3c9af3f23c79fd1d3eed91a08f552e93b",
+        "focus": "Count-coverage claim and actual sampling-law premise"
+      },
+      {
+        "page": 151,
+        "png_sha256": "2411d183132dc8b8ddc045bc36ff53f3b61dee0582e583e267db4d0addce19b2",
+        "focus": "Evidence roles, LP certificate interpretation and resource-admission limits"
+      },
+      {
+        "page": 240,
+        "png_sha256": "7297a638d8cce9fc1f2e2178e6bb1797ea2129ba3d10d2545b5670fa0871a66f",
+        "focus": "Final compatibility heading, role table and document reproduction scope"
+      }
+    ],
+    "findings": "Consistent page furniture and readable text, equations and tables. No observed clipping, collisions, missing glyphs or unintended blank pages. Deliberate chapter/part whitespace is retained.",
+    "final_wording_rebuild": {
+      "prior_pdf_sha256": "c0b6c66b4af7471904c48e9901bfd5ab4d8ce25ffcdde9016420bd8cf351034e",
+      "change": "Compatibility appendix uses integration edition and author preprint consistently.",
+      "changed_raster_pages": [
+        13,
+        240
+      ],
+      "unchanged_raster_page_count": 242,
+      "reinspected_changed_contact_sheets": [
+        "contact-01.png",
+        "contact-15.png"
+      ],
+      "other_contact_sheets": "Inspected before this wording edit and verified byte-identical after the final rebuild."
+    }
+  },
+  "guide": {
+    "pdf_sha256": "2a169e2a90921ba9ead4f52b019752c2c43bf7413227abeb3862c07d43c02c83",
+    "layout_accepted": true,
+    "page_count": 205,
+    "contact_sheets": [
+      {
+        "file": "contact-01.png",
+        "sha256": "e361be2d7d2283b529b94b0962ad451475ee4adee30ec96efcafb6f3c20b92db"
+      },
+      {
+        "file": "contact-02.png",
+        "sha256": "787298351dbe3a4c977e544e5908474891bf6020fa84856781d3f0b1db43100c"
+      },
+      {
+        "file": "contact-03.png",
+        "sha256": "9708c3e497bc772c190b03a48ef000e96d4d687a6487775782ad006afd06eda0"
+      },
+      {
+        "file": "contact-04.png",
+        "sha256": "53b21a85b339bc216916afdb5d54aacea81b8118cd86555b06e7d713277af9ab"
+      },
+      {
+        "file": "contact-05.png",
+        "sha256": "eef198a8ae4852083b6d6bf604cfd8c769c34afb766c7ca1eeebef4cfd7de897"
+      },
+      {
+        "file": "contact-06.png",
+        "sha256": "5e76f97613df64e5da629c9f172333a383c38af4d98a7d937070e5a4f82eec91"
+      },
+      {
+        "file": "contact-07.png",
+        "sha256": "630db523100248486e5821036b151757260693a66cd809cf112aa64c74c7ec72"
+      },
+      {
+        "file": "contact-08.png",
+        "sha256": "25088297aff98a35f1dc2b47fd5d947d2b9b2350d99ed9e23374cadd174efaab"
+      },
+      {
+        "file": "contact-09.png",
+        "sha256": "effccb1bd257dbb0e727363e6deeec32ed5ff3ceaee87da913994888e9e5268b"
+      },
+      {
+        "file": "contact-10.png",
+        "sha256": "8855e8c540c93ddb60944c343cdad14549bd64a5c3dbcc72b38e0d78eda7ed7f"
+      },
+      {
+        "file": "contact-11.png",
+        "sha256": "2737290e60d05ecaed1fbde0227090138d0e31aa68dbce94cc452781e36cb9bd"
+      },
+      {
+        "file": "contact-12.png",
+        "sha256": "2f82da4e7db13bc0c2d1019e7760ed9bcf1a7b8dcb62613cceee593cebbe6c8e"
+      },
+      {
+        "file": "contact-13.png",
+        "sha256": "a4bd40a7e778ca23f53a83968fd1b37ef9b84459777939a3fdb11f6fdc6461b5"
+      }
+    ],
+    "full_size_pages": [
+      {
+        "page": 1,
+        "png_sha256": "c9afb84a4c86ad4801d320f7d9a6a5744ba42d3f34301b8971c003821ef594e9",
+        "focus": "Cover, version, date and author-preprint designation"
+      },
+      {
+        "page": 8,
+        "png_sha256": "b1c20468bbc72e5236f118a3b264420d1cd881c8607220fa7ff65a906e5d2ba3",
+        "focus": "Current application commands, version, platform and reproduction instructions"
+      },
+      {
+        "page": 94,
+        "png_sha256": "9a5fdaa9caad5def857197dc817d2cd8a0af57b122dcddd093e892a87e43ae09",
+        "focus": "Retained numerical-result table and independent-checker rule"
+      },
+      {
+        "page": 202,
+        "png_sha256": "2866ad3ae0d6de3a6f57509774f679c6e86317b30cf4366f864a1f8b3b83bbc9",
+        "focus": "Normalized score boundary and common-clock formulas"
+      },
+      {
+        "page": 203,
+        "png_sha256": "d7068fb69b762e3ac44a931024949c09e9cd115449fb8e7c988817b16c8eb2ca",
+        "focus": "Observe-first complete-policy correspondence and exact menu premises"
+      },
+      {
+        "page": 205,
+        "png_sha256": "7547475e95c806c121434d84dc09846f296b794d47fa86d65f3869c473ceb50f",
+        "focus": "Reproduction procedure and optional portfolio/independent-review boundary"
+      }
+    ],
+    "findings": "Consistent page furniture and readable text, equations and tables. No observed clipping, collisions, missing glyphs or unintended blank pages. Deliberate chapter/part whitespace is retained."
+  }
+}

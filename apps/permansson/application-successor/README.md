@@ -1,31 +1,37 @@
 # Permansson application successor
 
-An exact-rational application for finite strategic-world models
+A native application for finite strategic-world models, with exact rational
+and validated interval computations
 (`α` action selection, `P` world transition, `U` strategic update). For a
 declared finite model it computes a result. An **independent checker**
 recomputes that result. Optionally, it then produces a **source-bound Lean
 candidate**, in which the request's numbers appear as literal rationals in
 theorems that transfer results of the `PermanssonResearch` library.
 
-> **Status: version 0.2.0, released on 2026-11-01 as
-> [`permansson-app-v0.2.0`](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.2.0)
-> for the 26-profile numeric scope on Linux CPython 3.12 and 3.13. Not
-> independently certified.** The release was made by the owner-dispatched
-> release workflow and its gate, under an owner-engineering policy that claims
-> no independent security review ([`docs/RELEASE_ACCEPTANCE.md`](docs/RELEASE_ACCEPTANCE.md)).
-> Checked numeric-profile reports retain `kernel_checked_proof=NOT_EXECUTED`,
-> `scientific_claims_verified=false` and `empirical_identification=NOT_IDENTIFIED`.
-> Raw receipts and checker results have profile-specific fields; the native
-> wrapper reports `lean_status=NOT_EXECUTED` in `application_result.json`.
-> A checked numeric result or a compiled Lean candidate is a statement about
-> the declared finite model, not about a real-world regime.
+> **Current source version: 0.3.0.** The native release combines the compatible
+> 26-profile finite numeric interface with the versioned 20-profile native
+> interface, covering 30 profile/mode pairs and 47 literal examples. It targets
+> Linux x86_64 with CPython 3.12 and 3.13. Publication is established by the
+> actual `permansson-app-v0.3.0` tag and authenticated release manifest, not by
+> the version string or this page. See the [release procedure](docs/RELEASE_ACCEPTANCE.md).
+>
+> The [published 0.2.0 numeric release](docs/RELEASE_ACCEPTANCE_0_2_0.md) keeps
+> its original source, scope and hashes. The native software release does not
+> claim independent security review, independent mathematical acceptance or
+> empirical identification. Receiving source remains `NOT_EXECUTED` until an
+> actual subject-specific compiler observation is supplied separately.
 
-The package is additive under `apps/permansson/application-successor/`. Its
-released numeric interface, December candidate and native-provider
-qualification have separate contracts. The original numeric release workflow,
-`.github/workflows/application-release.yml`, was added in PR #118 under an
-owner-approved change to the reviewed workflow contract. Later source work
-does not rewrite that release or the frozen theory and application artifacts.
+Use `permansson-app` for the established numeric commands and `permansson-native`
+for the versioned native request/receipt interface. The latter is a console
+alias of `python -m permansson_app.successor_candidate_v2`; the V2 wire schemas
+and conservative receipt authority fields are unchanged. `permansson-governance`
+remains available for the evidence and policy tools.
+
+The native release qualifies both a wheel and a normalized-sdist wheel on each
+supported interpreter. Its four-route procedure checks installed imports,
+all selected application methods, all 47 native examples and the compatible
+numeric/native walkthrough. Its scope is separate from the historical full
+portfolio certificate and external-provider admission.
 
 ## Using the research checkout
 
@@ -34,17 +40,15 @@ Choose the route for the object you want to run:
 | Object | Start here | Evidence scope |
 | --- | --- | --- |
 | Published 0.2.0 numeric application | [Install the release](#install-the-published-release), then [profile reference](docs/CAPABILITY_SCOPES.md) | 26 finite numeric profiles; dated release assets and Linux CPython 3.12/3.13 qualification |
-| December V2 candidate | [Set up the selected source or wheel](docs/UNIFIED_INTEGRATION_V2.md#set-up-the-selected-source-or-installed-candidate), then [replay examples](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) | 20 profiles, 47 cases and 30 profile/mode pairs; compiler and installed-artifact checks remain separate |
+| Native 0.3.0 interface | [Set up the selected source or wheel](docs/UNIFIED_INTEGRATION_V2.md#set-up-the-selected-source-or-installed-candidate), then [replay examples](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) | 20 profiles, 47 cases and 30 profile/mode pairs; compiler and installed-artifact checks remain separate |
 | External native provider qualification | [Native pipeline](docs/NATIVE_PIPELINE_CANDIDATE.md) and [static supervisor](docs/STATIC_SUPERVISOR_CANDIDATE.md) | Exact provision, actual host controls and candidate backend review |
 
 The native C10/C11 wrappers retain their [separate numeric and replay route](#native-c10--c11-numeric-execution).
 They are distinct from the external provider pipeline. The
 [current integration map](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/UNIFIED_INTEGRATION.md)
-connects the merged #162 source to the operator handoff and subsequent replay
-records. The [guide index](docs/README.md) lists the local contracts.
+connects the release source to the operator handoff and scoped execution records. The [guide index](docs/README.md) lists the local contracts.
 
-After the V2 setup, the runner introduced by #162 can list, replay one, or
-replay all packaged cases:
+After the native setup, list, replay one, or replay all packaged cases:
 
 ```bash
 python -B -m permansson_app.successor_examples_v2 --list
@@ -65,8 +69,8 @@ The [paper reading map](docs/PAPER2_MAPPING.md) connects every registered profil
 to the reviewed v2.0.1 manuscript, including exact arithmetic, independent
 receipts, reflected Lean instances and the separate native C10/C11 routes.
 It also links the versioned PDF, source package and reviewed-edition residual ledger.
-The new manuscript has its own edition; application version 0.2.0 and the
-November 1 release evidence retain their existing scope.
+The [v2.1.0 manuscript](https://github.com/HMarcusWH/PermanssonLean/blob/main/paper2/v2.1.0/README.md) has its own edition.
+The application release and each paper edition retain their separate evidence scopes.
 
 ## Quick start
 
@@ -74,6 +78,10 @@ Linux with Python 3.12 or 3.13. Other platforms are unsupported for this
 release: the whole-run budget relies on Linux process limits.
 
 ### Install the published release
+
+The following commands reproduce the historical 0.2.0 numeric release. To use
+0.3.0 after its release is published, set `V=0.3.0` and verify that the downloaded
+manifest names `successor-native.v1`, both platforms and all four installed routes.
 
 In a fresh download directory outside the source checkout, download the
 release files, check them and install the wheel:
@@ -117,10 +125,10 @@ permansson-app about                              # where the package is importe
 permansson-app resources --full --output /tmp/permansson-resources
 ```
 
-This source installation reports package metadata 0.2.0; identify it by its
-checkout commit and tree rather than treating it as the published wheel.
-V2 installed qualification builds its own
-[development overlay](docs/UNIFIED_INTEGRATION_V2.md#set-up-the-selected-source-or-installed-candidate).
+This source installation reports package metadata 0.3.0. Record its checkout
+commit and tree; a source installation does not establish that it is the
+published release wheel. The [native release procedure](docs/RELEASE_ACCEPTANCE.md)
+qualifies final distribution bytes without a development-version overlay.
 
 Run one numeric profile, then emit and recheck its Lean candidate. The final compiler
 command additionally requires the pinned Research library build described in
@@ -285,7 +293,7 @@ completion. The following are outside this application and are not claimed:
 - independent mathematical certification of the original 45 cases and the
   later 11 claims;
 - empirical identification;
-- a release decision by a numeric run; the separate owner-activated 0.2.0
+- a release decision by a numeric run; the separate owner-activated software
   release is recorded in [`RELEASE_ACCEPTANCE.md`](docs/RELEASE_ACCEPTANCE.md);
 - the 30-workflow GitHub Actions trust-profile migration (T2). The
   `archive-reproducibility` check itself was repaired separately, in pull

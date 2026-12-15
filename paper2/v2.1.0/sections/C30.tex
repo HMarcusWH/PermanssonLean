@@ -1,0 +1,66 @@
+\section{Formalization, reproducibility, and source concordance}\label{sec:C30}
+
+The second edition combines a mathematical exposition with a source-bound evidence record. Its mathematical source is commit \code{c5a36cd6189e2a249d5f4bc11f31698917dc8b10}. The publication snapshot is \code{f0dee1c11a20f96c9a11b380e942b9252e6ebe44}, following the documentation merge of PR127 on 20 November 2026. The comparison between these snapshots leaves all 1,607 tracked Lean, Python and TeX blobs unchanged. The Lean toolchain is \code{leanprover/lean4:v4.34.0}; the manifest pins mathlib to \code{5ed2965256430c3649e86755f9576b54eca72435}. Source links in mathematical notes use the immutable mathematical commit rather than a moving branch. \citep{Repo2026,Guide2026}
+
+\subsection{The inventory universe}\label{sub:C30:01}
+The inventory reads the tracked tree, the earlier-paper attachments and recovered source companions, recursively indexed archives, and unique blobs in the retained historical bundle. It does not restrict coverage to root imports or to the forty navigation anchors selected in an earlier planning pass. Those anchors remain useful entry points, but they are not the mathematical universe.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lr}
+\toprule Source class & Indexed count\\\midrule
+Tracked files at publication snapshot & 2,338\\
+Lean files: core / research / roots / standalone verification & 64 / 710 / 2 / 22\\
+Lean declaration or example units & 7,690\\
+Lexical theorem / lemma declarations & 5,038 / 5\\
+Definitions / abbreviations & 2,135 / 131\\
+Structures / inductives / instances / examples & 126 / 8 / 221 / 26\\
+Python files & 793\\
+Python function/class units / module-scope statement units & 7,373 / 4,593\\
+Embedded Lean-like strings / declaration candidates & 966 / 809\\
+Narrative files / heading-label-display units & 370 / 3,071\\
+Data and contract files & 289\\
+Tracked ZIP files / nested container occurrences / members & 10 / 18 / 306\\
+Historical advertised refs / distinct roots / unique source blobs & 36 / 26 / 775\\
+Historical blobs byte-identical to the current tree & 727\\\bottomrule
+\end{tabular}
+\caption{Source inventory counts. Lexical and AST units are indexing objects, not a count of independently proved mathematical results.}\label{tab:inventory}
+\end{table}
+
+The Lean index includes private declarations, anonymous instances and examples. Automatically generated constructors, projections and recursors belong to their parent structure or inductive obligation until a compiler export identifies them individually. A lexical namespace reconstruction is not an elaborated Lean name. Likewise, a Python function can package data, generate a candidate proof or carry a substantive mathematical check; AST counts do not decide which. The conservative inventory retains uncertain units for explicit review rather than discarding them as infrastructure.
+
+Historical byte identity permits a precise alias: one treatment can serve identical content while every occurrence retains its path and version. Matching titles, version strings or a PDF/TeX pairing is weaker and does not justify an automatic alias. Changed statements require a reconciliation that preserves differences in hypotheses, conclusion, proof or status. Appendix~\ref{app:B} records the principal lineage changes, while the machine-readable source package retains the occurrence-level inventory.
+
+\subsection{What a formal theorem establishes}\label{sub:C30:02}
+A Lean theorem establishes its elaborated type in the declared environment and under its listed premises and transitive axioms. The mathematical interpretation requires reading that full type, including implicit parameters and bundled record fields. For example, a theorem about a supplied invariant law does not construct such a law; a result about a supplied occupation factorization does not prove that every path observable has it; and an exact equality of a projected event does not identify two differently typed complete path laws.
+
+\begin{definition}[Evidence coordinates]\label{def:evidence-coordinates}
+For each mathematical claim, retain at least the following separate fields: source existence and identity; literal statement and assumptions; manuscript derivation; source-to-manuscript correspondence; compiler execution; numerical execution; mathematical adequacy for the stated question; independent review or acceptance; and empirical identification. A field can be supported while another remains unresolved.
+\end{definition}
+
+This explains why the accepted research companion, the subsequent closure draft, current providers, compiler receipts and application release each retain their own identities. The accepted companion is frozen at \code{5822cdff0fc360d9e368e10ff5f7576c3141a1b3}; its seventeen anchor labels document that source's accepted scope. Later multiagent, occupation, control and algebra results are incorporated through their current statements, not by retrospectively changing what that companion contained. The thirteen-file mathematical-closure draft is a substantive prior exposition, while its status prose is not allowed to override a later source-bound receipt. Conversely a later successful compiler run does not create an independent case decision.
+
+The historical case registers use several namespaces. The original forty-five cases and eleven later claims form fifty-six records, but labels such as Q-03 and Q3 are different records. The original twenty-four core interpretations, seventeen companion anchors and forty paper-navigation anchors are also different inventories. Appendix~\ref{app:O} gives their mathematical crosswalk. No count is used as a proxy for completeness of another register.
+
+\subsection{Current manuscript correspondence}\label{sub:C30:03}
+The source package supplies two directions of navigation. Every manuscript section and numbered mathematical item is indexed by its actual label and source notes. Every indexed source unit retains a destination, version and review status. A file-level or chapter-level destination is useful routing, but it is not marked as a completed declaration-level semantic equivalence merely because that chapter exists. In particular, several Lean lemmas can be intermediate steps of one proof, yet that consolidation requires checking their full content rather than equating similar names.
+
+The present artifact is a full integrated manuscript draft, with all thirty-one sections and sixteen integral appendices. Its proofs and examples are written, and the companion ledger distinguishes explicit source-cited treatment from family-level routing and residual semantic reconciliation. The edition does not assert that every one of the 7,690 lexical units has received independent line-by-line review. This is a review-status limitation on the draft, not a claim that source inventory alone constitutes a finished paper. The original complete-coverage requirement is retained in the ledger so that remaining source-to-prose checks cannot be silently discarded.
+
+\begin{definition}[Coverage dispositions]\label{def:coverage-disposition}
+A substantive source item is discharged only by one of the following: a numbered statement with assumptions and proof or derivation; an explicit intermediate step in such a proof; a checked exact duplicate or equivalent formulation; a historical statement reconciled with its corrected successor; or an explicitly stated conditional or open item with its unresolved obligation. A bare import, repository link or bibliography entry is not by itself a mathematical treatment.
+\end{definition}
+
+The final draft checks enforce the presence of all required section and appendix files, resolve internal references and bibliography keys, verify source-path existence, and locate mathematical labels. Those structural checks catch omission and navigation defects. They do not replace mathematical review, proof-kernel replay or identification analysis. The semantic review record therefore remains distinct from the LaTeX build record.
+
+\subsection{Reproduction of this edition}\label{sub:C30:04}
+The editable source package contains the complete LaTeX manuscript and bibliography, exact calculation scripts and their results, the manuscript/source concordance, source identities, and a build command. It excludes transient extraction caches and does not require an external guide to read the mathematical arguments. The mathematical repository remains separately pinned; the paper's build does not modify it.
+
+Three exact calculation suites were freshly performed for this edition using integer or rational arithmetic: the complete frozen pricing-grid enumeration in Proposition~\ref{prop:bm-exact}; the saved-model noninvariance fraction in Equation~\eqref{eq:exact-noninvariance}; and the X1 reconstruction of 144 stochastic rows, 24 terminal values, six survival values, 54 component/start effects, 36 Poisson identities and eight player-advantage entries. Their scripts and machine-readable results are included. The X1 checks compare the reconstructed formulas with the manuscript constants; they do not claim that every historically emitted matrix file has been rebound entry by entry. Historical application statistics are attributed to their archived reports and were not silently relabeled as newly reproduced analyses. Compilation of this manuscript is also separate from a fresh compilation of the entire Lean research tree. Stored compiler receipts retain their producing commits, target names, positive and negative controls and allowed-axiom records; they are not represented as newly executed merely because their conclusions are discussed here.
+
+To reproduce a formal claim, a reader should select its exact provider and theorem, restore the pinned toolchain and dependencies, elaborate the full statement, inspect its transitive axioms, and run the corresponding positive and semantic negative controls where available. To reproduce a numerical application, the reader should preserve the exact input, producer output, independently checked receipt and declared profile bounds. To evaluate an empirical claim, the reader must additionally reconstruct the observation and identification pipeline of Section~\ref{sec:C28}. These are linked tasks with different stopping conditions.
+
+\subsection{Scholarly and implementation boundaries}\label{sub:C30:05}
+The theory builds on standard probability, ergodic theory, coupling, control, stochastic games, causal identification and formal verification. The value of the integrated treatment is the precise relationship between these tools and the typed regime and intervention predicates. A first-party wrapper around an external theorem does not create a new theorem of probability, and a formal proof does not by itself establish research priority. External library results are dependencies to cite and pin, while first-party adaptations, specialized hypotheses and stronger conclusions are part of this edition's mathematical scope.
+
+The strongest publication claim supported by this draft is therefore its explicit mathematical content and source-bound derivation record. A later submission can add independent review and complete declaration-level reconciliation without changing that evidentiary vocabulary. It should preserve the source and manuscript version that a reviewer actually assessed.

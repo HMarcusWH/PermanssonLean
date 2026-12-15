@@ -81,15 +81,31 @@ class UnifiedInstalledControls(unittest.TestCase):
 
     def test_artifact_scope_preserves_exact_historical_gate_and_metadata(self):
         scope = q.decode((q.ROOT / q.SCOPE).read_bytes())
-        q.validate_scope(scope)
-        for field in ("legacy_exact_profile_ids", "platforms", "distribution_routes"):
+        # v2 deliberately pins the 0.2.0 metadata at PR155. The native 0.3.0
+        # release has its own policy; it must not rewrite those pins or make
+        # this historical qualifier accept new release bytes. Exercise the
+        # original contract against its real Git anchor, then prove that it
+        # still rejects the current metadata. This is a local shared clone,
+        # with no network fetch and no mutation of the source repository.
+        with tempfile.TemporaryDirectory() as tmp:
+            historical = Path(tmp) / "historical"
+            subprocess.run(["git", "clone", "--quiet", "--shared", "--no-checkout",
+                            str(q.ROOT), str(historical)], check=True,
+                           capture_output=True)
+            subprocess.run(["git", "-C", str(historical), "checkout", "--quiet",
+                            "--detach", q.ANCHOR], check=True, capture_output=True)
+            q.validate_scope(scope, repo=historical)
+            for field in ("legacy_exact_profile_ids", "platforms", "distribution_routes"):
+                bad = copy.deepcopy(scope)
+                bad[field].pop()
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    q.validate_scope(bad, repo=historical)
             bad = copy.deepcopy(scope)
-            bad[field].pop()
-            with self.subTest(field=field), self.assertRaises(ValueError):
-                q.validate_scope(bad)
-        bad = copy.deepcopy(scope)
-        bad["historical_preservation_sha256"].pop(q.PRESERVATION_PATHS[0])
-        with self.assertRaises(ValueError): q.validate_scope(bad)
+            bad["historical_preservation_sha256"].pop(q.PRESERVATION_PATHS[0])
+            with self.assertRaises(ValueError):
+                q.validate_scope(bad, repo=historical)
+        with self.assertRaisesRegex(ValueError, "historical gate or metadata changed"):
+            q.validate_scope(scope)
 
         # The unchanged PR155 runner calls its own interpreter with
         # "-Im pip --python <installed>". Reproduce that boundary offline.

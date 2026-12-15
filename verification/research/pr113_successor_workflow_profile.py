@@ -353,7 +353,7 @@ def _owner_approved_additions(read,active_paths):
     or changed workflow still fails the original-set check.
     """
     try:
-        raw=read(approval.POLICY_V2_PATH)
+        raw=approval.additions_policy(read)
     except Exception:  # noqa: BLE001 - absent policy v2: nothing is set aside
         return set()
     try:

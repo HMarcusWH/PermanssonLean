@@ -4,9 +4,24 @@
 
 ## Choose the edition first
 
-For the December review candidate, start at the [current integration map](../UNIFIED_INTEGRATION.md), [complete candidate manuscript/guide](../../paper2/next-edition-candidate/README.md), [editorial corrections](CANDIDATE_CORRECTIONS.md) and [semantic review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md). Its new exact-source replay follows the [single operational handoff](../operations/UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order), including [environment prerequisites](../operations/UNIFIED_INTEGRATION_HANDOFF.md#prepare-the-replay-environment).
+For the current author preprint, start at [paper v2.1.0](../../paper2/v2.1.0/README.md),
+[reference v2.1.0](../reference/v2.1.0/README.md), the
+[chapter map](../UNIFIED_INTEGRATION.md#read-the-new-chapters) and
+[current formalization scope](../CURRENT_FORMALIZATION_MAP.md). Use
+[checks by purpose](../VERIFYING_A_CHECKOUT.md#choose-the-check) to select ordinary
+CI, native artifact qualification or paper reproduction.
 
-The instructions below reproduce the reviewed November v2.0.1 edition and its released 26-profile application scope. For the separate 20-profile, 47-example V2 candidate, use the [current application guide](../../apps/permansson/application-successor/docs/UNIFIED_INTEGRATION_V2.md). The native C10/C11 contracts remain separately versioned.
+The [December review candidate](../../paper2/next-edition-candidate/README.md),
+its [editorial corrections](CANDIDATE_CORRECTIONS.md) and
+[semantic review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) remain available
+at their original scope. The [advanced handoff](../operations/UNIFIED_INTEGRATION_HANDOFF.md)
+retains the broader portfolio certificate's separate execution contract.
+
+The instructions below reproduce the reviewed November v2.0.1 edition and its
+26-profile application reading map. For native application 0.3.0 and its unified
+20-profile, 47-example interface, use the [application walkthrough](../APPLICATION_WALKTHROUGH.md)
+and [release guide](../../release/unified-v2.1.0/README.md). The C10/C11 contracts
+remain separately versioned.
 
 ## Read without installing anything
 

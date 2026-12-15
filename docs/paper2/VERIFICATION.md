@@ -18,7 +18,16 @@ The [review report](../../paper2/v2.0.1/Permansson_Regimes_v2_0_1_Review_Report_
 | Integrity / inherited source checks | Canonical protected objects, source identities and allowed changes | Mathematical adequacy or independent security approval |
 | Case acceptance / empirical review | The separately declared criterion and its evidence | No other row automatically supplies this decision |
 
-## Current candidate reproduction
+<a id="current-candidate-reproduction"></a>
+
+## Current edition and preserved candidate reproduction
+
+For v2.1.0, use its [publication source and build instructions](../../paper2/v2.1.0/README.md),
+[reference](../reference/v2.1.0/README.md) and
+[publication manifest](../../paper2/v2.1.0/publication_manifest.json).
+Native application 0.3.0 has its own [installed release qualification](../VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release).
+Neither route requires relabeling historical scientific acceptance or an
+incomplete full-portfolio campaign.
 
 The reviewed-edition checks below retain their stated source and artifact scope. For the December manuscript and guide, use the [candidate reproduction guide](../../paper2/next-edition-candidate/README.md#reproduction), [semantic review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) and [correction index](CANDIDATE_CORRECTIONS.md). Rendered source edits require two clean builds per document, matching PDF digests, mechanical page/font/link checks and an actual layout-inspection record.
 

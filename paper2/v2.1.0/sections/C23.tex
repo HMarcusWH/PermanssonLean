@@ -1,0 +1,163 @@
+\section{Discounted full-history verification and the X1 model}\label{sec:C23}
+
+A one-step deviation inequality becomes a full dynamic incentive theorem only after controlling arbitrary admissible histories, the infinite discounted tail, and the relation between recorded actions and the original state process. We develop this passage first in a finite game and then apply it to both players of X1. The resulting equilibrium verification, occupation theorem, and constitutive-margin calculations answer different questions; the example makes their independence explicit.
+
+\subsection{Action-retaining histories and the verification identity}
+
+Let $Y$ and the players' action sets be finite. Fix an opponent policy $\tau(b\mid y)$, a stochastic physical/update row $Q(y,a,b,z)$, a reward $r(y,a,b)$ with $\abs{r}\leq R$, and a discount $0\leq\beta<1$. The deviating player uses any real behavioral policy $\sigma_t(a\mid h_t)$ on the complete past of states and both players' actions. At the current step, its action and the opponent action are conditionally independent draws given the allowed information, with conditional joint row $\sigma_t(a\mid h_t)\tau(b\mid y_t)$. Neither player observes the other's current private draw before choosing its own action.
+
+The finite action-retaining atom is
+\begin{equation}\label{eq:C23-trace-atom}
+ \mu(y_0)\prod_{t<N}
+ \sigma_t(a_t\mid h_t)\tau(b_t\mid y_t)Q(y_t,a_t,b_t,y_{t+1}).
+\end{equation}
+These consistent finite laws determine the canonical trace law. Define
+\begin{equation}\label{eq:C23-Qvalue}
+ (\mathcal QV)(y,a)=\sum_b\tau(b\mid y)
+ \left[r(y,a,b)+\beta\sum_zQ(y,a,b,z)V(z)\right]
+\end{equation}
+for a bounded candidate value $V$. Its one-step loss is $\ell_V(y,a)=V(y)-(\mathcal QV)(y,a)$.
+
+\begin{theorem}[Full-history discounted performance identity]\label{thm:C23-performance}
+For every initial probability row $\mu$ and every nonanticipating real behavioral policy $\sigma$,
+\begin{equation}\label{eq:C23-performance}
+ \E_\mu^\sigma\sum_{t\geq0}\beta^t r(Y_t,A_t,B_t)
+ +\sum_{t\geq0}\beta^t\E_\mu^\sigma\ell_V(Y_t,A_t)
+ =\sum_y\mu(y)V(y).
+\end{equation}
+If $\mathcal QV(y,a)\leq V(y)$ for every state and action, the candidate value bounds the payoff of every such policy. If a policy $\pi$ averages $\mathcal QV$ to $V$ at every allowed history, then $\pi$ attains the bound for every initial row.
+\end{theorem}
+
+\begin{proof}
+Conditional expectation of \eqref{eq:C23-Qvalue} under \eqref{eq:C23-trace-atom} yields
+\[
+ \E\ell_V(Y_t,A_t)=\E V(Y_t)-\E r(Y_t,A_t,B_t)-\beta\E V(Y_{t+1}).
+\]
+Multiply by $\beta^t$ and sum from $0$ through $N-1$. All intermediate value terms cancel, leaving the initial value minus $\beta^N\E V(Y_N)$. This remainder tends to zero because $V$ is bounded. The reward series is absolutely bounded by $R/(1-\beta)$ and its tail by $R\beta^N/(1-\beta)$. The loss is also bounded, so both series converge absolutely and expectation may be exchanged with their sums. This proves \eqref{eq:C23-performance}. Nonnegative losses give verification, and identically zero conditional expected loss gives attainment.
+\end{proof}
+
+The finite telescoping and infinite verification are \src{PermanssonResearch/Games/DiscountedVerification.lean}{infinite_performance_difference}, \src{PermanssonResearch/Games/DiscountedVerification.lean}{discounted_verification}, and \src{PermanssonResearch/Games/DiscountedVerification.lean}{discounted_attainment}. The independent canonical path-integral identification is \src{PermanssonResearch/Games/DiscountedTraceExpectation.lean}{payoff_eq_expected_path_sum}. Together they give an actual infinite-path statement, extending the usual dynamic verification idea \cite{Shapley1953} to the explicitly declared full-history class.
+
+The information restriction is testable. Against an independent fair Boolean opponent draw, the probability of matching that draw is $1/2$ under any allowed current behavioral rule. A purported policy that copies the unobserved current opponent action is not an admissible history policy. The boundary is formalized in \src{PermanssonResearch/StrategicWorld/InformationBoundary.lean}{actual_step_fair_matching} and \src{PermanssonResearch/StrategicWorld/InformationBoundary.lean}{no_unobserved_draw_copy}.
+
+\subsection{The X1 strategic and physical primitives}
+
+In X1, the physical state $x\in\{0,1\}$ indicates depletion or repletion. Players $i=1,2$ choose extraction actions $a_i\in\{0,1\}$ and have memory $q_i\in\{0,1,2\}$. Thus
+\[
+ S=\{0,1,2\}^2,\quad Y=S\times\{0,1\},\quad A=\{0,1\}^2.
+\]
+The model has eighteen joint states. With $[z]_0^1=\max(0,\min(1,z))$, the fixed physical mechanism is Bernoulli with repletion probability
+\begin{equation}\label{eq:C23-X1-world}
+ p_{\rm rep}(x,a_1,a_2)
+ =\left[\left(\frac9{10}\ind{x=1}+\frac14\ind{x=0}\right)
+                   -\frac{a_1+a_2}{4}\right]_0^1.
+\end{equation}
+The reward and discount are
+\begin{equation}\label{eq:C23-X1-reward}
+ r_i(x,a)=\frac12xa_i-\frac{193}{211}a_ia_{-i}
+                   -\frac1{10}(1-x),\qquad \beta=\frac9{10}.
+\end{equation}
+All compared generators use this identical physical kernel and these identical reward parameters.
+
+The equilibrium action rule draws independently for the two players, each extracting with probability
+\[
+ \pi(1\mid x)=\begin{cases}1/2,&x=1,\\0,&x=0.\end{cases}
+\]
+Its memory update retains $(q_1,q_2)$. The learner instead extracts with probability
+\begin{equation}\label{eq:C23-learner-rate}
+ \lambda(q_i)=\frac1{20}+\frac9{20}q_i,
+\end{equation}
+so the three probabilities are $1/20,1/2,19/20$. It compares the realized old-world reward with reference payoff $b(1)=1/20$, $b(0)=-1/20$, and updates
+\begin{equation}\label{eq:C23-learner-update}
+ q_i'=\left[q_i+(2a_i-1)\operatorname{sgn}(r_i(x,a)-b(x))\right]_0^2.
+\end{equation}
+Although the strategic update is executed after the world draw, this particular update deliberately reads the old world $x$ and the recorded actions. It ignores the new world $x'$. Replacing $x$ by $x'$ or resetting memory before the current actions would change the model.
+
+For either mode $m$, let $p_i^m(y)$ be the appropriate action probability and let $U_m(y,a)$ be the deterministic next memory. With $b_p(a)=p$ for $a=1$ and $1-p$ for $a=0$, the full primitive-derived matrix is
+\begin{equation}\label{eq:C23-X1-matrix}
+ K_m((q,x),(q',x'))=
+ \sum_{a_1,a_2}b_{p_1^m(q,x)}(a_1)b_{p_2^m(q,x)}(a_2)
+       b_{p_{\rm rep}(x,a)}(x')\ind{q'=U_m((q,x),a)}.
+\end{equation}
+This specifies every entry of both eighteen-state matrices. Equality with the actual typed transition atoms is \src{PermanssonResearch/X1/OccupationTargets.lean}{transitionEntry_eq_numerical}; the reinforcement simplification is checked against the old-world definition in \src{PermanssonResearch/X1/InterventionNumerics.lean}{elementaryUpdate_eq_updateL}.
+
+\subsection{Both players, every memory state, and every history}
+
+For each player take
+\[
+ V_i(q,1)=-\frac{81}{211},\qquad V_i(q,0)=-\frac{121}{211}.
+\]
+Against the opponent's fixed $\pi$ action rule, exact substitution in \eqref{eq:C23-Qvalue} gives
+\begin{equation}\label{eq:C23-X1-loss}
+ V_i(y)-(\mathcal Q_iV_i)(y,a_i)
+ =\frac9{211}\ind{x=0,\ a_i=1}.
+\end{equation}
+The equality is checked for both player indices, both worlds, and both own actions. It holds for either declared memory-update mode because $V_i$ depends only on the world. Rewards are bounded in absolute value by $2$ and candidate values by $1$, so Theorem~\ref{thm:C23-performance} applies.
+
+\begin{corollary}[X1 exact full-history identity]\label{cor:C23-X1-full-history}
+For both players, either declared update mode, every initial probability row on all eighteen states, and every allowed real behavioral history deviation,
+\begin{equation}\label{eq:C23-X1-full-history}
+ J_i(\sigma;\pi,\mu)=\mu V_i-
+ \frac9{211}\E_\mu^{\sigma,\pi}\sum_{t\geq0}
+       \left(\frac9{10}\right)^t\ind{X_t=0,A_{i,t}=1}.
+\end{equation}
+The candidate $\pi$ attains $\mu V_i$, and every such deviation has payoff at most that value.
+\end{corollary}
+
+The full-history and actual trace-integral identities are \src{PermanssonResearch/X1/FullStrategyCertificate.lean}{exact_behavioral_performance_difference} and \src{PermanssonResearch/X1/FullStrategyTrace.lean}{expected_exact_behavioral_performance_difference}. In the learner-update version of this game, the fixed opponent and the attaining player still use the $\pi$ action rule. This does not assert equilibrium incentives for the original learner-action generator \eqref{eq:C23-learner-rate}. The original equilibrium generator is recovered after erasing the action marks in \src{PermanssonResearch/X1/StrategyOriginalBridge.lean}{baseline_trace_stateLaw_eq_original}. That erasure theorem is specific to the proved row identity and baseline behavior; a generic state matrix with similar numerical entries would not suffice.
+
+Equation~\eqref{eq:C23-X1-full-history} also avoids an unsupported uniqueness claim. Any admissible rule whose discounted extraction-in-depletion expectation vanishes attains the candidate value. The exact identity characterizes the source of loss; it need not select a unique best response.
+
+\subsection{Finite-horizon outputs and all six original margins}
+
+The three admitted component interventions are: replace both action draws by restraint $(0,0)$; replace the next-memory update by the constant $(1,1)$; or make both replacements. All preserve \eqref{eq:C23-X1-world}. A reset affects the next memory and therefore does not change the current action draw.
+
+From $y_0=((1,1),1)$, recursive multiplication of \eqref{eq:C23-X1-matrix} gives the following terminal repletion probabilities. Restraint has the same physical output under either mode, with or without reset.
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Generator & $\Prob(X_1=1)$ & $\Prob(X_2=1)$ & $\Prob(X_3=1)$\\
+\hline
+Equilibrium, also with reset & $13/20$ & $51/100$ & $227/500$\\
+Learner & $13/20$ & $11367/32000$ & $8381459/32000000$\\
+Learner with reset & $13/20$ & $711/1600$ & $41417/128000$\\
+Restraint, either mode & $9/10$ & $167/200$ & $3171/4000$\\
+\hline
+\end{tabular}
+\end{center}
+The recurrence is $v_0(q,x)=x$ and $v_{n+1}(y)=\sum_zK(y,z)v_n(z)$, with the literal typed-to-table bridge supplied by \code{InterventionNumerics} and \code{FiniteOutputs}. Terminal repletion allows earlier exit and re-entry. Survival throughout the replete region uses the killed kernel instead: for the equilibrium baseline its first three values are $13/20,169/400,2197/8000$, and for the learner they are $13/20,257/800,40183/200000$. These are different events despite the shared one-step value.
+
+The valid original comparison set is the whole replete region
+\[
+ B_1=\{((q_1,q_2),1):q_1,q_2\in\{0,1,2\}\}.
+\]
+It contains nine starts. A singleton start cannot satisfy the original nontriviality condition requiring two distinct initial path laws. Distinct time-zero states in this full region do supply that condition, even when their projected world dynamics coincide. For the fixed property $\Prob(X_3=1)$, the exact original margins are
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Mode & Action replacement & Update replacement & Joint replacement\\
+\hline
+Equilibrium & $271/800$ & $0$ & $271/800$\\
+Learner & $3010663529/6400000000$ & $1244820951/25600000000$
+        & $3010663529/6400000000$\\
+\hline
+\end{tabular}
+\end{center}
+All equilibrium starts tie. In the learner mode the action and joint minima occur uniquely at $((0,0),1)$, while the update minimum occurs uniquely at $((2,2),1)$. Thus the designated middle-memory start's pointwise effects are not the uniform margins. The universal lower bounds, exact attainers, and original-margin equality are \src{PermanssonResearch/X1/ExactMargins.lean}{exactEffect_attainers} and \src{PermanssonResearch/X1/ExactMargins.lean}{component_original_margin}; the six named component theorems specialize that equality. This later source closes the numerical reflection obligation left open in the earlier companion \cite{Companion2026}.
+
+A complete comparison-domain check cannot be replaced by agreement of the final number. Remove the designated start $y_0$ from the nine-state set in the equilibrium action comparison. Eight starts remain, all with effect $271/800$, so the reduced numerical infimum is unchanged. Nevertheless the reduced set is not the declared $B_1$. The exact countercheck is \src{PermanssonResearch/X1/TiedStartDomainFixture.lean}{omitted_domain_same_numeric_inf} together with \src{PermanssonResearch/X1/TiedStartDomainFixture.lean}{omitted_domain_not_original}. The full comparison domain is part of the statement being certified even when a tied minimum makes an omission numerically invisible.
+
+\subsection{Deterministic observed occupation without exact region invariance}
+
+Both models have actual almost-sure empirical occupation limits from every initial probability law. Joint-state occupation limits may depend on the selected recurrent class; the equilibrium model retains its strategic memory and therefore has distinct closed classes indexed by that memory. Within each mode, all class-specific observed world limits nevertheless agree. The two modes have different observed targets. The exact target replete probabilities are
+\begin{equation}\label{eq:C23-X1-targets}
+ \theta_E=\frac5{12},\qquad
+ \theta_L=\frac{44984685451641390245}{355006278148174557117}.
+\end{equation}
+For each mode the source constructs a rational bias $g_m$ satisfying the all-state Poisson identity
+\begin{equation}\label{eq:C23-X1-poisson}
+ g_m(y)-\sum_zK_m(y,z)g_m(z)=\ind{x=1}-\theta_m.
+\end{equation}
+Multiplying by any invariant probability and summing cancels the two bias terms. Every invariant probability therefore has observed true mass $\theta_m$. Apply this fact to the recurrent class selected by an actual path and then use the finite occupation theorem: the observed occupation limit is the deterministic Bernoulli law with parameter \eqref{eq:C23-X1-targets}, for every initial law. No initial stationarity, global irreducibility, or aperiodicity is assumed. The bridge is \src{PermanssonResearch/X1/OccupationTargets.lean}{actual_poisson_identity} followed by \src{PermanssonResearch/X1/OccupationTargets.lean}{canonical_occupation_target_ae}.
+
+The replete region itself is not exactly invariant. At the declared replete start both original kernels retain it with probability $13/20$, leaving with probability $7/20$. Consequently neither specification with that region can satisfy the original Exact-GR predicate; see \src{PermanssonResearch/X1/Comparison.lean}{replete_not_exactGR}. There is also an independent failure of the original region-descriptor condition: $h(q,x)=x$ is constant on $B$, so this region does not satisfy \src{PermanssonLean/Regime/Assumption41.lean}{DescriptorHasTwoValues}. This condition must be distinguished from basin-reachable descriptor-law nondegeneracy, \src{PermanssonLean/Regime/Occupation.lean}{IsDescriptorNondegenerate}. The latter does hold here: from the same basin start $y_0$, the descriptor has true mass $1$ at time zero and $13/20$ at time one, giving two distinct finite-time descriptor laws. Passing from a singleton comparison to all nine starts repairs the comparison-set path-law nontriviality gate; it changes neither the constant descriptor on $B$ nor the leakage from $B$. These descriptor conclusions follow directly from the displayed laws and the two different predicates; they are not asserted as additional compiled X1 declarations. Positive finite-horizon constitutive margins and proved occupation targets therefore do not repair the failed region-descriptor and invariance gates. X1 exhibits, within one fully specified family, a full-history incentive certificate, different generator-dependent occupation targets, nonzero strategic effects, and failure of the proposed exact replete-region regime.

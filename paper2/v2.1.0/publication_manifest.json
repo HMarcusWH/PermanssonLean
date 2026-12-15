@@ -1,0 +1,658 @@
+{
+  "format": "Permansson.PublicationManifest.v2.1.0",
+  "version": "2.1.0",
+  "edition_date": "2026-12-15",
+  "edition_kind": "AUTHOR_PREPRINT",
+  "status": "DOCUMENTS_AND_REPRODUCTION_PREPARED",
+  "publication_delivery_record": "SEPARATE_GIT_AND_RELEASE_METADATA",
+  "mathematical_implementation_baseline": "80a093c892fbaca2f6f4e3fbd479c52ea95af561",
+  "final_release_commit_claimed": null,
+  "source_identity_kind": "EXACT_EDITION_FILE_BYTES",
+  "artifacts": [
+    {
+      "path": "paper2/v2.1.0/Permansson_Regimes_v2.1.0.pdf",
+      "sha256": "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94",
+      "bytes": 1711784,
+      "document": "manuscript",
+      "page_count": 244,
+      "two_clean_builds_identical": true,
+      "actual_build_pdf_sha256": [
+        "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94",
+        "cf414329bbef0b93ddc5885d0e975e2d1be7e13d8e5236d8e8a22f3cca9c1d94"
+      ],
+      "source_input_inventory": [
+        {
+          "path": "paper2/v2.1.0/abstract.tex",
+          "sha256": "1ccf1a758d054f12e2bf93fc964ef06e6f32ff4ece91dfdd672c5eff320212a0"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/A_foundations.tex",
+          "sha256": "1e9a6860581f5c766d81eca6cac6160e25a33946d05d40e8bc33c9b006f0e21b"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/B_lineage.tex",
+          "sha256": "e6b974c266860dbeb81804bdd33ce64d45e2137b9ca10a41f256467bc527278b"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/C_foundations.tex",
+          "sha256": "82a936def042ed931f3a46d277251fc570cb1390cdd05f786dacc383715dd1e1"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/D_occupation.tex",
+          "sha256": "98735aca9dee1c0b59dec6be2c5b13f1a85fc58821ecda5c4997f29ec10bd917"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/E_ergodic.tex",
+          "sha256": "20850978c85520162d8fd22e14d9b478fa90b47cc5e8d2e2578f468271f73927"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/F_grammar.tex",
+          "sha256": "e3b670e409c153734bc266d908b96a7d011ff6ea7c5affd772d6a506fd4a3972"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/G_path_transport.tex",
+          "sha256": "7a2aefe9fb1523f124fd302d72d333a7ac64a2ff5d72c38db3a6e283c9303222"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/H_metric_occupation.tex",
+          "sha256": "94d44e57e8a96f511bf10a8382d85cf7602b41b485dc8574078f349b69adb4d9"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/I_quotients.tex",
+          "sha256": "1d07c2515d081950e3fef0ebaf80ce8aaa3dd0fd7f1daa3d9ef4a5171d172f21"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/J_control.tex",
+          "sha256": "e45c7f5543ae4daa92da88dd955ce98d43ec00332a295954f9c3401269e7b6e2"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/K_algorithms.tex",
+          "sha256": "f7378eee040563b22806f48e9a140c65743428394bb2719e4b695fc359173b6a"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/L_games_multiagent.tex",
+          "sha256": "c55deedb2972a5bb4c8564bae17da9497eb2cb18d1751c6145ac3eda34b94566"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/M_specialized.tex",
+          "sha256": "a6f01b4c5799bfb535d37eae0ebf5eb6430678aa9648b3291578fbe346367ccc"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/N_cases.tex",
+          "sha256": "c79a011a719413400696227f4c54c4735682d459830b8931daef046209eaa8ae"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/O_concordance.tex",
+          "sha256": "d1158bef9c0337e96c111101410f95ef2545f503c80430c34291170ef95b309c"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/P_open.tex",
+          "sha256": "b6766fd77541e7695072918da048a77021cb91eb7cf7e908071c37accab5bb6d"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/compatibility.tex",
+          "sha256": "bb28567e15d25036e01240040ed50f9641754ca17a2c472ee53a77f2b6ef5f78"
+        },
+        {
+          "path": "paper2/v2.1.0/appendices/generated_statement_index.tex",
+          "sha256": "3352a70ca9b1cfb5307457cea80780292ed0ef4c0b5e38d1449745c9ca7677f2"
+        },
+        {
+          "path": "paper2/v2.1.0/main.tex",
+          "sha256": "eedec4abe7b41b2ceda98aff761b8a54e5573ec0407954f6beab2958b7d8e6b6"
+        },
+        {
+          "path": "paper2/v2.1.0/preamble.tex",
+          "sha256": "9af537f11dd75ae334e722b4f08bc71993ddaeb2c43b18806b2fe7175cc7b132"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C01.tex",
+          "sha256": "633e0574ff16885dd17c7cffd1386aa510b8ffb0f7fdebee6e8e8c79c952cc88"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C02.tex",
+          "sha256": "8695d090679ae19db8944f4fa6190d9e38fba1570d7dc152812953bc7547704f"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C03.tex",
+          "sha256": "9df2ca3be2a5183612e7e14d9f138d437f9f314885bce8bd2e7689ea4c5dcfbf"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C04.tex",
+          "sha256": "ffb6a73fd662794558ae41f901f3d041129bb752c638b19db6d69fe51bad63a3"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C05.tex",
+          "sha256": "f19811b3f7c2bf3743a4bd217032f90d7d39cb755c5daeb29de99c7358bf17eb"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C06.tex",
+          "sha256": "b36351729d7912208074d2dba226bfc68c3d834703dd6a5b427ca24febbc48b9"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C07.tex",
+          "sha256": "48effe20f863d40a6a45c3a6cf0fe57fe9416bfe0ecf8f5466517bd8e9c56e0b"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C08.tex",
+          "sha256": "372250006c24ffbf511263d87b69c7b2dd218b9c5d376caa32b61ded70e19c0a"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C09.tex",
+          "sha256": "40e82bb3e136fe9dcbbfb5342039e4a13e200d57f5a779e9097c2651445b13a7"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C10.tex",
+          "sha256": "8e33fa8d24ef4b558270f5b5623761ad463b1124134722e4822e1cfe3510c863"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C11.tex",
+          "sha256": "789acd6906548c0f1b4e755db495c588a6520996f2fc010f310815fa054aa563"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C12.tex",
+          "sha256": "8806b866254d4f2467c77317af0e51ec08e97a996123725dfea840a2b610be1c"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C13.tex",
+          "sha256": "d2af28ae845a9b3d911d96ce2d53fdc437d957a14c13e9dd706be2a6dda0671a"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C14.tex",
+          "sha256": "92c736a174808085ac1e12e2679217ffd0695fa0ede652ace611f21968e98122"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C15.tex",
+          "sha256": "4d09892ac4fd7597209dc51f97a8fc6f358468e77b4e4acb522abba5ca431825"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C16.tex",
+          "sha256": "10f9ef424eff4573ccebfbe7eca2e06925238c8863a91d4c46e13394c13dabe3"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C17.tex",
+          "sha256": "f2448efa6ab85466b35dfc32a33209c52a4c6d2c102d08237d364a153df07cad"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C18.tex",
+          "sha256": "24a673d186849f9f748ccfdda639fd3feea9afce612684252889e3524f1003a3"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C19.tex",
+          "sha256": "c661f9b5bf326d3281767c369b8302f2682bfaef35499c205afdb883610bcf9d"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C20.tex",
+          "sha256": "86368c36c48a224a6f4e4d7e3ddc4b12ac5b68af2f99d29e2ad9f1af95c22581"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C21.tex",
+          "sha256": "19361414f73608cfeb508988e9de967d4447e4dfffb351f06d6bbf3dc6be82df"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C22.tex",
+          "sha256": "870fc9a4368ed93f28ead9bd7d701e33ef8c50c016b880960f0dbf0d8fe50863"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C23.tex",
+          "sha256": "c575395f89b683dc5209041458fe48bdea8724a61c95e5f42bf5c3f9fe66d7cb"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C24.tex",
+          "sha256": "bdcc72668985c34f2f1591848a2b31cc2bf693b62c092a3d3ff9be56606c16f3"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C25.tex",
+          "sha256": "400d80f7dac87665edce42c54819218c8ea7d0d43234ef8fba84d01f93e69081"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C26.tex",
+          "sha256": "f74ba3951d951495e1ab6985c53dda2068ef7acd0873f24ad7b379977be485a0"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C27.tex",
+          "sha256": "18ecdcd2fa9822850957164fbaa7bd0f6f310b893bb1a58d507626ce0d451c2b"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C28.tex",
+          "sha256": "bdf97d94c57c91379f495e353be5d7f921472e2983092606b24d654484760f71"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C29.tex",
+          "sha256": "9c9962fd3e67850188678332f9087b111260cd2cadda569e36e399de6db4eb84"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C30.tex",
+          "sha256": "31ad4add16f9b26a3a2cfcfb82af049557f6c843268b035b072d11bc05e49093"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C31.tex",
+          "sha256": "e26fe0ad78dd7b78bced2d6bc637863bd92080cb23b2a8b6373d083423faca20"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C32.tex",
+          "sha256": "48cbd43dd0ac02ce8bc9ba70f6a1f9d21b48d46e39e53566b589c4f5545332fc"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C33.tex",
+          "sha256": "df4a9b3d4274fe5e75bda752c5f0e894d0668c4a604c219288262ca22ee465fd"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C34.tex",
+          "sha256": "651c27c95438aed4f58cacbd79799763689489fef21d9b71a7817a509e89a77c"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C35.tex",
+          "sha256": "265899cf2cbf31edaf0fe1d113c0eaf8651a9d6d485fa13fb622b80ed9517035"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C36.tex",
+          "sha256": "276bf515f4c37bed42fb136e4494f68efca927922bb0a954455561fbca4fadd0"
+        },
+        {
+          "path": "paper2/v2.1.0/sections/C37.tex",
+          "sha256": "6493c124218c0dec7f9c471c10f0adffa4e8d7efa850fded3296f5d994f34695"
+        },
+        {
+          "path": "paper2/v2.1.0/CITATION.bib",
+          "sha256": "c488d38052274c6c56a36cc6bda9314eba02e518e1055b8cf3630cac3d3c7296"
+        },
+        {
+          "path": "paper2/v2.1.0/references.bib",
+          "sha256": "de285d71f9fe9b2492d1e52be19adfae47851a1f01cc5da1a7e68b3c287c828f"
+        }
+      ],
+      "build_receipt": {
+        "path": "paper2/v2.1.0/validation/manuscript_build_receipt.json",
+        "sha256": "9712aa46549d0f7d51305f1f78cb882844f9fc0a1144cd5b553808d055836d37",
+        "bytes": 22351
+      },
+      "page_and_font_audit": {
+        "path": "paper2/v2.1.0/validation/manuscript_pdf_audit.json",
+        "sha256": "8a5b61d9ea38bf2629631e32d2e1ce533d9d61f6da0881abdbed2b95787414d6",
+        "bytes": 512192
+      },
+      "visual_review": {
+        "path": "paper2/v2.1.0/validation/visual_review.json",
+        "sha256": "1974f4f41c98b3bce3dc6dd287de0d69f7e129ec53937fc6efb859c4a0f0ffc3",
+        "bytes": 9040
+      },
+      "all_pages_rendered": true,
+      "all_fonts_embedded": true,
+      "text_outside_physical_page_count": 0,
+      "invalid_internal_or_syntax_link_count": 0,
+      "links_checked": 1966,
+      "external_link_contents_verified": false
+    },
+    {
+      "path": "docs/reference/v2.1.0/Permansson_Reference_v2.1.0.pdf",
+      "sha256": "2a169e2a90921ba9ead4f52b019752c2c43bf7413227abeb3862c07d43c02c83",
+      "bytes": 730463,
+      "document": "guide",
+      "page_count": 205,
+      "two_clean_builds_identical": true,
+      "actual_build_pdf_sha256": [
+        "2a169e2a90921ba9ead4f52b019752c2c43bf7413227abeb3862c07d43c02c83",
+        "2a169e2a90921ba9ead4f52b019752c2c43bf7413227abeb3862c07d43c02c83"
+      ],
+      "source_input_inventory": [
+        {
+          "path": "docs/reference/v2.1.0/README.md",
+          "sha256": "b6af63ee35c8a613a2c6f5a4ff5574c4042e2126294abee66e31fdb92507a855"
+        },
+        {
+          "path": "docs/reference/v2.1.0/pdf_header.tex",
+          "sha256": "f32fa04bccb4fd85efa77c0f4971e8ba4b3d89017a26c5443e869f900229cca1"
+        },
+        {
+          "path": "docs/reference/v2.1.0/breakable_code.lua",
+          "sha256": "6773fcf1dc51fc09b7500d138f0e129987be1bc7e16f98c5b42b74f5ed610d46"
+        }
+      ],
+      "build_receipt": {
+        "path": "paper2/v2.1.0/validation/guide_build_receipt.json",
+        "sha256": "844cd91097b01c5c9fdfb06c7522cac755a033566211a5d699372a954a9dd4b0",
+        "bytes": 6026
+      },
+      "page_and_font_audit": {
+        "path": "paper2/v2.1.0/validation/guide_pdf_audit.json",
+        "sha256": "7ab7b7f1fa6c7a85351f6b96755489832bd8ae518326bc01753a652e802c287b",
+        "bytes": 329077
+      },
+      "visual_review": {
+        "path": "paper2/v2.1.0/validation/visual_review.json",
+        "sha256": "1974f4f41c98b3bce3dc6dd287de0d69f7e129ec53937fc6efb859c4a0f0ffc3",
+        "bytes": 9040
+      },
+      "all_pages_rendered": true,
+      "all_fonts_embedded": true,
+      "text_outside_physical_page_count": 0,
+      "invalid_internal_or_syntax_link_count": 0,
+      "links_checked": 942,
+      "external_link_contents_verified": false
+    }
+  ],
+  "document_scope": {
+    "manuscript_chapters": 37,
+    "retained_manuscript_chapters": 31,
+    "retained_technical_appendices": 16,
+    "retained_body_files_byte_identical": 47,
+    "retained_numbered_items": 147,
+    "integration_numbered_items": 18,
+    "numbered_items": 165,
+    "numbered_item_kinds": {
+      "lemma": 16,
+      "theorem": 51,
+      "proposition": 51,
+      "definition": 17,
+      "corollary": 6,
+      "example": 21,
+      "counterexample": 2,
+      "construction": 1
+    },
+    "guide_retained_chapters": 46,
+    "guide_new_chapters": 8,
+    "all_historical_guide_body_retained": true,
+    "new_item_count_is_new_theorem_count": false,
+    "numbered_item_wording_changes_from_december_candidate": [
+      {
+        "label": "prop:C35-complete",
+        "before_sha256": "eef1523b40b0f36afc367a3824aab61ac77846fa514dfde88003e5e6a6cfc082",
+        "after_sha256": "49fa3edeac0b06d5dbf8a8d5ee2b7d5815f602eae7c9b69d242b0dcb29dfbf21"
+      }
+    ]
+  },
+  "retained_originals": [
+    {
+      "path": "paper2/v2.0.1/Permansson_Regimes_v2_0_1_Source_and_Concordance_2026-11-20.zip",
+      "sha256": "d66d9ac3a8e8dac1a15ecc5e7703569f5cbe3c29121a97d9cfe6d148546e8a18",
+      "bytes": 7406118,
+      "git_anchor": "5d15113348be61000e2bf764a3eaf1fd88c10099"
+    },
+    {
+      "path": "docs/reference/Permansson_Mathematical_Reference_Guide_v1.1.1.md",
+      "sha256": "2ce83a40d69a9ab4122749dd47cc07546ded2882ceaaaeea24552d0380b7fd13",
+      "bytes": 463877,
+      "git_anchor": "5d15113348be61000e2bf764a3eaf1fd88c10099"
+    },
+    {
+      "path": "docs/reference/MODULE_MANIFEST_v1.1.1.json",
+      "sha256": "31f7eaa2d52ff3e7ea393e9752bb6f2a7ae2e011cc805daf8d205f45be0c20d8",
+      "bytes": 1576479,
+      "git_anchor": "5d15113348be61000e2bf764a3eaf1fd88c10099"
+    },
+    {
+      "path": "paper2/v2.0.1/indices/statement_index.json",
+      "sha256": "f2633dd077cc5ca333ddfcc23b7d058c8b23fd972ccdf8ea64235adf436d5573",
+      "bytes": 22824,
+      "git_anchor": "5d15113348be61000e2bf764a3eaf1fd88c10099"
+    },
+    {
+      "path": "paper2/v2.0.1/indices/source_citation_index.json",
+      "sha256": "98c16609ab7d5439d648a7bf858e6277c89d9f17336082c140ec85bd3cf750af",
+      "bytes": 157172,
+      "git_anchor": "5d15113348be61000e2bf764a3eaf1fd88c10099"
+    },
+    {
+      "path": "paper2/v2.0.1/indices/earlier_paper_written_obligations.json",
+      "sha256": "5c381d7a2ad523becbfb067e3eafa82e5095f9173c0389c2bd4d59b0e35a3b59",
+      "bytes": 338464,
+      "git_anchor": "5d15113348be61000e2bf764a3eaf1fd88c10099"
+    },
+    {
+      "path": "paper2/v2.0.1/PUBLICATION_MANIFEST.json",
+      "sha256": "5fead3e48fd7306691c1132a2a46e23d9292d800fb0c8479e34f8b5e85290bca",
+      "bytes": 7097,
+      "git_anchor": "5d15113348be61000e2bf764a3eaf1fd88c10099"
+    },
+    {
+      "path": "paper2/v2.0.1/Permansson_Regimes_v2_0_1_Reviewed_Manuscript_2026-11-20.pdf",
+      "sha256": "56a6ea1538e0a31f8555f4457b706e96d159ed96d3e1add7bba7b6847e4b3d17",
+      "bytes": 1591865,
+      "git_anchor": "5d15113348be61000e2bf764a3eaf1fd88c10099"
+    },
+    {
+      "path": "docs/reference/Permansson_Mathematical_Reference_Guide_v1.1.1.pdf",
+      "sha256": "4326061573494c1049e360c3be963a03b9074b5e862c2b245ba1cfc882c350ec",
+      "bytes": 666123,
+      "git_anchor": "5d15113348be61000e2bf764a3eaf1fd88c10099"
+    }
+  ],
+  "source_catalogs": [
+    {
+      "path": "paper2/v2.1.0/indices/statement_index.json",
+      "sha256": "0aae1e7bc880a1e6818cf84a1bbd5edac6c65abb3afa01b61b7db11a21ece7aa",
+      "bytes": 161656
+    },
+    {
+      "path": "paper2/v2.1.0/indices/source_crosswalk.json",
+      "sha256": "6b9f51dc60689c11b7f9068c6a0daee3927cb54f30f873f3c3604c69f2e91731",
+      "bytes": 568589
+    },
+    {
+      "path": "docs/reference/v2.1.0/source_catalog.json",
+      "sha256": "95312b36e65ead523f99d668ea19e7edee62d27bc3d61e24ec92dd73debb9966",
+      "bytes": 228886
+    }
+  ],
+  "source_inventory": {
+    "source_module_count": 928,
+    "printed_source_route_count": 551,
+    "route_semantic_equivalence_certified": false
+  },
+  "associated_application": {
+    "version": "0.3.0",
+    "unified_profile_count": 20,
+    "profile_mode_pairs": 30,
+    "literal_example_count": 47,
+    "retained_numeric_profiles": 26,
+    "counts_are_disjoint": false,
+    "platform": "Linux x86_64",
+    "python_minors": [
+      "3.12",
+      "3.13"
+    ],
+    "application_execution_or_installation_inferred_from_publication": false
+  },
+  "retained_review_boundaries": {
+    "historical_cases": {
+      "PENDING": 15,
+      "PARTIAL_SCOPE": 30,
+      "SOURCE_PRESENT_REVIEW_PENDING": 11
+    },
+    "historical_case_acceptance_changes": 0,
+    "novelty_targeted_rows": 9,
+    "novelty_open_rows": 422,
+    "priority_or_originality_accepted": false,
+    "independent_scholarly_review_completed": false,
+    "new_kernel_execution_claimed": false,
+    "empirical_identification_established": false,
+    "external_provider_admission_inferred": false
+  },
+  "executed_checks": {
+    "literal_concordance": {
+      "status": "LITERAL_CONCORDANCE_PASS_NOT_SEMANTIC_CERTIFICATION",
+      "statement_count": 165,
+      "manuscript_chapters": 37,
+      "guide_chapters": 54,
+      "cases": 56
+    },
+    "neutral_numerical_replays": {
+      "path": "paper2/v2.1.0/validation/numerical_results.json",
+      "sha256": "8d2c44cc6dedbe45020f2507073af8d4ce40c756d9a404b66aac4b6e937c7cfb",
+      "bytes": 2465
+    },
+    "build_environment": {
+      "path": "paper2/v2.1.0/validation/build_environment.json",
+      "sha256": "a35d3303cf32fb54f8c4edb17fb5b30efad0d5040ba80a38614edfc3a39d88a5",
+      "bytes": 2655
+    },
+    "editorial_inventory": {
+      "path": "paper2/v2.1.0/validation/editorial_inventory.json",
+      "sha256": "c2a8538263e6061f6e1bc3dc1e4ef8a62b8ab574f15e1cf1fdc5424d6f3ed1b7",
+      "bytes": 5360
+    },
+    "visual_review_kind": "ASSISTANT_LAYOUT_REVIEW",
+    "mechanical_checks_infer_mathematical_correctness": false
+  },
+  "maintenance_tools": [
+    {
+      "path": "paper2/v2.1.0/build_index.py",
+      "sha256": "cb0eb2e7369a70a68cb4456228f940f36a421a68f52dea81b94e98a6a1349e72",
+      "bytes": 11266
+    },
+    {
+      "path": "paper2/v2.1.0/build_publication.py",
+      "sha256": "3afe485575e9a266bcd6be014c551d58d7389c2a16c9f95a51082135c1ad284c",
+      "bytes": 5814
+    },
+    {
+      "path": "paper2/v2.1.0/bootstrap_tex_support.py",
+      "sha256": "0f1b6ae70d2af47b277c72a3058e33bc506009c9f3cbd9c3d79b84f854d2ab40",
+      "bytes": 3153
+    },
+    {
+      "path": "paper2/v2.1.0/audit_pdf.py",
+      "sha256": "fbae67f33616be23db6079708d4c85bd6c4a6aeb71acbac3bbce04d410290d67",
+      "bytes": 4620
+    },
+    {
+      "path": "paper2/v2.1.0/update_manifest.py",
+      "sha256": "e744fb62ea3ec431fe719acdd4ab44898564d5993c28f29b0966d04072c8f242",
+      "bytes": 12591
+    },
+    {
+      "path": "paper2/v2.1.0/package_publication.py",
+      "sha256": "f12d044b1398d42588fc653bd562cd6912873bb5ecbe7b88e3e31790c0205064",
+      "bytes": 4158
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "paper2/v2.1.0/validation/brown_mackay_exact.py.stdout",
+      "sha256": "cc0c7c7d9840bbf3f5d9f84ff38b1cb7f4adf30752f695b52925fa4087cefc25",
+      "bytes": 1369
+    },
+    {
+      "path": "paper2/v2.1.0/validation/build_environment.json",
+      "sha256": "a35d3303cf32fb54f8c4edb17fb5b30efad0d5040ba80a38614edfc3a39d88a5",
+      "bytes": 2655
+    },
+    {
+      "path": "paper2/v2.1.0/validation/editorial_inventory.json",
+      "sha256": "c2a8538263e6061f6e1bc3dc1e4ef8a62b8ab574f15e1cf1fdc5424d6f3ed1b7",
+      "bytes": 5360
+    },
+    {
+      "path": "paper2/v2.1.0/validation/guide_1_build.log.gz",
+      "sha256": "b0ca341267e17c220dceb2e600785c4412a43ec85a8e5d6312c076fcae97a15f",
+      "bytes": 5474
+    },
+    {
+      "path": "paper2/v2.1.0/validation/guide_1_pandoc.log.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20
+    },
+    {
+      "path": "paper2/v2.1.0/validation/guide_1_tex.log.gz",
+      "sha256": "5025dd2d15d329a9bb60f451b8106a2033b9445e009a59e136010c51a3a5a07a",
+      "bytes": 11723
+    },
+    {
+      "path": "paper2/v2.1.0/validation/guide_2_build.log.gz",
+      "sha256": "b0ca341267e17c220dceb2e600785c4412a43ec85a8e5d6312c076fcae97a15f",
+      "bytes": 5474
+    },
+    {
+      "path": "paper2/v2.1.0/validation/guide_2_pandoc.log.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "bytes": 20
+    },
+    {
+      "path": "paper2/v2.1.0/validation/guide_2_tex.log.gz",
+      "sha256": "5025dd2d15d329a9bb60f451b8106a2033b9445e009a59e136010c51a3a5a07a",
+      "bytes": 11723
+    },
+    {
+      "path": "paper2/v2.1.0/validation/guide_build_receipt.json",
+      "sha256": "844cd91097b01c5c9fdfb06c7522cac755a033566211a5d699372a954a9dd4b0",
+      "bytes": 6026
+    },
+    {
+      "path": "paper2/v2.1.0/validation/guide_pdf_audit.json",
+      "sha256": "7ab7b7f1fa6c7a85351f6b96755489832bd8ae518326bc01753a652e802c287b",
+      "bytes": 329077
+    },
+    {
+      "path": "paper2/v2.1.0/validation/legacy_catalog_refresh.json",
+      "sha256": "9b3b07087710210f8e00886fe0bf629d7f5021ae34ed93a5fecd324f2b215570",
+      "bytes": 3787
+    },
+    {
+      "path": "paper2/v2.1.0/validation/manuscript_1_build.log.gz",
+      "sha256": "dd6dd86e514a053cc95e5c89efab6d27a88d901ab10cc55ee7d5f72c73a1c715",
+      "bytes": 17829
+    },
+    {
+      "path": "paper2/v2.1.0/validation/manuscript_1_tex.log.gz",
+      "sha256": "07e047e77703564f66e14f5ef36e6ff4b7af4c29a76fc062c2c9f4ea98ac13b5",
+      "bytes": 11090
+    },
+    {
+      "path": "paper2/v2.1.0/validation/manuscript_2_build.log.gz",
+      "sha256": "f30b8aeda61cd73c6b571a4ebf9a5dcacf7d1836301ef4d4885f1d2c8b3f7224",
+      "bytes": 17829
+    },
+    {
+      "path": "paper2/v2.1.0/validation/manuscript_2_tex.log.gz",
+      "sha256": "dd4a9830b54c11ab2548a98a7494a4bcddefa99dfc2d84a099c8202351934e98",
+      "bytes": 11090
+    },
+    {
+      "path": "paper2/v2.1.0/validation/manuscript_build_receipt.json",
+      "sha256": "9712aa46549d0f7d51305f1f78cb882844f9fc0a1144cd5b553808d055836d37",
+      "bytes": 22351
+    },
+    {
+      "path": "paper2/v2.1.0/validation/manuscript_pdf_audit.json",
+      "sha256": "8a5b61d9ea38bf2629631e32d2e1ce533d9d61f6da0881abdbed2b95787414d6",
+      "bytes": 512192
+    },
+    {
+      "path": "paper2/v2.1.0/validation/noninvariance_exact.py.stdout",
+      "sha256": "ad74eb03972435a9dced0c7a7acd575e6d9f4da7ba62867cb9f9cbc1a7891987",
+      "bytes": 544
+    },
+    {
+      "path": "paper2/v2.1.0/validation/numerical_results.json",
+      "sha256": "8d2c44cc6dedbe45020f2507073af8d4ce40c756d9a404b66aac4b6e937c7cfb",
+      "bytes": 2465
+    },
+    {
+      "path": "paper2/v2.1.0/validation/tex_support_receipt.json",
+      "sha256": "6b3e89f35baf45d115773bcb18b4c993d0e54375997983a2c6a01cf5d297f4bf",
+      "bytes": 5406
+    },
+    {
+      "path": "paper2/v2.1.0/validation/unified_exact.py.stdout",
+      "sha256": "fc6633c2f21dbe477b87d1b723dbaf987e938583b3d1570636d457b65dd63ae9",
+      "bytes": 433
+    },
+    {
+      "path": "paper2/v2.1.0/validation/visual_review.json",
+      "sha256": "1974f4f41c98b3bce3dc6dd287de0d69f7e129ec53937fc6efb859c4a0f0ffc3",
+      "bytes": 9040
+    },
+    {
+      "path": "paper2/v2.1.0/validation/x1_exact.py.stdout",
+      "sha256": "b1e222fea832f0725c08f9c8180f2352b96174df8bbfdb23d8d2b6da1a0c42f0",
+      "bytes": 352
+    }
+  ],
+  "remaining_separate_work": [
+    "Independent statement-level source/prose review and historical case acceptance.",
+    "Open statement-specific primary-text and historical reconciliation comparisons.",
+    "Admission of experimental aggregate external-provider and full interoperability scope.",
+    "Application installed-artifact and delivery records for their own exact source and assets."
+  ]
+}

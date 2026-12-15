@@ -274,6 +274,6 @@
   "status": "SOURCE_CANDIDATE_REQUIRES_DETACHED_EXACT_HEAD_QUALIFICATION",
   "test_method_counts": {
     "application": 1026,
-    "research": 3266
+    "research": 3274
   }
 }

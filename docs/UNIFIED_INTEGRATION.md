@@ -1,56 +1,69 @@
-# The unified integration candidate
+# The unified native application and publication
 
 [Documentation](README.md) · [Run an example](APPLICATION_WALKTHROUGH.md) · [Trace a proof](PROOF_GUIDE.md) · [Verify a checkout](VERIFYING_A_CHECKOUT.md)
 
-The source baseline for this guide is the [PR #162 merge](https://github.com/HMarcusWH/PermanssonLean/commit/77e990cdd780df9a717ce207e7ad2ea90fe3c610)
-of 13 December 2026. [PR #156](https://github.com/HMarcusWH/PermanssonLean/pull/156)
-originally integrated the 9 December candidate; later work added exact control
-bindings, the example runner, historical-case intake and candidate-backend review.
-The candidate's edition date stays 9 December. The
-[release policy](../research/post_v201/unified_integration/release_policy_candidate.v2.json)
-remains inactive. Counts below describe source scope, while a replay is identified
-by its own selected commit/tree and retained results.
+The release source starts from the [PR #164 merge](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561)
+of 15 December 2026. It prepares the native application as **0.3.0** and the
+integrated paper and reference as **v2.1.0**. [PR #156](https://github.com/HMarcusWH/PermanssonLean/pull/156)
+originally integrated the 9 December candidate; later changes supplied exact
+control bindings, the example runner and receivers for separately recorded
+execution evidence.
+
+The [native release guide](../release/unified-v2.1.0/README.md) defines the
+deliverables and their qualification. The earlier
+[full-portfolio policy candidate](../research/post_v201/unified_integration/release_policy_candidate.v2.json)
+remains inactive and retains its stronger, separate gates. The 9 December
+candidate files keep their edition date and historical status. Counts below
+describe source scope; actual runs and published artifacts have their own
+commit, tree and retained results.
 
 | Question | Current route |
 |---|---|
 | Run a bounded example | [List, select or reproduce all 47 cases](APPLICATION_WALKTHROUGH.md#run-the-example-collection) |
-| Qualify a selected source or installed artifact | [Canonical handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md) and [verification lanes](../verification/research/README.md) |
+| Qualify native release artifacts | [Native installed qualification](VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release) and [release guide](../release/unified-v2.1.0/README.md) |
+| Run a separately selected portfolio qualification | [Advanced handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md) and [verification lanes](../verification/research/README.md) |
 | Review mathematical correspondence | [Proof guide](PROOF_GUIDE.md), [candidate semantic review](../research/novelty/README.md) and the chapter routes below |
 | Interpret an earlier status | [Research chronology](research/README.md) and [dated observations](../research/post_v201/unified_integration/observations/README.md) |
 | Review historical cases or a provider | [Case intake](operations/HISTORICAL_CASE_REVIEW_V2.md) and [compatibility policy](../research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md) |
 
 ## Read the new chapters
 
-The [candidate manuscript](../paper2/next-edition-candidate/Permansson_Unified_Integration_Manuscript_Candidate_2026-12-09.pdf)
-retains the [reviewed v2.0.1](../paper2/README.md) body. Readers familiar with
-that edition can start at chapter 32. The [candidate reference guide](reference/next-edition-candidate/Permansson_Unified_Integration_Reference_Candidate_2026-12-09.pdf)
-retains the earlier 46 chapters. [Volume G](reference/next-edition-candidate/unified_volume.md)
-contains the eight new worked chapters on their own.
+The [v2.1.0 author preprint](../paper2/v2.1.0/README.md) carries the integrated
+37-chapter exposition. Readers familiar with the preserved
+[v2.0.1 edition](../paper2/v2.0.1/README.md) can start at chapter 32.
+The [v2.1.0 reference](reference/v2.1.0/README.md) has the corresponding
+54-chapter route. The source links below identify the integrated chapters and their mathematical
+providers. The edition's index and manifest identify its wording and artifact
+bytes.
 
 | Question | Paper source | Guide | Implementation or check |
 |---|---|---|---|
-| When do counts represent the same law? What can observation histories distinguish? | [32](../paper2/next-edition-candidate/sections/C32.tex) | [G02](reference/next-edition-candidate/unified_volume.md#g02-counts-probabilities-and-killed-mass), [G03](reference/next-edition-candidate/unified_volume.md#g03-observations-and-complete-history-quotients) | [Finite laws](../PermanssonResearch/Compatibility/FiniteLawCorrespondenceV2.lean) and [history refinement](../PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean) |
-| How much of an intervention effect survives approximation? | [33](../paper2/next-edition-candidate/sections/C33.tex) | [G04](reference/next-edition-candidate/unified_volume.md#g04-equilibrium-approximations-and-actual-finite-path-properties) | [R6 state histories](PROOF_GUIDE.md#r6-finite-state-histories) |
-| Can an endpoint score differ from continuous survival? | [34](../paper2/next-edition-candidate/sections/C34.tex) | [G05](reference/next-edition-candidate/unified_volume.md#g05-common-clock-intervals-and-uniform-absolute-margins) | [R7 clock margins](PROOF_GUIDE.md#r7-common-clock-observations) |
-| Can a policy remain legal on every reachable branch? | [35](../paper2/next-edition-candidate/sections/C35.tex) | [G06](reference/next-edition-candidate/unified_volume.md#g06-complete-belief-policy-laws) | [Policy and terminal law](../PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean) |
-| Which effects hold over a family of compatible models? | [36](../paper2/next-edition-candidate/sections/C36.tex) | [G07](reference/next-edition-candidate/unified_volume.md#g07-identified-sets-count-coverage-and-real-outer-domains) | [Finite families](../PermanssonResearch/ApplicationBridge/IdentifiedSetReceiptV2.lean) and [real affine bounds](../PermanssonResearch/Identification/OuterSet/CertifiedBounds.lean) |
-| What does a receipt establish, and what still needs review? | [37](../paper2/next-edition-candidate/sections/C37.tex) and [compatibility appendix](../paper2/next-edition-candidate/appendices/compatibility.tex) | [G01](reference/next-edition-candidate/unified_volume.md#g01-selecting-a-source-mode-and-authority), [G08](reference/next-edition-candidate/unified_volume.md#g08-reproduction-review-and-remaining-gates) | [Result fields](../apps/permansson/application-successor/src/permansson_app/candidate_reports_v2.py) and [qualification steps](operations/UNIFIED_INTEGRATION_HANDOFF.md) |
+| When do counts represent the same law? What can observation histories distinguish? | [32](../paper2/v2.1.0/sections/C32.tex) | [G02](reference/v2.1.0/unified_volume.md#g02-counts-probabilities-and-killed-mass), [G03](reference/v2.1.0/unified_volume.md#g03-observations-and-complete-history-quotients) | [Finite laws](../PermanssonResearch/Compatibility/FiniteLawCorrespondenceV2.lean) and [history refinement](../PermanssonResearch/ApplicationBridge/HistoryQuotientReceiptV2.lean) |
+| How much of an intervention effect survives approximation? | [33](../paper2/v2.1.0/sections/C33.tex) | [G04](reference/v2.1.0/unified_volume.md#g04-equilibrium-approximations-and-actual-finite-path-properties) | [R6 state histories](PROOF_GUIDE.md#r6-finite-state-histories) |
+| Can an endpoint score differ from continuous survival? | [34](../paper2/v2.1.0/sections/C34.tex) | [G05](reference/v2.1.0/unified_volume.md#g05-common-clock-intervals-and-uniform-absolute-margins) | [R7 clock margins](PROOF_GUIDE.md#r7-common-clock-observations) |
+| Can a policy remain legal on every reachable branch? | [35](../paper2/v2.1.0/sections/C35.tex) | [G06](reference/v2.1.0/unified_volume.md#g06-complete-belief-policy-laws) | [Policy and terminal law](../PermanssonResearch/ApplicationBridge/BeliefLawReceiptV2.lean) |
+| Which effects hold over a family of compatible models? | [36](../paper2/v2.1.0/sections/C36.tex) | [G07](reference/v2.1.0/unified_volume.md#g07-identified-sets-count-coverage-and-real-outer-domains) | [Finite families](../PermanssonResearch/ApplicationBridge/IdentifiedSetReceiptV2.lean) and [real affine bounds](../PermanssonResearch/Identification/OuterSet/CertifiedBounds.lean) |
+| What does a receipt establish, and what still needs review? | [37](../paper2/v2.1.0/sections/C37.tex) and [compatibility appendix](../paper2/v2.1.0/appendices/compatibility.tex) | [G01](reference/v2.1.0/unified_volume.md#g01-selecting-a-source-mode-and-authority), [G08](reference/v2.1.0/unified_volume.md#g08-reproduction-review-and-remaining-gates) | [Result fields](../apps/permansson/application-successor/src/permansson_app/candidate_reports_v2.py) and [qualification steps](operations/UNIFIED_INTEGRATION_HANDOFF.md) |
 
-**Trace a single statement.** Search the [statement index](../paper2/next-edition-candidate/indices/statement_index.json)
+**Trace a single statement.** Search the [statement index](../paper2/v2.1.0/indices/statement_index.json)
 for `prop:C33-atom-reflection`. Read its literal statement in chapter 33.
-Find `FiniteMarkedPathPortV2.lean` and `actual_value` in the [source crosswalk](../paper2/next-edition-candidate/indices/source_crosswalk.json).
+Find `FiniteMarkedPathPortV2.lean` and `actual_value` in the [source crosswalk](../paper2/v2.1.0/indices/source_crosswalk.json).
 Compare the [Lean hypotheses](../PermanssonResearch/Composition/FiniteMarkedPathPortV2.lean)
 with the prose, especially the allowed marks and comparison starts. The source
 digest lets a reviewer check which bytes were indexed. The reviewer still needs
 to check that the theorem proves the intended statement.
 
-## Select a candidate profile
+<a id="select-a-candidate-profile"></a>
 
-For the released `permansson-app` commands, use the [26-profile reference](../apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md).
-The candidate has a separate [registry](../apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json)
+## Select a unified profile
+
+For the retained `permansson-app` commands, use the [26-profile reference](../apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md).
+The unified interface has a separate [registry](../apps/permansson/application-successor/src/permansson_app/data/successor_candidate_registry.v2.json)
 and runs via `python -m permansson_app.successor_candidate_v2`. These are two
 interfaces with overlapping mathematical subjects. Their counts cannot be added
-to measure release coverage.
+to measure release coverage. Module and resource names containing `candidate_v2`
+are retained interface identifiers; the release manifest determines the qualified
+artifact and platform scope.
 
 Use the [example runner](APPLICATION_WALKTHROUGH.md#run-the-example-collection)
 to list, select or reproduce the [47-example collection](../apps/permansson/application-successor/src/permansson_app/data/successor_candidate_examples.v2.json).
@@ -97,6 +110,12 @@ for implemented paths, [obligation mappings](../research/post_v201/unified_integ
 for renamed or split work and [control mappings](../research/post_v201/unified_integration/control_crosswalk.v2.json)
 for the tests associated with a particular requirement.
 
+That full-plan ledger records 28 packages as source implemented with
+qualification separate, one whole-run/runtime candidate awaiting host-kernel
+qualification (I05), and two optional scoped research packages awaiting detached
+qualification (I28–I29). These statuses are preserved when publishing the
+narrower native application.
+
 | Work packages | Review route |
 |---|---|
 | I00–I07 | [Baseline](../research/post_v201/unified_integration/baseline.v2.json), [provider policies](../research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md), wire formats, proof binding, execution limits and interval arithmetic |
@@ -107,7 +126,19 @@ for the tests associated with a particular requirement.
 
 ## What remains to verify
 
-- **Code and artifacts.** The [manifest](../research/post_v201/unified_integration/candidate_manifest.v2.json)
+The release gate is the explicit native artifact scope and the publication's
+actual build and review record. The following broader obligations remain visible
+under their existing contracts; they are not an automatic requirement to complete
+every research programme before publishing a bounded application or author preprint.
+
+- **Native code and artifacts.** Ordinary CI checks the final source; native
+  release qualification checks both Python minors and both wheel/source routes,
+  the complete registered examples, legacy behavior and generated receiving-source
+  byte bindings. Lean execution remains a separately evidenced claim, with
+  `NOT_EXECUTED` in the native software manifest. Use the actual
+  [release manifest](../release/unified-v2.1.0/README.md),
+  not a source-test count, to identify published artifacts.
+- **Aggregate and external-provider scope.** The [full-plan manifest](../research/post_v201/unified_integration/candidate_manifest.v2.json)
   lists 186 controls. Five (I05.D01–I05.D05) require a separate host-level
   execution test. The public external provider gate remains closed; the
   [reviewed candidate-backend route](../research/post_v201/compatibility/COMPATIBILITY_POLICY_V2.md)
@@ -117,9 +148,11 @@ for the tests associated with a particular requirement.
   covers 259 distinct declarations in 137 modules. The 56 cases retain
   15 `PENDING`, 30 `PARTIAL_SCOPE` and 11 `SOURCE_PRESENT_REVIEW_PENDING`. The dossier
   records zero independent acceptances. Each decision requires its own evidence.
-- **Publication.** The [publication manifest](../research/post_v201/unified_integration/publication_candidate.v2.json)
-  records the built documents and outstanding review. The [novelty inventory](../research/novelty/statement_catalog.v2.json)
-  separates literal statements from claims of priority. Cite the candidate by
-  date and commit alongside the statement or example you used.
+- **Publication and novelty.** The [v2.1.0 manifest](../paper2/v2.1.0/publication_manifest.json)
+  records the new edition; the [candidate manifest](../research/post_v201/unified_integration/publication_candidate.v2.json)
+  remains an earlier review record. The [novelty inventory](../research/novelty/statement_catalog.v2.json)
+  separates literal statements from claims of priority. Publication as an author
+  preprint leaves independent scholarly acceptance open. Cite the edition and
+  exact source used for a statement or example.
 
 For commands and expected results, see [Verify a checkout](VERIFYING_A_CHECKOUT.md).
