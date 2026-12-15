@@ -89,6 +89,32 @@ class SuccessorIdentityPolicyTests(unittest.TestCase):
         self.assertEqual(len(result["pinned_successor_provider_paths"]), 12)
         self.assertEqual(result["accepted_a2_proof_blobs"], 4)
 
+        # The staged compiler uses the new transition while the original
+        # reader still checks its own exact pins. Neither accepts the other.
+        import pr113_a2_successor_identity_v3 as native
+        import pr113_a2_successor_compiler as staged
+        self.assertIs(staged.successor_identity, native)
+        previous = dict(current)
+        for path in native.PRESERVED:
+            previous[path] = ("100644", "1" * 40)
+        current = dict(previous)
+        for path, oid in native.TRANSITION.items():
+            current[path] = ("100644", oid)
+        result = native.reconcile(old, previous, current)
+        self.assertEqual(result["accepted_a2_proof_blobs"], 4)
+        self.assertEqual(len(result["pinned_successor_provider_paths"]), 12)
+        with self.assertRaises(inherited.GuardError):
+            successor.reconcile(old, current)
+        with self.assertRaises(inherited.GuardError):
+            native.reconcile(old, previous, previous)
+        for path in (set(native.TRANSITION) | set(native.PRESERVED)
+                     | set(successor.PINNED_MODIFIED_PROVIDERS)
+                     | set(successor.INHERITED_A2_VERIFIERS)
+                     | set(inherited.ACCEPTED_A2_PROOF_BLOBS)):
+            bad = {**current, path: ("100644", "0" * 40)}
+            with self.subTest(path=path), self.assertRaises(inherited.GuardError):
+                native.reconcile(old, previous, bad)
+
     def test_any_changed_trusted_provider_fails(self):
         old, current = fixture()
         for p in successor.PINNED_MODIFIED_PROVIDERS:

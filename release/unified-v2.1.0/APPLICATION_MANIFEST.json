@@ -47,9 +47,9 @@
       "sha256": "a0c5adfacfa5ce27fe8ea2df5c36c4b8fb53637699b9653f163e526b0f331476"
     },
     {
-      "bytes": 19248,
+      "bytes": 19284,
       "path": "verification/application_successor/native_release_gate.py",
-      "sha256": "b4e44a31e467782d38e296643408d1e0e93a66fcba341924fbb9d067738d0d58"
+      "sha256": "6e319164a6111289a3b153c7360ea65577b4fa13af82d650f16c2e08df9dcb65"
     },
     {
       "bytes": 7595,

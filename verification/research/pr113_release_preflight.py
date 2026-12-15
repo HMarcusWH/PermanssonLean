@@ -16,7 +16,7 @@ from final_closure_complete_lean_evidence import ROOT, required_inventory
 from final_closure_authenticate import BASE, git
 from final_closure_case_receipts import digest
 from pr113_tooling_migration import audit as tooling_audit
-from pr113_a2_successor_identity import audit as a2_audit
+from pr113_a2_successor_identity_v3 import audit as a2_audit
 
 CLAIMS = frozenset(("Q1","Q2","Q3","M1","M2","M3","N1","N2","N3","D8","D9"))
 

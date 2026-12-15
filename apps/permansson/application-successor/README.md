@@ -112,7 +112,7 @@ python -m pip install --no-deps \
 
 `release-manifest.json` names the commit, and a clean checkout of that
 commit rebuilds the same wheel and sdist bytes
-([`docs/RELEASE_ACCEPTANCE.md`](docs/RELEASE_ACCEPTANCE.md)).
+([0.2.0 release record](docs/RELEASE_ACCEPTANCE_0_2_0.md)).
 
 ### Install from a source checkout
 
@@ -194,7 +194,7 @@ byte recheck, then pinned compile. Each stage is separate evidence:
 Run these commands from the repository root. The distribution builder
 requires a clean checkout; reproducing the published 0.2.0 bytes specifically
 requires the release tag's commit, as described in
-[`RELEASE_ACCEPTANCE.md`](docs/RELEASE_ACCEPTANCE.md#checking-a-published-release-yourself).
+[the 0.2.0 verification instructions](docs/RELEASE_ACCEPTANCE_0_2_0.md#checking-a-published-release-yourself).
 
 ```bash
 # unit, CLI and emitter tests (no Lean needed)

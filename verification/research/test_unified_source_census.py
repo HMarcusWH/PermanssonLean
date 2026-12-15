@@ -1,5 +1,6 @@
 """Exact source and obligation identity controls for the unified candidate."""
 from copy import deepcopy
+from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
 import sys
@@ -16,6 +17,36 @@ from verification.research.unified_source_census import (
     strict_load, validate_workorders, verify_baseline, verify_exact_methods,
     verify_historical_anchor, verify_protection, verify_root_imports,
 )
+
+
+# Both historical censuses must accept the pre-release merge of PR #164.
+# Keep their original protected objects and decisions intact.
+PRE_RELEASE = "80a093c892fbaca2f6f4e3fbd479c52ea95af561"
+
+
+def check_native_transition(test, repo, head, manifest, verify):
+    verify(repo, PRE_RELEASE, manifest)
+    repo.run("merge-base", "--is-ancestor", PRE_RELEASE, head)
+    with test.assertRaisesRegex(ValueError, r"protected source changed: \.github/workflows$"):
+        verify(repo, head, manifest)
+
+    # Bind the complete new subtrees, including the historical release
+    # assets. Only V2 also guards the package metadata. Preserve every
+    # other object, mode and type from the historical contract.
+    transition = {
+        ".github/workflows": "67b92e1496bb730b152ce7595ca2f7fae7738142",
+        "release": "4d15497fa6d4a35a9da845c8bec4073898047e30",
+    }
+    package = "apps/permansson/application-successor/pyproject.toml"
+    if package in manifest["protected"]:
+        transition[package] = "6b51657fdd2174b6072005036ffc709d1939f1ae"
+    old, current = repo.tree_entries(PRE_RELEASE), repo.tree_entries(head)
+    test.assertLessEqual(transition.keys(), manifest["protected"].keys())
+    for path, oid in manifest["protected"].items():
+        with test.subTest(path=path):
+            key = path.encode()
+            expected = replace(old[key], oid=transition.get(path, oid))
+            test.assertEqual(current[key], expected)
 
 
 class UnifiedSourceCensusTests(unittest.TestCase):
@@ -39,8 +70,9 @@ class UnifiedSourceCensusTests(unittest.TestCase):
         repo = GitRepo(ROOT)
         try:
             head = repo.run("rev-parse", "HEAD").decode().strip()
-            self.assertEqual(len(verify_baseline(repo, self.manifest())), 2819)
-            verify_protection(repo, head, self.manifest())
+            manifest = self.manifest()
+            self.assertEqual(len(verify_baseline(repo, manifest)), 2819)
+            check_native_transition(self, repo, head, manifest, verify_protection)
             self.assertGreaterEqual(verify_root_imports(repo, head), 847)
         finally:
             repo.close()

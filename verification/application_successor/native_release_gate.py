@@ -149,7 +149,7 @@ def release_notes(manifest):
             "- Every installed suite uses installed imports; named checkout-only methods passed against the same source.\n"
             f"- Activated by {manifest['activation']['actor']} in workflow run {manifest['activation']['run_id']}.\n\n"
             "Install the wheel and use `permansson-app`, `permansson-native`, or `permansson-governance`. "
-            "Check all four published files with `sha256sum -c SHA256SUMS`.\n\n"
+            "Download all four assets and run `sha256sum -c SHA256SUMS` to check the wheel, sdist and manifest.\n\n"
             "Generated Lean source remains `NOT_EXECUTED` in this release workflow. The release grants no "
             "independent security or mathematical acceptance, empirical identification, aggregate process "
             "containment or external provider admission. The historical full portfolio certificate remains separate.\n")

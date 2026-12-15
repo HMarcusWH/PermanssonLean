@@ -7,6 +7,10 @@ their historical anchors. Application 0.3.0 follows the separate
 [native installed qualification](../VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release).
 The paper and reference follow [v2.1.0 publication](../../paper2/v2.1.0/README.md).
 Ordinary source changes use [checks by purpose](../VERIFYING_A_CHECKOUT.md#choose-the-check).
+For the original V2 source freeze and staged workflow inspection, use the
+pre-release merge of PR #164, `80a093c892fbaca2f6f4e3fbd479c52ea95af561`,
+with its full history. The V2 census rejects the native release because the
+application publisher, package metadata and release directory have changed.
 Do not apply a frozen 0.2.0 candidate overlay to the new 0.3.0 source or interpret
 a native release as completion of this broader certificate.
 

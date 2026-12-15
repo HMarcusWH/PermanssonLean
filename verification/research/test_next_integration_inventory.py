@@ -32,11 +32,14 @@ class BaselineTests(unittest.TestCase):
                 verify_receipt(BASE,dict(run,**diff))
 
     def test_protected_source_changed(self):
-        verify_protected(self.repo,self.head,self.manifest)
+        from verification.research.test_unified_source_census import PRE_RELEASE, check_native_transition
+        original = self.repo.run("show", PRE_RELEASE+":research/post_v201/next_integration/source_baseline.v1.json")
+        self.assertEqual(self.manifest, json.loads(original))
+        check_native_transition(self, self.repo, self.head, self.manifest, verify_protected)
         altered = copy.deepcopy(self.manifest)
         altered["protected"]["PermanssonLean"] = "0"*40
         with self.assertRaisesRegex(ValueError,"baseline object"):
-            verify_protected(self.repo,self.head,altered)
+            verify_protected(self.repo,PRE_RELEASE,altered)
 
     def test_frozen_inputs_and_dependency_order(self):
         orders = json.loads((SCOPE/"obligations.v1.json").read_text())

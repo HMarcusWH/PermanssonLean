@@ -7,6 +7,8 @@ import subprocess
 import tempfile
 import unittest
 
+from native_a01_provenance_v3 import current_source_pins
+
 from test_x1_normalized_literal_mutation import check_axioms, semantic_rejection, INVALID
 from test_a04_actual_four_process import check_exact_additive_root, check_research_root
 from test_composition_providers_lean import failure_frames, compiler_summary
@@ -141,6 +143,7 @@ def run_audit(root, output, timeout=600):
         git("merge-base", "--is-ancestor", BASE, "HEAD")
         protected = manifest["protected_provider_blobs"]
         expected = {**protected, **manifest["source_blobs"], DRIVER: manifest["compiler_driver_blob"]}
+        expected = current_source_pins(git, MANIFEST, expected, report)
         require(len(expected) == manifest["expected_pinned_sources"], "pin inventory mismatch")
         require(set(MODULES) <= set(manifest["source_blobs"]), "missing R5a modules")
         for path in [*expected, MANIFEST, "PermanssonResearch.lean"]:
@@ -149,7 +152,7 @@ def run_audit(root, output, timeout=600):
             blob = git("rev-parse", "HEAD:" + path).decode().strip()
             require(path not in expected or blob == expected[path], "source blob mismatch: " + path)
             if path in protected:
-                require(git("rev-parse", BASE + ":" + path).decode().strip() == blob,
+                require(git("rev-parse", BASE + ":" + path).decode().strip() == protected[path],
                         "protected baseline mismatch: " + path)
             report["sources"][path] = {"git_blob": blob, "sha256": digest(raw)}
         require(len(report["sources"]) == manifest["expected_source_records"], "record inventory")

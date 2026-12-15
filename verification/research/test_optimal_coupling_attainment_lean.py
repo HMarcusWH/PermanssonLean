@@ -9,6 +9,8 @@ import subprocess
 import tempfile
 import unittest
 
+from native_a01_provenance_v3 import current_source_pins
+
 from test_x1_normalized_literal_mutation import check_axioms, semantic_rejection, INVALID
 from test_a04_actual_four_process import check_exact_additive_root, check_research_root
 
@@ -209,6 +211,7 @@ def run_audit(root, output_dir, timeout=600):
         expected.update(manifest["modules"])
         expected.update(manifest["fixture_and_test_blobs"])
         expected["verification/research/test_optimal_coupling_attainment_lean.py"]=manifest["compiler_driver_blob"]
+        expected = current_source_pins(git, MANIFEST, expected, report)
         paths=list(expected)+[MANIFEST,"PermanssonResearch.lean"]
         for path in paths:
             raw=(root/path).read_bytes()

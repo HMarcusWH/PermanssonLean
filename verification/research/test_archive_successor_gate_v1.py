@@ -183,9 +183,12 @@ class RealSourceTests(unittest.TestCase):
         for field in ("preactivation_blob", "approved_blob"):
             policy = deepcopy(self.policy)
             policy["approved_workflow_changes"][0][field] = "e" * 40
-            with self.subTest(workflow_field=field), self.assertRaises(HardeningError) as raised:
-                gate.source_audit(ROOT, self.head, policy)
-            self.assertEqual(raised.exception.code, "E_SUCCESSOR_DELTA")
+            # V3 must match the preserved V2 approval before comparing
+            # any Git deltas. A forged historical approval fails here.
+            with self.subTest(workflow_field=field):
+                with self.assertRaisesRegex(HardeningError, "native transition rewrites historical approval") as raised:
+                    gate.source_audit(ROOT, self.head, policy)
+                self.assertEqual(raised.exception.code, "E_SUCCESSOR_POLICY")
         policy = deepcopy(self.policy)
         policy["approved_added_workflows"][0]["approved_blob"] = "d" * 40
         with self.subTest("added workflow blob"), self.assertRaises(HardeningError) as raised:
