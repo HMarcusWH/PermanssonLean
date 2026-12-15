@@ -4,13 +4,18 @@
 
 [Repository home](../../README.md) · [Documentation index](../README.md) · [Publication hub](../../paper2/README.md)
 
-**Current edition:** [author preprint v2.1.0](../../paper2/v2.1.0/README.md),
-[reference v2.1.0](../reference/v2.1.0/README.md) and
-[current formalization map](../CURRENT_FORMALIZATION_MAP.md). The pages below
-preserve the reviewed November edition's mappings, source pins and residual
-decisions. Use the new edition's own index and manifest for its document bytes.
+This is the reading guide to Marcus Hermansson’s **20 November 2026
+reviewed draft** of *Permansson Regimes: Structure, Intervention, and
+Computation Beyond Equilibrium*. Open its [218-page PDF](../../paper2/v2.0.1/Permansson_Regimes_v2_0_1_Reviewed_Manuscript_2026-11-20.pdf),
+[edition files](../../paper2/v2.0.1/README.md) or [BibTeX](../../paper2/v2.0.1/CITATION.bib).
+The [internal review](../../paper2/v2.0.1/Permansson_Regimes_v2_0_1_Review_Report_2026-11-20.pdf)
+documents the revision from 2.0 to 2.0.1.
 
-This guide covers **Permansson Regimes: Structure, Intervention, and Computation Beyond Equilibrium**, Marcus Hermansson's reviewed second-edition manuscript draft v2.0.1, dated 20 November 2026. The [publication hub](../../paper2/README.md) provides the 218-page PDF, editable source and concordance, review report, citation and exact artifact identities.
+For the current [author preprint v2.1.0](../../paper2/v2.1.0/README.md)
+and [reference](../reference/v2.1.0/README.md), use the [statement index](../archive/CLAIMS.md)
+and [formalization map](../CURRENT_FORMALIZATION_MAP.md).
+The [research archive](../archive/README.md) traces the earlier papers,
+[guide editions](../archive/GUIDE_HISTORY.md) and [sources](../archive/SOURCES.md).
 
 The mathematical source is `c5a36cd6189e2a249d5f4bc11f31698917dc8b10`. The repository snapshot documented in the manuscript is `f0dee1c11a20f96c9a11b380e942b9252e6ebe44`; it predates the new PDF upload. The edition's [publication manifest](../../paper2/v2.0.1/PUBLICATION_MANIFEST.json) records the actual artifact identity separately.
 
@@ -50,6 +55,9 @@ The earlier-paper concordance retains **51 obligations and 201 required-content 
 
 ## How to interpret evidence
 
-Source existence, a literal citation, a grouped reading route, a manuscript proof, a Lean compiler run, an exact calculation, independent acceptance and empirical identification are separate fields. The [residual-status page](RESIDUAL_STATUS.md) preserves the November manuscript obligations and separately maps later bounded extensions. Current candidate source and execution routes are in the [integration map](../UNIFIED_INTEGRATION.md), [semantic review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) and [replay handoff](../operations/UNIFIED_INTEGRATION_HANDOFF.md); those records do not replace historical scientific decisions. Historical case ledgers, guide edition files and release receipts retain their own identities and are not silently updated by a new chapter or link.
-
-The [seven exposed edition indexes](../../paper2/v2.0.1/indices/) are exact copies from the reviewed source/concordance package. Larger extraction inventories remain inside that package. The [verification guide](VERIFICATION.md) explains how to check them and the limits of each check.
+To decide what a claim establishes, read the [residual obligations](RESIDUAL_STATUS.md)
+beside the [current integration map](../UNIFIED_INTEGRATION.md). The earlier
+[preview review](../operations/PUBLICATION_SEMANTIC_REVIEW_V2.md) and
+[execution guide](../operations/UNIFIED_INTEGRATION_HANDOFF.md) describe their
+own evidence. A link to source establishes where to look. A proof still
+requires matching hypotheses and a calculation needs its own inputs and result.

@@ -1,28 +1,38 @@
 # Permansson — Mathematical and Executable Reference Guide
 
+[Documentation](../README.md) · [Publication history](../archive/README.md) · [Guide editions and source changes](../archive/GUIDE_HISTORY.md)
+
 ## Current edition: version 2.1.0
 
-**15 December 2026. Author preprint.** The complete current reference contains **54 chapters and 205 pages**: the preserved 46-chapter v1.1.1 body followed by eight integration chapters. Its new front matter describes native application **0.3.0**, `permansson-native`, the current supported platform and the distinction between historical execution records and the new release.
+**[Read the 205-page PDF](v2.1.0/Permansson_Reference_v2.1.0.pdf)** · [Complete Markdown](v2.1.0/README.md) · [Paper v2.1.0](../../paper2/v2.1.0/README.md) · [Paper BibTeX](../../paper2/v2.1.0/CITATION.bib)
 
-- [Read the complete current PDF](v2.1.0/Permansson_Reference_v2.1.0.pdf).
-- [Read the complete current Markdown](v2.1.0/README.md).
-- [Read the integration chapters, G01–G08](v2.1.0/unified_volume.md).
-- [Inspect the current source catalog](v2.1.0/source_catalog.json).
-- [Read the associated 37-chapter manuscript](../../paper2/v2.1.0/README.md).
-- [Reproduce both publications and inspect the actual manifest](../../paper2/v2.1.0/README.md#reproduction-from-a-full-checkout).
-- [Follow the unified application and publication release](../../release/unified-v2.1.0/README.md).
+Marcus Hermansson’s 15 December 2026 technical reference accompanies the
+v2.1.0 author preprint. The 54 chapters include the 46 from November and eight
+new chapters on the mathematics and evidence behind the native application.
 
-The PDFs were built twice in clean directories with byte-identical output. Every page was rendered for layout inspection. The [publication manifest](../../paper2/v2.1.0/publication_manifest.json) binds the actual build, numerical and layout evidence. Author-preprint publication does not change independent scholarly or historical-case acceptance. Delivery is recorded separately in Git and release metadata.
+| Reader’s question | Where to start |
+| --- | --- |
+| Which chapters explain my result? | [Map of manuscript C32–C37 to guide G01–G08](../UNIFIED_INTEGRATION.md#read-the-new-chapters) and [Volume G](v2.1.0/unified_volume.md) |
+| Why do some commands mention application 0.2.0? | Volumes A–F preserve the November commands. Read [the opening notes](v2.1.0/README.md#using-the-application-with-this-edition) and [run a native 0.3.0 example](../APPLICATION_WALKTHROUGH.md) for the current interface. |
+| Where do I check a mathematical claim? | [Proof guide](../PROOF_GUIDE.md), [source catalog](v2.1.0/source_catalog.json) and [changes to assumptions and examples](../archive/GUIDE_HISTORY.md#prior-0501) |
+| How can I reproduce the PDFs? | [Build both documents](../../paper2/v2.1.0/README.md#reproduction-from-a-full-checkout), [inspect the publication manifest](../../paper2/v2.1.0/publication_manifest.json) and [check the release scope](../../release/unified-v2.1.0/README.md) |
 
-The retained body has its original commands, dates, source pins and dispositions. Read the new front matter and Volume G for the current interface. The [December candidate](next-edition-candidate/README.md) and the original files below remain available with their original identities.
+The two clean builds produced identical PDFs for each work. Every page was
+rendered for layout inspection. The publication record leaves scholarly review
+and independent case decisions separate.
 
 ## Preserved reference: version 1.1.1
 
-The following records describe the November edition and its pinned evidence.
+[November guide PDF](Permansson_Mathematical_Reference_Guide_v1.1.1.pdf) · [November manuscript v2.0.1](../../paper2/v2.0.1/README.md) · [Guide history](../archive/GUIDE_HISTORY.md)
+
+**Reading a historical source link?** The two November maps open relative paths
+in the checkout you are browsing. At the December merge, 32 of 224 distinct
+chapter targets had changed since [the November source tree](https://github.com/HMarcusWH/PermanssonLean/tree/c5a36cd6189e2a249d5f4bc11f31698917dc8b10).
+All 166 case targets still matched. Use the [paired links and change notes](../archive/guide-targets.csv)
+to open either revision or [retrieve one file with Git](../archive/GUIDE_HISTORY.md#source-links).
 
 **Proofread technical reference** (20 November 2026). The guide is six volumes, 46 chapters and 126 A4 pages. It documents the frozen core, evolving research library, finite numerical applications, exact verification and bounded real-world casebook. No independent mathematical case-acceptance is asserted by the documentation itself.
 
-- [Read the complete PDF](Permansson_Mathematical_Reference_Guide_v1.1.1.pdf)
 - [Read the preserved Markdown](Permansson_Mathematical_Reference_Guide_v1.1.1.md)
 - [Navigate 46 chapters to exact cited files](CHAPTER_SOURCE_CROSSWALK.md)
 - [Navigate all 56 certification cases through their 166 source catalog entries](CASE_SOURCE_CROSSWALK.md)
@@ -30,16 +40,15 @@ The following records describe the November edition and its pinned evidence.
 
 ## Related second-edition manuscript
 
-The [reviewed manuscript v2.0.1](../../paper2/v2.0.1/README.md) is the integrated scientific exposition for this edition. This v1.1.1 guide remains the preserved 46-chapter technical reference with its original hashes, source pins and case dispositions. Use the [new guide-to-paper map](../paper2/GUIDE_TO_PAPER.md) to navigate all 46 chapters, all 56 literal cases and the 166 source-catalog identifiers into the manuscript's actual section/appendix structure.
+The [reviewed manuscript v2.0.1](../../paper2/v2.0.1/README.md) is the integrated scientific exposition for this edition. This v1.1.1 guide remains the preserved 46-chapter technical reference with its original hashes, source pins and case dispositions. Use the [November guide-to-paper map](../paper2/GUIDE_TO_PAPER.md) to navigate all 46 chapters, all 56 literal cases and the 166 source-catalog identifiers into the manuscript's actual section/appendix structure.
 
 The paper's section IDs and the guide's chapter IDs are separate namespaces. Editorial topic routes, source correspondence and independent acceptance remain separate. The guide's 2,332-file inventory stays pinned to c5a; the later f0 repository snapshot has 2,338 tracked paths because it includes this guide publication. Neither count is a fresh compiler result. See [version lineage](../paper2/VERSION_LINEAGE.md) and [November residual obligations and later bounded extensions](../paper2/RESIDUAL_STATUS.md).
 
-**After the reviewed edition.** The [December candidate](../../paper2/next-edition-candidate/README.md)
-retains the November material. Use the [chapter map](../UNIFIED_INTEGRATION.md#read-the-new-chapters)
-for chapters 32–37 and [Volume G](../reference/next-edition-candidate/unified_volume.md)
-for worked examples. The [approximate-equilibrium addendum](../../paper2/addenda/approximate-equilibrium-v0.1.0/README.md)
-remains available under its own source pin.
-
+**December preview.** The 9 December [candidate paper](../../paper2/next-edition-candidate/README.md),
+[guide](next-edition-candidate/README.md) and [preview Volume G](next-edition-candidate/unified_volume.md)
+belong together. The [edition comparison](../archive/GUIDE_HISTORY.md#prior-0502)
+explains what changed before v2.1.0. The [approximate-equilibrium addendum](../../paper2/addenda/approximate-equilibrium-v0.1.0/README.md)
+has its own source pin.
 
 ## Editorial note for D06.4
 
@@ -51,7 +60,7 @@ The [current guide's opening notes](v2.1.0/README.md#editorial-notes-for-the-ret
 
 - **Markdown SHA-256:** `2ce83a40d69a9ab4122749dd47cc07546ded2882ceaaaeea24552d0380b7fd13`.
 - **PDF SHA-256:** `4326061573494c1049e360c3be963a03b9074b5e862c2b245ba1cfc882c350ec`.
-- The guide source is *verbatim* from proofread v1.1.1. Its older theorem/historical event links retain their original immutable SHA references.
+- These two hashes identify the preserved v1.1.1 files. Its older theorem/historical event links retain their original immutable SHA references.
 - The navigational repository inventory is pinned to commit [`c5a36cd6189e2a249d5f4bc11f31698917dc8b10`](https://github.com/HMarcusWH/PermanssonLean/commit/c5a36cd6189e2a249d5f4bc11f31698917dc8b10) and Git tree `e3211713f1ef508ea891f534509116accaad56a4`.
 - The index has 2332 tracked files, 798 Lean files (64 core, 710 research), and 793 Python files.
 - Research root imports 710/710 research modules directly. Core root imports 63/64 core modules directly; `PermanssonLean/Regime/SurvivalBridge.lean` is not directly listed.

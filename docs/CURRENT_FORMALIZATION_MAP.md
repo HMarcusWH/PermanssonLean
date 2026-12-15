@@ -9,6 +9,12 @@ starts from the [merged #164 source](https://github.com/HMarcusWH/PermanssonLean
 each later compiler or artifact result must identify the revision it actually
 tested.
 
+Use the [statement guide](archive/CLAIMS.md) to start with a paper number,
+the [uniqueness guide](research/UNIQUENESS_CROSSWALK.md) to compare hypotheses
+or the [empirical guide](research/EMPIRICAL_GUIDE.md) to check a data claim.
+The [version history](paper2/VERSION_LINEAGE.md) distinguishes the mathematical
+source from the published software commit.
+
 ## The four scopes
 
 | Scope | Source and primary reference | What is established |

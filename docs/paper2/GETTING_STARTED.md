@@ -1,6 +1,6 @@
 # Getting started with the reviewed second edition
 
-[Current documentation](README.md) · [Publication hub](../../paper2/README.md) · [Verification](VERIFICATION.md)
+[November documentation](README.md) · [Publication hub](../../paper2/README.md) · [Verification](VERIFICATION.md)
 
 ## Choose the edition first
 

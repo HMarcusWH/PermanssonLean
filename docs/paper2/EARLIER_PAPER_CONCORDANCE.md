@@ -1,6 +1,6 @@
 # Paper v2.0.1: earlier-paper concordance
 
-[Current documentation](README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Version lineage](VERSION_LINEAGE.md) · [Residual status](RESIDUAL_STATUS.md)
+[November documentation](README.md) · [Mathematical crosswalk](MATHEMATICAL_CROSSWALK.md) · [Version lineage](VERSION_LINEAGE.md) · [Residual status](RESIDUAL_STATUS.md)
 
 **Edition route.** This page preserves the November edition and its later
 annotated reading routes. For the integrated release, use

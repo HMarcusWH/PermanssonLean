@@ -2,8 +2,14 @@
 
 [Documentation](../README.md) · [Current integration](../UNIFIED_INTEGRATION.md) · [Proof guide](../PROOF_GUIDE.md) · [Verification lanes](../../verification/research/README.md)
 
-This index connects historical research records to later implementations through
-the [#164 merge](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561).
+For the order of the papers read the [research archive](../archive/README.md).
+For the mathematical implementation start here. The paper uses the
+[#164 mathematical baseline](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561).
+The [#165 merge](https://github.com/HMarcusWH/PermanssonLean/commit/399623db9407083eb9edebc9df31f9c349efe479)
+contains the v2.1.0 edition and the source of [application 0.3.0](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0).
+The [earlier integration record](../../research/post_v201/unified_integration/README.md)
+follows the preview and its 0.2.0 candidate environment.
+
 An OPEN, DRAFT or pending-build statement inside an older record describes that
 record's source and scope. The links below identify later providers without
 changing the original theorem hypotheses, receipts or acceptance decisions.
@@ -14,6 +20,8 @@ For the original lane records, start with the [guide to the ledgers](../LANE_REA
 
 | Purpose | Route |
 |---|---|
+| Trace a numbered result and its assumptions | [Statement guide](../archive/CLAIMS.md) and [proof guide](../PROOF_GUIDE.md) |
+| Check what observations tell you | [Identification and source timing](EMPIRICAL_GUIDE.md) |
 | Current integrated source and application modes | [Unified map](../UNIFIED_INTEGRATION.md) and [47-case runner](../APPLICATION_WALKTHROUGH.md#run-the-example-collection) |
 | Current paper and formalization scope | [Author preprint v2.1.0](../../paper2/v2.1.0/README.md), [reference](../reference/v2.1.0/README.md) and [current scope map](../CURRENT_FORMALIZATION_MAP.md) |
 | Ordinary source and native release checks | [Checks by purpose](../VERIFYING_A_CHECKOUT.md#choose-the-check) and [native installed qualification](../VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release) |
