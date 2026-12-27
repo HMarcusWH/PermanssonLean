@@ -142,17 +142,25 @@ def checksums(manifest, manifest_bytes):
 
 def release_notes(manifest):
     c = manifest["coverage"]
+    patch = ""
+    if manifest["version"] == "0.4.1":
+        patch = ("This patch fixes receipt checks that could accept an invalid metric, a reordered state axis, "
+                 "incorrect witness dimensions or a boolean in place of a number. It also checks the original "
+                 "intervention and risk inputs and reports missing transport fields as validation errors.\n\n"
+                 "Recheck saved receipts with their original requests before relying on them. "
+                 "Keep the original files for comparison. The request formats and example catalogue are unchanged.\n\n")
     return (f"Permansson application {manifest['version']} — native engineering release.\n\n"
+            f"{patch}"
             f"The distribution retains {c['legacy_exact_profiles']} compatible finite numeric profiles and provides "
             f"{c['native_profiles']} versioned native profiles ({c['native_profile_mode_pairs']} profile/mode pairs). "
-            f"The new research interface adds {c['research_operations']} checked operations. "
+            f"The research interface provides {c['research_operations']} checked operations. "
             "Run `permansson-native --research-list` to explore them. "
             "The interfaces overlap.\n\n"
-            f"- Source commit: `{manifest['source']['commit']}`.\n"
-            "- Platforms: Linux x86_64, CPython 3.12 and 3.13.\n"
-            f"- Both wheel and normalized-sdist wheel routes qualified on both platforms: "
+            f"- Built from commit `{manifest['source']['commit']}`.\n"
+            "- Qualified on Linux x86_64 with CPython 3.12 and 3.13.\n"
+            f"- Both installation routes passed on both platforms with "
             f"{c['literal_examples']} literal examples, {c['example_executions']} V2 example executions, plus {c['research_example_executions']} research example executions.\n"
-            "- Every installed suite uses installed imports; named checkout-only methods passed against the same source.\n"
+            "- Every installed suite uses installed imports. Named checkout-only methods passed against the same source.\n"
             f"- Activated by {manifest['activation']['actor']} in workflow run {manifest['activation']['run_id']}.\n\n"
             "Install the wheel and use `permansson-app`, `permansson-native`, or `permansson-governance`. "
             "Download all four assets and run `sha256sum -c SHA256SUMS` to check the wheel, sdist and manifest.\n\n"

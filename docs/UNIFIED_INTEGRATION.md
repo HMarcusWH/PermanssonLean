@@ -3,7 +3,11 @@
 [Documentation](README.md) · [Run an example](APPLICATION_WALKTHROUGH.md) · [Trace a proof](PROOF_GUIDE.md) · [Verify a checkout](VERIFYING_A_CHECKOUT.md)
 
 The [15 December paper](../paper2/v2.1.0/README.md) and [reference guide](reference/v2.1.0/README.md)
-are version **2.1.0**. [Application 0.3.0](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0)
+are version **2.1.0**. The [0.4.1 application](../apps/permansson/application-successor/README.md)
+tightens receipt validation while preserving the 44 research operations
+introduced in [0.4.0](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.4.0).
+
+[Application 0.3.0](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0)
 was published by [run 49548983196](https://github.com/HMarcusWH/PermanssonLean/actions/runs/49548983196)
 from [the #165 merge](https://github.com/HMarcusWH/PermanssonLean/commit/399623db9407083eb9edebc9df31f9c349efe479).
 Use the [edition history](archive/README.md) for what changed between the
@@ -11,7 +15,7 @@ Use the [edition history](archive/README.md) for what changed between the
 [#164 mathematical baseline](https://github.com/HMarcusWH/PermanssonLean/commit/80a093c892fbaca2f6f4e3fbd479c52ea95af561)
 and this edition.
 
-The [native release guide](../release/unified-v2.1.0/README.md) defines the
+The [native release guide](../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md) defines the
 deliverables and their qualification. The earlier
 [full-portfolio policy candidate](../research/post_v201/unified_integration/release_policy_candidate.v2.json)
 remains inactive and retains its stronger, separate gates. The 9 December
@@ -22,7 +26,7 @@ commit, tree and retained results.
 | Question | Current route |
 |---|---|
 | Run a bounded example | [List, select or reproduce all 47 cases](APPLICATION_WALKTHROUGH.md#run-the-example-collection) |
-| Qualify native release artifacts | [Native installed qualification](VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release) and [release guide](../release/unified-v2.1.0/README.md) |
+| Qualify native release artifacts | [Native installed qualification](VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release) and [release guide](../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md) |
 | Run a separately selected portfolio qualification | [Advanced handoff](operations/UNIFIED_INTEGRATION_HANDOFF.md) and [verification lanes](../verification/research/README.md) |
 | Evaluate what data identify | [Work through Chapter 36 and G07](research/EMPIRICAL_GUIDE.md) |
 | Review mathematical correspondence | [165 numbered items](archive/CLAIMS.md), [proof guide](PROOF_GUIDE.md), [candidate semantic review](../research/novelty/README.md) and the chapter routes below |

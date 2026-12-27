@@ -1,14 +1,22 @@
 # Releasing the native application
 
-The current source version is **0.4.0**, with release scope
+The current source version is **0.4.1**, with release scope
 `successor-native.v2`. Its publication requires an actual successful owner
 dispatch of `application-release.yml` on `main`. A merged version change, a
 local qualification report or this document does not establish that the
 release has been published. The published tag and its authenticated manifest
 are the release record.
 
-For the previous publication, use the [0.3.0 release record](https://github.com/HMarcusWH/PermanssonLean/blob/permansson-app-v0.3.0/apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md)
-and its [pinned installation](../README.md#install-the-published-release).
+Version 0.4.1 includes [the receipt validation fixes](../README.md#recheck-a-saved-result)
+from [PR #168](https://github.com/HMarcusWH/PermanssonLean/pull/168).
+Only the version changes in the v2 release policy. Both distributions must
+reproduce the existing request and receipt hashes for all 44 operations.
+Keep the [0.4.0 publication](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.4.0)
+and its [tagged policy](https://github.com/HMarcusWH/PermanssonLean/blob/permansson-app-v0.4.0/verification/application_successor/native_release_policy.v2.json)
+for historical replay.
+
+For 0.3.0, use the [0.3.0 release record](https://github.com/HMarcusWH/PermanssonLean/blob/permansson-app-v0.3.0/apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md)
+and its [pinned installation](../README.md#install-030).
 
 The [0.2.0 numeric release record](RELEASE_ACCEPTANCE_0_2_0.md), with scope
 `successor-finite-numeric.v1`, is preserved with its original source, run and
@@ -18,7 +26,7 @@ V2 full portfolio candidate policy also remains unchanged and separately scoped.
 
 ## Release scope
 
-| Field | Native 0.4.0 contract |
+| Field | Native 0.4.1 contract |
 | --- | --- |
 | Distribution | `permansson-application-successor-recovery` |
 | Interfaces | `permansson-app`, `permansson-native`, `permansson-governance` |
@@ -136,7 +144,7 @@ read-only. Only the publication job receives `contents: write`; no job name
 can replace an ordinary required check.
 
 After the final source has merged and its required checks succeed, the owner
-dispatches `application-release.yml` on `main`, confirms version `0.4.0` and
+dispatches `application-release.yml` on `main`, confirms version `0.4.1` and
 selects `publish`. The gate:
 
 - authenticates the repository, exact commit, manual event, owner and triggering
@@ -147,7 +155,7 @@ selects `publish`. The gate:
   `Permansson.App.NativeReleaseManifest.v1`;
 - writes release notes and checksums from those verified records.
 
-The publication job creates `permansson-app-v0.4.0` at that commit with exactly
+The publication job creates `permansson-app-v0.4.1` at that commit with exactly
 four assets: wheel, sdist, `SHA256SUMS` and `release-manifest.json`. Its final
 verification downloads all four again and checks the tag and hashes. The paper
 and reference guide have their own publication assets and version.

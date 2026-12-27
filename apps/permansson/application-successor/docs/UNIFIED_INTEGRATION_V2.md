@@ -3,13 +3,14 @@
 [Application guide index](README.md) · [Examples and limits](EXAMPLES_AND_LIMITS.md)
 · [Reviewer guide](REVIEWER_GUIDE.md)
 
-The native 0.3.0 software release uses the existing
+The native 0.4.1 application uses the existing
 [versioned V2 registry](../src/permansson_app/data/successor_candidate_registry.v2.json)
 and unchanged request/receipt formats. The installed `permansson-native`
 command aliases `python -m permansson_app.successor_candidate_v2`. The original
 0.2.0 release retains its [26-profile historical contract](RELEASE_ACCEPTANCE_0_2_0.md).
 See [native release qualification](RELEASE_ACCEPTANCE.md) for the exact artifact
-and platform evidence required for 0.3.0 publication.
+and platform evidence required for 0.4.1 publication. The [44 research operations](RESEARCH_040.md)
+use a separate request format.
 
 The native catalogue contains **20 profiles and 47 complete literal examples**,
 including finite-law correspondence, observation histories, identification,
@@ -38,7 +39,7 @@ The earlier December V2 full portfolio candidate procedure remains available
 at its exact historical source. Its `0.3.0.dev20261209+g<full-source-head>`
 overlay and qualification claims have not been relabeled as the final release.
 The [current native release procedure](RELEASE_ACCEPTANCE.md) is the routine
-route for building and checking final 0.3.0 software. The
+route for building and checking final 0.4.1 software. The
 [operator handoff](https://github.com/HMarcusWH/PermanssonLean/blob/main/docs/operations/UNIFIED_INTEGRATION_HANDOFF.md)
 retains the broader source-freeze and portfolio evidence obligations.
 

@@ -5,7 +5,8 @@ the package metadata, and later manifests also pin earlier audit drivers.
 Check the manifests and their entire original pin sets at the preserved
 pre-release commit. Reproduce the 0.3.0 transition at its published commit,
 then check the 0.4.0 baseline before applying the exact receipt-checker
-changes. All proofs, fixtures, drivers and controls remain pinned.
+changes and the 0.4.1 package version. All proofs, fixtures, drivers and
+controls remain pinned.
 """
 from pathlib import Path
 
@@ -15,6 +16,10 @@ NATIVE_030 = "399623db9407083eb9edebc9df31f9c349efe479"
 READER_030 = "6a702f804bd01399752b24d3bbdba8b258f64ba6"
 PACKAGE = "apps/permansson/application-successor/pyproject.toml"
 PACKAGE_040 = "c528ac3f252f170def1b4815e8c6732250136d1d"
+PACKAGE_041 = "b40d20c50b91eda7672dc8d9c5148ccdc906621b"
+VERSION_FILE = "apps/permansson/application-successor/src/permansson_app/__init__.py"
+VERSION_040 = "5a315c8aa8bfc668ac91812d5286ce26bf18f250"
+VERSION_041 = "a215377937b8648fa69c3414904dd4d419d7bbc7"
 BASE_040 = "758658e4b9c16447a5e725fad387b921bf9d456b"
 READER_040 = "4039555a0f8b5e87369e2b1b2d331c846d8743e3"
 RECEIPTS = "apps/permansson/application-successor/src/permansson_app/receipts/"
@@ -88,11 +93,14 @@ def current_source_pins(git, manifest_path, historical, report):
         raise ValueError("A01 source differs at the preserved 0.3.0 transition")
     transition = {**TRANSITION, PACKAGE: PACKAGE_040}
     providers.update(CHECKER_CHANGES)
+    providers.add(VERSION_FILE)
     baseline = _blobs(git, BASE_040, providers)
     old_checkers = {path: old for path, (old, _) in CHECKER_CHANGES.items()}
-    if baseline != {**before, **transition, READER: READER_040, **old_checkers}:
+    if baseline != {**before, **transition, READER: READER_040,
+                    VERSION_FILE: VERSION_040, **old_checkers}:
         raise ValueError("A01 source differs at the preserved 0.4.0 transition")
     transition.update({path: new for path, (_, new) in CHECKER_CHANGES.items()})
+    transition.update({PACKAGE: PACKAGE_041, VERSION_FILE: VERSION_041})
     current = _blobs(git, head, providers)
     if Path(__file__).read_bytes() != git("show", head + ":" + READER):
         raise ValueError("A01 transition reader differs from the checked source")
@@ -104,8 +112,10 @@ def current_source_pins(git, manifest_path, historical, report):
         "reader_blob": current[READER],
         "native_030": {"commit": NATIVE_030, "reader_blob": released[READER],
                        "package_blob": released[PACKAGE]},
-        "native_040_package_blob": current[PACKAGE],
-        "native_040": {"commit": BASE_040, "reader_blob": baseline[READER]},
+        "native_040_package_blob": baseline[PACKAGE],
+        "native_040": {"commit": BASE_040, "reader_blob": baseline[READER],
+                       "version_blob": baseline[VERSION_FILE]},
+        "native_041": {"package_blob": current[PACKAGE], "version_blob": current[VERSION_FILE]},
         "receipt_checkers": {p: {"previous": baseline[p], "current": current[p]}
                              for p in sorted(CHECKER_CHANGES)},
         "changed_pins": {p: {"previous": before[p], "current": current[p]}

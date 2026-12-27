@@ -7,7 +7,7 @@ opposite actions.
 
 ## Try the installed example
 
-[Install application 0.3.0](../README.md#install-the-published-release).
+[Install application 0.4.1](../README.md#install-the-published-release).
 In the activated Bash session, run the following from any directory outside
 a checkout. The wheel includes all inputs. The example uses a sample of
 20 observations, ten in each category, with a declared design fixed before
@@ -80,7 +80,7 @@ were actually collected. A declaration in a request cannot establish this.
 
 ## Optional direct checker from a checkout
 
-With the 0.3.0 environment active, run this separate synthetic fixture from
+With the 0.4.1 environment active, run this separate synthetic fixture from
 the repository root. It takes the underlying subject directly. Expect both
 models, signed bounds of −1 and 1, and a minimum absolute effect of 1.
 

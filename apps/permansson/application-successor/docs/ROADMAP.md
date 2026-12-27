@@ -12,9 +12,16 @@ It is not an acceptance record. The distinct gates in
 here asserts independent certification or empirical identification.
 **A completed engineering step is not application acceptance.**
 
+## Native 0.4.1 receipt validation
+
+The [0.4.1 patch](../README.md#recheck-a-saved-result) preserves the
+[44 research operations](RESEARCH_040.md) introduced in 0.4.0 and adds
+stricter checks for saved numeric results. The [release procedure](RELEASE_ACCEPTANCE.md)
+qualifies the same four installation routes.
+
 ## Native 0.3.0 release integration
 
-The current source version is 0.3.0. Its [native release procedure](RELEASE_ACCEPTANCE.md)
+Version 0.3.0 introduced the native interface. Its [native release procedure](RELEASE_ACCEPTANCE.md)
 qualifies the existing 20-profile V2 interface and compatible 26-profile
 numeric interface on both supported Python versions, from both distribution
 routes. It adds the `permansson-native` console alias, a final-version policy,

@@ -1,6 +1,6 @@
 # Run and replay the unified application
 
-[0.4.0 regime calculation](../apps/permansson/application-successor/docs/RESEARCH_040.md) · [Install 0.3.0](../apps/permansson/application-successor/README.md#install-the-published-release) · [First replay](#first-replay) · [Choose an example](#run-the-example-collection) · [Source walkthrough](#1-select-one-request) · [Troubleshooting](#troubleshooting)
+[0.4.1 regime calculation](../apps/permansson/application-successor/docs/RESEARCH_040.md) · [Install 0.4.1](../apps/permansson/application-successor/README.md#install-the-published-release) · [First replay](#first-replay) · [Choose an example](#run-the-example-collection) · [Source walkthrough](#1-select-one-request) · [Troubleshooting](#troubleshooting)
 
 **Can an observation tell two starting states apart?** Imagine a light that
 flashes either 0 or 1. It starts in state **a** or **b**. Under the baseline
@@ -8,7 +8,7 @@ rule the light always shows 0. A treatment makes it show 1 in state **b**.
 Now one flash reveals the starting state. What happens if the treatment
 works only half the time?
 
-The following walkthrough reproduces the 0.3.0 examples. They also run on 0.4.0.
+The 0.3.0 examples below also run on 0.4.1. [Recheck earlier receipts](../apps/permansson/application-successor/README.md#recheck-a-saved-result) before using them.
 The [research guide](../apps/permansson/application-successor/docs/RESEARCH_040.md) covers the additional operations and examples.
 
 ## Use an installed package
@@ -185,7 +185,7 @@ Choose a new directory before retrying.
 The [runner](../apps/permansson/application-successor/docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples)
 records `lean_execution=NOT_EXECUTED`, `installed_qualification=false` and
 `release_authorized=false`. These fields describe this calculation, even
-when you used the published wheel. The [release manifest](https://github.com/HMarcusWH/PermanssonLean/releases/download/permansson-app-v0.3.0/release-manifest.json)
+when you used the published wheel. The matching [release manifest](https://github.com/HMarcusWH/PermanssonLean/releases)
 records which software and platforms passed the installed checks.
 
 ## Optional source example

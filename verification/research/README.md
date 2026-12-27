@@ -12,16 +12,16 @@ answer different questions.
 
 Start with [checks by purpose](../../docs/VERIFYING_A_CHECKOUT.md#choose-the-check).
 For an ordinary change, run the focused existing regression tests and the normal
-CI jobs on the final source. For application 0.3.0, use the
+CI jobs on the final source. For application 0.4.1, use the
 [native installed qualifier](../application_successor/native_installed_qualification.py),
 [native release gate](../application_successor/native_release_gate.py) and
-[versioned native policy](../application_successor/native_release_policy.v1.json).
+[versioned native policy](../application_successor/native_release_policy.v2.json).
 The [release guide](../../release/unified-v2.1.0/README.md) connects those artifacts
 with the paper and reference release.
 
 The native matrix covers direct-wheel and source-rebuilt-wheel installation on
-both supported Python minors, retained numeric behavior and all 47 registered
-examples on each route and compares generated receiving-source bytes. A separate
+both supported Python minors, retained numeric behavior and all 47 native examples and
+44 research operations on each route. It compares generated receiving-source bytes. A separate
 claim of Lean execution needs its actual compiler evidence; the native software
 manifest retains `NOT_EXECUTED`. These checks cover installation, dispatch, calculation,
 receipt binding and packaging; they do not prove empirical validity or novelty.
@@ -44,7 +44,7 @@ checkouts after it.
 | Original V2 full selected source | [unified_integration_qualification](unified_integration_qualification.py) | Freeze the clean head/tree, then run `--phase all`. Its unchanged contract requires `local_complete=true`, five `PASS` observations and exact method/log bindings. Exit zero alone is insufficient. |
 | V3 composite source evidence | [unified_composite_qualification_v3](unified_composite_qualification_v3.py), [receiver guide](../../docs/operations/UNIFIED_COMPOSITE_RECEIVER_V3.md) | Reconcile eligible compiler/method records from explicit origins and authentic hosted checks. Preserve literal local skips, rejected receipts and the original V2 verdict; a received prefix does not establish a completed campaign. |
 | Live mathematical fixtures | [math_foundation_replay_v2](math_foundation_replay_v2.py) | Eight fixtures, each with a positive proof, exact-negation witness and semantic mutation. Require 24 observations, `PASSED` and eight accepted `SEMANTIC_REJECTION_OBSERVED` classifications. Bind the report to the source externally. |
-| Preserved portfolio installed distributions | [unified_installed_qualification](unified_installed_qualification.py) | Both Python minors and both artifact routes, exact historical anchors, full selected suites, literal examples and receiving subjects; successful selected execution still reports full release blocked. Application 0.3.0 uses the separate native policy above. |
+| Preserved portfolio installed distributions | [unified_installed_qualification](unified_installed_qualification.py) | Both Python minors and both artifact routes, exact historical anchors, full selected suites, literal examples and receiving subjects; successful selected execution still reports full release blocked. Application 0.4.1 uses the separate native policy above. |
 | Historical declarations | [historical_case_execution_v2](historical_case_execution_v2.py) | Fresh compile of 137 owning modules, double export of 259 declarations for 56 cases, exact types/universes/axioms and closure. Independent acceptance remains separate. |
 | Provider compatibility | [XCOMP driver](xcomp/qualify_v2.py), [operator instructions](../../research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md) | Preparation is nonqualifying; a fresh accepting run needs every selected role and S0–S3 prerequisite. The full portfolio contains thirteen tuples. |
 | Aggregate kernel observations | [static suite](static_supervisor_kernel_qualification_v2.py), [dynamic suite](runtime_pipeline_kernel_qualification_v2.py) | Actual provisioned host and kernel required. Default unit fixtures are not these observations; the [backend review](../../docs/operations/XCOMP_BACKEND_REVIEW_V2.md) is a separate decision. |

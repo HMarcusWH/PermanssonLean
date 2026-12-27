@@ -32,7 +32,7 @@ def make_policy():
     from permansson_app.successor_candidate_v2 import compute
 
     policy = json.loads(DEST.with_name("native_release_policy.v1.json").read_bytes())
-    policy.update(format="Permansson.App.NativeReleasePolicy.v2", version="0.4.0",
+    policy.update(format="Permansson.App.NativeReleasePolicy.v2", version="0.4.1",
                   scope="successor-native.v2")
     policy["limitations"].append(
         "ResearchRequest.v1 adds bounded model calculations and result checks. "

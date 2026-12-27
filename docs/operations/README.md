@@ -1,6 +1,6 @@
 # Current operations and historical workflow guidance
 
-[Documentation index](../README.md) · [Release guide](../../release/unified-v2.1.0/README.md) · [Version lineage](../paper2/VERSION_LINEAGE.md) · [Current verification](../VERIFYING_A_CHECKOUT.md) · [Documentation review](../DOCUMENTATION_REVIEW_2026-12-15.md)
+[Documentation index](../README.md) · [Release guide](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md) · [Version lineage](../paper2/VERSION_LINEAGE.md) · [Current verification](../VERIFYING_A_CHECKOUT.md) · [Documentation review](../DOCUMENTATION_REVIEW_2026-12-15.md)
 
 ## Merged integration and current reading route
 
@@ -23,7 +23,7 @@ for the paper and guide. Their separate release URL was unverified at the
 | Reader task | Current route |
 | --- | --- |
 | Understand what is implemented and its bounds | [Integration map](../UNIFIED_INTEGRATION.md), [research index](../research/README.md) |
-| Verify native application 0.3.0 | [Release guide](../../release/unified-v2.1.0/README.md), [native installed checks](../VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release), [application acceptance](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md) |
+| Verify native application 0.4.1 | [Release guide](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md), [native installed checks](../VERIFYING_A_CHECKOUT.md#qualify-the-native-application-release), [application acceptance](../../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md) |
 | Build and publish the paper/reference v2.1.0 | [Publication edition](../../paper2/v2.1.0/README.md), [reference edition](../reference/v2.1.0/README.md) and their source-bound manifest |
 | Select ordinary source checks | [Checks by purpose](../VERIFYING_A_CHECKOUT.md#choose-the-check) |
 | Prepare a full-portfolio qualification | [Advanced handoff](UNIFIED_INTEGRATION_HANDOFF.md#source-identities-and-replay-order), [composite receiver](UNIFIED_COMPOSITE_RECEIVER_V3.md) |
@@ -43,8 +43,8 @@ recorded checkpoints. Their original bytes remain evidence of that history.
 
 ## Current operational route
 
-Native application 0.3.0 uses the versioned
-[native release policy](../../verification/application_successor/native_release_policy.v1.json)
+Native application 0.4.1 uses the versioned
+[native release policy](../../verification/application_successor/native_release_policy.v2.json)
 and the manual [application-release workflow](../../.github/workflows/application-release.yml).
 The release is built and qualified at the selected main revision, then its
 four application assets are published and downloaded for verification. The
@@ -178,7 +178,7 @@ change any of those records or establish empirical identification.
 ## Full-portfolio candidate and historical qualification
 
 - [Composite receiver v3](UNIFIED_COMPOSITE_RECEIVER_V3.md) reconciles literal local/hosted evidence, separate frozen origins and actual merged-source intake without changing v2 verdicts or acceptance authority.
-- [Portfolio qualification and reproduction](UNIFIED_INTEGRATION_HANDOFF.md) covers its source freeze, the two Python environments, provider checks, proof export and review. Use the native release guide above for application 0.3.0.
+- [Portfolio qualification and reproduction](UNIFIED_INTEGRATION_HANDOFF.md) covers its source freeze, the two Python environments, provider checks, proof export and review. Use the native release guide above for application 0.4.1.
 - [Compatibility driver](../../research/post_v201/compatibility/OPERATIONAL_DRIVER_V2.md) distinguishes local controls from full provider replay.
 - [Inactive successor policy](unified_release_policy_candidate_v2.md) describes the separate candidate artifact version, exact source and execution gates, and review requirements.
 - [Staged workflow manifest](unified_workflow_candidate/manifest.json) records the inactive workflow and immutable action-source observations.

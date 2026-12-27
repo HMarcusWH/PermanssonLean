@@ -9,7 +9,7 @@ application. Each works on its own. Neither requires a Lean build.
 
 ### Run the released application
 
-1. [Install the 0.3.0 wheel and check the downloads](../apps/permansson/application-successor/README.md#install-the-published-release).
+1. [Install the 0.4.1 wheel and check the downloads](../apps/permansson/application-successor/README.md#install-the-published-release).
    Use Linux x86_64 with CPython 3.12 or 3.13. The commands create a fresh
    environment and check which package you imported. No checkout is needed.
 2. [Run and verify one saved request](APPLICATION_WALKTHROUGH.md#first-replay).

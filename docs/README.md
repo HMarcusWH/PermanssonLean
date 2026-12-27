@@ -12,7 +12,7 @@ compiling the proofs and replaying the examples in proof mode.
 | --- | --- | --- |
 | Understand the distinction between GR and PR | [Follow an oscillating system](PROOF_GUIDE.md#follow-a-core-proof) | [Definitions](paper2/GLOSSARY.md) and [the intervention test](PROOF_GUIDE.md) |
 | Try a calculation in a checkout | [Standard-library example](../README.md#try-an-exact-calculation) | [Why the margin stays positive](PROOF_GUIDE.md#r6-finite-state-histories) |
-| Verify a result with the application | [Install 0.3.0](../apps/permansson/application-successor/README.md#install-the-published-release) | [Change an input and replay](APPLICATION_WALKTHROUGH.md#first-replay), then [try the 47 examples](APPLICATION_WALKTHROUGH.md#run-the-example-collection) |
+| Verify a result with the application | [Install 0.4.1](../apps/permansson/application-successor/README.md#install-the-published-release) | [Change an input and replay](APPLICATION_WALKTHROUGH.md#first-replay), then [try the 47 examples](APPLICATION_WALKTHROUGH.md#run-the-example-collection) |
 | Find a theorem or check a proof | [Look up a numbered statement](archive/CLAIMS.md) | [Formalization scope](CURRENT_FORMALIZATION_MAP.md), [uniqueness](research/UNIQUENESS_CROSSWALK.md) and [Lean builds](RESEARCH_BUILD.md) |
 | Assess a claim about observations | [Work through an identification example](research/EMPIRICAL_GUIDE.md) | [Input sources](../apps/permansson/application-successor/docs/DOMAIN_IMPORTS.md) and [case decisions](paper2/RESIDUAL_STATUS.md) |
 | Compare papers | [Read the chronology](archive/README.md) | [Changes in the papers](archive/EDITION_CHANGES.md), [guide revisions](archive/GUIDE_HISTORY.md) and [source records](archive/SOURCES.md) |
@@ -26,7 +26,7 @@ The [technical guide](reference/v2.1.0/README.md) adds eight worked chapters
 in [Volume G](reference/v2.1.0/unified_volume.md). For exact versions use the
 [publication manifest](../paper2/v2.1.0/publication_manifest.json) and
 [preprint BibTeX](../paper2/v2.1.0/CITATION.bib). The paper and the
-[published software](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0)
+[published software](https://github.com/HMarcusWH/PermanssonLean/releases)
 have separate release records.
 
 <a id="current-manuscript-and-source-documentation--v201"></a>

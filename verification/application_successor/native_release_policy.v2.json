@@ -866,5 +866,5 @@
     "test_inventory.InventoryTests.test_tracked_row_cannot_claim_ci_evidence",
     "test_inventory.InventoryTests.test_vendored_fixtures_keep_their_upstream_digests"
   ],
-  "version": "0.4.0"
+  "version": "0.4.1"
 }

@@ -5,7 +5,7 @@ Lean bridges without having written it. It says where to look, what each
 piece is supposed to establish, and how to re-run the evidence yourself.
 
 Start with the [guide index](README.md) to choose between the released numeric
-interface, the [native 0.3.0 interface](UNIFIED_INTEGRATION_V2.md), and
+interface, the [native 0.4.1 interface](UNIFIED_INTEGRATION_V2.md), and
 [external native-provider qualification](NATIVE_PIPELINE_CANDIDATE.md).
 They share some source, but their inputs and execution evidence have distinct scopes.
 

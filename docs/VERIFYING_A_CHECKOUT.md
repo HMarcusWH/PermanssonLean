@@ -57,7 +57,11 @@ compares Git objects against the accepted inventory. It does not compile Lean.
 
 ### Reproduce the release source
 
-For an installed example follow the [0.3.0 instructions](../apps/permansson/application-successor/README.md#install-the-published-release).
+For current installations use the [0.4.1 instructions](../apps/permansson/application-successor/README.md#install-the-published-release).
+Check out the tag named in the release manifest and compare `git rev-parse HEAD 'HEAD^{tree}'`
+with its recorded commit and tree before [qualifying the build](#qualify-the-native-application-release).
+
+The historical example below reproduces [0.3.0](../apps/permansson/application-successor/README.md#install-030).
 For a build from source, keep the same Bash session as above. This block
 makes a separate clone and checks both the tag and the exact source tree.
 It needs GitHub access. Use a fresh directory for each attempt.
@@ -80,7 +84,7 @@ On success the diff shows the change in research imports since the
 with `$work/app-030/PermanssonResearch.lean` or [today’s import list](../PermanssonResearch.lean).
 If either identity differs, check the tag against the [published release](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0)
 before drawing conclusions. For the two builds, follow the
-[release procedure](../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md)
+[0.3.0 release procedure](https://github.com/HMarcusWH/PermanssonLean/blob/permansson-app-v0.3.0/apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md)
 **from `$work/app-030`** and compare both outputs with the published
 checksums. Return to your original checkout for the remaining checks.
 A later documentation change can affect package contents.
@@ -263,7 +267,7 @@ workflow is a separate artifact-publishing route.
 ## Qualify the native application release
 
 Use the application [release acceptance guide](../apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md)
-and the versioned [native release policy](../verification/application_successor/native_release_policy.v1.json).
+and the versioned [native release policy](../verification/application_successor/native_release_policy.v2.json).
 The [installed qualifier](../verification/application_successor/native_installed_qualification.py)
 and [native release gate](../verification/application_successor/native_release_gate.py)
 receive actual builds and execution records. They are separate from the
@@ -272,9 +276,9 @@ preserved full-portfolio V2 qualifier.
 The release matrix covers Linux x86-64 on CPython 3.12 and 3.13. It checks a
 direct wheel and a wheel rebuilt from the source distribution on each minor:
 four installation routes. Each route must use the installed package, retain
-the established numeric behavior and reproduce the registered 47 examples.
-The 188 example executions are coverage of those four routes, not 188 different
-mathematical claims. Generated receiving subjects are compared as exact source
+the established numeric behavior and reproduce all 47 native examples and 44
+research operations. The four routes yield 188 native and 176 research executions.
+Each request and receipt must agree with the corresponding evidence. Generated receiving subjects are compared as exact source
 bytes. A separate claimed Lean execution requires actual compiler evidence for
 the subject, source and hypotheses; the native software release gate does not
 make that claim and retains `NOT_EXECUTED`.

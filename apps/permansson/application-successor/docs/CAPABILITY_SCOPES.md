@@ -15,8 +15,8 @@ registry entry. `permansson-app capabilities` prints those strings.
 
 This table covers the original 26-profile numeric registry and its separate
 native C10/C11 providers. The [native V2 registry](UNIFIED_INTEGRATION_V2.md)
-has 20 profiles with explicit modes and 47 literal examples. Native 0.3.0
-qualifies both interfaces under the [versioned release policy](RELEASE_ACCEPTANCE.md).
+has 20 profiles with explicit modes and 47 literal examples. The [0.4.1 release policy](RELEASE_ACCEPTANCE.md)
+covers both interfaces and the [44 research operations](RESEARCH_040.md).
 The interfaces overlap; the two profile counts must not be added as distinct
 mathematical capabilities.
 

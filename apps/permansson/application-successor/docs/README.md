@@ -4,8 +4,8 @@ Start with a published example and pick the guide that fits your question.
 
 | Task | Reading route |
 | --- | --- |
-| Run 0.4.0 | [Install](RESEARCH_040.md#get-the-application) → [change a target](RESEARCH_040.md#change-one-assumption) → [choose from 44 operations](RESEARCH_040.md#choose-a-calculation) |
-| Run 0.3.0 without a checkout | [Install the wheel](../README.md#install-the-published-release) → [choose one of 47 examples](UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) → [verify a receipt](UNIFIED_INTEGRATION_V2.md#evaluate-a-particular-request) |
+| Run 0.4.1 | [Install](RESEARCH_040.md#get-the-application) → [change a target](RESEARCH_040.md#change-one-assumption) → [choose from 44 operations](RESEARCH_040.md#choose-a-calculation) |
+| Run V2 without a checkout | [Install the wheel](../README.md#install-the-published-release) → [choose one of 47 examples](UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) → [verify a receipt](UNIFIED_INTEGRATION_V2.md#evaluate-a-particular-request) |
 | Explore the limits of an empirical claim | [Two models fit the same observations](identified-model-set.md#try-the-installed-example) → [data provenance](DOMAIN_IMPORTS.md) |
 | Connect a calculation to Lean | [V2 receiving modules](UNIFIED_INTEGRATION_V2.md#receiving-modules) → [compiler observations](RELEASE_ACCEPTANCE.md#detached-receiving-source-compilation) |
 | Use a compatible numeric command | [26-profile reference](CAPABILITY_SCOPES.md) → [numeric examples and bounds](EXAMPLES_AND_LIMITS.md) |
@@ -19,7 +19,9 @@ The earlier [generalized dynamics module](GENERALIZED_DYNAMICS_CANDIDATE.md)
 takes its own request format. Native C10/C11 remain separate from both the
 26 numeric profiles and the external native-provider qualification route.
 
-## Research operations in 0.4.0
+[Recheck a saved result](../README.md#recheck-a-saved-result) · [Reproduce an earlier release](../README.md#reproduce-an-earlier-release)
+
+## Research operations in 0.4.1
 
 - [First experiment and coarse-model certificates](RESEARCH_040.md)
 - [Generated regimes and strategic dependence](RESEARCH_regimes.md)
@@ -32,7 +34,7 @@ takes its own request format. Native C10/C11 remain separate from both the
 
 ## Orientation
 
-- [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md) — native 0.4.0 scope, four installed routes, detached compiler observations and publication
+- [`RELEASE_ACCEPTANCE.md`](RELEASE_ACCEPTANCE.md) — native 0.4.1 scope, four installed routes, detached compiler observations and publication
 - [`RELEASE_ACCEPTANCE_0_2_0.md`](RELEASE_ACCEPTANCE_0_2_0.md) — preserved 0.2.0 numeric release record
 
 - [`PAPER2_MAPPING.md`](PAPER2_MAPPING.md) — all 26 profile reading routes into the reviewed v2.0.1 paper, with pinned publication and current-documentation links
