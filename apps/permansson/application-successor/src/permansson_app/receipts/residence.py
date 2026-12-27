@@ -3,6 +3,7 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..finite_world import exact_result
 from ..identity import canonical_bytes,rational_text
 from ..engines.monitors import parse_residence
@@ -39,9 +40,8 @@ def check_residence(raw:object,receipt:object):
         'lean_status':'NOT_EXECUTED','empirical_identification':'NOT_IDENTIFIED',
         'scientific_claims_verified':False}
     for name,value in fields.items():
-        if type(value) is bool:
-            if receipt[name] is not value:raise AppError('RESIDENCE_RECEIPT',f'{name} wrong')
-        elif receipt[name]!=value:raise AppError('RESIDENCE_RECEIPT',f'{name} mismatch')
+        if not same_json(receipt[name], value):
+            raise AppError('RESIDENCE_RECEIPT', f'{name} mismatch')
     values=receipt['values_by_observation_time']
     chosen=receipt['chosen_actions_by_observation_time']
     args=receipt['argmax_actions_by_observation_time']

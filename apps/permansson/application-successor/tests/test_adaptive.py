@@ -18,6 +18,13 @@ def request():
 
 
 class AdaptiveTests(unittest.TestCase):
+    def test_boolean_and_integer_are_distinct(self):
+        raw = request()
+        receipt = propose_adaptive(raw)
+        receipt['optimal_blocks'][0][0][0] = False
+        with self.assertRaises(AppError):
+            check_adaptive(raw, receipt)
+
     def test_adaptive_beats_every_admitted_frozen_block(self):
         raw=request();receipt=propose_adaptive(raw)
         self.assertEqual(check_adaptive(raw,receipt)['status'],'PASS')

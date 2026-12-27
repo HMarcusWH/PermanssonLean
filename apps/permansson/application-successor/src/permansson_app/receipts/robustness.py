@@ -7,6 +7,7 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..finite_world import exact_result
 from ..identity import canonical_bytes,rational_text
 from ..engines.robustness import PerturbationProblem,RECEIPT
@@ -31,10 +32,8 @@ def check_perturbation(problem:PerturbationProblem,receipt:object)->dict:
               'no_long_run_claim':True,'scientific_claims_verified':False,
               'lean_status':'NOT_EXECUTED','empirical_identification':'NOT_IDENTIFIED'}
     for k,v in expected.items():
-        if type(v) is bool:
-            if receipt[k] is not v:raise AppError('PERTURBATION_RECEIPT',f'{k} status altered')
-        elif receipt[k]!=v:
-            raise AppError('PERTURBATION_RECEIPT',f'{k} mismatch')
+        if not same_json(receipt[k], v):
+            raise AppError('PERTURBATION_RECEIPT', f'{k} mismatch')
     def kernel(m):
         K=[]
         for s,x in states:

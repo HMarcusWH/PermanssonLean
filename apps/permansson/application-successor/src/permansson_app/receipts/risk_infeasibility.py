@@ -12,7 +12,9 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
-from ..finite_world import parse_finite_world, exact_ratio, exact_result
+from . import same_json
+from ..finite_world import exact_result
+from .risk_occupancy import _read_risk_inputs
 from ..identity import canonical_bytes, semantic_identity, rational_text
 
 REQUEST = 'Permansson.App.OneStepRiskOccupancyRequest.v1'
@@ -24,21 +26,10 @@ def _fail(msg):
 
 
 def check_risk_infeasibility(raw: object, receipt: object) -> dict:
-    if (type(raw) is not dict or raw.get('format') != REQUEST or type(receipt) is not dict
-            or set(raw) != {'format', 'model', 'initial_law', 'terminal_rewards', 'risk_states', 'risk_cap'}):
-        _fail('unsupported request or receipt')
-    m = parse_finite_world(raw['model'])
-    states = [(s, x) for s in m.strategic for x in m.world]
-    if len(states) > 4:
-        _fail('state bound')
-    law = [None] * len(states)
-    for item in raw['initial_law']:
-        law[states.index(tuple(item['state']))] = exact_ratio(item['mass'], probability=True)
-    if any(v is None for v in law) or sum(law, Fraction(0)) != 1:
-        _fail('initial law')
-    risky = {states.index(tuple(pair)) for pair in raw['risk_states']}
-    cap = exact_ratio(raw['risk_cap'], probability=True)
-    mult = receipt.get('farkas_ray', {}).get('mass_multipliers')
+    m, states, law, _, risky, cap = _read_risk_inputs(raw)
+    if type(receipt) is not dict or type(receipt.get('farkas_ray')) is not dict:
+        _fail('missing Farkas ray')
+    mult = receipt['farkas_ray'].get('mass_multipliers')
     if type(mult) is not list or len(mult) != len(states) or receipt['farkas_ray'].get('risk_cap_multiplier') != '1':
         _fail('Farkas ray shape')
     v = [exact_result(t) for t in mult]
@@ -82,7 +73,7 @@ def check_risk_infeasibility(raw: object, receipt: object) -> dict:
         'scientific_claims_verified': False,
     }
     for key, value in expected.items():
-        if receipt.get(key) != value:
+        if not same_json(receipt.get(key), value):
             _fail(key + ' mismatch')
     if set(receipt) != set(expected):
         _fail('receipt fields mismatch')

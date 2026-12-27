@@ -5,6 +5,7 @@ Deliberately does not import the producer's pruning/support routines.
 from __future__ import annotations
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..identity import canonical_bytes
 from ..engines.safety import SafetyProblem, RECEIPT
 
@@ -33,16 +34,13 @@ def check_safety_core(problem: SafetyProblem, receipt: object) -> dict:
       'scientific_claims_verified':False,
     }
     for key,val in expected.items():
-        if type(val) is bool:
-            if receipt[key] is not val:
-                raise AppError('SAFETY_RECEIPT',f'{key}: scientific status/flag mismatch')
-        elif receipt[key] != val:
-            raise AppError('SAFETY_RECEIPT',f'{key}: source or scope mismatch')
+        if not same_json(receipt[key], val):
+            raise AppError('SAFETY_RECEIPT', f'{key} mismatch')
     chain = receipt['descending_pruning_chain']
     if type(chain) is not list or not 2 <= len(chain) <= len(problem.safe_indices) + 2:
         raise AppError('SAFETY_RECEIPT','invalid pruning-chain length')
     core = set(problem.safe_indices)
-    if chain[0] != sorted(core):
+    if not same_json(chain[0], sorted(core)):
         raise AppError('SAFETY_RECEIPT','wrong starting region')
     for step in range(1,len(chain)):
         keep=set()
@@ -56,12 +54,12 @@ def check_safety_core(problem: SafetyProblem, receipt: object) -> dict:
                 if excluded_mass == 0:
                     keep.add(i)
                     break
-        if type(chain[step]) is not list or chain[step] != sorted(keep):
+        if not same_json(chain[step], sorted(keep)):
             raise AppError('SAFETY_RECEIPT',f'pruning step {step} is not maximal/exact')
         if core == keep and step != len(chain) - 1:
             raise AppError('SAFETY_RECEIPT','extraneous iterations after stabilization')
         core=keep
-    if chain[-1] != chain[-2] or receipt['core_indices'] != sorted(core):
+    if chain[-1] != chain[-2] or not same_json(receipt['core_indices'], sorted(core)):
         raise AppError('SAFETY_RECEIPT','missing final fixed-point witness')
     witness = receipt['stationary_witness_actions']
     if type(witness) is not list or len(witness) != len(core):

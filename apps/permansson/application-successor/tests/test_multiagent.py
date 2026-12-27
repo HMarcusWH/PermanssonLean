@@ -18,6 +18,20 @@ def request():
 
 
 class MultiAgentTests(unittest.TestCase):
+    def test_joint_state_order_must_match_kernel_coordinates(self):
+        raw = request()
+        receipt = propose_multiagent(raw)
+        receipt['joint_states'].reverse()
+        with self.assertRaises(AppError):
+            check_multiagent(raw, receipt)
+
+    def test_boolean_and_integer_are_distinct(self):
+        raw = request()
+        receipt = propose_multiagent(raw)
+        receipt['treated_player'] = False
+        with self.assertRaises(AppError):
+            check_multiagent(raw, receipt)
+
     def test_example_kernels(self):
         raw=request();receipt=propose_multiagent(raw)
         self.assertEqual(check_multiagent(raw,receipt)['status'],'PASS')

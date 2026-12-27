@@ -12,6 +12,7 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..identity import canonical_bytes, semantic_identity, rational_text
 from ..engines.grammar import parse_grammar
 from .grammar import reify_independent
@@ -48,7 +49,8 @@ def _frozen(K, region, starts, h, survival):
 
 
 def check_adaptive(raw: object, receipt: object) -> dict:
-    if type(raw) is not dict or raw.get('format') != REQUEST or type(receipt) is not dict:
+    if (type(raw) is not dict or set(raw) != {'format', 'grammar'}
+            or raw['format'] != REQUEST or type(receipt) is not dict):
         _fail('unsupported request or receipt')
     g = parse_grammar(raw.get('grammar'))
     if len(g.blocks) > 8 or g.horizon > 8:
@@ -105,7 +107,7 @@ def check_adaptive(raw: object, receipt: object) -> dict:
         'scientific_claims_verified': False,
     }
     for key, value in expected.items():
-        if receipt.get(key) != value:
+        if not same_json(receipt.get(key), value):
             _fail(key + ' mismatch')
     if set(receipt) != set(expected):
         _fail('receipt fields mismatch')

@@ -62,6 +62,13 @@ class OccupationTests(unittest.TestCase):
         self.assertEqual(r['bottom_classes'],[[2]])
         self.assertEqual(r['absorption_weights'],[['1'],['1'],['1']])
         self.assertEqual(check_occupation(model,r)['status'],'PASS')
+    def test_boolean_class_indices_rejected(self):
+        for i in (0, 1):
+            with self.subTest(index=i):
+                bad = copy.deepcopy(self.receipt)
+                bad["bottom_classes"][i][0] = bool(i)
+                with self.assertRaises(AppError):
+                    check_occupation(self.model, bad)
     def test_false_stationary_rejected(self):
         bad=copy.deepcopy(self.receipt);bad['stationary_laws'][0][0]='1/2'
         with self.assertRaises(AppError):check_occupation(self.model,bad)
@@ -154,6 +161,13 @@ class ExitTests(unittest.TestCase):
             with self.subTest(key=key,value=value):
                 bad={**valid,key:value}
                 with self.assertRaises(AppError):parse_region(bad,self.model)
+    def test_boolean_region_and_destination_indices_rejected(self):
+        for key in ("region_indices", "outside_indices"):
+            with self.subTest(field=key):
+                bad = copy.deepcopy(self.receipt)
+                bad[key][0] = bool(bad[key][0])
+                with self.assertRaises(AppError):
+                    check_exit(self.model, self.region, bad)
     def test_wrong_region_identity_rejected(self):
         bad=copy.deepcopy(self.receipt);bad['region_semantic_identity']['sha256']='a'*64
         with self.assertRaises(AppError):check_exit(self.model,self.region,bad)

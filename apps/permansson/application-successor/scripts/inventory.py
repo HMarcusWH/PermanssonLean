@@ -110,8 +110,8 @@ def crlf_checkouts(repo: Path) -> set[str]:
 def compute_current(repo: Path, manifest: dict) -> dict:
     files = tracked(repo)
     entries = manifest['entries']
-    paths = [e['path'] for e in entries]
-    app_files = sorted(p for p in files if p.startswith(APP_PREFIX))
+    paths = {e['path'] for e in entries}
+    app_files = {p for p in files if p.startswith(APP_PREFIX)}
     registry = json.loads((APP / 'src/permansson_app/data/capabilities.json').read_text(encoding='utf-8'))
     bridges = sorted(p for p in files if re.fullmatch(r'PermanssonResearch/ApplicationBridge/[A-Za-z0-9]+\.lean', p))
     live = sorted(p for p in files if re.fullmatch(r'verification/research/test_application_[a-z0-9_]+_live_lean\.py', p))
@@ -120,13 +120,13 @@ def compute_current(repo: Path, manifest: dict) -> dict:
     return {
         'computed_by': 'scripts/inventory.py --write-current (recomputed from git ls-files; see --check)',
         'manifest_rows': len(entries),
-        'unique_paths': len(set(paths)),
+        'unique_paths': len(paths),
         'rows_by_candidate_state': dict(sorted(Counter(e['candidate']['state'] for e in entries).items())),
         'tracked_rows': len(entries) - len(absent),
         'absent_rows': len(absent),
         'absent_rows_by_disposition': dict(sorted(Counter(e.get('disposition_current', 'MISSING') for e in absent).items())),
         'application_tracked_files': len(app_files),
-        'application_tracked_files_without_row': len([p for p in app_files if p not in set(paths)]),
+        'application_tracked_files_without_row': len(app_files - paths),
         'registered_exact_profiles': len(registry['exact_profiles']),
         'registered_native_capabilities': len(registry['capabilities']),
         'research_bridge_modules': len(bridges),

@@ -23,6 +23,13 @@ def game(controls,nature,payoff):
 
 
 class PrivateStageTests(unittest.TestCase):
+    def test_boolean_and_integer_are_distinct(self):
+        raw = request()
+        receipt = propose_private_stage(raw)
+        receipt['scientific_claims_verified'] = 0
+        with self.assertRaises(AppError):
+            check_private_stage(raw, receipt)
+
     def test_example_saddle_and_randomization_gain(self):
         raw=request();receipt=propose_private_stage(raw)
         check=check_private_stage(raw,receipt)

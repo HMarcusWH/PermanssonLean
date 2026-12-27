@@ -100,7 +100,8 @@ def _invariant(K, pi):
 
 
 def check_metric(raw: object, receipt: object) -> dict:
-    if type(raw) is not dict or raw.get('format') != REQUEST or type(receipt) is not dict or set(receipt) != FIELDS:
+    if (type(raw) is not dict or set(raw) != {'format', 'baseline', 'perturbed', 'metric'}
+            or raw['format'] != REQUEST or type(receipt) is not dict or set(receipt) != FIELDS):
         _fail('unsupported request or receipt fields')
     if (receipt['format'] != RECEIPT or receipt['lean_status'] != 'NOT_EXECUTED'
             or receipt['scientific_claims_verified'] is not False
@@ -111,15 +112,28 @@ def check_metric(raw: object, receipt: object) -> dict:
     pert = parse_finite_world(raw['perturbed'])
     states = tuple((s, x) for s in base.strategic for x in base.world)
     n = len(states)
+    if not 2 <= n <= 4 or (base.strategic, base.world) != (pert.strategic, pert.world):
+        _fail('expected the same ordered carrier of two to four states')
     if receipt['request_identity'] != semantic_identity('finite-metric-contraction', raw) or \
             receipt['baseline_identity'] != base.semantic_id() or receipt['perturbed_identity'] != pert.semantic_id():
         _fail('identity mismatch')
     if receipt['states'] != [list(s) for s in states]:
         _fail('state order mismatch')
     d = [[Fraction(0)] * n for _ in range(n)]
+    if type(raw['metric']) is not list or len(raw['metric']) != n * (n - 1) // 2:
+        _fail('expected one distance for each unordered pair')
+    labels = [list(state) for state in states]
     for row in raw['metric']:
-        i, j = states.index(tuple(row['a'])), states.index(tuple(row['b']))
-        d[i][j] = d[j][i] = exact_ratio(row['distance'])
+        if (type(row) is not dict or set(row) != {'a', 'b', 'distance'}
+                or row['a'] not in labels or row['b'] not in labels):
+            _fail('invalid metric row')
+        i, j = labels.index(row['a']), labels.index(row['b'])
+        distance = exact_ratio(row['distance'])
+        if i == j or d[i][j] != 0 or distance <= 0:
+            _fail('expected a positive distance for each distinct pair exactly once')
+        d[i][j] = d[j][i] = distance
+    if any(d[i][j] > d[i][k] + d[k][j] for i in range(n) for j in range(n) for k in range(n)):
+        _fail('triangle inequality violated')
     if receipt['metric'] != [[rational_text(v) for v in r] for r in d]:
         _fail('metric mismatch')
     K, Kt = _direct_kernel(base, states), _direct_kernel(pert, states)
@@ -132,7 +146,7 @@ def check_metric(raw: object, receipt: object) -> dict:
         _fail('row-pair certificates must cover every pair once')
     ratios = []
     for cert, (x, y) in zip(pairs, expected):
-        if cert.get('a') != list(states[x]) or cert.get('b') != list(states[y]) or set(cert) != {'a', 'b', 'w1', 'ratio', 'coupling', 'potential'}:
+        if type(cert) is not dict or cert.get('a') != list(states[x]) or cert.get('b') != list(states[y]) or set(cert) != {'a', 'b', 'w1', 'ratio', 'coupling', 'potential'}:
             _fail('row-pair certificate order mismatch')
         value = _check_transport(cert, K[x], K[y], d)
         ratio = value / d[x][y]
@@ -148,7 +162,7 @@ def check_metric(raw: object, receipt: object) -> dict:
         _fail('row defects must cover every state')
     values = []
     for y, cert in enumerate(defects):
-        if cert.get('state') != list(states[y]) or set(cert) != {'state', 'w1', 'coupling', 'potential'}:
+        if type(cert) is not dict or cert.get('state') != list(states[y]) or set(cert) != {'state', 'w1', 'coupling', 'potential'}:
             _fail('row defect order mismatch')
         values.append(_check_transport(cert, K[y], Kt[y], d))
     delta = max(values)

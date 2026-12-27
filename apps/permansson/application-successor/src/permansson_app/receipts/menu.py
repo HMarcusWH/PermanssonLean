@@ -7,6 +7,7 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..finite_world import parse_finite_world,compare_strategic_intervention,exact_ratio
 from ..identity import canonical_bytes,semantic_identity,rational_text
 
@@ -65,7 +66,8 @@ def check_menu(raw:object,receipt:object)->dict:
             ('baseline_identity',baseline.semantic_id()),('region',region),('start_state',start),
             ('horizon',h),('value_type',raw['value_type']),('direction',raw['direction'])]
     for label,value in fixed:
-        if receipt[label]!=value:raise AppError('MENU_CERT',f'{label} does not bind input')
+        if not same_json(receipt[label], value):
+            raise AppError('MENU_CERT', f'{label} does not bind input')
     original=_direct_survival(baseline,states,inside,tuple(start),h)
     if receipt['baseline_survival']!=rational_text(original):
         raise AppError('MENU_CERT','false baseline value')

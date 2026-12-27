@@ -12,6 +12,7 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..finite_world import exact_ratio,exact_result
 from ..identity import canonical_bytes, semantic_identity, rational_text
 
@@ -33,15 +34,22 @@ def _simplex(raw, n, label):
 
 
 def check_private_stage(raw: object, receipt: object) -> dict:
-    if type(raw) is not dict or raw.get('format') != REQUEST or type(receipt) is not dict:
+    if (type(raw) is not dict or set(raw) != {'format', 'labels', 'payoff'} or raw['format'] != REQUEST
+            or type(raw['labels']) is not dict or set(raw['labels']) != {'controls', 'nature'}
+            or type(receipt) is not dict):
         _fail('unsupported request or receipt')
+    for labels in raw['labels'].values():
+        if (type(labels) is not list or any(type(v) is not str or not v for v in labels)
+                or len(set(labels)) != len(labels)):
+            _fail('expected distinct, nonempty string labels')
     controls, nature = raw['labels']['controls'], raw['labels']['nature']
     nc, nt = len(controls), len(nature)
     if not (1 <= nc <= 4 and 1 <= nt <= 4):
         _fail('dimension out of scope')
-    Q = [[exact_ratio(v) for v in row] for row in raw['payoff']]
-    if len(Q) != nt or any(len(row) != nc for row in Q):
+    table = raw['payoff']
+    if type(table) is not list or len(table) != nt or any(type(row) is not list or len(row) != nc for row in table):
         _fail('payoff table shape')
+    Q = [[exact_ratio(v) for v in row] for row in table]
     p = _simplex(receipt.get('controller_mixture'), nc, 'controller mixture')
     q = _simplex(receipt.get('nature_mixture'), nt, 'nature mixture')
     if type(receipt.get('value')) is not str:
@@ -79,7 +87,7 @@ def check_private_stage(raw: object, receipt: object) -> dict:
         'scientific_claims_verified': False,
     }
     for key, value in expected.items():
-        if receipt.get(key) != value:
+        if not same_json(receipt.get(key), value):
             _fail(key + ' mismatch')
     if set(receipt) != set(expected) | {'value', 'controller_mixture', 'nature_mixture'} or \
             receipt['value'] != rational_text(v) or \

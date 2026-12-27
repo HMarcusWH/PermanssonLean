@@ -19,6 +19,23 @@ def request():
 
 
 class MetricTests(unittest.TestCase):
+    def test_checker_requires_triangle_inequality_even_when_all_transports_cost_zero(self):
+        from permansson_app.identity import semantic_identity
+        raw = request()
+        for model in ('baseline', 'perturbed'):
+            for table in ('P', 'U'):
+                for row in raw[model][table]:
+                    row['weights'] = {x: '1' if i == 0 else '0' for i, x in enumerate(row['weights'])}
+        receipt = propose_metric(raw)
+        self.assertEqual(check_metric(raw, receipt)['status'], 'PASS')
+        pair = raw['metric'][0]
+        pair['distance'] = '100'
+        i, j = (receipt['states'].index(pair[k]) for k in ('a', 'b'))
+        receipt['metric'][i][j] = receipt['metric'][j][i] = '100'
+        receipt['request_identity'] = semantic_identity('finite-metric-contraction', raw)
+        with self.assertRaisesRegex(AppError, 'triangle'):
+            check_metric(raw, receipt)
+
     def test_example_contraction_and_bound(self):
         raw=request();receipt=propose_metric(raw)
         self.assertEqual(check_metric(raw,receipt)['status'],'PASS')

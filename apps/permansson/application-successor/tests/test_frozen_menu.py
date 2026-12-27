@@ -12,6 +12,12 @@ from permansson_app.schema_validate import validate_packaged_schema
 EXAMPLE=ROOT/'src/permansson_app/data/examples/finite_menu.v1.json'
 
 class FrozenMenuTests(unittest.TestCase):
+ def test_boolean_is_not_a_horizon(self):
+  raw=dict(self.raw,horizon=1)
+  receipt=propose_menu(raw)
+  receipt['horizon']=True
+  with self.assertRaises(AppError):check_menu(raw,receipt)
+
  @classmethod
  def setUpClass(cls):cls.raw=json.loads(EXAMPLE.read_text())
  def test_exact_optimum_and_independent_check(self):

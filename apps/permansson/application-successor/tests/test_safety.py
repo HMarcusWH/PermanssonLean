@@ -11,6 +11,11 @@ from permansson_app.receipts.safety import check_safety_core
 from permansson_app.schema_validate import validate_packaged_schema
 
 class SafetyCoreTests(unittest.TestCase):
+    def test_boolean_is_not_a_state_index(self):
+        self.receipt['descending_pruning_chain'][0][0] = False
+        with self.assertRaises(AppError):
+            self.check(receipt=self.receipt)
+
     @classmethod
     def setUpClass(cls):
         cls.example=APP/'src/permansson_app/data/examples/finite_safety.v1.json'

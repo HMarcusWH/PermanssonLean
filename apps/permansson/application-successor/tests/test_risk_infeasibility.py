@@ -30,6 +30,23 @@ def _cli(request_path,output):
 
 
 class RiskInfeasibilityTests(unittest.TestCase):
+    def test_invalid_input_rejected_even_with_matching_identity(self):
+        from permansson_app.identity import semantic_identity
+        for key in ('initial_law', 'risk_states', 'terminal_rewards'):
+            raw = request()
+            receipt = propose_risk_infeasibility(raw)
+            raw[key].append(raw[key][0])
+            receipt['request_identity'] = semantic_identity('one-step-risk-occupancy', raw)
+            with self.subTest(key=key), self.assertRaises(AppError):
+                check_risk_infeasibility(raw, receipt)
+
+    def test_boolean_and_integer_are_distinct(self):
+        raw = request()
+        receipt = propose_risk_infeasibility(raw)
+        receipt['risk_coefficients'][0]['state_index'] = False
+        with self.assertRaises(AppError):
+            check_risk_infeasibility(raw, receipt)
+
     def test_example_certificate(self):
         raw=request();receipt=propose_risk_infeasibility(raw)
         self.assertEqual(check_risk_infeasibility(raw,receipt)['status'],'INFEASIBILITY_VERIFIED')

@@ -20,6 +20,19 @@ GRAM={'format':R,'profile':'gram','x':['1','0','0'],'y':['1','1','0'],'c':'2'}
 
 
 class AlgebraTests(unittest.TestCase):
+    def test_exact_witness_dimensions_and_pivot_type(self):
+        for raw, field, invalid in ((COMPAT, 'preimage', ['2']),
+                                    (INCOMPAT, 'kernel_witness', ['-1', '1', '9']),
+                                    (SEAM, 'pivot', True)):
+            with self.subTest(field=field), self.assertRaises(AppError):
+                receipt = propose_algebra(raw)
+                receipt[field] = invalid
+                check_algebra(raw, receipt)
+        receipt = propose_algebra(SCHUR)
+        receipt['X'][1].append('3')
+        with self.assertRaises(AppError):
+            check_algebra(SCHUR, receipt)
+
     def test_every_profile_round_trips(self):
         expected={'seam':'SEAM_RANK_AT_MOST_TWO','common':'COMMON_MODE_RANK_AT_MOST_ONE',
                   'schur':'SHELL_COMPLEMENT_IDENTIFIED','compat':'NEGATIVE_BORDERED_DIRECTION',

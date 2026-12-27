@@ -30,6 +30,13 @@ def request(world=('A','B','C','D'), transitions=None, target=('B','D'), danger=
 
 
 class MonitorSemantics(unittest.TestCase):
+    def test_boolean_and_integer_are_distinct(self):
+        raw = request()
+        receipt = solve_residence(raw)
+        receipt['dwell_transitions'] = True
+        with self.assertRaises(AppError):
+            check_residence(raw, receipt)
+
     def test_retryable_differs_from_first_ever(self):
         retry=request(mode='retryable')
         first=request(mode='first_entry')

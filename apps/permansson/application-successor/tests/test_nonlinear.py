@@ -33,6 +33,13 @@ def request(actions=('stay',),world=('left','right')):
 
 
 class NonlinearStationaryTest(unittest.TestCase):
+    def test_boolean_and_integer_are_distinct(self):
+        raw = request()
+        receipt = propose_nonlinear(raw)
+        receipt['attaining_policy_indices'][0] = False
+        with self.assertRaises(AppError):
+            check_nonlinear(raw, receipt)
+
     def test_multichain_noncommuting_functional(self):
         req=request()
         r=propose_nonlinear(req)

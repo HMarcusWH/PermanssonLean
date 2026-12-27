@@ -67,12 +67,17 @@ def _pairs(raw, states):
 
 
 def check_cq1(raw: object, receipt: object) -> dict:
-    if type(raw) is not dict or type(receipt) is not dict or raw.get('format') != REQUEST:
+    fields = {'format', 'baseline', 'intervention', 'region', 'basin', 'comparison', 'property_set', 'horizon', 'eta'}
+    if type(raw) is not dict or set(raw) != fields or type(receipt) is not dict or raw['format'] != REQUEST:
         raise AppError('CQ1_RECEIPT', 'unsupported request/receipt')
+    if type(raw['intervention']) is not dict or set(raw['intervention']) != {'target', 'treated'}:
+        raise AppError('CQ1_RECEIPT', 'expected target and treated model')
     base = parse_finite_world(raw['baseline'])
     treated = parse_finite_world(raw['intervention']['treated'])
     check = compare_strategic_intervention(base, treated, raw['intervention']['target'])
     states = tuple((s, x) for s in base.strategic for x in base.world)
+    if len(states) > 12:
+        raise AppError('CQ1_RECEIPT', 'too many joint states')
     region = _pairs(raw['region'], states)
     basin = _pairs(raw['basin'], states)
     comparison = _pairs(raw['comparison'], states)

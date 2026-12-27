@@ -33,8 +33,9 @@ def _validators():
 def validate_packaged_schema(name:str, instance:object)->dict:
     try:validator=_validators()[name]
     except KeyError as exc:raise AppError('SCHEMA_SCOPE','unregistered schema') from exc
-    errors=list(validator.iter_errors(instance))
-    if errors:
-        err=sorted(errors,key=lambda e:(list(map(str,e.absolute_path)),e.message))[0]
+    err = min(validator.iter_errors(instance),
+              key=lambda e: (list(map(str, e.absolute_path)), e.message),
+              default=None)
+    if err is not None:
         raise AppError('SCHEMA_INVALID',f'{name}: {err.message}')
     return {'format':'Permansson.App.SchemaCheck.v1','schema':name,'status':'PASS'}

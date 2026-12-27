@@ -3,6 +3,7 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..finite_world import FiniteWorld,exact_result
 from ..identity import canonical_bytes
 from ..engines.exit import Region
@@ -22,7 +23,9 @@ def check_exit(model:FiniteWorld,region:Region,receipt:object):
         raise AppError('EXIT_RECEIPT','unsupported formal or empirical claim')
     K=_actual_matrix(model);n=len(K)
     B=region.joint_indices;outside=[i for i in range(n) if i not in B]
-    if receipt['region_indices']!=list(B) or receipt['outside_indices']!=outside or type(receipt['horizon']) is not int or receipt['horizon']!=region.horizon or receipt['initial_inside_only'] is not True:
+    if (not same_json(receipt['region_indices'], list(B)) or not same_json(receipt['outside_indices'], outside)
+            or type(receipt['horizon']) is not int or receipt['horizon'] != region.horizon
+            or receipt['initial_inside_only'] is not True):
         raise AppError('EXIT_RECEIPT','scope and horizon mismatch')
     rows=receipt['rows']
     if type(rows) is not list or len(rows)!=len(B):raise AppError('EXIT_RECEIPT','row set incomplete')

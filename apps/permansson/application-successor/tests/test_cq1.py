@@ -18,6 +18,15 @@ def request(**changes):
 
 
 class CQ1Tests(unittest.TestCase):
+    def test_checker_rejects_unrecognized_intervention_field(self):
+        from permansson_app.identity import semantic_identity
+        raw = request()
+        receipt = propose_cq1(raw)
+        raw['intervention']['unused'] = 'a'
+        receipt['request_identity'] = semantic_identity('finite-cq1-certificate', raw)
+        with self.assertRaises(AppError):
+            check_cq1(raw, receipt)
+
     def test_example_certificate_is_exact(self):
         raw=request();receipt=propose_cq1(raw)
         self.assertEqual(check_cq1(raw,receipt)['status'],'PASS')

@@ -3,6 +3,7 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..finite_world import parse_finite_world,compare_strategic_intervention,exact_result
 from ..identity import canonical_bytes,semantic_identity,rational_text
 
@@ -40,7 +41,8 @@ def check_survival_receipt(raw:object,receipt:object)->dict:
                          ('comparison_identity',semantic_identity('finite-survival-comparison',raw)),
                          ('region',raw['region']),('comparison_states',raw['comparison_states']),
                          ('states',[list(x) for x in states]),('horizon',h)]:
-        if receipt[fld]!=expected:raise AppError('SURVIVAL_CERT',f'{fld} does not match typed input')
+        if not same_json(receipt[fld], expected):
+            raise AppError('SURVIVAL_CERT', f'{fld} does not match typed input')
     def independently_composed_kernel(model):
         # Nested atom enumeration independent of the producer's matrix routine.
         atoms=[]
