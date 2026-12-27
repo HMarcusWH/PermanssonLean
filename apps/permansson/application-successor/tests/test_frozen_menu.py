@@ -75,6 +75,11 @@ class FrozenMenuTests(unittest.TestCase):
   r=propose_menu(inp);self.assertEqual(r['optimum_value'],'1')
   self.assertEqual(r['attaining_ids'],['treated','untreated'])
   check_menu(inp,r)
+  with self.subTest(case='boolean is not a horizon'):
+   raw=dict(self.raw,horizon=1)
+   receipt=propose_menu(raw)
+   receipt['horizon']=True
+   with self.assertRaises(AppError):check_menu(raw,receipt)
  def test_model_identity_prevents_receipt_reuse(self):
   r=propose_menu(self.raw);inp=deepcopy(self.raw);inp['horizon']=1
   with self.assertRaises(AppError):check_menu(inp,r)

@@ -68,6 +68,12 @@ class AdaptiveTests(unittest.TestCase):
         with self.assertRaises(AppError):check_adaptive(raw,bad)
         bad=copy.deepcopy(receipt);bad['extra']=1
         with self.assertRaises(AppError):check_adaptive(raw,bad)
+        with self.subTest(case='boolean and integer are distinct'):
+            raw = request()
+            receipt = propose_adaptive(raw)
+            receipt['optimal_blocks'][0][0][0] = False
+            with self.assertRaises(AppError):
+                check_adaptive(raw, receipt)
 
     def test_receipt_for_different_dynamics_rejected(self):
         raw=request();receipt=propose_adaptive(raw)

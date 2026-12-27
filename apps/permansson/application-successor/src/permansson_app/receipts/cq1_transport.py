@@ -13,6 +13,7 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..finite_world import parse_finite_world
 from ..identity import canonical_bytes, semantic_identity, rational_text
 from .cq1 import check_cq1
@@ -50,6 +51,8 @@ def check_cq1_transport(raw: object, receipt: object) -> dict:
     if (type(raw) is not dict or raw.get('format') != REQUEST or type(receipt) is not dict
             or set(raw) != {'format', 'cq1', 'approximate'}):
         _fail('unsupported request or receipt')
+    if type(raw['approximate']) is not dict or set(raw['approximate']) != {'baseline', 'treated'}:
+        _fail('expected approximate baseline and treated models')
     cq1 = receipt.get('cq1_receipt')
     check_cq1(raw['cq1'], cq1)
     if cq1['certificate_status'] != 'FINITE_CONSTITUTIVE_CERTIFICATE':
@@ -107,7 +110,7 @@ def check_cq1_transport(raw: object, receipt: object) -> dict:
         'scientific_claims_verified': False,
     }
     for key, value in expected.items():
-        if receipt.get(key) != value:
+        if not same_json(receipt.get(key), value):
             _fail(key + ' mismatch')
     if set(receipt) != set(expected):
         _fail('receipt fields mismatch')

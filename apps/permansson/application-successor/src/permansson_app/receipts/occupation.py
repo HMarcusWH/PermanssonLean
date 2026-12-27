@@ -5,6 +5,7 @@ from fractions import Fraction
 from ..finite_world import FiniteWorld,exact_result
 from ..identity import canonical_bytes
 from ..errors import AppError
+from . import same_json
 
 _FORMAT='Permansson.App.FiniteOccupationReceipt.v1'
 _KEYS={'format','model_semantic_identity','joint_states','bottom_classes','stationary_laws',
@@ -61,7 +62,7 @@ def check_occupation(model:FiniteWorld, receipt:object):
     n=len(K)
     expected=_closed_communicating(K)
     classes=receipt['bottom_classes']
-    if classes!=[list(c) for c in expected]:
+    if not same_json(classes, [list(c) for c in expected]):
         raise AppError('OCCUPATION_RECEIPT','bottom classes incomplete/incorrect')
     c=len(classes)
     raw_laws=receipt['stationary_laws'];raw_weights=receipt['absorption_weights'];raw_mean=receipt['expected_limit_laws']

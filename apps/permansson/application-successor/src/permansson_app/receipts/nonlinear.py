@@ -5,6 +5,7 @@ from hashlib import sha256
 from itertools import product
 from types import MappingProxyType
 from ..errors import AppError
+from . import same_json
 from ..finite_world import FiniteWorld,exact_result
 from ..identity import canonical_bytes,semantic_identity
 from ..engines.nonlinear import (parse_nonlinear,FUNCTIONAL,POLICY_CLASS,RECEIPT)
@@ -76,7 +77,7 @@ def check_nonlinear(raw:object,receipt:object)->dict:
         scores.append(total)
     best=max(scores)
     tied=[i for i,v in enumerate(scores) if v==best]
-    if (exact_result(receipt['optimum_value'],probability=True)!=best or receipt['attaining_policy_indices']!=tied or
+    if (exact_result(receipt['optimum_value'],probability=True)!=best or not same_json(receipt['attaining_policy_indices'], tied) or
         type(receipt['representative_index']) is not int or receipt['representative_index']!=tied[0]):
         raise AppError('NONLINEAR_RECEIPT','optimizer/tied policy set not complete')
     return {'format':'Permansson.App.IndependentNonlinearCheck.v1','status':'PASS',

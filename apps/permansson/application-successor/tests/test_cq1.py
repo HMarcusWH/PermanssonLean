@@ -60,6 +60,14 @@ class CQ1Tests(unittest.TestCase):
         with self.assertRaises(AppError):propose_cq1(raw)
         raw=request();raw['intervention']['treated']['P'][0]['weights']={'ok':'1/2','bad':'1/2'}
         with self.assertRaises(AppError):propose_cq1(raw)
+        with self.subTest(case='checker rejects unrecognized intervention field'):
+            from permansson_app.identity import semantic_identity
+            raw = request()
+            receipt = propose_cq1(raw)
+            raw['intervention']['unused'] = 'a'
+            receipt['request_identity'] = semantic_identity('finite-cq1-certificate', raw)
+            with self.assertRaises(AppError):
+                check_cq1(raw, receipt)
 
     def test_tampered_receipts_rejected(self):
         raw=request();receipt=propose_cq1(raw)

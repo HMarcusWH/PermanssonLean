@@ -75,6 +75,14 @@ class SurvivalTests(unittest.TestCase):
  def test_float_horizon_fails(self):
   raw=deepcopy(self.raw);raw['horizon']=3.0
   with self.assertRaises(AppError):propose_finite_survival(raw)
+  with self.subTest(case='boolean receipt horizon rejected'):
+   for h in (0, 1):
+    with self.subTest(horizon=h):
+     raw = dict(self.raw, horizon=h)
+     receipt = propose_finite_survival(raw)
+     receipt["horizon"] = bool(h)
+     with self.assertRaises(AppError):
+      check_survival_receipt(raw, receipt)
  def test_oversized_horizon_fails(self):
   raw=deepcopy(self.raw);raw['horizon']=100
   with self.assertRaises(AppError):propose_finite_survival(raw)

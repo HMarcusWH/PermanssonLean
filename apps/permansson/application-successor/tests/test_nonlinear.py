@@ -88,6 +88,12 @@ class NonlinearStationaryTest(unittest.TestCase):
         req=request(('stay','flip'));r=propose_nonlinear(req)
         r['optimum_value']='1'
         with self.assertRaises(AppError):check_nonlinear(req,r)
+        with self.subTest(case='boolean and integer are distinct'):
+            raw = request()
+            receipt = propose_nonlinear(raw)
+            receipt['attaining_policy_indices'][0] = False
+            with self.assertRaises(AppError):
+                check_nonlinear(raw, receipt)
 
     def test_invalid_descriptor_duplicate(self):
         req=request();req['descriptor_true_states']*=2

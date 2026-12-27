@@ -64,6 +64,18 @@ class AlgebraTests(unittest.TestCase):
         for raw,item in cases:
             with self.subTest(),self.assertRaises(AppError):
                 check_algebra(raw,item)
+        with self.subTest(case='exact witness dimensions and pivot type'):
+            for raw, field, invalid in ((COMPAT, 'preimage', ['2']),
+                                        (INCOMPAT, 'kernel_witness', ['-1', '1', '9']),
+                                        (SEAM, 'pivot', True)):
+                with self.subTest(field=field), self.assertRaises(AppError):
+                    receipt = propose_algebra(raw)
+                    receipt[field] = invalid
+                    check_algebra(raw, receipt)
+            receipt = propose_algebra(SCHUR)
+            receipt['X'][1].append('3')
+            with self.assertRaises(AppError):
+                check_algebra(SCHUR, receipt)
 
 
 if __name__=='__main__':

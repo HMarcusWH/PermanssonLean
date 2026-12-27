@@ -74,6 +74,13 @@ class OccupationTests(unittest.TestCase):
     def test_omitted_class_rejected(self):
         bad=copy.deepcopy(self.receipt);bad['bottom_classes']=[[0]]
         with self.assertRaises(AppError):check_occupation(self.model,bad)
+        with self.subTest(case='boolean class indices rejected'):
+            for i in (0, 1):
+                with self.subTest(index=i):
+                    bad = copy.deepcopy(self.receipt)
+                    bad["bottom_classes"][i][0] = bool(i)
+                    with self.assertRaises(AppError):
+                        check_occupation(self.model, bad)
     def test_wrong_scientific_status_rejected(self):
         for field,val in [('scientific_claims_verified',True),('lean_status','PASSED'),('limit_interpretation','DETERMINISTIC_MEAN')]:
             with self.subTest(field=field):
@@ -145,6 +152,21 @@ class ExitTests(unittest.TestCase):
     def test_false_eventual_rejected(self):
         bad=copy.deepcopy(self.receipt);bad['rows'][0]['eventual_exit_by_destination']=['1/2'];bad['rows'][0]['never_exit']='1/2'
         with self.assertRaises(AppError):check_exit(self.model,self.region,bad)
+        with self.subTest(case='noncontiguous destinations and a never-exit column'):
+            model = model_from_rows([['1', '0', '0', '0'],
+                                     ['1/6', '0', '1/3', '1/2'],
+                                     ['0', '0', '1', '0'],
+                                     ['0', '0', '0', '1']])
+            selected = region(model, [1, 2], 0)
+            receipt = compute_exit(model, selected)
+            row = receipt['rows'][0]
+            self.assertEqual(receipt['outside_indices'], [0, 3])
+            self.assertEqual(row['eventual_exit_by_destination'], ['1/6', '1/2'])
+            self.assertEqual(row['never_exit'], '1/3')
+            self.assertEqual(check_exit(model, selected, receipt)['status'], 'PASS')
+            row['eventual_exit_by_destination'].reverse()
+            with self.assertRaisesRegex(AppError, 'harmonic'):
+                check_exit(model, selected, receipt)
     def test_forged_science_rejected(self):
         bad=copy.deepcopy(self.receipt);bad['scientific_claims_verified']=True
         with self.assertRaises(AppError):check_exit(self.model,self.region,bad)
@@ -157,6 +179,13 @@ class ExitTests(unittest.TestCase):
     def test_wrong_region_identity_rejected(self):
         bad=copy.deepcopy(self.receipt);bad['region_semantic_identity']['sha256']='a'*64
         with self.assertRaises(AppError):check_exit(self.model,self.region,bad)
+        with self.subTest(case='boolean region and destination indices rejected'):
+            for key in ("region_indices", "outside_indices"):
+                with self.subTest(field=key):
+                    bad = copy.deepcopy(self.receipt)
+                    bad[key][0] = bool(bad[key][0])
+                    with self.assertRaises(AppError):
+                        check_exit(self.model, self.region, bad)
     def test_horizon_mismatch_rejected(self):
         bad=copy.deepcopy(self.receipt);bad['horizon']=3
         with self.assertRaises(AppError):check_exit(self.model,self.region,bad)

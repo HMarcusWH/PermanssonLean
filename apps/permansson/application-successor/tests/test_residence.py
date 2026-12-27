@@ -89,6 +89,12 @@ class MonitorSemantics(unittest.TestCase):
     def test_bool_deadline_rejected(self):
         raw=request();raw['deadline']=True
         with self.assertRaises(AppError):solve_residence(raw)
+        with self.subTest(case='boolean and integer are distinct'):
+            raw = request()
+            receipt = solve_residence(raw)
+            receipt['dwell_transitions'] = True
+            with self.assertRaises(AppError):
+                check_residence(raw, receipt)
     def test_unknown_source_action_rejected(self):
         raw=request();raw['model']['feasible'][0]['actions']=['fake']
         with self.assertRaises(AppError):solve_residence(raw)

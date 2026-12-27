@@ -31,7 +31,7 @@ def _same(actual,expected,path='receipt'):
         raise AppError('RISK_RECEIPT',path+' numerical or semantic mismatch')
 
 
-def check_risk(raw:object,receipt:object)->dict:
+def _read_risk_inputs(raw):
     if type(raw) is not dict or set(raw)!={'format','model','initial_law','terminal_rewards','risk_states','risk_cap'} or raw['format']!=REQUEST:
         raise AppError('RISK_INPUT','unsupported risk occupancy input')
     m=parse_finite_world(raw['model'])
@@ -61,6 +61,13 @@ def check_risk(raw:object,receipt:object)->dict:
     risky=tuple(sorted({state(x) for x in target}))
     if len(risky)!=len(target):raise AppError('RISK_INPUT','duplicate risk event state')
     risk_cap=exact_ratio(raw['risk_cap'],probability=True)
+    if not 1 <= sum(len(m.feasible[p]) for p in states) <= 5:
+        raise AppError('RISK_SCOPE', 'at most five occupancy variables')
+    return m, states, law, terminal, risky, risk_cap
+
+
+def check_risk(raw:object,receipt:object)->dict:
+    m, states, law, terminal, risky, risk_cap = _read_risk_inputs(raw)
     variables=[]; controlled=[];rewards=[];risks=[]
     for i,(s,x) in enumerate(states):
         for action in m.feasible[s,x]:
@@ -76,7 +83,6 @@ def check_risk(raw:object,receipt:object)->dict:
             controlled.append(tuple(row))
             rewards.append(sum((row[j]*terminal[j] for j in range(len(states))),Fraction(0)))
             risks.append(sum((row[j] for j in risky),Fraction(0)))
-    if not 1<=len(variables)<=5:raise AppError('RISK_SCOPE','at most five occupancy variables')
     names=[f'q{i}a{m.feasible[states[i]].index(a)}' for i,a in variables]
     lp_data={'format':'Permansson.App.ExactLP.v1','variables':names,
         'objective':{'sense':'maximize','coefficients':{v:rational_text(rewards[j]) for j,v in enumerate(names)}},

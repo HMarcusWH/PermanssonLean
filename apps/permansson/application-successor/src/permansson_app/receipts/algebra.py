@@ -10,6 +10,7 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..finite_world import exact_ratio,exact_result
 from ..identity import canonical_bytes, semantic_identity, rational_text
 
@@ -17,6 +18,8 @@ REQUEST = 'Permansson.App.RationalAlgebraRequest.v1'
 RECEIPT = 'Permansson.App.RationalAlgebraReceipt.v1'
 COMMON = {'format', 'request_identity', 'profile', 'feature_identification', 'lean_status',
           'empirical_identification', 'scientific_claims_verified', 'status'}
+INPUTS = {'seam': {'H', 'pivot'}, 'schur': {'H', 'B', 'C', 'ell'},
+          'singular': {'H', 'b', 'c'}, 'gram': {'x', 'y', 'c'}}
 KEYS = {'seam': {'H', 'pivot', 'symmetric', 'seam_violations', 'common_mode'},
         'schur': {'H', 'psd_witness', 'B', 'C', 'ell', 'X', 'shell_complement'},
         'singular': {'H', 'psd_witness', 'b', 'c', 'compatible', 'preimage', 'response', 'gap', 'kernel_witness'},
@@ -33,24 +36,29 @@ def _q(v):
     return exact_result(v)
 
 
-def _m(rows):
-    if type(rows) is not list or any(type(r) is not list for r in rows):
-        _fail('bad matrix')
-    return [[_q(v) for v in r] for r in rows]
+def _m(rows, parse=_q):
+    if (type(rows) is not list or not 1 <= len(rows) <= 4 or
+            any(type(r) is not list or not 1 <= len(r) <= 4 or len(r) != len(rows[0]) for r in rows)):
+        _fail('bad matrix dimensions')
+    return [[parse(v) for v in r] for r in rows]
 
 
-def _v(row):
-    if type(row) is not list:
+def _v(row, parse=_q):
+    if type(row) is not list or not 1 <= len(row) <= 4:
         _fail('bad vector')
-    return [_q(v) for v in row]
+    return [parse(v) for v in row]
 
 
 def _mul(A, B):
+    if len(A[0]) != len(B):
+        _fail('matrix dimension mismatch')
     return [[sum((A[i][k] * B[k][j] for k in range(len(B))), Fraction(0)) for j in range(len(B[0]))]
             for i in range(len(A))]
 
 
 def _dot(a, b):
+    if len(a) != len(b):
+        _fail('vector dimension mismatch')
     return sum((u * v for u, v in zip(a, b)), Fraction(0))
 
 
@@ -59,7 +67,9 @@ def _psd(H, witness):
         _fail('bad PSD witness')
     L, d = _m(witness['L']), _v(witness['d'])
     n = len(H)
-    if len(L) != n or len(d) != n or any(v < 0 for v in d):
+    if len(L) != n or len(L[0]) != n or len(d) != n:
+        _fail('PSD witness dimension mismatch')
+    if any(v < 0 for v in d):
         _fail('PSD witness has a negative pivot')
     D = [[d[i] if i == j else Fraction(0) for j in range(n)] for i in range(n)]
     if _mul(_mul(L, D), [list(r) for r in zip(*L)]) != H:
@@ -70,7 +80,9 @@ def check_algebra(raw: object, receipt: object) -> dict:
     if type(raw) is not dict or raw.get('format') != REQUEST or type(receipt) is not dict:
         _fail('unsupported request or receipt')
     profile = raw.get('profile')
-    if profile not in KEYS or receipt.get('profile') != profile or set(receipt) != COMMON | KEYS[profile]:
+    if type(profile) is not str or profile not in INPUTS or set(raw) != {'format', 'profile'} | INPUTS[profile]:
+        _fail('unsupported profile or request fields')
+    if receipt.get('profile') != profile or set(receipt) != COMMON | KEYS[profile]:
         _fail('profile fields mismatch')
     if (receipt['format'] != RECEIPT or receipt['lean_status'] != 'NOT_EXECUTED'
             or receipt['scientific_claims_verified'] is not False
@@ -78,32 +90,34 @@ def check_algebra(raw: object, receipt: object) -> dict:
             or receipt['feature_identification'] != 'NOT_ESTABLISHED_EXPLICIT_PREMISE'
             or receipt['request_identity'] != semantic_identity('rational-algebra-witness', raw)):
         _fail('false scope or identity')
+    if profile != 'gram':
+        H = _m(raw['H'], exact_ratio)
+        if len(H[0]) != len(H) or _m(receipt['H']) != H:
+            _fail('expected the declared square H')
     if profile == 'seam':
-        H = [[exact_ratio(v) for v in r] for r in raw['H']]
         n, p = len(H), raw['pivot']
-        if _m(receipt['H']) != H or receipt['pivot'] != p:
+        if type(p) is not int or not 0 <= p < n or not same_json(receipt['pivot'], p):
             _fail('input mismatch')
         sym = all(H[i][j] == H[j][i] for i in range(n) for j in range(n))
         bad = [[i, j] for i in range(n) for j in range(n) if H[i][j] - H[i][p] - H[p][j] + H[p][p] != 0]
         common = sym and not bad and len({H[i][i] for i in range(n)}) == 1
         expected = ('COMMON_MODE_RANK_AT_MOST_ONE' if common else
                     'SEAM_RANK_AT_MOST_TWO' if sym and not bad else 'SEAM_PREMISES_FAIL')
-        if (receipt['symmetric'] is not sym or receipt['seam_violations'] != bad[:4]
+        if (receipt['symmetric'] is not sym or not same_json(receipt['seam_violations'], bad[:4])
                 or receipt['status'] != expected
                 or receipt['common_mode'] != (rational_text(H[0][0]) if common else None)):
             _fail('seam status mismatch')
     elif profile in ('schur', 'singular'):
-        H = [[exact_ratio(v) for v in r] for r in raw['H']]
-        if _m(receipt['H']) != H:
-            _fail('input mismatch')
         _psd(H, receipt['psd_witness'])
         n = len(H)
         if profile == 'schur':
-            B = [[exact_ratio(v) for v in r] for r in raw['B']]
-            C = [[exact_ratio(v) for v in r] for r in raw['C']]
+            B = _m(raw['B'], exact_ratio)
+            C = _m(raw['C'], exact_ratio)
             ell = exact_ratio(raw['ell'])
             X, S = _m(receipt['X']), _m(receipt['shell_complement'])
             m = len(C)
+            if m > 3 or len(C[0]) != m or len(B) != n or len(B[0]) != m:
+                _fail('shell matrix dimensions')
             if _m(receipt['B']) != B or _m(receipt['C']) != C or _q(receipt['ell']) != ell or ell >= 0:
                 _fail('input mismatch')
             shifted = [[H[i][j] - (ell if i == j else 0) for j in range(n)] for i in range(n)]
@@ -115,7 +129,7 @@ def check_algebra(raw: object, receipt: object) -> dict:
             if receipt['status'] != 'SHELL_COMPLEMENT_IDENTIFIED':
                 _fail('status mismatch')
         else:
-            b = [exact_ratio(v) for v in raw['b']]
+            b = _v(raw['b'], exact_ratio)
             c = exact_ratio(raw['c'])
             if _v(receipt['b']) != b or _q(receipt['c']) != c:
                 _fail('input mismatch')
@@ -138,7 +152,7 @@ def check_algebra(raw: object, receipt: object) -> dict:
             else:
                 _fail('compatible must be boolean')
     else:
-        x, y = [exact_ratio(v) for v in raw['x']], [exact_ratio(v) for v in raw['y']]
+        x, y = _v(raw['x'], exact_ratio), _v(raw['y'], exact_ratio)
         c = exact_ratio(raw['c'])
         if _v(receipt['x']) != x or _v(receipt['y']) != y or _q(receipt['c']) != c or c <= 0:
             _fail('input mismatch')

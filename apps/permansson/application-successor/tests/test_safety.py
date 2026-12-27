@@ -78,7 +78,12 @@ class SafetyCoreTests(unittest.TestCase):
     def test_wrong_semantic_identity(self):self.mutation('problem_semantic_identity',{'sha256':'0'*64})
     def test_wrong_model_identity(self):self.mutation('model_semantic_identity',{'sha256':'0'*64})
     def test_foreign_metadata(self):self.mutation('unexpected',True)
-    def test_forged_initial_region(self):self.mutation('initial_safe_indices',[0])
+    def test_forged_initial_region(self):
+        self.mutation('initial_safe_indices',[0])
+        with self.subTest(case='boolean is not a state index'):
+            self.receipt['descending_pruning_chain'][0][0] = False
+            with self.assertRaises(AppError):
+                self.check(receipt=self.receipt)
     def test_wrong_joint_index_order(self):self.mutation('joint_states',list(reversed(self.receipt['joint_states'])))
     def test_missing_pruning_step(self):self.mutation('descending_pruning_chain',[[0,1],[0]])
     def test_forged_prune_one(self):self.mutation('descending_pruning_chain',[[0,1],[0,1],[0,1]])

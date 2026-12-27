@@ -9,6 +9,7 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..finite_world import exact_ratio
 from ..identity import canonical_bytes, semantic_identity, rational_text
 
@@ -58,9 +59,20 @@ def _kernel(dims, act, upd, common, world):
 
 
 def check_multiagent(raw: object, receipt: object) -> dict:
-    if type(raw) is not dict or raw.get('format') != REQUEST or type(receipt) is not dict:
+    fields = {'format', 'labels', 'players', 'common_update', 'world', 'treated_player', 'replacement', 'anchor'}
+    if type(raw) is not dict or set(raw) != fields or raw['format'] != REQUEST or type(receipt) is not dict:
         _fail('unsupported request or receipt')
     lab = raw['labels']
+    if type(lab) is not dict or set(lab) != {'common', 'private', 'world', 'actions'}:
+        _fail('invalid carrier labels')
+    for labels in lab.values():
+        if (type(labels) is not list or any(type(v) is not str or not v for v in labels)
+                or len(set(labels)) != len(labels)):
+            _fail('expected distinct, nonempty string labels')
+    if any(type(raw[k]) is not list or len(raw[k]) != 2 for k in ('players', 'anchor')):
+        _fail('both profiles need two players')
+    if type(raw['treated_player']) is not int or raw['treated_player'] not in (0, 1):
+        _fail('invalid treated player')
     dims = tuple(len(lab[key]) for key in ('common', 'private', 'world', 'actions'))
     k0, k, nx, m = dims
     N, M = k0 * k * k * nx, m * m
@@ -68,6 +80,8 @@ def check_multiagent(raw: object, receipt: object) -> dict:
         _fail('dimension out of scope')
 
     def player(item):
+        if type(item) is not dict or set(item) != {'action', 'update'}:
+            _fail('expected player action and update tables')
         return _tab(item['action'], [N], m), _tab(item['update'], [N, M, nx], k)
 
     ps = [player(p) for p in raw['players']]
@@ -89,7 +103,16 @@ def check_multiagent(raw: object, receipt: object) -> dict:
         kernels[key] = K
     tv = [sum((abs(a - b) for a, b in zip(rc, ro)), Fraction(0)) / 2
           for rc, ro in zip(kernels['closed_loop_kernel'], kernels['open_loop_kernel'])]
-    expected = {'closed_open_row_tv': [rational_text(v) for v in tv],
+    # Invert the same flat index used in _kernel so each row and column has
+    # the declared common, private-player and world coordinates.
+    names = []
+    for index in range(N):
+        pair, x = divmod(index, nx)
+        pair, right = divmod(pair, k)
+        c, left = divmod(pair, k)
+        names.append({'common': lab['common'][c], 'private': [lab['private'][left], lab['private'][right]],
+                      'world': lab['world'][x]})
+    expected = {'joint_states': names, 'closed_open_row_tv': [rational_text(v) for v in tv],
                 'closed_open_max_tv': rational_text(max(tv)), 'treated_player': i,
                 'physical_P_changed': False,
                 'dimensions': {'common': k0, 'private': k, 'world': nx, 'actions': m},
@@ -98,10 +121,9 @@ def check_multiagent(raw: object, receipt: object) -> dict:
                 'empirical_identification': 'NOT_IDENTIFIED', 'scientific_claims_verified': False,
                 'scope_status': 'SYMMETRIC_TWO_PLAYER_PRODUCT_ACTIONS_EXACT_FINITE'}
     for key, value in expected.items():
-        if receipt.get(key) != value:
+        if not same_json(receipt.get(key), value):
             _fail(key + ' mismatch')
-    if set(receipt) != set(expected) | set(profiles) | {'joint_states'} or \
-            type(receipt['joint_states']) is not list or len(receipt['joint_states']) != N:
+    if set(receipt) != set(expected) | set(profiles):
         _fail('receipt fields mismatch')
     return {'format': 'Permansson.App.IndependentMultiAgentCheck.v1', 'status': 'PASS',
             'joint_states': N, 'kernels_checked': 3,

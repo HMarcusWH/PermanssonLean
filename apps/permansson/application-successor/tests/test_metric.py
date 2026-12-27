@@ -57,6 +57,22 @@ class MetricTests(unittest.TestCase):
         with self.assertRaises(AppError):propose_metric(raw)   # triangle inequality
         raw=request();raw['metric']=raw['metric'][1:]
         with self.assertRaises(AppError):propose_metric(raw)   # missing pair
+        with self.subTest(case='checker requires triangle inequality even when all transports cost zero'):
+            from permansson_app.identity import semantic_identity
+            raw = request()
+            for model in ('baseline', 'perturbed'):
+                for table in ('P', 'U'):
+                    for row in raw[model][table]:
+                        row['weights'] = {x: '1' if i == 0 else '0' for i, x in enumerate(row['weights'])}
+            receipt = propose_metric(raw)
+            self.assertEqual(check_metric(raw, receipt)['status'], 'PASS')
+            pair = raw['metric'][0]
+            pair['distance'] = '100'
+            i, j = (receipt['states'].index(pair[k]) for k in ('a', 'b'))
+            receipt['metric'][i][j] = receipt['metric'][j][i] = '100'
+            receipt['request_identity'] = semantic_identity('finite-metric-contraction', raw)
+            with self.assertRaisesRegex(AppError, 'triangle'):
+                check_metric(raw, receipt)
 
     def test_tampered_receipts_rejected(self):
         raw=request();receipt=propose_metric(raw)
@@ -70,6 +86,12 @@ class MetricTests(unittest.TestCase):
         cases.append(bad)  # a feasible but non-optimal coupling cannot certify the distance
         bad=copy.deepcopy(receipt);bad['row_defects'][0]['potential']=['0','2','0','0'];cases.append(bad)
         bad=copy.deepcopy(receipt);bad['scientific_claims_verified']=True;cases.append(bad)
+        for field in ('w1', 'coupling', 'potential'):
+            with self.subTest(case='missing invariant transport field', field=field):
+                bad = copy.deepcopy(receipt)
+                del bad['invariant_transport'][field]
+                with self.assertRaises(AppError):
+                    check_metric(raw, bad)
         for item in cases:
             with self.subTest(),self.assertRaises(AppError):
                 check_metric(raw,item)

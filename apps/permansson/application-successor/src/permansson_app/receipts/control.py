@@ -3,6 +3,7 @@ from __future__ import annotations
 from fractions import Fraction
 from hashlib import sha256
 from ..errors import AppError
+from . import same_json
 from ..finite_world import exact_result
 from ..identity import canonical_bytes
 from ..engines.hitting import HittingProblem,RECEIPT
@@ -31,9 +32,8 @@ def check_bellman(problem:HittingProblem,receipt:object)->dict:
                 ('baseline_alpha_optimized_over_not_assumed_equilibrium',True),
                 ('lean_status','NOT_EXECUTED'),('empirical_identification','NOT_IDENTIFIED'),
                 ('scientific_claims_verified',False)]:
-        if type(v) is bool:
-            if receipt[k] is not v:raise AppError('BELLMAN_RECEIPT',f'{k} wrong')
-        elif receipt[k]!=v:raise AppError('BELLMAN_RECEIPT',f'{k} mismatch')
+        if not same_json(receipt[k], v):
+            raise AppError('BELLMAN_RECEIPT', f'{k} mismatch')
     all_values=receipt['values_by_remaining_transitions']
     all_choices=receipt['selected_actions_by_remaining_transitions']
     all_argmax=receipt['argmax_actions_by_remaining_transitions']
