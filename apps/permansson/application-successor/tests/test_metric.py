@@ -86,6 +86,12 @@ class MetricTests(unittest.TestCase):
         cases.append(bad)  # a feasible but non-optimal coupling cannot certify the distance
         bad=copy.deepcopy(receipt);bad['row_defects'][0]['potential']=['0','2','0','0'];cases.append(bad)
         bad=copy.deepcopy(receipt);bad['scientific_claims_verified']=True;cases.append(bad)
+        for field in ('w1', 'coupling', 'potential'):
+            with self.subTest(case='missing invariant transport field', field=field):
+                bad = copy.deepcopy(receipt)
+                del bad['invariant_transport'][field]
+                with self.assertRaises(AppError):
+                    check_metric(raw, bad)
         for item in cases:
             with self.subTest(),self.assertRaises(AppError):
                 check_metric(raw,item)

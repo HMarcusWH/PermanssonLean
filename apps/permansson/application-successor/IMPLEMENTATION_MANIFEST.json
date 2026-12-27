@@ -8054,9 +8054,9 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "debd69dd9554e2b764685dfa2d2ae4003cb3c85b",
+        "git_blob_sha1": "377d774a588fbad96813a5118a3285503a044512",
         "proof": "NOT_EXECUTED",
-        "sha256": "902eab8bf9fc7682e677d2f1d4cd0f8652ac41f9cc9ff3385656fe2d5d7d513a",
+        "sha256": "f5ad7919b110d037fc907aa8d52bdbf00f732f2549bcd355b7e0734827cacb2a",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
         "trust": "LOCAL_SOURCE_ONLY_NOT_INDEPENDENT_ACCEPTANCE"
       },
@@ -9639,9 +9639,9 @@
     {
       "base_state": "NOT_IN_V2_OR_V3_RECONCILIATION",
       "candidate": {
-        "git_blob_sha1": "a17d8788f988f176fb48cfad1a90cea56f7a0900",
+        "git_blob_sha1": "3c1e0a803d11d1e55ab29f6be0427bd8ff444f68",
         "proof": "NOT_EXECUTED",
-        "sha256": "d1f7c4c7e2e4130d4ac53e79496be19c3fa45b9c068a83104f69b0e97928f1ee",
+        "sha256": "7f27e973e321526fe46cf9793fbedb0c1b07db75f3f520cd42492ea4a5e48a22",
         "state": "LOCAL_TESTED_IMPLEMENTATION",
         "trust": "LOCAL_SOURCE_ONLY_NOT_INDEPENDENT_ACCEPTANCE"
       },
@@ -15953,7 +15953,7 @@
       "protected_root": false,
       "candidate": {
         "state": "LOCAL_TESTED_IMPLEMENTATION_PENDING_GITHUB_HEAD_CI",
-        "sha256": "dfb0057765393af67cb1c10dab16ab99eea02983920ad9a0b9ce808281451f5f",
+        "sha256": "5230ca99ec1253b8958dc1d7f692f58584958c5c10e6ab8ddf9eadd517f8a8d7",
         "proof": "NOT_EXECUTED",
         "trust": "LOCAL_NUMERIC_TESTS_NOT_INDEPENDENT_ACCEPTANCE"
       }
@@ -16010,7 +16010,7 @@
       "protected_root": false,
       "candidate": {
         "state": "LOCAL_TESTED_IMPLEMENTATION_PENDING_GITHUB_HEAD_CI",
-        "sha256": "3717a1dcc9223ba3a2807d6632b8c7c2134eae8496128875f21b4682f20202e2",
+        "sha256": "fa60908d2ab56ed53126f61b9065b7c258387bf2ba75c84bed5080f97fce0510",
         "proof": "NOT_EXECUTED",
         "trust": "LOCAL_NUMERIC_TESTS_NOT_INDEPENDENT_ACCEPTANCE"
       }

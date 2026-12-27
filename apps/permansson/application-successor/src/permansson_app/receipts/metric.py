@@ -171,9 +171,10 @@ def check_metric(raw: object, receipt: object) -> dict:
     pi, pit = _vector(receipt['invariant_law'], n), _vector(receipt['perturbed_invariant_law'], n)
     _invariant(K, pi)
     _invariant(Kt, pit)
-    w = _check_transport(receipt['invariant_transport'], pi, pit, d)
-    if set(receipt['invariant_transport']) != {'w1', 'coupling', 'potential'}:
+    transport = receipt['invariant_transport']
+    if type(transport) is not dict or set(transport) != {'w1', 'coupling', 'potential'}:
         _fail('invariant transport fields')
+    w = _check_transport(transport, pi, pit, d)
     contractive = rho < 1
     if receipt['contraction_status'] != ('STRICT_W1_CONTRACTION' if contractive else 'NOT_CONTRACTIVE'):
         _fail('contraction status mismatch')

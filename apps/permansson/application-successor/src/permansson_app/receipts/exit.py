@@ -72,7 +72,8 @@ def check_exit(model:FiniteWorld,region:Region,receipt:object):
         if i in safe_closed:continue
         # For outside j, eventual first exit from that state is immediate by definition.
         for c in range(len(outside)+1):
-            expected = sum((K[i][j]*(Fraction(int(outside.index(j)==c)) if c<len(outside) else Fraction(0)) for j in outside),Fraction(0))
+            # Each outside destination occurs once. The last column means never exiting.
+            expected = K[i][outside[c]] if c < len(outside) else Fraction(0)
             expected += sum((K[i][j]*validated[j][c] for j in B),Fraction(0))
             if validated[i][c]!=expected:
                 raise AppError('EXIT_RECEIPT','eventual first-step harmonic equation false')

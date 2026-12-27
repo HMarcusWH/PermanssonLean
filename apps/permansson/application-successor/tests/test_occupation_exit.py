@@ -152,6 +152,21 @@ class ExitTests(unittest.TestCase):
     def test_false_eventual_rejected(self):
         bad=copy.deepcopy(self.receipt);bad['rows'][0]['eventual_exit_by_destination']=['1/2'];bad['rows'][0]['never_exit']='1/2'
         with self.assertRaises(AppError):check_exit(self.model,self.region,bad)
+        with self.subTest(case='noncontiguous destinations and a never-exit column'):
+            model = model_from_rows([['1', '0', '0', '0'],
+                                     ['1/6', '0', '1/3', '1/2'],
+                                     ['0', '0', '1', '0'],
+                                     ['0', '0', '0', '1']])
+            selected = region(model, [1, 2], 0)
+            receipt = compute_exit(model, selected)
+            row = receipt['rows'][0]
+            self.assertEqual(receipt['outside_indices'], [0, 3])
+            self.assertEqual(row['eventual_exit_by_destination'], ['1/6', '1/2'])
+            self.assertEqual(row['never_exit'], '1/3')
+            self.assertEqual(check_exit(model, selected, receipt)['status'], 'PASS')
+            row['eventual_exit_by_destination'].reverse()
+            with self.assertRaisesRegex(AppError, 'harmonic'):
+                check_exit(model, selected, receipt)
     def test_forged_science_rejected(self):
         bad=copy.deepcopy(self.receipt);bad['scientific_claims_verified']=True
         with self.assertRaises(AppError):check_exit(self.model,self.region,bad)
