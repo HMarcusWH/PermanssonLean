@@ -9853,7 +9853,7 @@
       "base_state": "NOT_IMPLEMENTED",
       "candidate": {
         "state": "LOCAL_TESTED_PENDING_EXACT_HEAD_CI",
-        "sha256": "ded7189e8ffe68394920182cf658cd77d763c04699c79c4d28b8d52768afea35",
+        "sha256": "05e738009e348226d5cbf6a24a4814bd3ad413cbc9a8b2d143ad9852c172c30c",
         "proof": "NOT_EXECUTED",
         "trust": "SOURCE_BYTES_AND_LOCAL_TESTS_ONLY"
       },
