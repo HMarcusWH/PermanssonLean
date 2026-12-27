@@ -11,11 +11,6 @@ from permansson_app.receipts.robustness import check_perturbation
 from permansson_app.schema_validate import validate_packaged_schema
 
 class PerturbationTests(unittest.TestCase):
-    def test_boolean_is_not_a_state_index(self):
-        self.receipt['region_indices'][0] = False
-        with self.assertRaises(AppError):
-            self.check(receipt=self.receipt)
-
     @classmethod
     def setUpClass(cls):
         cls.example=APP/'src/permansson_app/data/examples/finite_perturbation.v1.json'
@@ -113,7 +108,12 @@ class PerturbationTests(unittest.TestCase):
         with self.assertRaises(AppError):parse_perturbation(self.raw)
     def test_foreign_model_receipt(self):self.mutate('baseline_model_identity',{'sha256':'b'*64})
     def test_changed_comparison_identity(self):self.mutate('problem_semantic_identity',{'sha256':'a'*64})
-    def test_changed_state_order(self):self.mutate('joint_states',list(reversed(self.receipt['joint_states'])))
+    def test_changed_state_order(self):
+        self.mutate('joint_states',list(reversed(self.receipt['joint_states'])))
+        with self.subTest(case='boolean is not a state index'):
+            self.receipt['region_indices'][0] = False
+            with self.assertRaises(AppError):
+                self.check(receipt=self.receipt)
     def test_forged_row_tv(self):self.mutate('row_total_variations',['0','0','0'])
     def test_forged_max_tv(self):self.mutate('maximum_row_tv','0')
     def test_forged_initial_tv(self):self.mutate('initial_law_tv','1')

@@ -29,13 +29,6 @@ def _alpha(model,s,x,weights):
 
 
 class CQ1TransportTests(unittest.TestCase):
-    def test_boolean_and_integer_are_distinct(self):
-        raw = request()
-        receipt = propose_cq1_transport(raw)
-        receipt['exact_GR_or_PR_certified'] = 0
-        with self.assertRaises(AppError):
-            check_cq1_transport(raw, receipt)
-
     def test_example_transports_with_exact_budgets(self):
         raw=request();receipt=propose_cq1_transport(raw)
         self.assertEqual(check_cq1_transport(raw,receipt)['status'],'PASS')
@@ -85,6 +78,12 @@ class CQ1TransportTests(unittest.TestCase):
             with self.subTest(key=key),self.assertRaises(AppError):check_cq1_transport(raw,bad)
         bad=copy.deepcopy(receipt);bad['cq1_receipt']['uniform_margin']='1/2'
         with self.assertRaises(AppError):check_cq1_transport(raw,bad)
+        with self.subTest(case='boolean and integer are distinct'):
+            raw = request()
+            receipt = propose_cq1_transport(raw)
+            receipt['exact_GR_or_PR_certified'] = 0
+            with self.assertRaises(AppError):
+                check_cq1_transport(raw, receipt)
 
     def test_schema_and_real_cli(self):
         doc=json.loads(resource_bytes('examples/cq1_transport.v1.json'))

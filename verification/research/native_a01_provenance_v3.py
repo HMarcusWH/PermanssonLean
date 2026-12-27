@@ -4,8 +4,8 @@ The ten original manifests pin the application release workflow, nine pin
 the package metadata, and later manifests also pin earlier audit drivers.
 Check the manifests and their entire original pin sets at the preserved
 pre-release commit. Reproduce the 0.3.0 transition at its published commit,
-then require the 0.4.0 package metadata at the current source. All proofs,
-fixtures, drivers and controls remain pinned.
+then check the 0.4.0 baseline before applying the exact receipt-checker
+changes. All proofs, fixtures, drivers and controls remain pinned.
 """
 from pathlib import Path
 
@@ -15,6 +15,17 @@ NATIVE_030 = "399623db9407083eb9edebc9df31f9c349efe479"
 READER_030 = "6a702f804bd01399752b24d3bbdba8b258f64ba6"
 PACKAGE = "apps/permansson/application-successor/pyproject.toml"
 PACKAGE_040 = "c528ac3f252f170def1b4815e8c6732250136d1d"
+BASE_040 = "758658e4b9c16447a5e725fad387b921bf9d456b"
+READER_040 = "4039555a0f8b5e87369e2b1b2d331c846d8743e3"
+RECEIPTS = "apps/permansson/application-successor/src/permansson_app/receipts/"
+# Bind the shared comparison helper as well as the three existing A01 checkers.
+# The historical manifests keep their original byte identities and cardinality.
+CHECKER_CHANGES = {
+    RECEIPTS + "__init__.py": ("e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "c77ce418ed3d1095d01bdb23de4f61fec79465db"),
+    RECEIPTS + "cq1.py": ("e8e1dc72f1c235e56a2bcf6b5205fba29c8bf2f3", "339d742cfeca51f39d320b88f6fc2b4b2e29aaae"),
+    RECEIPTS + "cq1_transport.py": ("a93a8e37c3e5a2c8495861a375c84120e939694f", "82800b16c2da989a36b93b1069869fa5d4888346"),
+    RECEIPTS + "finite_survival.py": ("c3cad655eb488c17d1ba22cf691ea93766005700", "468ccb7a7a8facc12739f7127838c9c314b9fc5b"),
+}
 TRANSITION = {
     ".github/workflows/application-release.yml":
         "7549c743f54f7a1c490745523d1b06c5fda0b27d",
@@ -65,7 +76,8 @@ def current_source_pins(git, manifest_path, historical, report):
     """Derive exact current pins only after proving the whole previous binding."""
     head = report["head"]
     git("merge-base", "--is-ancestor", PREVIOUS, NATIVE_030)
-    git("merge-base", "--is-ancestor", NATIVE_030, head)
+    git("merge-base", "--is-ancestor", NATIVE_030, BASE_040)
+    git("merge-base", "--is-ancestor", BASE_040, head)
     paths = set(historical) | {manifest_path}
     before = _blobs(git, PREVIOUS, paths)
     if {path: before[path] for path in historical} != historical:
@@ -75,6 +87,12 @@ def current_source_pins(git, manifest_path, historical, report):
     if released != {**before, **TRANSITION, READER: READER_030}:
         raise ValueError("A01 source differs at the preserved 0.3.0 transition")
     transition = {**TRANSITION, PACKAGE: PACKAGE_040}
+    providers.update(CHECKER_CHANGES)
+    baseline = _blobs(git, BASE_040, providers)
+    old_checkers = {path: old for path, (old, _) in CHECKER_CHANGES.items()}
+    if baseline != {**before, **transition, READER: READER_040, **old_checkers}:
+        raise ValueError("A01 source differs at the preserved 0.4.0 transition")
+    transition.update({path: new for path, (_, new) in CHECKER_CHANGES.items()})
     current = _blobs(git, head, providers)
     if Path(__file__).read_bytes() != git("show", head + ":" + READER):
         raise ValueError("A01 transition reader differs from the checked source")
@@ -87,7 +105,10 @@ def current_source_pins(git, manifest_path, historical, report):
         "native_030": {"commit": NATIVE_030, "reader_blob": released[READER],
                        "package_blob": released[PACKAGE]},
         "native_040_package_blob": current[PACKAGE],
+        "native_040": {"commit": BASE_040, "reader_blob": baseline[READER]},
+        "receipt_checkers": {p: {"previous": baseline[p], "current": current[p]}
+                             for p in sorted(CHECKER_CHANGES)},
         "changed_pins": {p: {"previous": before[p], "current": current[p]}
-                         for p in sorted(set(historical) & set(TRANSITION))},
+                         for p in sorted(set(historical) & set(transition))},
     }
     return {path: transition.get(path, oid) for path, oid in historical.items()}

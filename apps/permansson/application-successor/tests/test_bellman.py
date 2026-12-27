@@ -11,11 +11,6 @@ from permansson_app.schema_validate import validate_packaged_schema
 EXAMPLE=APP/'src/permansson_app/data/examples/control_hitting.v1.json'
 
 class BellmanTests(unittest.TestCase):
-    def test_boolean_is_not_a_state_index(self):
-        self.receipt['goal_indices'][0] = True
-        with self.assertRaises(AppError):
-            self.check(receipt=self.receipt)
-
     def setUp(self):
         self.data=json.loads(EXAMPLE.read_text())
         self.problem=parse_hitting_problem(self.data)
@@ -105,6 +100,10 @@ class BellmanTests(unittest.TestCase):
     def test_altered_target_identity_rejected(self):
         bad=copy.deepcopy(self.receipt);bad['problem_semantic_identity']['sha256']='0'*64
         with self.assertRaises(AppError):self.check(receipt=bad)
+        with self.subTest(case='boolean is not a state index'):
+            self.receipt['goal_indices'][0] = True
+            with self.assertRaises(AppError):
+                self.check(receipt=self.receipt)
     def test_claim_promotion_rejected(self):
         bad=copy.deepcopy(self.receipt);bad['lean_status']='COMPILER_PASSED'
         with self.assertRaises(AppError):self.check(receipt=bad)

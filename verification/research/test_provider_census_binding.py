@@ -103,3 +103,34 @@ class ProviderCensusBindingTests(unittest.TestCase):
                 stream.write(b"\n")
             with patch.object(census, "DIRECTORY", root), self.assertRaises(ValueError):
                 census.validate_recorded()
+
+
+class ReceiptTransitionTests(unittest.TestCase):
+    """The stricter receipt checks must preserve the original A01 observations."""
+
+    def test_exact_checker_transition_and_negative_controls(self):
+        import subprocess
+        from verification.research import native_a01_provenance_v3 as pins
+
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", "-C", str(census.ROOT), *args])
+
+        head = git("rev-parse", "HEAD").decode().strip()
+        manifest = "research/post_v201/composition/a01b_evidence_manifest.json"
+        historical = {path: old for path, (old, _) in pins.CHECKER_CHANGES.items()
+                      if not path.endswith("/__init__.py")}
+        report = {"head": head}
+        selected = pins.current_source_pins(git, manifest, historical, report)
+        self.assertEqual(selected, {p: pins.CHECKER_CHANGES[p][1] for p in historical})
+        self.assertEqual(set(report["native_release_transition"]["receipt_checkers"]), set(pins.CHECKER_CHANGES))
+        for revision, position in ((pins.BASE_040, 0), (head, 1)):
+            for path, blobs in pins.CHECKER_CHANGES.items():
+                def changed_git(*args):
+                    result = git(*args)
+                    if args[0] == "ls-tree" and args[3] == revision:
+                        return result.replace(blobs[position].encode() + b"\t" + path.encode(),
+                                              b"0" * 40 + b"\t" + path.encode())
+                    return result
+
+                with self.subTest(path=path, revision=revision), self.assertRaisesRegex(ValueError, "A01 source"):
+                    pins.current_source_pins(changed_git, manifest, historical, {"head": head})

@@ -30,13 +30,6 @@ def request(world=('A','B','C','D'), transitions=None, target=('B','D'), danger=
 
 
 class MonitorSemantics(unittest.TestCase):
-    def test_boolean_and_integer_are_distinct(self):
-        raw = request()
-        receipt = solve_residence(raw)
-        receipt['dwell_transitions'] = True
-        with self.assertRaises(AppError):
-            check_residence(raw, receipt)
-
     def test_retryable_differs_from_first_ever(self):
         retry=request(mode='retryable')
         first=request(mode='first_entry')
@@ -96,6 +89,12 @@ class MonitorSemantics(unittest.TestCase):
     def test_bool_deadline_rejected(self):
         raw=request();raw['deadline']=True
         with self.assertRaises(AppError):solve_residence(raw)
+        with self.subTest(case='boolean and integer are distinct'):
+            raw = request()
+            receipt = solve_residence(raw)
+            receipt['dwell_transitions'] = True
+            with self.assertRaises(AppError):
+                check_residence(raw, receipt)
     def test_unknown_source_action_rejected(self):
         raw=request();raw['model']['feasible'][0]['actions']=['fake']
         with self.assertRaises(AppError):solve_residence(raw)

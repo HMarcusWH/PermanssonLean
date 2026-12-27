@@ -23,13 +23,6 @@ def game(controls,nature,payoff):
 
 
 class PrivateStageTests(unittest.TestCase):
-    def test_boolean_and_integer_are_distinct(self):
-        raw = request()
-        receipt = propose_private_stage(raw)
-        receipt['scientific_claims_verified'] = 0
-        with self.assertRaises(AppError):
-            check_private_stage(raw, receipt)
-
     def test_example_saddle_and_randomization_gain(self):
         raw=request();receipt=propose_private_stage(raw)
         check=check_private_stage(raw,receipt)
@@ -92,6 +85,12 @@ class PrivateStageTests(unittest.TestCase):
                 check_private_stage(raw,bad)
         bad=copy.deepcopy(receipt);bad['extra']=1
         with self.assertRaises(AppError):check_private_stage(raw,bad)
+        with self.subTest(case='boolean and integer are distinct'):
+            raw = request()
+            receipt = propose_private_stage(raw)
+            receipt['scientific_claims_verified'] = 0
+            with self.assertRaises(AppError):
+                check_private_stage(raw, receipt)
 
     def test_receipt_for_a_different_payoff_rejected(self):
         raw=request();receipt=propose_private_stage(raw)

@@ -12,12 +12,6 @@ from permansson_app.schema_validate import validate_packaged_schema
 EXAMPLE=ROOT/'src/permansson_app/data/examples/finite_menu.v1.json'
 
 class FrozenMenuTests(unittest.TestCase):
- def test_boolean_is_not_a_horizon(self):
-  raw=dict(self.raw,horizon=1)
-  receipt=propose_menu(raw)
-  receipt['horizon']=True
-  with self.assertRaises(AppError):check_menu(raw,receipt)
-
  @classmethod
  def setUpClass(cls):cls.raw=json.loads(EXAMPLE.read_text())
  def test_exact_optimum_and_independent_check(self):
@@ -81,6 +75,11 @@ class FrozenMenuTests(unittest.TestCase):
   r=propose_menu(inp);self.assertEqual(r['optimum_value'],'1')
   self.assertEqual(r['attaining_ids'],['treated','untreated'])
   check_menu(inp,r)
+  with self.subTest(case='boolean is not a horizon'):
+   raw=dict(self.raw,horizon=1)
+   receipt=propose_menu(raw)
+   receipt['horizon']=True
+   with self.assertRaises(AppError):check_menu(raw,receipt)
  def test_model_identity_prevents_receipt_reuse(self):
   r=propose_menu(self.raw);inp=deepcopy(self.raw);inp['horizon']=1
   with self.assertRaises(AppError):check_menu(inp,r)
