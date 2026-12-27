@@ -1,4 +1,4 @@
-# Run the research examples in Permansson 0.4.0
+# Run the research examples in Permansson 0.4.1
 
 **Does a change in decision making destroy a persistent pattern?** Start with
 two states that alternate forever. The long-run share of time in the high
@@ -9,9 +9,9 @@ the probability that the system eventually stays high forever?
 ## Get the application
 
 Use Linux x86_64 with CPython 3.12 or 3.13 and the
-[worker prerequisites](../README.md#install-the-published-release).
+[worker prerequisites](../README.md#worker-prerequisites).
 For a checkout, follow the [source installation](../README.md#install-from-a-source-checkout).
-For a published build, look for `permansson-app-v0.4.0` in
+For a published build, look for `permansson-app-v0.4.1` in
 [GitHub Releases](https://github.com/HMarcusWH/PermanssonLean/releases).
 The tag and signed-in owner workflow recorded in its manifest establish which
 build was published. A checkout can precede publication.
@@ -31,14 +31,22 @@ python -I - <<'PY'
 import json
 from pathlib import Path
 m = json.loads(Path("release-manifest.json").read_bytes())
-assert m["tag"] == "permansson-app-v0.4.0" and m["scope"] == "successor-native.v2"
+assert m["tag"] == "permansson-app-v0.4.1" and m["scope"] == "successor-native.v2"
+assert m["version"] == m["subject"]["version"] == "0.4.1"
+assert m["status"] == "QUALIFIED_OWNER_ACTIVATED"
+assert m["distributions"]["wheel"]["name"] == "permansson_application_successor_recovery-0.4.1-py3-none-any.whl"
 assert m["coverage"]["installed_routes"] == 4
 assert m["coverage"]["research_operations"] == 44
 print(m["source"]["commit"], m["activation"]["run_id"])
 PY
-python -m pip install ./permansson_application_successor_recovery-0.4.0-py3-none-any.whl
+python -m pip install ./permansson_application_successor_recovery-0.4.1-py3-none-any.whl
 python -m pip check
+python -I -c 'import permansson_app as app; assert app.__version__ == "0.4.1"'
+permansson-app about
 ```
+
+If you saved results with an earlier version, [recheck them](../README.md#recheck-a-saved-result)
+using their original inputs.
 
 ## Change one assumption
 

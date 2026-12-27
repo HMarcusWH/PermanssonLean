@@ -27,6 +27,7 @@ def suite_record():
 class NativePolicyTests(unittest.TestCase):
     def test_scope_keeps_both_interfaces_and_false_scientific_authority(self):
         policy = native.load_policy(ROOT)
+        self.assertEqual(policy["version"], "0.4.1")
         self.assertEqual(len(policy["legacy_exact_profile_ids"]), 26)
         self.assertEqual((len(policy["native_profiles"]), sum(len(v["modes"]) for v in policy["native_profiles"].values()),
                           len(policy["native_case_ids"])), (20, 30, 47))
@@ -39,7 +40,7 @@ class NativePolicyTests(unittest.TestCase):
     def test_policy_cannot_omit_a_route_or_claim_unperformed_acceptance(self):
         original_read = native.read
         policy = original_read(ROOT / native.POLICY_REL)
-        for field, altered in (("distribution_routes", [native.ROUTES[0]]),
+        for field, altered in (("version", "0.4.0"), ("distribution_routes", [native.ROUTES[0]]),
                                ("research_operations", dict(list(policy["research_operations"].items())[1:])),
                                ("research_methods", []),
                                ("platforms", [native.PLATFORMS[0]]), ("native_case_ids", policy["native_case_ids"][:-1]),
@@ -52,6 +53,16 @@ class NativePolicyTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     native.load_policy(ROOT)
 
+
+    def test_recheck_advice_is_specific_to_the_patch(self):
+        manifest = {"version": "0.4.1", "source": {"commit": "a" * 40},
+                    "activation": {"actor": "example", "run_id": 1},
+                    "coverage": {"legacy_exact_profiles": 26, "native_profiles": 20,
+                                 "native_profile_mode_pairs": 30, "research_operations": 44,
+                                 "literal_examples": 47, "example_executions": 188,
+                                 "research_example_executions": 176}}
+        self.assertIn("Recheck saved receipts", gate.release_notes(manifest))
+        self.assertNotIn("Recheck saved receipts", gate.release_notes(dict(manifest, version="0.4.0")))
 
     def test_research_replay_requires_matching_bytes_scope_and_claims(self):
         name = "test_op"

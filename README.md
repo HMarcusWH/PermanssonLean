@@ -15,7 +15,7 @@ and the [Lean proof](PermanssonLean/Examples/PeriodicExactGR.lean) show why
 the alternating system qualifies as an exact GR. Strategic dependence needs
 the additional intervention test.
 
-[Paper PDF](paper2/v2.1.0/Permansson_Regimes_v2.1.0.pdf) · [Reference PDF](docs/reference/v2.1.0/Permansson_Reference_v2.1.0.pdf) · [BibTeX](paper2/v2.1.0/CITATION.bib) · [Research calculations in 0.4.0](apps/permansson/application-successor/docs/RESEARCH_040.md) · [Application 0.3.0](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0) · [Research archive](docs/archive/README.md)
+[Paper PDF](paper2/v2.1.0/Permansson_Regimes_v2.1.0.pdf) · [Reference PDF](docs/reference/v2.1.0/Permansson_Reference_v2.1.0.pdf) · [BibTeX](paper2/v2.1.0/CITATION.bib) · [Research calculations in 0.4.1](apps/permansson/application-successor/docs/RESEARCH_040.md) · [Application releases](https://github.com/HMarcusWH/PermanssonLean/releases) · [Research archive](docs/archive/README.md)
 
 ## Start here
 
@@ -23,11 +23,15 @@ the additional intervention test.
 | --- | --- |
 | Understand the theory | Read [the two-state proof](docs/PROOF_GUIDE.md#follow-a-core-proof), then [the paper and its definitions](paper2/README.md). |
 | Try a calculation | [Run a short Python example](#try-an-exact-calculation) in a checkout. Only the standard library is needed. |
-| Test a strategic intervention | [Run the 0.4.0 example](apps/permansson/application-successor/docs/RESEARCH_040.md#change-one-assumption), change the target from one half to one third and compare the two receipts. |
-| Reproduce 0.3.0 | [Install 0.3.0](apps/permansson/application-successor/README.md#install-the-published-release) on Linux x86_64 with CPython 3.12 or 3.13, then [change one input and verify the result](docs/APPLICATION_WALKTHROUGH.md#first-replay). |
+| Test a strategic intervention | [Run the 0.4.1 example](apps/permansson/application-successor/docs/RESEARCH_040.md#change-one-assumption), change the target from one half to one third and compare the two receipts. |
+| Verify a saved result | [Install 0.4.1](apps/permansson/application-successor/README.md#install-the-published-release) on Linux x86_64 with CPython 3.12 or 3.13, then [change one input and verify the result](docs/APPLICATION_WALKTHROUGH.md#first-replay). |
 | Check a mathematical claim | [Find the statement](docs/archive/CLAIMS.md), compare its assumptions with the [formalization map](docs/CURRENT_FORMALIZATION_MAP.md) and [build the relevant library](#build-the-lean-libraries). |
 | Assess an empirical claim | [Trace the observations and assumptions](docs/research/EMPIRICAL_GUIDE.md) that connect a model to data. |
 | Compare editions or cite a result | Open the [chronology](docs/archive/README.md), [edition comparisons](docs/archive/EDITION_CHANGES.md) or [citations](paper2/README.md#citation). |
+
+**Upgrading from 0.4.0?** Version 0.4.1 corrects receipt validation.
+[Recheck saved results](apps/permansson/application-successor/README.md#recheck-a-saved-result)
+against the original inputs. The mathematical libraries and request formats are unchanged.
 
 For reproduction, reporting or contributions, use the [documentation index](docs/README.md).
 
@@ -79,8 +83,8 @@ GitHub’s [root citation](CITATION.cff) describes the original v0.1.8 formaliza
 | --- | --- |
 | [PermanssonLean](PermanssonLean.lean) | Frozen discrete core of **Permansson Regimes: A General Framework for Strategic Dynamics Beyond Equilibrium v0.1.8** through Proposition 8.1. The Lake package version remains `0.1.0`. |
 | [PermanssonResearch](PermanssonResearch.lean) | Later mathematics in a separate Lean library. Start with the [proof guide](docs/PROOF_GUIDE.md). |
-| [Application 0.4.0](apps/permansson/application-successor/docs/RESEARCH_040.md) | Explore 44 checked research operations. Use `permansson-native --research-list` to find an operation and its paper references. [Release procedure](apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md). |
-| [Application 0.3.0](apps/permansson/application-successor/README.md) | `permansson-native` supplies 20 profiles, 30 profile/mode pairs and 47 examples. The [26 retained numerical profiles](apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md) overlap that scope. |
+| [Application 0.4.1](apps/permansson/application-successor/docs/RESEARCH_040.md) | Explore 44 checked research operations. Use `permansson-native --research-list` to find an operation and its paper references. [Release procedure](apps/permansson/application-successor/docs/RELEASE_ACCEPTANCE.md). |
+| [Numeric and native interfaces](apps/permansson/application-successor/README.md) | `permansson-native` supplies 20 profiles, 30 profile/mode pairs and 47 examples. The [26 retained numerical profiles](apps/permansson/application-successor/docs/CAPABILITY_SCOPES.md) overlap that scope. |
 | [Application Standard](application/README.md) | Draft v0.1.0 provides a reporting format and consistency checks for theory v0.1.8. |
 
 ## Build the Lean libraries
@@ -125,7 +129,7 @@ own review criteria. This edition is an author preprint.
 
 <a id="historical-verified-source-checkpoint"></a>
 
-[October build checkpoint](docs/RESEARCH_BUILD.md#verified-integrated-checkpoint--19-october-2026) · [Application release checks](https://github.com/HMarcusWH/PermanssonLean/actions/runs/49548983196) · [Contributing](docs/CURRENT_QUICKSTART.md#contributing)
+[October build checkpoint](docs/RESEARCH_BUILD.md#verified-integrated-checkpoint--19-october-2026) · [Application release checks](https://github.com/HMarcusWH/PermanssonLean/actions/workflows/application-release.yml) · [Contributing](docs/CURRENT_QUICKSTART.md#contributing)
 
 **Acknowledgements**
 

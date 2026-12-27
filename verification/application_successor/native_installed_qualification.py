@@ -104,7 +104,7 @@ def load_policy(repo):
          "native release claims or source-only skip contract changed")
     app = repo / APP_REL
     metadata = project(app)
-    need(policy["package"] == metadata["name"] and policy["version"] == metadata["version"] == "0.4.0",
+    need(policy["package"] == metadata["name"] and policy["version"] == metadata["version"] == "0.4.1",
          "policy and final application version disagree")
     registry, examples = read(app / DATA / REGISTRY), read(app / DATA / EXAMPLES)
     verify_cases(examples, registry)

@@ -157,7 +157,7 @@ class StaticSupervisorCandidateTests(unittest.TestCase):
     def _isolated(self, code):
         import permansson_app
         prefix=str(Path(permansson_app.__file__).resolve().parent.parent)
-        return subprocess.run([sys.executable,'-I','-c',"import sys;sys.path.insert(0,"+repr(prefix)+");"+code],capture_output=True,timeout=10)
+        return subprocess.run([sys.executable,'-I','-B','-c',"import sys;sys.path.insert(0,"+repr(prefix)+");"+code],capture_output=True,timeout=10)
 
     def test_real_kernel_filter_denies_network_and_input_descriptor_execution(self):
         if sys.platform!='linux':
@@ -199,7 +199,7 @@ if child==0:
  _arm_parent_death(parent);print(os.getpid(),flush=True);os.kill(os.getpid(),signal.SIGSTOP);os._exit(13)
 while True:time.sleep(1)
 """
-        proc=subprocess.Popen([sys.executable,'-I','-c',"import sys;sys.path.insert(0,"+repr(prefix)+");"+code],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        proc=subprocess.Popen([sys.executable,'-I','-B','-c',"import sys;sys.path.insert(0,"+repr(prefix)+");"+code],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         pidfd=None
         try:
             self.assertTrue(select.select([proc.stdout],[],[],5)[0],'launcher did not report readiness')

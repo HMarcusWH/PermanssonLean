@@ -2,7 +2,7 @@
 
 Developed against `main@3492b26707788293ca88c66637b6ba021c7e478d` (tree `9ef00ac4b2d4f928aa6551ef3f0dfeb2d4434452`) in pull requests #115 and #117. The release workflow came with pull request #118, and the archive repair with #116. Status updated 2026-11-01, after version 0.2.0 was released from `main@63a66c82a9ece4361f646ee13b6711192f831406` (tree `3b5e742ef1ee0cf3e1c27cc14500f3a33cfc01bb`) as `permansson-app-v0.2.0`.
 
-For the current native 0.3.0 software release procedure, use
+For the current native 0.4.1 software release procedure, use
 [RELEASE_ACCEPTANCE.md](RELEASE_ACCEPTANCE.md).
 
 This is the **November 1 numeric-release and bridge evidence record**. Its

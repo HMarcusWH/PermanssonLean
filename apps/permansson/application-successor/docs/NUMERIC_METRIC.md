@@ -34,6 +34,27 @@ profile computes, exactly:
 A coupling alone only bounds a distance from above; every reported distance
 also carries a dual potential attaining it.
 
+## Check a saved receipt
+
+From an activated 0.4.1 environment, pass the original request and receipt
+files to the checker. The checker validates the state set, all required
+pair distances and the triangle inequalities before checking the transport.
+For example, a distance of 100 cannot be valid if a two-edge route between
+the same points has lengths 1 and 2, even if all kernel rows are identical.
+
+```bash
+python -I - request.json metric_receipt.json <<'PYTHON'
+from pathlib import Path
+import sys
+from permansson_app.strict_json import strict_read
+from permansson_app.receipts.metric import check_metric
+
+_, request = strict_read(Path(sys.argv[1]))
+_, receipt = strict_read(Path(sys.argv[2]))
+print(check_metric(request, receipt)["status"])
+PYTHON
+```
+
 ## Independent check and limits
 
 `receipts.metric.check_metric` does not import the producer: it rebuilds both

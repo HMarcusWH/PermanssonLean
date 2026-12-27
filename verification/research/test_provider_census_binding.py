@@ -123,8 +123,15 @@ class ReceiptTransitionTests(unittest.TestCase):
         selected = pins.current_source_pins(git, manifest, historical, report)
         self.assertEqual(selected, {p: pins.CHECKER_CHANGES[p][1] for p in historical})
         self.assertEqual(set(report["native_release_transition"]["receipt_checkers"]), set(pins.CHECKER_CHANGES))
+        binding = report["native_release_transition"]
+        self.assertEqual(binding["native_040_package_blob"], pins.PACKAGE_040)
+        self.assertEqual(binding["native_041"], {"package_blob": pins.PACKAGE_041,
+                                                 "version_blob": pins.VERSION_041})
+        changes = {**pins.CHECKER_CHANGES,
+                   pins.PACKAGE: (pins.PACKAGE_040, pins.PACKAGE_041),
+                   pins.VERSION_FILE: (pins.VERSION_040, pins.VERSION_041)}
         for revision, position in ((pins.BASE_040, 0), (head, 1)):
-            for path, blobs in pins.CHECKER_CHANGES.items():
+            for path, blobs in changes.items():
                 def changed_git(*args):
                     result = git(*args)
                     if args[0] == "ls-tree" and args[3] == revision:

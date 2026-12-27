@@ -1,7 +1,7 @@
 # Selected-capability release assessment — not release authorization
 
 This page specifies the original numeric acceptance mechanism. The native
-0.3.0 engineering release has its own [versioned release policy and installed
+0.4.1 engineering release has its own [versioned release policy and installed
 qualification procedure](RELEASE_ACCEPTANCE.md). It preserves this earlier
 mechanism and the historical full portfolio contracts.
 

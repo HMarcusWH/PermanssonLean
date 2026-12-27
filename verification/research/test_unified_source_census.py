@@ -25,12 +25,14 @@ PRE_RELEASE = "80a093c892fbaca2f6f4e3fbd479c52ea95af561"
 
 
 NATIVE_030 = "399623db9407083eb9edebc9df31f9c349efe479"
+NATIVE_040 = "758658e4b9c16447a5e725fad387b921bf9d456b"
 
 
 def check_native_transition(test, repo, head, manifest, verify):
     verify(repo, PRE_RELEASE, manifest)
     repo.run("merge-base", "--is-ancestor", PRE_RELEASE, NATIVE_030)
-    repo.run("merge-base", "--is-ancestor", NATIVE_030, head)
+    repo.run("merge-base", "--is-ancestor", NATIVE_030, NATIVE_040)
+    repo.run("merge-base", "--is-ancestor", NATIVE_040, head)
     with test.assertRaisesRegex(ValueError, r"protected source changed: \.github/workflows$"):
         verify(repo, head, manifest)
 
@@ -45,6 +47,7 @@ def check_native_transition(test, repo, head, manifest, verify):
     if package in manifest["protected"]:
         transition[package] = "6b51657fdd2174b6072005036ffc709d1939f1ae"
     old, released = repo.tree_entries(PRE_RELEASE), repo.tree_entries(NATIVE_030)
+    baseline = repo.tree_entries(NATIVE_040)
     current = repo.tree_entries(head)
     test.assertLessEqual(transition.keys(), manifest["protected"].keys())
     for path, oid in manifest["protected"].items():
@@ -54,6 +57,9 @@ def check_native_transition(test, repo, head, manifest, verify):
             test.assertEqual(released[key], expected)
             if path == package:
                 expected = replace(expected, oid="c528ac3f252f170def1b4815e8c6732250136d1d")
+            test.assertEqual(baseline[key], expected)
+            if path == package:
+                expected = replace(expected, oid="b40d20c50b91eda7672dc8d9c5148ccdc906621b")
             test.assertEqual(current[key], expected)
 
 

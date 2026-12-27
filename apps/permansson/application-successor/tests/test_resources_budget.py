@@ -213,7 +213,7 @@ class ChildBoundaryTests(unittest.TestCase):
                  'resource.getrlimit(resource.RLIMIT_AS),resource.getrlimit(resource.RLIMIT_CORE),'
                  'round(signal.getitimer(signal.ITIMER_REAL)[0]),budget.in_child()]))')
         env={'PATH':os.environ.get('PATH','/usr/bin'),'PYTHONPATH':str(APP/'src')}
-        proc=subprocess.run([PY,'-c',program,self.config(stage/'out',cpu_seconds=7,output_bytes=5000,
+        proc=subprocess.run([PY,'-B','-c',program,self.config(stage/'out',cpu_seconds=7,output_bytes=5000,
                              memory_bytes=900_000_000,wall_seconds=11)],env=env,capture_output=True,text=True,timeout=60)
         self.assertEqual(proc.returncode,0,proc.stderr)
         cpu,fsize,mem,core,timer,child=json.loads(proc.stdout)

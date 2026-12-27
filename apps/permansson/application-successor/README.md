@@ -9,11 +9,11 @@ In one [packaged example](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-pack
 the states look identical under the usual rule. Change the rule and one
 observation tells you the starting state with certainty.
 
-[Try 0.4.0](docs/RESEARCH_040.md) · [Install 0.3.0](#install-the-published-release) · [Pick an example](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) · [Numeric commands](#what-it-computes) · [Guide index](docs/README.md)
+[Try 0.4.1](docs/RESEARCH_040.md) · [Install 0.4.1](#install-the-published-release) · [Recheck a receipt](#recheck-a-saved-result) · [Pick an example](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) · [Numeric commands](#what-it-computes) · [Guide index](docs/README.md)
 
 ## Quick start
 
-### Run a 0.4.0 research calculation
+### Run a 0.4.1 research calculation
 
 Start with [the two-state experiment](docs/RESEARCH_040.md). Install the
 application, change the target frequency and see why a closed class fails
@@ -23,17 +23,43 @@ include editable requests and a separate numerical check.
 
 ### Install the published release
 
-This section reproduces 0.3.0 with its original checksums. For 0.4.0, use
-the [version-specific installation](docs/RESEARCH_040.md#get-the-application).
+Follow the [0.4.1 installation and checks](docs/RESEARCH_040.md#get-the-application).
+The wheel includes the examples. No source checkout or Lean installation is needed.
+Verify the tag and manifest in [GitHub Releases](https://github.com/HMarcusWH/PermanssonLean/releases)
+before treating a build as published.
 
-Use the [0.3.0 release](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0)
-to run calculations and check their receipts. The wheel contains the examples.
-You can start without Git, a source checkout or Lean. For older results,
-use the separate [0.2.0 instructions](#historical-numeric-release-020).
+#### Worker prerequisites
 
 - **Host** — Linux x86_64, CPython 3.12 or 3.13 with `venv` and pip, Bash, `curl`, `sha256sum` and `cmp`.
 - **Worker** — `/usr/bin/prlimit`, `libseccomp.so.2`, working `pidfd_open` and permission to use the single-worker process filters.
 - **Files** — use a writable home directory on a filesystem that supports hard links and running a virtual environment. The commands create a fresh directory there.
+
+### Recheck a saved result
+
+Version 0.4.1 fixes checks that could accept an invalid distance table,
+a reordered state axis, missing or surplus witness coordinates, or a JSON
+boolean in place of a number. The checkers also validate the original
+intervention, private-stage and risk requests. An incomplete invariant
+transport now produces a validation error.
+
+Keep the original request, receipt and version together. Use a fresh 0.4.1
+environment and a new output directory. Confirm the installed version with
+`permansson-app about`. For a numeric profile, rerun the original command and
+compare its result with the saved one. To check a saved metric certificate
+directly, use the [metric replay](docs/NUMERIC_METRIC.md#check-a-saved-receipt).
+For a native request, follow the [verification example](docs/UNIFIED_INTEGRATION_V2.md#evaluate-a-particular-request).
+Investigate rejections before relying on an earlier result.
+
+### Reproduce an earlier release
+
+Use the [0.4.0 release](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.4.0)
+with its [original installation guide](https://github.com/HMarcusWH/PermanssonLean/blob/permansson-app-v0.4.0/apps/permansson/application-successor/docs/RESEARCH_040.md#get-the-application).
+The [0.2.0 instructions](#historical-numeric-release-020) cover the November release.
+
+#### Install 0.3.0
+
+The commands below reproduce [0.3.0](https://github.com/HMarcusWH/PermanssonLean/releases/tag/permansson-app-v0.3.0)
+with its original checksums.
 
 Open a fresh Bash session in any directory. Choose your Python command on the
 first line. Run the blocks in order in that shell. `set -e` stops the session
@@ -112,7 +138,7 @@ installation above. Keep the same dependency and version checks.
 | Goal | Start with |
 | --- | --- |
 | Calculate or verify a V2 request | `permansson-native` and the [example runner](docs/UNIFIED_INTEGRATION_V2.md#list-or-replay-the-packaged-examples) cover 20 profiles, 30 profile/mode pairs and 47 cases. |
-| Explore 0.4.0 operations | [Find the right calculation](docs/RESEARCH_040.md#choose-a-calculation) and export its inputs with `permansson-native --research-example NAME`. |
+| Explore 0.4.1 operations | [Find the right calculation](docs/RESEARCH_040.md#choose-a-calculation) and export its inputs with `permansson-native --research-example NAME`. |
 | Use an established numeric command | `permansson-app capabilities` and the [26-profile reference](docs/CAPABILITY_SCOPES.md) describe the compatible numeric interface. |
 | Inspect evidence and assumptions | `permansson-governance --help` and the [domain guide](docs/DOMAIN_IMPORTS.md) describe the records required for each task. |
 
@@ -203,7 +229,7 @@ permansson-app resources --full --output "$work/resources"
 ```
 
 Keep the commit and tree printed by Git alongside any results. The source
-installation reports version 0.4.0. Only the [release record](docs/RELEASE_ACCEPTANCE.md)
+installation reports version 0.4.1. Only the [release record](docs/RELEASE_ACCEPTANCE.md)
 binds the published artifacts to the release commit.
 
 ### Run a compatible numeric profile
@@ -274,7 +300,8 @@ byte recheck, then pinned compile. Each stage is separate evidence:
 
 Choose the checks relevant to your review. Run each from the repository
 root with the selected environment active. The distribution builder requires
-a clean checkout. For a byte comparison use the exact release commit in the
+a clean checkout. For a byte comparison use the commit in the matching
+[release manifest](https://github.com/HMarcusWH/PermanssonLean/releases). For older results see the
 [0.3.0 manifest](https://github.com/HMarcusWH/PermanssonLean/releases/download/permansson-app-v0.3.0/release-manifest.json)
 or the [0.2.0 verification instructions](docs/RELEASE_ACCEPTANCE_0_2_0.md#checking-a-published-release-yourself).
 
