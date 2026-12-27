@@ -312,7 +312,7 @@ except OSError as error:assert error.errno==errno.EPERM
 else:os._exit(11)
 os.write(1,b'DYNAMIC_FILTER_CONTROL_ONLY\\n')
 """
-        result = subprocess.run([sys.executable, "-I", "-c", "import sys;sys.path.insert(0," + repr(source) + ");" + code], capture_output=True, timeout=10)
+        result = subprocess.run([sys.executable, "-I", "-B", "-c", "import sys;sys.path.insert(0," + repr(source) + ");" + code], capture_output=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr.decode())
         self.assertEqual(result.stdout, b"DYNAMIC_FILTER_CONTROL_ONLY\n")
 

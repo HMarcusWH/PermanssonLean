@@ -21316,7 +21316,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "99e46f1ec20743de62bef23598f2c01002ab18c429f67707ad2ea7d6aaf1ca29",
+        "sha256": "129d1d800517908ad1b07f074bc60e958496a41ddfaf5b346726346bb530c5e0",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
@@ -21586,7 +21586,7 @@
       "protected_root": false,
       "candidate": {
         "state": "IMPLEMENTED_CANDIDATE_PENDING_EXACT_HEAD_CI",
-        "sha256": "664af04c43bc16ec519da861140ca1b1d96bb31667108799ba3de99af7e790a5",
+        "sha256": "874b8f1bc4566a799ff68501126c60e70da6d2d0384d58a03e4266f8e9f27291",
         "proof": "NOT_QUALIFIED",
         "trust": "SOURCE_AND_LOCAL_CHECKS_ONLY_NO_RELEASE_AUTHORITY"
       }
